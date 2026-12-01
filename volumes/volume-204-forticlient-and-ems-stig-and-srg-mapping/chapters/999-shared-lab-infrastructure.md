@@ -34,7 +34,7 @@ EMS 7.0 and 7.2 run on Windows Server and have no `emscli`. This lab does not bu
 
 ### Topology
 
-`ems-204`, the two directory servers, and the reused FortiGate are on the Lab-Services segment of Volume CCI (segment 2, VLAN 2, `10.200.0.32/27`). The endpoints are on the Users-MAB segment (segment 6, VLAN 6, `10.200.0.112/28`), where `dhcp-201` gives them an address.
+`ems-204`, the two directory servers, and the reused FortiGate are on the Lab-Services segment of Volume CCI (segment 2, VLAN 2, `10.200.0.32/27`). The endpoints are on the Users-MAB segment (segment 6, VLAN 6, `10.200.0.112/28`), where `dhcp-201` gives each a reserved address.
 
 - **Administrators** reach the EMS console from `admin-201` on the Admin segment, through the gateway `gw-201`.
 - **Endpoints** register with `ems-204` over FortiClient Telemetry (TLS on port 8013), download installers from it over HTTPS, and build their VPN tunnel and ZTNA connections to `fgt-202`.
@@ -55,14 +55,14 @@ The lab uses the segments of Volume CCI, Chapter 999, and adds no network. The h
 | dc-204 | Active Directory domain controller with LDAPS, and DNS for `lab204.example` | This volume | `10.200.0.60` | `fd00:db8:201::21c` |
 | ds-204 | 389 Directory Server with LDAPS, the LDAP user store behind `fgt-202` and `radius-201a` | This volume | `10.200.0.61` | `fd00:db8:201::21d` |
 | ems-204b | Second EMS VM, for the HA cluster of Lab 2.17 (optional) | This volume | `10.200.0.62` | `fd00:db8:201::21e` |
-| fct-204w | Endpoint: Windows 11 with FortiClient 8.0 | This volume | DHCP, Users-MAB | See Volume CCI |
-| fct-204s | Endpoint: Windows Server with FortiClient 8.0 | This volume | DHCP, Users-MAB | See Volume CCI |
-| fct-204m | Endpoint: macOS with FortiClient 8.0, on Apple hardware | This volume | DHCP, Users-MAB | See Volume CCI |
-| fct-204u | Endpoint: Ubuntu with FortiClient (Linux) 8.0 | This volume | DHCP, Users-MAB | See Volume CCI |
-| fct-204r | Endpoint: a Red Hat family Linux with FortiClient (Linux) 8.0 | This volume | DHCP, Users-MAB | See Volume CCI |
-| fct-204i | Endpoint: iPhone or iPad with the FortiClient app (a physical device) | This volume | DHCP, Users-MAB | See Volume CCI |
-| fct-204a | Endpoint: Android device with the FortiClient app (a physical device) | This volume | DHCP, Users-MAB | See Volume CCI |
-| fct-204c | Endpoint: Chromebook with the FortiClient extension (a physical device) | This volume | DHCP, Users-MAB | See Volume CCI |
+| fct-204w | Endpoint: Windows 11 with FortiClient 8.0 | This volume | `10.200.0.115` | `fd00:db8:201::603` |
+| fct-204s | Endpoint: Windows Server with FortiClient 8.0 | This volume | `10.200.0.116` | `fd00:db8:201::604` |
+| fct-204m | Endpoint: macOS with FortiClient 8.0, on Apple hardware | This volume | `10.200.0.117` | `fd00:db8:201::605` |
+| fct-204u | Endpoint: Ubuntu with FortiClient (Linux) 8.0 | This volume | `10.200.0.118` | `fd00:db8:201::606` |
+| fct-204r | Endpoint: a Red Hat family Linux with FortiClient (Linux) 8.0 | This volume | `10.200.0.119` | `fd00:db8:201::607` |
+| fct-204i | Endpoint: iPhone or iPad with the FortiClient app (a physical device) | This volume | `10.200.0.120` | `fd00:db8:201::608` |
+| fct-204a | Endpoint: Android device with the FortiClient app (a physical device) | This volume | `10.200.0.121` | `fd00:db8:201::609` |
+| fct-204c | Endpoint: Chromebook with the FortiClient extension (a physical device) | This volume | `10.200.0.122` | `fd00:db8:201::60a` |
 | fgt-202 | FortiGate-VM: VPN gateway, ZTNA access proxy, SAML identity provider, and Fabric connector | Volume CCII | `10.200.0.56` | `fd00:db8:201::218` |
 | mail-202 | SMTP server with STARTTLS and an account, for alert email | Volume CCII | `10.200.0.57` | `fd00:db8:201::219` |
 | faz-202 | FortiAnalyzer-VM that takes EMS and FortiClient logs (optional) | Volume CCII | `10.200.0.54` | `fd00:db8:201::216` |
@@ -76,7 +76,7 @@ The lab uses the segments of Volume CCI, Chapter 999, and adds no network. The h
 | ca-201 | Lab certificate authority, which stands in for the DoD PKI | Volume CCI | `10.200.0.52` | `fd00:db8:201::214` |
 | admin-201 | Administrator workstation | Volume CCI | `10.200.0.74` | `fd00:db8:201::30a` |
 
-The DHCP scope of Users-MAB has seven addresses, `10.200.0.115` to `10.200.0.121`. That is enough, because the trial license lets only three endpoints register at a time.
+Each endpoint has a reserved address on the Users-MAB segment, so that the evidence and the firewall rules can name it. The first seven are reservations in the DHCP scope of `dhcp-201`, `10.200.0.115` to `10.200.0.121`, and the Chromebook has the first static address after the scope. Only three endpoints register at a time with the trial license. If the 802.1X and MAB labs of Volume CCI run in the same build, their test endpoints take addresses from the same scope, so run one set of endpoints at a time.
 
 ### How prerequisites map to this lab
 
@@ -125,7 +125,7 @@ Each prerequisite of [Chapter 01](01-forticlient-and-ems-feature-version-and-srg
 
 Host names end in `-204` for the hosts this volume adds, in `-202` for hosts of Volume CCII, and in `-201` for hosts of Volume CCI. The last letter of an endpoint name is its operating system type: `w` Windows, `s` Windows Server, `m` macOS, `u` Ubuntu, `r` Red Hat family, `i` iOS or iPadOS, `a` Android, and `c` Chromebook. The DNS zone and the Active Directory domain are `lab204.example`, the VPN gateway name of `fgt-202` is `vpn-204.lab204.example`, the suffix of `ds-204` is `dc=ds204,dc=example`, the FQDN of EMS is `ems-204.lab204.example`, and the snapshot is `baseline-204`.
 
-The lab scripts of [Volume CMI](../../volume-901-lab-selector/README.md) build the reused hosts of Volume CCI. They do not build the hosts of this chapter, which you deploy by hand in the labs below.
+The lab scripts of [Volume CMI](../../volume-901-lab-selector/README.md) build the reused hosts of Volume CCI, and its Lab Selector plans a build for the labs of this volume. [Open it with the FortiClient and EMS lab set ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems), or tick that lab set on the page. The scripts do not build the hosts of this chapter, which you deploy by hand in the labs below.
 
 ### Evidence
 
@@ -193,7 +193,8 @@ The lab is at its baseline when these checks pass without an edit:
 5. On `syslog-201a`, confirm that the listener takes TLS on TCP from the Users-MAB segment, for the FortiClient logs.
 6. On `files-201`, create an account and a directory for the backups of `ems-204`.
 7. On `mail-202`, create an account for `ems-204` and a mailbox for the ISSO.
-8. On `gw-201`, allow the Users-MAB segment to reach `ems-204` on the ports that *Required services and ports* of the EMS Administration Guide lists for endpoints, and `fgt-202` for IKE, IPsec, and the ZTNA proxy. Allow `10.200.0.59` out through the uplink for the installation.
+8. On `dhcp-201`, reserve the addresses of the address plan for the endpoints, by the MAC address of each.
+9. On `gw-201`, allow the Users-MAB segment to reach `ems-204` on the ports that *Required services and ports* of the EMS Administration Guide lists for endpoints, and `fgt-202` for IKE, IPsec, and the ZTNA proxy. Allow `10.200.0.59` out through the uplink for the installation.
 
 **Expected result.** Every reused server has what the labs name, and you hold the certificates and secrets.
 

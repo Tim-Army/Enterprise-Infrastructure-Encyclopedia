@@ -1,5 +1,7 @@
 # Volume CCIV — FortiClient and EMS STIG and SRG Mapping
 
+**Plan a lab build:** [Lab Selector with the FortiClient and EMS labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems)
+
 > A requirement-by-requirement map of **Fortinet FortiClient** and
 > **FortiClient EMS** (Endpoint Management Server) to the DISA Security
 > Requirements Guides (SRGs) that apply to them. DISA publishes no STIG for

@@ -23,7 +23,10 @@
     "chapter": "999-shared-lab-infrastructure.md",
     "short": "999-shared-lab.md",
     "diagram": "diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-999-shared-lab-topology.svg",
-    "always": ["999.1", "999.2"],
+    "always": [
+      "999.1",
+      "999.2"
+    ],
     "set": "fortiswitch",
     "note": "The shared lab that every lab set runs on. The labs named in always build the gateway, the VLANs, and the service hosts, so every build has them. The other labs of the chapter prepare the switches, so they belong to the lab set named in set."
   },
@@ -114,6 +117,39 @@
           "file": "02-network-device-management-srg-requirement-labs.md",
           "short": "fmg-02-management-labs.md",
           "name": "Network device management labs"
+        }
+      ]
+    },
+    {
+      "id": "forticlient-ems",
+      "kind": "srg",
+      "name": "FortiClient and EMS",
+      "volume": "volume-204-forticlient-and-ems-stig-and-srg-mapping",
+      "roman": "CCIV",
+      "prefix": "ems",
+      "selected": false,
+      "switches": false,
+      "about": "Requirement labs on a FortiClient EMS server and its FortiClient endpoints: the UEM Server, UEM Agent, and VPN SRGs. The server is built on each of four host operating systems, with an endpoint for each operating system type. The labs reuse the service hosts of the shared lab and the FortiGate-VM of the FortiAnalyzer labs.",
+      "shared": {
+        "file": "999-shared-lab-infrastructure.md",
+        "short": "ems-999-lab-hosts.md",
+        "name": "Build the FortiClient and EMS lab hosts"
+      },
+      "chapters": [
+        {
+          "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+          "short": "ems-02-server-labs.md",
+          "name": "UEM server labs"
+        },
+        {
+          "file": "03-unified-endpoint-management-agent-srg-requirement-labs.md",
+          "short": "ems-03-agent-labs.md",
+          "name": "UEM agent labs"
+        },
+        {
+          "file": "04-virtual-private-network-srg-requirement-labs.md",
+          "short": "ems-04-vpn-labs.md",
+          "name": "VPN labs"
         }
       ]
     }

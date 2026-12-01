@@ -23,7 +23,7 @@ of Volume CCI, unless the line names another volume.
 
 `selector/lab-selector.html` is a single page that runs in your browser. Until 2026-11-20 it was the Lab Builder of Volume CCI.
 
-Start with the **Labs** card. It offers three kinds of labs: SRG labs, certification labs, and learning labs. Only the SRG labs have lab sets so far: FortiSwitch (Volume CCI), FortiAnalyzer (Volume CCII), and FortiManager (Volume CCIII). Tick the lab sets to build for. A new build has FortiSwitch. Every lab set runs on the shared lab, so the scripts build the same machines for each one, and the page names the machines that the labs you plan do not use. FortiAnalyzer and FortiManager add hosts that no script builds, such as the FortiAnalyzer-VM itself. The page lists those hosts under **Machines and sizes**, with their addresses and the walkthrough that builds each one, and the zip holds the lab chapters of every lab set you ticked. `common/lab-catalog.json` lists the kinds and the lab sets, and Volume CMI, Chapter 02 says how to add one.
+Start with the **Labs** card. It offers three kinds of labs: SRG labs, certification labs, and learning labs. Only the SRG labs have lab sets so far: FortiSwitch (Volume CCI), FortiAnalyzer (Volume CCII), FortiManager (Volume CCIII), and FortiClient and EMS (Volume CCIV). Tick the lab sets to build for. A new build has FortiSwitch. Every lab set runs on the shared lab, so the scripts build the same machines for each one, and the page names the machines that the labs you plan do not use. FortiAnalyzer and FortiManager add hosts that no script builds, such as the FortiAnalyzer-VM itself. The page lists those hosts under **Machines and sizes**, with their addresses and the walkthrough that builds each one, and the zip holds the lab chapters of every lab set you ticked. `common/lab-catalog.json` lists the kinds and the lab sets, and Volume CMI, Chapter 02 says how to add one.
 
 A link can tick lab sets for you: add `?sets=fortianalyzer` to the address of the page, or several ids with commas between them, such as `?sets=fortianalyzer,fortimanager`. On a new build the page also matches the machines to the labs of those sets. The **Labs** card shows the link for the lab sets of your build. Volume CMI, Chapter 01 says what such a link does.
 
@@ -557,7 +557,7 @@ Read this before you use a checklist:
 
 ## Make benchmarks for the lab products
 
-DISA publishes no STIG for FortiSwitch, FortiAnalyzer, or FortiManager. So a checklist from an SRG shows the general check text and fix text of the SRG. `common/make-xccdf.py` writes a benchmark (an XCCDF file) for each lab chapter that has requirement rows, seven in all. A rule of such a benchmark is one requirement, with the steps of its lab in place of the general texts.
+DISA publishes no STIG for FortiSwitch, FortiAnalyzer, FortiManager, or FortiClient and EMS. So a checklist from an SRG shows the general check text and fix text of the SRG. `common/make-xccdf.py` writes a benchmark (an XCCDF file) for each lab chapter that has requirement rows, ten in all. A rule of such a benchmark is one requirement, with the steps of its lab in place of the general texts.
 
 ```text
 python common/make-xccdf.py --disa <folder with the zips of DISA> --out benchmarks

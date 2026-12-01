@@ -3109,6 +3109,135 @@ document.getElementById("eieBack").addEventListener("click", function () {
           "optional": true
         }
       ]
+    },
+    {
+      "id": "forticlient-ems",
+      "kind": "srg",
+      "name": "FortiClient and EMS",
+      "volume": "volume-204-forticlient-and-ems-stig-and-srg-mapping",
+      "roman": "CCIV",
+      "prefix": "ems",
+      "selected": false,
+      "switches": false,
+      "about": "Requirement labs on a FortiClient EMS server and its FortiClient endpoints: the UEM Server, UEM Agent, and VPN SRGs. The server is built on each of four host operating systems, with an endpoint for each operating system type. The labs reuse the service hosts of the shared lab and the FortiGate-VM of the FortiAnalyzer labs.",
+      "hosts": [
+        {
+          "name": "ems-204",
+          "role": "FortiClient EMS 8.0 under test, on one of four host operating systems",
+          "ipv4": "10.200.0.59",
+          "ipv6": "fd00:db8:201::21b",
+          "net": 2,
+          "optional": false
+        },
+        {
+          "name": "dc-204",
+          "role": "Active Directory domain controller with LDAPS, and DNS for lab204.example",
+          "ipv4": "10.200.0.60",
+          "ipv6": "fd00:db8:201::21c",
+          "net": 2,
+          "optional": false
+        },
+        {
+          "name": "ds-204",
+          "role": "389 Directory Server with LDAPS, the LDAP user store behind fgt-202 and radius-201a",
+          "ipv4": "10.200.0.61",
+          "ipv6": "fd00:db8:201::21d",
+          "net": 2,
+          "optional": false
+        },
+        {
+          "name": "ems-204b",
+          "role": "Second EMS VM, for the HA cluster of Lab 2.17",
+          "ipv4": "10.200.0.62",
+          "ipv6": "fd00:db8:201::21e",
+          "net": 2,
+          "optional": true
+        },
+        {
+          "name": "fct-204w",
+          "role": "Endpoint: Windows 11 with FortiClient 8.0",
+          "ipv4": "10.200.0.115",
+          "ipv6": "fd00:db8:201::603",
+          "net": 6,
+          "optional": false
+        },
+        {
+          "name": "fct-204s",
+          "role": "Endpoint: Windows Server with FortiClient 8.0",
+          "ipv4": "10.200.0.116",
+          "ipv6": "fd00:db8:201::604",
+          "net": 6,
+          "optional": false
+        },
+        {
+          "name": "fct-204m",
+          "role": "Endpoint: macOS with FortiClient 8.0, on Apple hardware",
+          "ipv4": "10.200.0.117",
+          "ipv6": "fd00:db8:201::605",
+          "net": 6,
+          "optional": false
+        },
+        {
+          "name": "fct-204u",
+          "role": "Endpoint: Ubuntu with FortiClient (Linux) 8.0",
+          "ipv4": "10.200.0.118",
+          "ipv6": "fd00:db8:201::606",
+          "net": 6,
+          "optional": false
+        },
+        {
+          "name": "fct-204r",
+          "role": "Endpoint: a Red Hat family Linux with FortiClient (Linux) 8.0",
+          "ipv4": "10.200.0.119",
+          "ipv6": "fd00:db8:201::607",
+          "net": 6,
+          "optional": false
+        },
+        {
+          "name": "fct-204i",
+          "role": "Endpoint: iPhone or iPad with the FortiClient app (a physical device)",
+          "ipv4": "10.200.0.120",
+          "ipv6": "fd00:db8:201::608",
+          "net": 6,
+          "optional": false
+        },
+        {
+          "name": "fct-204a",
+          "role": "Endpoint: Android device with the FortiClient app (a physical device)",
+          "ipv4": "10.200.0.121",
+          "ipv6": "fd00:db8:201::609",
+          "net": 6,
+          "optional": false
+        },
+        {
+          "name": "fct-204c",
+          "role": "Endpoint: Chromebook with the FortiClient extension (a physical device)",
+          "ipv4": "10.200.0.122",
+          "ipv6": "fd00:db8:201::60a",
+          "net": 6,
+          "optional": false
+        }
+      ],
+      "reuses": [
+        {
+          "name": "fgt-202",
+          "set": "fortianalyzer",
+          "role": "FortiGate-VM: VPN gateway, ZTNA access proxy, SAML identity provider, and Fabric connector",
+          "optional": false
+        },
+        {
+          "name": "mail-202",
+          "set": "fortianalyzer",
+          "role": "SMTP server with STARTTLS and an account, for alert email",
+          "optional": false
+        },
+        {
+          "name": "faz-202",
+          "set": "fortianalyzer",
+          "role": "FortiAnalyzer-VM that takes EMS and FortiClient logs",
+          "optional": true
+        }
+      ]
     }
   ],
   "walkthroughs": [
@@ -3220,6 +3349,46 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "roman": "CCIII",
       "name": "Network device management labs",
       "chapter": "02",
+      "shared": false
+    },
+    {
+      "file": "999-shared-lab-infrastructure.md",
+      "short": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "volume": "volume-204-forticlient-and-ems-stig-and-srg-mapping",
+      "roman": "CCIV",
+      "name": "Build the FortiClient and EMS lab hosts",
+      "chapter": "999",
+      "shared": true
+    },
+    {
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "short": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "volume": "volume-204-forticlient-and-ems-stig-and-srg-mapping",
+      "roman": "CCIV",
+      "name": "UEM server labs",
+      "chapter": "02",
+      "shared": false
+    },
+    {
+      "file": "03-unified-endpoint-management-agent-srg-requirement-labs.md",
+      "short": "ems-03-agent-labs.md",
+      "set": "forticlient-ems",
+      "volume": "volume-204-forticlient-and-ems-stig-and-srg-mapping",
+      "roman": "CCIV",
+      "name": "UEM agent labs",
+      "chapter": "03",
+      "shared": false
+    },
+    {
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "short": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "volume": "volume-204-forticlient-and-ems-stig-and-srg-mapping",
+      "roman": "CCIV",
+      "name": "VPN labs",
+      "chapter": "04",
       "shared": false
     }
   ],
@@ -7430,6 +7599,1980 @@ document.getElementById("eieBack").addEventListener("click", function () {
       ],
       "other": [
         "fmg-203"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-999.1",
+      "num": "999.1",
+      "title": "Prepare the reused servers for the new hosts",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "svc-201a",
+        "svc-201b",
+        "ca-201",
+        "dhcp-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "mail-202",
+        "ems-204",
+        "dc-204",
+        "ds-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-999.2",
+      "num": "999.2",
+      "title": "Build ems-204 on Ubuntu 24.04 LTS",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "svc-201a",
+        "svc-201b"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2
+      ]
+    },
+    {
+      "id": "ems-999.3",
+      "num": "999.3",
+      "title": "Build ems-204 on Ubuntu 22.04 LTS",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2
+      ]
+    },
+    {
+      "id": "ems-999.4",
+      "num": "999.4",
+      "title": "Build ems-204 on Red Hat Enterprise Linux 9",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2
+      ]
+    },
+    {
+      "id": "ems-999.5",
+      "num": "999.5",
+      "title": "Build ems-204 on CentOS Stream 9",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2
+      ]
+    },
+    {
+      "id": "ems-999.6",
+      "num": "999.6",
+      "title": "License and first setup of EMS",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-999.7",
+      "num": "999.7",
+      "title": "Build the domain controller dc-204",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204",
+        "dc-204",
+        "ds-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-999.8",
+      "num": "999.8",
+      "title": "Build the 389 Directory Server ds-204",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "svc-201a",
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ds-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-999.9",
+      "num": "999.9",
+      "title": "Prepare the FortiGate fgt-202",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "svc-201a",
+        "svc-201b"
+      ],
+      "other": [
+        "fgt-202",
+        "dc-204",
+        "ds-204"
+      ],
+      "nets": [
+        2
+      ]
+    },
+    {
+      "id": "ems-999.10",
+      "num": "999.10",
+      "title": "Build the Windows 11 endpoint fct-204w",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "ca-201"
+      ],
+      "other": [
+        "ems-204",
+        "fct-204w"
+      ],
+      "nets": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "ems-999.11",
+      "num": "999.11",
+      "title": "Build the Windows Server endpoint fct-204s",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "fct-204s"
+      ],
+      "nets": [
+        6
+      ]
+    },
+    {
+      "id": "ems-999.12",
+      "num": "999.12",
+      "title": "Build the macOS endpoint fct-204m",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "ca-201"
+      ],
+      "other": [
+        "fct-204m"
+      ],
+      "nets": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "ems-999.13",
+      "num": "999.13",
+      "title": "Build the Ubuntu endpoint fct-204u",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "ca-201"
+      ],
+      "other": [
+        "fct-204u"
+      ],
+      "nets": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "ems-999.14",
+      "num": "999.14",
+      "title": "Build the Red Hat family endpoint fct-204r",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "fct-204r"
+      ],
+      "nets": [
+        6
+      ]
+    },
+    {
+      "id": "ems-999.15",
+      "num": "999.15",
+      "title": "Build the iOS or iPadOS endpoint fct-204i",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "ca-201"
+      ],
+      "other": [
+        "fct-204i"
+      ],
+      "nets": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "ems-999.16",
+      "num": "999.16",
+      "title": "Build the Android endpoint fct-204a",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "fct-204a"
+      ],
+      "nets": [
+        6
+      ]
+    },
+    {
+      "id": "ems-999.17",
+      "num": "999.17",
+      "title": "Build the Chromebook endpoint fct-204c",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "fct-204c"
+      ],
+      "nets": [
+        6
+      ]
+    },
+    {
+      "id": "ems-999.18",
+      "num": "999.18",
+      "title": "Take the baseline and reset to it",
+      "file": "999-shared-lab-infrastructure.md",
+      "doc": "ems-999-lab-hosts.md",
+      "set": "forticlient-ems",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "mail-202",
+        "ems-204",
+        "dc-204",
+        "ds-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.1",
+      "num": "2.1",
+      "title": "The EMS host and release: operating system STIG, supported release, and updates",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000516-UEM-000391",
+          "cat": "II",
+          "text": "The UEM server must be configured in accordance with the security configuration settings based on DoW security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs."
+        },
+        {
+          "id": "SRG-APP-001035-UEM-000408",
+          "cat": "I",
+          "text": "The UEM server must be a version supported by the vendor."
+        },
+        {
+          "id": "SRG-APP-000456-UEM-000330",
+          "cat": "I",
+          "text": "The UEM server must install security-relevant software updates within 30 days unless the time period is directed by an authoritative source (e.g., IAVM, CTOs, DTMs, STIGs)."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.2",
+      "num": "2.2",
+      "title": "FIPS mode of the EMS server",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000514-UEM-000389",
+          "cat": "I",
+          "text": "The UEM server must use a FIPS-validated cryptographic module to generate cryptographic hashes."
+        },
+        {
+          "id": "SRG-APP-000555-UEM-000393",
+          "cat": "I",
+          "text": "The UEM server must be configured to implement FIPS 140-3 mode for all server and agent encryption."
+        },
+        {
+          "id": "SRG-APP-000179-UEM-000110",
+          "cat": "I",
+          "text": "The UEM server must use FIPS-validated SHA-2 or higher hash function to protect the integrity of keyed-hash message authentication code (HMAC), Key Derivation Functions (KDFs), Random Bit Generation, and hash-only applications."
+        },
+        {
+          "id": "SRG-APP-000412-UEM-000283",
+          "cat": "I",
+          "text": "The UEM server must configure web management tools with FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to protect the confidentiality of maintenance and diagnostic communications for nonlocal maintenance sessions."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.3",
+      "num": "2.3",
+      "title": "The console path: HTTPS, allowed hosts, the host firewall, and TLS versions",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000142-UEM-000080",
+          "cat": "II",
+          "text": "The firewall protecting the UEM server platform must be configured so only DoW-approved ports, protocols, and services are enabled. (Refer to the DoW Ports, Protocols, Services Management [PPSM] Category Assurance Levels [CAL] list for DoW-approved ports, protocols, and services)."
+        },
+        {
+          "id": "SRG-APP-000383-UEM-000254",
+          "cat": "II",
+          "text": "The UEM server must disable organization-defined functions, ports, protocols, and services (within the application) deemed unnecessary and/or nonsecure."
+        },
+        {
+          "id": "SRG-APP-000191-UEM-000118",
+          "cat": "II",
+          "text": "The UEM server must be configured to invoke either host-OS functionality or server functionality to provide a trusted communication channel between itself and remote administrators that provides assured identification of its endpoints and protection of the communicated data from modification and disclosure using [selection: -IPsec, -SSH, -TLS, -HTTPS]."
+        },
+        {
+          "id": "SRG-APP-000439-UEM-000313",
+          "cat": "I",
+          "text": "The UEM server must connect to [assignment: [list of applications]] and managed mobile devices with an authenticated and secure (encrypted) connection to protect the confidentiality and integrity of transmitted information."
+        },
+        {
+          "id": "SRG-APP-000014-UEM-000009",
+          "cat": "II",
+          "text": "The UEM server must use TLS 1.2, or higher, to protect the confidentiality of sensitive data during electronic dissemination using remote access."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "svc-201a",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.4",
+      "num": "2.4",
+      "title": "Server certificates from the lab CA",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000427-UEM-000298",
+          "cat": "II",
+          "text": "The UEM server must only allow the use of DoW PKI established certificate authorities for verification of the establishment of protected sessions."
+        },
+        {
+          "id": "SRG-APP-000191-UEM-000119",
+          "cat": "II",
+          "text": "The UEM server must be configured to invoke either host-OS functionality or server functionality to provide a trusted communication channel between itself and managed devices that provides assured identification of its endpoints and protection of the communicated data from modification and disclosure using [selection: -TLS, -HTTPS]."
+        },
+        {
+          "id": "SRG-APP-000605-UEM-000401",
+          "cat": "II",
+          "text": "The UEM server must validate certificates used for Transport Layer Security (TLS) functions by performing RFC 5280-compliant certification path validation."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "mail-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.5",
+      "num": "2.5",
+      "title": "Administrators and roles: who may change what",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000148-UEM-000082",
+          "cat": "II",
+          "text": "The UEM server must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users)."
+        },
+        {
+          "id": "SRG-APP-000151-UEM-000085",
+          "cat": "II",
+          "text": "All UEM server local accounts created during application installation and configuration must be removed. Note: In this context local accounts refers to user and or administrator accounts on the server that use user name and password for user access and authentication."
+        },
+        {
+          "id": "SRG-APP-000329-UEM-000202",
+          "cat": "II",
+          "text": "The UEM server must be configured to have at least one user in defined administrator roles."
+        },
+        {
+          "id": "SRG-APP-000380-UEM-000251",
+          "cat": "II",
+          "text": "The UEM server must enforce access restrictions associated with changes to the server configuration."
+        },
+        {
+          "id": "SRG-APP-000133-UEM-000078",
+          "cat": "II",
+          "text": "The UEM server must limit privileges to change the software resident within software libraries."
+        },
+        {
+          "id": "SRG-APP-000090-UEM-000051",
+          "cat": "II",
+          "text": "The UEM server must be configured to allow only specific administrator roles to select which auditable events are to be audited."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "svc-201a",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204",
+        "dc-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.6",
+      "num": "2.6",
+      "title": "Logon protections: session expiry, inactive accounts, password age, lockout, and the banner",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000295-UEM-000169",
+          "cat": "II",
+          "text": "The UEM server must automatically terminate a user session after an organization-defined period of user inactivity."
+        },
+        {
+          "id": "SRG-APP-000003-UEM-000003",
+          "cat": "II",
+          "text": "The UEM server must initiate a session lock after a 15-minute period of inactivity."
+        },
+        {
+          "id": "SRG-APP-000025-UEM-000014",
+          "cat": "II",
+          "text": "The UEM server must automatically disable accounts after a 35-day period of account inactivity."
+        },
+        {
+          "id": "SRG-APP-000174-UEM-000104",
+          "cat": "II",
+          "text": "The UEM server must enforce a 180-day maximum password lifetime restriction."
+        },
+        {
+          "id": "SRG-APP-000065-UEM-000036",
+          "cat": "II",
+          "text": "The UEM server must enforce the limit of three consecutive invalid logon attempts by a user during a 15-minute time period."
+        },
+        {
+          "id": "SRG-APP-000068-UEM-000037",
+          "cat": "II",
+          "text": "The UEM server must display the Standard Mandatory DoW Notice and Consent Banner before granting access to the application."
+        },
+        {
+          "id": "SRG-APP-000069-UEM-000038",
+          "cat": "III",
+          "text": "The UEM server must retain the access banner until the user acknowledges acceptance of the access conditions."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.7",
+      "num": "2.7",
+      "title": "Directory accounts: Active Directory, 389 Directory Server, and RADIUS",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000023-UEM-000012",
+          "cat": "II",
+          "text": "The UEM server must provide automated mechanisms for supporting account management functions."
+        },
+        {
+          "id": "SRG-APP-000191-UEM-000117",
+          "cat": "II",
+          "text": "The UEM server must be configured to provide a trusted communication channel between itself and authorized IT entities using [selection: -IPsec, -SSH, -mutually authenticated TLS, -mutually authenticated DTLS, -HTTPS]."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "svc-201a",
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "mail-202",
+        "ems-204",
+        "dc-204",
+        "ds-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.8",
+      "num": "2.8",
+      "title": "Multifactor logon: SAML single sign-on with the FortiGate as identity provider",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000149-UEM-000083",
+          "cat": "II",
+          "text": "The UEM server must be configured to use a DoW Central Directory Service to provide multifactor authentication for network access to privileged and nonprivileged accounts."
+        },
+        {
+          "id": "SRG-APP-000154-UEM-000088",
+          "cat": "II",
+          "text": "The UEM server must be configured to use DoW PKI for multifactor authentication. This requirement is included in SRG-APP-000149."
+        },
+        {
+          "id": "SRG-APP-000177-UEM-000108",
+          "cat": "II",
+          "text": "The UEM server must map the authenticated identity to the individual user or group account for PKI-based authentication."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204",
+        "dc-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.9",
+      "num": "2.9",
+      "title": "Trusted connections: Fabric devices and the endpoint control channel",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000580-UEM-000398",
+          "cat": "II",
+          "text": "The UEM server must authenticate endpoint devices (servers) before establishing a local, remote, and/or network connection using bidirectional authentication that is cryptographically based."
+        },
+        {
+          "id": "SRG-APP-000395-UEM-000266",
+          "cat": "I",
+          "text": "Before establishing a connection to any endpoint device being managed, the UEM server must establish a trusted path between the server and endpoint that provides assured identification of the end point using a bidirectional authentication mechanism configured with a FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to authenticate with the device."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-2.10",
+      "num": "2.10",
+      "title": "EMS logs: level, retention, and who may read them",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000089-UEM-000049",
+          "cat": "II",
+          "text": "The UEM server must provide audit record generation capability for DoW-defined auditable events within all application components."
+        },
+        {
+          "id": "SRG-APP-000120-UEM-000070",
+          "cat": "II",
+          "text": "The UEM server must protect audit information from unauthorized deletion."
+        },
+        {
+          "id": "SRG-APP-000516-UEM-000392",
+          "cat": "II",
+          "text": "The UEM server must be configured to allow authorized administrators to read all audit data from audit records on the server."
+        },
+        {
+          "id": "SRG-APP-000089-UEM-000050",
+          "cat": "II",
+          "text": "The UEM server must be configured to provide audit records in a manner suitable for the authorized administrators to interpret the information."
+        },
+        {
+          "id": "SRG-APP-000118-UEM-000068",
+          "cat": "II",
+          "text": "The UEM server must protect audit information from any type of unauthorized read access."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.11",
+      "num": "2.11",
+      "title": "Alerts by email: EMS alerts and endpoint alerts",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000474-UEM-000349",
+          "cat": "II",
+          "text": "The UEM server must alert the system administrator (SA) when anomalies in the operation of security functions are discovered."
+        },
+        {
+          "id": "SRG-APP-000108-UEM-000062",
+          "cat": "II",
+          "text": "The UEM SRG must alert the information system security officer (ISSO) and system administrator (SA) (at a minimum) in the event of an audit processing failure."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "mail-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.12",
+      "num": "2.12",
+      "title": "Off-loading logs and backing up the database",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000125-UEM-000074",
+          "cat": "II",
+          "text": "The UEM server must back up audit records at least every seven days onto a log management server."
+        },
+        {
+          "id": "SRG-APP-000358-UEM-000228",
+          "cat": "II",
+          "text": "The UEM server must be configured to transfer UEM server logs to another server for storage, analysis, and reporting. Note: UEM server logs include logs of UEM events and logs transferred to the UEM server by UEM agents of managed devices."
+        },
+        {
+          "id": "SRG-APP-000515-UEM-000390",
+          "cat": "II",
+          "text": "The UEM server must, at a minimum, off-load audit logs of interconnected systems in real time and off-load standalone systems weekly."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "svc-201b",
+        "admin-201"
+      ],
+      "other": [
+        "faz-202",
+        "ems-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-2.13",
+      "num": "2.13",
+      "title": "Time: the host clock and its time sources",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000116-UEM-000067",
+          "cat": "II",
+          "text": "The UEM server must use host operating system clocks to generate time stamps for audit records."
+        },
+        {
+          "id": "SRG-APP-000374-UEM-000244",
+          "cat": "II",
+          "text": "The UEM server must be configured to record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT)."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "svc-201a",
+        "svc-201b",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-2.14",
+      "num": "2.14",
+      "title": "Endpoint status, software inventory, and security posture tags",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000472-UEM-000347",
+          "cat": "II",
+          "text": "The UEM server must be configured with the periodicity of the following commands to the agent of six hours or less: - query connectivity status; - query the current version of the managed device firmware/software; - query the current version of installed mobile applications; - read audit logs kept by the managed device."
+        },
+        {
+          "id": "SRG-APP-000378-UEM-000249",
+          "cat": "II",
+          "text": "The UEM server must be configured to only allow enrolled devices that are compliant with UEM policies and assigned to a user in the application access group to download applications."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.15",
+      "num": "2.15",
+      "title": "FortiClient installers: who may deploy them, and code signing",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000378-UEM-000248",
+          "cat": "II",
+          "text": "The UEM server must prohibit user installation of software by an administrator without the appropriate assigned permission for software installation."
+        },
+        {
+          "id": "SRG-APP-000427-UEM-000299",
+          "cat": "II",
+          "text": "The UEM server must be configured to use X.509v3 certificates for code signing for system software updates."
+        },
+        {
+          "id": "SRG-APP-000427-UEM-000300",
+          "cat": "II",
+          "text": "The UEM server must be configured to use X.509v3 certificates for code signing for integrity verification."
+        },
+        {
+          "id": "SRG-APP-000131-UEM-000076",
+          "cat": "II",
+          "text": "The UEM server must prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using a certificate that is recognized and approved by the organization."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204",
+        "fct-204w"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-2.16",
+      "num": "2.16",
+      "title": "Nonessential capabilities: Feature Select and the services that are on by default",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000141-UEM-000079",
+          "cat": "II",
+          "text": "The UEM server must be configured to disable nonessential capabilities."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-2.17",
+      "num": "2.17",
+      "title": "Failure: diagnostic logs and the state of the HA cluster",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000226-UEM-000137",
+          "cat": "II",
+          "text": "In the event of a system failure, the UEM server must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes."
+        },
+        {
+          "id": "SRG-APP-000225-UEM-000136",
+          "cat": "II",
+          "text": "The UEM server must fail to a secure state if system initialization fails, shutdown fails, or aborts fail."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204",
+        "ems-204b"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.18",
+      "num": "2.18",
+      "title": "Gaps: local administrator password rules",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000164-UEM-000094",
+          "cat": "II",
+          "text": "The UEM server must enforce a minimum 15-character password length."
+        },
+        {
+          "id": "SRG-APP-000166-UEM-000096",
+          "cat": "II",
+          "text": "The UEM server must enforce password complexity by requiring that at least one uppercase character be used."
+        },
+        {
+          "id": "SRG-APP-000165-UEM-000095",
+          "cat": "II",
+          "text": "The UEM server must prohibit password reuse for a minimum of five generations."
+        },
+        {
+          "id": "SRG-APP-000170-UEM-000100",
+          "cat": "II",
+          "text": "UEM server must require the change of at least 50 percent of the previous password's characters."
+        },
+        {
+          "id": "SRG-APP-000171-UEM-000101",
+          "cat": "II",
+          "text": "For UEM server using password authentication, the application must store only cryptographic representations of passwords."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204",
+        "dc-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.19",
+      "num": "2.19",
+      "title": "Gaps: signed policies",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000427-UEM-000500",
+          "cat": "I",
+          "text": "The UEM server must provide digitally signed policies and policy updates to the UEM agent."
+        },
+        {
+          "id": "SRG-APP-000427-UEM-000501",
+          "cat": "I",
+          "text": "The UEM server must sign policies and policy updates using a private key associated with [selection: an X509 certificate, a public key provisioned to the agent trusted by the agent] for policy verification."
+        },
+        {
+          "id": "SRG-APP-000427-UEM-000502",
+          "cat": "I",
+          "text": "The UEM server, for each unique policy managed, must validate the policy is appropriate for an agent using [selection: a private key associated with an X509 certificate representing the agent, a token issued by the agent] associated with a policy signing key uniquely associated with the policy."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.20",
+      "num": "2.20",
+      "title": "Gaps: audit records of account events, privileged functions, and logons",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000026-UEM-000015",
+          "cat": "II",
+          "text": "The UEM server must automatically audit account creation."
+        },
+        {
+          "id": "SRG-APP-000027-UEM-000016",
+          "cat": "II",
+          "text": "The UEM server must automatically audit account modification."
+        },
+        {
+          "id": "SRG-APP-000291-UEM-000165",
+          "cat": "II",
+          "text": "The UEM server must notify system administrators (SAs) and the information system security officer (ISSO) when accounts are created."
+        },
+        {
+          "id": "SRG-APP-000343-UEM-000216",
+          "cat": "II",
+          "text": "The UEM server must audit the execution of privileged functions."
+        },
+        {
+          "id": "SRG-APP-000503-UEM-000378",
+          "cat": "II",
+          "text": "The UEM server must generate audit records when successful/unsuccessful logon attempts occur."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "faz-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-2.21",
+      "num": "2.21",
+      "title": "Gaps: a lockout held until released, and the signature check of EMS updates",
+      "file": "02-unified-endpoint-management-server-srg-requirement-labs.md",
+      "doc": "ems-02-server-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000479-UEM-000354",
+          "cat": "II",
+          "text": "The UEM server must be configured to verify software updates to the server using a digital signature mechanism prior to installing those updates."
+        },
+        {
+          "id": "SRG-APP-000345-UEM-000218",
+          "cat": "II",
+          "text": "The UEM server must automatically lock the account until the locked account is released by an administrator when three unsuccessful login attempts in 15 minutes are exceeded."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204",
+        "dc-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-3.1",
+      "num": "3.1",
+      "title": "Enrollment: the connection key, the disconnect lock, and the keep-alive",
+      "file": "03-unified-endpoint-management-agent-srg-requirement-labs.md",
+      "doc": "ems-03-agent-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000516-UEM-100010",
+          "cat": "II",
+          "text": "The UEM Agent must perform the following functions: -enroll in management -configure whether users can unenroll from management -configure periodicity of reachability events."
+        },
+        {
+          "id": "SRG-APP-000516-UEM-100011",
+          "cat": "II",
+          "text": "The UEM Agent must be configured to perform one of the following actions upon an attempt to unenroll the mobile device from management: -prevent the unenrollment from occurring -wipe the device to factory default settings -wipe the work profile with all associated applications and data."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "ems-204",
+        "fct-204w",
+        "fct-204u"
+      ],
+      "nets": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "ems-3.2",
+      "num": "3.2",
+      "title": "Trust: the EMS certificate, CA certificates, and key storage",
+      "file": "03-unified-endpoint-management-agent-srg-requirement-labs.md",
+      "doc": "ems-03-agent-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000175-UEM-100008",
+          "cat": "II",
+          "text": "The UEM Agent must not install policies if the policy-signing certificate is deemed invalid."
+        },
+        {
+          "id": "SRG-APP-000516-UEM-100006",
+          "cat": "II",
+          "text": "The UEM Agent must record the reference identifier of the UEM Server during the enrollment process."
+        },
+        {
+          "id": "SRG-APP-000427-UEM-100009",
+          "cat": "II",
+          "text": "The UEM Agent must perform the following functions: Import the certificates to be used for authentication of UEM Agent communications."
+        },
+        {
+          "id": "SRG-APP-000176-UEM-100001",
+          "cat": "II",
+          "text": "The UEM Agent must use managed endpoint device key storage for all persistent secret and private keys."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-3.3",
+      "num": "3.3",
+      "title": "Agent audit records: local logs, log upload, and alerts",
+      "file": "03-unified-endpoint-management-agent-srg-requirement-labs.md",
+      "doc": "ems-03-agent-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000089-UEM-100002",
+          "cat": "II",
+          "text": "The UEM Agent must provide an alert via the trusted channel to the UEM Server in the event of any of the following audit events: -successful application of policies to a mobile device -receiving or generating periodic reachability events -change in enrollment state -failure to install an application from the UEM Server -failure to update an application from the UEM Server."
+        },
+        {
+          "id": "SRG-APP-000089-UEM-100004",
+          "cat": "II",
+          "text": "The UEM Agent must generate a UEM Agent audit record of the following auditable events:-startup and shutdown of the UEM Agent-UEM policy updated-any modification commanded by the UEM Server."
+        },
+        {
+          "id": "SRG-APP-000097-UEM-100005",
+          "cat": "II",
+          "text": "The UEM Agent must record within each UEM Agent audit record the following information: -date and time of the event -type of event -subject identity -(if relevant) the outcome (success or failure) of the event."
+        },
+        {
+          "id": "SRG-APP-000089-UEM-100012",
+          "cat": "II",
+          "text": "The UEM Agent must be configured to enable the following function: read audit logs of the managed endpoint device."
+        },
+        {
+          "id": "SRG-APP-000358-UEM-100013",
+          "cat": "II",
+          "text": "The UEM Agent must be configured to enable the following function: transfer managed endpoint device audit logs read by the UEM Agent to an UEM server or third-party audit management server."
+        },
+        {
+          "id": "SRG-APP-000358-UEM-100003",
+          "cat": "II",
+          "text": "The UEM Agent must queue alerts if the trusted channel is not available."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "svc-201a",
+        "admin-201"
+      ],
+      "other": [
+        "faz-202",
+        "ems-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-3.4",
+      "num": "3.4",
+      "title": "Gaps: signed policies and FIPS-validated cryptography on the agent",
+      "file": "03-unified-endpoint-management-agent-srg-requirement-labs.md",
+      "doc": "ems-03-agent-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-APP-000427-UEM-100007",
+          "cat": "II",
+          "text": "The UEM Agent must only accept policies and policy updates that are digitally signed by a certificate that has been authorized for policy updates by the UEM Server."
+        },
+        {
+          "id": "SRG-APP-000555-UEM-100014",
+          "cat": "I",
+          "text": "All UEM Agent cryptography supporting DoW functionality must be FIPS 140-3 validated."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-4.1",
+      "num": "4.1",
+      "title": "The provisioned IPsec tunnel",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000371-VPN-001650",
+          "cat": "I",
+          "text": "The VPN Gateway and Client must be configured to protect the confidentiality and integrity of transmitted information."
+        },
+        {
+          "id": "SRG-NET-000510-VPN-002170",
+          "cat": "II",
+          "text": "The VPN Gateway must use a FIPS-validated cryptographic module to implement encryption services for unclassified information requiring confidentiality."
+        },
+        {
+          "id": "SRG-NET-000138-VPN-000490",
+          "cat": "II",
+          "text": "The VPN Gateway must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users)."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204",
+        "dc-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-4.2",
+      "num": "4.2",
+      "title": "IKE phase 1: IKEv2, Diffie-Hellman group, proposal, and key life",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000512-VPN-002220",
+          "cat": "I",
+          "text": "The IPsec VPN Gateway must use Internet Key Exchange (IKE) for IPsec VPN Security Associations (SAs)."
+        },
+        {
+          "id": "SRG-NET-000132-VPN-000460",
+          "cat": "II",
+          "text": "The IPsec VPN Gateway must use IKEv2 for IPsec VPN security associations."
+        },
+        {
+          "id": "SRG-NET-000074-VPN-000250",
+          "cat": "I",
+          "text": "The IPSec VPN must be configured to use a Diffie-Hellman (DH) Group of 16 or greater for Internet Key Exchange (IKE) Phase 1."
+        },
+        {
+          "id": "SRG-NET-000317-VPN-001090",
+          "cat": "I",
+          "text": "The IPsec VPN Gateway must use AES encryption for the Internet Key Exchange (IKE) proposal to protect confidentiality of remote access sessions."
+        },
+        {
+          "id": "SRG-NET-000230-VPN-000780",
+          "cat": "I",
+          "text": "The IPSec VPN must be configured to use FIPS-validated SHA-2 at 384 bits or higher for Internet Key Exchange (IKE)."
+        },
+        {
+          "id": "SRG-NET-000337-VPN-001300",
+          "cat": "II",
+          "text": "The VPN Gateway must renegotiate the IKE security association (SA) after eight hours or less."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-4.3",
+      "num": "4.3",
+      "title": "IPsec phase 2: proposal, PFS, replay detection, and key life",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000525-VPN-002330",
+          "cat": "I",
+          "text": "The IPsec VPN must use AES256 or greater encryption for the IPsec proposal to protect the confidentiality of remote access sessions."
+        },
+        {
+          "id": "SRG-NET-000063-VPN-000220",
+          "cat": "II",
+          "text": "The VPN Gateway must be configured to use IPsec with SHA-2 at 384 bits or greater for hashing to protect the integrity of remote access sessions."
+        },
+        {
+          "id": "SRG-NET-000371-VPN-001640",
+          "cat": "I",
+          "text": "The IPsec VPN Gateway must specify Perfect Forward Secrecy (PFS) during Internet Key Exchange (IKE) negotiation."
+        },
+        {
+          "id": "SRG-NET-000147-VPN-000530",
+          "cat": "II",
+          "text": "The IPsec VPN Gateway must use anti-replay mechanisms for security associations."
+        },
+        {
+          "id": "SRG-NET-000337-VPN-001290",
+          "cat": "II",
+          "text": "The VPN Gateway must renegotiate the IPsec security association (SA) after eight hours or less."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-4.4",
+      "num": "4.4",
+      "title": "Validation of the gateway certificate",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000580-VPN-002410",
+          "cat": "II",
+          "text": "The VPN Gateway must validate certificates used for Transport Layer Security (TLS) functions by performing RFC 5280-compliant certification path validation."
+        },
+        {
+          "id": "SRG-NET-000164-VPN-000560",
+          "cat": "II",
+          "text": "The VPN Gateway, when utilizing PKI-based authentication, must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor."
+        },
+        {
+          "id": "SRG-NET-000355-VPN-002433",
+          "cat": "II",
+          "text": "The VPN Gateway providing authentication intermediary services must only accept end entity certificates (user or machine) issued by DOD PKI or DOD-approved PKI Certification Authorities (CAs) for the establishment of VPN sessions."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-4.5",
+      "num": "4.5",
+      "title": "The notice and consent banner before the tunnel",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000041-VPN-000110",
+          "cat": "II",
+          "text": "The Remote Access VPN Gateway and/or client must display the Standard Mandatory DOD Notice and Consent Banner before granting remote access to the network."
+        },
+        {
+          "id": "SRG-NET-000042-VPN-000120",
+          "cat": "II",
+          "text": "The Remote Access VPN Gateway and/or client must enforce a policy to retain the Standard Mandatory DOD Notice and Consent Banner on the screen until users acknowledge the usage conditions and take explicit actions to log on for further access."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-4.6",
+      "num": "4.6",
+      "title": "User authentication: certificates, SAML, and a separate authentication server",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000341-VPN-001350",
+          "cat": "II",
+          "text": "The VPN Gateway must accept the Common Access Card (CAC) credential."
+        },
+        {
+          "id": "SRG-NET-000342-VPN-001360",
+          "cat": "II",
+          "text": "The VPN Gateway must electronically verify the Common Access Card (CAC) credential."
+        },
+        {
+          "id": "SRG-NET-000140-VPN-000500",
+          "cat": "I",
+          "text": "The VPN Gateway must use multifactor authentication (e.g., DoD PKI) for network access to non-privileged accounts."
+        },
+        {
+          "id": "SRG-NET-000145-VPN-000510",
+          "cat": "II",
+          "text": "The VPN Client must implement multifactor authentication for network access to nonprivileged accounts such that one of the factors is provided by a device separate from the system gaining access."
+        },
+        {
+          "id": "SRG-NET-000166-VPN-000590",
+          "cat": "II",
+          "text": "The VPN Gateway must map the authenticated identity to the user account for PKI-based authentication."
+        },
+        {
+          "id": "SRG-NET-000166-VPN-000580",
+          "cat": "II",
+          "text": "The Remote Access VPN Gateway must use a separate authentication server (e.g., LDAP, RADIUS, TACACS+) to perform user authentication."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "ca-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204",
+        "dc-204",
+        "ds-204",
+        "fct-204w"
+      ],
+      "nets": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "ems-4.7",
+      "num": "4.7",
+      "title": "Traffic flow: personal VPNs, split tunnel, always on, and network lockdown",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000132-VPN-000450",
+          "cat": "II",
+          "text": "The VPN Gateway must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments."
+        },
+        {
+          "id": "SRG-NET-000019-VPN-000040",
+          "cat": "II",
+          "text": "The VPN Gateway must ensure inbound and outbound traffic is configured with a security policy in compliance with information flow control policies."
+        },
+        {
+          "id": "SRG-NET-000369-VPN-001620",
+          "cat": "II",
+          "text": "The VPN Gateway must disable split-tunneling for remote clients VPNs."
+        },
+        {
+          "id": "SRG-NET-000230-VPN-002436",
+          "cat": "II",
+          "text": "The VPN Gateway must use Always On VPN connections for remote computing."
+        },
+        {
+          "id": "SRG-NET-000019-VPN-002435",
+          "cat": "II",
+          "text": "The TLS VPN must be configured to limit authenticated client sessions to initial session source IP."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204",
+        "fct-204w"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-4.8",
+      "num": "4.8",
+      "title": "Ending a session: logoff, and disconnecting an endpoint from EMS",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000314-VPN-001060",
+          "cat": "II",
+          "text": "The VPN Gateway administrator accounts or security policy must be configured to allow the system administrator to immediately disconnect or disable remote access to devices and/or users when needed."
+        },
+        {
+          "id": "SRG-NET-000518-VPN-002280",
+          "cat": "II",
+          "text": "The VPN Client logout function must be configured to terminate the session on/with the VPN Gateway."
+        },
+        {
+          "id": "SRG-NET-000213-VPN-000720",
+          "cat": "III",
+          "text": "The VPN Gateway must terminate all network connections associated with a communications session at the end of the session."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204",
+        "fct-204w"
+      ],
+      "nets": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "ems-4.9",
+      "num": "4.9",
+      "title": "Device authentication: ZTNA certificates, the EMS serial number, and posture tags",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000343-VPN-001370",
+          "cat": "II",
+          "text": "The VPN Gateway must authenticate all network-connected endpoint devices before establishing a connection."
+        },
+        {
+          "id": "SRG-NET-000148-VPN-000540",
+          "cat": "II",
+          "text": "The VPN Gateway must uniquely identify all network-connected endpoint devices before establishing a connection."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ems-4.10",
+      "num": "4.10",
+      "title": "Off-loading the VPN client's logs",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000334-VPN-001260",
+          "cat": "II",
+          "text": "The VPN Gateway must off-load audit records onto a different system or media than the system being audited."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "svc-201a",
+        "admin-201"
+      ],
+      "other": [
+        "faz-202",
+        "fgt-202",
+        "ems-204"
+      ],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ems-4.11",
+      "num": "4.11",
+      "title": "Gaps: the TLS version of SSL VPN, and the logout message",
+      "file": "04-virtual-private-network-srg-requirement-labs.md",
+      "doc": "ems-04-vpn-labs.md",
+      "set": "forticlient-ems",
+      "shared": false,
+      "features": [],
+      "srg": [
+        {
+          "id": "SRG-NET-000062-VPN-000200",
+          "cat": "I",
+          "text": "The TLS VPN Gateway must use TLS 1.2, at a minimum, to protect the confidentiality of sensitive data during transmission for remote access connections."
+        },
+        {
+          "id": "SRG-NET-000519-VPN-002290",
+          "cat": "II",
+          "text": "The VPN Client must display an explicit logout message to users indicating the reliable termination of authenticated communications sessions."
+        },
+        {
+          "id": "SRG-NET-000530-VPN-002340",
+          "cat": "II",
+          "text": "The TLS VPN Gateway that supports Government-only services must prohibit client negotiation to TLS 1.1, TLS 1.0, SSL 2.0, or SSL 3.0."
+        }
+      ],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [
+        "fgt-202",
+        "ems-204"
       ],
       "nets": [
         2,

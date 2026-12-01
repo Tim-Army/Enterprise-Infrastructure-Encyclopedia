@@ -36,6 +36,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 01](01-forticlient-and-ems-feature-version-and-srg-map.md), FortiClient and EMS feature, version, and SRG map | 2026-10-09 | One agent, as Chapter 27 of Volume CLXXII, from the four FortiClient & FortiClient EMS New Features Guides, the release notes of both products, and the 7.0.0 and 8.0.0 EMS and FortiClient documents; the 8.0.0 panes, XML settings, and commands were machine-checked | FortiClient and EMS prerequisites table and column (2026-10-18) |
 | [Chapters 02](02-unified-endpoint-management-server-srg-requirement-labs.md), [03](03-unified-endpoint-management-agent-srg-requirement-labs.md), and [04](04-virtual-private-network-srg-requirement-labs.md), requirement labs | 2026-12-01 | The `/srg-labs-for` workflow: the requirements grouped into 36 labs, the chapters scaffolded by its script, and each lab written from the panes, XML settings, and commands of Chapter 01 | None. No lab has been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab infrastructure | 2026-12-01 | Scaffolded by the same script, then written from the prerequisites of Chapter 01 and the Chapter 999 of Volumes CCI and CCII | None. No host has been built |
+| The lab set of the Lab Selector | 2026-12-01 | One entry in `lab-catalog.json` of Volume CMI, read with the lab chapters by `scripts/python/sync_lab_selector.py` | Run the sync after a lab chapter changes |
 | The Lab column of Chapter 01 | 2026-12-01 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
 | CSV files | With the chapter | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCIV | 2026-12-01 | Chapter and `data/` files moved with `git mv` by the `/stig-volume-for` workflow; cross-references rewritten; pointer page left at Chapter 27 of Volume CLXXII | None |
@@ -176,6 +177,13 @@ failure of logging (Lab 2.11). The lab has no CAC, no FortiToken, no Entra
 ID tenant, no Elasticsearch cluster, and no MDM. The trial license of EMS
 covers three endpoints at a time. No lab has been run, and no host of
 Chapter 999 has been built.
+
+On the same day the owner asked for the labs in the Lab Selector of Volume
+CMI. The lab set `forticlient-ems` has the prefix `ems`, so its labs are
+`ems-2.1` to `ems-4.11` on the page. The page reads a host of a lab set from
+the **Address plan** table only if the row has an address, so each endpoint
+got a reserved address on the Users-MAB segment in place of the words
+*DHCP, Users-MAB*: `10.200.0.115` to `10.200.0.122`.
 
 ### The CSV files
 

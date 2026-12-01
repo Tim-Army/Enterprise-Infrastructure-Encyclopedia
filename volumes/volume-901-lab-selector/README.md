@@ -27,7 +27,7 @@ The labs come in **kinds** and **lab sets**:
 
 | Kind of labs | Lab sets today |
 | --- | --- |
-| SRG labs | FortiSwitch (Volume CCI), FortiAnalyzer (Volume CCII), and FortiManager (Volume CCIII) |
+| SRG labs | FortiSwitch (Volume CCI), FortiAnalyzer (Volume CCII), FortiManager (Volume CCIII), and FortiClient and EMS (Volume CCIV) |
 | Certification labs | None yet |
 | Learning labs | None yet |
 
@@ -38,12 +38,13 @@ A link can open the page with a lab set already ticked:
 | FortiSwitch | [Lab Selector with the FortiSwitch labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortiswitch) |
 | FortiAnalyzer | [Lab Selector with the FortiAnalyzer labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortianalyzer) |
 | FortiManager | [Lab Selector with the FortiManager labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) |
+| FortiClient and EMS | [Lab Selector with the FortiClient and EMS labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems) |
 
 Every lab set runs on the **shared lab** of Volume CCI's Chapter 999: a
 gateway, VLANs, and service hosts, which the scripts of this volume build. The
-lab network is `10.200.0.0/16`. The FortiAnalyzer and FortiManager lab sets
-add hosts that no script builds, such as the FortiAnalyzer-VM itself, and the
-page lists them with their addresses.
+lab network is `10.200.0.0/16`. The FortiAnalyzer, FortiManager, and
+FortiClient and EMS lab sets add hosts that no script builds, such as the
+FortiAnalyzer-VM itself, and the page lists them with their addresses.
 
 The volume has three chapters:
 
@@ -72,7 +73,7 @@ The folder has a `README.md` of its own, which is in the zip.
 
 ## Chapters
 
-1. [The Lab Selector](chapters/01-the-lab-selector.md) — the page that plans a lab build: the three kinds of labs, the FortiSwitch, FortiAnalyzer, and FortiManager lab sets, the shared lab and the hosts that no script builds, the links that tick lab sets, every option of the page, the zip for Claude, and the progress of the labs, with a lab that plans a build.
+1. [The Lab Selector](chapters/01-the-lab-selector.md) — the page that plans a lab build: the three kinds of labs, the FortiSwitch, FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets, the shared lab and the hosts that no script builds, the links that tick lab sets, every option of the page, the zip for Claude, and the progress of the labs, with a lab that plans a build.
 2. [Lab Data and How to Add a Lab Set](chapters/02-lab-data-and-how-to-add-a-lab-set.md) — the catalog, the manifest, and the other data files, what the sync script reads from a lab chapter and from a Chapter 999, lab ids and prefixes, what is published where, and the steps to add a lab set or a kind of labs.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — where the page and the scripts came from, the move from Volume CCI on 2026-11-20, the choices behind the lab sets, what was tested, and what was not.
 
@@ -87,8 +88,9 @@ The folder has a `README.md` of its own, which is in the zip.
   for the shared lab (Chapter 999), the FortiSwitch requirement labs, and
   the chapters that explain each platform (Chapters 09 to 14).
 - [Volume CCII — FortiAnalyzer STIG and SRG Mapping](../volume-202-fortianalyzer-stig-and-srg-mapping/README.md)
-  and [Volume CCIII — FortiManager STIG and SRG Mapping](../volume-203-fortimanager-stig-and-srg-mapping/README.md)
-  for the labs and the hosts of the other two lab sets.
+  [Volume CCIII — FortiManager STIG and SRG Mapping](../volume-203-fortimanager-stig-and-srg-mapping/README.md),
+  and [Volume CCIV — FortiClient and EMS STIG and SRG Mapping](../volume-204-forticlient-and-ems-stig-and-srg-mapping/README.md)
+  for the labs and the hosts of the other three lab sets.
 - [Volume CM — Tim's Lab Gear](../volume-900-tims-lab-gear/README.md) for the
   hardware that the scripts were tested on.
 
@@ -110,8 +112,8 @@ in one Chromium browser. The build scripts target VMware ESXi 7, 8, and 9,
 vCenter 7, 8, and 9, Dell VxRail, VMware Workstation Pro, Proxmox VE 8.1 and
 later, KVM with virt-install 4.0 and later, and WSL 2, as
 [Volume CCI](../volume-201-fortiswitch-stig-and-srg-mapping/README.md) records.
-The lab sets are written for FortiSwitchOS 7.6, FortiAnalyzer 7.6, and
-FortiManager 7.6. Other software versions follow
+The lab sets are written for FortiSwitchOS 7.6, FortiAnalyzer 7.6,
+FortiManager 7.6, and FortiClient and EMS 8.0. Other software versions follow
 [SOFTWARE_VERSIONS.md](../../SOFTWARE_VERSIONS.md).
 
 ## Building and validating this volume

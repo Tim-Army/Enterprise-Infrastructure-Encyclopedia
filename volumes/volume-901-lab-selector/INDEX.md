@@ -16,6 +16,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Claude, walking the labs with the zip (`CLAUDE.md`, `PROGRESS.md`)** — [Chapter 01](chapters/01-the-lab-selector.md)
 - **External firewall text and the values it asks for (section 11, `<FW_LAB_INTERFACE>`)** — [Chapter 01](chapters/01-the-lab-selector.md), [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **FortiAnalyzer lab set (`faz-202`, `fgt-202`, `mail-202`)** — [Chapter 01](chapters/01-the-lab-selector.md), [Volume CCII Chapter 999](../volume-202-fortianalyzer-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md)
+- **FortiClient and EMS lab set (`ems-204`)** — [Chapter 01](chapters/01-the-lab-selector.md), [Volume CCIV Chapter 999](../volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md)
 - **FortiManager lab set (`fmg-203`)** — [Chapter 01](chapters/01-the-lab-selector.md), [Volume CCIII Chapter 999](../volume-203-fortimanager-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md)
 - **FortiSwitch lab set (two switches under test)** — [Chapter 01](chapters/01-the-lab-selector.md), [Volume CCI Chapter 999](../volume-201-fortiswitch-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md)
 - **Gateway device text and its two ports (section 10, `<GW_TRUNK_PORT>`)** — [Chapter 01](chapters/01-the-lab-selector.md), [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
