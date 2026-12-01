@@ -34,6 +34,7 @@ The volume was not written from nothing. Its page and its scripts were built ins
 | The Windows user name | 2026-11-27 | Section 3 asks for the user that runs the script, and the commands write `C:\Users\<name>` in place of `~` | — |
 | Disks of at least 10 GB | 2026-11-27 | The smallest disk of every machine is the 10 GiB of the Ubuntu cloud image | — |
 | No floppy drive | 2026-11-27 | The VMware scripts remove the floppy drive that the Ubuntu image brings | — |
+| Top links | 2026-12-01 | A **Back** button and a link to the encyclopedia on GitHub at the top of the Lab Selector and the other interactive pages | — |
 | [Chapter 01](01-the-lab-selector.md) | 2026-11-20 | The description of the page moved from Volume CCI's Chapter 09, and the parts about the lab sets were written new | Updated whenever the page changes |
 | [Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md) | 2026-11-20 | Written from the catalog and the sync script | Updated whenever the data changes |
 | 90, this chapter | 2026-11-20 | Written from the work of that day and from Volume CCI's Chapter 90 | Updated whenever the volume changes |
@@ -179,6 +180,10 @@ The owner's first build on Workstation, a lab named 202, built all 12 machines. 
 ### No floppy drive, 2026-11-27
 
 The owner asked that the machines have no floppy device. The OVF of the Ubuntu cloud image describes a floppy drive (`Floppy 1`), and the imports keep it. The Workstation script now drops the `floppy0.` lines of each clone's `.vmx` and writes `floppy0.present = "FALSE"`, and the ESXi and vCenter scripts remove the drive with `Remove-FloppyDrive`, which also covers the floppy that `New-VM` gives a machine that installs from an ISO. Proxmox VE, KVM, and WSL add no floppy. The Workstation edit was tried on a sample `.vmx` with the script's own `Edit-Vmx`. The ESXi and vCenter lines were checked only for syntax, because no vSphere host was at hand. Machines built before the change keep their floppy drive.
+
+### Top links, 2026-12-01
+
+The owner asked for a link to the GitHub page of the encyclopedia and a back button at the top of every interactive page. The Lab Selector and the four pages of `publishing/interactive` (the Cisco U. catalog, the two FortiGate quizzes, and the FortiSwitch SRG crosswalk) now start with a strip of two controls. **Back** returns to the page that opened the one you are on when that page is on the same site, and otherwise goes to the home page of the published encyclopedia. **Encyclopedia on GitHub** opens the repository in a new tab. The strip takes its colors from the page, so it follows the light and dark themes, and it is left out when the page is printed. The self-test of the Lab Selector still passes, and each page was looked at in a Chromium browser.
 
 ### What was tested, and what was not
 
