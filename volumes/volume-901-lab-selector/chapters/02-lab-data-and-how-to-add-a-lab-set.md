@@ -23,6 +23,7 @@ The Lab Selector, its data, and the build scripts are in the `lab-scripts` folde
 | `common/fortiswitch-features.json` | Which FortiSwitch model series support the features that the FortiSwitch labs use |
 | `common/make-seed.py`, `common/resolve-image.py` | The seed tool and the image resolver of the build scripts |
 | `common/make-ckl.py` | Writes checklists for DISA STIG Viewer from the results file of the page, the benchmark files of DISA, and the lab chapters |
+| `common/make-xccdf.py` | Writes a benchmark (an XCCDF file) for each lab chapter with requirement rows. A rule is one requirement, with the parts of its lab as the check text and the fix text. It reads the parts by their names in bold: *Goal*, *Uses*, *Configure*, *Positive test*, *Negative test*, and *Evidence* |
 | `esxi/`, `vcenter/`, `workstation/`, `proxmox/`, `kvm/`, `wsl/` | One build script for each platform |
 | `scripts/python/sync_lab_selector.py` | Copies the data files and the lab data into the page, and checks the numbers that the documents state |
 | `scripts/python/check_lab_scripts.py` | Checks that the build scripts parse, that the seed tool writes a seed for every machine, and that the checklist script passes its self-test and reads the requirement rows that the page holds |

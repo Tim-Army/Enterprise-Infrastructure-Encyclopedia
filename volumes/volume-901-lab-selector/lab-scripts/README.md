@@ -555,6 +555,37 @@ Read this before you use a checklist:
 - **DISA publishes no schema for `.cklb`.** The script follows a file that STIG Viewer 3 saved: the same keys in the same order, and the same values in the fields of a rule. It checks each `.ckl` file against the checklist schema 2.5 of STIG Viewer 2. No checklist had been opened in STIG Viewer when this was written, so open one before you rely on them.
 - **The zip of the Lab Selector does not hold this script.** It is in the published folder and in the zip of the scripts, with the catalog and the lab chapters that it needs.
 
+## Make benchmarks for the lab products
+
+DISA publishes no STIG for FortiSwitch, FortiAnalyzer, or FortiManager. So a checklist from an SRG shows the general check text and fix text of the SRG. `common/make-xccdf.py` writes a benchmark (an XCCDF file) for each lab chapter that has requirement rows, seven in all. A rule of such a benchmark is one requirement, with the steps of its lab in place of the general texts.
+
+```text
+python common/make-xccdf.py --disa <folder with the zips of DISA> --out benchmarks
+python common/make-ckl.py --results lab201-results.csv --disa benchmarks --lab-values LAB-VALUES.md --out checklists
+```
+
+The first command writes the benchmarks. The second one writes checklists from them, because `--disa` names their folder in place of the folder of DISA. A rule takes these things from its lab:
+
+| Part of the rule | Where it comes from |
+| --- | --- |
+| Identifier (STIG ID) | The SRG ID of the row, as in the SRG |
+| Title | The *Requirement* cell of the row |
+| Severity | The *CAT* cell of the row |
+| Discussion | The goal of the lab and the alignment in the crosswalk |
+| Check text | *Uses*, *Positive test*, *Negative test*, and *Evidence* of the lab, and what a pass means |
+| Fix text | *Configure* of the lab |
+| CCI numbers | The SRG rule of DISA, when `--disa` is given |
+
+`--disa` is optional. Without it the rules have no CCI numbers and no discussion from the SRG. `--release` and `--date` set the release number and the benchmark date. With `--walkthroughs`, the script reads the chapter copies of a Lab Selector zip, so the texts hold the addresses of that build.
+
+Read this before you use a benchmark:
+
+- **It is not a STIG.** These benchmarks are the work of this encyclopedia, and DISA has not reviewed them. The title and the description of each one say so. Do not present one as guidance of DISA.
+- **A rule holds the whole lab.** A lab tests several requirements, so the rules of one lab share their check text and their fix text.
+- **The identifiers are not DISA's.** A group is named `V-`, a product code, and the SRG ID, such as `V-FSW-NET-000148-L2S-000015`. No Vuln ID of DISA has that form.
+- **Not opened in STIG Viewer.** Each file is valid against the XCCDF 1.1.4 schema and has the layout of a benchmark of DISA, and the stylesheet that DISA ships with a STIG renders every rule of it. No benchmark had been opened in STIG Viewer when this was written.
+- **`make-xccdf.py` needs `make-ckl.py` beside it.** It uses its readers for the lab chapters and for the files of DISA.
+
 ## What is in `common/`
 
 - `lab201-vms.json` lists the twelve machines, their sizes, networks, and IPv4
@@ -566,6 +597,8 @@ Read this before you use a checklist:
 - `make-ckl.py` writes checklists for DISA STIG Viewer from the results file of
   the Lab Selector and the benchmark files of DISA. `lab-catalog.json` names the
   lab chapters that it reads.
+- `make-xccdf.py` writes benchmarks (XCCDF files) for the lab products from the
+  lab chapters. They are not STIGs.
 
 The published copy of this folder also has `diagrams/lab-topology.svg` and `lab-topology.png`, the Chapter 999 network diagram. The site build adds them, so they are not in the repository copy of this folder. The zip that the Lab Selector makes holds a picture of your own build in their place, which the page draws.
 

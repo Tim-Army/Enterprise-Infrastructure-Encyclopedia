@@ -18,6 +18,8 @@ a hypervisor:
 - when the folder has common/make-ckl.py, the checklist script passes its
   self-test, and it reads the same requirement rows from the lab chapters as the
   Lab Selector page holds.
+- when the folder has common/make-xccdf.py, the benchmark script passes its
+  self-test and writes a rule for every requirement row of the lab chapters.
 
 It prints one line for each group and exits with status 1 if anything failed,
 which validate.sh uses.
@@ -281,6 +283,37 @@ def check_checklists(folder, problems):
     return "%s and reads the %d requirement rows of the Lab Selector page from the lab chapters" % (part, len(held))
 
 
+def check_benchmarks(folder, problems):
+    """The benchmark script: its self-test, and a rule for every requirement row of the lab chapters."""
+    tool = os.path.join(folder, "common", "make-xccdf.py")
+    if not os.path.isfile(tool):
+        return None
+    result = subprocess.run([sys.executable, tool, "--selftest"], capture_output=True, text=True)
+    if result.returncode != 0:
+        problems.append("make-xccdf.py --selftest failed: %s" % (result.stderr.strip().splitlines() or ["no message"])[-1])
+        return None
+    count = re.search(r"\((\d+) checks\)", result.stdout)
+    with tempfile.TemporaryDirectory() as out:
+        result = subprocess.run([sys.executable, tool, "--out", out, "--date", "2026-01-01"], capture_output=True, text=True)
+        if result.returncode != 0:
+            problems.append("make-xccdf.py failed on the lab chapters: %s" % (result.stderr.strip().splitlines() or ["no message"])[-1])
+            return None
+        files = sorted(name for name in os.listdir(out) if name.endswith("-xccdf.xml"))
+        rules = 0
+        for name in files:
+            with open(os.path.join(out, name), encoding="utf-8") as fh:
+                rules += len(re.findall(r"<Rule ", fh.read()))
+    page = os.path.join(folder, "selector", "lab-selector.html")
+    if os.path.isfile(page):
+        with open(page, encoding="utf-8") as fh:
+            block = re.search(r'<script id="lab201-labs" type="application/json">\n(.*?)\n</script>', fh.read(), re.S)
+        held = sum(len(lab.get("srg", [])) for lab in json.loads(block.group(1))["labs"]) if block else 0
+        if held != rules:
+            problems.append("make-xccdf.py writes %d rules, and the Lab Selector page has %d requirement rows" % (rules, held))
+    return "make-xccdf.py passes its self-test%s and writes %d benchmarks with %d rules from the lab chapters" % (
+        " (%s checks)" % count.group(1) if count else "", len(files), rules)
+
+
 def main():
     folders = sorted(glob.glob(os.path.join(ROOT, "volumes", "*", "lab-scripts")))
     # A folder with no file in it is not a lab-scripts folder: git does not track an empty folder.
@@ -295,6 +328,9 @@ def main():
         checklists = check_checklists(folder, problems)
         if checklists:
             parts.append(checklists)
+        benchmarks = check_benchmarks(folder, problems)
+        if benchmarks:
+            parts.append(benchmarks)
         if problems:
             failed = True
             print("lab scripts: FAILED in %s" % rel(folder), file=sys.stderr)

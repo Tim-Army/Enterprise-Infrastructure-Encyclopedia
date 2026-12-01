@@ -208,6 +208,28 @@ def chapter_files(catalog_path, walkthroughs):
     return found, missing
 
 
+def lab_scope(entry, chapter):
+    """The start of the lab numbers of one lab chapter: 4. for Chapter 04 of the switch lab set, faz-3. for another set."""
+    number = re.match(r"\d+", chapter.get("file", ""))
+    return "%s%d." % (entry.get("prefix", "") + "-" if entry.get("prefix") else "", int(number.group(0)) if number else 0)
+
+
+def lab_benchmarks(catalog_path):
+    """The benchmarks that make-xccdf.py writes from the lab chapters: {identifier: the start of the lab numbers}.
+
+    Such a benchmark is for the labs of one chapter. The same SRG ID can be in the chapters of two lab sets, so
+    a checklist from it takes the results of its own labs only.
+    """
+    with io.open(catalog_path, "r", encoding="utf-8") as fh:
+        catalog = json.load(fh)
+    names = {}
+    for entry in catalog.get("sets", []):
+        for chapter in entry.get("chapters", []):
+            ident = re.sub(r"[^A-Za-z0-9]+", "_", "EIE %s %s" % (entry.get("name", ""), chapter.get("name", ""))).strip("_")
+            names[ident] = lab_scope(entry, chapter)
+    return names
+
+
 def read_requirements(chapters):
     """What the lab chapters say about each requirement of each lab: {(lab id, SRG ID): {...}}.
 
@@ -729,19 +751,28 @@ def find_devices(rows, lab_values, assets):
 
 # ------------------------------------------------------------------ the run
 
-def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMATS["cklb"]):
+def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMATS["cklb"], scopes=None):
     """Write one checklist for each device and benchmark that share a requirement, in each kind of file that is asked for.
+
+    scopes names the benchmarks of make-xccdf.py, each with the start of its lab numbers: such a benchmark takes
+    the results of its own labs only.
 
     Returns the lines of the summary about the files, the lines about what no checklist has, and the count of the files.
     """
-    by_rule = {}
-    for row in rows:
-        by_rule.setdefault(row["SRG ID"], []).append(row)
+    def rows_by_rule(scope):
+        by = {}
+        for row in rows:
+            if scope is None or row["Lab"].startswith(scope):
+                by.setdefault(row["SRG ID"], []).append(row)
+        return by
+
+    every = rows_by_rule(None)
     in_benchmark = set(rule["fields"]["Rule_Ver"] for bench in benchmarks for rule in bench["rules"])
     os.makedirs(out, exist_ok=True)
     files, notes, written = [], [], 0
     for device in devices:
         for bench in benchmarks:
+            by_rule = rows_by_rule(scopes[bench["id"]]) if scopes and bench["id"] in scopes else every
             entries = [rule_entry(rule["fields"]["Rule_Ver"], device, by_rule, known) for rule in bench["rules"]]
             tested = sum(1 for e in entries if e[3])
             if not tested:
@@ -988,7 +1019,7 @@ def main(argv):
         if not benchmarks:
             raise Problem("No benchmark under %s has a rule for a requirement of the results file. Give the SRG zips of DISA, or the folder that holds them" % ", ".join(args.disa))
         devices = find_devices(rows, args.lab_values, args.asset)
-        files, notes, written = write_checklists(rows, known, benchmarks, devices, args.out, args.marking, FORMATS[args.format])
+        files, notes, written = write_checklists(rows, known, benchmarks, devices, args.out, args.marking, FORMATS[args.format], lab_benchmarks(args.catalog))
     except Problem as err:
         print("make-ckl.py: %s" % err, file=sys.stderr)
         return 1
