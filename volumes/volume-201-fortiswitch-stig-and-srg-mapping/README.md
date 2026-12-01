@@ -115,7 +115,7 @@ own files.
 
 ## Related volumes
 
-- **Other Fortinet STIG volumes:** [Volume CCII — FortiAnalyzer STIG and SRG Mapping](../volume-202-fortianalyzer-stig-and-srg-mapping/README.md), [Volume CCIII — FortiManager STIG and SRG Mapping](../volume-203-fortimanager-stig-and-srg-mapping/README.md).
+- **Other Fortinet STIG volumes:** [Volume CCII — FortiAnalyzer STIG and SRG Mapping](../volume-202-fortianalyzer-stig-and-srg-mapping/README.md), [Volume CCIII — FortiManager STIG and SRG Mapping](../volume-203-fortimanager-stig-and-srg-mapping/README.md), [Volume CCIV — FortiClient and EMS STIG and SRG Mapping](../volume-204-forticlient-and-ems-stig-and-srg-mapping/README.md).
 - [Volume CLXXII — DISA SRGs and STIGs](../volume-172-disa-srgs-and-stigs/README.md)
   for the framework (Chapters 01 to 09), the Fortinet overview (Chapter 10), the
   other Fortinet product maps, and the Cisco chapters this volume's crosswalks

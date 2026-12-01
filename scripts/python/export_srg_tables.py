@@ -32,6 +32,7 @@ VOLUMES = [
     "volume-201-fortiswitch-stig-and-srg-mapping",
     "volume-202-fortianalyzer-stig-and-srg-mapping",
     "volume-203-fortimanager-stig-and-srg-mapping",
+    "volume-204-forticlient-and-ems-stig-and-srg-mapping",
 ]
 PORTAL = "https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia"
 # Per chapter kind: (file glob, [(heading prefix, csv suffix, link text), ...]).

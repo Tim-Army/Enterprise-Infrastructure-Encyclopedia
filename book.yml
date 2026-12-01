@@ -6226,6 +6226,19 @@ volumes:
       - id: 999
         title: "Chapter 999: Shared Lab Infrastructure"
         path: volumes/volume-203-fortimanager-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md
+  - id: volume-204
+    number: "CCIV"
+    slug: volume-204-forticlient-and-ems-stig-and-srg-mapping
+    title: "FortiClient and EMS STIG and SRG Mapping"
+    chapter_count: 2
+    build_eligible: true
+    chapters:
+      - id: 01
+        title: "Chapter 01: FortiClient and EMS Feature, Version, and SRG Map"
+        path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/01-forticlient-and-ems-feature-version-and-srg-map.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-900
     number: "CM"
     slug: volume-900-tims-lab-gear
