@@ -6230,15 +6230,27 @@ volumes:
     number: "CCIV"
     slug: volume-204-forticlient-and-ems-stig-and-srg-mapping
     title: "FortiClient and EMS STIG and SRG Mapping"
-    chapter_count: 2
+    chapter_count: 6
     build_eligible: true
     chapters:
       - id: 01
         title: "Chapter 01: FortiClient and EMS Feature, Version, and SRG Map"
         path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/01-forticlient-and-ems-feature-version-and-srg-map.md
+      - id: 02
+        title: "Chapter 02: Unified Endpoint Management Server SRG Requirement Labs"
+        path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/02-unified-endpoint-management-server-srg-requirement-labs.md
+      - id: 03
+        title: "Chapter 03: Unified Endpoint Management Agent SRG Requirement Labs"
+        path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/03-unified-endpoint-management-agent-srg-requirement-labs.md
+      - id: 04
+        title: "Chapter 04: Virtual Private Network SRG Requirement Labs"
+        path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/04-virtual-private-network-srg-requirement-labs.md
       - id: 90
         title: "Chapter 90: As-Built — How This Volume Was Built"
         path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md
+      - id: 999
+        title: "Chapter 999: Shared Lab Infrastructure"
+        path: volumes/volume-204-forticlient-and-ems-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md
   - id: volume-900
     number: "CM"
     slug: volume-900-tims-lab-gear
