@@ -417,7 +417,7 @@ def load_labs():
         hosts, reuses = set_hosts[entry["id"]]
         sets.append({"id": entry["id"], "kind": entry["kind"], "name": entry["name"], "volume": entry["volume"], "roman": entry["roman"],
                      "prefix": entry["prefix"], "selected": bool(entry.get("selected")), "switches": bool(entry.get("switches")),
-                     "about": entry["about"], "hosts": hosts, "reuses": reuses})
+                     "about": entry["about"], "release": entry.get("release_command", "get system status"), "hosts": hosts, "reuses": reuses})
     return {"kinds": kinds, "sets": sets, "walkthroughs": walkthroughs, "labs": labs, "services": load_services(catalog), "networks": networks}
 
 

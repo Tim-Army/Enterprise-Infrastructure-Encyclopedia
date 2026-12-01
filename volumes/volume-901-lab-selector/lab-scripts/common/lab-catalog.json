@@ -127,6 +127,7 @@
       "volume": "volume-204-forticlient-and-ems-stig-and-srg-mapping",
       "roman": "CCIV",
       "prefix": "ems",
+      "release_command": "sudo emscli system get info",
       "selected": false,
       "switches": false,
       "about": "Requirement labs on a FortiClient EMS server and its FortiClient endpoints: the UEM Server, UEM Agent, and VPN SRGs. The server is built on each of four host operating systems, with an endpoint for each operating system type. The labs reuse the service hosts of the shared lab and the FortiGate-VM of the FortiAnalyzer labs.",

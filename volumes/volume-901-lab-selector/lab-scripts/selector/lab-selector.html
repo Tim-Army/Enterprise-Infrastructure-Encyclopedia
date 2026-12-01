@@ -3020,6 +3020,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "selected": true,
       "switches": true,
       "about": "Requirement labs on two FortiSwitch units: Layer 2 switch, network device management, router, and AAA services. Chapter 08 adds optional console server labs.",
+      "release": "get system status",
       "hosts": [],
       "reuses": []
     },
@@ -3033,6 +3034,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "selected": false,
       "switches": false,
       "about": "Requirement labs on a FortiAnalyzer-VM: the Central Log Server SRG and its Network Device Management requirements. The labs reuse the service hosts of the shared lab.",
+      "release": "get system status",
       "hosts": [
         {
           "name": "faz-202",
@@ -3079,6 +3081,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "selected": false,
       "switches": false,
       "about": "Requirement labs on a FortiManager-VM that manages a FortiGate-VM: the Network Device Management SRG. The labs reuse the service hosts of the shared lab.",
+      "release": "get system status",
       "hosts": [
         {
           "name": "fmg-203",
@@ -3120,6 +3123,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "selected": false,
       "switches": false,
       "about": "Requirement labs on a FortiClient EMS server and its FortiClient endpoints: the UEM Server, UEM Agent, and VPN SRGs. The server is built on each of four host operating systems, with an endpoint for each operating system type. The labs reuse the service hosts of the shared lab and the FortiGate-VM of the FortiAnalyzer labs.",
+      "release": "sudo emscli system get info",
       "hosts": [
         {
           "name": "ems-204",
@@ -11394,7 +11398,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
       '- Use the values in `LAB-VALUES.md`. If a walkthrough shows a different value, `LAB-VALUES.md` is right. Tell the user about the difference.', '',
       '## Evidence', '',
       '- Each lab has an **Evidence** line that names the output to keep. Save that output as the lab runs, in `evidence/<lab>/<date>/` in this folder, for example `evidence/' + exId + '/2026-02-02/`. Use one text file for each command.' + (exPre ? ' Name the folder as the lab is named in `PROGRESS.md`, with its prefix: `evidence/' + exPre.id + '/`.' : ''),
-      '- Start each file with the lab, the step, the date, ' + (sw ? 'the switch host name and model, and the FortiSwitchOS release that `get system status` shows.' + (others.length ? ' For a lab of another product, use the host name of the unit under test and the release it shows.' : '') : 'the host name of the unit under test, and the release that `get system status` shows.'),
+      '- Start each file with the lab, the step, the date, ' + (sw ? 'the switch host name and model, and the FortiSwitchOS release that `get system status` shows.' + (others.length ? ' For a lab of another product, use the host name of the unit under test and the release it shows.' : '') : 'the host name of the unit under test, and the release it shows.') +
+        others.map(function (s) { return ' In a lab of ' + s.name + ', `' + (s.release || 'get system status') + '` shows the release.'; }).join(''),
       '- Save only what the user showed you, or what a command you ran printed. Never write output from memory.',
       '- Leave secrets out. Before you save a configuration or a log, replace each password, shared secret, key, and `ENC` value with `<SECRET>`.',
       '- Chapter 999 keeps the same folders on the administrator workstation' + (v.names && v.names['admin-201'] ? ' (`' + v.names['admin-201'] + '`)' : '') + '. Tell the user to copy them there if they want both.', '',
@@ -13563,6 +13568,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(C.checklistText(m, v).indexOf('take the baseline snapshots (step 5)') > 0 && C.checklistText(m, v).indexOf('readiness check first') > 0, 'the checklist follows the new steps');
     var ce = C.claudeText(m, v, C.WALKTHROUGHS);
     ok(ce.indexOf('## Evidence') > 0 && ce.indexOf('evidence/<lab>/<date>/') > 0 && ce.indexOf('with `<SECRET>`') > 0 && ce.indexOf('| SRG ID | Lab | Result | Date | Note | Evidence |') > 0 && ce.indexOf('## Between labs') > 0 && ce.indexOf('ask for its `get system status`') > 0, 'Claude is told to keep evidence, to leave secrets out, and to log each requirement');
+    var relSet = C.SETS.filter(function (s) { return s.release && s.release !== 'get system status'; })[0], keptSets = S.sets;
+    if (relSet) { S.sets = {}; S.sets[relSet.id] = true; v = C.validateAll(); m = C.buildManifest(v); ce = C.claudeText(m, v, C.WALKTHROUGHS); S.sets = keptSets; v = C.validateAll(); m = C.buildManifest(v); }
+    ok(relSet && ce.indexOf('In a lab of ' + relSet.name + ', `' + relSet.release + '` shows the release.') > 0 && ce.indexOf('release that `get system status` shows') < 0, 'the evidence text names the command that shows the release of each lab set');
     // Gateway and firewall text for a network device. What the checks expect is built from the model, and the model is
     // checked against the segments of the page.
     reset(); v = C.validateAll();
