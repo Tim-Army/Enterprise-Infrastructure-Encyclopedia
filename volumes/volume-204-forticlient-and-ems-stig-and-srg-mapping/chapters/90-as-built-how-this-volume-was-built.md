@@ -34,7 +34,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | Part | Built | How | Later changes |
 | --- | --- | --- | --- |
 | [Chapter 01](01-forticlient-and-ems-feature-version-and-srg-map.md), FortiClient and EMS feature, version, and SRG map | 2026-10-09 | One agent, as Chapter 27 of Volume CLXXII, from the four FortiClient & FortiClient EMS New Features Guides, the release notes of both products, and the 7.0.0 and 8.0.0 EMS and FortiClient documents; the 8.0.0 panes, XML settings, and commands were machine-checked | FortiClient and EMS prerequisites table and column (2026-10-18) |
-| [Chapters 02](02-unified-endpoint-management-server-srg-requirement-labs.md), [03](03-unified-endpoint-management-agent-srg-requirement-labs.md), and [04](04-virtual-private-network-srg-requirement-labs.md), requirement labs | 2026-12-01 | The `/srg-labs-for` workflow: the requirements grouped into 36 labs, the chapters scaffolded by its script, and each lab written from the panes, XML settings, and commands of Chapter 01 | None. No lab has been run |
+| [Chapters 02](02-unified-endpoint-management-server-srg-requirement-labs.md), [03](03-unified-endpoint-management-agent-srg-requirement-labs.md), and [04](04-virtual-private-network-srg-requirement-labs.md), requirement labs | 2026-12-01 | The `/srg-labs-for` workflow: the requirements grouped into 36 labs, the chapters scaffolded by its script, and each lab written from the panes, XML settings, and commands of Chapter 01 | 22 labs for the 119 requirements that no feature cites (2026-12-01). No lab has been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab infrastructure | 2026-12-01 | Scaffolded by the same script, then written from the prerequisites of Chapter 01 and the Chapter 999 of Volumes CCI and CCII | None. No host has been built |
 | The lab set of the Lab Selector | 2026-12-01 | One entry in `lab-catalog.json` of Volume CMI, read with the lab chapters by `scripts/python/sync_lab_selector.py` | Run the sync after a lab chapter changes |
 | The Lab column of Chapter 01 | 2026-12-01 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
@@ -180,10 +180,75 @@ Chapter 999 has been built.
 
 On the same day the owner asked for the labs in the Lab Selector of Volume
 CMI. The lab set `forticlient-ems` has the prefix `ems`, so its labs are
-`ems-2.1` to `ems-4.11` on the page. The page reads a host of a lab set from
+`ems-2.1` to `ems-4.22` on the page. The page reads a host of a lab set from
 the **Address plan** table only if the row has an address, so each endpoint
 got a reserved address on the Users-MAB segment in place of the words
 *DHCP, Users-MAB*: `10.200.0.115` to `10.200.0.122`.
+
+### Labs for the other 119 requirements, 2026-12-01
+
+A checklist for `ems-204` from the SRG files of DISA showed that the UEM
+Server SRG has 137 rules and the VPN SRG has 92, while Chapter 01 mapped 71
+and 39 of them: the map cites only the requirements that a feature of
+FortiClient or EMS touches. The owner asked for labs for the other 66 and
+53 rules, and set two points:
+
+- **The VPN rules are tested on the gateway.** All 53 are duties of the VPN
+  gateway, so Labs 4.12 to 4.22 configure and test `fgt-202`, with a
+  FortiClient endpoint as the remote user. Their FortiOS commands come from
+  Volume CLXXII Chapter 30, the FortiGate map, and a step for which that
+  chapter has no command is written in words.
+- **The UEM Server rules are researched in the Fortinet guides.** The EMS
+  8.0.0 Administration Guide and CLI Reference, in the copies that Chapter 01
+  was built from (`temp/fct`), were searched for each theme of the 66 rules.
+  Nothing was downloaded.
+
+The research found little. The Administration Guide documents the logout
+entry and the password change of the user menu, with password rules that
+the dialog displays and the guide does not list, the three options of
+*Admin User Settings*, and the fields of an administrator account. It does
+not describe the fields of a log record, which events EMS logs, session
+identifiers, a session lock, a limit of concurrent sessions, temporary
+accounts, self-tests, or the validation of input. So no feature row was
+added to Chapter 01, and its count of 185 features did not change.
+
+The work came to these parts:
+
+1. The 119 rules were read from `U_UEM_Y26M10_SRG.zip` and
+   `U_VPN_V3R5_SRG.zip` in `imports/2026-10-06/`, with their titles and
+   severities, and added to the requirement reference of Chapter 01, which
+   went from 124 to 243 rows.
+2. The 66 UEM Server rules were grouped into Labs 2.22 to 2.32. Seven are
+   requirement labs for 49 rules. Most of their steps are observations: the
+   lab does something, and passes when EMS shows or records what the rule
+   asks for. Four are gap labs for 17 rules for which the guides show no
+   setting: concurrent sessions, the session lock, and cached authenticators
+   (5), temporary accounts, group authenticators, and notices of account
+   changes (6), three character classes of local passwords (3), and start-up
+   self-tests, the notice of a failed test, and old components (3).
+3. The 53 VPN rules were grouped into Labs 4.12 to 4.22. Ten are requirement
+   labs for 50 rules. Lab 4.22 is a gap lab for the three rules on classified
+   traffic, and its requirement table has an *Alignment* column that says
+   *Not applicable*, which the checklist script of Volume CMI reads.
+4. The new labs follow the existing ones, so the numbers of Labs 2.1 to
+   2.21 and 4.1 to 4.11 did not change, and the gap labs of each chapter are
+   no longer all at its end.
+5. The script of `/srg-labs-for` added the Lab column to the new rows, and
+   its check passed: 58 labs hold 243 requirements.
+
+These labs differ from Lab 2.20, which holds five audit requirements as
+gaps because Chapter 01 lists them among the requirements that EMS cannot
+meet exactly. The new audit labs make no such claim either way: they are
+requirement labs whose result is the record that EMS writes or does not
+write. In a checklist, a pass of such a lab is Not a Finding, and a fail is
+Open.
+
+What these labs cannot show: FIPS validation of a hash function or a
+random number generator (Labs 2.23, 4.14, and 4.16), a CAC (Labs 2.28 and
+4.17), a second gateway (Labs 4.16 and 4.21), and classified traffic (Lab
+4.22). Lab 4.16 needs a FortiGate license and image that allow FIPS-CC mode.
+The Lab Selector names `ems-204` as the device under test for every lab of
+the lab set, also for the labs that test `fgt-202`. No lab has been run.
 
 ### The CSV files
 
@@ -204,7 +269,7 @@ spreadsheet programs show dashes and quotes correctly.
 | --- | ---: |
 | `01-forticlient-and-ems-feature-version-and-srg-map-prerequisites.csv` | 25 |
 | `01-forticlient-and-ems-feature-version-and-srg-map-feature-map.csv` | 185 |
-| `01-forticlient-and-ems-feature-version-and-srg-map-requirements.csv` | 124 |
+| `01-forticlient-and-ems-feature-version-and-srg-map-requirements.csv` | 243 |
 
 ### The move from Volume CLXXII
 
@@ -236,14 +301,14 @@ writes over one.
 
 To check this volume:
 
-- **Row counts.** Chapter 01 has 25 rows in *FortiClient and EMS prerequisites*, 185 rows in *The FortiClient and EMS feature map*, and 124 rows in *Requirement reference*. The CSV files must match: run
+- **Row counts.** Chapter 01 has 25 rows in *FortiClient and EMS prerequisites*, 185 rows in *The FortiClient and EMS feature map*, and 243 rows in *Requirement reference*. The CSV files must match: run
   `python scripts/python/export_srg_tables.py` and confirm a clean `git status`
   afterward.
 - **The move.** `python .claude/skills/stig-volume-for/move_product.py "FortiClient and EMS" --check`
   looks for chapter references that were not rewritten, links of this volume
   that do not resolve, and an export that changes a file.
 - **The labs.** `python .claude/skills/srg-labs-for/labs.py "FortiClient and EMS" --check`
-  confirms that the 36 labs hold the 124 requirements, that each lab has all of
+  confirms that the 58 labs hold the 243 requirements, that each lab has all of
   its parts, and that the Lab column matches the labs.
 - **Repository checks.** `scripts/bash/validate.sh` checks `book.yml`, internal
   links, markdownlint, and cspell.
@@ -317,10 +382,11 @@ It maps 185 FortiClient and EMS features to the release that introduced
 them, to 124 requirements (71 of the UEM Server SRG, 14 of the UEM Agent
 SRG, and 39 of the VPN SRG), and to the GUI pane, XML setting, or command
 that meets each one, with 25 prerequisites.
-Volume CLXXII keeps a pointer page at Chapter 27. Thirty-six requirement labs
-in Chapters 02 to 04 test the 124 requirements on the lab of Chapter 999, on
-each host operating system of EMS and each endpoint type, and none has been
-run yet.
+Volume CLXXII keeps a pointer page at Chapter 27. Fifty-eight requirement labs
+in Chapters 02 to 04 test the 243 requirements of the three SRGs on the lab
+of Chapter 999: the 124 of the map on each host operating system of EMS and
+each endpoint type, and the 119 that no feature cites on EMS and on the
+FortiGate gateway. None has been run yet.
 
 - [ ] Can say how each part of the volume was built, and when.
 - [ ] Can explain why the chapter moved and what Volume CLXXII keeps.

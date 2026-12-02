@@ -577,6 +577,7 @@ Volumes with requirement labs so far:
 | FortiSwitch | [CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/README.md) | 41, in Chapters 04 to 07 | 185 | 2026-11-04 and 2026-11-05 | By hand; the workflow was written from these labs |
 | FortiAnalyzer | [CCII](../../volume-202-fortianalyzer-stig-and-srg-mapping/README.md) | 17, in Chapters 03 and 04 | 65 | 2026-11-20 | `/srg-labs-for`, its first run, with `--scope map` |
 | FortiManager | [CCIII](../../volume-203-fortimanager-stig-and-srg-mapping/README.md) | 17, in Chapter 02 | 79 | 2026-11-20 | `/srg-labs-for`, its second run |
+| FortiClient and EMS | [CCIV](../../volume-204-forticlient-and-ems-stig-and-srg-mapping/README.md) | 58, in Chapters 02 to 04 | 243 | 2026-12-01 | `/srg-labs-for`, its third run, for 36 labs and the 124 requirements of the map; then 22 labs by hand for the 119 requirements of the UEM Server and VPN SRGs that the map does not cite |
 
 The FortiAnalyzer run changed the script in one place. With `--scope map` a
 lab chapter covers fewer IDs than the tables cite for its SRG, and the

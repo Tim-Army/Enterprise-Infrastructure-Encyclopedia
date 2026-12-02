@@ -1,19 +1,37 @@
 ﻿SRG,Requirement,Severity,Requirement title,Lab
+UEM-S,SRG-APP-000001-UEM-000001,CAT II,The UEM server must limit the number of concurrent sessions per privileged user account to three or less concurrent sessions.,Lab 2.29
+UEM-S,SRG-APP-000002-UEM-000002,CAT II,"The UEM server must conceal, via the session lock, information previously visible on the display with a publicly viewable image.",Lab 2.29
 UEM-S,SRG-APP-000003-UEM-000003,CAT II,The UEM server must initiate a session lock after a 15-minute period of inactivity.,Lab 2.6
+UEM-S,SRG-APP-000004-UEM-000004,CAT II,The MDM server must provide the capability for users to directly initiate a session lock.,Lab 2.29
+UEM-S,SRG-APP-000005-UEM-000005,CAT II,The MDM server must retain the session lock until the user reestablishes access using established identification and authentication procedures.,Lab 2.29
 UEM-S,SRG-APP-000014-UEM-000009,CAT II,"The UEM server must use TLS 1.2, or higher, to protect the confidentiality of sensitive data during electronic dissemination using remote access.",Lab 2.3
 UEM-S,SRG-APP-000023-UEM-000012,CAT II,The UEM server must provide automated mechanisms for supporting account management functions.,Lab 2.7
+UEM-S,SRG-APP-000024-UEM-000013,CAT II,The UEM server must automatically remove or disable temporary user accounts after 72 hours if supported by the UEM server.,Lab 2.30
 UEM-S,SRG-APP-000025-UEM-000014,CAT II,The UEM server must automatically disable accounts after a 35-day period of account inactivity.,Lab 2.6
 UEM-S,SRG-APP-000026-UEM-000015,CAT II,The UEM server must automatically audit account creation.,Lab 2.20
 UEM-S,SRG-APP-000027-UEM-000016,CAT II,The UEM server must automatically audit account modification.,Lab 2.20
+UEM-S,SRG-APP-000028-UEM-000017,CAT II,The UEM server must automatically audit account disabling actions.,Lab 2.26
+UEM-S,SRG-APP-000029-UEM-000018,CAT II,The UEM server must automatically audit account removal actions.,Lab 2.26
 UEM-S,SRG-APP-000065-UEM-000036,CAT II,The UEM server must enforce the limit of three consecutive invalid logon attempts by a user during a 15-minute time period.,Lab 2.6
 UEM-S,SRG-APP-000068-UEM-000037,CAT II,The UEM server must display the Standard Mandatory DoW Notice and Consent Banner before granting access to the application.,Lab 2.6
 UEM-S,SRG-APP-000069-UEM-000038,CAT III,The UEM server must retain the access banner until the user acknowledges acceptance of the access conditions.,Lab 2.6
+UEM-S,SRG-APP-000080-UEM-000044,CAT II,The UEM server must protect against an individual (or process acting on behalf of an individual) falsely denying having performed organization-defined actions to be covered by nonrepudiation.,Lab 2.24
 UEM-S,SRG-APP-000089-UEM-000049,CAT II,The UEM server must provide audit record generation capability for DoW-defined auditable events within all application components.,Lab 2.10
 UEM-S,SRG-APP-000089-UEM-000050,CAT II,The UEM server must be configured to provide audit records in a manner suitable for the authorized administrators to interpret the information.,Lab 2.10
 UEM-S,SRG-APP-000090-UEM-000051,CAT II,The UEM server must be configured to allow only specific administrator roles to select which auditable events are to be audited.,Lab 2.5
+UEM-S,SRG-APP-000091-UEM-000052,CAT II,The UEM server must generate audit records when successful/unsuccessful attempts to access privileges occur.,Lab 2.25
+UEM-S,SRG-APP-000092-UEM-000053,CAT II,The UEM server must initiate session auditing upon startup.,Lab 2.26
+UEM-S,SRG-APP-000095-UEM-000055,CAT II,The UEM server must be configured to produce audit records containing information to establish what type of events occurred.,Lab 2.24
+UEM-S,SRG-APP-000096-UEM-000056,CAT II,The UEM server must be configured to produce audit records containing information to establish when (date and time) the events occurred.,Lab 2.24
+UEM-S,SRG-APP-000097-UEM-000057,CAT II,The UEM server must be configured to produce audit records containing information to establish where the events occurred.,Lab 2.24
+UEM-S,SRG-APP-000098-UEM-000058,CAT II,The UEM server must be configured to produce audit records containing information to establish the source of the events.,Lab 2.24
+UEM-S,SRG-APP-000099-UEM-000059,CAT II,The UEM server must be configured to produce audit records that contain information to establish the outcome of the events.,Lab 2.24
+UEM-S,SRG-APP-000100-UEM-000060,CAT II,The UEM server must be configured to generate audit records containing information that establishes the identity of any individual or process associated with the event.,Lab 2.24
+UEM-S,SRG-APP-000101-UEM-000061,CAT II,The UEM server must be configured to generate audit records containing the full-text recording of privileged commands or the individual identities of group account users.,Lab 2.24
 UEM-S,SRG-APP-000108-UEM-000062,CAT II,The UEM SRG must alert the information system security officer (ISSO) and system administrator (SA) (at a minimum) in the event of an audit processing failure.,Lab 2.11
 UEM-S,SRG-APP-000116-UEM-000067,CAT II,The UEM server must use host operating system clocks to generate time stamps for audit records.,Lab 2.13
 UEM-S,SRG-APP-000118-UEM-000068,CAT II,The UEM server must protect audit information from any type of unauthorized read access.,Lab 2.10
+UEM-S,SRG-APP-000119-UEM-000069,CAT II,The UEM server must protect audit information from unauthorized modification.,Lab 2.24
 UEM-S,SRG-APP-000120-UEM-000070,CAT II,The UEM server must protect audit information from unauthorized deletion.,Lab 2.10
 UEM-S,SRG-APP-000125-UEM-000074,CAT II,The UEM server must back up audit records at least every seven days onto a log management server.,Lab 2.12
 UEM-S,SRG-APP-000131-UEM-000076,CAT II,"The UEM server must prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using a certificate that is recognized and approved by the organization.",Lab 2.15
@@ -23,33 +41,64 @@ UEM-S,SRG-APP-000142-UEM-000080,CAT II,"The firewall protecting the UEM server p
 UEM-S,SRG-APP-000148-UEM-000082,CAT II,The UEM server must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users).,Lab 2.5
 UEM-S,SRG-APP-000149-UEM-000083,CAT II,The UEM server must be configured to use a DoW Central Directory Service to provide multifactor authentication for network access to privileged and nonprivileged accounts.,Lab 2.8
 UEM-S,SRG-APP-000151-UEM-000085,CAT II,All UEM server local accounts created during application installation and configuration must be removed. Note: In this context local accounts refers to user and or administrator accounts on the server that use user name and password for user access and authentication.,Lab 2.5
+UEM-S,SRG-APP-000153-UEM-000087,CAT II,The UEM server must ensure users are authenticated with an individual authenticator prior to using a group authenticator.,Lab 2.30
 UEM-S,SRG-APP-000154-UEM-000088,CAT II,The UEM server must be configured to use DoW PKI for multifactor authentication. This requirement is included in SRG-APP-000149.,Lab 2.8
+UEM-S,SRG-APP-000156-UEM-000090,CAT I,The UEM server must use FIPS-validated SHA-2 or higher hash function to provide replay-resistant authentication mechanisms for network access to privileged accounts.,Lab 2.23
+UEM-S,SRG-APP-000157-UEM-000091,CAT II,The UEM server must implement replay-resistant authentication mechanisms for network access to nonprivileged accounts.,Lab 2.23
 UEM-S,SRG-APP-000164-UEM-000094,CAT II,The UEM server must enforce a minimum 15-character password length.,Lab 2.18
 UEM-S,SRG-APP-000165-UEM-000095,CAT II,The UEM server must prohibit password reuse for a minimum of five generations.,Lab 2.18
 UEM-S,SRG-APP-000166-UEM-000096,CAT II,The UEM server must enforce password complexity by requiring that at least one uppercase character be used.,Lab 2.18
+UEM-S,SRG-APP-000167-UEM-000097,CAT II,The UEM server must enforce password complexity by requiring that at least one lowercase character be used.,Lab 2.31
+UEM-S,SRG-APP-000168-UEM-000098,CAT II,The UEM server must enforce password complexity by requiring that at least one numeric character be used.,Lab 2.31
+UEM-S,SRG-APP-000169-UEM-000099,CAT II,The UEM server must enforce password complexity by requiring that at least one special character be used.,Lab 2.31
 UEM-S,SRG-APP-000170-UEM-000100,CAT II,UEM server must require the change of at least 50 percent of the previous password's characters.,Lab 2.18
 UEM-S,SRG-APP-000171-UEM-000101,CAT II,"For UEM server using password authentication, the application must store only cryptographic representations of passwords.",Lab 2.18
+UEM-S,SRG-APP-000172-UEM-000102,CAT I,"For UEM server using password authentication, the network element must use FIPS-validated SHA-2 or later protocol to protect the integrity of the password authentication process.",Lab 2.23
 UEM-S,SRG-APP-000174-UEM-000104,CAT II,The UEM server must enforce a 180-day maximum password lifetime restriction.,Lab 2.6
+UEM-S,SRG-APP-000175-UEM-000105,CAT II,"When using PKI-based authentication for user access, the UEM server must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor.",Lab 2.28
+UEM-S,SRG-APP-000175-UEM-000106,CAT II,"When the UEM server cannot establish a connection to determine the validity of a certificate, the server must be configured not to have the option to accept the certificate.",Lab 2.28
+UEM-S,SRG-APP-000176-UEM-000107,CAT II,"The UEM server, when using PKI-based authentication, must enforce authorized access to the corresponding private key.",Lab 2.28
 UEM-S,SRG-APP-000177-UEM-000108,CAT II,The UEM server must map the authenticated identity to the individual user or group account for PKI-based authentication.,Lab 2.8
+UEM-S,SRG-APP-000178-UEM-000109,CAT II,The UEM server must obscure feedback of authentication information during the authentication process to protect the information from possible exploitation/use by unauthorized individuals.,Lab 2.27
 UEM-S,SRG-APP-000179-UEM-000110,CAT I,"The UEM server must use FIPS-validated SHA-2 or higher hash function to protect the integrity of keyed-hash message authentication code (HMAC), Key Derivation Functions (KDFs), Random Bit Generation, and hash-only applications.",Lab 2.2
 UEM-S,SRG-APP-000191-UEM-000117,CAT II,"The UEM server must be configured to provide a trusted communication channel between itself and authorized IT entities using [selection: -IPsec, -SSH, -mutually authenticated TLS, -mutually authenticated DTLS, -HTTPS].",Lab 2.7
 UEM-S,SRG-APP-000191-UEM-000118,CAT II,"The UEM server must be configured to invoke either host-OS functionality or server functionality to provide a trusted communication channel between itself and remote administrators that provides assured identification of its endpoints and protection of the communicated data from modification and disclosure using [selection: -IPsec, -SSH, -TLS, -HTTPS].",Lab 2.3
 UEM-S,SRG-APP-000191-UEM-000119,CAT II,"The UEM server must be configured to invoke either host-OS functionality or server functionality to provide a trusted communication channel between itself and managed devices that provides assured identification of its endpoints and protection of the communicated data from modification and disclosure using [selection: -TLS, -HTTPS].",Lab 2.4
+UEM-S,SRG-APP-000219-UEM-000132,CAT II,The UEM server must protect the authenticity of communications sessions.,Lab 2.22
+UEM-S,SRG-APP-000220-UEM-000133,CAT II,The UEM server must invalidate session identifiers upon user logout or other session termination.,Lab 2.22
+UEM-S,SRG-APP-000223-UEM-000134,CAT II,The UEM server must recognize only system-generated session identifiers.,Lab 2.22
+UEM-S,SRG-APP-000224-UEM-000135,CAT I,The UEM server must generate unique session identifiers using a FIPS-validated Random Number Generator (RNG) based on the Deterministic Random Bit Generators (DRBG) algorithm.,Lab 2.23
 UEM-S,SRG-APP-000225-UEM-000136,CAT II,"The UEM server must fail to a secure state if system initialization fails, shutdown fails, or aborts fail.",Lab 2.17
 UEM-S,SRG-APP-000226-UEM-000137,CAT II,"In the event of a system failure, the UEM server must preserve any information necessary to determine cause of failure and any information necessary to return to operations with least disruption to mission processes.",Lab 2.17
+UEM-S,SRG-APP-000251-UEM-000148,CAT II,The UEM server must check the validity of all data inputs.,Lab 2.27
+UEM-S,SRG-APP-000266-UEM-000151,CAT II,The UEM server must generate error messages that provide information necessary for corrective actions without revealing information that could be exploited by adversaries.,Lab 2.27
+UEM-S,SRG-APP-000267-UEM-000152,CAT II,The UEM server must reveal error messages only to the information system security manager (ISSM) and information system security officer (ISSO).,Lab 2.27
+UEM-S,SRG-APP-000275-UEM-000157,CAT II,The application must notify the information system security manager (ISSM) and information system security officer (ISSO) of failed security verification tests.,Lab 2.32
 UEM-S,SRG-APP-000291-UEM-000165,CAT II,The UEM server must notify system administrators (SAs) and the information system security officer (ISSO) when accounts are created.,Lab 2.20
+UEM-S,SRG-APP-000292-UEM-000166,CAT II,The UEM server must notify system administrators (SAs) and the information system security officer (ISSO) when accounts are modified.,Lab 2.30
+UEM-S,SRG-APP-000293-UEM-000167,CAT II,The UEM server must notify system administrators (SAs) and the information system security officer (ISSO) for account disabling actions.,Lab 2.30
+UEM-S,SRG-APP-000294-UEM-000168,CAT II,The UEM server must notify system administrators (SAs) and the information system security officer (ISSO) for account removal actions.,Lab 2.30
 UEM-S,SRG-APP-000295-UEM-000169,CAT II,The UEM server must automatically terminate a user session after an organization-defined period of user inactivity.,Lab 2.6
+UEM-S,SRG-APP-000296-UEM-000170,CAT II,The UEM server must provide logout capability for user-initiated communication sessions.,Lab 2.22
+UEM-S,SRG-APP-000297-UEM-000171,CAT II,The UEM server must display an explicit logout message to users indicating the reliable termination of authenticated communications sessions.,Lab 2.22
+UEM-S,SRG-APP-000319-UEM-000192,CAT II,The UEM server must automatically audit account-enabling actions.,Lab 2.26
+UEM-S,SRG-APP-000320-UEM-000193,CAT II,The UEM server must notify system administrator (SA) and information system security officer (ISSO) of account enabling actions.,Lab 2.30
 UEM-S,SRG-APP-000329-UEM-000202,CAT II,The UEM server must be configured to have at least one user in defined administrator roles.,Lab 2.5
 UEM-S,SRG-APP-000343-UEM-000216,CAT II,The UEM server must audit the execution of privileged functions.,Lab 2.20
 UEM-S,SRG-APP-000345-UEM-000218,CAT II,The UEM server must automatically lock the account until the locked account is released by an administrator when three unsuccessful login attempts in 15 minutes are exceeded.,Lab 2.21
 UEM-S,SRG-APP-000358-UEM-000228,CAT II,"The UEM server must be configured to transfer UEM server logs to another server for storage, analysis, and reporting. Note: UEM server logs include logs of UEM events and logs transferred to the UEM server by UEM agents of managed devices.",Lab 2.12
 UEM-S,SRG-APP-000374-UEM-000244,CAT II,The UEM server must be configured to record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).,Lab 2.13
+UEM-S,SRG-APP-000375-UEM-000245,CAT II,The UEM server must be configured to record time stamps for audit records that meet a granularity of one second for a minimum degree of precision.,Lab 2.24
 UEM-S,SRG-APP-000378-UEM-000248,CAT II,The UEM server must prohibit user installation of software by an administrator without the appropriate assigned permission for software installation.,Lab 2.15
 UEM-S,SRG-APP-000378-UEM-000249,CAT II,The UEM server must be configured to only allow enrolled devices that are compliant with UEM policies and assigned to a user in the application access group to download applications.,Lab 2.14
 UEM-S,SRG-APP-000380-UEM-000251,CAT II,The UEM server must enforce access restrictions associated with changes to the server configuration.,Lab 2.5
+UEM-S,SRG-APP-000381-UEM-000252,CAT II,The UEM server must audit the enforcement actions used to restrict access associated with changes to the application.,Lab 2.25
 UEM-S,SRG-APP-000383-UEM-000254,CAT II,"The UEM server must disable organization-defined functions, ports, protocols, and services (within the application) deemed unnecessary and/or nonsecure.",Lab 2.3
 UEM-S,SRG-APP-000395-UEM-000266,CAT I,"Before establishing a connection to any endpoint device being managed, the UEM server must establish a trusted path between the server and endpoint that provides assured identification of the end point using a bidirectional authentication mechanism configured with a FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to authenticate with the device.",Lab 2.9
+UEM-S,SRG-APP-000400-UEM-000271,CAT II,The UEM server must prohibit the use of cached authenticators after an organization-defined time period.,Lab 2.29
+UEM-S,SRG-APP-000401-UEM-000272,CAT II,"The UEM server, for PKI-based authentication, must implement a local cache of revocation data to support path discovery and validation in case of the inability to access revocation information via the network.",Lab 2.28
 UEM-S,SRG-APP-000412-UEM-000283,CAT I,The UEM server must configure web management tools with FIPS-validated Advanced Encryption Standard (AES) cipher block algorithm to protect the confidentiality of maintenance and diagnostic communications for nonlocal maintenance sessions.,Lab 2.2
+UEM-S,SRG-APP-000413-UEM-000284,CAT II,The UEM server must verify remote disconnection when non-local maintenance and diagnostic sessions are terminated.,Lab 2.22
 UEM-S,SRG-APP-000427-UEM-000298,CAT II,The UEM server must only allow the use of DoW PKI established certificate authorities for verification of the establishment of protected sessions.,Lab 2.4
 UEM-S,SRG-APP-000427-UEM-000299,CAT II,The UEM server must be configured to use X.509v3 certificates for code signing for system software updates.,Lab 2.15
 UEM-S,SRG-APP-000427-UEM-000300,CAT II,The UEM server must be configured to use X.509v3 certificates for code signing for integrity verification.,Lab 2.15
@@ -57,18 +106,35 @@ UEM-S,SRG-APP-000427-UEM-000500,CAT I,The UEM server must provide digitally sign
 UEM-S,SRG-APP-000427-UEM-000501,CAT I,"The UEM server must sign policies and policy updates using a private key associated with [selection: an X509 certificate, a public key provisioned to the agent trusted by the agent] for policy verification.",Lab 2.19
 UEM-S,SRG-APP-000427-UEM-000502,CAT I,"The UEM server, for each unique policy managed, must validate the policy is appropriate for an agent using [selection: a private key associated with an X509 certificate representing the agent, a token issued by the agent] associated with a policy signing key uniquely associated with the policy.",Lab 2.19
 UEM-S,SRG-APP-000439-UEM-000313,CAT I,The UEM server must connect to [assignment: [list of applications]] and managed mobile devices with an authenticated and secure (encrypted) connection to protect the confidentiality and integrity of transmitted information.,Lab 2.3
+UEM-S,SRG-APP-000447-UEM-000321,CAT II,The UEM server must be configured to write to the server event log when invalid inputs are received.,Lab 2.27
+UEM-S,SRG-APP-000454-UEM-000328,CAT II,The UEM server must remove old software components after updated versions have been installed.,Lab 2.32
 UEM-S,SRG-APP-000456-UEM-000330,CAT I,"The UEM server must install security-relevant software updates within 30 days unless the time period is directed by an authoritative source (e.g., IAVM, CTOs, DTMs, STIGs).",Lab 2.1
 UEM-S,SRG-APP-000472-UEM-000347,CAT II,The UEM server must be configured with the periodicity of the following commands to the agent of six hours or less: - query connectivity status; - query the current version of the managed device firmware/software; - query the current version of installed mobile applications; - read audit logs kept by the managed device.,Lab 2.14
+UEM-S,SRG-APP-000473-UEM-000348,CAT II,The UEM server must run a suite of self-tests during initial start-up (power on) to demonstrate correct operation of the server.,Lab 2.32
 UEM-S,SRG-APP-000474-UEM-000349,CAT II,The UEM server must alert the system administrator (SA) when anomalies in the operation of security functions are discovered.,Lab 2.11
 UEM-S,SRG-APP-000479-UEM-000354,CAT II,The UEM server must be configured to verify software updates to the server using a digital signature mechanism prior to installing those updates.,Lab 2.21
+UEM-S,SRG-APP-000492-UEM-000367,CAT II,The UEM server must generate audit records when successful/unsuccessful attempts to access security objects occur.,Lab 2.25
+UEM-S,SRG-APP-000495-UEM-000370,CAT II,The UEM server must generate audit records when successful/unsuccessful attempts to modify privileges occur.,Lab 2.25
+UEM-S,SRG-APP-000496-UEM-000371,CAT II,The UEM server must generate audit records when successful/unsuccessful attempts to modify security objects occur.,Lab 2.25
+UEM-S,SRG-APP-000499-UEM-000374,CAT II,The UEM server must generate audit records when successful/unsuccessful attempts to delete privileges occur.,Lab 2.25
+UEM-S,SRG-APP-000501-UEM-000376,CAT II,The UEM server must generate audit records when successful/unsuccessful attempts to delete security objects occur.,Lab 2.25
 UEM-S,SRG-APP-000503-UEM-000378,CAT II,The UEM server must generate audit records when successful/unsuccessful logon attempts occur.,Lab 2.20
+UEM-S,SRG-APP-000504-UEM-000379,CAT II,The UEM server must generate audit records for privileged activities or other system-level access.,Lab 2.25
+UEM-S,SRG-APP-000505-UEM-000380,CAT II,The UEM server must generate audit records showing starting and ending time for user access to the system.,Lab 2.26
+UEM-S,SRG-APP-000506-UEM-000381,CAT II,The UEM server must generate audit records when concurrent logons from different workstations occur.,Lab 2.26
+UEM-S,SRG-APP-000507-UEM-000382,CAT II,The UEM server must generate audit records when successful/unsuccessful accesses to objects occur.,Lab 2.25
+UEM-S,SRG-APP-000508-UEM-000383,CAT II,The UEM server must generate audit records for all direct access to the information system.,Lab 2.26
+UEM-S,SRG-APP-000509-UEM-000384,CAT II,"The UEM server must generate audit records for all account creations, modifications, disabling, and termination events.",Lab 2.26
 UEM-S,SRG-APP-000514-UEM-000389,CAT I,The UEM server must use a FIPS-validated cryptographic module to generate cryptographic hashes.,Lab 2.2
 UEM-S,SRG-APP-000515-UEM-000390,CAT II,"The UEM server must, at a minimum, off-load audit logs of interconnected systems in real time and off-load standalone systems weekly.",Lab 2.12
 UEM-S,SRG-APP-000516-UEM-000391,CAT II,"The UEM server must be configured in accordance with the security configuration settings based on DoW security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs.",Lab 2.1
 UEM-S,SRG-APP-000516-UEM-000392,CAT II,The UEM server must be configured to allow authorized administrators to read all audit data from audit records on the server.,Lab 2.10
 UEM-S,SRG-APP-000555-UEM-000393,CAT I,The UEM server must be configured to implement FIPS 140-3 mode for all server and agent encryption.,Lab 2.2
+UEM-S,SRG-APP-000560-UEM-000394,CAT II,"The UEM server must be configured to prohibit client negotiation to TLS 1.2, SSL 2.0, or SSL 3.0.",Lab 2.23
 UEM-S,SRG-APP-000580-UEM-000398,CAT II,"The UEM server must authenticate endpoint devices (servers) before establishing a local, remote, and/or network connection using bidirectional authentication that is cryptographically based.",Lab 2.9
+UEM-S,SRG-APP-000585-UEM-000399,CAT II,"If cipher suites using pre-shared keys are used for device authentication, the UEM server must have a minimum security strength of 112 bits or higher.",Lab 2.23
 UEM-S,SRG-APP-000605-UEM-000401,CAT II,The UEM server must validate certificates used for Transport Layer Security (TLS) functions by performing RFC 5280-compliant certification path validation.,Lab 2.4
+UEM-S,SRG-APP-000610-UEM-000402,CAT I,The application must use FIPS-validated SHA-256 or higher hash function for digital signature generation and verification.,Lab 2.23
 UEM-S,SRG-APP-001035-UEM-000408,CAT I,The UEM server must be a version supported by the vendor.,Lab 2.1
 UEM-A,SRG-APP-000089-UEM-100002,CAT II,The UEM Agent must provide an alert via the trusted channel to the UEM Server in the event of any of the following audit events: -successful application of policies to a mobile device -receiving or generating periodic reachability events -change in enrollment state -failure to install an application from the UEM Server -failure to update an application from the UEM Server.,Lab 3.3
 UEM-A,SRG-APP-000089-UEM-100004,CAT II,The UEM Agent must generate a UEM Agent audit record of the following auditable events:-startup and shutdown of the UEM Agent-UEM policy updated-any modification commanded by the UEM Server.,Lab 3.3
@@ -84,42 +150,95 @@ UEM-A,SRG-APP-000516-UEM-100006,CAT II,The UEM Agent must record the reference i
 UEM-A,SRG-APP-000516-UEM-100010,CAT II,The UEM Agent must perform the following functions: -enroll in management -configure whether users can unenroll from management -configure periodicity of reachability events.,Lab 3.1
 UEM-A,SRG-APP-000516-UEM-100011,CAT II,The UEM Agent must be configured to perform one of the following actions upon an attempt to unenroll the mobile device from management: -prevent the unenrollment from occurring -wipe the device to factory default settings -wipe the work profile with all associated applications and data.,Lab 3.1
 UEM-A,SRG-APP-000555-UEM-100014,CAT I,All UEM Agent cryptography supporting DoW functionality must be FIPS 140-3 validated.,Lab 3.4
+VPN,SRG-NET-000015-VPN-000010,CAT II,The VPN Gateway must enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.,Lab 4.19
+VPN,SRG-NET-000018-VPN-000015,CAT II,The VPN Gateway must enforce approved authorizations for controlling the flow of information within the network based on organization-defined information flow control policies.,Lab 4.19
 VPN,SRG-NET-000019-VPN-000040,CAT II,The VPN Gateway must ensure inbound and outbound traffic is configured with a security policy in compliance with information flow control policies.,Lab 4.7
 VPN,SRG-NET-000019-VPN-002435,CAT II,The TLS VPN must be configured to limit authenticated client sessions to initial session source IP.,Lab 4.7
 VPN,SRG-NET-000041-VPN-000110,CAT II,The Remote Access VPN Gateway and/or client must display the Standard Mandatory DOD Notice and Consent Banner before granting remote access to the network.,Lab 4.5
 VPN,SRG-NET-000042-VPN-000120,CAT II,The Remote Access VPN Gateway and/or client must enforce a policy to retain the Standard Mandatory DOD Notice and Consent Banner on the screen until users acknowledge the usage conditions and take explicit actions to log on for further access.,Lab 4.5
+VPN,SRG-NET-000053-VPN-000170,CAT II,The VPN Gateway must limit the number of concurrent sessions for user accounts to 1 or to an organization-defined number.,Lab 4.14
 VPN,SRG-NET-000062-VPN-000200,CAT I,"The TLS VPN Gateway must use TLS 1.2, at a minimum, to protect the confidentiality of sensitive data during transmission for remote access connections.",Lab 4.11
+VPN,SRG-NET-000063-VPN-000210,CAT II,The remote access VPN Gateway must use a digital signature generated using FIPS-validated algorithms and an approved hash function to protect the integrity of TLS remote access sessions.,Lab 4.15
 VPN,SRG-NET-000063-VPN-000220,CAT II,The VPN Gateway must be configured to use IPsec with SHA-2 at 384 bits or greater for hashing to protect the integrity of remote access sessions.,Lab 4.3
 VPN,SRG-NET-000074-VPN-000250,CAT I,The IPSec VPN must be configured to use a Diffie-Hellman (DH) Group of 16 or greater for Internet Key Exchange (IKE) Phase 1.,Lab 4.2
+VPN,SRG-NET-000075-VPN-000260,CAT II,"If the site-to-site VPN implementation uses L2TP, L2TPv3 sessions must be authenticated prior to transporting traffic.",Lab 4.18
+VPN,SRG-NET-000077-VPN-000280,CAT III,The VPN Gateway must generate log records containing information to establish what type of events occurred.,Lab 4.12
+VPN,SRG-NET-000078-VPN-000290,CAT III,The VPN Gateway must generate log records containing information to establish when (date and time) the events occurred.,Lab 4.12
+VPN,SRG-NET-000079-VPN-000300,CAT II,The VPN Gateway must generate log records containing information that establishes the identity of any individual or process associated with the event.,Lab 4.12
+VPN,SRG-NET-000088-VPN-000310,CAT II,The VPN Gateway must generate log records containing information to establish where the events occurred.,Lab 4.12
+VPN,SRG-NET-000089-VPN-000330,CAT III,The VPN Gateway must generate log records containing information to establish the source of the events.,Lab 4.12
+VPN,SRG-NET-000091-VPN-000350,CAT II,The VPN Gateway must produce log records containing information to establish the outcome of the events.,Lab 4.12
+VPN,SRG-NET-000098-VPN-000370,CAT III,The VPN Gateway must protect log information from unauthorized read access if all or some of this data is stored locally.,Lab 4.13
+VPN,SRG-NET-000099-VPN-000380,CAT II,The VPN Gateway log must protect audit information from unauthorized modification when stored locally.,Lab 4.13
+VPN,SRG-NET-000100-VPN-000390,CAT II,The VPN Gateway must protect audit information from unauthorized deletion when stored locally.,Lab 4.13
 VPN,SRG-NET-000132-VPN-000450,CAT II,"The VPN Gateway must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments.",Lab 4.7
 VPN,SRG-NET-000132-VPN-000460,CAT II,The IPsec VPN Gateway must use IKEv2 for IPsec VPN security associations.,Lab 4.2
+VPN,SRG-NET-000132-VPN-000470,CAT II,The Remote Access VPN Gateway must be configured to prohibit Point-to-Point Tunneling Protocol (PPTP) and L2F.,Lab 4.18
+VPN,SRG-NET-000132-VPN-000480,CAT II,"For site-to-site VPN implementations, the L2TP protocol must be blocked or denied at the security boundary with the private network so unencrypted L2TP packets cannot traverse into the private network of the enclave.",Lab 4.18
 VPN,SRG-NET-000138-VPN-000490,CAT II,The VPN Gateway must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users).,Lab 4.1
 VPN,SRG-NET-000140-VPN-000500,CAT I,"The VPN Gateway must use multifactor authentication (e.g., DoD PKI) for network access to non-privileged accounts.",Lab 4.6
 VPN,SRG-NET-000145-VPN-000510,CAT II,The VPN Client must implement multifactor authentication for network access to nonprivileged accounts such that one of the factors is provided by a device separate from the system gaining access.,Lab 4.6
+VPN,SRG-NET-000147-VPN-000520,CAT II,The TLS VPN must be configured to use replay-resistant authentication mechanisms for network access to nonprivileged accounts.,Lab 4.15
 VPN,SRG-NET-000147-VPN-000530,CAT II,The IPsec VPN Gateway must use anti-replay mechanisms for security associations.,Lab 4.3
 VPN,SRG-NET-000148-VPN-000540,CAT II,The VPN Gateway must uniquely identify all network-connected endpoint devices before establishing a connection.,Lab 4.9
 VPN,SRG-NET-000164-VPN-000560,CAT II,"The VPN Gateway, when utilizing PKI-based authentication, must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor.",Lab 4.4
+VPN,SRG-NET-000165-VPN-000570,CAT II,"The site-to-site VPN, when using PKI-based authentication for devices, must enforce authorized access to the corresponding private key.",Lab 4.17
 VPN,SRG-NET-000166-VPN-000580,CAT II,"The Remote Access VPN Gateway must use a separate authentication server (e.g., LDAP, RADIUS, TACACS+) to perform user authentication.",Lab 4.6
 VPN,SRG-NET-000166-VPN-000590,CAT II,The VPN Gateway must map the authenticated identity to the user account for PKI-based authentication.,Lab 4.6
+VPN,SRG-NET-000168-VPN-000600,CAT II,"The VPN Gateway must use FIPS-validated SHA-2 or higher hash function to protect the integrity of hash message authentication code (HMAC), Key Derivation Functions (KDFs), Random Bit Generation, hash-only applications, and digital signature verification.",Lab 4.16
+VPN,SRG-NET-000169-VPN-000610,CAT II,The VPN Gateway must uniquely identify and authenticate non-organizational users (or processes acting on behalf of non-organizational users).,Lab 4.19
+VPN,SRG-NET-000205-VPN-000710,CAT II,The VPN Gateway must be configured to route sessions to an IDPS for inspection.,Lab 4.19
 VPN,SRG-NET-000213-VPN-000720,CAT III,The VPN Gateway must terminate all network connections associated with a communications session at the end of the session.,Lab 4.8
+VPN,SRG-NET-000213-VPN-000721,CAT II,The Remote Access VPN Gateway must terminate remote access network connections after an organization-defined time period.,Lab 4.14
+VPN,SRG-NET-000230-VPN-000770,CAT II,The VPN Gateway must use FIPS 140-2 compliant mechanisms for authentication to a cryptographic module.,Lab 4.16
 VPN,SRG-NET-000230-VPN-000780,CAT I,The IPSec VPN must be configured to use FIPS-validated SHA-2 at 384 bits or higher for Internet Key Exchange (IKE).,Lab 4.2
 VPN,SRG-NET-000230-VPN-002436,CAT II,The VPN Gateway must use Always On VPN connections for remote computing.,Lab 4.7
+VPN,SRG-NET-000231-VPN-000790,CAT II,The VPN Gateway must invalidate session identifiers upon user logoff or other session termination.,Lab 4.14
+VPN,SRG-NET-000233-VPN-000800,CAT II,The VPN Gateway must recognize only system-generated session identifiers.,Lab 4.14
+VPN,SRG-NET-000234-VPN-000810,CAT II,The VPN Gateway must generate unique session identifiers using FIPS-validated Random Number Generator (RNG) based on the Deterministic Random Bit Generators (DRBG) algorithm.,Lab 4.14
+VPN,SRG-NET-000235-VPN-000820,CAT II,"The VPN Gateway must fail to a secure state if system initialization fails, shutdown fails, or aborts fail.",Lab 4.21
+VPN,SRG-NET-000313-VPN-001050,CAT II,The VPN Gateway must be configured to perform an organization-defined action if the audit reveals unauthorized activity.,Lab 4.13
 VPN,SRG-NET-000314-VPN-001060,CAT II,The VPN Gateway administrator accounts or security policy must be configured to allow the system administrator to immediately disconnect or disable remote access to devices and/or users when needed.,Lab 4.8
 VPN,SRG-NET-000317-VPN-001090,CAT I,The IPsec VPN Gateway must use AES encryption for the Internet Key Exchange (IKE) proposal to protect confidentiality of remote access sessions.,Lab 4.2
+VPN,SRG-NET-000323-VPN-001123,CAT II,"The VPN Gateway must use organization-defined security attributes associated with organization-defined information, source, and destination objects to enforce organization-defined information flow control policies as a basis for flow control decisions.",Lab 4.19
+VPN,SRG-NET-000325-VPN-001125,CAT II,"The VPN Gateway must uniquely identify and authenticate source by organization, system, application, and/or individual for information transfer.",Lab 4.19
+VPN,SRG-NET-000326-VPN-001126,CAT II,"The VPN Gateway must uniquely identify and authenticate destination by organization, system, application, and/or individual for information transfer.",Lab 4.19
+VPN,SRG-NET-000328-VPN-001128,CAT II,"The VPN Gateway, when transferring information between different security domains, must apply the same security policy filtering to metadata as it applies to data payloads.",Lab 4.19
 VPN,SRG-NET-000334-VPN-001260,CAT II,The VPN Gateway must off-load audit records onto a different system or media than the system being audited.,Lab 4.10
+VPN,SRG-NET-000335-VPN-001270,CAT II,"The VPN Gateway must generate a log record or an SNMP trap that can be forwarded as an alert to, at a minimum, the SCA and ISSO, of all log failure events where the detection and/or prevention function is unable to write events to either local storage or the centralized server.",Lab 4.13
 VPN,SRG-NET-000337-VPN-001290,CAT II,The VPN Gateway must renegotiate the IPsec security association (SA) after eight hours or less.,Lab 4.3
 VPN,SRG-NET-000337-VPN-001300,CAT II,The VPN Gateway must renegotiate the IKE security association (SA) after eight hours or less.,Lab 4.2
 VPN,SRG-NET-000341-VPN-001350,CAT II,The VPN Gateway must accept the Common Access Card (CAC) credential.,Lab 4.6
 VPN,SRG-NET-000342-VPN-001360,CAT II,The VPN Gateway must electronically verify the Common Access Card (CAC) credential.,Lab 4.6
 VPN,SRG-NET-000343-VPN-001370,CAT II,The VPN Gateway must authenticate all network-connected endpoint devices before establishing a connection.,Lab 4.9
+VPN,SRG-NET-000345-VPN-002430,CAT II,The VPN Gateway must implement a local cache of revocation data to support path discovery and validation in case of the inability to access revocation information via the network.,Lab 4.17
+VPN,SRG-NET-000352-VPN-001460,CAT II,The VPN Gateway must use an approved Commercial Solution for Classified (CSfC) when transporting classified traffic across an unclassified network.,Lab 4.22
 VPN,SRG-NET-000355-VPN-002433,CAT II,The VPN Gateway providing authentication intermediary services must only accept end entity certificates (user or machine) issued by DOD PKI or DOD-approved PKI Certification Authorities (CAs) for the establishment of VPN sessions.,Lab 4.4
 VPN,SRG-NET-000369-VPN-001620,CAT II,The VPN Gateway must disable split-tunneling for remote clients VPNs.,Lab 4.7
 VPN,SRG-NET-000371-VPN-001640,CAT I,The IPsec VPN Gateway must specify Perfect Forward Secrecy (PFS) during Internet Key Exchange (IKE) negotiation.,Lab 4.3
 VPN,SRG-NET-000371-VPN-001650,CAT I,The VPN Gateway and Client must be configured to protect the confidentiality and integrity of transmitted information.,Lab 4.1
+VPN,SRG-NET-000372-VPN-001660,CAT II,The VPN Gateway must implement cryptographic mechanisms to prevent unauthorized disclosure of information and/or detect changes to information during transmission.,Lab 4.15
+VPN,SRG-NET-000400-VPN-001940,CAT I,"For accounts using password authentication, the site-to-site VPN Gateway must use SHA-2 or later protocol to protect the integrity of the password authentication process.",Lab 4.16
+VPN,SRG-NET-000492-VPN-001980,CAT II,The VPN Gateway must generate log records when successful and/or unsuccessful VPN connection attempts occur.,Lab 4.12
+VPN,SRG-NET-000510-VPN-002160,CAT II,The VPN Gateway must use a FIPS-validated cryptographic module to generate cryptographic hashes.,Lab 4.16
 VPN,SRG-NET-000510-VPN-002170,CAT II,The VPN Gateway must use a FIPS-validated cryptographic module to implement encryption services for unclassified information requiring confidentiality.,Lab 4.1
+VPN,SRG-NET-000510-VPN-002180,CAT II,The IPsec VPN Gateway IKE must use NIST FIPS-validated cryptography to implement encryption services for unclassified VPN traffic.,Lab 4.16
 VPN,SRG-NET-000512-VPN-002220,CAT I,The IPsec VPN Gateway must use Internet Key Exchange (IKE) for IPsec VPN Security Associations (SAs).,Lab 4.2
 VPN,SRG-NET-000518-VPN-002280,CAT II,The VPN Client logout function must be configured to terminate the session on/with the VPN Gateway.,Lab 4.8
 VPN,SRG-NET-000519-VPN-002290,CAT II,The VPN Client must display an explicit logout message to users indicating the reliable termination of authenticated communications sessions.,Lab 4.11
+VPN,SRG-NET-000520-VPN-002295,CAT II,The VPN Gateway must dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined.,Lab 4.19
+VPN,SRG-NET-000522-VPN-002320,CAT II,"For site-to-site, VPN Gateway must be configured to store only cryptographic representations of pre-shared Keys (PSKs).",Lab 4.20
 VPN,SRG-NET-000525-VPN-002330,CAT I,The IPsec VPN must use AES256 or greater encryption for the IPsec proposal to protect the confidentiality of remote access sessions.,Lab 4.3
 VPN,SRG-NET-000530-VPN-002340,CAT II,"The TLS VPN Gateway that supports Government-only services must prohibit client negotiation to TLS 1.1, TLS 1.0, SSL 2.0, or SSL 3.0.",Lab 4.11
+VPN,SRG-NET-000540-VPN-002350,CAT II,The TLS VPN Gateway that supports citizen- or business-facing network devices must prohibit client negotiation to SSL 2.0 or SSL 3.0.,Lab 4.15
+VPN,SRG-NET-000550-VPN-002360,CAT II,The VPN Gateway that provides a Simple Network Management Protocol (SNMP) Network Management System (NMS) must configure SNMPv3 to use FIPS-validated AES cipher block algorithm.,Lab 4.20
+VPN,SRG-NET-000565-VPN-002390,CAT I,The VPN remote access server must be configured use cryptographic algorithms approved by NSA to protect NSS for remote access to a classified network.,Lab 4.22
+VPN,SRG-NET-000565-VPN-002400,CAT I,The VPN gateway must use cryptographic algorithms approved by NSA to protect NSS when transporting classified traffic across an unclassified network.,Lab 4.22
+VPN,SRG-NET-000570-VPN-002400,CAT II,The VPN Gateway must use a FIPS-validated cryptographic module to provision digital signatures.,Lab 4.16
+VPN,SRG-NET-000575-VPN-002405,CAT II,The VPN Gateway must use a FIPS-validated cryptographic module to implement encryption services for unclassified information requiring confidentiality.,Lab 4.16
 VPN,SRG-NET-000580-VPN-002410,CAT II,The VPN Gateway must validate certificates used for Transport Layer Security (TLS) functions by performing RFC 5280-compliant certification path validation.,Lab 4.4
+VPN,SRG-NET-000580-VPN-002431,CAT II,The VPN Gateway must configure OCSP to ensure revoked user certificates are prohibited from establishing an allowed session.,Lab 4.17
+VPN,SRG-NET-000580-VPN-002432,CAT II,The VPN Gateway must configure OCSP to ensure revoked machine certificates are prohibited from establishing an allowed session.,Lab 4.17
+VPN,SRG-NET-000705-VPN-000110,CAT II,The VPN Gateway must employ organization-defined controls by type of denial of service (DoS) to achieve the DoS objective.,Lab 4.21
+VPN,SRG-NET-000715-VPN-000120,CAT II,The VPN Gateway must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions.,Lab 4.19
+VPN,SRG-NET-000760-VPN-000160,CAT II,The VPN Gateway must establish organization-defined alternate communications paths for system operations organizational command and control.,Lab 4.21

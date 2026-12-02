@@ -24,6 +24,7 @@ the SRG and STIG terms this volume builds on.
 - **Invalid certificate action** — the FortiClient setting (`endpoint_control/invalid_cert_action`) that allows, warns about, or denies a connection to an EMS whose certificate does not validate.
 - **Lab column** — the last column of each SRG table in Chapter 01, which links an SRG ID to the lab that proves it.
 - **No direct requirement** — the label for a feature that implements no UEM or VPN requirement of its own; if it is not needed, it falls under the UEM Server requirement to disable non-essential capabilities.
+- **Observation lab** — a requirement lab for a requirement that no feature of Chapter 01 cites: it has little or nothing to configure, and it passes when the product shows or records what the requirement asks for (Labs 2.22 to 2.28).
 - **Prerequisite** — anything that must exist or be configured before a row's pane, XML setting, or command can meet its requirement, such as a license, a certificate, an external server, or a FortiGate; each has an ID (P1 to P25).
 - **Requirement lab** — a lab that configures the setting behind a group of SRG requirements, proves it with a positive test, and proves the control with a negative test.
 - **Security posture tag** — a tag that an EMS tagging rule gives an endpoint from its operating system, software, vulnerabilities, and certificates (called a Zero Trust tag before 7.4); FortiGate uses the tags in firewall and ZTNA policies.

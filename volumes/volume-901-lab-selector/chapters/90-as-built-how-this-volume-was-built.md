@@ -204,6 +204,8 @@ One line of the page was wrong for the new lab set. The evidence instructions in
 - The evidence instructions name the command of each ticked lab set that has a prefix, for example *In a lab of FortiClient and EMS, `sudo emscli system get info` shows the release.*
 - The self-test got one check for that text, which makes 323.
 
+On the same day Volume CCIV got 22 more labs, for the 119 requirements of the UEM Server and VPN SRGs that its map does not cite. The sync read them from the lab chapters, so the lab set went from 36 labs and 124 requirements to 58 labs and 243 requirements with no change to the catalog or to the code of the page. The page names `ems-204` as the device under test for every lab of the lab set, also for Labs `ems-4.12` to `ems-4.22`, which test the gateway `fgt-202`.
+
 ### What was tested, and what was not
 
 The checks of this table ran on 2026-11-23, on a local copy of the published folder, except the last row. On 2026-11-24 the self-test, the walkthrough test, the check of the lab scripts, and `validate.sh` ran again, and the table of section 6 was tried by hand. They ran once more on the same day, after each lab network took a block of its own size, and section 6 was tried by hand again.

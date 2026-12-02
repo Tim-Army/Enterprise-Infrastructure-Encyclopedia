@@ -37,9 +37,9 @@ The first card of the page is **Labs**. It asks two things:
 | FortiSwitch | CCI | 41 | Two FortiSwitch units, which are hardware | None. The optional console server labs of its Chapter 08 need a console server |
 | FortiAnalyzer | CCII | 17 | `faz-202`, a FortiAnalyzer-VM | `faz-202`, `fgt-202`, `mail-202`, and the optional `faz-202b` |
 | FortiManager | CCIII | 17 | `fmg-203`, a FortiManager-VM | `fmg-203`, and three hosts of the FortiAnalyzer lab set: `fgt-202`, `mail-202`, and the optional `faz-202` |
-| FortiClient and EMS | CCIV | 36 | `ems-204`, a FortiClient EMS server on one of four host operating systems, and its FortiClient endpoints | `ems-204`, `dc-204`, `ds-204`, the optional `ems-204b`, eight endpoints (`fct-204w` to `fct-204c`), and three hosts of the FortiAnalyzer lab set: `fgt-202`, `mail-202`, and the optional `faz-202` |
+| FortiClient and EMS | CCIV | 58 | `ems-204`, a FortiClient EMS server on one of four host operating systems, and its FortiClient endpoints | `ems-204`, `dc-204`, `ds-204`, the optional `ems-204b`, eight endpoints (`fct-204w` to `fct-204c`), and three hosts of the FortiAnalyzer lab set: `fgt-202`, `mail-202`, and the optional `faz-202` |
 
-The FortiSwitch labs prove 185 requirements, the FortiAnalyzer labs prove 65 requirements, the FortiManager labs prove 79 requirements, and the FortiClient and EMS labs prove 124 requirements. The page takes these numbers from the lab chapters, so they change when a chapter does.
+The FortiSwitch labs prove 185 requirements, the FortiAnalyzer labs prove 65 requirements, the FortiManager labs prove 79 requirements, and the FortiClient and EMS labs prove 243 requirements. The page takes these numbers from the lab chapters, so they change when a chapter does.
 
 Certification labs and learning labs will be added as lab sets of their own kind. [Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md) describes how.
 

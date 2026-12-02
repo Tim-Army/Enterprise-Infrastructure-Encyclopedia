@@ -11,7 +11,7 @@
 > shows which FortiClient or EMS release introduced each feature, which
 > requirement it helps meet, and the EMS GUI pane, FortiClient XML setting,
 > or `emscli` command that configures it. Every table has a CSV download.
-> Three lab chapters test each of the 124 requirements on an EMS 8.0 server
+> Three lab chapters test each of the 243 requirements of the three SRGs on an EMS 8.0 server
 > built on each of its four host operating systems, with an endpoint for each
 > operating system type of FortiClient, in the lab that Chapter 999 builds.
 
@@ -33,18 +33,29 @@ The volume has six chapters:
   208 entries of the FortiClient & FortiClient EMS New Features Guides for
   7.0 to 8.0), the release of the product that introduced each one, the
   requirement it maps to among 124 (71 UEM Server, 14 UEM Agent, and 39 VPN),
-  the pane, XML setting, or command that meets it, and 25 prerequisites.
-- **Chapter 02** holds the **UEM Server SRG requirement labs**: 21 labs for
-  the 71 requirements of EMS. Seventeen configure a setting and test it both
+  the pane, XML setting, or command that meets it, and 25 prerequisites. Its
+  requirement reference lists all 243 requirements of the three SRGs: the
+  124 of the map, and 119 that no feature cites.
+- **Chapter 02** holds the **UEM Server SRG requirement labs**: 32 labs for
+  the 137 requirements of the SRG. Labs 2.1 to 2.21 cover the 71 requirements
+  of the map. Seventeen configure a setting and test it both
   ways. Four gap labs cover the 15 requirements EMS cannot meet: local
   administrator password rules, signed policies, audit records of account
   events, a lockout held until released, and a signature check of updates.
+  Labs 2.22 to 2.32 cover the 66 requirements that no feature cites: seven
+  test sessions, logon cryptography, audit records, input validation, and
+  certificate logon by observation, and four gap labs cover 17 requirements
+  for which the guides show no setting.
 - **Chapter 03** holds the **UEM Agent SRG requirement labs**: four labs for
   the 14 requirements of the managed FortiClient agent, with one gap lab for
   signed policies and FIPS-validated cryptography on the agent.
-- **Chapter 04** holds the **VPN SRG requirement labs**: eleven labs for the
-  39 requirements of the remote access client, with one gap lab for the TLS
-  version of SSL VPN and the logout message.
+- **Chapter 04** holds the **VPN SRG requirement labs**: 22 labs for the 92
+  requirements of the SRG. Labs 4.1 to 4.11 cover the 39 requirements of the
+  remote access client, with one gap lab for the TLS version of SSL VPN and
+  the logout message. Labs 4.12 to 4.22 test the 53 gateway requirements on
+  the FortiGate `fgt-202` of the lab, with the FortiOS commands of Volume
+  CLXXII Chapter 30, and one of them records the three requirements for
+  classified traffic.
 - **Chapter 90**, the as-built chapter, records how Chapter 01 was built, when, and
   from which sources, what changed after the first build, the move from
   Volume CLXXII, and how the labs were built.
@@ -66,7 +77,7 @@ as its table.
 | --- | --- | ---: | --- |
 | 01 | FortiClient and EMS prerequisites | 25 | `01-forticlient-and-ems-feature-version-and-srg-map-prerequisites.csv` |
 | 01 | The FortiClient and EMS feature map | 185 | `01-forticlient-and-ems-feature-version-and-srg-map-feature-map.csv` |
-| 01 | Requirement reference | 124 | `01-forticlient-and-ems-feature-version-and-srg-map-requirements.csv` |
+| 01 | Requirement reference | 243 | `01-forticlient-and-ems-feature-version-and-srg-map-requirements.csv` |
 
 The files moved with the chapter, so the download addresses changed. The
 addresses under `data/volume-172-disa-srgs-and-stigs/` that began with `27-`
@@ -75,9 +86,9 @@ no longer exist.
 ## Chapters
 
 1. [FortiClient and EMS Feature, Version, and SRG Map](chapters/01-forticlient-and-ems-feature-version-and-srg-map.md) — 185 FortiClient and FortiClient EMS features (63 core platform features and every feature in the 7.0 to 8.0 New Features Guides) with the FortiClient or EMS release that introduced each, the UEM Server, UEM Agent, or VPN SRG requirement it maps to, and the EMS GUI pane, FortiClient XML setting, or emscli command that meets it.
-2. [Unified Endpoint Management Server SRG Requirement Labs](chapters/02-unified-endpoint-management-server-srg-requirement-labs.md) — 21 labs for the 71 UEM Server SRG requirements of EMS: the host and its release, FIPS mode, the console path, certificates, administrators and roles, logon protections, directory and SAML logon, logs, alerts, backup, time, endpoint management, signed installers, and four gap labs.
+2. [Unified Endpoint Management Server SRG Requirement Labs](chapters/02-unified-endpoint-management-server-srg-requirement-labs.md) — 32 labs for the 137 UEM Server SRG requirements: the host and its release, FIPS mode, the console path, certificates, administrators and roles, logon protections, directory and SAML logon, logs, alerts, backup, time, endpoint management, signed installers, sessions, the content of audit records, input validation, certificate logon, and eight gap labs.
 3. [Unified Endpoint Management Agent SRG Requirement Labs](chapters/03-unified-endpoint-management-agent-srg-requirement-labs.md) — Four labs for the 14 UEM Agent SRG requirements of FortiClient: enrollment and the disconnect lock, trust in the EMS certificate, agent audit records, and one gap lab.
-4. [Virtual Private Network SRG Requirement Labs](chapters/04-virtual-private-network-srg-requirement-labs.md) — Eleven labs for the 39 VPN SRG requirements of the client: the provisioned IPsec tunnel, IKE phase 1 and IPsec phase 2, gateway certificate validation, the banner, user and device authentication, traffic flow, session end, log off-loading, and one gap lab.
+4. [Virtual Private Network SRG Requirement Labs](chapters/04-virtual-private-network-srg-requirement-labs.md) — 22 labs for the 92 VPN SRG requirements: for the client, the provisioned IPsec tunnel, IKE phase 1 and IPsec phase 2, gateway certificate validation, the banner, user and device authentication, traffic flow, session end, log off-loading, and one gap lab; for the gateway, its log records, sessions, TLS and FIPS cryptography, certificate revocation, prohibited protocols, policies, stored keys, failure, and one gap lab.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — how and when Chapter 01 was built, from which sources, and what changed after the first build, including the move from Volume CLXXII and the requirement labs.
 999. [Shared Lab Infrastructure](chapters/999-shared-lab-infrastructure.md) — The lab the requirement labs run on, in 18 build labs: the EMS server on each of four host operating systems, two directory servers, the FortiGate, an endpoint for each of eight operating system types, and the baseline.
 
@@ -101,8 +112,8 @@ chapters that map requirements and record how the volume was built. Chapter
 999 has the labs (999.1 to 999.18) that build the EMS server on each host
 operating system, the directory servers, and the endpoints on the lab network
 of Volume CCI, and take the baseline. Chapters 02, 03, and 04 have the
-requirement labs that run on that lab: 36 labs for the 124 requirements of
-Chapter 01. The Lab column of Chapter 01 links each SRG ID to its lab. No lab
+requirement labs that run on that lab: 58 labs for the 243 requirements of
+Chapter 01's requirement reference. The Lab column of Chapter 01 links each SRG ID to its lab. No lab
 has been run yet, and each lab chapter says so.
 
 ## Software and platform baseline
