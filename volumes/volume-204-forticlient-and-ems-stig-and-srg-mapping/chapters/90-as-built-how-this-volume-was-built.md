@@ -278,6 +278,30 @@ labs:
 Eleven labs needed no change: Labs 2.22, 2.24, 2.25, 2.27, 2.31, 2.32,
 4.12, 4.13, 4.20, 4.21, and 4.22.
 
+The owner then asked for the same review against the fix text. For 113 of
+the 119 rules the fix text repeats the title as an instruction, and the
+labs matched it. The review changed six labs:
+
+- **Lab 2.23.** The fix text of the TLS version rule names TLS 1.2 too, so
+  the conflict is in the title, the check text, and the fix text.
+- **Lab 2.27.** The fix text names the ISSM and the ISSO as the only readers
+  of error messages. The lab now lists the roles that may read the logs and
+  the accounts that hold them.
+- **Lab 4.13.** The fix text of the two log protection rules gives file
+  system permissions and a limit on log locations as examples. The lab now
+  records the administrator profile as the permission and lists the log
+  locations. The review also found that the lab said Volume CLXXII Chapter
+  30 has no command for the log permission of a profile. It has one, and
+  the lab now uses it.
+- **Lab 4.14.** The fix text says to end all remote access connections
+  after the period, so the lab now covers the SSL VPN portal as well.
+- **Lab 4.17.** The check text and the fix text name certificates of the
+  DoD PKI. The lab now says that `ca-201` stands for it.
+- **Lab 4.20.** The fix text asks for a FIPS-validated AES. The lab now
+  says that it does not prove the validation.
+
+The discussion text of the rules was not compared.
+
 ### The CSV files
 
 One script writes the downloads:

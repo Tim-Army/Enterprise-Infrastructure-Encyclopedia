@@ -606,12 +606,13 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-2. Give the test administrator a profile that may not change the system. The command is from Volume CLXXII Chapter 30. The log permission of a profile has no command there: set it to none in the profile, in words.
+2. Give the test administrator a profile that may not change the system. The profile also has no access to the logs. Both commands are from Volume CLXXII Chapter 30.
 
    ```text
    config system accprofile
        edit lab-readonly
            set sysgrp read
+           set loggrp none
        next
    end
    config system admin
@@ -645,7 +646,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Negative test.** The test administrator cannot open the log, and cannot delete or clear it: each attempt is refused and leaves a record. No administrator can edit a single record. If the read-only administrator can clear the log, `SRG-NET-000100-VPN-000390` fails.
 
-**Evidence.** The profile and stitch configuration, the refused attempts of the test administrator, the two emails with their headers, and the log failure event.
+**Evidence.** The profile and stitch configuration, the refused attempts of the test administrator, the two emails with their headers, and the log failure event. The fix text of `SRG-NET-000099-VPN-000380` and `SRG-NET-000100-VPN-000390` gives file system permissions and a limit on the places that hold log data as examples, and says that the method depends on the design of the system. FortiOS gives an administrator no access to the log files, so the administrator profile is the permission: record that, and list the places that hold the log, which are the local disk of `fgt-202` and `faz-202`.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `fgt-202` and the endpoint (Lab 999.18).
 
@@ -690,7 +691,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-3. Read the session termination period and the number of sessions for each user in the SSP. The check text of `SRG-NET-000213-VPN-000721` makes a missing period a finding by itself: the period has to come from a risk assessment and be written in the SSP. For the lab, write down the values you test with. Then set the time after which the gateway ends a remote access session. Chapter 30 gives the key life of phase 1, which forces a new authentication when the client holds no saved password (Lab 4.2).
+3. Read the session termination period and the number of sessions for each user in the SSP. The check text of `SRG-NET-000213-VPN-000721` makes a missing period a finding by itself: the period has to come from a risk assessment and be written in the SSP. For the lab, write down the values you test with. Then set the time after which the gateway ends a remote access session. Chapter 30 gives the key life of phase 1, which forces a new authentication when the client holds no saved password (Lab 4.2). The fix text says to end all remote access connections after the period, so a portal of step 2 needs the period too. The idle timeout there ends only a session without traffic, and Chapter 30 has no command for a fixed session time of the portal: set it in words, and record it.
 
    ```text
    config vpn ipsec phase1-interface
@@ -865,7 +866,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Negative test.** The revoked user certificate and the revoked machine certificate are refused, and the log of `fgt-202` names the revocation. With `ca-201` unreachable and no valid copy, a connection is refused. The private key cannot be shown, and the backup holds it only in encrypted form: a key in clear text fails `SRG-NET-000165-VPN-000570`.
 
-**Evidence.** The certificate settings, the accepted and refused connections with their log records, the state of the CRL copy, and the result of the export attempt. The lab has no CAC, so the user certificates are files. Two rows have a condition in their check text. `SRG-NET-000345-VPN-002430` is not applicable when the gateway does not act as an intermediary for certificate logon of users. `SRG-NET-000165-VPN-000570` is not applicable when devices do not authenticate with certificates, and it is written for a site-to-site VPN, which this lab does not have: record it from the key management of the one gateway.
+**Evidence.** The certificate settings, the accepted and refused connections with their log records, the state of the CRL copy, and the result of the export attempt. The lab has no CAC, so the user certificates are files. The check text and the fix text of the two revocation rows name certificates of the DoD PKI: `ca-201` stands for it here, so the result shows the mechanism and not the DoD revocation sources. Two rows have a condition in their check text. `SRG-NET-000345-VPN-002430` is not applicable when the gateway does not act as an intermediary for certificate logon of users. `SRG-NET-000165-VPN-000570` is not applicable when devices do not authenticate with certificates, and it is written for a site-to-site VPN, which this lab does not have: record it from the key management of the one gateway.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `fgt-202` and the endpoint (Lab 999.18).
 
@@ -1003,7 +1004,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Negative test.** No command of `fgt-202` shows the key in clear text. A query with SNMPv1 or SNMPv2c gets no answer, and so does an SNMPv3 query without privacy or with DES. An answer to any of them fails `SRG-NET-000550-VPN-002360`.
 
-**Evidence.** The tunnel configuration and the backup lines with the `ENC` value replaced by `<SECRET>`, the SNMP user, the answered and the unanswered queries, and the capture.
+**Evidence.** The tunnel configuration and the backup lines with the `ENC` value replaced by `<SECRET>`, the SNMP user, the answered and the unanswered queries, and the capture. The fix text of `SRG-NET-000550-VPN-002360` asks for a FIPS-validated AES. The lab does not prove the validation: record the FIPS-CC state of `fgt-202` and the module certificate of its release (Lab 4.16).
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `fgt-202` and the endpoint (Lab 999.18).
 
