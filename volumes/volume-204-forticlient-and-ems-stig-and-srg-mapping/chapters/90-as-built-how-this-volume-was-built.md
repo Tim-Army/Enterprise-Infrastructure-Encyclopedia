@@ -250,6 +250,34 @@ random number generator (Labs 2.23, 4.14, and 4.16), a CAC (Labs 2.28 and
 The Lab Selector names `ems-204` as the device under test for every lab of
 the lab set, also for the labs that test `fgt-202`. No lab has been run.
 
+On 2026-12-02 the owner asked for a review of the 22 labs against the check
+text of each of the 119 rules in the SRG files. For most rules the check
+text repeats the title, and the labs matched it. The review changed eleven
+labs:
+
+- **Conditions of the check text.** Fifteen UEM Server rules are not
+  applicable when EMS uses the DoD central directory service for the logon
+  of its administrators. Labs 2.23, 2.26, 2.28, 2.29, and 2.30 now say so,
+  and Lab 2.30 says that its directory step makes its six rows not
+  applicable. Labs 4.15, 4.17, and 4.18 name the conditions of five VPN
+  rules.
+- **The system security plan.** The check text of the session termination
+  rule makes a missing period in the SSP a finding. Lab 4.14 now reads the
+  SSP first.
+- **Revocation.** The check text accepts OCSP or a CRL. Lab 4.17 said to
+  record the two rows as not run without an OCSP responder, which was
+  wrong.
+- **Rules read too narrowly.** The private key rule of Lab 4.17 asks for a
+  FIPS-compliant key management process. The password rule of Lab 4.16
+  covers any account with a password, not only a site-to-site tunnel. The
+  rule on non-organizational users in Lab 4.19 asks that such users are
+  identified and authenticated, not refused, and the lab now has a test
+  user for it. The same lab did not mention the filtering of metadata.
+  Lab 2.23 did not name the nonprivileged account.
+
+Eleven labs needed no change: Labs 2.22, 2.24, 2.25, 2.27, 2.31, 2.32,
+4.12, 4.13, 4.20, 4.21, and 4.22.
+
 ### The CSV files
 
 One script writes the downloads:

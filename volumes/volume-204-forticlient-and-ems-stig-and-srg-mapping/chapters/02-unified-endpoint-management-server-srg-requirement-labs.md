@@ -864,13 +864,13 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 2. From `admin-201`, list the protocol versions and cipher suites that the console (port 443) and the endpoint control port (8013) accept, with a TLS test tool. Record each accepted version and suite, and mark every suite that uses a pre-shared key.
 3. Read the signature algorithm of the server certificates under *System Settings > EMS Server Certificates* (Lab 2.4), and of one FortiClient installer that EMS signed (Lab 2.15).
-4. Capture one administrator logon and one endpoint registration on `admin-201` or on a mirror port.
+4. Capture one administrator logon, one endpoint registration, and one logon of an endpoint user who verifies with EMS (*User Management*), on `admin-201` or on a mirror port. The endpoint user is the nonprivileged account of `SRG-APP-000157-UEM-000091`.
 
 **Positive test.** FIPS mode is on. Both ports accept TLS 1.2 or higher with suites whose hash is SHA-256 or higher, and no suite with a pre-shared key, or only such suites of 112 bits or more. The certificates and the installer signature use SHA-256 or higher. The captures show only TLS records: no password and no hash of it in clear text. Two logons give two different session identifiers.
 
 **Negative test.** Offer SSL 2.0, SSL 3.0, TLS 1.0, and TLS 1.1 to both ports: each handshake is refused. Replay the captured logon records to the console from another host: no session results. Offer only SHA-1 suites: refused. The title of `SRG-APP-000560-UEM-000394` in UEM Server SRG V2R6 names TLS 1.2 among the versions to prohibit, while `SRG-APP-000014-UEM-000009` requires TLS 1.2 or higher. Record what the server accepts, and ask the assessor which text applies.
 
-**Evidence.** The FIPS output, the list of accepted versions and suites for both ports, the certificate and signature algorithms, the captures, and the refused handshakes. The lab does not prove that the random number generator or a hash function is FIPS-validated. Record the module certificate that Fortinet names for the release, as Lab 2.2 does.
+**Evidence.** The FIPS output, the list of accepted versions and suites for both ports, the certificate and signature algorithms, the captures, and the refused handshakes. The lab does not prove that the random number generator or a hash function is FIPS-validated. Record the module certificate that Fortinet names for the release, as Lab 2.2 does. The check text of `SRG-APP-000156-UEM-000090` and `SRG-APP-000157-UEM-000091` says that they are not applicable when EMS uses the DoD central directory service for the logon of its administrators (Lab 2.8). Record that disposition where it holds. The result of this lab then describes the local accounts that remain, such as the built-in admin.
 
 **Return to baseline.** Restore the `baseline-204` snapshot of `ems-204` (Lab 999.18).
 
@@ -976,7 +976,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Negative test.** An event with no record is a finding for the requirement of that row. If EMS writes no record for the disabling by inactivity, record that the only trace is the *Last login or activation* column, which the removal of the account erases.
 
-**Evidence.** A table of the events with their times and the record found or not found, the raw log lines of EMS and of the host, and the same records on `faz-202`.
+**Evidence.** A table of the events with their times and the record found or not found, the raw log lines of EMS and of the host, and the same records on `faz-202`. The check text of the four account rows (`SRG-APP-000509-UEM-000384`, `SRG-APP-000028-UEM-000017`, `SRG-APP-000029-UEM-000018`, and `SRG-APP-000319-UEM-000192`) says that they are not applicable when EMS uses the DoD central directory service for the logon of its administrators (Lab 2.8). Record that disposition where it holds. The result of this lab then describes the local accounts that remain, such as the built-in admin.
 
 **Return to baseline.** Restore the `baseline-204` snapshot of `ems-204` (Lab 999.18).
 
@@ -1055,7 +1055,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Negative test.** A logon with the revoked certificate is refused. A certificate from another CA is refused. With `ca-201` unreachable and the CRL copy removed or expired, a logon is refused and not accepted without a status: if `fgt-202` accepts it, `SRG-APP-000175-UEM-000106` fails. An ordinary account of the host cannot read a key file.
 
-**Evidence.** The peer and CRL configuration of `fgt-202`, the refused and accepted logons with their times in the logs of `fgt-202` and of EMS, and the listing of the key files. The lab has no CAC, so the certificates are files from `ca-201`.
+**Evidence.** The peer and CRL configuration of `fgt-202`, the refused and accepted logons with their times in the logs of `fgt-202` and of EMS, and the listing of the key files. The lab has no CAC, so the certificates are files from `ca-201`. The check text of `SRG-APP-000175-UEM-000105` and `SRG-APP-000176-UEM-000107` says that they are not applicable when EMS uses the DoD central directory service for the logon of its administrators (Lab 2.8). Record that disposition where it holds. The result of this lab then describes the local accounts that remain, such as the built-in admin. In this lab the certificate logon itself goes through the identity provider, so say in the evidence which of the two readings the assessor takes: not applicable, or tested on `fgt-202` as written here.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `ems-204` and `fgt-202` (Lab 999.18).
 
@@ -1085,7 +1085,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Negative test.** The fourth session is the gap for `SRG-APP-000001-UEM-000001`. A user cannot lock the console and keep the session, which is the gap for the three session lock rows: the expiry ends the session. The time for which EMS accepts the disabled directory account is the gap for the cached authenticator, if it is longer than the organization allows.
 
-**Evidence.** The screenshots of the two panes and of the user menu, the four sessions, the expired session, the lock screen of `admin-201`, the times of step 5, and the dispositions: open findings with the compensating controls.
+**Evidence.** The screenshots of the two panes and of the user menu, the four sessions, the expired session, the lock screen of `admin-201`, the times of step 5, and the dispositions: open findings with the compensating controls. The check text of `SRG-APP-000400-UEM-000271` says that it is not applicable when EMS uses the DoD central directory service for the logon of its administrators (Lab 2.8). Record that disposition where it holds. The result of this lab then describes the local accounts that remain, such as the built-in admin. The check text of `SRG-APP-000001-UEM-000001` allows three sessions for a privileged account, so the fourth session is the one that counts.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `ems-204` and `dc-204` (Lab 999.18).
 
@@ -1116,7 +1116,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Negative test.** A local account that is 72 hours old still logs on, which is the gap for `SRG-APP-000024-UEM-000013`. The built-in admin logs on with no individual logon before it, which is the gap for `SRG-APP-000153-UEM-000087`. EMS sends no notice for the four account events by itself, and an event that Lab 2.26 found no record for gets no alert on `faz-202` either: record each such row as open without a compensating control.
 
-**Evidence.** The screenshots of the dialog and of the alert list, the refused logon of the expired directory account, the four alerts, the procedure for the built-in admin, and the dispositions.
+**Evidence.** The screenshots of the dialog and of the alert list, the refused logon of the expired directory account, the four alerts, the procedure for the built-in admin, and the dispositions. The check text of all six rows says that they are not applicable when EMS uses the DoD central directory service for the logon of its administrators (Lab 2.8). Record that disposition where it holds. The result of this lab then describes the local accounts that remain, such as the built-in admin. So step 3 does more than compensate: with every administrator in the directory, the six rows do not apply. The check text of `SRG-APP-000024-UEM-000013` also limits it to a server that supports temporary accounts, which EMS does not: record that too.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `ems-204` and `dc-204` (Lab 999.18).
 

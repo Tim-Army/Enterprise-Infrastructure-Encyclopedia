@@ -651,7 +651,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 ### Lab 4.14 — Gateway sessions: one session for each user, a time limit, and session identifiers
 
-**Goal.** Show that `fgt-202` limits a user to one remote access session, ends a session after the time the organization defines, and accepts only session identifiers it issued, none of them after a logoff.
+**Goal.** Show that `fgt-202` limits a user to one remote access session, or to the number in the system security plan (SSP), ends a session after the time the SSP defines, and accepts only session identifiers it issued, none of them after a logoff.
 
 | SRG ID | CAT | Requirement | Features in Chapter 01 |
 | --- | --- | --- | --- |
@@ -690,7 +690,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-3. Set the time after which the gateway ends a remote access session. Chapter 30 gives the key life of phase 1, which forces a new authentication when the client holds no saved password (Lab 4.2).
+3. Read the session termination period and the number of sessions for each user in the SSP. The check text of `SRG-NET-000213-VPN-000721` makes a missing period a finding by itself: the period has to come from a risk assessment and be written in the SSP. For the lab, write down the values you test with. Then set the time after which the gateway ends a remote access session. Chapter 30 gives the key life of phase 1, which forces a new authentication when the client holds no saved password (Lab 4.2).
 
    ```text
    config vpn ipsec phase1-interface
@@ -706,7 +706,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Negative test.** Connect as the same user from the second endpoint: `fgt-202` refuses the second session or ends the first. If both stay up, `SRG-NET-000053-VPN-000170` fails. Disconnect, and send a packet with the old identifiers: the gateway drops it and logs an unknown SPI. The lab does not prove that the random number generator is FIPS-validated: record the FIPS-CC state of `fgt-202` and the module certificate of its release.
 
-**Evidence.** The tunnel and portal configuration, the security associations of the first and the second connection, the refused or ended session, the forced re-authentication, and the dropped packet in the log.
+**Evidence.** The values of the SSP or the lab values that stand for them, the tunnel and portal configuration, the security associations of the first and the second connection, the refused or ended session, the forced re-authentication, and the dropped packet in the log.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `fgt-202` and the endpoint (Lab 999.18).
 
@@ -741,7 +741,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Negative test.** Offer SSL 2.0, SSL 3.0, TLS 1.0, and TLS 1.1 to each port: refused. Replay the captured records from another host: no session results, because the handshake values differ for each session. Offer a suite without encryption: refused.
 
-**Evidence.** The TLS setting, the certificate, the accepted versions and suites for each port, the refused handshakes, and the capture.
+**Evidence.** The TLS setting, the certificate, the accepted versions and suites for each port, the refused handshakes, and the capture. `SRG-NET-000540-VPN-002350` applies to a gateway that serves citizen-facing or business-facing devices. Record whether the gateway of the organization does, and keep the result either way.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `fgt-202` and the endpoint (Lab 999.18).
 
@@ -806,7 +806,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Positive test.** `fgt-202` reports FIPS-CC mode. The tunnel comes up, and the security associations show AES-256 and SHA-384 for IKE and for IPsec, with certificate signatures that use SHA-256 or higher. The administrator of `fgt-202` authenticates to the module with a password that the mode accepts, over an encrypted session.
 
-**Negative test.** In FIPS-CC mode, try to set a proposal with MD5 or SHA-1, or group 2: `fgt-202` refuses the value. A client that offers only SHA-1 does not connect. A tunnel between two gateways that authenticates with a password must protect it with SHA-2 too: the lab has one gateway, so record `SRG-NET-000400-VPN-001940` from the configuration only.
+**Negative test.** In FIPS-CC mode, try to set a proposal with MD5 or SHA-1, or group 2: `fgt-202` refuses the value. A client that offers only SHA-1 does not connect. For `SRG-NET-000400-VPN-001940`, connect with a user who authenticates with a password (Lab 4.12): the exchange runs inside the IKEv2 association, which SHA-384 protects, and the capture shows no password and no weaker hash. The title of that rule names a site-to-site gateway, and its check text names any account that uses a password. The lab has one gateway, so a tunnel between two gateways is recorded from the configuration only.
 
 **Evidence.** The FIPS-CC status, the phase 1 and phase 2 configuration, the security associations, the refused values, and the FIPS 140 certificate number that Fortinet names for the release. An evaluation FortiGate-VM cannot run this lab: record it as not run. The lab does not prove the validation itself.
 
@@ -827,7 +827,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Configure.**
 
-1. On `fgt-202`, check certificates with OCSP. The command is from Volume CLXXII Chapter 30. If `ca-201` runs no OCSP responder, record the two OCSP rows as not run, and go on with the CRL.
+1. On `fgt-202`, check certificates with OCSP. The command is from Volume CLXXII Chapter 30. The check text of the two revocation rows accepts OCSP or a CRL, so without an OCSP responder on `ca-201` the CRL of step 2 serves both rows. Their titles name OCSP: record which of the two the gateway used.
 
    ```text
    config vpn certificate setting
@@ -859,13 +859,13 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    ```
 
 4. Make the tunnel authenticate with certificates (Lab 4.6 for the client side), connect once with a user certificate and once with a machine certificate, and then revoke the second certificate of each kind on `ca-201`.
-5. Try to export the private key of the server certificate of `fgt-202`, in the GUI and in a backup of the configuration.
+5. Try to export the private key of the server certificate of `fgt-202`, in the GUI and in a backup of the configuration. Record how the key was made: generated on the gateway with a certificate signing request, or imported from a file. The check text of `SRG-NET-000165-VPN-000570` asks for a FIPS-compliant key management process for a site-to-site VPN that authenticates devices with certificates, so also record the FIPS-CC state of the gateway (Lab 4.16).
 
 **Positive test.** The tunnel comes up with the valid user certificate and with the valid machine certificate. With `ca-201` unreachable and a CRL copy that is still valid, both still connect.
 
 **Negative test.** The revoked user certificate and the revoked machine certificate are refused, and the log of `fgt-202` names the revocation. With `ca-201` unreachable and no valid copy, a connection is refused. The private key cannot be shown, and the backup holds it only in encrypted form: a key in clear text fails `SRG-NET-000165-VPN-000570`.
 
-**Evidence.** The certificate settings, the accepted and refused connections with their log records, the state of the CRL copy, and the result of the export attempt. The lab has no CAC, so the user certificates are files.
+**Evidence.** The certificate settings, the accepted and refused connections with their log records, the state of the CRL copy, and the result of the export attempt. The lab has no CAC, so the user certificates are files. Two rows have a condition in their check text. `SRG-NET-000345-VPN-002430` is not applicable when the gateway does not act as an intermediary for certificate logon of users. `SRG-NET-000165-VPN-000570` is not applicable when devices do not authenticate with certificates, and it is written for a site-to-site VPN, which this lab does not have: record it from the key management of the one gateway.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `fgt-202` and the endpoint (Lab 999.18).
 
@@ -899,7 +899,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Negative test.** Port 1723 and port 1701 do not answer, and the L2TP packets toward the lab network are dropped, with a record of the implicit deny. A site-to-site tunnel with L2TPv3 does not exist in this lab: record `SRG-NET-000075-VPN-000260` as not applicable if the organization uses none, and as not run otherwise.
 
-**Evidence.** The configuration search, the scan results, the deny records, and the disposition of the L2TPv3 row.
+**Evidence.** The configuration search, the scan results, the deny records, and the disposition of the L2TPv3 row. The check text makes `SRG-NET-000132-VPN-000480` and `SRG-NET-000075-VPN-000260` not applicable when the organization does not use L2TP. The test of the blocked packets is kept either way, because it shows that none crosses the boundary.
 
 **Return to baseline.** Restore the `baseline-204` snapshots of `fgt-202` and the endpoint (Lab 999.18).
 
@@ -920,7 +920,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 | `SRG-NET-000205-VPN-000710` | II | The VPN Gateway must be configured to route sessions to an IDPS for inspection. | — |
 | `SRG-NET-000715-VPN-000120` | II | The VPN Gateway must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions. | — |
 
-**Uses.** `fgt-202`, `ems-204`, `dc-204` with two test users in two groups, `files-201` and one other server of the lab, `admin-201`, and one desktop endpoint.
+**Uses.** `fgt-202`, `ems-204`, `dc-204` with two test users in two groups and a third test user who stands for a non-organizational user, such as a contractor of another organization, in a group of its own, `files-201` and one other server of the lab, `admin-201`, and one desktop endpoint.
 
 **Configure.**
 
@@ -958,11 +958,11 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    ```
 
 4. Add the security posture tag of Lab 2.14 to the policy as a condition, so that only an endpoint that EMS tags as compliant matches (Lab 4.9). This step has no command in this volume.
-5. Connect as the first user and as the second user, and try both servers each time.
+5. Connect as the first user, as the second user, and as the non-organizational user, and try both servers each time.
 
-**Positive test.** The first user reaches `files-201`. The traffic log of `fgt-202` names the user, the group, the endpoint, the source address from the remote range, the destination, the policy, and the tag, so source and destination are identified for each flow. The IPS sensor inspects the flow: a test signature from the endpoint is detected.
+**Positive test.** The first user reaches `files-201`. The traffic log of `fgt-202` names the user, the group, the endpoint, the source address from the remote range, the destination, the policy, and the tag, so source and destination are identified for each flow. The non-organizational user authenticates with an account of their own, and the log names that account and its group, so the user is identified as an individual and not as a shared guest. The IPS sensor inspects the flow: a test signature from the endpoint is detected. The policy and the sensor match on the headers of a session (addresses, ports, the user, and the tag) as well as on its content, which is the filtering of metadata that `SRG-NET-000328-VPN-001128` asks for when traffic crosses from the remote range into the lab segments.
 
-**Negative test.** The second user is refused at `files-201`, and the first user is refused at the other server: both leave deny records. Remove the tag from the endpoint in EMS, for example by failing its tagging rule: the first user loses access within the time the tag takes to reach `fgt-202`. A user who is not in the directory, such as a guest account of another organization, does not authenticate. A flow that passes without a matching policy fails the rows on authorization.
+**Negative test.** The second user is refused at `files-201`, and the first user is refused at the other server: both leave deny records. Remove the tag from the endpoint in EMS, for example by failing its tagging rule: the first user loses access within the time the tag takes to reach `fgt-202`. The non-organizational user reaches nothing that no policy allows for its group. A user who has no account does not authenticate, and a shared account for several outside users fails `SRG-NET-000169-VPN-000610`. The lab has one security domain, so it does not show a transfer between two domains: record `SRG-NET-000328-VPN-001128` for the remote range and the lab segments only. A flow that passes without a matching policy fails the rows on authorization.
 
 **Evidence.** The groups, the policy, the remote range, the allowed and denied flows with their log records, the IPS detection, and the loss of access after the tag changed.
 
