@@ -239,6 +239,16 @@ The owner added a thirteenth machine to the generated build of 2026-12-02 by han
 
 The seed tool's own roles (`certificate authority`, `DHCP server`) do nothing for the new role: the directory is configured in Lab 999.2, not by the build, which installs the packages only.
 
+### The side door of admin-201, 2026-12-03
+
+The Workstation build of 2026-12-02 gave `admin-201` a host-only card on VMnet1, so the Windows host could SSH to the lab without a route into it. A build from the Lab Selector does not give it. The machine had one bridged card, and the host had no way in once the build adapters were removed.
+
+- **The seed** renders a card marked `mgmt` as DHCP with `use-routes: false`, so the card takes an address and never the default route. The change is in `make-seed.py`.
+- **The deploy script** maps a `lab201-mgmt` network to VMnet1. The change is in `Deploy-Lab201-Workstation.ps1`.
+- **The manifest and the page** do not offer the card yet. The page generates the manifest, so the card has to be added there first. Until then a build from the page has no side door, and the admin workstation is reached through the lab gateway only.
+
+Writing the guest's netplan file needed root inside the machine, which was done through VMware Tools with the console account, because the lab key is not on the guest and the host had no route. Three things went wrong on the way. A rebuilt machine has new SSH host keys, so the host's known-hosts entry had to be checked against the key that the machine itself reports, and then replaced. The host's ARP cache kept an empty entry for the side door until it was cleared. And a jump through another host did not pass the lab key to the first hop from Windows PowerShell, so the proxy command has to name the key itself.
+
 ### What was tested, and what was not
 
 The checks of this table ran on 2026-11-23, on a local copy of the published folder, except the last row. On 2026-11-24 the self-test, the walkthrough test, the check of the lab scripts, and `validate.sh` ran again, and the table of section 6 was tried by hand. They ran once more on the same day, after each lab network took a block of its own size, and section 6 was tried by hand again.
@@ -311,6 +321,9 @@ Not tested:
 - **Find out what a network has to hold before you give it a size.** The count of the addresses found 18 in Lab-Services, where a /28 has 14. The lab text found the rule of Lab 6.6 that a peer has to advertise a /24. Neither showed in the Segments table.
 - **Serve a test copy from a plain web server that writes its log to a file.** A server whose output went to a pipe stopped answering during the tests, and the browser then waited without an error.
 - **A passed lab is not always a requirement that is met.** A gap lab passes when it proves that a setting is absent. The first design of the checklist script took every pass as Not a Finding. That would have recorded 31 requirements that the product cannot meet, 20 that do not apply, and 18 that are met in part as compliant. The chapters hold the difference, in the title of the lab and in the alignment cell, so the script reads them.
+- **A build that removes its adapters must keep the way in.** The side door of `admin-201` was a card that only the hand-made build had. A build from the page must describe every card that the host uses, or the first step that removes the build adapters removes the host's only route.
+- **Shut machines down before a baseline snapshot.** A snapshot taken while a machine runs keeps its memory, and a restore brings that memory back with the running state. The baseline of Lab 999.6 is a powered-off snapshot, so the build's steps stop every machine first.
+- **A build that installs packages does not configure services.** The directory server reported three packages installed and zero services configured. The lab text, not the build, creates the directory, so a rebuilt machine needs its lab step again.
 - **A format with no schema is what its own program writes.** Public `.cklb` files of other generators put the SRG number into `group_title`, and one field was remembered as a font size. A file that STIG Viewer 3 itself saved showed the title of the rule in `group_title` and the number of the rules in `size`. Compare with a file of the program that will read the output, and not with the files of other writers.
 
 ## Validation and Troubleshooting
