@@ -1,0 +1,833 @@
+#!/usr/bin/env python3
+"""Keep the memos embedded in the STIG Scoping Memo Builder page in step with their sources.
+
+Usage: sync_scoping_memo.py [--check]
+
+publishing/interactive/scoping-memo/ holds one YAML record for each product
+(fortiswitch.yaml, fortianalyzer.yaml) and the lab diagram that the record
+names (an SVG file, or a PNG file when there is no SVG). The page
+publishing/interactive/stig-scoping-memo.html carries a copy of each record
+and each diagram, so that it works as a single file with no server.
+
+Without --check the copies in the page are rewritten. This needs PyYAML.
+
+With --check the script prints a message and exits with status 1 if a copy is
+out of date, which validate.sh uses. The check needs only the standard
+library. Without PyYAML it says that a copy is out of date and does not name a
+mistake inside a record; with PyYAML it names the mistake and its place. It
+compares:
+
+- the SHA-256 hash of each source file with the hash that the page states;
+- the SHA-256 hash of the memo data in the page with the hash that the script
+  stored beside it, so a change made by hand in the page is found;
+- each diagram in the page with its file;
+- the list of records in the folder with the list in the page.
+
+When PyYAML is installed, the check also builds the data again from the
+sources and compares all of it with the page. Only this last comparison finds
+a page that an older version of this script wrote.
+
+The script reads a record by the rules of the page: a value is text, except an
+empty value and a plain whole number. So 7.0, 0830, 22:00, yes, and 2026-10-29
+stay as they are written. A record holds text and whole numbers only, each key
+once, and no YAML tags, anchors, and aliases.
+
+The page mends some mistakes in a file that a reader opens, and says so in a
+note. The script does not mend a record that it publishes. It stops and names
+the place of each of these:
+
+- a list item written as Label: text with no quotation marks, in a block list
+  or in a list in brackets, where the page would read the item as text;
+- a key with no value, or an empty list item;
+- a YAML tag, such as !!str or !!int, because a record needs none and the page
+  does not read every tag in every place;
+- a YAML anchor or alias (the signs & and *), because a record needs none and
+  the page reads none;
+- one of the characters U+0085, U+2028, and U+2029 written as it is, because
+  PyYAML takes each of them for a line end and the page takes it for text
+  (written as an escape in quotation marks, both read it alike);
+- a key of digits only in a mapping with other keys, because a browser orders
+  such keys by their value and puts them before the other keys (a key with a
+  zero in front, as 007, and a number from 4294967295 on in quotation marks
+  keep their places, so they pass);
+- half of a character that is written as two backslash-u escapes;
+- a text in quotation marks that runs over a line end, when a space or a tab
+  stands after the last word of a line, or when an empty line follows a
+  backslash at a line end, because the page reads other text there than YAML
+  gives;
+- inside brackets or braces: a key with a question mark right before it,
+  because the page reads the question mark as a part of the key; a hyphen
+  with no quotation marks that stands alone as an item or as a value; and a
+  text with no quotation marks that goes on in a line that is not indented
+  more than the block around the brackets (at the top of a record, where no
+  block stands around them: less than the line on which they open). The page
+  cannot read a file with the second or the third;
+- more than one line with the end mark of a document (three dots), and line
+  ends with two carriage returns, because the page does not read such a file
+  as YAML does;
+- a record with no section, which the page does not take for a memo;
+- a record whose file name holds anything but letters, digits, dot, underscore,
+  and hyphen, or whose name is custom, which the page uses for a memo that a
+  reader opens from a file, or __proto__, under which a browser cannot keep a
+  reader's changes.
+
+The rules about a text in quotation marks over a line end and about two
+carriage returns are simple on purpose. The script also stops where the page
+would read the same text as YAML: at such a space, tab, or empty line when
+only the closing quotation mark follows, and at two carriage returns between
+two keys.
+
+To add a product: put its YAML record and its diagram in the folder, add its
+name to ORDER below if it must have a fixed place, then run the script
+without --check. The record must have the same top-level keys as the others:
+title, status, note, header, revision_history, and the sections.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SOURCES = os.path.join(ROOT, "publishing", "interactive", "scoping-memo")
+PAGE = os.path.join(ROOT, "publishing", "interactive", "stig-scoping-memo.html")
+# The block of the page that holds the data. Both kinds of line end are accepted, because Git for Windows
+# can check the page out with CRLF.
+BLOCK = re.compile(
+    r'(<!-- BEGIN memo-presets:[^\r\n]*-->\r?\n<script id="memo-presets" type="application/json">)(.*?)(</script>\r?\n<!-- END memo-presets -->)',
+    re.S,
+)
+TEST_CONFIGURATION = ("assessment_method_evidence_and_test_configuration", "test_configuration")
+# The order of the memos on the page. The first one opens when the reader has made no choice: the FortiSwitch
+# memo, which is the model for the others. A record that is not listed comes after these, by name.
+ORDER = ["fortiswitch", "fortianalyzer"]
+# Files that a record names and that were never in the repository. The page tells the reader that such a file
+# is not on the page. The FortiSwitch memo, version 0.22, names an SVG file of its diagram.
+KNOWN_MISSING = {"Lab-Diagram-FortiSwitch.svg"}
+# The page reads a record with these rules (see fromYaml in the page), and so does this script.
+WHOLE_NUMBER = r"^(?:0|-?[1-9][0-9]*)\Z"
+MAX_SAFE_INTEGER = 2**53 - 1  # larger whole numbers stay text in the page, because JavaScript cannot hold them
+TRAILING_SPACE = re.compile(r"[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+\Z")  # the white space of JavaScript, which the page strips
+DIAGRAM_NAME = re.compile(r"([A-Za-z0-9._-]+)\.(png|svg|jpe?g)\b", re.I)
+SAFE_NAME = re.compile(r"^[A-Za-z0-9._-]+\Z")
+# Names that a record cannot have, and why.
+RESERVED_IDS = {
+    "custom": "the page uses the name custom for a memo that a reader opens from a file",
+    "__proto__": "a browser cannot keep a reader's changes to a memo with the name __proto__",
+}
+# A key of digits only. A JavaScript object lists such keys first, whatever their place in the record.
+DIGIT_KEY = re.compile(r"^(?:0|[1-9][0-9]*)\Z")
+MAX_INDEX_KEY = 4294967295
+# Three characters that PyYAML takes for line ends, by the rules of YAML 1.1, and that the page takes for text.
+ODD_LINE_END = re.compile("[\u0085\u2028\u2029]")
+ODD_LINE_END_NAMES = {"\u0085": "next line", "\u2028": "line separator", "\u2029": "paragraph separator"}
+YAML_TAG = "tag:yaml.org,2002:"
+# The top-level keys of a record that are not sections (META in the page).
+NOT_SECTIONS = ("title", "status", "note", "header", "revision_history")
+BACKSLASH = chr(92)
+LINE_END = re.compile(r"\r\n|\r|\n")
+# In a text in quotation marks: an empty line after a backslash at a line end. PyYAML and the page read it in
+# different ways.
+EMPTY_LINE_AFTER = re.compile(r"(?:\r\n|\r|\n)[ \t]*(?=[\r\n])")
+BIG_ESCAPE = re.compile(re.escape(BACKSLASH) + "U([0-9A-Fa-f]{8})")
+HIGH_HALF, LOW_HALF = (0xD800, 0xDBFF), (0xDC00, 0xDFFF)
+
+
+class FlowMap(dict):
+    """A mapping that the record writes in braces, as {a: b, c: d}."""
+
+
+def is_record(name: str) -> bool:
+    return name.lower().endswith((".yaml", ".yml"))
+
+
+def name_problem(name: str) -> str | None:
+    """What is wrong with the file name of a record, if anything. The page uses the name without its ending as an ID."""
+    if not SAFE_NAME.match(name):
+        return f"{name!r}: the name of a record may hold only letters, digits, dot, underscore, and hyphen. Give the file another name."
+    if os.path.splitext(name)[0] in RESERVED_IDS:
+        return f"{name}: {RESERVED_IDS[os.path.splitext(name)[0]]}. Give the file another name."
+    return None
+
+
+def join_halves(text: str) -> str:
+    """Two backslash-u escapes that make one character become that character, as in the page."""
+    if not any(0xD800 <= ord(c) <= 0xDFFF for c in text):
+        return text
+    out = []
+    index = 0
+    while index < len(text):
+        first = ord(text[index])
+        if HIGH_HALF[0] <= first <= HIGH_HALF[1] and index + 1 < len(text) and LOW_HALF[0] <= ord(text[index + 1]) <= LOW_HALF[1]:
+            out.append(chr(0x10000 + ((first - 0xD800) << 10) + (ord(text[index + 1]) - 0xDC00)))
+            index += 2
+        else:
+            out.append(text[index])
+            index += 1
+    return "".join(out)
+
+
+def has_half(text: str) -> bool:
+    return any(0xD800 <= ord(c) <= 0xDFFF for c in text)
+
+
+def line_of(text: str, at: int) -> int:
+    """The number of the line that holds the place at. CR LF, a lone carriage return, and LF each end one line, as
+    in an editor and in the page. The text has LF for each CR LF of the file, so a line end with two carriage
+    returns, which a record must not have, counts once here, as PyYAML reads it. The page reads it as two."""
+    return sum(1 for _ in LINE_END.finditer(text, 0, at)) + 1
+
+
+def shown(key) -> str:
+    """A key as a message names it. A key that is empty, or that holds a line end or another character that
+    cannot be printed, is written in quotation marks with escapes, so that a message stays on one line."""
+    text = str(key)
+    return text if text and text.isprintable() else repr(text)
+
+
+def relative(path: str) -> str:
+    return os.path.relpath(path, ROOT).replace(os.sep, "/")
+
+
+def read_bytes(name: str) -> bytes:
+    with open(os.path.join(SOURCES, name), "rb") as handle:
+        data = handle.read()
+    # Text files are hashed with LF line ends, so a checkout with CRLF gives the same hash.
+    return data if name.lower().endswith(".png") else data.replace(b"\r\n", b"\n")
+
+
+def file_hash(name: str) -> str:
+    return hashlib.sha256(read_bytes(name)).hexdigest()
+
+
+def folder() -> list[str]:
+    return sorted(os.listdir(SOURCES))
+
+
+def yaml_files() -> list[str]:
+    return [n for n in folder() if is_record(n)]
+
+
+def data_hash(presets) -> str:
+    """The hash of the memo data as the page carries it. It is stored beside the data."""
+    text = json.dumps(presets, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def memo_loader():
+    """A YAML loader that reads a record as the page does."""
+    import yaml  # PyYAML
+
+    class RecordRule(yaml.YAMLError):
+        """Valid YAML that a record does not hold. at: the place in the text, when it is not the place of the mark."""
+
+        def __init__(self, problem, mark, at=None):
+            super().__init__(problem)
+            self.problem, self.problem_mark, self.rule = problem, mark, True
+            self.line = None if at is None else line_of(mark.buffer, at)
+
+    def quoted_lines(event):
+        """A text in quotation marks that runs over a line end. YAML drops the white space before the line end, and
+        the page keeps it. YAML reads an empty line after a backslash at a line end as a line end, and the page does
+        not. Both forms are refused, so that a record reads the same in both."""
+        start, end = event.start_mark, event.end_mark
+        if start is None or end is None or start.buffer is None or start.line == end.line:
+            return
+        raw, at, last = start.buffer, start.pointer + 1, end.pointer - 1
+        double = event.style == '"'
+        content = True  # something stands before this place in the line: at first, the quotation mark
+        while at < last:
+            char = raw[at]
+            if double and char == BACKSLASH:
+                if raw[at + 1] not in "\r\n":
+                    content = True  # an escape, also the one for a space, is text
+                    at += 2
+                    continue
+                if EMPTY_LINE_AFTER.match(raw, at + 1, last):
+                    raise RecordRule(
+                        "a text in quotation marks has a backslash at a line end and an empty line after it. "
+                        "YAML reads the empty line as a line end, and the page does not. Take the empty line out, or write the line end as backslash-n",
+                        start,
+                        at,
+                    )
+                content = False
+                at = LINE_END.match(raw, at + 1).end()
+            elif char in " \t":
+                stop = at
+                while raw[stop] in " \t":
+                    stop += 1
+                if content and raw[stop] in "\r\n":
+                    raise RecordRule(
+                        "a text in quotation marks runs over a line end, and a space or a tab stands at the end of the line. "
+                        "YAML drops it, and the page keeps it as text. Take it out",
+                        start,
+                        at,
+                    )
+                at = stop
+            else:
+                content = char not in "\r\n"
+                at += 1
+
+    def plain_lines(event, need):
+        """A text with no quotation marks inside brackets or braces that runs over a line end. The page ends the text
+        at a line that is indented less than the block around the brackets allows, and then it cannot read the file."""
+        start, end = event.start_mark, event.end_mark
+        if start is None or end is None or start.buffer is None or start.line == end.line:
+            return
+        raw = start.buffer
+        for found in LINE_END.finditer(raw, start.pointer, end.pointer):
+            at = found.end()
+            indent = 0
+            while raw[at + indent] == " ":
+                indent += 1
+            rest = at + indent
+            while raw[rest] in " \t":
+                rest += 1
+            if indent < need and raw[rest] not in "\r\n":
+                raise RecordRule(
+                    "a text with no quotation marks inside brackets or braces goes on in a line that is indented too little, "
+                    f"and the page cannot read the file then. Indent the line by {need} or more spaces, or put the text on one line",
+                    start,
+                    rest,
+                )
+
+    def lone_hyphen(event):
+        """A hyphen with no quotation marks that stands alone inside brackets or braces, right before a comma, a
+        bracket, or a brace. YAML reads it as the text of one hyphen. The page reads no text there, and then it cannot
+        read the file. A hyphen that is a key, as in {-: text}, reads the same in both."""
+        mark = event.start_mark
+        if event.value != "-" or mark is None or mark.buffer is None:
+            return
+        after = mark.buffer[mark.pointer + 1 : mark.pointer + 2]
+        if after and after in ",[]{}":
+            raise RecordRule(
+                "a hyphen with no quotation marks stands alone inside brackets or braces. YAML reads it as text, and the "
+                "page cannot read the file then. Put the hyphen in quotation marks",
+                mark,
+            )
+
+    def line_indent(mark):
+        """The number of spaces at the start of the line of a mark."""
+        if mark is None or mark.buffer is None:
+            return 0
+        start = mark.pointer - mark.column
+        indent = 0
+        while mark.buffer[start + indent : start + indent + 1] == " ":
+            indent += 1
+        return indent
+
+    class MemoLoader(yaml.SafeLoader):
+        flow_need = None  # inside brackets or braces: the indentation that the page asks of a line on which a text goes on
+
+        def compose_node(self, parent, index):
+            # A record has no tag, no anchor, and no alias. The page reads a tag or an anchor in some places only, and
+            # a tag that does not fit its value would stop PyYAML with an error that names no place. When a value has
+            # an anchor and a tag, the message is about the one that stands first, because the mark is its place.
+            event = self.peek_event()
+            mark = event.start_mark
+            tag = getattr(event, "tag", None)
+            alias = isinstance(event, yaml.AliasEvent)
+            anchor = alias or getattr(event, "anchor", None) is not None
+            tag_first = tag is not None and mark is not None and mark.buffer is not None and mark.buffer[mark.pointer : mark.pointer + 1] == "!"
+            if anchor and not tag_first:
+                sign, word = ("*", "alias") if alias else ("&", "anchor")
+                raise RecordRule(
+                    f"the record holds a YAML {word} (the sign {sign} before a name), and a record has no anchors and no aliases. "
+                    f"Write a repeated part out in full, and put a text that starts with {sign} in quotation marks",
+                    mark,
+                )
+            if tag is not None:
+                name = "!!" + tag[len(YAML_TAG) :] if tag.startswith(YAML_TAG) else tag
+                raise RecordRule(
+                    f"the record holds the YAML tag {name}, and a record has no tags. "
+                    "Take the tag out, and put a value that must stay text in quotation marks",
+                    mark,
+                )
+            if isinstance(event, yaml.ScalarEvent):
+                if event.style in ("'", '"'):
+                    quoted_lines(event)
+                elif event.style is None and self.flow_need is not None:
+                    lone_hyphen(event)
+                    plain_lines(event, self.flow_need)
+            opened = self.flow_need is None and getattr(event, "flow_style", None) is True
+            if opened:
+                # The page reads what stands in brackets or braces by the indentation of the block around them: a
+                # text that goes on in the next line must be indented more than that block. At the top of the
+                # document no block stands around them, and the page takes the indentation of the line on which they
+                # open.
+                block = parent.start_mark if parent is not None else None
+                self.flow_need = block.column + 1 if block is not None else line_indent(mark)
+            try:
+                return super().compose_node(parent, index)
+            finally:
+                if opened:
+                    self.flow_need = None
+
+        def construct_mapping(self, node, deep=False):
+            seen = set()
+            for key_node, _ in node.value:
+                mark = key_node.start_mark
+                if (
+                    getattr(node, "flow_style", False)
+                    and mark is not None
+                    and mark.buffer is not None
+                    and mark.pointer > 0
+                    and mark.buffer[mark.pointer - 1] == "?"
+                ):
+                    raise RecordRule(
+                        "a key inside brackets or braces has a question mark right before it. YAML reads the question mark as a "
+                        "sign, and the page reads it as a part of the key. Put the key in quotation marks",
+                        mark,
+                    )
+                key = self.construct_object(key_node, deep=True)
+                try:
+                    twice = key in seen
+                    seen.add(key)
+                except TypeError:  # a key that is a list or a mapping: the loader reports it
+                    continue
+                if twice:
+                    raise yaml.constructor.ConstructorError(
+                        "while reading a mapping", node.start_mark, f"the key {key!r} is there twice", key_node.start_mark
+                    )
+            return super().construct_mapping(node, deep=deep)
+
+    def whole_number(loader, node):
+        text = loader.construct_scalar(node)
+        if not re.match(WHOLE_NUMBER, text):
+            # The rule above lets only a plain whole number come here. This is a second guard.
+            raise yaml.constructor.ConstructorError(
+                None, None, f"the value {text!r} has the tag !!int and is not a plain whole number", node.start_mark
+            )
+        if len(text) > 17:
+            # Above MAX_SAFE_INTEGER in any case. Python does not make a number from more than 4,300 digits.
+            return text
+        value = int(text)
+        return value if abs(value) <= MAX_SAFE_INTEGER else text
+
+    def text_value(loader, node):
+        return join_halves(loader.construct_scalar(node))
+
+    def mapping(loader, node):
+        # A pair in a list in brackets, as in [Label: text], is a mapping in flow style with no braces. The page takes
+        # only a mapping that starts with a brace for a mapping in braces, and so does this script.
+        mark = node.start_mark
+        braces = bool(getattr(node, "flow_style", False)) and (
+            mark is None or mark.buffer is None or mark.buffer[mark.pointer : mark.pointer + 1] == "{"
+        )
+        data = FlowMap() if braces else {}
+        yield data
+        data.update(loader.construct_mapping(node))
+
+    # Only an empty value and a plain whole number are not text.
+    MemoLoader.yaml_implicit_resolvers = {}
+    MemoLoader.add_implicit_resolver("tag:yaml.org,2002:null", re.compile(r"^(?:~|null|Null|NULL|)$"), ["~", "n", "N", ""])
+    MemoLoader.add_implicit_resolver("tag:yaml.org,2002:int", re.compile(WHOLE_NUMBER), list("-0123456789"))
+    MemoLoader.add_constructor("tag:yaml.org,2002:int", whole_number)
+    MemoLoader.add_constructor("tag:yaml.org,2002:str", text_value)
+    MemoLoader.add_constructor("tag:yaml.org,2002:map", mapping)
+    return yaml, MemoLoader
+
+
+def tidy(value):
+    """Text as the page keeps it: LF line ends, and no space at the end."""
+    if isinstance(value, dict):
+        return {key: tidy(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [tidy(item) for item in value]
+    if isinstance(value, str):
+        return TRAILING_SPACE.sub("", value.replace("\r\n", "\n").replace("\r", "\n"))
+    return value
+
+
+def check_values(value, where: str, problems: list[str]) -> None:
+    """A memo holds text and whole numbers only. Anything else is a mistake in the YAML."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            # A key of digits below 2 to the power 32 minus 1. The length is tested first: Python does not make a
+            # number from more than 4,300 digits.
+            digits = (isinstance(key, int) and not isinstance(key, bool) and 0 <= key < MAX_INDEX_KEY) or (
+                isinstance(key, str) and DIGIT_KEY.match(key) is not None and len(key) < 11 and int(key) < MAX_INDEX_KEY
+            )
+            if digits and len(value) > 1:
+                # The rule is strict on purpose: it holds also where the keys of digits already stand first and in
+                # rising order, so that a record never depends on the order that a browser gives its keys.
+                problems.append(
+                    f"{where}: the key {key} is a number. A browser orders keys of digits by their value and puts them "
+                    f"before the other keys of a mapping, so a record has no such key beside other keys. "
+                    f"Add a letter to it, for example FY{key}."
+                )
+            elif not isinstance(key, str):
+                problems.append(f"{where}: the key {key!r} is not text. Put it in quotation marks.")
+            elif has_half(key):
+                problems.append(f"{where}: a key holds half of a character that is written as two backslash-u escapes. Write the character itself.")
+            if item is None:
+                problems.append(
+                    f'{where}.{shown(key)}: the key has no value. For an empty text write "". '
+                    "If a comma split the text before this key, put that text in quotation marks."
+                )
+            else:
+                check_values(item, f"{where}.{shown(key)}", problems)
+    elif isinstance(value, list):
+        # The rule of the page (fromYaml): an item written as Label: text, with no braces, is meant as text when the
+        # list also holds text, or when every item of the list is such an item and no two of them have the same label.
+        def plain(item) -> bool:
+            return item is None or not isinstance(item, (dict, list))
+
+        singles = [
+            item
+            for item in value
+            if isinstance(item, dict) and not isinstance(item, FlowMap) and len(item) == 1 and plain(next(iter(item.values())))
+        ]
+        texts = sum(1 for item in value if plain(item))
+        labels = {repr(next(iter(item))) for item in singles}
+        as_text = bool(singles) and (texts > 0 or (len(singles) == len(value) and len(singles) > 1 and len(labels) == len(singles)))
+        for index, item in enumerate(value):
+            place = f"{where}[{index + 1}]"
+            if item is None:
+                problems.append(f'{place}: the item is empty. For an empty text write "".')
+            elif as_text and any(item is one for one in singles):
+                problems.append(
+                    f"{place}: an item written as Label: text is read as a mapping, and the page would print it as text. "
+                    "Put the item in quotation marks."
+                )
+            else:
+                check_values(item, place, problems)
+    elif isinstance(value, bool) or not isinstance(value, (str, int)):
+        problems.append(f"{where}: the value {value!r} is not text. Put it in quotation marks.")
+    elif isinstance(value, str) and has_half(value):
+        problems.append(f"{where}: the text holds half of a character that is written as two backslash-u escapes. Write the character itself.")
+
+
+def diagram_line(memo: dict) -> str:
+    """The line of the record that names the files of the lab diagram. The page reads its first 400 characters."""
+    node = memo
+    for key in TEST_CONFIGURATION:
+        node = node.get(key, {}) if isinstance(node, dict) else {}
+    value = node.get("diagram", "") if isinstance(node, dict) else ""
+    return (value if isinstance(value, str) else "")[:400]
+
+
+def diagram_for(memo: dict, name: str, files: set[str], problems: list[str], missing: list[str]) -> tuple[dict | None, str | None]:
+    """The lab diagram that the record names: the SVG file if the folder has it, and the PNG file if not."""
+    named = DIAGRAM_NAME.findall(diagram_line(memo))
+    if not named:
+        return None, None
+    base = named[0][0]
+    carried = None
+    for kind in ("svg", "png"):
+        file_name = f"{base}.{kind}"
+        if file_name in files:
+            data = read_bytes(file_name)
+            text = data.decode("utf-8") if kind == "svg" else base64.b64encode(data).decode("ascii")
+            carried = ({"name": base, "type": kind, "data": text}, file_name)
+            break
+    if carried is None:
+        problems.append(f"{name}: the record names the diagram {base}, and the folder has no {base}.svg or {base}.png")
+        return None, None
+    # Every file that the line names must be in the folder. A PNG is drawn by the page when the folder has the SVG.
+    for other, kind in named:
+        file_name = f"{other}.{kind}"
+        if file_name in files or (kind.lower() == "png" and f"{other}.svg" in files):
+            continue
+        if file_name in KNOWN_MISSING:
+            if file_name not in missing:
+                missing.append(file_name)
+        else:
+            problems.append(f"{name}: the record names {file_name}, and the folder does not hold it")
+    return carried
+
+
+def position(preset: dict) -> tuple[int, str]:
+    return (ORDER.index(preset["id"]) if preset["id"] in ORDER else len(ORDER), preset["id"])
+
+
+def build() -> tuple[dict, list[str], list[str]]:
+    """The data for the page, the problems found in the sources, and the named files that are known to be missing."""
+    yaml, loader = memo_loader()
+
+    problems: list[str] = []
+    missing: list[str] = []
+    presets = []
+    sources: dict[str, str] = {}
+    files = set(folder())
+    for name in yaml_files():
+        wrong = name_problem(name)
+        if wrong:
+            problems.append(wrong)
+            continue
+        try:
+            text = read_bytes(name).decode("utf-8")
+        except UnicodeDecodeError as error:
+            problems.append(f"{name}: the file is not UTF-8 text (byte {error.start})")
+            continue
+        odd = ODD_LINE_END.search(text)
+        if odd:
+            # The line is counted as line_of says. PyYAML would count each of these characters as a line end too.
+            problems.append(
+                f"{name}: the record holds the character U+{ord(odd.group()):04X} ({ODD_LINE_END_NAMES[odd.group()]}), "
+                f"which the page and this script read in different ways (line {line_of(text, odd.start())}). Take it out."
+            )
+            continue
+        doubled = text.find(chr(13) + chr(10))
+        if doubled >= 0:
+            # read_bytes has made LF of each CR LF, so this is CR CR LF, which a tool can write by mistake. PyYAML
+            # reads it as one line end, and the page reads two.
+            problems.append(
+                f"{name}: the record has line ends with two carriage returns (line {line_of(text, doubled)}), "
+                "which the page reads as two line ends. Save the file with LF or CRLF line ends."
+            )
+            continue
+        reader = None
+        try:
+            # As yaml.load does it. The reader is kept, because it knows the place at which it stopped.
+            reader = loader(text)
+            try:
+                memo = reader.get_single_data()
+            finally:
+                reader.dispose()
+        except yaml.YAMLError as error:
+            mark = getattr(error, "problem_mark", None)
+            what = getattr(error, "problem", None) or str(error).splitlines()[0]
+            lead = "" if getattr(error, "rule", False) else "the file is not valid YAML: "
+            line = getattr(error, "line", None) or (mark.line + 1 if mark else None)
+            if line is None and isinstance(getattr(error, "position", None), int):
+                # A character that YAML does not allow: the reader gives its place as a count of characters.
+                line = line_of(text, error.position)
+            # YAML takes a text that starts with & or * for an anchor or an alias, and inside brackets or braces a
+            # question mark for a sign and a hyphen with a space after it for the start of a list item. The reader's
+            # own words do not say what to do about it.
+            context = getattr(error, "context", None) or ""
+            flow = context.startswith("while parsing a flow")  # inside brackets or braces
+            advice = ""
+            if context.startswith("while scanning an anchor"):
+                advice = ". Put a text that starts with & in quotation marks"
+            elif context.startswith("while scanning an alias"):
+                advice = ". Put a text that starts with * in quotation marks"
+            elif "but got '?'" in what or (flow and "but found '?'" in what):
+                advice = ". Put a text with a question mark inside brackets or braces in quotation marks"
+            elif flow and ("but got '-'" in what or "but found '-'" in what):
+                advice = ". Put a hyphen that stands alone inside brackets or braces in quotation marks"
+            problems.append(f"{name}: {lead}{what}{advice}" + (f" (line {line})" if line else ""))
+            continue
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError) as error:
+            # A second guard for an error of another kind inside the YAML reader. The record is named all the same,
+            # so that no traceback is the answer. The one known cause is an escape for a character that does not exist:
+            # the reader then stands right after the backslash and the U.
+            at = getattr(reader, "pointer", None)
+            big = BIG_ESCAPE.match(text, at - 2) if isinstance(at, int) and at >= 2 else None
+            hint = (
+                f"Look at the backslash-U escape in line {line_of(text, at)}: no character has a number above 0010FFFF."
+                if big and int(big.group(1), 16) > 0x10FFFF
+                else "Look for an unusual YAML form in it."
+            )
+            problems.append(f"{name}: the YAML reader cannot read the record ({type(error).__name__}). {hint}")
+            continue
+        except RecursionError:
+            problems.append(f"{name}: the record is nested too deeply")
+            continue
+        ends = [token for token in yaml.scan(text, Loader=loader) if isinstance(token, yaml.DocumentEndToken)]
+        if len(ends) > 1:
+            # YAML skips a second end mark, and the page takes it for the start of a second document.
+            problems.append(
+                f"{name}: the record has more than one line with the end mark of a document, three dots "
+                f"(line {line_of(text, ends[1].start_mark.index)}). The page cannot read the file then. Take those lines out."
+            )
+            continue
+        if not isinstance(memo, dict) or not isinstance(memo.get("title"), str):
+            problems.append(f"{name}: the record has no title")
+            continue
+        before = len(problems)
+        try:
+            check_values(memo, name, problems)
+        except RecursionError:
+            problems.append(f"{name}: the record is nested too deeply")
+        if not isinstance(memo.get("header"), dict):
+            problems.append(f"{name}: the record has no header table")
+        if not any(isinstance(item, dict) for key, item in memo.items() if key not in NOT_SECTIONS):
+            # The page takes a file for a memo only when it has a section, which is a key with keys of its own.
+            problems.append(
+                f"{name}: the record has no section. Beside title, status, note, header, and revision_history, "
+                "it needs one key or more with keys of its own."
+            )
+        if len(problems) > before:
+            continue
+        memo = tidy(memo)
+        try:
+            diagram, diagram_file = diagram_for(memo, name, files, problems, missing)
+        except UnicodeDecodeError:
+            problems.append(f"{name}: the SVG file of the diagram is not UTF-8 text")
+            continue
+        sources[name] = file_hash(name)
+        if diagram_file:
+            sources[diagram_file] = file_hash(diagram_file)
+        presets.append({"id": os.path.splitext(name)[0], "source": name, "memo": memo, "diagram": diagram})
+    presets.sort(key=position)
+    ids = [p["id"] for p in presets]
+    for one in sorted(set(ids)):
+        if ids.count(one) > 1:
+            problems.append(f"{one}: the folder has two records with this name (.yaml and .yml)")
+    digest = "" if problems else data_hash(presets)
+    return {"sources": sources, "digest": digest, "presets": presets}, problems, missing
+
+
+def encode(data: dict) -> str:
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    # The text sits inside a script element: no "</" and no "<!--" may appear in it.
+    return text.replace("</", "<\\/").replace("<!--", "<\\u0021--")
+
+
+def check_copy(embedded, files: set[str]) -> list[str]:
+    """Compare the page with the sources. This needs only the standard library."""
+    found: list[str] = []
+    if not isinstance(embedded, dict):
+        return ["the memo data in the page cannot be read"]
+    stated = embedded.get("sources")
+    presets = embedded.get("presets")
+    if not isinstance(stated, dict) or not isinstance(presets, list):
+        return ["the memo data in the page has no list of sources or no memos"]
+    on_disk = {n for n in files if is_record(n)}
+    for name in sorted(on_disk - set(stated)):
+        found.append(name_problem(name) or f"{name} is not in the page")
+    for name, digest in sorted(stated.items()):
+        if not isinstance(name, str) or not SAFE_NAME.match(name):
+            found.append(f"the page names a source file that this script does not read: {name!r}")
+        elif name not in files:
+            found.append(f"the page has a copy of {name}, and the file is gone")
+        elif is_record(name) and name_problem(name):
+            found.append(name_problem(name))
+        elif file_hash(name) != digest:
+            found.append(f"the copy of {name} in the page is out of date")
+    if embedded.get("digest") != data_hash(presets):
+        found.append("the memos in the page differ from what the script wrote (the hash of the data does not match)")
+    for preset in presets:
+        diagram = preset.get("diagram") if isinstance(preset, dict) else None
+        if not isinstance(diagram, dict):
+            continue
+        base, kind, data = diagram.get("name"), diagram.get("type"), diagram.get("data")
+        if not isinstance(base, str) or not SAFE_NAME.match(base) or kind not in ("svg", "png") or not isinstance(data, str):
+            found.append("a diagram in the page has a name or a kind that this script does not read")
+            continue
+        file_name = f"{base}.{kind}"
+        if file_name not in files:
+            found.append(f"the page has a copy of {file_name}, and the file is gone")
+            continue
+        raw = read_bytes(file_name)
+        try:
+            current = raw.decode("utf-8") if kind == "svg" else base64.b64encode(raw).decode("ascii")
+        except UnicodeDecodeError:
+            found.append(f"{file_name} is not UTF-8 text")
+            continue
+        if current != data:
+            found.append(f"the copy of {file_name} in the page is out of date")
+        if kind == "png" and f"{base}.svg" in files:
+            found.append(f"the folder now has {base}.svg, and the page still carries {base}.png")
+    return list(dict.fromkeys(found))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Write the memo records and their lab diagrams into the STIG Scoping Memo Builder page, or check that the page is up to date."
+    )
+    parser.add_argument("--check", action="store_true", help="change nothing; exit with status 1 if the page is out of date")
+    args = parser.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
+
+    def say(text: str) -> None:
+        print(f"SCOPING MEMO: {text}")
+
+    try:
+        with open(PAGE, encoding="utf-8", newline="") as handle:
+            page = handle.read()
+    except (OSError, UnicodeDecodeError) as error:
+        say(f"cannot read {relative(PAGE)}: {getattr(error, 'strerror', None) or error}")
+        return 1
+    match = BLOCK.search(page)
+    if not match:
+        say(f"{relative(PAGE)} has no memo-presets block")
+        return 1
+    try:
+        files = set(folder())
+    except OSError as error:
+        say(f"cannot read the folder {relative(SOURCES)}: {error.strerror or error}")
+        return 1
+
+    try:
+        data, problems, missing = build()
+    except ImportError:
+        data, problems, missing = None, [], []
+    except OSError as error:
+        say(f"cannot read a file in {relative(SOURCES)}: {error.strerror or error}")
+        return 1
+
+    if args.check:
+        try:
+            embedded = json.loads(match.group(2))
+        except (ValueError, RecursionError):  # not JSON, or nested too deeply to be the data of this script
+            embedded = None
+        try:
+            found = check_copy(embedded, files)
+        except RecursionError:
+            found = check_copy(None, files)
+        except OSError as error:
+            say(f"cannot read a file in {relative(SOURCES)}: {error.strerror or error}")
+            return 1
+        found += [p for p in problems if p not in found]
+        if data is not None and not found and encode(data) != match.group(2):
+            found.append(f"the memos in the page differ from {relative(SOURCES)}/")
+        if found:
+            for line in found:
+                say(line)
+            # A mistake in a record, or in its file name, must be corrected first: the script does not mend it.
+            if problems or any(name_problem(n) for n in files if is_record(n)):
+                print("Correct what the lines above name in the records, and then run: python3 scripts/python/sync_scoping_memo.py")
+            else:
+                print("Run: python3 scripts/python/sync_scoping_memo.py")
+            return 1
+        records = len([n for n in files if is_record(n)])
+        how = (
+            "the hashes and the data match"
+            if data is not None
+            else "the hashes of the sources and of the memo data match; PyYAML is not installed, so the data was not built again from the sources"
+        )
+        known = f"; named by a record and known to be missing: {', '.join(missing)}" if missing else ""
+        print(f"scoping memo page: OK ({records} memo records and their diagrams in {relative(SOURCES)}/; {how}{known})")
+        return 0
+
+    if data is None:
+        say("PyYAML is needed to rewrite the page (pip install pyyaml)")
+        return 1
+    if problems:
+        for problem in problems:
+            say(problem)
+        return 1
+    new_page = page[: match.start(2)] + encode(data) + page[match.end(2):]
+    if new_page != page:
+        # The text is made into bytes before the file is opened, so a text that cannot be written leaves the page as it is.
+        try:
+            new_bytes = new_page.encode("utf-8")
+        except UnicodeEncodeError as error:
+            say(f"the new text of the page cannot be written as UTF-8 (character {error.start}); the page is not changed")
+            return 1
+        try:
+            with open(PAGE, "wb") as handle:
+                handle.write(new_bytes)
+        except OSError as error:
+            say(f"cannot write {relative(PAGE)}: {error.strerror or error}")
+            return 1
+        print(f"sync_scoping_memo.py: wrote {len(data['presets'])} memos into {relative(PAGE)}")
+    else:
+        print("sync_scoping_memo.py: the page is up to date")
+    for name in missing:
+        print(f"sync_scoping_memo.py: note: a record names {name}, which is known to be missing from {relative(SOURCES)}/")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

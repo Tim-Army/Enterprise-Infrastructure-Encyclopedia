@@ -56,6 +56,12 @@ if [[ -f scripts/python/sync_lab_selector.py ]]; then
   python3 scripts/python/sync_lab_selector.py --check || fail=1
 fi
 
+# The STIG Scoping Memo Builder page carries a copy of each memo record and lab diagram in
+# publishing/interactive/scoping-memo/. The copies must match their sources.
+if [[ -f scripts/python/sync_scoping_memo.py ]]; then
+  python3 scripts/python/sync_scoping_memo.py --check || fail=1
+fi
+
 # The lab automation scripts: Python compiles, Bash and PowerShell parse, and
 # the seed generator writes a seed for every machine with every cloud-image flavor.
 if [[ -f scripts/python/check_lab_scripts.py ]]; then

@@ -37,13 +37,14 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 
 | Part | Built | How | Later changes |
 | --- | --- | --- | --- |
-| [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), FortiAnalyzer map | 2026-10-07 | One agent, as Chapter 12 of Volume CLXXII, from the five FortiAnalyzer New Features Guides (7.0 to 8.0), the FortiAnalyzer 8.0.0 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt`, which names this chapter as its primary model | CSV downloads (2026-10-08); a reference to the crosswalk (2026-10-15); prerequisites table and column (2026-10-16) |
-| [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md), Cisco crosswalk | 2026-10-15 | One agent following the crosswalk method, as Chapter 38 of Volume CLXXII: every FortiAnalyzer requirement of Chapter 01 matched against every Cisco STIG | Prerequisites table and columns (2026-10-26) |
+| [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), FortiAnalyzer map | 2026-10-07 | One agent, as Chapter 12 of Volume CLXXII, from the five FortiAnalyzer New Features Guides (7.0 to 8.0), the FortiAnalyzer 8.0.0 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt`, which names this chapter as its primary model | CSV downloads (2026-10-08); a reference to the crosswalk (2026-10-15); prerequisites table and column (2026-10-16); the trusted-client entry for strict client certificate mode (2026-12-03) |
+| [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md), Cisco crosswalk | 2026-10-15 | One agent following the crosswalk method, as Chapter 38 of Volume CLXXII: every FortiAnalyzer requirement of Chapter 01 matched against every Cisco STIG | Prerequisites table and columns (2026-10-26); the trusted-client entry for strict client certificate mode (2026-12-03) |
 | CSV files | 2026-10-08 to 2026-10-26 | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCII | 2026-11-20 | Chapters and `data/` files moved with `git mv`; cross-references rewritten; pointer pages left at Chapters 12 and 38 of Volume CLXXII | None |
-| [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | None. The labs have not been run |
+| [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. The baseline holds neither the accounts nor the certificate. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. The lab has not been built |
 | The Lab column of Chapters 01 and 02 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
+| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the STIG Scoping Memo Builder | Version 0.2 on 2026-12-03, after a review. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Written directly from Volume CLXXII's Chapter 90, the two chapters, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -272,6 +273,150 @@ later, that requirement belongs in a requirement lab.
 No lab has been run. The sign-off of each lab chapter is pending, and no host
 of Chapter 999 has been built. The tests of each lab were written from what
 the settings are documented to do, so the first run may correct them.
+
+### The scoping memo
+
+The STIG scoping memo for FortiAnalyzer was written on 2026-12-02 (version
+0.1), on the model of the FortiSwitch memo of Volume CCI (version 0.22 of
+2026-10-29). It has the same eleven sections in the same order. It was written
+from this volume: the SRG selection and the requirement coverage from Chapter
+01, the prerequisites and the lab configuration from Chapters 01 and 999, and
+the gap requirements from the gap lab of Chapter 03. The certification status
+comes from Fortinet's product certification pages for FIPS and Common
+Criteria, read on 2026-12-02.
+
+The memo is the record `publishing/interactive/scoping-memo/fortianalyzer.yaml`,
+with the lab diagram `Lab-Diagram-FortiAnalyzer.svg` beside it. The page
+`publishing/interactive/stig-scoping-memo.html`, the STIG Scoping Memo
+Builder, writes the Word file from the record.
+[Chapter 90 of Volume CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md)
+records how that page works and how it is checked.
+
+The memo is a first draft with these limits:
+
+- No FIPS 140 validation of FortiAnalyzer 7.6 was found. Fortinet's page lists
+  FortiAnalyzer 6.2 as the latest FIPS validation. The cryptography
+  requirement SRG-APP-000514-AU-002890 (CAT I) depends on a validated build,
+  so this is risk R1 and the first of the memo's four decisions.
+- 67 of the 127 Central Log Server requirements have no mapping yet, five of
+  them CAT I (risk R2).
+- The commands and defaults come from the FortiAnalyzer 8.0.0 CLI Reference,
+  and no lab of Chapters 03, 04, and 999 has been run (risk R3).
+- How much of the NDM SRG applies is proposed, not settled (risk R4).
+- Every SRG version and requirement ID must be confirmed against DISA's own
+  files before the memo is signed.
+
+A review on 2026-12-03 compared the memo with this volume, with the Central
+Log Server SRG, and with the FortiAnalyzer 8.0.0 CLI Reference. Version 0.2
+of that day corrects five points:
+
+- **Figure 1.** The test workstation is on a management network and reaches
+  the FortiAnalyzer through a gateway, as `admin-201` does in Chapter 999.
+  The first drawing had it on the lab services network.
+- **Strict client certificate mode.** The CLI Reference says that `strict`
+  mode accepts a syslog sender only when its certificate matches an entry
+  under `config trusted-client`. The memo, the row *Syslog collection from
+  third-party devices* of Chapter 01, the three rows of Chapter 02 with the
+  same command, prerequisite P6, and Lab 3.8 had the mode without an entry.
+  Each now has the entry. The memo, those rows, and Lab 3.8 also have
+  `set tls-port 6514`, which applies the mode to the syslog port only.
+  Prerequisite P6 names the entry and not the port. Lab 3.8 also has a
+  negative test that separates `strict` mode from `basic` mode: a sender with
+  a valid certificate of `ca-201` that no trusted-client entry matches. A
+  second review on the same day found that the test proved nothing as it was
+  first written. The lab never installed the CA certificate of `ca-201` on
+  `faz-202`, so the unit would refuse that certificate in either mode, and
+  the test used the certificate that Lab 3.4 revokes. Lab 3.8 now installs
+  the CA certificate and the revocation list with the commands of Lab 3.4,
+  and issues a certificate of its own for the test. The troubleshooting table
+  of Chapter 03 names the missing CA certificate as a cause. A third review
+  on the same day found that the lab never authorized its syslog source,
+  `admin-201`. Step 2 of the lab sets `unreg_dev_opt add_no_service`, which
+  the CLI Reference describes as adding an unregistered device and denying
+  its service requests, and prerequisite P1 names syslog devices among the
+  log sources that are authorized. The lab now authorizes `admin-201` after
+  its first message, and the troubleshooting table names that cause too. The
+  last line of the lab now also puts back what the lab changed on `ca-201`
+  and `admin-201`, and the last line of Lab 3.4 says that the certificate
+  that it revokes stays revoked. Labs 3.12 and 3.13 also read logs from
+  `admin-201`, and they start from the same baseline. A later check on the
+  same day found that they could not work from it. The baseline holds no CA
+  certificate of `ca-201`, and the unit takes syslog over TLS on port 514 by
+  default, while the sender of Lab 999.3 uses port 6514. Each of the two labs
+  now starts with steps 2, 3, 5, 7, and 8 of Lab 3.8, and Lab 3.13 opens the
+  incident that its report needs. Both labs now name `ca-201` among their
+  hosts, so the Lab Selector of Volume CMI plans it for them. The
+  troubleshooting table of Chapter 03 names the port as a cause, and the last
+  line of Lab 3.8 also takes away the certificate of another CA that its
+  negative test uses. All of this rests on the 8.0.0 reference: no lab has
+  been run.
+- **`SRG-APP-000172-AU-002550`.** The memo now describes the requirement by
+  its own text: a FIPS-validated SHA-1 or later protocol for the integrity of
+  password authentication. The first draft had the words of the NDM
+  requirement with the same number, which is about passwords in transmission.
+- **The release number.** In 7.6.x, x is the patch number. Fortinet calls 7.6
+  the minor release.
+- **SNMPv3.** The interfaces table lists traps. The CLI Reference documents
+  no informs.
+
+Two later checks, on 2026-12-03 and 2026-12-04, corrected labs and not the
+memo. The fifth check found more labs that need something that the baseline
+does not hold. Lab 4.2, and step 1 of Lab 3.11, send over TLS to `syslog-201a`.
+`ca-201` issued the certificate of that server, and the baseline holds no CA
+certificate of `ca-201`. Both now install it first, with the commands of Lab
+3.4, and name `ca-201` among their hosts, so the Lab Selector of Volume CMI
+plans it for them. Both also set port 6514, on which that server takes TLS,
+because the default port of both commands is 514. Lab 4.2 also names the server
+with `set peer-cert-cn`. The CLI Reference does not say how the unit checks the
+certificate of a syslog server, so the negative test of Lab 4.2 asks for a
+record of what the release does. Labs 3.9, 3.10, and 3.13 tested with
+administrators that the baseline does not hold. Lab 3.9 now makes a local test
+account for each of its profiles, and a third profile for its negative test,
+and Labs 3.10 and 3.13 make theirs with the same commands. The profile
+`lab-masked` now also grants the log viewer, because a new profile grants
+nothing. Lab 3.13 opened its incident in Configure, before its positive test
+raises the event. It now opens it in the positive test.
+
+The sixth check found the same gap for RADIUS. The commands of Chapter 01 set
+`set protocol tls` for the RADIUS server, and Labs 3.1, 3.15, and 4.1 used them
+as they are. The CLI Reference gives 1812 as the default of `set port`, and it
+has `set ca-cert` for the CA of the server certificate when the protocol is
+TLS. The labs set neither, and the baseline holds no CA certificate of
+`ca-201`, which issues the certificates of the RADIUS servers. Step 2 of Lab
+3.1 and step 3 of Lab 4.1 now install that CA certificate first, with the
+commands of Lab 3.4, and set the port and the CA certificate. Step 2 of Lab
+3.15 uses the commands of Lab 3.1. Step 2 of Lab 999.1 now has the RADIUS
+servers take RADIUS over TLS on TCP port 2083, the default port of RFC 6614,
+with a certificate from `ca-201`, and the labs set the same port on the unit.
+That step also asks the reader to note whether the listener asks the client for
+a certificate. If it does, Lab 3.1 points to `set client-cert` and to the steps
+that the CLI Reference gives under `certificate local`. The three labs now name
+`ca-201` among their hosts, so the Lab Selector plans it for them.
+
+The same check found two smaller gaps. `mail-202` requires an account (Lab
+999.3), and the mail entry of Labs 3.10 and 3.12 had `set auth enable` and no
+account. Both entries now give the account of `faz-202` with `set user` and
+`set passwd`, and the alert of Lab 3.10 names the mail entry with
+`set smtp-name` and the sender with `set from`. Step 3 of Lab 4.2 added
+`syslog-201b` "in the same way" as `syslog-201a`, which gave it the certificate
+name of the first server. The step now names port 6514 and the common name of
+the second server's own certificate. The evidence lines of Labs 3.1, 3.11, 4.1,
+and 4.2 now ask for the CA certificate, and those of Labs 3.11 and 4.2 for what
+the negative test showed. The troubleshooting tables of Chapters 03 and 04 name
+the new causes.
+
+The rows of Chapters 01 and 02 for RADIUS administrator authentication and for
+alert email still give the shorter commands. They wait for a change of their
+own, because the CSV files are made from those rows. Until then, the labs hold
+the fuller commands. All of this rests on the 8.0.0 reference: no lab has been
+run.
+
+To change the memo for every reader, edit the record, and then run the script
+that rewrites the copy in the page:
+
+```bash
+python scripts/python/sync_scoping_memo.py
+```
 
 ## Validation and Troubleshooting
 

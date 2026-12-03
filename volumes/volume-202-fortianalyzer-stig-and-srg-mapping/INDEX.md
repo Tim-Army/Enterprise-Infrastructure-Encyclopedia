@@ -28,3 +28,4 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Requirement labs, Network Device Management SRG (Labs 4.1 and 4.2)** — [Chapter 04](chapters/04-network-device-management-srg-requirement-labs.md)
 - **Requirements FortiAnalyzer does not meet exactly (password change, log checksum, inactivity, lockout)** — [Chapter 01](chapters/01-fortianalyzer-feature-version-and-srg-map.md), [Chapter 02](chapters/02-fortianalyzer-and-cisco-stig-crosswalk.md)
 - **SRG-based assessment of a product with no STIG** — [Volume CLXXII Chapter 03](../volume-172-disa-srgs-and-stigs/chapters/03-the-srg-catalog-how-stigs-are-built-and-what-to-do-without-one.md), [Chapter 01](chapters/01-fortianalyzer-feature-version-and-srg-map.md)
+- **STIG scoping memo (draft)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)

@@ -33,8 +33,10 @@ the SRG and STIG terms this volume builds on.
 - **Serial pinout (X1 and X2)** — the OpenGear per-port setting that matches the RJ45 wiring of a console cable; X2 is Cisco Straight (the default) and X1 is Cisco Rolled.
 - **SRG mapping workbook** — the Excel workbook that holds the FortiSwitch crosswalk of SRG requirements to FortiSwitch settings, commands, documentation references, and verification status.
 - **STIG crosswalk** — an alignment of one vendor's STIG rules with another platform's settings through the SRG requirement each rule implements, used where the second platform, such as FortiSwitch, has no STIG of its own.
+- **STIG scoping memo** — the draft memo that records the agreed scope for the STIG of a product: which SRGs apply, what the STIG covers, and which requirements other layers meet. The STIG Scoping Memo Builder page holds the memo and writes it as a Word file and a YAML record.
 - **STIG-hardened flavor** — a Red Hat or Ubuntu flavor that applies the DISA STIG on its first boot, then reboots once. It asks for a password for `sudo` and records the findings the lab accepts.
 - **Supernet (lab)** — the block that holds every lab network: `10.200.0.0/22` in the plan of Chapter 999, from `10.200.0.0` to `10.200.3.255`. One route to it covers the lab. It is the first row of the Segments table.
+- **Target of Evaluation (TOE)** — the product, release, and platform that a scoping memo covers; in the memo of this volume, FortiSwitchOS 7.6.x on the FortiSwitch 2048F and 648F-FPOE.
 - **Virtual hardware version (vmx-N)** — the VMware virtual machine hardware level, which limits the hosts that can run the machine.
 - **Virtual switch tagging (VST)** — VLAN tagging done by the virtual switch, so the guest sees untagged frames.
 - **vPC (virtual port channel)** — a Cisco Nexus feature that lets two switches present one port channel to a downstream device; FortiSwitch provides the same function with MCLAG.

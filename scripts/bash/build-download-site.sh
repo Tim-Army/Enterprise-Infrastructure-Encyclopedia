@@ -178,6 +178,9 @@ volume_title() {
     if [[ -f "$output/interactive/fortiswitch-srg-crosswalk.html" ]]; then
       echo "<li><a href=\"interactive/fortiswitch-srg-crosswalk.html\">FortiSwitch SRG Crosswalk &mdash; searchable, sortable table with CSV downloads</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>)</li>"
     fi
+    if [[ -f "$output/interactive/stig-scoping-memo.html" ]]; then
+      echo "<li><a href=\"interactive/stig-scoping-memo.html\">STIG Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, and <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>)</li>"
+    fi
     echo "</ul>"
   fi
   echo "<h2>Volumes</h2>"

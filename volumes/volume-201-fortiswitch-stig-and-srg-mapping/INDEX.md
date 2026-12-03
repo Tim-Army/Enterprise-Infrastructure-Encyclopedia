@@ -75,6 +75,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Serial console access over SSH (ports 3001 and up)** — [Chapter 08](chapters/08-opengear-im7216-console-server-and-optional-console-lab.md)
 - **Service hosts for prerequisites P1 to P17** — [Chapter 999](chapters/999-shared-lab-infrastructure.md)
 - **SRG mapping workbook (feature map, crosswalk, prerequisites)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
+- **STIG scoping memo and the STIG Scoping Memo Builder** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Storm control and flood control lab** — [Chapter 04](chapters/04-layer-2-switch-srg-requirement-labs.md)
 - **Switches under test (FS-648F-FPOE and FS-2048F)** — [Chapter 999](chapters/999-shared-lab-infrastructure.md)
 - **Virtual hardware version (vmx-19, vmx-20, vmx-21)** — [Chapter 09](chapters/09-esxi-7-8-and-9-lab-virtual-machine-automation.md), [Chapter 10](chapters/10-vcenter-7-8-and-9-lab-virtual-machine-automation.md)

@@ -1,6 +1,6 @@
 # Volume CCI — FortiSwitch STIG and SRG Mapping
 
-**Download this volume:** [Word (.docx)](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping.docx) · [PDF](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping.pdf) · **Lab scripts:** [all platforms (.zip)](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/volume-901-lab-selector-lab-scripts.zip) · **Plan a lab build:** [Lab Selector with the FortiSwitch labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortiswitch)
+**Download this volume:** [Word (.docx)](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping.docx) · [PDF](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping.pdf) · **Lab scripts:** [all platforms (.zip)](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/volume-901-lab-selector-lab-scripts.zip) · **Plan a lab build:** [Lab Selector with the FortiSwitch labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortiswitch) · **Write the scoping memo:** [STIG Scoping Memo Builder with the FortiSwitch memo](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortiswitch)
 
 > A requirement-by-requirement map of **Fortinet FortiSwitch** to the DISA
 > Security Requirements Guides (SRGs) that apply to it, and two crosswalks that
@@ -88,6 +88,36 @@ verification in the CLI or the GUI; a row counts as verified only when a CLI or
 GUI verifier is recorded. The SRG IDs and SRG versions were compared with a
 third-party mirror (Cyber Trackr) and still need confirmation against DISA's
 own files.
+
+## The scoping memo
+
+A STIG scoping memo records the agreed scope for the STIG of a product: which
+SRGs apply, what the STIG covers, and which requirements other layers meet.
+The authoring organization writes it, and it is meant to be countersigned by
+the DISA approver before the STIG is written. The memo for the FortiSwitch selects the four SRGs of this volume, with
+FortiSwitchOS 7.6.x on the FortiSwitch 2048F and 648F-FPOE as the Target of
+Evaluation. It is a draft (version 0.22 of 2026-10-29), and it is not a
+DISA-published form. Items in `[brackets]` need a decision or a fact from the
+program, and items marked "proposed" need confirmation from DISA.
+
+The [STIG Scoping Memo Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortiswitch)
+holds the memo. On that page you fill in the open items, change the text and
+the table rows, and download the memo as a Word file and as a YAML record,
+with its lab diagram. The YAML record is the source of the Word file: the page
+opens a saved record again and writes the same text and tables from it. A
+picture that you put in place of the lab diagram is not in the record, so you
+choose it again. Nothing that you type leaves your computer. Your browser keeps
+your work in its local storage: the changed text of a memo, until you select
+Start over from the original; your choice of lab diagram, until you select Use
+the original diagram; and a memo that you opened from a file, until you select
+Close the file. It also keeps two settings: the product that you looked at
+last, and the option for the file names. The same page holds the memo for FortiAnalyzer of
+[Volume CCII](../volume-202-fortianalyzer-stig-and-srg-mapping/README.md).
+
+The record and the diagram are in `publishing/interactive/scoping-memo/`, as
+`fortiswitch.yaml` and `Lab-Diagram-FortiSwitch.png`.
+[Chapter 90](chapters/90-as-built-how-this-volume-was-built.md) records how the
+page writes the files and how it is checked.
 
 ## Chapters
 

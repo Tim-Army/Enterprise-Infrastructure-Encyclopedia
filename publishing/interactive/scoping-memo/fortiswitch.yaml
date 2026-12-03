@@ -1,0 +1,691 @@
+title: "STIG Scoping Memo: FortiSwitch"
+status: DRAFT
+note: >-
+  This is not a DISA-published form. Confirm with DISA (disa.stig_spt@mail.mil)
+  whether a specific format is required. Items in [brackets] need a decision or
+  a fact from the program. Items marked "proposed" need confirmation.
+
+header:
+  memo_id_version: "[Memo ID] v0.22 (draft)"
+  date: "2026-10-29 (draft)"
+  product: Fortinet FortiSwitch (FortiSwitchOS)
+  models_covered: FortiSwitch 2048F and FortiSwitch 648F-FPOE (two units of each in the lab)
+  product_versions: >-
+    FortiSwitchOS 7.6.x, where x is the minor version number. FIPS-CC validated
+    image. Documentation baseline 7.6.7. Feature availability
+    checked against the Fortinet feature matrix for 7.6.7;
+    commands checked against the 7.6.7 CLI Reference.
+   
+  contract_company: "[Contracting organization]"
+  vendor_authoring_organization: "[Authoring organization]. Product vendor: Fortinet, Inc."
+  reviewing_organization: "[DISA STIG team / program office / AO]"
+  related_records: >-
+    [Vendor STIG Intent Form date, applicability questionnaire date, DISA
+    go/no-go reference].
+
+revision_history:
+  - version: "0.1"
+    date: "2026-10-29"
+    author: "[Author]"
+    modifications: "Initial draft: SRG selection, boundary, inheritance, signatures."
+
+executive_summary_and_charter_alignment:
+  memo_overview: >-
+    This memo records the agreed scope for the STIG of Fortinet FortiSwitch
+    (FortiSwitchOS). It fixes (1) which SRGs apply, (2) the boundary of what the
+    STIG covers, and (3) which requirements are inherited from other layers.
+    In this memo the Target of Evaluation (TOE) is FortiSwitchOS 7.6.x on the
+    FortiSwitch 2048F and 648F-FPOE. Authoring proceeds against this scope. Changes require an amended memo signed
+    by both parties.
+  business_case_and_strategic_fit: >-
+    DISA publishes no FortiSwitch STIG, so a FortiSwitch is assessed directly
+    against the SRGs that match its functions. Fixing the scope before authoring
+    prevents rework and gives DISA and the authoring organization one record to
+    review against.
+  core_objectives: >-
+    SRG selection, boundary, inheritance, and countersignature by the DISA
+    approver. Target completion dates and milestones are in the schedule section.
+  governance_authority: >-
+    The Vendor STIG Intent Form and DISA approval open the effort. This memo is
+    countersigned by the DISA approver (see closure_and_signatures). Related
+    record dates are in the header.
+  terminology:
+    description: Terms used in this memo.
+    terms:
+      - {term: "TOE", meaning: "Target of Evaluation: the product and version whose security functions are assessed. Here it is FortiSwitchOS 7.6.x on the FortiSwitch 2048F and 648F-FPOE."}
+      - {term: "SRG", meaning: "Security Requirements Guide published by DISA."}
+      - {term: "STIG", meaning: "Security Technical Implementation Guide."}
+      - {term: "FIPS-CC", meaning: "The FortiSwitchOS image and mode validated under FIPS 140 and Common Criteria."}
+      - {term: "MAB", meaning: "MAC Authentication Bypass: port authentication of a device by its MAC address, for devices that cannot do 802.1X."}
+      - {term: "Advanced Features license", meaning: "The Fortinet license that enables the Layer 3 features (see Interdependency Mapping)."}
+      - {term: "Inheritance", meaning: "A requirement met by a layer outside the TOE instead of by the switch."}
+
+scope_and_toe_description:
+  toe_identification:
+    target_of_evaluation: "FortiSwitchOS 7.6.x (FIPS-CC validated image) on the FortiSwitch 2048F and FortiSwitch 648F-FPOE."
+    product_name: Fortinet FortiSwitch (FortiSwitchOS)
+    vendor: "Fortinet, Inc."
+    release_line_and_build: "FortiSwitchOS 7.6.x, where x is the minor version number. Documentation baseline 7.6.7. [Exact minor version(s) and build number(s) covered]"
+    hardware_models_covered: >-
+      FortiSwitch 2048F and FortiSwitch 648F-FPOE. A feature is covered only
+      on the model series that the Fortinet feature matrix lists as supporting
+      it. Other models are covered only if the program documents that they run
+      the same feature set.
+    hardware_equivalence: >-
+      No equivalence is claimed for other FortiSwitch models. Use of any other
+      model is outside this memo and needs its own equivalence argument and an
+      amended memo.
+    deployment_model: Standalone FortiSwitchOS.
+    licensing: >-
+      Base license. The Advanced Features license is needed for the Layer 3
+      features (see interdependency_mapping).
+    cryptographic_validation: >-
+      The FortiSwitchOS image is FIPS-CC validated. [FIPS 140 and Common Criteria
+      certificate numbers; confirm FIPS-CC mode is enabled in the assessed
+      configuration]
+    common_criteria_niap_status: "FIPS-CC validated image (see cryptographic_validation). [Protection Profile claimed and certificate number]"
+
+  toe_overview:
+    toe_type_and_usage: "The TOE is the FortiSwitchOS 7.6.x FIPS-CC validated image running on the FortiSwitch 2048F and the FortiSwitch 648F-FPOE. The 2048F is a data center switch with 25G and 100G ports and no PoE. The 648F-FPOE is a campus access switch with 48 PoE ports (802.3af/at/bt). Both forward traffic at Layer 2, and at Layer 3 when the Advanced Features license is installed."
+    major_security_features: "Port and endpoint security (802.1X, MAB, DHCP snooping, IP source guard, dynamic ARP inspection); administrator authentication through RADIUS or TACACS+; audit logging with remote syslog over TLS; authenticated time; SNMPv3; cryptography from the FIPS-CC validated image; a warning banner; and signature-checked software updates. See the TOE Summary Specification."
+    non_toe_components_required: "The TOE needs the external services listed under Interdependency Mapping. They are outside the TOE and are handled under Inheritance."
+  toe_architecture:
+    description: "The TOE sits between the hardware it runs on and the services and endpoints around it."
+    parts:
+      - {part: "Hardware platform", description: "The FortiSwitch 2048F or 648F-FPOE chassis: ports, power supplies, and the console and management ports.", boundary: "Inside the TOE"}
+      - {part: "FortiSwitchOS", description: "The operating system image. Data plane: switching, and routing when licensed. Control plane: spanning tree, routing protocols, authentication clients. Management plane: console, SSH, HTTPS GUI, REST API, SNMPv3.", boundary: "Inside the TOE"}
+      - {part: "Administrator workstation", description: "The computer an administrator uses to reach the management interfaces.", boundary: "Outside the TOE"}
+      - {part: "External services", description: "RADIUS and TACACS+, PKI, syslog, NTP, SNMP manager, flow collectors, file servers.", boundary: "Outside the TOE; see Inheritance"}
+      - {part: "Endpoints", description: "Devices connected to the access ports (802.1X, MAB, PoE). The TOE handles the traffic they send.", boundary: "Outside the TOE"}
+  hardware_platforms:
+    - model: FortiSwitch 2048F
+      role_in_deployment: >-
+        Data center switch, 1 RU. Lab role: core pair (2 units). [Role in the deployment. Confirm the variant:
+        FS-2048F (front-to-back air flow) or FS-2048F-B2F (back-to-front).]
+      ports_and_poe: >-
+        48 x 25G/10G/1G SFP28/SFP+/SFP; 2 x 10G/1G SFP+/SFP; 8 x 100G/40G
+        QSFP28/QSFP+; 1 x 10/100/1000 service port; 1 x RJ-45 serial console; 1
+        USB-A 2.0 port. No PoE.
+      other_hardware_details: >-
+        Dual hot-swappable AC power supplies, 100-240V AC (spare
+        FS-2048-PSU-650). Switching capacity 4000 Gbps duplex, 4000 Mpps, 96 K MAC
+        addresses, 4 K VLANs, 32 MB packet buffers, 8 GB DDR4 memory, 8 GB NAND
+        flash, 32 GB SSD. Advanced Features License SKU FS-SW-LIC-2000.
+    - model: FortiSwitch 648F-FPOE
+      role_in_deployment: "Campus access switch with PoE, 1 RU. Lab role: access pair (2 units). [Role in the deployment]"
+      ports_and_poe: >-
+        32 x 1GE/2.5GE and 16 x 1GE/2.5GE/5GE RJ45; 8 x 1GE/10GE/25GE
+        SFP/SFP+/SFP28; 1 x 10/100/1000 management; 1 x RJ-45 serial console. 48
+        PoE ports (802.3af/at/bt type 4). PoE budget 1800 W with dual power
+        supplies (200-240V) or 1600 W (100-120V); 780 W or 600 W with one power
+        supply.
+      other_hardware_details: >-
+        Dual hot-swappable AC power supplies, 2 x 1200 W (FS-PSU-1200). Switching
+        capacity 720 Gbps duplex, 1071 Mpps, 64 k MAC addresses, 4 k VLANs, 8 MB
+        packet buffers, 4 GB DDR4 memory. Advanced Features License SKU
+        FS-SW-LIC-600.
+  hardware_platforms_sources: >-
+    Fortinet FortiSwitch Secure Campus datasheet (648F-FPOE and the 600 series
+    license); Fortinet FortiSwitch Campus Core and Data Center Series datasheet
+    and FS-2048F Quick Start Guide (2048F and the 2000 series license);
+    FortiSwitch Ordering Guide (power supplies). The role of each model in the
+    deployment is for the program to fill in.
+  toe_documentation:
+    description: "The documentation versions used are recorded here so the assessment can be repeated. Documentation outside this list is not relied on to configure or assess the switch."
+    documents:
+      - "Fortinet FortiSwitchOS feature matrix 7.6.7"
+      - "FortiSwitchOS 7.6.7 CLI Reference"
+      - "FortiSwitch Secure Campus datasheet [version]"
+      - "FortiSwitch Campus Core and Data Center Series datasheet [version]"
+      - "FortiSwitch 2048F Quick Start Guide (September 9, 2025)"
+      - "FortiSwitch Ordering Guide [version]"
+      - "[Administration Guide, version]"
+      - "[Release Notes, version]"
+  scope_definition:
+    in_scope:
+      - >-
+        Product and versions: FortiSwitch hardware running FortiSwitchOS 7.6.x.
+        Feature availability is taken from the Fortinet feature matrix for
+        7.6.7.
+      - >-
+        Functions: the FortiSwitch features that run on the switch itself:
+        Management and Configuration, Security and Visibility, and the Layer 2
+        and Layer 3 feature groups.
+      - "Deployment models: standalone FortiSwitchOS."
+    out_of_scope:
+      - All other products.
+      - >-
+        The external services the switch depends on (RADIUS and TACACS+, PKI,
+        syslog, NTP, SNMP manager, flow collectors, file servers). See inheritance.
+      - >-
+        Features a given model series does not support (check the model-series
+        columns of the Fortinet feature matrix for the exact model).
+      - >-
+        Layer 3 features that need the Advanced Features license (policy-based
+        routing, VRF, OSPF, RIP, VRRP, BGP, IS-IS, PIM-SSM, VXLAN BGP EVPN,
+        inter-VLAN routing offload) when the license is not installed and the
+        feature is not enabled.
+  toe_physical_boundary_and_interfaces:
+    description: >-
+      The boundary is the FortiSwitch device running FortiSwitchOS. Everything a
+      connection reaches beyond the device is outside the boundary and is handled
+      under inheritance. (proposed) The assessed configuration accepts incoming
+      connections only on the interfaces below and authenticates each one. It
+      makes outgoing connections only to the services below.
+    interfaces:
+      - {direction: Incoming, interface_protocol: Console (local serial), peer: Administrator at the device, purpose: Local administration.}
+      - {direction: Incoming, interface_protocol: "SSH, HTTPS (GUI), REST API", peer: Administrator workstations on the management network, purpose: Restricted to the management network.}
+      - {direction: Incoming, interface_protocol: SNMPv3, peer: SNMP manager, purpose: SHA-2 authentication and AES privacy.}
+      - {direction: Outgoing, interface_protocol: "RADIUS, TACACS+", peer: Authentication servers, purpose: "Administrator authentication, 802.1X, MAB, accounting."}
+      - {direction: Outgoing, interface_protocol: Syslog (TCP with TLS), peer: Two central log servers, purpose: "Reliable, encrypted delivery."}
+      - {direction: Outgoing, interface_protocol: NTP (authenticated), peer: Authoritative NTP servers, purpose: Time for log time stamps.}
+      - {direction: Outgoing, interface_protocol: SNMPv3 notifications, peer: SNMP manager, purpose: Traps and informs.}
+      - {direction: Outgoing, interface_protocol: SFTP, peer: Backup server, purpose: Configuration backup.}
+      - {direction: Outgoing, interface_protocol: "TFTP, FTP or SFTP", peer: File server, purpose: Firmware and CPLD images.}
+      - {direction: Outgoing, interface_protocol: "sFlow, NetFlow, IPFIX", peer: Flow collector, purpose: Traffic monitoring.}
+      - {direction: Outgoing, interface_protocol: SCEP and RadSec (TLS), peer: "CA enrollment service, RADIUS servers", purpose: Certificate enrollment and server certificate validation.}
+  toe_logical_boundary:
+    - function_area: Port and endpoint security
+      what_the_switch_does: "802.1X, MAB, DHCP snooping, IP source guard, dynamic ARP inspection."
+      primary_srg: Layer 2 Switch
+    - function_area: Layer 2 switching
+      what_the_switch_does: "Spanning tree, VLANs, flooding control, IGMP and MLD snooping."
+      primary_srg: Layer 2 Switch
+    - function_area: Management plane
+      what_the_switch_does: "Administrator accounts and roles, session controls, logging, time, SNMPv3, backup, cryptography."
+      primary_srg: Network Device Management
+    - function_area: Timely security updates
+      what_the_switch_does: Vendor-supported firmware and the firmware load process (SRG-APP-001035-NDM-000340).
+      primary_srg: Network Device Management
+    - function_area: Layer 3 functions
+      what_the_switch_does: >-
+        Routing protocols, uRPF, multicast, filtering and ACLs. Only with the
+        Advanced Features license installed and the feature enabled.
+      primary_srg: Router
+    - function_area: Reliance on authentication services
+      what_the_switch_does: RADIUS and TACACS+ use for administrator login and 802.1X.
+      primary_srg: AAA Services
+  excluded_functionality:
+    description: >-
+      Features this memo does not list fall into two groups. Non-interfering
+      features have no effect on any in-scope requirement and may be used freely.
+      Excluded features could change whether an in-scope requirement is met if
+      they are enabled, so they are left off or documented. A feature that is
+      present but not needed is not excluded: it is assessed under the "disable
+      non-essential capabilities" requirement (SRG-NET-000131-L2S-000014). Only
+      the items below and under out_of_scope are excluded.
+    features:
+      - feature: >-
+          Layer 3 features that need the Advanced Features license (policy-based
+          routing, VRF, OSPF, RIP, VRRP, BGP, IS-IS, PIM-SSM, VXLAN BGP EVPN)
+        category: Excluded when unlicensed
+        reason: Cannot be assessed without the license. Enabling them changes which SRG requirements apply.
+        required_action: "Leave unlicensed and disabled, or record the license state and assess under the Router SRG. [Confirm default state.]"
+      - feature: A feature a model does not support (see hardware_platforms)
+        category: Not applicable
+        reason: The feature does not exist on that model.
+        required_action: Record Not Applicable for that model; check the model-series column of the feature matrix.
+      - feature: >-
+          Services outside the switch (RADIUS and TACACS+, PKI, syslog, NTP, SNMP
+          manager, flow collectors, file servers)
+        category: Outside the boundary
+        reason: They run on other systems and are assessed under their own STIGs or SRGs.
+        required_action: See inheritance.
+      - feature: Other FortiSwitch models and other Fortinet products
+        category: Out of scope
+        reason: Not named in this memo.
+        required_action: None. Adding one needs an amended memo.
+      - feature: "[Further features the program decides to exclude]"
+        category: "[Excluded or non-interfering]"
+        reason: "[Reason]"
+        required_action: "[Action, and whether the feature is off by default]"
+  clarification_of_scope:
+    - >-
+      The assessment covers only the FortiSwitchOS 7.6.x release, the two models,
+      and the documentation versions named in this memo. Earlier or later
+      releases and other models are not covered.
+    - >-
+      Only the SRG requirements selected in srg_selection_and_requirement_mapping
+      are assessed. Other security-related capabilities of the switch are not
+      covered.
+    - >-
+      The assessment looks for vulnerabilities only through the survey described
+      in assessment_method_evidence_and_test_configuration. It does not search
+      for vulnerabilities that are not obvious.
+    - >-
+      The switch must be installed, configured, and managed as described in the
+      toe_documentation. Other documentation is not relied on.
+    - >-
+      Functions provided by the environment (the inherited layers) are assessed
+      separately. This memo draws no conclusion about their effectiveness.
+  interdependency_mapping:
+    definition: >-
+      A prerequisite is anything that must exist or be configured before a
+      feature's setting can meet its requirement. A correct setting with a
+      missing prerequisite (an unreachable RADIUS server, an unlicensed routing
+      protocol, an unsupported model) does not meet the requirement, and the
+      missing prerequisite is the finding.
+    prerequisites:
+      - number: 1
+        prerequisite: Reachable RADIUS or TACACS+ servers, each with a unique shared secret
+        enables: Remote administrator authentication, 802.1X and MAB, RADIUS accounting
+        how: "Organization RADIUS/TACACS+ service; config user radius or config user tacacs+ on the switch"
+      - number: 2
+        prerequisite: User group that lists the authentication servers
+        enables: The administrator remote group and the 802.1X security group
+        how: config user group with the servers as members
+      - number: 3
+        prerequisite: "PKI: the DoW CA certificate on the switch, and a reachable CA enrollment (SCEP) service"
+        enables: Certificate enrollment and RadSec server certificate validation
+        how: config system certificate ca
+      - number: 4
+        prerequisite: Central syslog servers that accept reliable (TCP) syslog with TLS
+        enables: Off-loading logs to two central servers with reliable, encrypted delivery
+        how: "Two organization log servers; config log syslogd setting"
+      - number: 5
+        prerequisite: Authoritative NTP servers and their authentication keys
+        enables: "Synchronized, authenticated time for log time stamps; key lifetimes for routing keys"
+        how: "Organization NTP servers; config system ntp"
+      - number: 6
+        prerequisite: SNMPv3 manager with matching user, authentication and privacy settings
+        enables: SNMPv3 queries and notifications with SHA-2 authentication and AES privacy
+        how: "Organization network management system; config system snmp user"
+      - number: 7
+        prerequisite: FortiSwitch Advanced Features license
+        enables: Policy-based routing, VRF, OSPF, RIP, VRRP, BGP, IS-IS, PIM-SSM, VXLAN BGP EVPN, router event logs
+        how: "execute license add, then execute license status. FortiSwitch Advanced Features License SKUs: FS-SW-LIC-600 (648F-FPOE) and FS-SW-LIC-2000 (2048F)."
+      - number: 8
+        prerequisite: A switch model series that supports the feature
+        enables: >-
+          Features the feature matrix marks as unsupported on some models (for
+          example uRPF, IP source guard, dynamic ARP inspection, FIPS-CC mode)
+        how: "Check the model-series column of the feature matrix; get system status shows the model"
+      - number: 9
+        prerequisite: A management interface with an address (management port, or a management SVI on a dedicated VLAN)
+        enables: "Restricting management protocols to the management network; keeping management off the default VLAN"
+        how: config system interface
+      - number: 10
+        prerequisite: Routing protocol configured with its neighbors, and matching keys on every peer
+        enables: Neighbor authentication, TTL security, prefix and AS path filters, maximum prefixes
+        how: config router bgp / ospf / key-chain, same key on each peer
+      - number: 11
+        prerequisite: DHCP snooping enabled on the VLAN
+        enables: Dynamic ARP inspection, which works only on a VLAN with DHCP snooping
+        how: "config switch vlan; set dhcp-snooping enable"
+      - number: 12
+        prerequisite: The user, native, management and unused VLANs created on the switch
+        enables: Per-VLAN settings (DHCP snooping, ARP inspection, IGMP/MLD snooping) and native VLAN assignments
+        how: config switch vlan
+      - number: 13
+        prerequisite: IP-to-MAC binding entries for statically addressed hosts
+        enables: IP source guard on ports with hosts that do not use DHCP
+        how: config switch ip-source-guard
+      - number: 14
+        prerequisite: An SFTP server and account for configuration backups
+        enables: Automated copy of the configuration off the switch when it changes
+        how: "Organization SFTP server; execute backup config sftp"
+      - number: 15
+        prerequisite: A file server (TFTP, FTP or SFTP) that holds the firmware image
+        enables: Loading firmware and CPLD software images from the switch CLI
+        how: "Organization file server; execute restore image"
+      - number: 16
+        prerequisite: A flow collector that accepts sFlow, NetFlow and IPFIX records
+        enables: sFlow sampling and flow export for traffic monitoring
+        how: "Organization flow collector; config system sflow / flow-export"
+
+srg_selection_and_requirement_mapping:
+  source: >-
+    SRGs and requirement IDs are taken from the Security Requirements Guides
+    that DISA publishes on DoW Cyber Exchange
+    (https://www.cyber.mil/stigs/downloads/; library compilation:
+    https://www.cyber.mil/stigs/compilations/). Confirm each version below
+    against the current DISA library before signing.
+  selected_srgs:
+    - number: 1
+      name: Layer 2 Switch SRG
+      version: V3R4
+      applies: "Yes"
+      rationale: >-
+        Switching functions: port and endpoint security (802.1X, MAB, DHCP
+        snooping, IP source guard, dynamic ARP inspection), spanning tree,
+        VLANs, flooding. Also carries the "disable non-essential capabilities"
+        requirement (SRG-NET-000131-L2S-000014) for features with no direct
+        requirement.
+      component_proposed: FortiSwitch L2S
+    - number: 2
+      name: Network Device Management (NDM) SRG
+      version: V5R5
+      applies: "Yes"
+      rationale: >-
+        The switch's management plane: administrators, logging, time,
+        cryptography, firmware (including vendor-supported firmware,
+        SRG-APP-001035-NDM-000340).
+      component_proposed: FortiSwitch NDM
+    - number: 3
+      name: Router SRG
+      version: "V5R2 [verify on DISA site]"
+      applies: "Yes, conditional"
+      rationale: >-
+        Layer 3 functions: routing protocols, uRPF, multicast, filtering, and
+        ACLs (SRG-NET-000018-RTR-000001). Applies only where the Advanced
+        Features license is installed and the Layer 3 feature is enabled.
+      component_proposed: FortiSwitch RTR
+    - number: 4
+      name: AAA Services SRG
+      version: V2R3
+      applies: "Proposed: partial"
+      rationale: >-
+        A subset of its requirements applies to the authentication servers and
+        protocols the switch relies on for 802.1X, RADIUS and TACACS+. Confirm
+        with DISA whether these belong in the FortiSwitch STIG or stay with the
+        AAA server.
+      component_proposed: FortiSwitch AAA
+  srgs_considered_and_excluded_proposed: >-
+    None yet. [Other SRGs raised in the applicability questionnaire, with the
+    reason each is excluded.]
+  mapping_method: >-
+    Each feature is mapped to the SRG requirements it can satisfy. The mapping is
+    a starting point, not a ruling, and must be confirmed with the assessor,
+    especially for organization-defined requirements.
+  basis: "[applicability questionnaire dated __; introductory meeting dated __]."
+
+  toe_summary_specification:
+    description: "Each TOE security function is listed with how the TOE provides it in the assessed configuration, where the detail is, and the SRG that governs it. This is a summary; the SRG Selection table and the Evidence Record carry the requirement-level mapping."
+    functions:
+      - {toe_security_function: "Security audit", how_the_toe_provides_it: "Local logging, and remote syslog over TCP with TLS to two central servers. Time stamps come from authenticated NTP. [Events logged by default and events to enable.]", detail_in: "Audit Configuration", primary_srg: "NDM"}
+      - {toe_security_function: "Cryptographic support", how_the_toe_provides_it: "The FIPS-CC validated image. SNMPv3 with SHA-2 and AES. TLS for syslog and RadSec. SSH and HTTPS for management. [Algorithms and key sizes.]", detail_in: "Cryptographic Settings", primary_srg: "NDM"}
+      - {toe_security_function: "Identification and authentication", how_the_toe_provides_it: "Administrators sign in through RADIUS or TACACS+. Endpoints are authenticated by 802.1X or MAB. [Local account and password policy.]", detail_in: "Administrator Authentication", primary_srg: "NDM, L2S, AAA Services"}
+      - {toe_security_function: "Security management", how_the_toe_provides_it: "Administrator accounts and roles. Management restricted to the management network. Configuration backup over SFTP.", detail_in: "Initial Setup", primary_srg: "NDM"}
+      - {toe_security_function: "Protection of the TOE (timely security updates)", how_the_toe_provides_it: "Vendor-supported firmware, a signature check before an update, and firmware loaded from the file server.", detail_in: "Software Updates", primary_srg: "NDM"}
+      - {toe_security_function: "TOE access", how_the_toe_provides_it: "A warning banner before an administrator session. [Session timeout and lockout settings.]", detail_in: "Warning Banner", primary_srg: "NDM"}
+      - {toe_security_function: "Trusted path and channels", how_the_toe_provides_it: "Management over SSH, HTTPS and SNMPv3. Logs over TLS. Server certificates validated for RadSec.", detail_in: "Cryptographic Settings", primary_srg: "NDM, AAA Services"}
+      - {toe_security_function: "Traffic and port protection", how_the_toe_provides_it: "DHCP snooping, IP source guard, dynamic ARP inspection, VLANs, flooding control. Layer 3 filtering and routing protection when the Advanced Features license is installed.", detail_in: "Settings Off by Default", primary_srg: "L2S, Router"}
+
+governance_roles_and_authorities:
+  governance_model: >-
+    The authoring organization writes the STIG content. The DISA STIG reviewer
+    reviews it. The DISA approver countersigns this memo and any amendment.
+    Disagreements go first to Fortinet Federal, then to the DISA approver.
+  raci_proposed:
+    legend: "R = Responsible, A = Accountable, C = Consulted, I = Informed."
+    columns: [Vendor / authoring, Contract company, DISA reviewer, DISA approver, Service owners]
+    rows:
+      - {activity: SRG selection, raci: [R, C, C, A, I]}
+      - {activity: Boundary definition, raci: [R, C, C, A, C]}
+      - {activity: Inheritance agreement, raci: [R, C, C, A, R]}
+      - {activity: STIG authoring, raci: [R, A, I, I, C]}
+      - {activity: Technical review, raci: [C, C, R, A, I]}
+      - {activity: Memo amendments, raci: [R, C, C, A, I]}
+      - {activity: Countersignature, raci: [R, C, C, A, I]}
+  approval_thresholds: >-
+    A change to SRG selection, boundary, or inheritance requires an amended memo
+    signed by both parties. A new SRG release or product version requires a
+    re-check of this memo. A change to an inherited layer also needs the consent
+    of that layer's owner.
+  stage_gate_review:
+    description: Each gate must be met before the next phase starts.
+    gates:
+      - {gate: "G1  Intent", criteria: Vendor STIG Intent Form submitted and accepted., decision_by: DISA STIG team}
+      - {gate: "G2  Scope", criteria: Applicability questionnaire returned; this memo countersigned., decision_by: DISA approver}
+      - {gate: "G3  Draft", criteria: Initial draft covers every in-scope SRG requirement with a status; inherited items reference their layer., decision_by: DISA STIG reviewer}
+      - {gate: "G4  Final", criteria: Review comments closed; SRG versions re-verified; memo and STIG consistent., decision_by: DISA approver}
+
+inheritance_and_operational_environment:
+  inheritance:
+    description: >-
+      Requirements fulfilled by a layer outside the STIG boundary are not
+      re-authored here. They are met by the inherited-from layer's own STIG/SRG
+      or by the platform.
+    layers:
+      - layer: RADIUS / TACACS+ servers
+        governing_stig_or_srg: "AAA Services SRG V2R3; [server STIG]"
+        inherited: Remote administrator authentication, 802.1X and MAB decisions, RADIUS accounting, CoA.
+        responsible_party: "[AAA service owner]"
+        evidence: "Server configuration; switch user radius / tacacs+ settings"
+      - layer: PKI / DoW CA
+        governing_stig_or_srg: "[PKI service STIG or policy]"
+        inherited: Certificate enrollment and RadSec server certificate validation.
+        responsible_party: "[PKI owner]"
+        evidence: "CA certificate on switch; validation settings"
+      - layer: Syslog, NTP, SNMP manager
+        governing_stig_or_srg: "[Platform STIG for each server]"
+        inherited: Off-box log retention and TLS delivery, authenticated time, SNMPv3 manager.
+        responsible_party: "[Operations / NMS owner]"
+        evidence: "Switch log, ntp and snmp settings; server logs"
+    statuses_inside_stig:
+      - Applicable - Configurable
+      - Applicable - Inherently Meets
+      - Applicable - Does Not Meet
+      - Not Applicable
+  security_objectives_for_the_toe_proposed:
+    description: "The TOE meets the following objectives when configured as described in this memo. Each maps to a function in the TOE Summary Specification."
+    objectives:
+      - {objective: "Authenticated management", statement: "Only authenticated administrators can manage the TOE, locally or remotely, through the designated interfaces."}
+      - {objective: "Audit", statement: "The TOE records security-relevant events with reliable time stamps and sends them to the central log servers."}
+      - {objective: "Protected communications", statement: "The TOE protects management and log traffic with approved cryptography (SSH, HTTPS, SNMPv3, TLS)."}
+      - {objective: "Trusted updates", statement: "The TOE accepts a software update only after a signature check."}
+      - {objective: "Port and endpoint access control", statement: "The TOE controls which endpoints may use a port (802.1X, MAB) and limits address spoofing on user VLANs."}
+      - {objective: "Warning banner", statement: "The TOE displays the notice and consent banner before an administrator session."}
+  security_objectives_for_the_operational_environment_proposed:
+    description: >-
+      The assessment assumes the environment provides the following. A finding
+      caused by a missing objective is recorded against the environment, not the
+      switch.
+    objectives:
+      - {objective: Correct configuration, statement: Administrators configure the switch correctly to create the intended security policy.}
+      - {objective: Physical security, statement: The environment provides physical security commensurate with the value of the switch and the data it carries.}
+      - {objective: Trusted administrators, statement: Administrators follow and apply all administrator guidance in a trusted manner.}
+      - {objective: Compliant users, statement: Users do not act with willful negligence or hostility and use the network in compliance with the applied enterprise security policy.}
+  assumptions_proposed:
+    intro: The following hold before a setting is assessed.
+    items:
+      - The prerequisites listed under interdependency_mapping are in place.
+      - The switch was not compromised before the assessed image was installed.
+      - >-
+        Administrators use only the designated management interfaces (console,
+        SSH, HTTPS, REST API, SNMPv3) from the management network.
+      - Administrators install software updates according to Fortinet guidance.
+      - Administrators follow this memo and the toe_documentation to configure and maintain the switch.
+      - The environment prevents negligent or hostile action by an administrator.
+toe_assessed_configuration_and_preparative_procedures:
+  assessed_configuration: >-
+    FortiSwitchOS 7.6.x on the FortiSwitch 2048F and 648F-FPOE, standalone, with
+    the prerequisites in place and management restricted to the management
+    network. [Reference configuration file or build identifier for the baseline.]
+  obtain_software: >-
+    The FortiSwitchOS 7.6.x FIPS-CC validated image is obtained from [Fortinet
+    support portal]. [Support entitlement or account needed to download it, and
+    the image file names for the 2048F and 648F-FPOE.]
+  verify_the_image: "[Checksum and signature check procedure, and the expected values.]"
+  install_or_upgrade: "[Procedure from the Administration Guide, including the firmware load method.]"
+  initial_setup: >-
+    The setup steps the assessor follows before testing: assign the management
+    interface address and management VLAN; load the DoW CA certificate; point
+    syslog at two central servers with TLS; set authenticated NTP; create SNMPv3
+    users; join the authentication servers to a user group; install the Advanced
+    Features license when Layer 3 is in scope. [Confirm and order these steps.] The 2048F Quick Start Guide gives a factory default of the management GUI at https://192.168.1.99 with user admin and no password. The 648F-FPOE has the same default parameters. The default account and credentials must be changed on both switches.
+  settings_off_by_default: >-
+    Settings that the switch does not enable by default but a requirement needs
+    are listed with the requirement they satisfy. [Complete from the FortiSwitchOS
+    defaults.]
+  audit_configuration: >-
+    Local logging and remote syslog over TLS are configured and checked. [Which
+    events are logged by default, and which must be enabled.]
+  cryptographic_settings: >-
+    SNMPv3 uses SHA-2 authentication and AES privacy. Syslog uses TLS. [TLS
+    versions and cipher suites allowed.] The FIPS-CC validated image is used;
+    [confirm FIPS-CC mode is enabled].
+  administrator_authentication: >-
+    Administrators sign in through the remote authentication servers. [Local
+    account and password policy, and break-glass account handling.]
+  warning_banner: >-
+    The DoW notice and consent banner is displayed before an administrator
+    session.
+  software_updates: >-
+    Updates are applied only from images that pass the signature check.
+  guidance_used: The documents listed under toe_documentation.
+
+assessment_method_evidence_and_test_configuration:
+  assessment_method:
+    description: >-
+      Each in-scope SRG requirement is recorded with a status and three kinds of
+      evidence: how the switch meets it, the guidance that tells an administrator
+      how, and a test that shows the setting on the switch.
+    evidence:
+      - {evidence: Description, what_it_shows: The feature and setting that meet the requirement., example: DHCP snooping on the user VLANs.}
+      - {evidence: Guidance, what_it_shows: Where the documentation tells the administrator how to set it., example: The CLI Reference entry for the command.}
+      - {evidence: Test, what_it_shows: An observation on the switch., example: "Command output, a login attempt, or a test packet."}
+  evidence_record: >-
+    For each requirement the record holds: requirement ID, status, feature and
+    setting, documentation reference, test or observation, result, assessor, and
+    date. The record is kept for each model.
+  test_configuration:
+    description: "All four switches (two 2048F and two 648F-FPOE) are tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
+    diagram: Lab-Diagram-FortiSwitch.png (also Lab-Diagram-FortiSwitch.svg)
+    topology:
+      core: "Two FortiSwitch 2048F (A and B, core), joined by an inter-switch link"
+      access: "Two FortiSwitch 648F-FPOE (A and B, access), each uplinked to both core switches (SFP28, proposed)"
+      management: "All four switches on an out-of-band management network that reaches the service hosts"
+      access_ports: "802.1X endpoint, MAB endpoint, and PoE device (802.3bt) on the access switches"
+      layer_3: "Routing peer attached to the core switches for Layer 3 tests only (Advanced Features License installed)"
+    components:
+      - {component: FortiSwitch 2048F (2 units), role: "Devices under test: A and B (core)", detail: "FortiSwitchOS 7.6.x, FIPS-CC validated image. [Build and hardware revision of each unit]"}
+      - {component: FortiSwitch 648F-FPOE (2 units), role: "Devices under test: A and B (access)", detail: "FortiSwitchOS 7.6.x, FIPS-CC validated image. [Build and hardware revision of each unit]"}
+      - {component: Test workstation, role: Management and test tools, detail: "[Operating system, tools, and management network connection]"}
+      - {component: RADIUS / TACACS+ server, role: Authentication and 802.1X, detail: "[Product and version]"}
+      - {component: Syslog server, role: Log receiver (TLS), detail: "[Product and version]"}
+      - {component: NTP server, role: Authenticated time, detail: "[Product and version]"}
+      - {component: SNMPv3 manager, role: SNMP queries and notifications, detail: "[Product and version]"}
+      - {component: CA / SCEP service, role: Certificates, detail: "[Product and version]"}
+      - {component: SFTP / file server, role: Backups and firmware images, detail: "[Product and version]"}
+      - {component: Flow collector, role: "sFlow, NetFlow, IPFIX", detail: "[Product and version]"}
+      - {component: "802.1X / MAB endpoints; a routing peer when Layer 3 is in scope", role: Port security and routing tests, detail: "[Devices and versions]"}
+  test_endpoints:
+    description: The access ports of the 648F-FPOE switches are tested with three kinds of endpoint.
+    endpoints:
+      - {endpoint: "802.1X endpoint", how_it_connects: "Runs 802.1X client software (a supplicant) and sends credentials, which the switch passes to the RADIUS server.", what_it_tests: "802.1X authentication of a port through RADIUS."}
+      - {endpoint: "MAB endpoint", how_it_connects: "A device that cannot run a supplicant, such as a printer, IP phone or camera. The switch learns its MAC address and sends it to the RADIUS server as both the user name and the password. The server allows the port, blocks it, or places it on a restricted VLAN.", what_it_tests: "MAC Authentication Bypass (MAB), including whether the switch tries 802.1X first and falls back to MAB when the device does not respond. [Confirm the FortiSwitch behavior.]"}
+      - {endpoint: "PoE device (802.3bt)", how_it_connects: "A device powered by the switch over the network cable.", what_it_tests: "PoE on the 648F-FPOE ports."}
+    mab_limitation: "A MAC address is an identifier, not a credential, and it is easy to spoof, so MAB is weaker than 802.1X. Use it only for devices that cannot do 802.1X, and place them on a restricted VLAN where possible. [Confirm which MAB requirements apply under the Layer 2 Switch SRG.]"
+  test_location_and_dates: "[Location; start and end dates.]"
+  vulnerability_survey:
+    description: >-
+      The assessor searches public sources for known vulnerabilities that apply
+      to the assessed image and models, and records the date of the last search.
+    sources:
+      - "Fortinet PSIRT advisories (https://www.fortiguard.com/psirt)"
+      - "CVE List (https://www.cve.org)"
+      - "National Vulnerability Database (https://nvd.nist.gov/)"
+      - "CISA Known Exploited Vulnerabilities Catalog (https://www.cisa.gov/known-exploited-vulnerabilities-catalog)"
+    keywords: ["FortiSwitchOS", "FortiSwitch 2048F", "FortiSwitch 648F-FPOE", "[cryptographic library names]"]
+    date_of_last_search: "[YYYY-MM-DD]"
+
+schedule_and_milestone_management:
+  milestones_note: Dates are set with DISA at the introductory meeting.
+  milestones:
+    - {milestone: Vendor STIG Intent Form submitted, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: DISA approval (go/no-go), target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
+    - {milestone: Applicability questionnaire returned, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: Introductory meeting, target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
+    - {milestone: Scoping memo countersigned (gate G2), target_date: "[YYYY-MM-DD]", owner: DISA approver}
+    - {milestone: Initial draft submitted (gate G3), target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: DISA review comments returned, target_date: "[YYYY-MM-DD]", owner: DISA STIG reviewer}
+    - {milestone: Final submission and publication (gate G4), target_date: "[YYYY-MM-DD]", owner: DISA approver}
+  schedule_control: >-
+    Milestone dates are reviewed at each gate. A slip of more than four days
+    is recorded in the revision history and raised at the next review.
+
+raid_management:
+  risk_register:
+    - id: R1
+      risk_or_limitation: An SRG version in this memo is out of date (Router V5R2 is unverified).
+      effect: Wrong requirement set.
+      response: Re-verify every version and requirement ID against the DISA SRG files before signing (gate G2).
+    - id: R2
+      risk_or_limitation: >-
+        Feature availability is taken from the 7.6.7 feature matrix only, and x
+        is the minor version number.
+      effect: A feature may differ in another 7.6.x minor version.
+      response: Confirm against the release notes for each minor version covered.
+    - id: R3
+      risk_or_limitation: >-
+        FortiSwitchOS routing protocols (OSPF, RIP, IS-IS) authenticate
+        neighbors with MD5 or plain text only, and the CLI has no VRRP
+        authentication.
+      effect: SRG-NET-000168-RTR-000078 cannot be fully met.
+      response: "Record as an open finding with mitigations: dedicated, filtered routing interfaces, or static routing."
+    - id: R4
+      risk_or_limitation: AAA Services SRG applicability is not settled.
+      effect: Duplicate or missing requirements between this STIG and the AAA server STIG.
+      response: Confirm with DISA at the introductory meeting; record the answer in an amended memo.
+    - id: R5
+      risk_or_limitation: Features differ by model series.
+      effect: A requirement is assessed on a model that lacks the feature.
+      response: Models covered are the 2048F and 648F-FPOE (toe_identification). Assess each feature against the model-series column for both models.
+    - id: R6
+      risk_or_limitation: The Advanced Features license is not installed.
+      effect: Router SRG requirements cannot be tested.
+      response: >-
+        Router SRG is Not Applicable when the license is absent and Layer 3 is
+        disabled; record the license state in the assessed configuration.
+    - id: R7
+      risk_or_limitation: An excluded feature is enabled in the deployment.
+      effect: It can change whether an in-scope requirement is met.
+      response: List excluded features with their default state, and check them in the assessed configuration.
+    - id: R8
+      risk_or_limitation: A switch in the deployment is not a 2048F or 648F-FPOE.
+      effect: The results do not apply to it.
+      response: Assess it under an amended memo with its own equivalence argument.
+  issue_management: >-
+    Issues found during authoring are logged with the requirement ID, the status
+    proposed, and the owner. An issue that changes scope goes to the approval
+    thresholds in governance_roles_and_authorities.
+  assumptions_and_dependencies: >-
+    Prerequisites are under interdependency_mapping. Inherited layers are under
+    inheritance. Environment objectives are under
+    operational_environment_objectives_proposed.
+
+quality_change_and_compliance_governance:
+  quality_assurance: >-
+    Before signing: SRG versions and requirement IDs are checked against the DISA
+    SRG files, commands are checked against the CLI Reference for the release
+    covered, and a second person reviews the mapping.
+  memo_change_management: >-
+    Scope changes (new SRG release, new product version, boundary change) require
+    an amended memo. Re-check this memo when Fortinet publishes a new
+    FortiSwitchOS feature matrix or when DISA releases a new version of the Layer
+    2 Switch, NDM, Router or AAA Services SRG.
+  version_control: >-
+    Before any change, the current memo is copied to the versions folder with its
+    version number and date in the file name (for example
+    STIG-Scoping-Memo-FortiSwitch-DRAFT_v0.1_2026-10-29.docx). The version number
+    in the header and the revision history are updated with every change.
+    Versions are never edited after they are stored.
+  regulatory_and_policy_compliance: >-
+    The memo follows the DISA vendor STIG process. Cryptography and vendor
+    support lifecycle claims are recorded under toe_identification. [Any
+    further policy the program must meet.]
+  review_cadence: "[e.g. at each initial-draft milestone and before publication]."
+
+closure_and_signatures:
+  statement: >-
+    By signing, each party agrees to the SRG selection, boundary and inheritance
+    above.
+  signers:
+    - role: Vendor / authoring lead
+      name: ""
+      title_organization: ""
+      signature: ""
+      date: ""
+    - role: DISA STIG reviewer
+      name: ""
+      title_organization: ""
+      signature: ""
+      date: ""
+    - role: DISA countersign / approver
+      name: ""
+      title_organization: ""
+      signature: ""
+      date: ""
+  archive: >-
+    The countersigned memo is stored as the current version.

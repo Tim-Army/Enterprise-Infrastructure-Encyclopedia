@@ -55,7 +55,7 @@ A **requirement lab** configures the FortiAnalyzer setting, proves it with a pos
 ## Implementation and Automation
 
 Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted.
-The placeholders are `<LAB_ADMIN>` for a RADIUS-authenticated administrator, `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run, `<PORT>` for the management port of `faz-202`, and `<DEVICE>` for the name that `fgt-202` has in Device Manager. Addresses are those of Chapter 999. A step that names a GUI pane has no CLI command in Chapter 01.
+The placeholders are `<LAB_ADMIN>` for a RADIUS-authenticated administrator, `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run, `<PORT>` for the management port of `faz-202`, `<DEVICE>` for the name that `fgt-202` has in Device Manager, and `<MAIL_USER>`, `<MAIL_PASSWORD>`, and `<FAZ_EMAIL>` for the account that `faz-202` has on `mail-202` (Lab 999.3, step 4) and the address of that account. Addresses are those of Chapter 999. A step that names a GUI pane has no CLI command in Chapter 01.
 
 Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes.
 
@@ -66,10 +66,10 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | A command is rejected | The option belongs to a later release than 7.6 | Type `set ?` in that context, use what the release offers, and record the difference |
-| The RADIUS administrator cannot log on | `faz-202` is not a client of `radius-201a`, the secret differs, or the server does not accept RADIUS over TLS | Check the client entry and the secret on `radius-201a`, and the protocol under `config system admin radius` |
+| The RADIUS administrator cannot log on | `faz-202` is not a client of `radius-201a`, the secret differs, the server does not take RADIUS over TLS on TCP port 2083, the entry on `faz-202` names another port or no CA certificate, or the server asks for a client certificate that the unit does not have | Check the client entry, the secret, and the listener on `radius-201a`, and the protocol, the port, and the certificates under `config system admin radius` |
 | No logs arrive from `fgt-202` | The device is not authorized, or it sends without encryption | Authorize it in Device Manager and check `diagnose dvm device list` |
-| No syslog arrives from `admin-201` | The sender uses UDP or plain TCP, or its certificate is not from `ca-201` | Send over TLS to port 6514 with a certificate that `ca-201` issued |
-| No alert email arrives | `mail-202` is unreachable, or the account or the STARTTLS setting is wrong | Check `config system mail` and the mail log on `mail-202` |
+| No syslog arrives from `admin-201` | The sender uses UDP or plain TCP, `faz-202` still takes syslog over TLS on port 514, its default, `faz-202` does not hold the CA certificate of `ca-201`, the certificate of the sender is not from `ca-201`, no trusted-client entry matches that certificate, or `admin-201` is not authorized as a log source | Send over TLS to port 6514 with the client certificate from Lab 999.1, set `syslog-over-tls-port 6514` under `config system log settings`, check that `config system certificate ca` holds the CA certificate of `ca-201`, compare the name in the client certificate with the entry under `config trusted-client`, and authorize `admin-201` in Device Manager. Steps 3, 5, and 7 of Lab 3.8 do this |
+| No alert email arrives | `mail-202` is unreachable, the account or the STARTTLS setting is wrong, or the alert names no mail entry | Check `config system mail`, `set smtp-name` under `config system alert-event`, and the mail log on `mail-202` |
 | You are locked out after a lockout or trusted-host test | The test hit your own account or address | Use the console of `faz-202`, or restore the baseline |
 
 ## Security and Best Practices
@@ -114,7 +114,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | `SRG-APP-000516-AU-000410` | II | Analysis and viewing functions meet DoD trusted path and access rules. | No Cisco STIG counterpart | Trusted hosts for administrators; Interface administrative access; Local-in policies; and 2 more |
 | `SRG-APP-000141-AU-000090` | II | Disable non-essential capabilities. | No Cisco STIG counterpart | Interface administrative access; High availability (HA); Disable unused analytics modules; and 87 more |
 
-**Uses.** `faz-202`, `admin-201`, and `radius-201a`. For the negative test, a lab host outside the admin network, for example `nms-201`.
+**Uses.** `faz-202`, `admin-201`, `radius-201a`, and `ca-201` for the second step. For the negative test, a lab host outside the admin network, for example `nms-201`.
 
 **Configure.**
 
@@ -132,7 +132,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-2. Point the unit at the RADIUS server, and give each person an account of their own with a profile and an ADOM. `set protocol tls` needs RADIUS over TLS on `radius-201a` (Chapter 999).
+2. Point the unit at the RADIUS server, and give each person an account of their own with a profile and an ADOM. `set protocol tls` needs RADIUS over TLS on `radius-201a` (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1: `ca-201` issued the certificate of `radius-201a`, and the baseline holds no CA certificate of `ca-201`. The server takes RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port. `set ca-cert` names the CA certificate. The CLI Reference has both under `admin radius`, and `set client-cert` too: if the listener asks the client for a certificate, give the unit one from `ca-201` by the steps that the CLI Reference gives under `certificate local`, and name it with `set client-cert`.
 
    ```text
    config system admin radius
@@ -140,6 +140,8 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set server 10.200.0.42
            set secret <SECRET>
            set protocol tls
+           set port 2083
+           set ca-cert lab-ca-201
            set message-authenticator require
    end
    config system admin user
@@ -183,7 +185,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** From `nms-201`, HTTPS and SSH to `faz-202` are refused, because the address is outside the trusted host. From `admin-201`, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. `<LAB_ADMIN>` cannot change a system setting or see another ADOM.
 
-**Evidence.** The profile, the administrator account, the interface, and the local-in policy from `show full-configuration`, the refused connections from `nms-201`, and the event log lines for the allowed and the refused logons.
+**Evidence.** The profile, the RADIUS entry with its port and its CA certificate, the administrator account, the interface, and the local-in policy from `show full-configuration`, the refused connections from `nms-201`, and the event log lines for the allowed and the refused logons.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
 
@@ -325,7 +327,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Evidence.** The CA, the revocation list, and the administrator from `show full-configuration`, the event log lines for the successful and the refused logons, and the revocation list with the revoked serial number.
 
-**Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
+**Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4). The certificate that the negative test revoked on `ca-201` stays revoked: issue a new one for the test administrator before you run this lab again.
 
 ### Lab 3.5 — The log server's own audit records: accounts, logons, and event types
 
@@ -479,7 +481,9 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-3. Take syslog only over TLS, and only from senders with a certificate.
+3. Install the CA certificate of `ca-201` and its certificate revocation list, with the commands of Lab 3.4, step 1. Prerequisite P6 of Chapter 01 names both for the certificates of log sources. The baseline holds neither, because Lab 3.4 installs them and then restores the baseline.
+4. On `ca-201`, issue one more client certificate for `admin-201`, with a name that the trusted-client entry of the next step does not match. The third negative test sends with it. The certificate of `<LAB_PKI_ADMIN>`, the test administrator of Lab 3.4, cannot serve for that test, because Lab 3.4 revokes it.
+5. Take syslog only over TLS, and only from senders that the unit trusts by name. In `strict` mode the unit accepts a sender only when its certificate matches an entry under `config trusted-client`: a certificate, or a domain name that the certificate carries as its CN or SAN. `<SENDER_DOMAIN>` is the name in the client certificate that `ca-201` issued to `admin-201` in Lab 999.1. The CLI Reference gives the forms `xyz.example.com` and `*.example.com` for the name. `set tls-port 6514` applies the mode to the syslog port only. Its default, `both`, also covers port 514, which carries the logs of Fortinet devices.
 
    ```text
    config system log settings
@@ -488,20 +492,28 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
        set unencrypted-logging-udp disable
        config client-cert-auth
            set mode strict
+           set tls-port 6514
+           config trusted-client
+               edit 1
+                   set type domain
+                   set domain <SENDER_DOMAIN>
+               next
+           end
        end
    end
    ```
 
-4. Authorize `fgt-202` in the GUI under Device Manager, and check it with `diagnose dvm device list`.
-5. In the GUI under Log View, give the syslog source a log parser, so that the fields of its records are kept. Chapter 01 lists log parsers as 7.4.0 and later.
+6. Authorize `fgt-202` in the GUI under Device Manager, and check it with `diagnose dvm device list`.
+7. From `admin-201`, send one syslog message over TLS to port 6514 with the client certificate from Lab 999.1. After step 2, the unit adds a sender that it does not know as an unregistered device and denies it service (CLI Reference, `unreg_dev_opt`). Authorize `admin-201` in the GUI under Device Manager, put it in the ADOM `lab-202`, and check it with `diagnose dvm device list`. Prerequisite P1 of Chapter 01 names syslog devices among the log sources that are authorized.
+8. In the GUI under Log View, give the syslog source a log parser, so that the fields of its records are kept. Chapter 01 lists log parsers as 7.4.0 and later.
 
-**Positive test.** Cause a log on `fgt-202`, for example with a logon: the record appears in Log View with `fgt-202` as its source. From `admin-201`, send a syslog message over TLS to port 6514 with a certificate that `ca-201` issued: the record is stored with `admin-201` as its source and with its fields parsed.
+**Positive test.** Cause a log on `fgt-202`, for example with a logon: the record appears in Log View with `fgt-202` as its source. From `admin-201`, send a new syslog message over TLS to port 6514 with the client certificate from Lab 999.1, which the trusted-client entry names: the record is stored with `admin-201` as its source and with its fields parsed.
 
-**Negative test.** From `admin-201`, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, and then with a certificate of another CA: the unit refuses both. Point a device that is not authorized at `faz-202`: it is listed as unauthorized, and none of its logs is stored.
+**Negative test.** From `admin-201`, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, then with a certificate of another CA, and then with the certificate from step 4, which `ca-201` issued and which is valid, but which no trusted-client entry matches: the unit refuses all three. The third refusal is what separates `strict` mode from `basic` mode, the default, which the CLI Reference describes as verifying the client certificate by a trusted CA. Point a device that is not authorized at `faz-202`: it is listed as unauthorized, and none of its logs is stored.
 
-**Evidence.** The settings from `show full-configuration`, the output of `diagnose dvm device list`, one stored record of each source with its source and fields, and the refused attempts with their times.
+**Evidence.** The settings from `show full-configuration`, with the CA certificate, the revocation list, and the trusted-client entry, the output of `diagnose dvm device list`, one stored record of each source with its source and fields, and the refused attempts with their times.
 
-**Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` and `fgt-202` (Lab 999.4).
+**Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` and `fgt-202` (Lab 999.4). The snapshot does not cover the hosts of Volume CCI: on `ca-201`, revoke the certificate of step 4, and delete it with its key from `admin-201`. Delete from `admin-201` also the certificate of another CA that the negative test used.
 
 ### Lab 3.9 — Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools
 
@@ -527,7 +539,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-2. Give the reviewers a profile that can read and cannot change, and a second profile that masks sensitive fields.
+2. Give the reviewers a profile that can read and cannot change, a second profile that reads with sensitive fields masked, and, for the negative test, a third profile with no log viewer and no report viewer. A new profile grants nothing until a setting grants it (CLI Reference, `admin profile`). Give each profile a local test account in the ADOM `lab-202`, because the baseline holds no account with these profiles, and the tests log on with them.
 
    ```text
    config system admin profile
@@ -538,8 +550,30 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    config system admin profile
        edit lab-masked
+           set log-viewer read
            set datamask enable
            set datamask-fields <FIELDS>
+   end
+   config system admin profile
+       edit lab-nolog
+           set log-viewer none
+           set report-viewer none
+   end
+   config system admin user
+       edit <LAB_READER>
+           set password <PASSWORD>
+           set profileid lab-readonly
+           set adom lab-202
+       next
+       edit <LAB_MASKED>
+           set password <PASSWORD>
+           set profileid lab-masked
+           set adom lab-202
+       next
+       edit <LAB_NOLOG>
+           set password <PASSWORD>
+           set profileid lab-nolog
+           set adom lab-202
    end
    ```
 
@@ -551,9 +585,9 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-**Positive test.** After the logs of `fgt-202` have rolled into a file, `execute log-integrity <DEVICE> <VDOM> <LOG_FILE>` reports that the file is intact. An administrator with `lab-readonly` reads the logs and the reports. An administrator with `lab-masked` sees the masked fields hidden.
+**Positive test.** After the logs of `fgt-202` have rolled into a file, `execute log-integrity <DEVICE> <VDOM> <LOG_FILE>` reports that the file is intact. `<LAB_READER>`, with the profile `lab-readonly`, reads the logs and the reports. `<LAB_MASKED>`, with the profile `lab-masked`, sees the masked fields hidden.
 
-**Negative test.** An administrator with `lab-readonly` cannot delete logs and cannot change a log setting. An administrator whose profile does not grant the log viewer cannot open Log View, FortiView, or the reports. Delete `fgt-202` from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.
+**Negative test.** `<LAB_READER>` cannot delete logs and cannot change a log setting. `<LAB_NOLOG>`, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete `fgt-202` from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.
 
 **Evidence.** The settings from `show full-configuration`, the output of `execute log-integrity`, the refused actions of each profile, and the logs of `fgt-202` that remain after the device was deleted.
 
@@ -586,7 +620,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-3. Send an alert by email when the disk fills.
+3. Send an alert by email when the disk fills. `mail-202` requires an account (Lab 999.3, step 4), so the mail entry gives the account of `faz-202`, and the alert names the mail entry and the address that it sends from. The CLI Reference has `set user` and `set passwd` under `mail`, and `set from` and `set smtp-name` under `alert-event`.
 
    ```text
    config system locallog setting
@@ -597,20 +631,26 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set server 10.200.0.57
            set secure-option starttls
            set auth enable
+           set user <MAIL_USER>
+           set passwd <MAIL_PASSWORD>
    end
    config system alert-event
        edit lab-disk-alert
            config alert-destination
                edit 1
                    set type mail
+                   set from <FAZ_EMAIL>
                    set to <ISSO_EMAIL>
+                   set smtp-name mail-202
                end
    end
    ```
 
+4. For the negative test, make the profile `lab-readonly` and its local test account `<LAB_READER>` in the ADOM `lab-202`, with the commands of Lab 3.9, step 2. The baseline holds neither: Lab 3.1 and Lab 3.9 make the profile, and each restores the baseline at its end.
+
 **Positive test.** Send logs from `fgt-202` until the ADOM passes 75 percent of its quota: an alert email for the SA and the ISSO arrives on `mail-202`, and the event log records the alert. The retention periods you set are shown in the data policy.
 
-**Negative test.** Log on as an administrator with the `lab-readonly` profile of Lab 3.1: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.
+**Negative test.** Log on as `<LAB_READER>`, whose profile `lab-readonly` grants no system setting: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.
 
 **Evidence.** The data policy, the `auto-delete`, `locallog`, `mail`, and `alert-event` settings from `show full-configuration`, the alert email with its time, the storage level at that time, and the refused change of the read-only administrator.
 
@@ -627,11 +667,11 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | `SRG-APP-000125-AU-000300` | III | Back up the log repository at least weekly to another system. | No Cisco STIG counterpart | Log backup to another system; New API to restore logs; Backup strategy and configuration setup added to the FortiAnalyzer setup wizard |
 | `SRG-APP-000086-AU-000390` | II | Where several log servers exist, aggregate them to a central repository. | No Cisco STIG counterpart | Log aggregation (collector to analyzer); Log fetching between FortiAnalyzer units; New management extension - FortiSIEM Collector; and 12 more |
 
-**Uses.** `faz-202`, `fgt-202`, `syslog-201a`, and `files-201`. The aggregation step also needs `faz-202b`, which is optional.
+**Uses.** `faz-202`, `fgt-202`, `syslog-201a`, `ca-201` for the first step, and `files-201`. The aggregation step also needs `faz-202b`, which is optional.
 
 **Configure.**
 
-1. Forward the collected logs to `syslog-201a` in real time, over TCP with TLS.
+1. Forward the collected logs to `syslog-201a` in real time, over TCP with TLS. First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1: `ca-201` issued the certificate of `syslog-201a` (Lab 999.1, step 5), and the baseline holds no CA certificate of `ca-201`. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of `set server-port` is 514 (CLI Reference, `log-forward`), so set the port.
 
    ```text
    config system log-forward
@@ -639,6 +679,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set mode forwarding
            set fwd-server-type syslog
            set server-addr 10.200.0.45
+           set server-port 6514
            set fwd-reliable enable
            set fwd-secure enable
            set fwd-max-delay realtime
@@ -678,7 +719,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** A capture on `syslog-201a` shows no log from `faz-202` over UDP or in clear text. Run the backup with a wrong password: it fails, the unit reports the failure, and the earlier backup files remain.
 
-**Evidence.** The forwarding settings from `show full-configuration`, one record on `faz-202` and the same record on `syslog-201a` with both times, the list of backup files on `files-201` with their dates, and the failed backup.
+**Evidence.** The forwarding settings and the CA certificate from `show full-configuration`, one record on `faz-202` and the same record on `syslog-201a` with both times, the capture of the negative test, the list of backup files on `files-201` with their dates, and the failed backup.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` and `fgt-202` (Lab 999.4), and delete the test backup files from `files-201`.
 
@@ -693,11 +734,12 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | `SRG-APP-000516-AU-000380` | II | Configure the defined severity of each event the devices send. | Log-source counterpart only | Event handlers and alerts; FortiClient event handler update; FortiDeceptor default handler; and 6 more |
 | `SRG-APP-000516-AU-000360` | II | Create trouble tickets automatically for defined threats, within seconds. | No Cisco STIG counterpart | Incidents; Attach FortiMail connector actions to incidents; Assign events for alert triage; and 12 more |
 
-**Uses.** `faz-202`, `fgt-202`, `admin-201` as the second log source, and `mail-202`.
+**Uses.** `faz-202`, `fgt-202`, `admin-201` as the second log source, `ca-201` for the first step, and `mail-202`.
 
 **Configure.**
 
-1. Detect a device that stops logging, and use the mail server of Lab 3.10 for the alert.
+1. Let `faz-202` take syslog from `admin-201`: carry out steps 2, 3, 5, 7, and 8 of Lab 3.8. The baseline cannot take it: it holds no CA certificate of `ca-201`, and it takes syslog over TLS on port 514, its default, while the sender of Lab 999.3 uses port 6514.
+2. Detect a device that stops logging, and use the mail server of Lab 3.10 for the alert, with the account of `faz-202` (Lab 3.10, step 3).
 
    ```text
    config system locallog setting
@@ -709,12 +751,14 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set server 10.200.0.57
            set secure-option starttls
            set auth enable
+           set user <MAIL_USER>
+           set passwd <MAIL_PASSWORD>
    end
    ```
 
-2. In the GUI under Incidents & Events, create an event handler that matches a test event from more than one device. Give it the severity your organization defines for that event, and add an email notification to the SA and the ISSO. System alerts use `config system alert-event`, as in Lab 3.10.
-3. In the same pane, open an incident for the event. If the handler of your release can create the incident itself, use that, and record the time between the event and the incident.
-4. Chapter 01 also lists indicators of compromise for this requirement (`config system log ioc`). The service needs a license, which this lab does not have, so the lab leaves it out and records that.
+3. In the GUI under Incidents & Events, create an event handler that matches a test event from more than one device. Give it the severity your organization defines for that event, and add an email notification to the SA and the ISSO. System alerts use `config system alert-event`, as in Lab 3.10.
+4. In the same pane, open an incident for the event. If the handler of your release can create the incident itself, use that, and record the time between the event and the incident.
+5. Chapter 01 also lists indicators of compromise for this requirement (`config system log ioc`). The service needs a license, which this lab does not have, so the lab leaves it out and records that.
 
 **Positive test.** Stop the logs of `fgt-202` for longer than the threshold: an alert email arrives on `mail-202`, and the event log records that the device is silent. Cause the test event on `fgt-202` and on `admin-201`: the handler raises one event with the severity you set, the email arrives, and an incident exists for it.
 
@@ -739,11 +783,12 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | `SRG-APP-000775-AU-000180` | II | Generate reports for after-the-fact incident investigations. | No Cisco STIG counterpart | Reports and report templates; Incidents; IPS signature lookup; and 13 more |
 | `SRG-APP-000790-AU-000210` | II | Process, sort, and search records by defined audit fields. | No Cisco STIG counterpart | Log View: search and filter; Filter syntax enhancement; Search by object names; and 3 more |
 
-**Uses.** `faz-202` with the logs of `fgt-202` and `admin-201`, and `admin-201` as the reviewer's workstation.
+**Uses.** `faz-202` with the logs of `fgt-202` and `admin-201`, `ca-201` for the first step, and `admin-201` as the reviewer's workstation.
 
 **Configure.**
 
-1. Use the local SQL database for analytics.
+1. Let `faz-202` take syslog from `admin-201`: carry out steps 2, 3, 5, 7, and 8 of Lab 3.8. The baseline cannot take it: it holds no CA certificate of `ca-201`, and it takes syslog over TLS on port 514, its default, while the sender of Lab 999.3 uses port 6514.
+2. Use the local SQL database for analytics.
 
    ```text
    config system sql
@@ -751,16 +796,18 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-2. The other steps are in the GUI, because Chapter 01 names a pane for them and no command:
+3. The other steps are in the GUI, because Chapter 01 names a pane for them and no command:
 
    - **Log View:** filter the records by device, user, and time, and sort them by a field.
    - **FortiView:** open a view that shows the records of both log sources together.
    - **Incidents & Events, Handlers:** add a correlation rule that matches an account action, such as an administrator logon, on both log sources.
-   - **Reports:** run a report on demand, and run one for the incident of Lab 3.12.
+   - **Reports:** run a report on demand. The report for an incident comes in the positive test, because the baseline holds no incident, and the event for one comes only there.
 
-**Positive test.** In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand, and the report for the incident lists the records behind it.
+4. For the negative test, make the profiles `lab-readonly` and `lab-nolog` with the commands of Lab 3.9, step 2, and two local test accounts: `<LAB_OTHER_ADOM>` with the profile `lab-readonly` in the ADOM `root`, and `<LAB_NOLOG>` with the profile `lab-nolog` in the ADOM `lab-202`. The baseline holds none of them.
 
-**Negative test.** A filter for an event that did not happen returns nothing. An administrator of another ADOM sees none of these records. An administrator whose profile does not grant the report viewer cannot run a report.
+**Positive test.** In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.
+
+**Negative test.** A filter for an event that did not happen returns nothing. `<LAB_OTHER_ADOM>`, an administrator of another ADOM, sees none of these records. `<LAB_NOLOG>`, whose profile does not grant the report viewer, cannot run a report.
 
 **Evidence.** The `sql` setting from `show full-configuration`, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.
 
@@ -806,7 +853,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | `SRG-APP-000163-AU-002470` | II | Disable accounts after 35 days of inactivity. | No Cisco STIG counterpart | — |
 | `SRG-APP-000610-AU-000050` | I | Use SHA-2 or stronger for digital signatures. | No Cisco STIG counterpart | SAML SSO supports SHA-256 and SHA-512 for both IdP and SP |
 
-**Uses.** `faz-202`, `radius-201a`, and `admin-201`.
+**Uses.** `faz-202`, `radius-201a`, `ca-201` for the second step, and `admin-201`.
 
 **Configure.**
 
@@ -825,7 +872,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account, as in Lab 3.1, and keep one local account for emergencies. Review the local account by a documented procedure.
+2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account with the commands of Lab 3.1, step 2, which first install the CA certificate of `ca-201`, and keep one local account for emergencies. Review the local account by a documented procedure.
 3. Confirm that release 7.6 has no SHA-2 choice for SAML signatures. Chapter 01 lists the four options `digest-method`, `signature-algorithm`, `idp-digest-method`, and `idp-signature-algorithm` as 8.0.0 and later. Type `set ?` in the context and keep the output.
 
    ```text

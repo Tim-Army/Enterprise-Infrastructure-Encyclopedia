@@ -168,7 +168,7 @@ The lab is at its baseline when these checks pass without an edit:
 **Goal.** Each reused server accepts `faz-202` as a client before the unit exists, so the requirement labs do not stop at the server.
 
 1. Confirm that the lab of Volume CCI runs: from `admin-201`, ping `10.200.0.33` and each reused host of the address plan.
-2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers accept RADIUS over TLS, because the commands of Chapter 01 use `set protocol tls`. Add a test administrator.
+2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator.
 3. On `tacacs-201`, which is optional in Volume CCI and needed here for Lab 4.1, add `10.200.0.54` as a client with a key, and add a test administrator.
 4. On `ntp-201a` and `ntp-201b`, note the key ID and the key that the unit will use.
 5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`.
