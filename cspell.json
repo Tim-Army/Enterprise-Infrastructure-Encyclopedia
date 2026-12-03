@@ -2972,6 +2972,8 @@
     "decrypter",
     "STEPPATH",
     "programname",
+    "dhcptest",
+    "serverid",
     "sflowtool",
     "lntu",
     "openscap",

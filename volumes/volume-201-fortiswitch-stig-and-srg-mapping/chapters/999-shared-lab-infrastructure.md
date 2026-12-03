@@ -508,9 +508,11 @@ and allows only the traffic the baseline needs.
      set mgmt4 { type ipv4_addr; flags interval; elements = { 10.200.0.0/28, 10.200.0.80/28 } }
      set svc6 { type ipv6_addr; flags interval; elements = { fd00:db8:201::200/120 } }
      set mgmt6 { type ipv6_addr; flags interval; elements = { fd00:db8:201::/120, fd00:db8:201::400/120 } }
+     ct helper tftp-helper { type "tftp" protocol udp; }
      chain forward {
        type filter hook forward priority 0; policy drop;
        ct state established,related accept
+       udp dport 69 ct helper set "tftp-helper"
        ip saddr 10.200.0.64/28 accept
        ip6 saddr fd00:db8:201::300/120 accept
        ip saddr @mgmt4 ip daddr @svc4 tcp dport { 22, 514, 6514 } accept
@@ -532,7 +534,12 @@ and allows only the traffic the baseline needs.
    6514 (syslog), 1812 and 1813 (RADIUS), 2055 and 4739 (NetFlow and IPFIX),
    and 6343 (sFlow). Adjust them if you change a service's port. The switches
    reach the services through `gw-201`, so a failed test points at this policy
-   first.
+   first. The `tftp-helper` lines are needed: a TFTP server answers from a
+   new port, so without the connection-tracking helper the data packets are
+   a new flow that the `drop` policy stops. The client then creates an empty
+   file and reports `Transfer timed out`. With the helper, the data flow is
+   related to the request, and the first rule carries it, for `admin-201`
+   and for a switch's `execute backup config tftp` alike.
 5. Add masquerading on the internet NIC only if you want package installs from
    the lab, and remove it when the build is done.
 
@@ -819,7 +826,36 @@ address in the host table.
    Start the machines again afterwards.
 
 **Expected result.** Each service answers locally, and `ss -lntu` shows the
-listeners on the right addresses.
+listeners on the right addresses. Three checks prove the services across the
+gateway before the switches join:
+
+- **TFTP from `admin-201`.** `tftp 10.200.0.51 -m binary -c put <FILE>`,
+  then `-c get` of the same file, and `cmp` shows the two files identical.
+  An empty file on the server and `Transfer timed out` mean the helper of
+  Lab 999.1 step 4 is missing on `gw-201`.
+- **SFTP as `backup`.** A public key in
+  `/home/backup/.ssh/authorized_keys` on `svc-201b` (owned by `backup`,
+  mode 600, the directory mode 700) works inside the chroot. From
+  `admin-201`, `sftp backup@10.200.0.51` lands in `/` of the chroot, and
+  `put <FILE> upload/` succeeds. `ssh backup@10.200.0.51` is refused with
+  `This service allows sftp connections only`. The switches keep using the
+  password.
+- **A DHCP lease.** `attacker-201` needs no extra package. Add a VLAN 5
+  sub-interface to its trunk NIC, ask once with BusyBox, and remove the
+  interface again:
+
+  ```bash
+  sudo ip link add link nic1 name dhcptest5 type vlan id 5 && sudo ip link set dhcptest5 up
+  printf '#!/bin/sh\n[ "$1" = bound ] && echo "ip=$ip router=$router dns=$dns server=$serverid"\n' | sudo tee /tmp/show-lease.sh >/dev/null
+  sudo chmod +x /tmp/show-lease.sh
+  sudo timeout 20 busybox udhcpc -i dhcptest5 -n -q -f -s /tmp/show-lease.sh
+  sudo ip link del dhcptest5
+  ```
+
+  The lease is the first pool address, `10.200.0.99`, from `10.200.0.98`,
+  with the router `10.200.0.97` and the DNS server `10.200.0.33`, and
+  `/var/lib/kea/kea-leases4.csv` on `dhcp-201` has the row. The address is
+  not configured on the interface, and the interface is gone afterwards.
 
 ### Lab 999.3 — Baseline the switches
 

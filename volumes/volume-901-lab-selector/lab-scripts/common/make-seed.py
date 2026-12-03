@@ -82,9 +82,12 @@ table inet lab201 {
   set mgmt4 { type ipv4_addr; flags interval; elements = { __MGMT4__ } }
   set svc6 { type ipv6_addr; flags interval; elements = { __SVC6__ } }
   set mgmt6 { type ipv6_addr; flags interval; elements = { __MGMT6__ } }
+  # TFTP data comes back from a new server port. The helper makes that flow related, so the first rule carries it.
+  ct helper tftp-helper { type "tftp" protocol udp; }
   chain forward {
     type filter hook forward priority 0; policy drop;
     ct state established,related accept
+    udp dport 69 ct helper set "tftp-helper"
     ip saddr __ADMIN4__ accept
     ip6 saddr __ADMIN6__ accept
     ip saddr @mgmt4 ip daddr @svc4 tcp dport { 22, 514, 6514 } accept
@@ -361,7 +364,7 @@ def nft_rules(uplink=None, ifname=None):
             rules.append('    oifname "%s" ip saddr @inet4 accept' % ifname)
             text = text.replace("  chain forward {\n", "  set inet4 { type ipv4_addr; elements = { %s } }\n  chain forward {\n" % ", ".join(hosts), 1)
         rules += ['    oifname "%s" drop' % ifname, '    iifname "%s" drop' % ifname]
-        first = "    ct state established,related accept\n"
+        first = "    ct state established,related accept\n    udp dport 69 ct helper set \"tftp-helper\"\n"
         text = text.replace(first, first + "\n".join(rules) + "\n", 1)
         guard = ["  chain input {", "    type filter hook input priority 0; policy accept;",
                  "    # The gateway itself on its uplink: answers, ping, and neighbor discovery come in, and nothing else that is new.",

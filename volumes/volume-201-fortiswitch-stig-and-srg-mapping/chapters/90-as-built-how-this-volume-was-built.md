@@ -624,6 +624,15 @@ fixes:
   once the services are configured, because the `baseline-201` snapshot of
   the build predates them and Lab 999.6 retakes it only at the end of the
   chapter.
+- **Lab 999.1 step 4, and the closing checks of Lab 999.2.** A TFTP put from
+  `admin-201` to `files-201` left an empty file and timed out, because the
+  server answers from a new port and the forward chain of `gw-201` dropped
+  that flow as new. The policy now has a `tftp` connection-tracking helper,
+  assigned to port 69 right after the `established,related` rule, and the
+  build scripts write it into every `gw-201`. Lab 999.2 ends with three
+  checks across the gateway that the run passed: the TFTP round trip, an
+  SFTP upload as `backup` with a key inside the chroot, and a DHCP lease
+  taken by BusyBox on a temporary VLAN 5 sub-interface of `attacker-201`.
 
 The owner made each fix by hand in the generated copy of the chapter and in
 scripts of the lab folder, outside the repository, and this chapter's text was
