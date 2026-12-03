@@ -337,6 +337,8 @@ def check_uplink(manifest):
             for nic in x["nics"]:
                 for a in nic.get("dns", []):
                     ipaddress.IPv4Address(a)
+        for a in manifest.get("ntp_servers", []):
+            ipaddress.IPv4Address(a)
     except (KeyError, ValueError) as err:
         raise SystemExit("make-seed: the uplink in the manifest cannot be used: %s" % err)
 
@@ -530,6 +532,24 @@ def dns_block(nic):
     return ["      nameservers:", "        addresses: [%s]" % ", ".join(q(a) for a in dns)]
 
 
+def takes_lab_time(manifest, vm, fam):
+    """Whether a machine's systemd-timesyncd is pointed at the NTP servers of the lab.
+
+    The two chrony hosts (role "services") are the servers, and the Red Hat family runs chrony, not timesyncd.
+    """
+    return bool(manifest.get("ntp_servers")) and fam.get("install") == "apt" and vm.get("role") != "services"
+
+
+def timesyncd_conf(manifest):
+    """The NTP servers of the lab for systemd-timesyncd ("ntp_servers" in the manifest, the chrony hosts of Lab 999.2).
+
+    Ubuntu's default server, ntp.ubuntu.com, is out of reach once the build NIC is gone, so without this file a lab
+    machine never synchronizes. The chrony "allow" lines of the servers admit the plain SNTP queries of timesyncd.
+    """
+    return ("# Written by make-seed.py. The NTP servers of the lab (Lab 999.2 step 2).\n[Time]\nNTP=%s\nFallbackNTP=\n"
+            % " ".join(str(ipaddress.IPv4Address(a)) for a in manifest["ntp_servers"]))
+
+
 def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, licenses=None):
     flavor = flavor or FLAVOR_DATA["flavors"].get(FLAVOR_DATA["default"]) or {"family": "apt"}
     fam = family_of(flavor)
@@ -587,6 +607,8 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
         files.append(("/etc/sysctl.d/61-lab201-uplink.conf", SYSCTL_UPLINK))
     if vm.get("role") == "gateway":
         files.append(("/etc/nftables.conf", nft_rules(uplink, uplink_nic(vm))))
+    if takes_lab_time(manifest, vm, fam):
+        files.append(("/etc/systemd/timesyncd.conf.d/lab201.conf", timesyncd_conf(manifest)))
     info = "name=%s\nrole=%s\nflavor=%s\n" % (vm["name"], vm["role"], flavor["id"])
     if missing:
         info += "unavailable_packages=%s\n" % " ".join(missing)
@@ -642,6 +664,8 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
         run.append("systemctl enable --now nftables")
     if vm.get("role") == "services":
         run += backup_home()
+    if takes_lab_time(manifest, vm, fam):
+        run.append("systemctl restart systemd-timesyncd || true")
     if guest_agent == "qemu":
         run.append("systemctl enable --now qemu-guest-agent || systemctl start qemu-guest-agent || true")
     if guest_agent == "vmware":

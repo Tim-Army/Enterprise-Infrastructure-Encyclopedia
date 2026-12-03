@@ -13,6 +13,10 @@
   "mac_prefix": "00:50:56:2d",
   "ipv4_prefix": "10.200",
   "ipv6_prefix": "fd00:db8:201::",
+  "ntp_servers": [
+    "10.200.0.47",
+    "10.200.0.48"
+  ],
   "segments": [
     {
       "id": 0,

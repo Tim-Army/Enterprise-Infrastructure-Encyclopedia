@@ -381,6 +381,7 @@ you run a requirement lab.
 | Syslog arrives on UDP but not over TLS | The CA certificate is not trusted, or the port differs | Use port 6514 on both ends and install the lab CA on the switch |
 | NTP never synchronizes | The key ID or key differs between the switch and `chrony` | Match `key-id` and `key`, and check `chronyc sources` |
 | NTP stops synchronizing after the NTP hosts restart | `chrony` reaches no upstream server and has no `local` line | Add the `local` line and the `server` line of Lab 999.2 to `chrony.conf`, or give the two hosts internet access |
+| `admin-201` shows `NTPSynchronized=no`, and `timedatectl timesync-status` names `ntp.ubuntu.com` | `systemd-timesyncd` still has the Ubuntu default server, which the machine can neither resolve nor reach | Set `NTP=` to the two lab servers in `/etc/systemd/timesyncd.conf.d/lab201.conf` (Lab 999.2 step 2) and restart `systemd-timesyncd` |
 | IPv6 pings fail while IPv4 works | A /112 host tried SLAAC, or the host has no static IPv6 address | Set the address statically; SLAAC cannot work on a /112 |
 | A routed link is up but a route is missing | The peer does not know the lab prefix | Add the prefix on the peer, then check the routing table |
 
@@ -603,6 +604,29 @@ address in the host table.
    switches poll both servers, and two clocks that drift apart would leave
    them without a time they can trust. These lines follow the chrony
    documentation of the `local` directive and have not been run in this lab.
+
+   The other Linux machines are clients. Ubuntu's `systemd-timesyncd` ships
+   with the server `ntp.ubuntu.com`, which a lab machine can neither resolve
+   nor reach once its build adapter is gone, so it never synchronizes, and
+   `timedatectl timesync-status` shows `Server: n/a (ntp.ubuntu.com)` with
+   `Packet count: 0`. Point `admin-201`, `ca-201`, `dhcp-201`, the static
+   hosts, `attacker-201`, and the two peers at the lab servers with
+   `/etc/systemd/timesyncd.conf.d/lab201.conf`:
+
+   ```text
+   [Time]
+   NTP=10.200.0.47 10.200.0.48
+   FallbackNTP=
+   ```
+
+   Then `systemctl restart systemd-timesyncd`. The chrony `allow` lines
+   admit the plain SNTP queries of timesyncd. The build scripts write that
+   file on every client machine and restart the service (`ntp_servers` in
+   the manifest), so on a machine they built only the check remains. Check
+   the running configuration, not a one-off query: on `admin-201`,
+   `timedatectl timesync-status` names `10.200.0.47` or `10.200.0.48` as the
+   server, with a stratum and a packet count above zero, and
+   `timedatectl show -p NTPSynchronized` prints `NTPSynchronized=yes`.
 3. **Syslog with TLS (P4).** Install `rsyslog` and `rsyslog-gnutls`. Issue a
    server certificate from `ca-201` (step 6) and add `/etc/rsyslog.d/10-lab201.conf`:
 
