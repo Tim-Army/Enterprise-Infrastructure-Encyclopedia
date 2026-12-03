@@ -45,7 +45,7 @@ Certification labs and learning labs will be added as lab sets of their own kind
 
 ### The shared lab and what a lab set adds
 
-Every lab set runs on the **shared lab**: the gateway, the VLANs, and the service hosts of [Volume CCI, Chapter 999](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md). The scripts of this volume build its twelve machines, and Volume CCI, Chapters 09 to 14 explain each platform. A chapter number that this chapter gives without a volume is a chapter of Volume CCI.
+Every lab set runs on the **shared lab**: the gateway, the VLANs, and the service hosts of [Volume CCI, Chapter 999](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/999-shared-lab-infrastructure.md). The scripts of this volume build its thirteen machines, and Volume CCI, Chapters 09 to 14 explain each platform. A chapter number that this chapter gives without a volume is a chapter of Volume CCI.
 
 A lab set adds to the shared lab in three ways:
 
@@ -53,7 +53,7 @@ A lab set adds to the shared lab in three ways:
 - **Hosts that no script builds.** The FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets need virtual machines whose images or installers come from the vendor under a license, a mail server, directory servers, and endpoints, some of which are physical devices. No script can download those images, so you build these hosts by hand, in the labs of the Chapter 999 of the lab set. The page lists each one under **Machines and sizes** with its address in your build, the lab sets that need it, and the walkthrough that builds it. A host that only one optional step needs is marked *optional*.
 - **Lab chapters.** The zip holds the lab chapters of the lab sets you ticked, after the chapter of the shared lab.
 
-The hosts of the FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets are on the Lab-Services segment of the shared lab, at `10.200.0.54` to `10.200.0.62`, which fills that segment. The endpoints of the FortiClient and EMS lab set are on the Users-MAB segment, at `10.200.0.115` to `10.200.0.122`. So no lab set needs a segment of its own yet. The page takes the hosts from the **Address plan** table of each Chapter 999, through the sync script. That script reports a host whose address is in no network of the shared lab, because the page could not place such a host.
+The hosts of the FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets are on the Lab-Services segment of the shared lab, at `10.200.0.41` to `10.200.0.62`, which fills that segment. The endpoints of the FortiClient and EMS lab set are on the Users-MAB segment, at `10.200.0.115` to `10.200.0.122`. So no lab set needs a segment of its own yet. The page takes the hosts from the **Address plan** table of each Chapter 999, through the sync script. That script reports a host whose address is in no network of the shared lab, because the page could not place such a host.
 
 A lab of another volume can have the number of a FortiSwitch lab: Volume CCI and Volume CCII both have a Lab 4.1. In the page, in `PROGRESS.md`, and in the evidence folders, a lab of a lab set other than FortiSwitch therefore has the prefix of its lab set before its number, such as `faz-3.1`, `fmg-2.4`, and `ems-4.2`. Its walkthrough has the same prefix in its file name.
 

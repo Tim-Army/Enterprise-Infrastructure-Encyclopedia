@@ -752,6 +752,37 @@ document.getElementById("eieBack").addEventListener("click", function () {
           "gateway4": "10.200.0.129"
         }
       ]
+    },
+    {
+      "name": "ldap-201",
+      "wsl": true,
+      "role": "directory server",
+      "vcpu": 1,
+      "memory_mb": 2048,
+      "disk_gb": 16,
+      "min": {
+        "vcpu": 1,
+        "memory_mb": 1536,
+        "disk_gb": 10
+      },
+      "packages": [
+        "389-ds-base",
+        "ldap-utils"
+      ],
+      "nics": [
+        {
+          "net": "lab201-wan",
+          "build": true
+        },
+        {
+          "net": "lab201-t1",
+          "vlan": 2,
+          "ipv4": [
+            "10.200.0.41/27"
+          ],
+          "gateway4": "10.200.0.33"
+        }
+      ]
     }
   ],
   "not_automated": [
@@ -788,7 +819,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     "routing peer",
     "multicast source",
     "static host",
-    "spoofing and flooding test host"
+    "spoofing and flooding test host",
+    "directory server"
   ],
   "source_builds": {
     "sflowtool": {
@@ -846,6 +878,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "snmptrapd": "net-snmp",
         "tftpd-hpa": "tftp-server",
         "tftp-hpa": "tftp",
+        "ldap-utils": "openldap-clients",
         "kea-dhcp4-server": "kea",
         "openssh-client": "openssh-clients",
         "arping": "iputils",
@@ -908,6 +941,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "y",
         "y",
         "y",
+        "y",
         "y"
       ]
     },
@@ -936,6 +970,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "y",
         "y",
         "y",
+        "y",
         "y"
       ]
     },
@@ -954,6 +989,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "algo": "sha512"
       },
       "roles": [
+        "y",
         "y",
         "y",
         "y",
@@ -993,7 +1029,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "x",
         "x",
         "y",
-        "x"
+        "x",
+        "y"
       ]
     },
     {
@@ -1024,7 +1061,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "x",
         "x",
         "y",
-        "x"
+        "x",
+        "y"
       ]
     },
     {
@@ -1053,7 +1091,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "y",
         "y",
         "y",
-        "x"
+        "x",
+        "y"
       ]
     },
     {
@@ -1082,7 +1121,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "x",
         "x",
         "y",
-        "x"
+        "x",
+        "y"
       ]
     },
     {
@@ -1107,7 +1147,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "x",
         "y",
         "y",
-        "n"
+        "n",
+        "y"
       ]
     },
     {
@@ -1136,7 +1177,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "x",
         "y",
         "y",
-        "n"
+        "n",
+        "y"
       ]
     },
     {
@@ -1156,7 +1198,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "n",
         "n",
         "x",
-        "x"
+        "x",
+        "n"
       ],
       "iso": true,
       "manual": true,
@@ -1194,6 +1237,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "n",
         "x",
         "x",
+        "n",
         "n"
       ],
       "iso": true,
@@ -1232,6 +1276,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "n",
         "n",
         "x",
+        "n",
         "n"
       ],
       "iso": true,
@@ -1274,7 +1319,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "n",
         "n",
         "x",
-        "n"
+        "n",
+        "x"
       ],
       "iso": true,
       "iso_platforms": [
@@ -1316,7 +1362,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "n",
         "n",
         "x",
-        "n"
+        "n",
+        "x"
       ],
       "iso": true,
       "iso_platforms": [
@@ -3453,7 +3500,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         "ca-201",
         "dhcp-201",
         "admin-201",
-        "attacker-201"
+        "attacker-201",
+        "ldap-201"
       ],
       "other": [],
       "nets": [
@@ -3512,7 +3560,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "switches": [],
       "machines": [
         "svc-201a",
-        "svc-201b"
+        "svc-201b",
+        "ldap-201"
       ],
       "other": [],
       "nets": [
@@ -13217,7 +13266,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
     var gwB = BASE.vms.filter(function (q) { return q.role === 'gateway'; })[0], gw = gwB.name, svc = BASE.vms.filter(function (q) { return q.role === 'services'; });
     var peers = BASE.vms.filter(function (q) { return q.role.indexOf('routing peer') === 0; }), mcast = BASE.vms.filter(function (q) { return q.role === 'multicast source'; });
-    var special = [gwB].concat(svc, peers, mcast), SUPPORT = ['certificate authority', 'DHCP server', 'administrator workstation'];
+    var special = [gwB].concat(svc, peers, mcast), SUPPORT = ['certificate authority', 'DHCP server', 'directory server', 'administrator workstation'];
     var support = BASE.vms.filter(function (q) { return special.indexOf(q) < 0 && SUPPORT.indexOf(q.role) >= 0; }), hosts = BASE.vms.filter(function (q) { return special.indexOf(q) < 0 && SUPPORT.indexOf(q.role) < 0; });
     var swA = v.sw.name.a, swB = v.sw.name.b, defSw = swCheckDefaults(), H0 = 40 + D, Y1 = 70 + D, Y2 = 200 + D, YS = 420 + D, YE = 560 + D, YL = 700 + D;
     var inBuild = BASE.vms.filter(function (b) { return st(b.name) === 'in'; }), notIn = BASE.vms.filter(function (b) { return st(b.name) !== 'in'; });
@@ -14351,8 +14400,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     function vm(m, n) { return m.vms.filter(function (x) { return x.name === n; })[0]; }
     reset();
     var v = C.validateAll(), m = C.buildManifest(v), t = C.totals(m);
-    ok(m.vms.length === 12 && v.errors.length === 0, 'default build has 12 machines and no errors');
-    ok(t.cpu === 17 && t.mem === 22016 && t.disk === 254, 'default totals are 17 vCPU, 21.5 GB, 254 GB');
+    ok(m.vms.length === 13 && v.errors.length === 0, 'default build has 13 machines and no errors');
+    ok(t.cpu === 18 && t.mem === 24064 && t.disk === 270, 'default totals are 18 vCPU, 23.5 GB, 270 GB');
     ok(m.vms.every(function (x) { return !x.flavor; }), 'default flavor leaves the machines without a flavor field');
     S.vms['svc-201b'].mem = '1'; S.vms['svc-201b'].touched.mem = true; v = C.validateAll(); m = C.buildManifest(v);
     ok(v.rows['svc-201b'].mem.err && vm(m, 'svc-201b').memory_mb === 4096, 'memory below the minimum is refused and the default stays');
@@ -14396,7 +14445,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); S.defaultFlavor = 'debian-13'; m = man();
     ok(m.default_flavor === 'debian-13' && m.vms.every(function (x) { return x.flavor === 'debian-13'; }), 'a new default flavor is written on every machine');
     reset('wsl'); S.version = '2'; S.vms['svc-201a'].flavor = 'debian-13'; v = C.validateAll(); ok(!!v.rows['svc-201a'].flavor.err, 'WSL accepts Ubuntu 24.04 only');
-    reset('wsl'); m = man(); ok(m.vms.length === 8 && m.vms.every(function (x) { return x.wsl; }), 'WSL builds only the eight WSL hosts');
+    reset('wsl'); m = man(); ok(m.vms.length === 9 && m.vms.every(function (x) { return x.wsl; }), 'WSL builds only the nine WSL hosts');
     // images and commands
     reset('vcenter'); S.defaultFlavor = 'debian-13'; m = man(); var cmd = C.commandText(m);
     ok(C.imageFlavorsNeedingFile(m).join() === 'debian-13' && cmd.indexOf("-FlavorImages @{ 'debian-13' = <PATH_TO_DEBIAN_13_OVA> }") > 0, 'VMware platforms ask for an OVA for a flavor with none');
@@ -15309,7 +15358,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var netRowIds = function () { return Array.prototype.map.call(document.querySelectorAll('#vlans tr[data-net]'), function (tr) { return +tr.getAttribute('data-net'); }); }, netRow = function (id) { var tr = document.querySelector('#vlans tr[data-net="' + id + '"]'); return tr ? tr.textContent : ''; };
     C.resetVms(); S.platform = 'vcenter'; S.version = '8'; S.defaultFlavor = C.DEFAULT_FLAVOR; S.v4 = C.OLD_V4; S.v6 = C.OLD_V6; S.images = {}; C.resetParams(); sigDeps = '';
     renderPlatforms(); renderMachines(); renderVlans(); $('v6').value = S.v6; refresh();
-    ok(stat(0) === '12' && stat(1) === '17', 'the page starts with 12 machines and 17 vCPUs');
+    ok(stat(0) === '13' && stat(1) === '18', 'the page starts with 13 machines and 18 vCPUs');
     // The table of the IP addressing section has every lab network of the build, from the first subnet of the lab on.
     var firstRow = document.querySelector('#vlans tr[data-net]');
     ok(netRowIds().join() === byAt(book) && netRowIds().join() !== netIds.join() && firstRow.getAttribute('data-net') === '0' && netRow(0).indexOf(cidr4(0)) > 0 && !firstRow.querySelector('input') && !!document.querySelector('#vlans tr[data-net="2"] input[data-sub="2"]') &&
@@ -15358,9 +15407,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(body().indexOf('By requirement.') > 0 && body().indexOf(srgTotal() + ' SRG requirements') > 0 && !!document.querySelector('#tabbody [data-act="csv"]'), 'the Progress tab lists the requirements and offers the results file');
     document.querySelector('[data-tab="command"]').click();
     var mem = type('input[data-vm="svc-201b"][data-f="mem"]', '1');
-    ok(/err/.test(mem.className) && stat(2) === '21.5 GB', 'a memory size below the minimum shows an error and keeps the total');
+    ok(/err/.test(mem.className) && stat(2) === '23.5 GB', 'a memory size below the minimum shows an error and keeps the total');
     document.querySelector('input[data-vm="svc-201b"][data-f="override"]').click();
-    ok(!/err/.test(document.querySelector('input[data-vm="svc-201b"][data-f="mem"]').className) && stat(2) === '18.5 GB', 'ticking Override accepts it and lowers the total');
+    ok(!/err/.test(document.querySelector('input[data-vm="svc-201b"][data-f="mem"]').className) && stat(2) === '20.5 GB', 'ticking Override accepts it and lowers the total');
     ok(/err/.test(type('input[data-vm="static-2"][data-f="name"]', 'Static_2').className), 'an invalid name is marked');
     ok(!/err/.test(type('input[data-vm="static-2"][data-f="name"]', 'edge-host').className), 'a valid name is accepted');
     // per-machine flavor
@@ -15541,7 +15590,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     document.querySelector('[data-tab="manifest"]').click();
     // platforms
     document.querySelector('[data-platform="wsl"]').click();
-    ok(stat(0) === '8', 'choosing WSL leaves eight machines');
+    ok(stat(0) === '9', 'choosing WSL leaves nine machines');
     ok(document.querySelectorAll('#defflavor option').length === 1, 'WSL offers only Ubuntu 24.04');
     document.querySelector('[data-platform="kvm"]').click(); document.querySelector('[data-tab="command"]').click();
     ok(body().indexOf('deploy-lab201-kvm.sh') > 0, 'the KVM platform is available');
@@ -15550,7 +15599,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     document.querySelector('[data-platform="esxi"]').click();
     ok(body().indexOf('-LicenseFile .\\licenses.local.json') > 0, 'the license file path uses PowerShell style on ESXi');
     document.querySelector('[data-platform="vxrail"]').click();
-    ok(body().indexOf('-UseExistingSwitch') > 0 && stat(0) === '12', 'the VxRail platform is available');
+    ok(body().indexOf('-UseExistingSwitch') > 0 && stat(0) === '13', 'the VxRail platform is available');
     document.querySelector('[data-platform="esxi"]').click(); document.querySelector('[data-version="9"]').click();
     ok(body().indexOf('-VsphereVersion 9') > 0, 'choosing ESXi 9 changes the command');
     ok(document.querySelectorAll('#platforms button[disabled]').length === 0, 'no platform is disabled any more');

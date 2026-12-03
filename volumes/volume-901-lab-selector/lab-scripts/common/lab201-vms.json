@@ -605,6 +605,37 @@
           "gateway4": "10.200.0.129"
         }
       ]
+    },
+    {
+      "name": "ldap-201",
+      "wsl": true,
+      "role": "directory server",
+      "vcpu": 1,
+      "memory_mb": 2048,
+      "disk_gb": 16,
+      "min": {
+        "vcpu": 1,
+        "memory_mb": 1536,
+        "disk_gb": 10
+      },
+      "packages": [
+        "389-ds-base",
+        "ldap-utils"
+      ],
+      "nics": [
+        {
+          "net": "lab201-wan",
+          "build": true
+        },
+        {
+          "net": "lab201-t1",
+          "vlan": 2,
+          "ipv4": [
+            "10.200.0.41/27"
+          ],
+          "gateway4": "10.200.0.33"
+        }
+      ]
     }
   ],
   "not_automated": [

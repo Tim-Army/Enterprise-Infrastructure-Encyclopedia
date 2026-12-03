@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Create the Linux bridges the lab needs on a Proxmox VE node, including two VLAN-aware trunk bridges, and say why the two trunk NICs must not share one host bridge.
-- Run `deploy-lab201-proxmox.sh` to download the cloud image, render the seeds, create the twelve machines with `qm`, and start them.
+- Run `deploy-lab201-proxmox.sh` to download the cloud image, render the seeds, create the thirteen machines with `qm`, and start them.
 - Explain how the cloud-init snippets (`--cicustom`) carry the lab's addresses, and check them with `qm cloudinit dump`.
 - Remove the build NICs, take the `baseline-201` snapshots, and delete the lab.
 - Name what is the same and what is different from the VMware chapters.
@@ -12,7 +12,7 @@
 
 ### What is the same and what is different
 
-The twelve machines, their sizes, addresses, and cloud-init content are the same as in [Chapter 09](09-esxi-7-8-and-9-lab-virtual-machine-automation.md), and the script reads the same manifest and uses the same seed tool. Proxmox VE differs in how it does the work.
+The thirteen machines, their sizes, addresses, and cloud-init content are the same as in [Chapter 09](09-esxi-7-8-and-9-lab-virtual-machine-automation.md), and the script reads the same manifest and uses the same seed tool. Proxmox VE differs in how it does the work.
 
 | Item | VMware chapters | Proxmox VE |
 | --- | --- | --- |
@@ -132,7 +132,7 @@ The script uses `qm set ... --scsi0 <storage>:0,import-from=<image>`, which impo
 | Check | Command | Expected |
 | --- | --- | --- |
 | The node is ready | `./deploy-lab201-proxmox.sh --action check --ssh-key ~/lab201.pub` | `Ready`, or a line for each thing to fix |
-| The first boot finished | `./deploy-lab201-proxmox.sh --action status --wait` | Twelve machines with `ok`. The guest agent runs `lab201-status` in each machine. A Rocky, AlmaLinux, Fedora, or Red Hat machine shows `unknown`, because its agent runs no commands |
+| The first boot finished | `./deploy-lab201-proxmox.sh --action status --wait` | Thirteen machines with `ok`. The guest agent runs `lab201-status` in each machine. A Rocky, AlmaLinux, Fedora, or Red Hat machine shows `unknown`, because its agent runs no commands |
 | Cloud-init finished | In a guest: `lab201-status`, then `cloud-init status --long` | A line that starts `lab201 ok`, and `status: done` |
 | The seed is what you expect | `qm cloudinit dump 20102 network` | The netplan for `svc-201a` with its MAC addresses |
 | Guest agent | `qm agent 20102 ping` | No error once the agent runs |

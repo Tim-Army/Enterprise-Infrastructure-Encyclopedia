@@ -1,6 +1,6 @@
 <svg viewBox="0 0 960 760" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
 <title>Chapter 999 shared lab topology: two FortiSwitches, a hypervisor of virtual machines, and two routing peers</title>
-<desc>Two FortiSwitch units under test, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005, 10.200.0.168/31 to .169/31). Each switch has an 802.1Q trunk to one hypervisor that hosts gw-201, the service hosts svc-201a and svc-201b (RADIUS, syslog, NTP, SNMP, flow, files), ca-201, dhcp-201, admin-201, static and attacker hosts, an optional fgt-201, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints and vx-host-a connect to sw-648f-1 and vx-host-b to sw-2048f-1. A dashed out-of-band management network, segment 0, joins the management port of each switch to gw-201. All addresses come from 10.200.0.0/16 and fd00:db8:201::/112.</desc>
+<desc>Two FortiSwitch units under test, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005, 10.200.0.168/31 to .169/31). Each switch has an 802.1Q trunk to one hypervisor that hosts gw-201, the service hosts svc-201a and svc-201b (RADIUS, syslog, NTP, SNMP, flow, files), ca-201, dhcp-201, ldap-201, admin-201, static and attacker hosts, an optional fgt-201, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints and vx-host-a connect to sw-648f-1 and vx-host-b to sw-2048f-1. A dashed out-of-band management network, segment 0, joins the management port of each switch to gw-201. All addresses come from 10.200.0.0/16 and fd00:db8:201::/112.</desc>
 <rect x="0" y="0" width="960" height="760" fill="#ffffff"/>
 <text x="480" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">Shared lab topology (Chapter 999): 10.200.0.0/16 and fd00:db8:201::/112</text>
 <rect x="20" y="40" width="920" height="270" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -30,7 +30,8 @@
 <text x="556" y="101" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">ca-201  .52</text>
 <text x="556" y="115" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">dhcp-201  .53</text>
 <text x="556" y="129" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">  and .98, .114, .146</text>
-<text x="556" y="143" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">admin-201  .74</text>
+<text x="556" y="143" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">ldap-201  .41</text>
+<text x="556" y="157" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">admin-201  .74</text>
 <rect x="682" y="70" width="128" height="110" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
 <text x="746" y="86" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">Segment 7 hosts</text>
 <text x="694" y="101" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">static-1  .138</text>

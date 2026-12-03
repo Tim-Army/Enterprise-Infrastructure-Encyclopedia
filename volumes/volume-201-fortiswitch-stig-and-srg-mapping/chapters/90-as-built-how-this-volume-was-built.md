@@ -560,8 +560,8 @@ went from `10.200.0.0/20` to `10.200.0.0/22`.
   it. A host with a number up to 14 kept it. The service names of Lab-Services,
   `attacker-201`, and the loopbacks of the two peers got new numbers, and a
   DHCP scope went from 100 addresses to 7.
-- **The sizes.** Lab-Services is a /27, because it holds 18 addresses across
-  this volume and Volumes CCII and CCIII. Peer1-Nets and Peer2-Nets stay a /24
+- **The sizes.** Lab-Services is a /27, because it holds 19 addresses across
+  this volume and Volumes CCII and CCIII (18 until `ldap-201` came on 2026-12-03). Peer1-Nets and Peer2-Nets stay a /24
   each, because Lab 6.6 accepts no BGP prefix longer than a /24. FortiLink is a
   /30, for `fgt-201` and the one switch of Lab 4.2. Every other network is a
   /28.
@@ -624,6 +624,19 @@ fixes:
   once the services are configured, because the `baseline-201` snapshot of
   the build predates them and Lab 999.6 retakes it only at the end of the
   chapter.
+- **A thirteenth machine, `ldap-201`, 2026-12-03.** The owner added a 389
+  Directory Server to the generated build as the LDAP source for the
+  switches' remote authentication, built it, configured it, and proved it
+  from the machine itself. Chapter 999 has it in the Hosts table
+  (`10.200.0.41`, `fd00:db8:201::209`, VLAN 2, P1), in the prerequisite map,
+  in the Lab-Services row, and in the topology picture; Lab 999.1 step 4 lets
+  the switch networks reach TCP 389 and 636; Lab 999.2 has step 8a, written
+  from the scripts that ran (`dscreate from-file`, the certificate from
+  `ca-201`, the three organizational units, the test user, the group, the
+  read-only bind account with its ACI, anonymous access limited to the root
+  DSE, and the three tests); Lab 999.4 step 1 has the `config user ldap`
+  entry beside the RADIUS servers, in the FortiOS form, which no switch has
+  run. Chapter 09 and the other platform chapters count thirteen machines.
 - **Lab 999.1 step 4, and the closing checks of Lab 999.2.** A TFTP put from
   `admin-201` to `files-201` left an empty file and timed out, because the
   server answers from a new port and the forward chain of `gw-201` dropped

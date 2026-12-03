@@ -90,9 +90,9 @@ table inet lab201 {
     udp dport 69 ct helper set "tftp-helper"
     ip saddr __ADMIN4__ accept
     ip6 saddr __ADMIN6__ accept
-    ip saddr @mgmt4 ip daddr @svc4 tcp dport { 22, 514, 6514 } accept
+    ip saddr @mgmt4 ip daddr @svc4 tcp dport { 22, 389, 514, 636, 6514 } accept
     ip saddr @mgmt4 ip daddr @svc4 udp dport { 69, 123, 161, 162, 514, 1812, 1813, 2055, 4739, 6343 } accept
-    ip6 saddr @mgmt6 ip6 daddr @svc6 tcp dport { 22, 514, 6514 } accept
+    ip6 saddr @mgmt6 ip6 daddr @svc6 tcp dport { 22, 389, 514, 636, 6514 } accept
     ip6 saddr @mgmt6 ip6 daddr @svc6 udp dport { 69, 123, 161, 162, 514, 1812, 1813, 2055, 4739, 6343 } accept
     ip saddr @svc4 ip daddr @mgmt4 accept
     ip6 saddr @svc6 ip6 daddr @mgmt6 accept

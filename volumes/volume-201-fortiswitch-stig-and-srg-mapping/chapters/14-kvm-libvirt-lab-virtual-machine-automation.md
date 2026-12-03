@@ -12,7 +12,7 @@
 
 ### What is the same and what is different
 
-The twelve machines, their sizes, addresses, cloud-init content, and the Linux flavors are the same as in [Chapter 09](09-esxi-7-8-and-9-lab-virtual-machine-automation.md) and [Chapter 12](12-proxmox-ve-lab-virtual-machine-automation.md). The script reads the same manifest and uses the same seed tool and image resolver. KVM with libvirt differs in how it does the work.
+The thirteen machines, their sizes, addresses, cloud-init content, and the Linux flavors are the same as in [Chapter 09](09-esxi-7-8-and-9-lab-virtual-machine-automation.md) and [Chapter 12](12-proxmox-ve-lab-virtual-machine-automation.md). The script reads the same manifest and uses the same seed tool and image resolver. KVM with libvirt differs in how it does the work.
 
 | Item | Proxmox VE (Chapter 12) | KVM and libvirt (this chapter) |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ A Linux host with hardware virtualization (check `egrep -c '(vmx|svm)' /proc/cpu
 
 ## Design Considerations
 
-- **Copy-on-write disks save space and time.** Twelve machines from one image take little more than the image plus what each machine writes. The cost is the dependency on the base image.
+- **Copy-on-write disks save space and time.** Thirteen machines from one image take little more than the image plus what each machine writes. The cost is the dependency on the base image.
 - **The gateway goes first.** `virt-install` starts each machine as it creates it, so the script creates `gw-201` first and then the others. There is no separate start step.
 - **Generic OS variant.** The script passes `--os-variant generic`, which every libosinfo release knows. A specific variant can give better virtual hardware defaults, and you can change the line.
 - **Names and MAC addresses.** Machine names are the libvirt domain names, and the MAC addresses are the manifest's, so the seeds match each adapter.
