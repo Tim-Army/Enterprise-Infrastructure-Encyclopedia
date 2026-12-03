@@ -697,18 +697,32 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
     return "\n".join(L) + "\n"
 
 
+def service_address(vm, index):
+    """The address of a service host on the lab-services segment, from the manifest.
+
+    The manifest lists the addresses of each service host in the order of the Lab 999.2 plan, so an address is
+    taken by its place in that list. A build that moved its address block gets its own addresses this way.
+    """
+    for nic in vm.get("nics", []):
+        if nic.get("vlan") == SERVICES_SEGMENT and nic.get("ipv4"):
+            return nic["ipv4"][index].split("/")[0]
+    raise ValueError("%s has no lab-services address" % vm.get("name"))
+
+
 def lab999_2_settings(vm):
     """The Lab 999.2 settings of the service hosts that need no secret and no CA: the trap listener of
     svc-201a (step 8) and the TFTP, SFTP and flow collectors of svc-201b (step 5).
 
     Returns (files, run). The parts that need a secret or the CA stay manual: the createUser lines of
     snmptrapd.conf, the Directory Server, the RADIUS secrets, the step-ca install, and the rsyslog TLS certificates.
+    The addresses come from the manifest (service_address), so a moved build keeps them in its own block.
     """
     files, run = [], []
     if vm.get("name") == "svc-201a":
+        trap = service_address(vm, 4)  # the fifth address of svc-201a: the SNMP trap listener
         files += [
             ("/etc/systemd/system/snmptrapd.socket.d/lab201.conf",
-             "[Socket]\nListenDatagram=\nListenDatagram=10.200.0.49:162\n"),
+             "[Socket]\nListenDatagram=\nListenDatagram=%s:162\n" % trap),
             ("/etc/systemd/system/snmptrapd.service.d/lab201.conf",
              "[Service]\nExecStart=\nExecStart=/usr/sbin/snmptrapd -Lsd -f\n"),
             ("/etc/rsyslog.d/20-lab201-snmptrap.conf",
@@ -721,15 +735,17 @@ def lab999_2_settings(vm):
             "systemctl restart snmptrapd.socket snmptrapd.service || true",
         ]
     if vm.get("name") == "svc-201b":
+        nfcapd = service_address(vm, 3)  # the fourth address of svc-201b: the NetFlow collector
+        tftp = service_address(vm, 4)    # the fifth address of svc-201b: TFTP
         files += [
             ("/etc/default/tftpd-hpa",
-             'TFTP_USERNAME="tftp"\nTFTP_DIRECTORY="/srv/tftp"\nTFTP_ADDRESS="10.200.0.51:69"\nTFTP_OPTIONS="--secure --create"\n'),
+             'TFTP_USERNAME="tftp"\nTFTP_DIRECTORY="/srv/tftp"\nTFTP_ADDRESS="%s:69"\nTFTP_OPTIONS="--secure --create"\n' % tftp),
             ("/etc/ssh/sshd_config.d/60-lab201-sftp.conf",
              "Match User backup\n    ChrootDirectory /home/backup\n    ForceCommand internal-sftp\n"
              "    PasswordAuthentication yes\n    AllowTcpForwarding no\n    X11Forwarding no\n"),
             ("/etc/systemd/system/lab201-nfcapd.service",
              "[Unit]\nDescription=Lab 201 NetFlow collector (nfcapd)\nAfter=network-online.target\n"
-             "[Service]\nExecStart=/bin/sh -c 'exec nfcapd -b 10.200.0.50 -p 2055 -w /var/lib/lab201/nfcapd'\n"
+             "[Service]\nExecStart=/bin/sh -c 'exec nfcapd -b %s -p 2055 -w /var/lib/lab201/nfcapd'\n" % nfcapd +
              "Restart=on-failure\n[Install]\nWantedBy=multi-user.target\n"),
             ("/etc/systemd/system/lab201-sflowtool.service",
              "[Unit]\nDescription=Lab 201 sFlow collector (sflowtool)\nAfter=network-online.target\n"
