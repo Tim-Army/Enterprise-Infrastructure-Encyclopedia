@@ -612,25 +612,91 @@ address in the host table.
    *.* ?PerHost
    ```
 
-   Create `/var/log/lab201`, then restart `rsyslog`.
+   Create `/var/log/lab201` (owner `syslog`, group `adm`, mode 750). rsyslog
+   drops its privileges to the `syslog` user, so the key has to be readable
+   by that user: `chown root:syslog /etc/ssl/lab201/server.key` and
+   `chmod 640` on it. The two certificates stay world-readable. Ubuntu
+   confines `rsyslogd` with AppArmor, and its profile allows neither
+   `/etc/ssl/lab201/` nor `/var/log/lab201/`, so add both to the local
+   override and reload the profile:
+
+   ```bash
+   sudo tee /etc/apparmor.d/local/usr.sbin.rsyslogd <<'EOF'
+   /etc/ssl/lab201/ r,
+   /etc/ssl/lab201/* r,
+   /var/log/lab201/ rw,
+   /var/log/lab201/** rw,
+   EOF
+   sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.rsyslogd
+   ```
+
+   Check the configuration with `rsyslogd -N1`, restart `rsyslog`, and
+   confirm the listener on port 6514 with `ss -lnt`. Without the override,
+   `rsyslog` starts, the journal shows an AppArmor denial, and nothing
+   listens on 6514.
 4. **RADIUS (P1, P2).** Install `freeradius`. In
    `/etc/freeradius/3.0/clients.conf` add a client for each switch network, with
    a different `<SECRET>` per lab:
 
    ```text
-   client switches-oob  { ipaddr = 10.200.0.0/28;  secret = <SECRET> }
-   client switches-mgmt { ipaddr = 10.200.0.80/28; secret = <SECRET> }
+   client switches-oob {
+       ipaddr = 10.200.0.0/28
+       secret = <SECRET>
+   }
+   client switches-mgmt {
+       ipaddr = 10.200.0.80/28
+       secret = <SECRET>
+   }
    ```
 
-   Add a test user to `/etc/freeradius/3.0/users`, restart `freeradius`, and
+   Write the blocks over several lines as shown. FreeRADIUS 3.2 refuses the
+   one-line form with semicolons (`Expected comma`). Add a test user at the
+   top of `/etc/freeradius/3.0/mods-config/files/authorize`, for example
+   `<USER> Cleartext-Password := "<PASSWORD>"`. That is the file the `files`
+   module reads on Ubuntu 24.04; `/etc/freeradius/3.0/users` is a separate
+   file there that nothing reads. Check the configuration with
+   `freeradius -C`, restart `freeradius`, and
    test it locally with `radtest <USER> <PASSWORD> 127.0.0.1 0 testing123`
    (use the local `localhost` client's secret). Run the same configuration on
    `svc-201b` with its own secret.
 5. **Collectors and file server (P15, P16, P17), on `svc-201b`.** Install
-   `openssh-server` and `tftpd-hpa` (set `TFTP_DIRECTORY` and
-   `TFTP_ADDRESS` in `/etc/default/tftpd-hpa`), create a backup user with an
-   SFTP-only chroot, and install `nfdump` for NetFlow and IPFIX (`nfcapd -p 2055`)
-   and `sflowtool` for sFlow (`sflowtool -p 6343`). `sflowtool` is not in the
+   `openssh-server` and `tftpd-hpa`. In `/etc/default/tftpd-hpa` set
+   `TFTP_DIRECTORY` and `TFTP_ADDRESS` (`10.200.0.51:69`), and
+   `TFTP_OPTIONS="--secure --create"` so that a switch can upload a file that
+   does not exist yet. Test it from `admin-201`, whose build installs the
+   `tftp-hpa` client: `tftp 10.200.0.51 -c put <FILE>`. The service hosts
+   have no TFTP client.
+
+   Create a backup user with an SFTP-only chroot. Ubuntu already has a system
+   user `backup` with the home directory `/var/backups` and no login shell,
+   so a `useradd -m backup` does nothing. Move it instead:
+   `usermod -d /home/backup -s /usr/sbin/nologin backup`, then set its
+   password with `chpasswd`. The chroot directory `/home/backup` must be
+   owned by root with mode 755, because `sshd` refuses a chroot that anyone
+   else can write, and the writable place is a subdirectory, `upload`, owned
+   by `backup`. The build scripts create both directories on the service
+   hosts (Chapters 09 to 14), so on a machine they built only the `usermod`,
+   the password, and this file remain,
+   `/etc/ssh/sshd_config.d/60-lab201-sftp.conf`:
+
+   ```text
+   Match User backup
+       ChrootDirectory /home/backup
+       ForceCommand internal-sftp
+       PasswordAuthentication yes
+       AllowTcpForwarding no
+       X11Forwarding no
+   ```
+
+   Check it with `sshd -t` and reload `ssh`. Then install `nfdump` for
+   NetFlow and IPFIX and run
+   `nfcapd -b 10.200.0.50 -p 2055 -w /var/lib/lab201/nfcapd` as a service.
+   The `nfdump` package starts a unit of its own, `nfdump.service`, an
+   `nfcapd` on `0.0.0.0:2055`. Disable it first
+   (`systemctl disable --now nfdump`), or the lab collector cannot bind its
+   address. Run `sflowtool -4 -p 6343 -l` for sFlow the same way, with its
+   output appended to `/var/log/lab201/sflow.log`. `sflowtool` has no
+   bind-address option and listens on every address. `sflowtool` is not in the
    Ubuntu 24.04 or Debian 13 repositories, and the Red Hat family catalog has no
    package for it, so the build scripts compile it from the upstream source
    (release v6.11, `source_builds` in `flavors.json`) and record
@@ -638,9 +704,61 @@ address in the host table.
    GitHub from the build NIC. If the build fails, the line `source_build_failed=sflowtool`
    is written there instead.
 6. **Certificates (P3), on `ca-201`.** Install a small CA with SCEP support (for
-   example `step-ca`). Create the CA, issue the two service certificates, and
-   export the CA certificate to `/etc/ssl/lab201/ca.pem` on every host that
-   needs it. This CA is for the lab only.
+   example `step-ca`). `ca-201` has no internet access by design, and
+   `step-cli` and `step-ca` are not in the Ubuntu repositories, so download
+   their `.deb` files on a service host, copy them over with `scp`, and
+   install them with `apt install ./step-cli_*.deb ./step-ca_*.deb`. Create
+   the CA with `step ca init --deployment-type standalone` under
+   `STEPPATH=/etc/step-ca`, owned by a system user `step`, with the CA
+   password in a root-only file under `/etc/step-ca/secrets/`. The package
+   ships no systemd unit, so write `/etc/systemd/system/step-ca.service`:
+
+   ```text
+   [Unit]
+   Description=Lab 201 certificate authority (step-ca)
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   User=step
+   Group=step
+   Environment=STEPPATH=/etc/step-ca
+   ExecStart=/usr/bin/step-ca /etc/step-ca/config/ca.json --password-file /etc/step-ca/secrets/password.txt
+   Restart=on-failure
+   AmbientCapabilities=CAP_NET_BIND_SERVICE
+   NoNewPrivileges=yes
+   ProtectSystem=full
+   ReadWritePaths=/etc/step-ca
+   ProtectHome=yes
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+   `ProtectSystem=full` makes `/etc` read-only for the service, so the
+   `ReadWritePaths=/etc/step-ca` line is needed, or the CA fails to open its
+   database. Three more things about step-ca:
+
+   - The default lifetime of a leaf certificate is 24 hours. Before issuing
+     the server certificates, set `authority.claims` in `ca.json`
+     (`maxTLSCertDuration` to `17520h` and `defaultTLSCertDuration` to
+     `8760h`) and restart the service.
+   - The SCEP provisioner needs an RSA decryption key, and the intermediate
+     of a new CA is ECDSA. Make an RSA certificate with
+     `step certificate create --kty RSA --size 2048 --profile leaf`, signed
+     by the intermediate, and pass it to
+     `step ca provisioner add <NAME> --type SCEP --challenge <SECRET>` with
+     `--scep-decrypter-certificate-file` and `--scep-decrypter-key-file`.
+   - `step ca certificate` writes the leaf and the intermediate together
+     into `server.pem`, so verify the chain with
+     `openssl verify -CAfile ca.pem -untrusted server.pem server.pem`. A
+     plain `openssl verify` stops with `unable to get local issuer
+     certificate`.
+
+   Issue the two service certificates with the service addresses of each
+   host as subject alternative names, and export the root certificate to
+   `/etc/ssl/lab201/ca.pem` on every host that needs it. This CA is for the
+   lab only.
 7. **DHCP (P12), on `dhcp-201`.** Give the machine NICs on
    VLANs 2, 5, 6, and 8, with `10.200.0.53` on VLAN 2 and host number 2 on the
    others. Install `kea-dhcp4-server` and define one subnet per user VLAN. The
@@ -655,7 +773,50 @@ address in the host table.
 
 8. **SNMPv3 manager (P6), on `svc-201a`.** Install `snmp` (for `snmpwalk`) and
    `snmptrapd`. The user you create on the switch in Lab 999.4 is the one you
-   query with.
+   query with, and the trap receiver needs the same user. Ubuntu runs
+   `snmptrapd` as the user `Debian-snmp` from a hardened, socket-activated
+   unit, which changes three things:
+
+   - `/etc/snmp/snmptrapd.conf` must be readable by `Debian-snmp`
+     (`chown Debian-snmp:Debian-snmp`, `chmod 600`). It holds one
+     `createUser -e <ENGINE_ID> <USER> SHA-256 <SECRET> AES <SECRET>` line
+     for each switch, where `<ENGINE_ID>` is the engine ID of that switch
+     (Lab 999.4 step 4 says where it comes from), and
+     `authUser log,execute <USER> priv`. A trap from an engine ID that has
+     no `createUser` line is dropped without a log line.
+   - The bind address comes from the socket unit, not from `snmpTrapdAddr`.
+     Write the drop-in `/etc/systemd/system/snmptrapd.socket.d/lab201.conf`:
+
+     ```text
+     [Socket]
+     ListenDatagram=
+     ListenDatagram=10.200.0.49:162
+     ```
+
+   - The unit cannot write under `/var/log`. Send the traps to syslog with
+     a drop-in for the service, `/etc/systemd/system/snmptrapd.service.d/lab201.conf`,
+     that replaces `ExecStart=` with `/usr/sbin/snmptrapd -Lsd -f`, and let
+     rsyslog file them with
+     `if $programname == 'snmptrapd' then /var/log/lab201/snmp/snmptrap.log`
+     in `/etc/rsyslog.d/20-lab201-snmptrap.conf`.
+
+   Run `systemctl daemon-reload`, restart `snmptrapd.socket` and
+   `snmptrapd.service`, and confirm the listener on `10.200.0.49:162` with
+   `ss -lnu`. A local `snmptrap -v3 -e <ENGINE_ID> -u <USER> -l authPriv ...`
+   with the engine ID of a `createUser` line writes one line to the log.
+9. **Snapshot every virtual machine.** The `baseline-201` snapshot that the
+   build scripts take predates the service configuration of this lab, and
+   Lab 999.6 retakes it only at the end of this chapter, so a return to the
+   baseline in between would undo this lab. Shut the machines down and take a
+   snapshot named `lab999-2` of each one with the script of your platform
+   (Chapters 09 to 14), with the preview first. On VMware Workstation:
+
+   ```powershell
+   .\Deploy-Lab201-Workstation.ps1 -Action Snapshot -SnapshotName lab999-2 -WhatIf
+   .\Deploy-Lab201-Workstation.ps1 -Action Snapshot -SnapshotName lab999-2
+   ```
+
+   Start the machines again afterwards.
 
 **Expected result.** Each service answers locally, and `ss -lntu` shows the
 listeners on the right addresses.
@@ -829,6 +990,15 @@ proven.
        next
    end
    ```
+
+   The trap receiver on `svc-201a` (Lab 999.2 step 8) accepts an SNMPv3 trap
+   only from an engine ID it has a `createUser -e` line for, so each switch
+   needs a line of its own. Read the engine ID of the switch with
+   `show full-configuration system snmp sysinfo` (`engine-id`), or set one
+   there with `set engine-id <HEX>`, and put the same value in the
+   `createUser -e` line of that switch on `svc-201a`. A trap from an unknown
+   engine ID is dropped without a log line, so a missing trap points here
+   first.
 
 5. Flow export (P17):
 

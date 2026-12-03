@@ -637,6 +637,8 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
         run.append("sysctl --system")
     if vm.get("role") == "gateway":
         run.append("systemctl enable --now nftables")
+    if vm.get("role") == "services":
+        run += backup_home()
     if guest_agent == "qemu":
         run.append("systemctl enable --now qemu-guest-agent || systemctl start qemu-guest-agent || true")
     if guest_agent == "vmware":
@@ -654,6 +656,20 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
     if stig:
         L += ["power_state:", "  mode: reboot", "  message: Rebooting once after hardening", "  timeout: 600", "  condition: true"]
     return "\n".join(L) + "\n"
+
+
+def backup_home():
+    """The chroot of the SFTP-only user "backup" of Lab 999.2 step 5, on the service hosts.
+
+    Debian and Ubuntu have a system user "backup" whose home is /var/backups, so the lab's "useradd -m" does
+    nothing there, and sshd needs a chroot directory that root owns and nobody else can write. The commands
+    make that directory and, when the user exists, the writable place below it. The lab moves the user and
+    sets its password itself.
+    """
+    return [
+        "install -d -m 755 -o root -g root /home/backup",
+        "id backup >/dev/null 2>&1 && install -d -m 750 -o backup -g backup /home/backup/upload || true",
+    ]
 
 
 def status_script(vm, flavor, fam, install, source_built):
@@ -995,8 +1011,10 @@ def wsl_provision(manifest, vm, ssh_keys):
     L += ["cat > /usr/local/sbin/lab201-net.sh <<'LAB201_NET'", wsl_net_script(vm).rstrip("\n"), "LAB201_NET",
           "chmod 755 /usr/local/sbin/lab201-net.sh",
           "apt-get update",
-          "apt-get install -y %s" % pkgs,
-          "echo '%s provisioned'" % name]
+          "apt-get install -y %s" % pkgs]
+    if vm.get("role") == "services":
+        L += backup_home()
+    L.append("echo '%s provisioned'" % name)
     return "\n".join(L) + "\n"
 
 

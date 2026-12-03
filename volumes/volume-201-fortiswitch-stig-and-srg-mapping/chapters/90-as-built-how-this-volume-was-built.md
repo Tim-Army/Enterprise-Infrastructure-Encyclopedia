@@ -580,6 +580,59 @@ page shows.
 records how the scripts and the page changed, and what was tested. No machine
 has been built with the new plan.
 
+### Lab 999.2 run on Ubuntu 24.04
+
+On 2026-12-02 the owner built the shared lab from the Lab Selector on VMware
+Workstation Pro 26 and worked through Labs 999.1 and 999.2 on Ubuntu 24.04.
+Lab 999.1 ran as written. Lab 999.2 had nine defects in its text, each found
+when a step did not do what the chapter said, and the chapter now carries the
+fixes:
+
+- **Step 3, rsyslog.** Ubuntu confines `rsyslogd` with AppArmor, whose
+  profile allows neither the lab certificates nor `/var/log/lab201/`, so the
+  step adds the paths to `/etc/apparmor.d/local/usr.sbin.rsyslogd` and
+  reloads the profile. The key must be readable by the `syslog` group,
+  because rsyslog drops its privileges.
+- **Step 4, FreeRADIUS.** The one-line client blocks with semicolons do not
+  parse in FreeRADIUS 3.2 (`Expected comma`), so the clients are multi-line
+  blocks now. The test user goes into `mods-config/files/authorize`, which the
+  `files` module reads; the `users` file of the 24.04 package is read by
+  nothing.
+- **Step 5, file server and collectors.** Ubuntu has a system user `backup`
+  with the home `/var/backups`, so `useradd -m` did nothing and the chroot
+  directory did not exist. The step moves the user with `usermod` and
+  describes the root-owned chroot with a writable `upload` directory, which
+  the build scripts now create on the service hosts. The `nfdump` package
+  starts its own `nfcapd` on every address and port 2055, and it has to be
+  disabled before the lab collector can bind `10.200.0.50`. `sflowtool` has
+  no bind-address option. `admin-201` had no TFTP client, so the build now
+  installs `tftp-hpa` there, and the step tests the TFTP server from it.
+- **Step 6, step-ca.** `ca-201` has no internet access, so the `.deb` files
+  are fetched on a service host and copied over. The package ships no systemd
+  unit, so the step gives one, with `ReadWritePaths=/etc/step-ca` beside
+  `ProtectSystem=full`. The default leaf lifetime of 24 hours is raised
+  through `authority.claims`, SCEP with the ECDSA intermediate needs an RSA
+  decrypter certificate, and the chain of `server.pem` verifies only with
+  `-untrusted server.pem`, because the file holds the intermediate too.
+- **Step 8, snmptrapd.** Ubuntu runs it as `Debian-snmp` from a hardened,
+  socket-activated unit: the configuration file must be readable by that
+  user, the bind address comes from `snmptrapd.socket`, and the unit cannot
+  write under `/var/log`, so the traps go to syslog and rsyslog files them.
+  Each switch needs a `createUser -e` line with its engine ID, which Lab
+  999.4 step 4 now says.
+- **Step 9, new.** A snapshot named `lab999-2` of every machine, powered off,
+  once the services are configured, because the `baseline-201` snapshot of
+  the build predates them and Lab 999.6 retakes it only at the end of the
+  chapter.
+
+The owner made each fix by hand in the generated copy of the chapter and in
+scripts of the lab folder, outside the repository, and this chapter's text was
+written from those scripts. The scripts ran on the lab machines; the text of
+the chapter was not run as such. Labs 999.3 to 999.6 have not been run, and the
+Lab Verification section stays pending.
+[Volume CMI's as-built chapter](../../volume-901-lab-selector/chapters/90-as-built-how-this-volume-was-built.md)
+records what the same run changed in the Lab Selector and the build scripts.
+
 ### The Word and PDF downloads
 
 Each build of the site also writes the whole volume as a Word file and a PDF to

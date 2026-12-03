@@ -39,6 +39,7 @@
         "snmp": "net-snmp-utils",
         "snmptrapd": "net-snmp",
         "tftpd-hpa": "tftp-server",
+        "tftp-hpa": "tftp",
         "kea-dhcp4-server": "kea",
         "openssh-client": "openssh-clients",
         "arping": "iputils",
