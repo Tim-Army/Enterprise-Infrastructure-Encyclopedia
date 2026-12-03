@@ -4995,6 +4995,8 @@
     "mlapi",
     "nonsignature",
     "nonstd",
+    "CNSA",
+    "CNSSP",
     "nonrepudiation",
     "proxyd",
     "pserver",

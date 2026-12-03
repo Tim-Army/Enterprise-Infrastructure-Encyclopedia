@@ -300,7 +300,35 @@ labs matched it. The review changed six labs:
 - **Lab 4.20.** The fix text asks for a FIPS-validated AES. The lab now
   says that it does not prove the validation.
 
-The discussion text of the rules was not compared.
+The owner then asked for the same review against the discussion text. The
+discussion explains the risk, and for most rules it adds nothing that a lab
+can test. The review changed fourteen labs:
+
+- **Scope.** The discussion limits several rules. The session identifier
+  rules of Lab 4.14 are about the application session of a gateway that is
+  an intermediary, such as an SSL VPN portal or a proxy, and not about the
+  network packet. The lab tested only the IKE identifiers, and now tests
+  the session cookie of the portal or the ZTNA access proxy. The log
+  protection rules of Lab 4.13 cover the VPN log, not the management log.
+  The password rule of Lab 2.23 covers the logon of the endpoint user, not
+  the logon that configures EMS. Two more rules of Lab 4.19 are written
+  for a gateway between security domains. The session lock rows of Lab
+  2.29 are typically met at the operating system level.
+- **Tests the discussion adds.** The source of a record on the central log
+  server and the audit settings (Lab 2.24), a password typed as the user
+  name (Lab 2.27), rollback files (Lab 2.32), an enforcement action, a
+  console message, and a full log store (Lab 4.13), no security
+  association after a revoked certificate (Lab 4.17), SNMP without
+  configuration changes and off by default (Lab 4.20), and the alternate
+  decision makers (Lab 4.21). Lab 4.13 now uses the logon block of the SSL
+  VPN settings from Volume CLXXII Chapter 30.
+- **Sources and errors of the text.** Lab 4.22 names the CNSA Suite, and
+  Lab 4.15 the TLS versions the discussion allows. The discussion of two
+  rules of Lab 4.16 says SHA-2 where SHA-1 is meant, and the lab says how
+  it reads the sentence.
+
+Eight labs needed no change: Labs 2.22, 2.25, 2.26, 2.28, 2.30, 2.31, 4.12,
+and 4.18.
 
 ### The CSV files
 
