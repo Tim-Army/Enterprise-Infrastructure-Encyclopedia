@@ -624,6 +624,16 @@ fixes:
   once the services are configured, because the `baseline-201` snapshot of
   the build predates them and Lab 999.6 retakes it only at the end of the
   chapter.
+- **Step 2, the time of the clients.** Every machine without internet access
+  kept Ubuntu's default time server, `ntp.ubuntu.com`, which it can neither
+  resolve nor reach, so it never synchronized. `admin-201` showed
+  `Server: n/a (ntp.ubuntu.com)`, `Packet count: 0`, and
+  `NTPSynchronized=no` after a reboot. The step's check, a one-off query of
+  the two servers, had hidden it, because it did not test the running
+  configuration. The step now points the client machines at the two lab
+  servers through a `systemd-timesyncd` drop-in, which the build scripts
+  write, and its check reads `timedatectl timesync-status` and
+  `NTPSynchronized` on `admin-201`. The troubleshooting table has the row.
 - **A thirteenth machine, `ldap-201`, 2026-12-03.** The owner added a 389
   Directory Server to the generated build as the LDAP source for the
   switches' remote authentication, built it, configured it, and proved it

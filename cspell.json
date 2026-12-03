@@ -2992,6 +2992,7 @@
     "inetOrgPerson",
     "groupOfNames",
     "LDAPS",
+    "SNTP",
     "sflowtool",
     "lntu",
     "openscap",

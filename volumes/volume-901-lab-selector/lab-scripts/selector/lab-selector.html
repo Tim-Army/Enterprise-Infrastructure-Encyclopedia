@@ -160,6 +160,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
   "mac_prefix": "00:50:56:2d",
   "ipv4_prefix": "10.200",
   "ipv6_prefix": "fd00:db8:201::",
+  "ntp_servers": [
+    "10.200.0.47",
+    "10.200.0.48"
+  ],
   "segments": [
     {
       "id": 0,
@@ -11872,6 +11876,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
       });
     } else delete m.uplink;
     m.ipv4_prefix = p4; m.ipv6_prefix = p6;
+    // The NTP servers of the lab at their addresses in this build. make-seed.py points systemd-timesyncd of the client
+    // machines at them, because Ubuntu's default server is out of reach once the build adapters are gone.
+    var ntp = ntpServers(v, p4);
+    if (ntp.length) m.ntp_servers = ntp; else delete m.ntp_servers;
     m.default_flavor = state.defaultFlavor;
     if (PLATFORMS[state.platform].singleTrunk) singleTrunk(m);
     return m;
@@ -13016,6 +13024,22 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // them unless you take them out, because Lab 999.2 has those servers take their time from the internet. The gateway
   // is not offered: it faces the firewall with its own uplink, not with a lab address.
   function inetDefault(name) { return SERVICES.some(function (s) { return s.on === name && /^ntp-/.test(s.name); }); }
+  // The addresses of the ntp- services of the Hosts table in this build: the address moves with its network, and an
+  // address that was typed for the slot takes its place. A service whose host is left out is not listed.
+  function ntpServers(v, p4) {
+    var out = [];
+    SERVICES.filter(function (s) { return /^ntp-/.test(s.name); }).forEach(function (s) {
+      var e = vmRows().filter(function (r) { return r.base.name === s.on; })[0];
+      if (!e || !rowIncluded(e.base, e.row)) return;
+      addrSlots(e.base).forEach(function (sl) {
+        if (sl.def.split('/')[0] !== s.ipv4) return;
+        var a = ((v.addr.eff[e.base.name] || {})[sl.key] || mapDef(sl.def, p4, v.sub)).split('/')[0];
+        if (out.indexOf(a) < 0) out.push(a);
+      });
+    });
+    return out;
+  }
+
   function inetHosts(v, p4) {
     var out = [];
     vmRows().forEach(function (e) {
@@ -14975,12 +14999,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var ntpHosts = C.SERVICES.filter(function (s) { return /^ntp-/.test(s.name); }).map(function (s) { return s.on; }), ntpAddr = C.SERVICES.filter(function (s) { return /^ntp-/.test(s.name); })[0].ipv4;
     ok(ntpHosts.length > 1 && onNames(nc) === ntpHosts.join() && nc.machines.length === C.BASE.vms.length - 1 && nc.machines.every(function (h) { return h.base !== gwN; }) && nc.internet[0].addrs.indexOf(C.mapIp(ntpAddr, C.OLD_V4, v.sub)) >= 0 && nc.internet[0].addrs.indexOf(ntpAddr) >= 0 && C.bookNet(num(ntpAddr)) === 2 && nc.fw === C.NET_OS_DEFAULT && nc.range.cidr === v.range.cidr,
       'the hosts of the NTP servers have internet access unless it is taken away, and the gateway is not offered');
+    var ntpDef = C.buildManifest(v).ntp_servers || [];
     S.inet[ntpHosts[0]] = false; S.inet['admin-201'] = true; S.vms[ntpHosts[1]].include = false; var nc2 = C.netConfigs();
     ok(onNames(nc2) === 'admin-201' && nc2.machines.every(function (h) { return h.base !== ntpHosts[1]; }), 'a machine can be given internet access or lose it, and a machine that is left out is not offered');
     // The external firewall text: the way back to the lab, the supernet, the machines with internet access, and the drop.
     reset(); S.v6 = 'fd12:3456:789a::'; C.setSupernet('10.77.0.0/17'); S.inet[ntpHosts[1]] = false; v = C.validateAll(); nm = C.netModel(v);
     // The first address of the first service machine, and the address of its NTP server, in this build.
-    var hRad = str(at77[2] + 10), hNtp = C.mapIp(ntpAddr, '10.77', v.sub);
+    var hRad = str(at77[2] + 10), hNtp = C.mapIp(ntpAddr, '10.77', v.sub), ntp77 = C.buildManifest(v).ntp_servers || [];
+    ok(ntpDef.length === ntpHosts.length && ntpDef.indexOf(ntpAddr) >= 0 && ntp77.length === ntpHosts.length && ntp77.indexOf(hNtp) >= 0 && ntp77.indexOf(ntpAddr) < 0,
+      'the manifest names the NTP servers of the lab at their addresses in the build, for the client machines');
     var fwc =function (o) { S.fwOs = o; return C.netConfigs(v).firewall; }, fw = function (o) { return fwc(o).text; }, ACL = nm.lab.toUpperCase() + '-EXTERNAL', N6 = P6 + '/112', L4 = '<FW_LAB_INTERFACE>', GWA = '<LAB_GATEWAY_ADDRESS>';
     var comesFirst = function (text, a, b) { return text.indexOf(a) > 0 && text.indexOf(a) < text.indexOf(b); }, ends = function (text, s) { return text.slice(-s.length) === s; }, nHost = C.netConfigs(v).internet[0].addrs.length;
     ok(nHost > 1 && osIds.every(function (o) { var f = fwc(o); return clean(f) && f.extra === null && f.file === nm.lab + '-firewall-' + o + '.txt' && f.text.indexOf(L4) > 0 && f.text.indexOf(GWA) > 0 && f.text.indexOf(N6) > 0 && f.text.indexOf('GW_TRUNK') < 0 && f.text.indexOf(C.OLD_V4 + '.') < 0 && f.notes[0].indexOf('outside the lab') > 0 && f.notes.join(' ').indexOf('10.77.0.0/17') > 0; }) &&
