@@ -69,6 +69,9 @@ SERVICES_SEGMENT = 2
 # out-of-band network and from Switch-Mgmt, and the administrator workstation is in Admin.
 MGMT_SEGMENTS = (0, 4)
 ADMIN_SEGMENT = 3
+# The segment of the static test hosts (static-1, static-2, attacker-201). Their NTP requests to the lab
+# servers need the rule that the firewall names for it (Lab 999.2 step 2).
+STATIC_SEGMENT = 7
 # The DHCP scope of a user segment: its first and its last host number (Chapter 999).
 DHCP_SCOPE = (3, 9)
 # Set from the environment in main(). A plain-text password for the admin user at the console and for sudo.
@@ -80,6 +83,7 @@ flush ruleset
 table inet lab201 {
   set svc4 { type ipv4_addr; flags interval; elements = { __SVC4__ } }
   set mgmt4 { type ipv4_addr; flags interval; elements = { __MGMT4__ } }
+  set static4 { type ipv4_addr; flags interval; elements = { __STATIC4__ } }
   set svc6 { type ipv6_addr; flags interval; elements = { __SVC6__ } }
   set mgmt6 { type ipv6_addr; flags interval; elements = { __MGMT6__ } }
   # TFTP data comes back from a new server port. The helper makes that flow related, so the first rule carries it.
@@ -92,6 +96,7 @@ table inet lab201 {
     ip6 saddr __ADMIN6__ accept
     ip saddr @mgmt4 ip daddr @svc4 tcp dport { 22, 389, 514, 636, 6514 } accept
     ip saddr @mgmt4 ip daddr @svc4 udp dport { 69, 123, 161, 162, 514, 1812, 1813, 2055, 4739, 6343 } accept
+    ip saddr @static4 ip daddr @svc4 udp dport 123 accept
     ip6 saddr @mgmt6 ip6 daddr @svc6 tcp dport { 22, 389, 514, 636, 6514 } accept
     ip6 saddr @mgmt6 ip6 daddr @svc6 udp dport { 69, 123, 161, 162, 514, 1812, 1813, 2055, 4739, 6343 } accept
     ip saddr @svc4 ip daddr @mgmt4 accept
@@ -356,7 +361,7 @@ def nft_rules(uplink=None, ifname=None):
     its own uplink address. That is a table of its own at the end of the file.
     """
     text = NFT_RULES
-    for mark, segs in (("SVC", [SERVICES_SEGMENT]), ("MGMT", MGMT_SEGMENTS), ("ADMIN", [ADMIN_SEGMENT])):
+    for mark, segs in (("SVC", [SERVICES_SEGMENT]), ("MGMT", MGMT_SEGMENTS), ("ADMIN", [ADMIN_SEGMENT]), ("STATIC", [STATIC_SEGMENT])):
         text = text.replace("__%s4__" % mark, ", ".join(str(segment_block(s)) for s in segs))
         text = text.replace("__%s6__" % mark, ", ".join(segment_v6(s) for s in segs))
     if uplink and ifname:
@@ -618,6 +623,8 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
         info += "unavailable_packages=%s\n" % " ".join(missing)
     if source_built:
         info += "source_built=%s" % " ".join("%s-%s" % (p, sb["tag"]) for p, sb in source_built) + chr(10)
+    service_files, service_run = lab999_2_settings(vm)
+    files += service_files
     files.append(("/etc/lab201-vm", info))
     if stig:
         files.append(("/root/LAB201-STIG-NOTES.txt", stig_notes(vm, flavor, missing)))
@@ -668,6 +675,7 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
         run.append("systemctl enable --now nftables")
     if vm.get("role") == "services":
         run += backup_home()
+    run += service_run
     if takes_lab_time(manifest, vm, fam):
         run.append("systemctl restart systemd-timesyncd || true")
     if guest_agent == "qemu":
@@ -687,6 +695,57 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
     if stig:
         L += ["power_state:", "  mode: reboot", "  message: Rebooting once after hardening", "  timeout: 600", "  condition: true"]
     return "\n".join(L) + "\n"
+
+
+def lab999_2_settings(vm):
+    """The Lab 999.2 settings of the service hosts that need no secret and no CA: the trap listener of
+    svc-201a (step 8) and the TFTP, SFTP and flow collectors of svc-201b (step 5).
+
+    Returns (files, run). The parts that need a secret or the CA stay manual: the createUser lines of
+    snmptrapd.conf, the Directory Server, the RADIUS secrets, the step-ca install, and the rsyslog TLS certificates.
+    """
+    files, run = [], []
+    if vm.get("name") == "svc-201a":
+        files += [
+            ("/etc/systemd/system/snmptrapd.socket.d/lab201.conf",
+             "[Socket]\nListenDatagram=\nListenDatagram=10.200.0.49:162\n"),
+            ("/etc/systemd/system/snmptrapd.service.d/lab201.conf",
+             "[Service]\nExecStart=\nExecStart=/usr/sbin/snmptrapd -Lsd -f\n"),
+            ("/etc/rsyslog.d/20-lab201-snmptrap.conf",
+             "if $programname == 'snmptrapd' then /var/log/lab201/snmp/snmptrap.log\n"),
+        ]
+        run += [
+            "mkdir -p /var/log/lab201/snmp",
+            "systemctl daemon-reload",
+            "systemctl restart rsyslog || true",
+            "systemctl restart snmptrapd.socket snmptrapd.service || true",
+        ]
+    if vm.get("name") == "svc-201b":
+        files += [
+            ("/etc/default/tftpd-hpa",
+             'TFTP_USERNAME="tftp"\nTFTP_DIRECTORY="/srv/tftp"\nTFTP_ADDRESS="10.200.0.51:69"\nTFTP_OPTIONS="--secure --create"\n'),
+            ("/etc/ssh/sshd_config.d/60-lab201-sftp.conf",
+             "Match User backup\n    ChrootDirectory /home/backup\n    ForceCommand internal-sftp\n"
+             "    PasswordAuthentication yes\n    AllowTcpForwarding no\n    X11Forwarding no\n"),
+            ("/etc/systemd/system/lab201-nfcapd.service",
+             "[Unit]\nDescription=Lab 201 NetFlow collector (nfcapd)\nAfter=network-online.target\n"
+             "[Service]\nExecStart=/bin/sh -c 'exec nfcapd -b 10.200.0.50 -p 2055 -w /var/lib/lab201/nfcapd'\n"
+             "Restart=on-failure\n[Install]\nWantedBy=multi-user.target\n"),
+            ("/etc/systemd/system/lab201-sflowtool.service",
+             "[Unit]\nDescription=Lab 201 sFlow collector (sflowtool)\nAfter=network-online.target\n"
+             "[Service]\nExecStart=/bin/sh -c 'exec sflowtool -4 -p 6343 -l >> /var/log/lab201/sflow.log'\n"
+             "Restart=on-failure\n[Install]\nWantedBy=multi-user.target\n"),
+        ]
+        run += [
+            "mkdir -p /srv/tftp /var/lib/lab201/nfcapd /var/log/lab201",
+            "systemctl disable --now nfdump || true",
+            "systemctl daemon-reload",
+            "sshd -t && systemctl reload ssh || true",
+            "systemctl restart tftpd-hpa || true",
+            "systemctl enable --now lab201-nfcapd.service || true",
+            "systemctl enable --now lab201-sflowtool.service || true",
+        ]
+    return files, run
 
 
 def backup_home():
