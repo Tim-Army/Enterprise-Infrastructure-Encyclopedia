@@ -354,6 +354,7 @@
         "snmp",
         "freeradius-utils",
         "openssh-client",
+        "tftp-hpa",
         "curl",
         "jq"
       ],
