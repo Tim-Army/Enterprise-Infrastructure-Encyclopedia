@@ -454,6 +454,10 @@ def network_config(manifest, vm_index, vm, tagging, flavor=None):
         elif nic.get("build"):
             body += ["      dhcp4: true", "      dhcp6: false", "      accept-ra: false",
                      "      dhcp4-overrides:", "        route-metric: 50"]
+        elif nic.get("mgmt"):
+            # The host-only side door (VMnet1, DHCP on). It takes an address from DHCP but never the default route.
+            body += ["      dhcp4: true", "      dhcp6: false", "      accept-ra: false",
+                     "      dhcp4-overrides:", "        use-routes: false"]
         elif nic.get("trunk"):
             body += ["      dhcp4: false", "      dhcp6: false", "      accept-ra: false", "      link-local: []"]
         else:

@@ -233,7 +233,7 @@ $lab = Get-Content -Raw -Path $Manifest | ConvertFrom-Json
 $uplinkVm = if ($lab.PSObject.Properties['uplink'] -and $lab.uplink.vm) { [string]$lab.uplink.vm } else { '' }
 $names = @{}; $i = 0
 foreach ($vm in $lab.vms) { $i++; $names[$vm.name] = $i }
-$vmnetOf = @{ 'lab201-t1' = $BridgeVmnet; 'lab201-t2' = $BridgeVmnet; 'lab201-oob' = $BridgeVmnet; 'lab201-mcast' = $McastVmnet; 'lab201-wan' = $WanVmnet }
+$vmnetOf = @{ 'lab201-t1' = $BridgeVmnet; 'lab201-t2' = $BridgeVmnet; 'lab201-oob' = $BridgeVmnet; 'lab201-mcast' = $McastVmnet; 'lab201-wan' = $WanVmnet; 'lab201-mgmt' = 'vmnet1' }
 # Workstation supports one bridged network. With T1 and T2 on it, the gateway would bridge the two NICs into a loop.
 if (@($lab.vms | ForEach-Object { $_.nics } | Where-Object { $_.net -eq 'lab201-t2' }).Count -gt 0) {
   throw "The manifest has a second trunk (lab201-t2), but Workstation supports one bridged network. Generate the manifest with the Lab Selector for Workstation, which merges T1 and T2 into one trunk."
