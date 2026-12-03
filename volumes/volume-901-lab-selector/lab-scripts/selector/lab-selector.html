@@ -11177,7 +11177,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* --------------------------------------------------------------- state */
   var state = {
     platform: 'vcenter', version: '8', params: {}, defaultFlavor: DEFAULT_FLAVOR, kind: '', sets: {},
-    v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F' }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
+    v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F' }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', masq: null, labDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
     labPw: DEFAULT_CONSOLE_PW, winPw: DEFAULT_CONSOLE_PW, hardPw: DEFAULT_CONSOLE_PW, keyPw: '', prompt: { console: false, key: false, windows: false, hardened: false }
   };
   // The passwords of a build. The lab password is the one every password field starts with, and a field follows it
@@ -11214,7 +11214,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function defaultKind() { var s = SETS.filter(function (x) { return x.selected; })[0] || SETS[0]; return s ? s.kind : (KINDS[0] || {}).id || ''; }
   function resetVms() {
     state.kind = defaultKind(); state.sets = defaultSets();
-    state.vms = {}; state.sw = { a: SW_DEFAULT.a, b: SW_DEFAULT.b }; state.consolePw = DEFAULT_CONSOLE_PW; state.ports = {}; state.startLab = '999.1'; state.fswVersion = FSW_DEFAULT; state.labsOff = {}; state.gwOs = NET_GW[0][0]; state.fwOs = NET_OS_DEFAULT; state.rangeOn = {}; state.rangeStart = ''; state.rangeNet = ''; state.netText = ''; state.netErr = ''; state.uplink = true; state.uplinkSet = false; state.uplinkAddr = ''; state.uplinkFw = ''; state.uplinkDns = ''; state.inet = {}; state.fwEdit = ''; state.fwVars = {}; state.gwVars = {}; state.labTag = DEFAULT_TAG;
+    state.vms = {}; state.sw = { a: SW_DEFAULT.a, b: SW_DEFAULT.b }; state.consolePw = DEFAULT_CONSOLE_PW; state.ports = {}; state.startLab = '999.1'; state.fswVersion = FSW_DEFAULT; state.labsOff = {}; state.gwOs = NET_GW[0][0]; state.fwOs = NET_OS_DEFAULT; state.rangeOn = {}; state.rangeStart = ''; state.rangeNet = ''; state.netText = ''; state.netErr = ''; state.uplink = true; state.masq = null; state.labDns = ''; state.uplinkSet = false; state.uplinkAddr = ''; state.uplinkFw = ''; state.uplinkDns = ''; state.inet = {}; state.fwEdit = ''; state.fwVars = {}; state.gwVars = {}; state.labTag = DEFAULT_TAG;
     state.labPw = DEFAULT_CONSOLE_PW; state.winPw = DEFAULT_CONSOLE_PW; state.hardPw = DEFAULT_CONSOLE_PW; state.keyPw = ''; state.prompt = { console: false, key: false, windows: false, hardened: false };
     BASE.vms.forEach(function (vm) {
       state.vms[vm.name] = { include: true, name: vm.name, vcpu: String(vm.vcpu), mem: String(vm.memory_mb / 1024), disk: String(vm.disk_gb), override: false, flavor: '', addr: {}, touched: {} };
@@ -11685,6 +11685,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (out.uplink.err.addr) out.errors.push('Uplink address: ' + out.uplink.err.addr + '. DHCP is used');
     if (out.uplink.err.fw) out.errors.push('Uplink, address of the external firewall: ' + out.uplink.err.fw + '. DHCP is used');
     if (out.uplink.err.dns) out.errors.push('Uplink, DNS server: ' + out.uplink.err.dns + '. DHCP is used');
+    if (out.uplink.err.labDns) out.errors.push('Uplink, DNS servers of the machines with internet access: ' + out.uplink.err.labDns);
+    if (out.uplink.on && !out.uplink.masq && state.platform === 'workstation') out.warnings.push('On VMware Workstation the uplink of ' + out.uplink.gw + ' ends at the NAT network of the build, which has no route back to the lab. Tick No external firewall in section 10, so that ' + out.uplink.gw + ' translates addresses itself, unless a firewall on that network has the route back to the lab.');
+    if (consoleNone()) out.warnings.push(consoleWarn());
     // The values that section 11 asks for. They take the place of the placeholders in the external firewall text.
     out.fw = fwVarCheck(out, p4v);
     FW_VARS.forEach(function (x) { if (out.fw.err[x[0]]) out.errors.push('External firewall, ' + x[1].toLowerCase() + ': ' + out.fw.err[x[0]]); });
@@ -11804,6 +11807,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
       m.uplink = { vm: v.uplink.gw, internet: [] };
       inetHosts(v, p4).forEach(function (h) { if (h.on) h.addrs.forEach(function (a) { m.uplink.internet.push(a); }); });
       if (v.uplink.addr) { m.uplink.address = v.uplink.cidr; m.uplink.gateway = v.uplink.fw; m.uplink.dns = v.uplink.dns; }
+      // No external firewall: make-seed.py then adds the table that translates addresses to the rules of the gateway.
+      if (v.uplink.masq) { m.uplink.masquerade = true; m.uplink.masquerade_note = 'No external firewall routes back to the lab, so ' + v.uplink.gw + ' translates the addresses of the machines with internet access to its own uplink address.'; }
+      // The DNS servers of the machines with internet access, on the adapter that holds their default route.
+      if (v.uplink.labDns.length) inetHosts(v, p4).forEach(function (h) {
+        var hv = m.vms.filter(function (x) { return x.name === h.name; })[0], nic = hv && h.on ? hv.nics.filter(function (n) { return !n.build && n.ipv4 && n.gateway4; })[0] : null;
+        if (nic) nic.dns = v.uplink.labDns.slice();
+      });
     } else delete m.uplink;
     m.ipv4_prefix = p4; m.ipv6_prefix = p6;
     m.default_flavor = state.defaultFlavor;
@@ -11914,8 +11924,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
       return head + cont + '\n' + parts.map(function (x, i) { return '  ' + x + (i < parts.length - 1 ? cont : ''); }).join('\n');
     }
     var conPw = String(state.consolePw || '');
-    if (conPw && state.platform !== 'wsl' && pr.console) asks.push('console');
-    else if (conPw && state.platform !== 'wsl') blocks.push(['Console password for the admin user. It works at the machine console and for sudo. SSH still takes\n# only your key. Leave this line out for key-only login. The hardened flavors use their own password instead.', setPw('LAB201_CONSOLE_PASSWORD', conPw)]);
+    if (state.platform !== 'wsl' && pr.console) asks.push('console');
+    else if (conPw && state.platform !== 'wsl') blocks.push(['Console password for the admin user. It works at the machine console and for sudo. SSH still takes\n# only your key. It is required for a login at the console: without this line, ' + m.admin_user + ' cannot log in\n# at the machine console at all, which is the only way in when SSH does not work. The hardened flavors use\n# their own password instead.', setPw('LAB201_CONSOLE_PASSWORD', conPw)]);
+    else if (state.platform !== 'wsl') blocks.push(['WARNING: no console password. Without one, ' + m.admin_user + ' cannot log in at the machine console at all,\n# which is the only way in when SSH does not work. To set one, remove the # of the next line and type a\n# lab-only password. The hardened flavors use their own password instead.', '# ' + setPw('LAB201_CONSOLE_PASSWORD', '<LAB_ONLY_PASSWORD>')]);
     // The SSH key: the script makes it when the file does not exist, with this passphrase, or none.
     if (pr.key) asks.push('key');
     else if (state.keyPw) blocks.push(['Passphrase of the SSH key, if the build makes the key because the file does not exist yet.', setPw('LAB201_SSH_KEY_PASSPHRASE', state.keyPw)]);
@@ -11956,7 +11967,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       return blocks;
     }
     blocks.push(['3. Wait until every machine has finished its first boot. This prints a line for each machine' + (state.platform === 'workstation' ? ', with the line that logs in to it' : '') + ',\n# and says which one did not finish. Leave ' + (ps ? '-Wait' : '--wait') + ' out to see the state now, without waiting.', act('Status', 'status', ps ? '-Wait' : '--wait')]);
-    blocks.push(['4. Remove the build ' + (ps ? 'adapters' : 'NICs') + '. The machines then reach only the lab networks.' + (m.uplink ? '\n# ' + m.uplink.vm + ' keeps its ' + (ps ? 'adapter' : 'NIC') + ', which is the uplink to the external firewall.' : ''), act('RemoveBuildNics', 'remove-build-nics')]);
+    blocks.push(['4. Remove the build ' + (ps ? 'adapters' : 'NICs') + '. The machines then reach only the lab networks.' + (m.uplink ? '\n# ' + m.uplink.vm + ' keeps its ' + (ps ? 'adapter' : 'NIC') + ', which is the uplink' + (m.uplink.masquerade ? '. It translates the addresses of the machines with internet access itself.' : ' to the external firewall.') : ''), act('RemoveBuildNics', 'remove-build-nics')]);
     blocks.push(['5. Take the baseline snapshot of every machine (Lab 999.6). It refuses while a machine still has its build ' + (ps ? 'adapter' : 'NIC') + ',\n# because a restore would bring that back with its path to the internet. Run step 4 first.', act('Snapshot', 'snapshot')]);
     blocks.push(['Between labs: return every machine to the baseline. Each requirement lab ends with "Return to baseline".\n# This discards what changed on the machines since the snapshot. Reload the baseline configuration\n# of the switches too (Lab 999.6).', act('Restore', 'restore')]);
     return blocks;
@@ -12073,7 +12084,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (fl.length) lines.push('Linux flavors: ' + fl.join('; ') + '. All others use ' + FLAVOR[DEFAULT_FLAVOR].name + '.');
     if (PLATFORMS[state.platform].singleTrunk) lines.push('One trunk: T1 and T2 are one network on ' + (state.platform === 'workstation' ? 'Workstation, which supports one bridged network' : 'VxRail') + '. The gateway has one trunk NIC, and the peers\' T2 links (VLANs 2003 and 2004) use it too.');
     // The uplink is ticked in a new build, so the list of your own changes names it only with an address you set.
-    if (v.uplink.on && !(yours && !v.uplink.addr)) lines.push('Uplink: ' + v.uplink.gw + ' keeps its uplink to the external firewall, ' + (v.uplink.addr ? 'with the address ' + v.uplink.cidr + ' and the firewall at ' + v.uplink.fw : 'with an address from DHCP') + '. Step 4 leaves its adapter in place.');
+    if (v.uplink.on && !(yours && !v.uplink.addr && typeof state.masq !== 'boolean')) lines.push('Uplink: ' + v.uplink.gw + ' keeps its uplink' + (v.uplink.masq ? ', ' : ' to the external firewall, ') + (v.uplink.addr ? 'with the address ' + v.uplink.cidr + ' and the firewall at ' + v.uplink.fw : 'with an address from DHCP') + '. Step 4 leaves its adapter in place.' +
+      (v.uplink.masq ? ' No external firewall: ' + v.uplink.gw + ' translates the addresses of the machines with internet access itself, so the rules file in the folder external-firewall is not needed.' : ''));
+    if (v.uplink.on && v.uplink.labDns.length && !(yours && !String(state.labDns || '').trim())) lines.push('DNS: the machines with internet access ask ' + listAnd(v.uplink.labDns) + ', on the adapter that holds their default route.');
     return lines;
   }
   function changesText(m, v) {
@@ -12095,6 +12108,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     platformNotes().forEach(function (n) { L.push('- ' + n); });
     L.push('- Python 3.8 or later is installed' + (p.vmware && !p.vxrail ? ', and pycdlib is installed (pip install pycdlib).' : '.'));
     L.push('- You have an SSH key pair, and the public key path is in the command.');
+    if (state.platform !== 'wsl') L.push(consoleNone() ? '- WARNING: this build has no console password, so ' + m.admin_user + ' cannot log in at the machine console at all, which is the only way in when SSH does not work. Set LAB201_CONSOLE_PASSWORD before you run the script (RUN.txt has the line).'
+      : '- A console password is required for a login at the machine console, which is the only way in when SSH does not work. ' + (state.prompt.console ? 'The script asks for it.' : 'RUN.txt sets it in LAB201_CONSOLE_PASSWORD.') + ' Without one, ' + m.admin_user + ' cannot log in at the console at all.');
     if (switchesOn()) L.push('- The hardware switches are cabled to the lab networks, and their trunks allow the lab VLANs (Chapter 999, Lab 999.3).');
     if ((v.hosts || []).length) L.push('- No script builds these hosts: ' + v.hosts.map(function (h) { return h.name; }).join(', ') + '. For a virtual machine of a vendor, download its image with your own account before you start. LAB-VALUES.md lists the address of each host and the walkthrough that builds it.');
     var imgs = imageFlavorsNeedingFile(m);
@@ -12128,8 +12143,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     else {
       L.push('- Wait until every machine has finished its first boot (RUN.txt, step 3). It prints a line for each machine. For one that failed, log in to it and run lab201-status, then cloud-init status --long.');
       L.push('- Remove the build adapters (step 4), then take the baseline snapshots (step 5). Step 5 refuses while a machine still has its build adapter, because a restore would bring it back.');
-      if (m.uplink) L.push('- ' + m.uplink.vm + ' keeps its adapter on the build network as the uplink to the external firewall. Put the rules of the external firewall (' + firewallFile(v).path + ') in place after step 4, and ' +
+      if (m.uplink && m.uplink.masquerade) L.push('- ' + m.uplink.vm + ' keeps its adapter on the build network as the uplink, and it translates the addresses of the machines with internet access itself. No external firewall is needed, so the rules file ' + firewallFile(v).path + ' is not needed. Leave it unused.');
+      else if (m.uplink) L.push('- ' + m.uplink.vm + ' keeps its adapter on the build network as the uplink to the external firewall. Put the rules of the external firewall (' + firewallFile(v).path + ') in place after step 4, and ' +
         (m.uplink.address ? 'give the firewall the route back to the lab through ' + m.uplink.address.split('/')[0] : 'reserve the DHCP address of ' + m.uplink.vm + ', because the route back to the lab points at it') + '.');
+      if (m.uplink && v.uplink.labDns.length) L.push('- The machines with internet access ask ' + listAnd(v.uplink.labDns) + ' for DNS. Check one of them after step 4: resolvectl status names the servers on the adapter of its default route.');
       L.push('- Between labs, return the machines to the baseline with the last command in RUN.txt.');
     }
     L.push(switchesOn() ? '- Build the services and the switch baselines: Chapter 999, Labs 999.1 to 999.6.' : '- Build the services: Chapter 999, Labs 999.1 and 999.2. This build has no lab that runs on the switches, so Labs 999.3 to 999.6 are not part of it.');
@@ -12155,6 +12172,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var fwf = firewallFile(v);
     L.push('');
     L.push('## External firewall');
+    if (m.uplink && m.uplink.masquerade) L.push('Not needed for this build: ' + m.uplink.vm + ' translates the addresses of the machines with internet access itself (No external firewall in section 10), so nothing outside the lab needs these rules or a route back to the lab. The file and the notes below are for a build with an external firewall.', '');
     L.push('The zip has the rules for an additional firewall outside the lab in ' + fwf.path + ' (' + fwf.os + '). They are the text of section 11 of the Lab Selector, as it stands there.' +
       (fwf.edited ? ' You edited that text on the page, so it does not follow the choices of this build, and these notes are for the text of the page.' : ''));
     fwf.notes.forEach(function (n) { L.push('- ' + n); });
@@ -12444,7 +12462,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     L.push('', '## Other lab networks', '', '| Segment | Name | IPv4 subnet | Subnet in the chapters |', '| --- | --- | --- | --- |');
     v.range.others.forEach(function (o) { L.push('| ' + o.id + ' | ' + o.name + (o.id === NET.vxlan && v.vlan.vx !== null ? ' (VLAN and VNI ' + v.vlan.vx + ')' : '') + ' | `' + o.cidr + '` | `' + bookCidr(o.id) + '` |'); });
     if (m.uplink) L.push('', '## Uplink to the external firewall', '', '- ' + m.uplink.vm + ' keeps its adapter on the build network as the uplink. Step 4 leaves it in place.', '- Uplink address: ' + (m.uplink.address ? '`' + m.uplink.address + '`, the external firewall is `' + m.uplink.gateway + '`, and the DNS server is `' + m.uplink.dns.join('`, `') + '`' : 'from DHCP') + '.',
-      '- Addresses whose traffic ' + m.uplink.vm + ' forwards to the uplink: ' + (m.uplink.internet.map(function (a) { return '`' + a + '`'; }).join(', ') || 'none') + '.');
+      '- Addresses whose traffic ' + m.uplink.vm + ' forwards to the uplink: ' + (m.uplink.internet.map(function (a) { return '`' + a + '`'; }).join(', ') || 'none') + '.',
+      m.uplink.masquerade ? '- No external firewall: ' + m.uplink.vm + ' translates the addresses of those machines to its own uplink address (the table `ip lab201nat` in `/etc/nftables.conf`). The rules file in `external-firewall/` is not needed.' : '- ' + m.uplink.vm + ' does not translate addresses. The external firewall needs the route back to the lab.',
+      '- DNS servers of the machines with internet access: ' + (v.uplink.labDns.map(function (a) { return '`' + a + '`'; }).join(', ') || 'none') + '.');
     // The text for a network device as the gateway, and the ports that section 10 asks for.
     var gwf = gatewayFile(v);
     if (gwf) {
@@ -12453,7 +12473,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
     // The external firewall text and the values that section 11 asks for. A placeholder that is left is named here.
     var fwf = firewallFile(v), fwos = netOs(state.fwOs);
-    L.push('', '## External firewall', '', '- OS type: ' + fwf.os + '. The rules are in `' + fwf.path + '`' + (fwf.edited ? ', as they were edited on the page, so that text may not hold the values below' : '') + '.', '', '| Placeholder in the text | Meaning | Value |', '| --- | --- | --- |');
+    L.push('', '## External firewall', '', (m.uplink && m.uplink.masquerade ? '- Not needed for this build, because ' + m.uplink.vm + ' translates addresses itself.\n' : '') + '- OS type: ' + fwf.os + '. The rules are in `' + fwf.path + '`' + (fwf.edited ? ', as they were edited on the page, so that text may not hold the values below' : '') + '.', '', '| Placeholder in the text | Meaning | Value |', '| --- | --- | --- |');
     fwf.vars.used.forEach(function (k) { L.push('| `<' + k + '>` | ' + fwVarText(k, fwos).meaning + ' | ' + (fwf.vars.val[k] ? '`' + fwf.vars.val[k] + '`' + (fwf.vars.from[k] === 'uplink' ? ', the uplink address' : '') : 'not chosen; replace it in the text') + ' |'); });
     L.push('', '## Machines', '', '| Machine | Role | Flavor | Lab addresses |', '| --- | --- | --- | --- |');
     m.vms.forEach(function (vm) { L.push('| `' + vm.name + '` | ' + vm.role + ' | ' + FLAVOR[vm.flavor || m.default_flavor].name + ' | ' + (allAddrs(vm).map(function (a) { return '`' + a + '`'; }).join(', ') || 'none') + ' |'); });
@@ -12539,7 +12559,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       '- Do not change a switch or a machine without the user\'s go-ahead for that step. Show the commands first.',
       '- Run every build script with its preview first (`-WhatIf` or `--dry-run`). The scripts have had limited testing on real hosts.',
       '- Never ask the user to paste a password, a license key, or a private key into the chat. Keys go in the license file or in environment variables on the user\'s computer.',
-      '- Keep the lab isolated. Do not route the lab network range `' + v.range.cidr + '` into another network.' + (m.uplink ? ' Its one way out is the uplink of ' + m.uplink.vm + ' to the external firewall.' : ''),
+      '- Keep the lab isolated. Do not route the lab network range `' + v.range.cidr + '` into another network.' + (m.uplink ? ' Its one way out is the uplink of ' + m.uplink.vm + (m.uplink.masquerade ? ', which translates the addresses of the machines with internet access itself. This build needs no external firewall, so the file in `external-firewall/` stays unused.' : ' to the external firewall.') : ''),
       '- If a step fails, stop and work out why with the user. Do not skip ahead.');
     if (sw) L.push('- `LAB-VALUES.md` lists the lab features that Fortinet\'s feature matrix marks as not supported on these switch models in FortiSwitchOS ' + v.fsw.version + '. Before a lab step that uses one of them, tell the user. Record the step as blocked with that reason. It is a limit of the model, not a failed test.');
     if (sw && v.fsw.version !== FSW_BOOK) L.push('- The lab chapters take their commands from the FortiSwitchOS ' + FSW_BOOK + ' CLI Reference, and these switches run ' + v.fsw.version + '. If a switch refuses a command, do not guess another one. Ask the user to look it up in the CLI Reference for ' + v.fsw.version + ', and record the step as blocked until the command is confirmed.');
@@ -12906,6 +12926,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // reaches the external firewall. With it, the gateway keeps the adapter, takes its default route there, and forwards
   // the traffic of the machines with internet access to the external firewall. The address comes from DHCP unless it
   // is set. Only the Linux router of the scripts has this uplink: a device as the gateway brings its own.
+  // No external firewall: the gateway translates the addresses of the machines with internet access itself. A new
+  // build on Workstation has it, because the uplink ends there at the NAT network, which has no route back to the lab.
+  // A choices file from before the page had the choice has none, so it builds as it did. The machines with internet
+  // access then need a DNS server of their own, because no DHCP answer names one once their build adapters are gone.
+  var MASQ_DNS = ['1.1.1.1', '9.9.9.9'];
+  function masqOn() { return typeof state.masq === 'boolean' ? state.masq : state.platform === 'workstation'; }
+  // What the page says about a build with no console password.
+  function consoleWarn() { return 'No console password: ' + BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console. Type one in section 4, or tick Prompt there.'; }
+  function consoleNone() { return state.platform !== 'wsl' && !(state.prompt || {}).console && String(state.consolePw || '') === ''; }
   function uplinkCheck(v) {
     var gwB = BASE.vms.filter(function (x) { return x.role === 'gateway'; })[0], built = !!gwB && rowIncluded(gwB, state.vms[gwB.name]), device = netPick(NET_GW, state.gwOs) !== NET_GW[0][0];
     var on = !!state.uplink && built && !device, set = on && !!state.uplinkSet, err = {}, addr = '', cidr = '', fw = '', dns = [], gw = gwB ? v.names[gwB.name] || gwB.name : '';
@@ -12921,7 +12950,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
       if (names.some(function (x) { return isNaN(ip4num(x)); })) err.dns = 'Use the IPv4 address of a DNS server, or leave the field empty to ask the external firewall';
       if (!err.addr && !err.fw && !err.dns) { addr = q[1]; cidr = q[1] + '/' + len; fw = ip4str(g); dns = names.length ? names.map(function (x) { return ip4str(ip4num(x)); }) : [fw]; }
     }
-    return { on: on, set: set, show: built && !device, gw: gw, addr: addr, cidr: cidr, fw: fw, dns: dns, err: err };
+    var masq = on && masqOn(), typedLab = String(state.labDns || '').trim(), labNames = typedLab ? typedLab.split(/[\s,]+/) : [], labDns = masq ? MASQ_DNS.slice() : [];
+    if (on && labNames.some(function (x) { return isNaN(ip4num(x)); })) err.labDns = 'Use the IPv4 address of a DNS server, or leave the field empty';
+    else if (on && labNames.length) labDns = labNames.map(function (x) { return ip4str(ip4num(x)); });
+    return { on: on, set: set, show: built && !device, gw: gw, addr: addr, cidr: cidr, fw: fw, dns: dns, masq: masq, labDns: labDns, err: err };
   }
 
   // The machines that can reach the internet through the external firewall. The hosts of the NTP servers are among
@@ -13330,7 +13362,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: state.subnetOn, subnets: state.subnets, vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: state.sw, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: state.subnetOn, subnets: state.subnets, vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: state.sw, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
   // Put a saved choices file back into the page state. Returns notes about values it could not use.
   function applyChoices(s) {
@@ -13414,6 +13446,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // The supernet comes back as it was typed. Reading the text again also says again why one cannot be used.
     if (typeof s.supernetText === 'string' && s.supernetText) setSupernet(s.supernetText);
     state.uplink = s.uplink !== false; state.uplinkSet = s.uplinkSet === true; state.uplinkAddr = typeof s.uplinkAddress === 'string' ? s.uplinkAddress : ''; state.uplinkFw = typeof s.uplinkFirewall === 'string' ? s.uplinkFirewall : ''; state.uplinkDns = typeof s.uplinkDns === 'string' ? s.uplinkDns : '';
+    // A file from before the page had the choice has no masquerade and no DNS servers, so it builds as it did.
+    state.masq = s.masquerade === true; state.labDns = typeof s.internetDns === 'string' && s.internetDns.length <= 200 ? s.internetDns : '';
     state.inet = {}; BASE.vms.forEach(function (b) { if (s.internet && typeof s.internet[b.name] === 'boolean') state.inet[b.name] = s.internet[b.name]; });
     state.fwEdit = typeof s.firewallText === 'string' && s.firewallText.length <= 100000 ? s.firewallText : '';
     // The values of the firewall text. A file from before the page asked for them has none.
@@ -13479,7 +13513,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   }
 
   window.LabSelectorCore = {
-    setLabPw: setLabPw, passwordsTyped: passwordsTyped, winUser: winUser, homePath: homePath, scriptPath: scriptPath, keyPath: keyPath, bypassLine: bypassLine,
+    setLabPw: setLabPw, passwordsTyped: passwordsTyped, masqOn: masqOn, MASQ_DNS: MASQ_DNS, consoleWarn: consoleWarn, consoleNone: consoleNone, winUser: winUser, homePath: homePath, scriptPath: scriptPath, keyPath: keyPath, bypassLine: bypassLine,
     BASE: BASE, FL: FL, retag: retag, labTag: labTag, DEFAULT_TAG: DEFAULT_TAG, TAG_RE: TAG_RE, FLAVOR: FLAVOR, FLAVORS: FLAVORS, PLATFORMS: PLATFORMS, SEGMENTS: SEGMENTS, state: state, OLD_V4: OLD_V4, OLD_V6: OLD_V6, DEFAULT_FLAVOR: DEFAULT_FLAVOR,
     choicesText: choicesText, applyChoices: applyChoices, adaptWalkthrough: adaptWalkthrough, labValuesText: tagged(labValuesText), claudeText: tagged(claudeText), startText: tagged(startText), claudeHelpText: tagged(claudeHelpText),
     fswFor: fswFor, fswCompare: fswCompare, FSW_BOOK: FSW_BOOK, FSW_DEFAULT: FSW_DEFAULT, get PLAN_LABS() { return planLabs(); }, PLAN_CHAPTERS: PLAN_CHAPTERS, BASE_MACHINES: BASE_MACHINES, labPlanned: labPlanned, planCheck: planCheck, applyPlan: applyPlan,
@@ -13533,12 +13567,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<div class="card" id="imagecard" hidden><h2><span class="n">8</span> Images you supply</h2><p class="hint" id="imagehint"></p><div class="field" id="images"></div></div>';
     h += '<div class="card"><h2><span class="n">9</span> Licensing</h2><p class="hint">Products your choices need a license for. <b>Do not type a license key here.</b> The scripts that can apply keys read them from a JSON file on your computer, and this page writes a template for it. Here you record only where you keep each key.</p><div class="field" style="margin-bottom:10px"><label for="licfile">License file the script reads</label><div><input type="text" id="licfile" class="wide"></div></div><div class="tscroll"><table id="lics"></table></div></div>';
     var optsOf = function (list) { return list.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join(''); };
-    h += '<div class="card"><h2><span class="n">10</span> Gateway configuration</h2><p class="hint">The gateway holds the first host address of every shared segment and lets the lab segments reach each other. The scripts build the Linux router gw-201 for that. It is also the lab\'s own firewall, and it needs no text from this section. Tick <b>Uplink</b> to keep its way to the external firewall of section 11. Pick another OS type only if a network device takes the place of gw-201. The build then leaves gw-201 out, and the page writes a starting configuration for the device, on one 802.1Q trunk port and the out-of-band port. Type those two ports under the OS type, and the text names them. The zip holds that text in the folder gateway-device. That text lets every lab segment reach every other one, which is wider than the policy of Lab 999.1 that gw-201 applies, and it adds no route and no address translation to anything outside the lab. The Diagram tab shows your choice.</p>';
+    h += '<div class="card"><h2><span class="n">10</span> Gateway configuration</h2><p class="hint">The gateway holds the first host address of every shared segment and lets the lab segments reach each other. The scripts build the Linux router gw-201 for that. It is also the lab\'s own firewall, and it needs no text from this section. Tick <b>Uplink</b> to keep its way to the external firewall of section 11. Tick <b>No external firewall</b> when nothing outside the lab routes back to it, as on the NAT network of VMware Workstation: gw-201 then translates the addresses of the machines with internet access itself, and section 11 is not needed. Pick another OS type only if a network device takes the place of gw-201. The build then leaves gw-201 out, and the page writes a starting configuration for the device, on one 802.1Q trunk port and the out-of-band port. Type those two ports under the OS type, and the text names them. The zip holds that text in the folder gateway-device. That text lets every lab segment reach every other one, which is wider than the policy of Lab 999.1 that gw-201 applies, and it adds no route and no address translation to anything outside the lab. The Diagram tab shows your choice.</p>';
     h += '<div class="field"><label for="gwos">OS type</label><div><select id="gwos">' + optsOf(C.NET_GW) + '</select></div>';
     h += '<label for="gwuplink" id="gwuplabel">Uplink</label><div id="gwupbox"><label class="subset" style="margin-left:0;white-space:normal"><input type="checkbox" id="gwuplink"> Keep the uplink of <span id="gwupname"></span> to the external firewall</label></div>';
-    h += '<label for="upaddr" id="upaddrlabel">Uplink address</label><div id="upaddrbox"><span class="sub rangeval" id="upauto"></span><span id="upstatic"><span class="small" id="upgwname"></span> <input type="text" id="upaddr" class="addr subin" autocomplete="off" placeholder="192.168.50.2/24" aria-label="Uplink address of the gateway"> <span class="small">external firewall</span> <input type="text" id="upfw" class="addr subin" autocomplete="off" placeholder="192.168.50.1" aria-label="Address of the external firewall"> <span class="small">DNS</span> <input type="text" id="updns" class="addr subin" autocomplete="off" placeholder="the external firewall" aria-label="DNS server for the gateway"></span><label class="subset small"><input type="checkbox" id="upset"> Override</label><span class="msg bad" id="upmsg"></span></div></div>';
+    h += '<label for="upaddr" id="upaddrlabel">Uplink address</label><div id="upaddrbox"><span class="sub rangeval" id="upauto"></span><span id="upstatic"><span class="small" id="upgwname"></span> <input type="text" id="upaddr" class="addr subin" autocomplete="off" placeholder="192.168.50.2/24" aria-label="Uplink address of the gateway"> <span class="small">external firewall</span> <input type="text" id="upfw" class="addr subin" autocomplete="off" placeholder="192.168.50.1" aria-label="Address of the external firewall"> <span class="small">DNS</span> <input type="text" id="updns" class="addr subin" autocomplete="off" placeholder="the external firewall" aria-label="DNS server for the gateway"></span><label class="subset small"><input type="checkbox" id="upset"> Override</label><span class="msg bad" id="upmsg"></span></div>';
+    h += '<label for="upmasq" id="upmasqlabel">No external firewall</label><div id="upmasqbox"><label class="subset" style="margin-left:0;white-space:normal"><input type="checkbox" id="upmasq"> <span id="upmasqname"></span> translates addresses itself (masquerade)</label></div>';
+    h += '<label for="labdns" id="labdnslabel">DNS servers</label><div id="labdnsbox"><input type="text" id="labdns" class="addr subin" style="width:200px;max-width:100%" autocomplete="off" aria-label="DNS servers of the machines with internet access"><span class="small" style="display:block" id="labdnsnote"></span><span class="msg bad" id="labdnsmsg"></span></div></div>';
     h += '<div class="note info" id="gwupnote"></div><div id="gwvarbox"><p class="hint" style="margin-top:12px">Ports of your device: the text writes its two ports as placeholders such as <code>&lt;GW_TRUNK_PORT&gt;</code>. Type the ports and the text shows them, here and in the zip. An empty field keeps the placeholder.</p><div class="field" id="gwvars"></div></div><pre id="gwcfg" class="cfg"></pre><div id="gwextra"></div><div class="actions" id="gwacts"><button class="btn" id="gwcopy">Copy</button><button class="btn" id="gwdl">Download</button><span class="small" id="gwmsg"></span></div><div class="note info" id="gwnotes"></div></div>';
-    h += '<div class="card"><h2><span class="n">11</span> External firewall configuration <span class="badge">additional firewall</span></h2><p class="hint">An additional firewall, outside the lab, between the lab and the internet. <span id="fwnotgw"></span> This one gives internet access to the machines that need it, and blocks every other lab machine from any network except the lab\'s own supernet (section 6). Pick the OS type of the firewall and the machines that need internet access, and type the values of your firewall. You can edit the text, for example to add a rule that your firewall needs. The zip holds the text as it stands here, in the folder external-firewall.</p>';
+    h += '<div class="card"><h2><span class="n">11</span> External firewall configuration <span class="badge">additional firewall</span></h2><p class="hint">An additional firewall, outside the lab, between the lab and the internet. <span id="fwnotgw"></span> This one gives internet access to the machines that need it, and blocks every other lab machine from any network except the lab\'s own supernet (section 6). Pick the OS type of the firewall and the machines that need internet access, and type the values of your firewall. You can edit the text, for example to add a rule that your firewall needs. The zip holds the text as it stands here, in the folder external-firewall.</p><div class="note warn" id="fwmasq" hidden style="margin:0 0 10px"></div>';
     h += '<div class="field"><label for="fwos">OS type</label><div><select id="fwos">' + optsOf(C.NET_FW) + '</select></div><label>Internet access</label><div id="fwinet" class="inet"></div></div><p class="hint" style="margin-top:12px">Values of your firewall: the text writes what the page cannot know as placeholders such as <code>&lt;FW_LAB_INTERFACE&gt;</code>. Type your values and the text shows them, here and in the zip. An empty field keeps the placeholder.</p><div class="field" id="fwvars"></div><textarea id="fwtext" class="cfgedit" spellcheck="false" wrap="off" aria-label="External firewall configuration"></textarea><div class="actions" id="fwacts"><button class="btn" id="fwcopy">Copy</button><button class="btn" id="fwdl">Download</button><button class="btn" id="fwreset" hidden>Use the page\'s text again</button><span class="small" id="fwmsg"></span></div><div class="note warn" id="fwedited" hidden></div><div class="note info" id="fwnotes"></div></div>';
     $('left').innerHTML = h;
     var r = '<div class="card"><div class="stats" id="stats"></div><div class="tabs" id="tabs"></div><div id="tabbody"></div><div id="issues"></div>';
@@ -13896,7 +13932,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('labtag').className = 'wide' + (!tagOk ? ' err' : S.labTag !== C.DEFAULT_TAG ? ' chg' : '');
     $('labtagnote').textContent = !tagOk ? 'Use 1 to 5 lowercase letters and digits. ' + C.DEFAULT_TAG + ' is used.' :
       'Every name of the build carries it: ' + ['lab201', 'gw-201', 'LAB201_CONSOLE_PASSWORD', 'baseline-201'].map(function (x) { return C.retag(x); }).join(', ') + ', and the script and zip names. ' + (S.labTag === C.DEFAULT_TAG ? 'The chapters use 201.' : 'The chapters use 201, and the walkthroughs in the zip use ' + S.labTag + '.');
-    $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Empty: key-only login, and no console login.';
+    $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. Required for a login at the console: without it ' + C.BASE.admin_user + ' cannot log in there at all, and the console is the only way in when SSH does not work. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Warning: no console password. ' + C.BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console' + (S.platform === 'workstation' ? ', and on VMware Workstation the console is the only way in when SSH does not work' : '') + '. Type one, or tick Prompt.';
+    $('conpwnote').className = 'small' + (C.consoleNone() ? ' msg bad' : '');
     ['a', 'b'].forEach(function (k) {
       var swi = document.querySelector('[data-sw="' + k + '"]'), swn = document.querySelector('[data-m=sw][data-k="' + k + '"]'), swe = v.sw.err[k];
       swi.className = 'wide' + (swe ? ' err' : v.sw.changed[k] ? ' chg' : '');
@@ -13989,7 +14026,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
     varFields($('gwvars'), 'gw', gv, S.gwVars, gv.used.join(' '), function (k) { return C.gwVarText(k); });
     // The uplink of the gateway, which only the Linux router of the scripts has.
     var up = n.uplink, show = function (ids, yes) { ids.forEach(function (id) { $(id).style.display = yes ? '' : 'none'; }); };
-    show(['gwuplabel', 'gwupbox', 'gwupnote'], up.show); show(['upaddrlabel', 'upaddrbox'], up.on); show(['upauto'], !up.set); show(['upstatic'], up.set);
+    show(['gwuplabel', 'gwupbox', 'gwupnote'], up.show); show(['upaddrlabel', 'upaddrbox'], up.on); show(['upauto'], !up.set); show(['upstatic'], up.set); show(['upmasqlabel', 'upmasqbox', 'labdnslabel', 'labdnsbox'], up.on);
+    $('upmasq').checked = !!up.masq; $('upmasqname').textContent = up.gw;
+    var ld = $('labdns'); if (document.activeElement !== ld && ld.value !== S.labDns) ld.value = S.labDns;
+    ld.className = 'addr subin' + (up.err.labDns ? ' err' : S.labDns.trim() ? ' chg' : ''); ld.placeholder = up.masq ? C.MASQ_DNS.join(', ') : 'none'; ld.setAttribute('data-ph', ld.placeholder);
+    $('labdnsmsg').textContent = up.err.labDns ? up.err.labDns + '.' : '';
+    $('labdnsnote').textContent = up.labDns.length ? 'The machines with internet access (section 11) ask ' + up.labDns.join(' and ') + ', on the adapter that holds their default route.' + (S.labDns.trim() ? '' : ' Type other servers to change that.')
+      : 'Empty: the machines with internet access have no DNS server once step 4 removes their build adapters. Type one that the external firewall lets them reach, with commas between several.';
+    $('fwmasq').hidden = !up.masq;
+    $('fwmasq').textContent = up.masq ? 'Not needed for this build. Section 10 has No external firewall ticked, so ' + up.gw + ' translates the addresses of the machines with internet access itself. The zip still holds this text, and you can leave it unused. The machines ticked under Internet access still count: ' + up.gw + ' forwards and translates only their traffic.' : '';
     $('gwuplink').checked = !!S.uplink; $('upset').checked = !!S.uplinkSet; $('gwupname').textContent = up.gw; $('upgwname').textContent = up.gw;
     $('upauto').textContent = 'DHCP, on the network of the build adapters';
     [['upaddr', S.uplinkAddr, up.err.addr], ['upfw', S.uplinkFw, up.err.fw], ['updns', S.uplinkDns, up.err.dns]].forEach(function (x) {
@@ -13998,10 +14043,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     });
     $('upmsg').textContent = [up.err.addr, up.err.fw, up.err.dns].filter(function (x) { return x; }).map(function (x) { return x + '. '; }).join('') + (up.err.addr || up.err.fw || up.err.dns ? 'DHCP is used.' : '');
     $('gwupnote').innerHTML = up.on ? '<b>With the uplink kept</b><ul>' + ['Step 4 removes the build adapters of the other machines and leaves the adapter of ' + up.gw + ' on the build network in place.',
-      up.gw + ' takes its default route there and forwards the traffic of the machines with internet access (section 11) to the external firewall. It forwards nothing else out of the lab, and it does not translate addresses.',
+      up.gw + ' takes its default route there and forwards the traffic of the machines with internet access (section 11) to ' + (up.masq ? 'the network of the build adapters' : 'the external firewall') + '. It forwards nothing else out of the lab, and it ' + (up.masq ? 'translates their addresses to its own uplink address, so nothing outside the lab needs a route back to it.' : 'does not translate addresses.'),
       up.gw + ' itself takes only answers, ping, ' + (up.addr ? 'and neighbor discovery' : 'neighbor discovery, and its DHCP answer') + ' from the uplink. Its SSH does not answer there, so log in to it from the lab side or at its console.',
-      up.addr ? 'The firewall text of section 11 uses the uplink address for the way back to the lab. With an address that is set, no DHCP answer names a DNS server, so ' + up.gw + ' asks ' + up.dns.join(' and ') + (S.uplinkDns.trim() ? '.' : ', the external firewall. Type another DNS server if the firewall does not answer DNS.') : 'The address comes from DHCP, so reserve it on the DHCP server. The firewall text of section 11 needs it for the way back to the lab.',
-      'Put the rules of section 11 on the firewall after step 4. During the build, every machine installs its packages over a build adapter, and those rules drop that traffic.'].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+      up.masq && !up.addr ? 'The address comes from DHCP. Nothing outside the lab needs it, because ' + up.gw + ' translates addresses.' : up.addr ? 'The firewall text of section 11 uses the uplink address for the way back to the lab. With an address that is set, no DHCP answer names a DNS server, so ' + up.gw + ' asks ' + up.dns.join(' and ') + (S.uplinkDns.trim() ? '.' : ', the external firewall. Type another DNS server if the firewall does not answer DNS.') : 'The address comes from DHCP, so reserve it on the DHCP server. The firewall text of section 11 needs it for the way back to the lab.',
+      up.masq ? 'No external firewall is needed, so section 11 and the file in the folder external-firewall can stay unused.' : 'Put the rules of section 11 on the firewall after step 4. During the build, every machine installs its packages over a build adapter, and those rules drop that traffic.'].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
       : 'Without the uplink, step 4 removes the adapter of ' + esc(up.gw) + ' on the build network with the other build adapters, and no lab traffic reaches the external firewall.';
     // The gateway in the text about the external firewall, which is an additional firewall.
     $('fwnotgw').textContent = n.device ? 'It is not the gateway device of section 10.' : n.model.gwBuilt ? 'It is not ' + n.model.gw + ', which stays the lab\'s own firewall and filters between the lab segments (Lab 999.1).' : '';
@@ -14185,6 +14230,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
       else if (t.id === 'upaddr') S.uplinkAddr = t.value;
       else if (t.id === 'upfw') S.uplinkFw = t.value;
       else if (t.id === 'updns') S.uplinkDns = t.value;
+      else if (t.id === 'upmasq') S.masq = t.checked;
+      else if (t.id === 'labdns') S.labDns = t.value;
       else if (t.id === 'fwtext') S.fwEdit = t.value === C.netConfigs().firewall.text ? '' : t.value;
       else if (t.hasAttribute('data-inet')) S.inet[t.getAttribute('data-inet')] = t.checked;
       else if (t.hasAttribute('data-fwvar')) S.fwVars[t.getAttribute('data-fwvar')] = t.value;
@@ -14453,11 +14500,18 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset('proxmox'); cmd = C.commandText(man());
     ok(cmd.indexOf("export LAB201_CONSOLE_PASSWORD='" + C.DEFAULT_CONSOLE_PW + "'") > 0 && cmd.indexOf('-Action Check') < 0, 'a console password is proposed for the admin user');
     S.consolePw = "it's"; var cmdQ = C.commandText(man()); S.consolePw = ''; 
-    ok(cmdQ.indexOf("export LAB201_CONSOLE_PASSWORD='it'\\''s'") > 0 && C.commandText(man()).indexOf('LAB201_CONSOLE_PASSWORD') < 0, 'the console password is quoted, and an empty one is left out');
+    ok(cmdQ.indexOf("export LAB201_CONSOLE_PASSWORD='it'\\''s'") > 0 && C.commandText(man()).indexOf("# export LAB201_CONSOLE_PASSWORD='<LAB_ONLY_PASSWORD>'") > 0 && C.commandText(man()).indexOf('\nexport LAB201_CONSOLE_PASSWORD') < 0, 'the console password is quoted, and an empty one leaves its line as a comment');
     reset('vcenter'); S.consolePw = 'x1'; S.prompt.key = true; var pwSaved = C.choicesText(); reset('vcenter'); var pwNotes = C.applyChoices(JSON.parse(pwSaved));
     ok(pwSaved.indexOf('"x1"') < 0 && S.consolePw === C.DEFAULT_CONSOLE_PW && S.prompt.key === true && pwNotes.some(function (n) { return n.indexOf('the file keeps no password') === 0; }), 'the choices file keeps the Prompt boxes and no password');
     reset('vcenter'); S.consolePw = ''; pwSaved = C.choicesText(); reset('vcenter'); C.applyChoices(JSON.parse(pwSaved));
     ok(S.consolePw === '', 'the choices file keeps an empty console password, because it is no secret');
+    v = C.validateAll(); m = C.buildManifest(v); var noPwRun = C.commandText(m), noPwList = C.checklistText(m, v), noPwAt = noPwList.indexOf('- WARNING: this build has no console password');
+    S.prompt.console = true; var askRun = C.commandText(m), askV = C.validateAll(); S.prompt.console = false; S.consolePw = C.DEFAULT_CONSOLE_PW; var pwV = C.validateAll(), pwRun = C.commandText(m), pwList = C.checklistText(m, pwV);
+    var pwWarned = function (vv) { return vv.warnings.some(function (w) { return w.indexOf('No console password') === 0; }); };
+    ok(pwWarned(v) && noPwRun.indexOf('# WARNING: no console password') >= 0 && noPwRun.indexOf("\n# $env:LAB201_CONSOLE_PASSWORD = '<LAB_ONLY_PASSWORD>'") > 0 && noPwAt > 0 && noPwAt < noPwList.indexOf('## Run it') &&
+      askRun.indexOf("$env:LAB201_PROMPT = 'console'") > 0 && !pwWarned(askV) && !pwWarned(pwV) && pwRun.indexOf('cannot log in\n# at the machine console at all') > 0 && pwRun.indexOf('WARNING: no console password') < 0 &&
+      pwList.indexOf('- A console password is required for a login at the machine console') > 0 && pwList.indexOf('WARNING: this build has no console password') < 0,
+      'a build with no console password is warned about on the page, in RUN.txt, and in the checklist, and Prompt asks for one also when the field is empty');
     // The passwords: one lab password, a field for each, and Prompt
     reset('proxmox'); S.vms['gw-201'].flavor = 'ubuntu-24.04-stig'; S.vms['dhcp-201'].flavor = 'win-2025'; C.setLabPw('Lab-Pw1'); S.hardPw = 'Hard-2'; cmd = C.commandText(man());
     ok(S.consolePw === 'Lab-Pw1' && S.winPw === 'Lab-Pw1' && cmd.indexOf("export LAB201_CONSOLE_PASSWORD='Lab-Pw1'") > 0 && cmd.indexOf("export LAB201_WINDOWS_ADMIN_PASSWORD='Lab-Pw1'") > 0 && cmd.indexOf("export LAB201_ADMIN_PASSWORD='Hard-2'") > 0 &&
@@ -14838,6 +14892,27 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'an uplink address inside the lab network range, a firewall in another network, or a network address is refused, and DHCP is used');
     reset(); S.uplink = true; S.gwOs = 'iosxe'; v = C.validateAll(); var upDev = v.uplink; reset('wsl'); S.uplink = true; var upWsl = C.validateAll();
     ok(!upDev.on && !upDev.show && C.buildManifest(v).uplink === undefined && !upWsl.uplink.on && !upWsl.uplink.show, 'only the Linux router of the scripts has the uplink: a device as the gateway, or a build with no gateway, has none');
+    // No external firewall: the gateway translates addresses itself, and the machines with internet access get DNS servers.
+    var dnsNics = function (mm) { var o = []; mm.vms.forEach(function (x) { x.nics.forEach(function (n) { if (n.dns) o.push(x.name + (n.gateway4 && !n.build ? ':route:' : ':other:') + n.dns.join('+')); }); }); return o.join(); };
+    reset(); S.uplink = true; v = C.validateAll(); m = C.buildManifest(v);
+    ok(S.masq === null && !C.masqOn() && !v.uplink.masq && m.uplink.masquerade === undefined && dnsNics(m) === '' && JSON.parse(C.choicesText()).masquerade === false && C.checklistText(m, v).indexOf('reserve the DHCP address') > 0,
+      'a new build outside Workstation has an external firewall: the manifest has no masquerade and no DNS server');
+    S.masq = true; v = C.validateAll(); m = C.buildManifest(v); var mqList = C.checklistText(m, v), mqLine = C.changeLines(m, v).filter(function (l) { return l.indexOf('Uplink:') === 0; })[0] || '';
+    ok(v.uplink.masq && m.uplink.masquerade === true && !!m.uplink.masquerade_note && dnsNics(m) === C.netConfigs(v).internet.map(function (h) { return h.name + ':route:1.1.1.1+9.9.9.9'; }).join() && dnsNics(m).indexOf('svc-201a:route:') === 0 &&
+      mqLine.indexOf('the rules file in the folder external-firewall is not needed') > 0 && C.changeLines(m, v, true).some(function (l) { return l.indexOf('Uplink:') === 0; }) && mqList.indexOf('No external firewall is needed') > 0 && mqList.indexOf('reserve the DHCP address') < 0 &&
+      C.commandText(m).indexOf('It translates the addresses of the machines with internet access itself.') > 0 && C.labValuesText(m, v).indexOf('- No external firewall: ') > 0,
+      'with No external firewall, the manifest has masquerade and the DNS servers of the machines with internet access, and the checklist and the changes say that the rules file is not needed');
+    S.labDns = '192.168.50.53, 9.9.9.9'; var mqDns = dnsNics(man()); S.labDns = 'ns1.example'; var mqBad = C.validateAll(); S.masq = false; S.labDns = '10.9.9.9'; var mqOffDns = dnsNics(man()), mqOffMan = man(); S.labDns = '';
+    ok(mqDns.indexOf('svc-201a:route:192.168.50.53+9.9.9.9') === 0 && !!mqBad.uplink.err.labDns && mqBad.errors.some(function (e) { return e.indexOf('Uplink, DNS servers of the machines with internet access:') === 0; }) &&
+      mqOffDns.indexOf('svc-201a:route:10.9.9.9') === 0 && mqOffMan.uplink.masquerade === undefined, 'DNS servers that are typed take the place of the two of the page, with or without an external firewall, and a name in place of an address is refused');
+    S.masq = true; S.labDns = '10.9.9.9'; var mqSaved = C.choicesText(); reset(); C.applyChoices(JSON.parse(mqSaved)); var mqBack = S.masq === true && S.labDns === '10.9.9.9';
+    var mqOld = JSON.parse(mqSaved); delete mqOld.masquerade; delete mqOld.internetDns; mqOld.platform = 'workstation'; mqOld.version = P.workstation.defVersion; C.applyChoices(mqOld); var mqOldV = C.validateAll(), mqOldM = C.buildManifest(mqOldV);
+    var mqWarned = function (vv) { return vv.warnings.some(function (w) { return w.indexOf('On VMware Workstation the uplink of ') === 0; }); };
+    var mqOldSame = S.platform === 'workstation' && S.masq === false && S.labDns === '' && !!mqOldM.uplink && mqOldM.uplink.masquerade === undefined && dnsNics(mqOldM) === '' && mqWarned(mqOldV);
+    reset('workstation'); S.uplink = true; v = C.validateAll(); m = C.buildManifest(v);
+    ok(mqBack && mqOldSame && C.masqOn() && m.uplink.masquerade === true && dnsNics(m).indexOf(':route:1.1.1.1+9.9.9.9') > 0 && !mqWarned(v) && !C.changeLines(m, v, true).some(function (l) { return l.indexOf('Uplink:') === 0 || l.indexOf('DNS:') === 0; }),
+      'the choices file keeps both choices, a file from before builds as it did and is warned about on Workstation, and a new Workstation build translates at the gateway');
+    reset();
     // The machines with internet access: the hosts of the NTP servers unless they are taken out, and never the gateway.
     reset(); v = C.validateAll();
     var nc = C.netConfigs(v), gwN = C.BASE.vms.filter(function (b) { return b.role === 'gateway'; })[0].name, onNames = function (x) { return x.internet.map(function (h) { return h.base; }).join(); };
@@ -15348,6 +15423,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
     type('#updns', '');
     type('#upfw', '192.168.60.1');
     ok(/err/.test($('upfw').className) && $('upmsg').textContent.indexOf('DHCP is used') > 0 && body().indexOf('"address": "192.168.50.2/24"') < 0 && fwText().indexOf('<LAB_GATEWAY_ADDRESS>') > 0, 'an uplink address that cannot be used is marked, and DHCP is used');
+    if ($('upmasq').checked) $('upmasq').click();
+    var masqOff = !C.masqOn() && body().indexOf('"masquerade": true') < 0 && $('fwmasq').hidden && $('upmasqbox').style.display === '' && $('labdnsbox').style.display === '';
+    $('upmasq').click();
+    ok(masqOff && S.masq === true && body().indexOf('"masquerade": true') > 0 && /"dns": \[\s*"1\.1\.1\.1",\s*"9\.9\.9\.9"\s*\]/.test(body()) && !$('fwmasq').hidden && $('fwmasq').textContent.indexOf('Not needed for this build') === 0 &&
+      $('gwupnote').textContent.indexOf('translates their addresses to its own uplink address') > 0 && $('labdns').placeholder === '1.1.1.1, 9.9.9.9', 'ticking No external firewall puts masquerade and two DNS servers into the manifest, and section 11 says that it is not needed');
+    type('#labdns', '192.168.50.53'); var dnsTyped = /"dns": \[\s*"192\.168\.50\.53"\s*\]/.test(body()) && /chg/.test($('labdns').className) && $('labdnsmsg').textContent === ''; type('#labdns', 'ns1.example');
+    ok(dnsTyped && /err/.test($('labdns').className) && $('labdnsmsg').textContent.indexOf('Use the IPv4 address') === 0 && $('issues').textContent.indexOf('Uplink, DNS servers of the machines with internet access') >= 0, 'a DNS server that is typed for the machines with internet access goes into the manifest, and a name is refused');
+    type('#labdns', ''); $('upmasq').click(); S.masq = null;
+    var conWas = S.consolePw; type('#conpw', ''); var conBad = /bad/.test($('conpwnote').className) && $('conpwnote').textContent.indexOf('Warning: no console password') === 0 && $('issues').textContent.indexOf('No console password') >= 0; type('#conpw', conWas);
+    ok(conBad && !/bad/.test($('conpwnote').className) && $('conpwnote').textContent.indexOf('Required for a login at the console') > 0 && $('issues').textContent.indexOf('No console password') < 0, 'an empty console password is marked with a warning, and a password that is typed takes the warning away');
     $('upset').click(); $('gwuplink').click();
     pick('#gwos', 'junos');
     ok(!S.uplink && $('gwupbox').style.display === 'none' && $('gwupnote').style.display === 'none', 'a device as the gateway has no uplink option, because it brings its own');

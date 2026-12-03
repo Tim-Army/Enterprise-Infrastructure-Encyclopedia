@@ -297,6 +297,8 @@ def uplink_of(manifest, vm):
     "internet" lists the lab addresses whose traffic the gateway forwards to the uplink. "address", "gateway",
     and "dns" are there when the address was set. Without them the uplink takes its address from DHCP, like a
     build NIC. The uplink is the build NIC of that machine, which the platform scripts then leave in place.
+    "masquerade" is true when no external firewall routes back to the lab: the gateway then translates the
+    addresses of the machines with internet access to its own uplink address.
     """
     up = manifest.get("uplink") or {}
     return up if up.get("vm") == vm["name"] else None
@@ -328,6 +330,10 @@ def check_uplink(manifest):
                 raise ValueError("the external firewall %s is not another address in %s" % (gateway, iface.network))
             for a in up.get("dns", []):
                 ipaddress.IPv4Address(a)
+        for x in manifest["vms"]:
+            for nic in x["nics"]:
+                for a in nic.get("dns", []):
+                    ipaddress.IPv4Address(a)
     except (KeyError, ValueError) as err:
         raise SystemExit("make-seed: the uplink in the manifest cannot be used: %s" % err)
 
@@ -339,6 +345,10 @@ def nft_rules(uplink=None, ifname=None):
     internet access, and lets nothing new in from it. Answers come back through the first rule. The gateway itself
     takes from the uplink only answers, ping, neighbor discovery, and the DHCP answer when its address comes from
     DHCP, so its own services, such as SSH, do not answer there.
+
+    With "masquerade" in the uplink, no external firewall routes back to the lab (the NAT network of VMware
+    Workstation, for example), so the gateway translates the addresses of the machines with internet access to
+    its own uplink address. That is a table of its own at the end of the file.
     """
     text = NFT_RULES
     for mark, segs in (("SVC", [SERVICES_SEGMENT]), ("MGMT", MGMT_SEGMENTS), ("ADMIN", [ADMIN_SEGMENT])):
@@ -362,6 +372,14 @@ def nft_rules(uplink=None, ifname=None):
                   '    iifname "%s" icmpv6 type { echo-request, nd-neighbor-solicit, nd-neighbor-advert } accept' % ifname,
                   '    iifname "%s" drop' % ifname, "  }"]
         text = text.replace("  chain forward {\n", "\n".join(guard) + "\n  chain forward {\n", 1)
+        if uplink.get("masquerade") and hosts:
+            text = text.rstrip("\n") + "\n" + "\n".join([
+                "# No external firewall routes back to the lab, so the gateway translates the machines with internet access itself.",
+                "table ip lab201nat {",
+                "  chain postrouting {",
+                "    type nat hook postrouting priority srcnat; policy accept;",
+                '    oifname "%s" ip saddr { %s } masquerade' % (ifname, ", ".join(hosts)),
+                "  }", "}"]) + "\n"
     return text
 
 
@@ -442,10 +460,10 @@ def network_config(manifest, vm_index, vm, tagging, flavor=None):
                 vname = "%sv%d" % (name, vlan)
                 vbody = ["    %s:" % vname, "      id: %d" % vlan, "      link: %s" % name,
                          "      dhcp6: false", "      accept-ra: false"]
-                vbody += address_block(nic, routes)
+                vbody += address_block(nic, routes) + dns_block(nic)
                 vlans.append(vbody)
             else:
-                body += address_block(nic, routes)
+                body += address_block(nic, routes) + dns_block(nic)
         eth.append(body)
     trunk = vm.get("bridge_trunks")
     if trunk:
@@ -494,6 +512,19 @@ def address_block(nic, routes=True):
                 "        - to: 0.0.0.0/0", "          via: %s" % q(gw), "          metric: 100",
                 "        - to: \"::/0\"", "          via: %s" % q(gateway_v6(gw)), "          metric: 100"]
     return out
+
+
+def dns_block(nic):
+    """The DNS servers of a lab NIC ("dns" in the manifest), or nothing.
+
+    They stand on the interface that holds the addresses, because systemd-resolved does not use the servers of
+    a link that has no address. A machine needs them when it reaches the internet through the gateway, since no
+    DHCP answer names a DNS server once its build NIC is removed.
+    """
+    dns = nic.get("dns")
+    if not dns or not nic.get("ipv4"):
+        return []
+    return ["      nameservers:", "        addresses: [%s]" % ", ".join(q(a) for a in dns)]
 
 
 def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, licenses=None):
@@ -1127,6 +1158,9 @@ def main():
             plain = "preview"
         pw = sha512_crypt(plain) if plain else None
     OPTIONS["console_password"] = ask("Console password of the admin user") if "console" in ask_for else (os.environ.get(a.console_password_env) or None)
+    if not OPTIONS["console_password"] and not a.wsl and not a.preview:
+        print("make-seed: warning: no console password (%s is not set), so %s cannot log in at the machine console. "
+              "SSH with the key is then the only way in." % (a.console_password_env, manifest["admin_user"]), file=sys.stderr)
     win_pw = os.environ.get(a.windows_password_env)
     if any(f.get("iso") and f.get("family") == "windows" for f in flavors_used):
         if "windows" in ask_for:
