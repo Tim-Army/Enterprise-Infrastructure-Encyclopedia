@@ -112,6 +112,15 @@ function Find-WorkstationDir {
 }
 
 if (-not $VmRoot) { $VmRoot = Get-DefaultVmRoot }
+# The default folder is a guess (the Workstation preference, or Documents\Virtual Machines). The machines may be in
+# another folder, as they were on the lab host, so the actions that work on existing machines check that they are there.
+function Assert-MachinesFound {
+  param([string] $Action)
+  $found = @($lab.vms | Where-Object { Test-Path (Join-Path $VmRoot "$($_.name)\$($_.name).vmx") })
+  if ($found.Count -eq 0) {
+    throw "No lab machine is in $VmRoot, so -Action $Action has nothing to work on. Pass -VmRoot with the folder that holds the machines."
+  }
+}
 if (-not $WorkstationDir) { $WorkstationDir = Find-WorkstationDir }
 
 if ($Action -eq 'Check') {
@@ -381,6 +390,7 @@ if ($Action -eq 'Status') {
 }
 
 if ($Action -eq 'Snapshot') {
+  Assert-MachinesFound 'Snapshot'
   # A snapshot keeps the machine's adapters. With the build adapter (adapter 0) still on, a restore would bring
   # it back, and with it the machine's path to the internet. So the build adapters have to go first.
   $withBuildNic = @()
@@ -397,7 +407,9 @@ if ($Action -eq 'Snapshot') {
     $vmx = Join-Path $VmRoot "$($vmDef.name)\$($vmDef.name).vmx"
     if (-not (Test-Path $vmx)) { continue }
     $have = @(& $vmrun -T ws listSnapshots $vmx 2>$null)
-    if ($have -contains $SnapshotName) { Write-Host "$($vmDef.name) has the snapshot $SnapshotName. Skipped."; continue }
+    # A machine that already has the snapshot is skipped. A stale snapshot of that name (taken before the lab was
+    # changed) is then never replaced, so say so and name the fix.
+    if ($have -contains $SnapshotName) { Write-Warning "$($vmDef.name) already has the snapshot $SnapshotName, so it is skipped. If that snapshot is out of date, delete it first: vmrun -T ws deleteSnapshot `"$vmx`" $SnapshotName"; continue }
     if (-not $PSCmdlet.ShouldProcess($vmDef.name, "Take the snapshot $SnapshotName")) { continue }
     Write-Host "Taking the snapshot $SnapshotName of $($vmDef.name)"
     & $vmrun -T ws snapshot $vmx $SnapshotName
@@ -440,12 +452,21 @@ if ($Action -eq 'Remove') {
 }
 
 if ($Action -eq 'RemoveBuildNics') {
+  Assert-MachinesFound 'RemoveBuildNics'
   foreach ($vmDef in $lab.vms) {
     if ($vmDef.name -eq $uplinkVm) { Write-Host "$($vmDef.name) keeps its first adapter: it is the uplink to the external firewall."; continue }
     $vmx = Join-Path $VmRoot "$($vmDef.name)\$($vmDef.name).vmx"
     if (-not (Test-Path $vmx)) { continue }
     if (-not $PSCmdlet.ShouldProcess($vmDef.name, 'Switch the build network adapter off')) { continue }
     & $vmrun -T ws stop $vmx soft 2>$null
+    # An open Workstation window holds the VMX file, and the edit then fails halfway. Check after the stop (a running
+    # machine holds its VMX too), and say what to close.
+    try {
+      $lock = [System.IO.File]::Open($vmx, 'Open', 'ReadWrite', 'None')
+      $lock.Close()
+    } catch {
+      throw "The VMX of $($vmDef.name) is open in a Workstation window ($vmx). Close that window, then run -Action RemoveBuildNics again. $($vmDef.name) was stopped, but its adapter was not changed."
+    }
     Edit-Vmx -Path $vmx -Drop { param($l) $l -match '^ethernet0\.' } -Add (Get-NicLines -Index 0 -Vmnet $WanVmnet -Mac '' -Present $false)
     & $vmrun -T ws start $vmx nogui
   }
