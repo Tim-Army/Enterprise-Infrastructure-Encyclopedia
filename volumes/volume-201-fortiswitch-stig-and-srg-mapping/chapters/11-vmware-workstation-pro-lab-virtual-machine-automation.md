@@ -4,7 +4,7 @@
 
 - Prepare the Virtual Network Editor with the three networks the lab needs, and say why the trunk and the out-of-band network share the one bridged network.
 - Explain why Workstation needs the guests to create their own VLAN interfaces, and what that changes in the seed files.
-- Run `Deploy-Lab201-Workstation.ps1` to import the cloud image, clone the twelve machines, write their `.vmx` settings, and start them.
+- Run `Deploy-Lab201-Workstation.ps1` to import the cloud image, clone the thirteen machines, write their `.vmx` settings, and start them.
 - Test whether a Windows network adapter passes 802.1Q tags, and decide what to do if it does not.
 - Remove the build adapters and take the `baseline-201` snapshots with `vmrun`.
 
@@ -12,7 +12,7 @@
 
 ### What Workstation changes
 
-The twelve machines, their addresses, and their cloud-init seeds are the same as in [Chapter 09](09-esxi-7-8-and-9-lab-virtual-machine-automation.md). Read the machine table and the seed description there. Workstation differs in three ways.
+The thirteen machines, their addresses, and their cloud-init seeds are the same as in [Chapter 09](09-esxi-7-8-and-9-lab-virtual-machine-automation.md). Read the machine table and the seed description there. Workstation differs in three ways.
 
 1. **No VLAN-aware switch.** An ESXi port group, a Proxmox VLAN-aware bridge, and a vSphere distributed port group all add and remove VLAN tags for a machine. A Workstation virtual network (a *vmnet*) is a plain Layer 2 switch with no VLAN setting. The **guests** therefore create the VLAN interfaces themselves. The script renders the seeds with `--tagging guest`, so `svc-201a`'s adapter on trunk T1 gets a netplan VLAN interface (`nic1v2`) for VLAN 2, and the adapter itself carries tagged frames.
 2. **Bridged networks reach the cable.** A vmnet bridged to a physical Windows adapter connects the machines to that adapter's cable. Workstation supports one bridged network, so the lab uses one: the trunk and the out-of-band network share it, and trunks T1 and T2 become a single trunk. The gateway then has one trunk adapter. Two trunk adapters on one bridged network would make the gateway bridge them into a loop.
@@ -40,7 +40,7 @@ The scripts are written for Workstation Pro 26H1 U1 (build 25688693, 3 September
 
 ## Design Considerations
 
-- **Size.** The twelve machines take 17 vCPUs and 21.5 GiB of memory, so a Windows host needs about 32 GiB of memory and 250 GB of free disk, preferably on an SSD. On a smaller host, start `gw-201`, `svc-201a`, `svc-201b`, `admin-201`, and the machines a lab needs, and leave the others off.
+- **Size.** The thirteen machines take 18 vCPUs and 23.5 GiB of memory, so a Windows host needs about 32 GiB of memory and 270 GB of free disk, preferably on an SSD. On a smaller host, start `gw-201`, `svc-201a`, `svc-201b`, `admin-201`, and the machines a lab needs, and leave the others off.
 - **Virtualization conflicts.** Workstation shares the CPU's virtualization support with Hyper-V, Windows Subsystem for Linux, and other Windows Hypervisor Platform users. It runs beside them, slower than on a host without them. If a machine will not start, check *Virtualization Based Security* and Hyper-V settings.
 - **One full clone each.** The script clones full machines, not linked clones, because a linked clone depends on the base machine and the lab is meant to be moved and deleted as a set.
 - **Static MAC addresses.** The `.vmx` files set `ethernetN.addressType = "static"` with the manifest's MAC addresses, which are in the range Workstation accepts for manual addresses (`00:50:56:00:00:00` to `00:50:56:3F:FF:FF`).

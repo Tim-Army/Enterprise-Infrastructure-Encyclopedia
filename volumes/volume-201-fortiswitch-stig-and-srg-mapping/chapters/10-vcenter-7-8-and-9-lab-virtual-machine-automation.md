@@ -184,7 +184,7 @@ Everything in Chapter 09's security section applies. In addition:
 2. Run `-Action Status -Wait` with `-VcenterServer` and `-VsphereVersion`. It ends when every machine reports that its first boot has finished.
 3. On `gw-201`, run `bridge link` and `ip -br addr show type vlan`.
 
-**Expected result.** Twelve machines in the `lab201` folder, each with the Chapter 999 addresses, and `gw-201` showing both trunks in `br-trunk`.
+**Expected result.** Thirteen machines in the `lab201` folder, each with the Chapter 999 addresses, and `gw-201` showing both trunks in `br-trunk`.
 
 ### Lab 10.3: Keep the lab on its host and take the baseline
 

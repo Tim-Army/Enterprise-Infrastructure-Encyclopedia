@@ -21,6 +21,7 @@
 | `svc-201b` | RADIUS, syslog, NTP, collectors, file server | 2 | 4096 | 40 | T1 VLAN 2 |
 | `ca-201` | Lab certificate authority | 1 | 1024 | 16 | T1 VLAN 2 |
 | `dhcp-201` | DHCP server | 1 | 1024 | 16 | T1 VLANs 2, 5, 6, 8 |
+| `ldap-201` | LDAP directory (389 Directory Server) | 1 | 2048 | 16 | T1 VLAN 2 |
 | `admin-201` | Administrator workstation | 2 | 4096 | 40 | T1 VLAN 3 |
 | `rtr-peer-1` | Routing peer, AS 65202 | 1 | 1024 | 16 | T1 VLAN 2001, T2 VLAN 2003, segment 12 |
 | `rtr-peer-2` | Routing peer, AS 65203 | 1 | 1024 | 16 | T1 VLAN 2002, T2 VLAN 2004 |
@@ -28,7 +29,7 @@
 | `static-1`, `static-2` | Statically addressed hosts | 1 each | 512 each | 10 each | T1 VLAN 7 |
 | `attacker-201` | Spoofing and flooding test host | 2 | 2048 | 20 | T1 VLAN 7 |
 
-Every machine also has a **build** network adapter on the `lab201-wan` network, first in its adapter list. It gets an address by DHCP so that cloud-init can install packages, and it is removed when the build is done. The twelve machines need 17 vCPUs, 21.5 GiB of memory, and up to 248 GB of thin-provisioned disk.
+Every machine also has a **build** network adapter on the `lab201-wan` network, first in its adapter list. It gets an address by DHCP so that cloud-init can install packages, and it is removed when the build is done. The thirteen machines need 18 vCPUs, 23.5 GiB of memory, and up to 264 GB of thin-provisioned disk.
 
 Four items in Chapter 999 are not built by the scripts. `fgt-201` needs a FortiGate-VM image that Fortinet supplies under license, `og-201` is the console server of [Chapter 08](08-opengear-im7216-console-server-and-optional-console-lab.md), `oob-admin-201` is a laptop, and `vx-host-a` and `vx-host-b` plug into switch ports. Chapter 999 lets `gw-201` be a Linux router, and so do the scripts.
 
@@ -262,7 +263,7 @@ After a deploy, give the machines about three minutes for cloud-init, then check
      -SshKeyFile ~\.ssh\id_ed25519.pub -Trunk1Nic vmnic1 -Trunk2Nic vmnic2 -OobNic vmnic3 -WanNic vmnic0 -WhatIf
    ```
 
-**Expected result.** The check ends with `Ready`, or names what to fix. The preview lists the switches, port groups, and twelve machines it would create, and creates nothing. It downloads nothing, and it names the image file that the build fetches.
+**Expected result.** The check ends with `Ready`, or names what to fix. The preview lists the switches, port groups, and thirteen machines it would create, and creates nothing. It downloads nothing, and it names the image file that the build fetches.
 
 ### Lab 9.2: Build the lab
 
@@ -307,7 +308,7 @@ Complete this sign-off once Labs 9.1 to 9.3 have been run end to end against a r
 
 This chapter built the twelve lab machines on a standalone ESXi host from one manifest and one seed tool. The script creates a virtual switch for each trunk, bridges the trunks inside `gw-201`, gives every machine a fixed MAC address and a cloud-init seed, and handles the differences between ESXi 7, 8, and 9 in the virtual hardware version. The free license makes the API read-only, so the script needs a license that allows writes.
 
-- [ ] Can name the twelve machines and the networks each one uses.
+- [ ] Can name the thirteen machines and the networks each one uses.
 - [ ] Can explain why `gw-201` bridges the two trunks and why that needs promiscuous mode.
 - [ ] Has run the script with `-WhatIf` and then for real on an ESXi 7, 8, or 9 host.
 - [ ] Has removed the build adapters and taken the `baseline-201` snapshots.

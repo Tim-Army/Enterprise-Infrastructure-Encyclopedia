@@ -48,7 +48,7 @@ else in the lab can be virtual.
 
 ### Topology
 
-![Shared lab network. Two FortiSwitches, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005). Each has an 802.1Q trunk to one hypervisor that hosts the gateway gw-201, the service hosts svc-201a and svc-201b, ca-201, dhcp-201, admin-201, the segment 7 hosts, an optional FortiGate fgt-201, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints connect directly to the switches, and a dashed out-of-band management network joins each switch's management port to gw-201.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-999-shared-lab-topology.svg)
+![Shared lab network. Two FortiSwitches, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005). Each has an 802.1Q trunk to one hypervisor that hosts the gateway gw-201, the service hosts svc-201a and svc-201b, ca-201, dhcp-201, ldap-201, admin-201, the segment 7 hosts, an optional FortiGate fgt-201, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints connect directly to the switches, and a dashed out-of-band management network joins each switch's management port to gw-201.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-999-shared-lab-topology.svg)
 
 Everything above the switches is virtual and runs on one hypervisor. Each
 switch needs one trunk to the hypervisor (T1 and T2 in the diagram), its
@@ -68,9 +68,9 @@ An IPv4 network takes the smallest block that holds its hosts. That is a /28,
 with 14 host addresses, unless the network needs another size. Four networks
 do:
 
-- **Lab-Services is a /27.** It holds 18 addresses: the gateway, the 12
-  service addresses of this volume, and the 5 hosts that Volumes CCII and CCIII
-  add. A /28 has room for 14.
+- **Lab-Services is a /27.** It holds 19 addresses: the gateway, the 12
+  service addresses and `ldap-201` of this volume, and the 5 hosts that
+  Volumes CCII and CCIII add. A /28 has room for 14.
 - **Peer1-Nets and Peer2-Nets are a /24 each.**
   [Lab 6.6](06-router-srg-requirement-labs.md) accepts no BGP prefix longer
   than a /24 and tests that with a /25, so a peer has to advertise a /24.
@@ -119,7 +119,7 @@ so they can use every address of their block.
 | all | all | Supernet | `10.200.0.0/22` | `fd00:db8:201::/112` | none | The whole lab, from its first IPv4 address `10.200.0.0` to its last, `10.200.3.255` |
 | 0 | none (physical) | OOB-Mgmt | `10.200.0.0/28` | `fd00:db8:201::/120` | `10.200.0.1` gw-201 | Switch management ports, gateway management port |
 | 1 | none (isolated LAN) | Console-OOB | `10.200.0.16/28` | `fd00:db8:201::100/120` | none | Optional: break-glass network for the console server's NET2 and `oob-admin-201` (Chapter 08) |
-| 2 | 2 | Lab-Services | `10.200.0.32/27` | `fd00:db8:201::200/120` | `10.200.0.33` gw-201 | RADIUS, syslog, NTP, SNMP, flow, files, CA, DHCP |
+| 2 | 2 | Lab-Services | `10.200.0.32/27` | `fd00:db8:201::200/120` | `10.200.0.33` gw-201 | RADIUS, syslog, NTP, SNMP, flow, files, CA, DHCP, LDAP |
 | 3 | 3 | Admin | `10.200.0.64/28` | `fd00:db8:201::300/120` | `10.200.0.65` gw-201 | Administrator workstation and jump host |
 | 4 | 4 | Switch-Mgmt | `10.200.0.80/28` | `fd00:db8:201::400/120` | `10.200.0.81` gw-201 | In-band management SVIs of the switches (P10) |
 | 5 | 5 | Users-8021X | `10.200.0.96/28` | `fd00:db8:201::500/120` | `10.200.0.97` gw-201 | 802.1X authenticated endpoints |
@@ -192,6 +192,7 @@ Selector's zip holds the values of its build, and so does `LAB-VALUES.md`.
 |  |  |  | 5 (scope: host numbers 3 to 9) | `10.200.0.98` | `fd00:db8:201::502` |
 |  |  |  | 6 (scope: host numbers 3 to 9) | `10.200.0.114` | `fd00:db8:201::602` |
 |  |  |  | 8 (scope: host numbers 3 to 9) | `10.200.0.146` | `fd00:db8:201::802` |
+| ldap-201 | LDAP directory (389 Directory Server) for remote authentication | P1 | 2 | `10.200.0.41` | `fd00:db8:201::209` |
 | admin-201 | Administrator workstation and jump host |  | 3 | `10.200.0.74` | `fd00:db8:201::30a` |
 | sw-648f-1 | FS-648F-FPOE under test | P8, P9, P10 | 0 (management port) | `10.200.0.11` | `fd00:db8:201::b` |
 |  |  |  | 4 (management SVI) | `10.200.0.91` | `fd00:db8:201::40b` |
@@ -255,7 +256,7 @@ one with a host or a baseline setting, so a lab chapter can say "P4" and mean
 
 | Prerequisite | Satisfied by |
 | --- | --- |
-| P1, P2: RADIUS or TACACS+ servers and a user group | `radius-201a`, `radius-201b`, and `tacacs-201` (optional), with the group `lab-radius` on each switch |
+| P1, P2: RADIUS or TACACS+ servers and a user group | `radius-201a`, `radius-201b`, and `tacacs-201` (optional), with the group `lab-radius` on each switch; `ldap-201` for LDAP as a second remote source |
 | P3: PKI and the DoD CA certificate | `ca-201`, a lab CA with SCEP. It stands in for the DoD CA, so a lab can prove the mechanism but not DoD trust |
 | P4: Central syslog with TLS over TCP | `syslog-201a`, `syslog-201b` |
 | P5: Authenticated NTP | `ntp-201a`, `ntp-201b` |
@@ -516,9 +517,9 @@ and allows only the traffic the baseline needs.
        udp dport 69 ct helper set "tftp-helper"
        ip saddr 10.200.0.64/28 accept
        ip6 saddr fd00:db8:201::300/120 accept
-       ip saddr @mgmt4 ip daddr @svc4 tcp dport { 22, 514, 6514 } accept
+       ip saddr @mgmt4 ip daddr @svc4 tcp dport { 22, 389, 514, 636, 6514 } accept
        ip saddr @mgmt4 ip daddr @svc4 udp dport { 69, 123, 161, 162, 514, 1812, 1813, 2055, 4739, 6343 } accept
-       ip6 saddr @mgmt6 ip6 daddr @svc6 tcp dport { 22, 514, 6514 } accept
+       ip6 saddr @mgmt6 ip6 daddr @svc6 tcp dport { 22, 389, 514, 636, 6514 } accept
        ip6 saddr @mgmt6 ip6 daddr @svc6 udp dport { 69, 123, 161, 162, 514, 1812, 1813, 2055, 4739, 6343 } accept
        ip saddr @svc4 ip daddr @mgmt4 accept
        ip6 saddr @svc6 ip6 daddr @mgmt6 accept
@@ -531,9 +532,9 @@ and allows only the traffic the baseline needs.
    sudo systemctl enable --now nftables
    ```
 
-   The ports are 22 (SFTP), 69 (TFTP), 123 (NTP), 161 and 162 (SNMP), 514 and
-   6514 (syslog), 1812 and 1813 (RADIUS), 2055 and 4739 (NetFlow and IPFIX),
-   and 6343 (sFlow). Adjust them if you change a service's port. The switches
+   The ports are 22 (SFTP), 69 (TFTP), 123 (NTP), 161 and 162 (SNMP), 389
+   and 636 (LDAP and LDAPS), 514 and 6514 (syslog), 1812 and 1813 (RADIUS),
+   2055 and 4739 (NetFlow and IPFIX), and 6343 (sFlow). Adjust them if you change a service's port. The switches
    reach the services through `gw-201`, so a failed test points at this policy
    first. The `tftp-helper` lines are needed: a TFTP server answers from a
    new port, so without the connection-tracking helper the data packets are
@@ -835,6 +836,59 @@ address in the host table.
    `snmptrapd.service`, and confirm the listener on `10.200.0.49:162` with
    `ss -lnu`. A local `snmptrap -v3 -e <ENGINE_ID> -u <USER> -l authPriv ...`
    with the engine ID of a `createUser` line writes one line to the log.
+8a. **LDAP directory (P1), on `ldap-201`.** The second remote source of
+   administrator accounts, beside RADIUS. Install `389-ds-base` and
+   `ldap-utils` (the build does), generate the Directory Manager password
+   into a root-only file, and create one instance with `dscreate from-file`:
+
+   ```text
+   [general]
+   config_version = 2
+   full_machine_name = ldap-201
+   [slapd]
+   instance_name = lab201
+   root_password = <SECRET>
+   port = 389
+   secure_port = 636
+   self_sign_cert = False
+   [backend-userroot]
+   suffix = dc=lab201,dc=lab
+   create_suffix_entry = True
+   ```
+
+   On `ca-201`, issue a server certificate with `step ca certificate` for
+   the subject alternative names `ldap-201`, `10.200.0.41`, and
+   `fd00:db8:201::209`, and copy it with the root certificate to
+   `ldap-201`. Import both and turn TLS on:
+
+   ```bash
+   sudo dsconf -D "cn=Directory Manager" -w <SECRET> ldap://localhost:389 security ca-certificate add --file ca.pem --name Lab201-CA
+   sudo dsctl lab201 tls import-server-key-cert server.pem server.key
+   sudo dsconf -D "cn=Directory Manager" -w <SECRET> ldap://localhost:389 security set --tls-protocol-min TLS1.2
+   sudo dsconf -D "cn=Directory Manager" -w <SECRET> ldap://localhost:389 security enable
+   sudo dsctl lab201 restart
+   ```
+
+   With `ldapadd`, add `ou=people`, `ou=groups`, and `ou=services` under the
+   suffix, a test user `uid=ldaptest,ou=people` (`inetOrgPerson`), a group
+   `cn=netadmins,ou=groups` (`groupOfNames`, with the test user as `member`),
+   and a read-only bind account `uid=switchbind,ou=services` for the
+   switches, each with its own `<SECRET>`. Give the bind account an ACI on
+   the suffix that allows `read,search,compare` on every attribute, let a
+   user write only its own `userPassword`, and refuse anonymous reads with
+   `dsconf ... config replace nsslapd-allow-anonymous-access=rootdse`, then
+   restart the instance. Test it from `ldap-201` itself, with the lab CA as
+   `LDAPTLS_CACERT`:
+
+   - `ldapsearch -x -H ldaps://10.200.0.41:636 -D uid=switchbind,ou=services,dc=lab201,dc=lab -w <SECRET> -b dc=lab201,dc=lab '(uid=ldaptest)' dn memberOf`
+     returns the test user with `cn=netadmins` as its group.
+   - `ldapwhoami -x -H ldaps://10.200.0.41:636 -D uid=ldaptest,ou=people,dc=lab201,dc=lab -w <SECRET>`
+     prints the user's DN.
+   - An anonymous `ldapsearch -x -H ldap://10.200.0.41:389 -b dc=lab201,dc=lab '(uid=ldaptest)'`
+     is refused with result 48 (`inappropriateAuthentication`).
+
+   The switch side, `config user ldap`, is in Lab 999.4 beside the RADIUS
+   servers. `ldap-201` has no internet access, like `ca-201`.
 9. **Snapshot every virtual machine.** The `baseline-201` snapshot that the
    build scripts take predates the service configuration of this lab, and
    Lab 999.6 retakes it only at the end of this chapter, so a return to the
@@ -850,7 +904,8 @@ address in the host table.
    Start the machines again afterwards.
 
 **Expected result.** Each service answers locally, and `ss -lntu` shows the
-listeners on the right addresses. Three checks prove the services across the
+listeners on the right addresses, with `10.200.0.41:389` and `10.200.0.41:636`
+on `ldap-201`. Three checks prove the services across the
 gateway before the switches join:
 
 - **TFTP from `admin-201`.** `tftp 10.200.0.51 -m binary -c put <FILE>`,
@@ -992,6 +1047,37 @@ proven.
        next
    end
    ```
+
+   An LDAP server as the second remote source (P1), with the bind account
+   and the lab CA of Lab 999.2 step 8a. Import the lab CA on the switch
+   first (`config system certificate ca`), then:
+
+   ```text
+   config user ldap
+       edit ldap-201
+           set server 10.200.0.41
+           set port 636
+           set secure ldaps
+           set ca-cert <LAB_CA>
+           set cnid uid
+           set dn ou=people,dc=lab201,dc=lab
+           set type regular
+           set username uid=switchbind,ou=services,dc=lab201,dc=lab
+           set password <SECRET>
+       next
+   end
+   config user group
+       edit lab-ldap
+           set member ldap-201
+       next
+   end
+   ```
+
+   The attribute names follow the FortiOS form of `config user ldap`, which
+   FortiSwitchOS shares. Confirm them against the FortiSwitchOS 7.6.7 CLI
+   Reference before you type them, in particular `cnid`, `secure`, and
+   `ca-cert`. The server was proven from `ldap-201` itself; no switch has
+   bound to it yet.
 
 2. Syslog to both log servers (P4):
 

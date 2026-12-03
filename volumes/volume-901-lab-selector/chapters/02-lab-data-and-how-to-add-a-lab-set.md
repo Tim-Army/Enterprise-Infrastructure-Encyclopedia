@@ -18,7 +18,7 @@ The Lab Selector, its data, and the build scripts are in the `lab-scripts` folde
 | --- | --- |
 | `selector/lab-selector.html` | The page. It carries a copy of the four data files below and of the lab data, so it works with no server |
 | `common/lab-catalog.json` | The catalog: the kinds of labs, the shared lab, and the lab sets with the lab chapters of each one |
-| `common/lab201-vms.json` | The manifest: the twelve machines of the shared lab, their sizes, networks, and IPv4 addresses, and the IPv4 block of every lab network (`segments`). The build scripts read it |
+| `common/lab201-vms.json` | The manifest: the thirteen machines of the shared lab, their sizes, networks, and IPv4 addresses, and the IPv4 block of every lab network (`segments`). The build scripts read it |
 | `common/flavors.json` | The Linux flavors, their package names, and the machine types each one can run |
 | `common/fortiswitch-features.json` | Which FortiSwitch model series support the features that the FortiSwitch labs use |
 | `common/make-seed.py`, `common/resolve-image.py` | The seed tool and the image resolver of the build scripts |
@@ -87,7 +87,7 @@ The portal links the page under **Interactive companions** and on the page of th
 
 - **One catalog entry, and the rest is read.** A lab set is a few lines in the catalog. Its labs, its requirements, its machines, and its hosts come from its chapters, so they cannot drift from the book.
 - **A lab set owns its hosts.** A host is added by one lab set. Another lab set that needs it says so in its own **Address plan** table, and the page then lists the host once, with every set that needs it.
-- **The scripts build the shared lab only.** The manifest has the twelve machines of the shared lab. A host of a lab set is a host that no script builds, until someone writes a role for it in the seed tool and tests the build on a hypervisor.
+- **The scripts build the shared lab only.** The manifest has the thirteen machines of the shared lab. A host of a lab set is a host that no script builds, until someone writes a role for it in the seed tool and tests the build on a hypervisor.
 - **A kind is a label on a lab set.** The page has no code for one kind of labs. A certification lab set and a learning lab set are read like an SRG lab set, and a lab with no SRG table simply has no requirement rows.
 - **Numbers in the text are checked.** A document that states how many labs or requirements a lab set has is in the `STATED` list of the sync script, so the number cannot go stale without a failed check.
 

@@ -10,7 +10,8 @@
     "routing peer",
     "multicast source",
     "static host",
-    "spoofing and flooding test host"
+    "spoofing and flooding test host",
+    "directory server"
   ],
   "source_builds": {
     "sflowtool": {
@@ -40,6 +41,7 @@
         "snmptrapd": "net-snmp",
         "tftpd-hpa": "tftp-server",
         "tftp-hpa": "tftp",
+        "ldap-utils": "openldap-clients",
         "kea-dhcp4-server": "kea",
         "openssh-client": "openssh-clients",
         "arping": "iputils",
@@ -93,7 +95,7 @@
         "sums": "SHA256SUMS",
         "algo": "sha256"
       },
-      "roles": ["y", "y", "y", "y", "y", "y", "y", "y", "y"]
+      "roles": ["y", "y", "y", "y", "y", "y", "y", "y", "y", "y"]
     },
     {
       "id": "ubuntu-26.04",
@@ -111,7 +113,7 @@
         "sums": "SHA256SUMS",
         "algo": "sha256"
       },
-      "roles": ["y", "y", "y", "y", "y", "y", "y", "y", "y"]
+      "roles": ["y", "y", "y", "y", "y", "y", "y", "y", "y", "y"]
     },
     {
       "id": "debian-13",
@@ -127,7 +129,7 @@
         "sums": "SHA512SUMS",
         "algo": "sha512"
       },
-      "roles": ["y", "y", "y", "y", "y", "y", "y", "y", "y"]
+      "roles": ["y", "y", "y", "y", "y", "y", "y", "y", "y", "y"]
     },
     {
       "id": "rocky-10",
@@ -146,7 +148,7 @@
         "sums": "CHECKSUM",
         "algo": "sha256"
       },
-      "roles": ["y", "x", "y", "y", "y", "x", "x", "y", "x"]
+      "roles": ["y", "x", "y", "y", "y", "x", "x", "y", "x", "y"]
     },
     {
       "id": "alma-10",
@@ -165,7 +167,7 @@
         "sums": "CHECKSUM",
         "algo": "sha256"
       },
-      "roles": ["y", "x", "y", "y", "y", "x", "x", "y", "x"]
+      "roles": ["y", "x", "y", "y", "y", "x", "x", "y", "x", "y"]
     },
     {
       "id": "fedora-43",
@@ -182,7 +184,7 @@
         "sums_pattern": "Fedora-Cloud-43-[0-9.]+-x86_64-CHECKSUM",
         "algo": "sha256"
       },
-      "roles": ["y", "x", "y", "y", "y", "y", "y", "y", "x"]
+      "roles": ["y", "x", "y", "y", "y", "y", "y", "y", "x", "y"]
     },
     {
       "id": "rhel-10",
@@ -199,7 +201,7 @@
       "image": {
         "user_supplied": "Download the RHEL 10 KVM guest image (qcow2) from the Red Hat Customer Portal and pass its path."
       },
-      "roles": ["y", "x", "y", "y", "y", "x", "x", "y", "x"]
+      "roles": ["y", "x", "y", "y", "y", "x", "x", "y", "x", "y"]
     },
     {
       "id": "ubuntu-24.04-stig",
@@ -214,7 +216,7 @@
       "needs_password": true,
       "ubuntu_pro": true,
       "sub": "Ubuntu Pro and USG",
-      "roles": ["x", "x", "y", "y", "y", "x", "y", "y", "n"]
+      "roles": ["x", "x", "y", "y", "y", "x", "y", "y", "n", "y"]
     },
     {
       "id": "rhel-10-stig",
@@ -231,7 +233,7 @@
       "needs_password": true,
       "epel": "https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm",
       "sub": "SCAP Security Guide",
-      "roles": ["x", "x", "y", "y", "y", "x", "y", "y", "n"]
+      "roles": ["x", "x", "y", "y", "y", "x", "y", "y", "n", "y"]
     },
     {
       "id": "mint-22",
@@ -241,7 +243,7 @@
       "family": "mint",
       "status": "experimental",
       "sub": "desktop, ISO install, you run the installer",
-      "roles": ["n", "n", "n", "n", "x", "n", "n", "x", "x"],
+      "roles": ["n", "n", "n", "n", "x", "n", "n", "x", "x", "n"],
       "iso": true,
       "manual": true,
       "iso_platforms": [
@@ -265,7 +267,7 @@
       "family": "tce",
       "status": "experimental",
       "sub": "ISO boot, you run one script",
-      "roles": ["n", "n", "n", "n", "n", "n", "x", "x", "n"],
+      "roles": ["n", "n", "n", "n", "n", "n", "x", "x", "n", "n"],
       "iso": true,
       "manual": true,
       "iso_platforms": [
@@ -289,7 +291,7 @@
       "family": "windows",
       "status": "experimental",
       "sub": "ISO, unattended install",
-      "roles": ["n", "n", "n", "n", "x", "n", "n", "x", "n"],
+      "roles": ["n", "n", "n", "n", "x", "n", "n", "x", "n", "n"],
       "iso": true,
       "iso_platforms": [
         "proxmox",
@@ -317,7 +319,7 @@
       "family": "windows",
       "status": "experimental",
       "sub": "ISO, unattended install",
-      "roles": ["n", "n", "x", "x", "x", "n", "n", "x", "n"],
+      "roles": ["n", "n", "x", "x", "x", "n", "n", "x", "n", "x"],
       "iso": true,
       "iso_platforms": [
         "proxmox",
@@ -345,7 +347,7 @@
       "family": "windows",
       "status": "experimental",
       "sub": "ISO, unattended install",
-      "roles": ["n", "n", "x", "x", "x", "n", "n", "x", "n"],
+      "roles": ["n", "n", "x", "x", "x", "n", "n", "x", "n", "x"],
       "iso": true,
       "iso_platforms": [
         "proxmox",
