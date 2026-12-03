@@ -271,6 +271,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "name": "lab201-mcast",
       "kind": "internal",
       "note": "Segment 12 behind rtr-peer-1. No uplink."
+    },
+    {
+      "name": "lab201-mgmt",
+      "kind": "host-only",
+      "note": "Host-only network VMnet1 with DHCP on and no internet. Lets the Windows host reach admin-201 over SSH. admin-201 takes no default route over it."
     }
   ],
   "vms": [
@@ -521,6 +526,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
             "10.200.0.74/28"
           ],
           "gateway4": "10.200.0.65"
+        },
+        {
+          "net": "lab201-mgmt",
+          "mgmt": true
         }
       ]
     },
