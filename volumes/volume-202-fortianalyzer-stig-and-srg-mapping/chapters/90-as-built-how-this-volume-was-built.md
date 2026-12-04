@@ -41,8 +41,8 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md), Cisco crosswalk | 2026-10-15 | One agent following the crosswalk method, as Chapter 38 of Volume CLXXII: every FortiAnalyzer requirement of Chapter 01 matched against every Cisco STIG | Prerequisites table and columns (2026-10-26); the trusted-client entry for strict client certificate mode (2026-12-03) |
 | CSV files | 2026-10-08 to 2026-10-26 | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCII | 2026-11-20 | Chapters and `data/` files moved with `git mv`; cross-references rewritten; pointer pages left at Chapters 12 and 38 of Volume CLXXII | None |
-| [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. The baseline holds neither the accounts nor the certificate. The labs have not been run |
-| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. The lab has not been built |
+| [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. On 2026-12-04, Labs 3.1, 3.15, and 4.1 took the port and the CA certificate of the RADIUS servers, Labs 3.10 and 3.12 the mail account, and Lab 4.2 the port and the certificate name of the second syslog server. Later on that day, Lab 4.1 took an administrator account for each authentication server, Lab 3.12 its alert entry, the alerts of Labs 3.10 and 3.12 a destination for the SA and one for the ISSO, Lab 3.15 a first step that looks at an account that the unit holds, and Lab 4.2 the commands for the second syslog server. The baseline holds neither the accounts nor the certificate. The labs have not been run |
+| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. Since 2026-12-04, step 2 of Lab 999.1 names RADIUS over TLS on TCP port 2083, and steps 2 and 3 ask for a test administrator with a name of its own on each authentication server. The lab has not been built |
 | The Lab column of Chapters 01 and 02 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
 | The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the Approved Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number, and its title became Approved Scoping Memo: FortiAnalyzer, which the names of its files and of its lab diagram follow. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Written directly from Volume CLXXII's Chapter 90, the two chapters, and the repository history | Updated whenever the volume changes |
@@ -358,7 +358,7 @@ that day are five points:
 - **SNMPv3.** The interfaces table lists traps. The CLI Reference documents
   no informs.
 
-Two later checks, on 2026-12-03 and 2026-12-04, corrected labs and not the
+Three later checks, on 2026-12-03 and 2026-12-04, corrected labs and not the
 memo. The fifth check found more labs that need something that the baseline
 does not hold. Lab 4.2, and step 1 of Lab 3.11, send over TLS to `syslog-201a`.
 `ca-201` issued the certificate of that server, and the baseline holds no CA
@@ -404,11 +404,56 @@ and 4.2 now ask for the CA certificate, and those of Labs 3.11 and 4.2 for what
 the negative test showed. The troubleshooting tables of Chapters 03 and 04 name
 the new causes.
 
-The rows of Chapters 01 and 02 for RADIUS administrator authentication and for
-alert email still give the shorter commands. They wait for a change of their
-own, because the CSV files are made from those rows. Until then, the labs hold
-the fuller commands. All of this rests on the 8.0.0 reference: no lab has been
-run.
+The seventh check found that Lab 4.1 tested logons of RADIUS and TACACS+
+administrators, and that no step made an administrator account that names those
+servers. By the CLI Reference such an administrator is an account under
+`config system admin user` with `set user_type` and `set radius_server` or
+`set tacacs-plus-server`. Prerequisite P4 of Chapter 01 gives these commands
+for RADIUS, and the baseline holds no such account. Step 4 of the lab now makes
+one account for each of the three servers, with the predefined profile
+`Restricted_User`, and the tests and the evidence line of the lab name the
+accounts. An account with `set user_type radius` names one server. So step 2 of
+Lab 999.1 now asks for a test administrator with a name of its own on each
+RADIUS server, and step 3 for a third name on `tacacs-201`. The troubleshooting
+table of Chapter 04 now has a row for a logon through RADIUS that fails.
+
+The same check found smaller gaps. Lab 3.12 expected an email about a silent
+device and had no alert entry, because Lab 3.10 restores the baseline at its
+end. Step 2 of Lab 3.12 now makes that entry. The alert of Lab 3.10 had one
+recipient, and the requirement and the test name the SA and the ISSO. `set to`
+takes one address, so both alerts now have a destination for each. Step 1 of
+Lab 3.15 looked at the options of `<LAB_ADMIN>` before step 2 makes that
+account, and a name that the unit does not hold makes a new account. The step
+now looks at the reader's own account and leaves with `abort`, which saves
+nothing. Step 2 of that lab now names what the baseline does not hold: the CA
+certificate, the profile `lab-readonly`, and the RADIUS entry. Step 3 of Lab
+4.2 sent the reader to find out whether the release has a second `syslogd`
+setting. The CLI Reference names three: `syslogd`, `syslogd2`, and `syslogd3`.
+The step now gives the commands for the second server, and it still asks the
+reader to check release 7.6. The paragraph about the smaller gaps of the sixth
+check says that the evidence line of Lab 3.1 asks for the CA certificate. The
+line asked for the name of the certificate in the RADIUS entry only, and it now
+also asks for the installed certificate. The table at the top of this chapter
+did not name the lab changes of the sixth check, and it names them now.
+
+Rows and prerequisites of Chapters 01 and 02 still give the shorter commands.
+Those with `config system admin radius` set no port and no CA certificate: the
+row *RADIUS administrator authentication* and prerequisite P4. Those with
+`config system mail` have `set auth enable` and no account: the row *Alert
+email (SMTP)* and prerequisite P8. The row *Disk-full alerting* gives
+`config system alert-event` with one recipient and with no `set from` and no
+`set smtp-name`. Those with `config system syslog` and with
+`config system log-forward` give no port, and the syslog entry names no
+certificate with `set peer-cert-cn`: the rows *Sending FortiAnalyzer event logs
+to a syslog server*, *FortiAnalyzer supports IPv6 address type for syslog
+server configuration*, and *Log forwarding to syslog, CEF, or another
+FortiAnalyzer*, and prerequisite P11. The labs set both since the fifth check.
+Chapter 02 has the same prerequisites, and eight of its requirement rows carry
+these commands in the same form. All of them wait for a change of their own,
+because the CSV files are made from those rows. Until then, the labs hold the
+fuller commands, and both lab chapters now say that their commands come from
+Chapter 01 and, where a lab says so, from the CLI Reference. All of this rests
+on the 8.0.0 reference: no lab has been run.
 
 On 2026-12-04 the memo got two changes that the owner asked for. The line of
 sources under the table of platforms is gone. The list under TOE Documentation

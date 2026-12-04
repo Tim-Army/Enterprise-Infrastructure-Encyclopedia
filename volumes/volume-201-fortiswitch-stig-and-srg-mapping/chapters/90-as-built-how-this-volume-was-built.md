@@ -780,9 +780,11 @@ anywhere. It works like this:
   mapping has other keys, also when the keys already stand in that order, so
   that a record never depends on it. A key keeps its place when it holds a
   letter, as in `FY2026`, when it has a zero in front, as in `007`, and when it
-  is a number above 4294967294. In a record, the script takes a whole number as
-  a key only in quotation marks. With none, it reads a whole number up to
-  9007199254740991 as a number, and it refuses a key that is not text.
+  is a number above 4294967294. In a record, the script takes a whole number up
+  to 9007199254740991 as a key only in quotation marks: with none, it reads
+  such a number as a number, and it refuses a key that is not text. A larger
+  whole number is text with or without quotation marks, so it passes either
+  way.
 - **Reading rules.** The page reads each value of a record as text, except an
   empty value and a plain whole number. So `7.0`, `0830`, `22:00`, `yes`, and
   `2026-10-29` stay as they are written. A record holds each key once and has
@@ -807,9 +809,9 @@ anywhere. It works like this:
   page does not read every one of them in every place. PyYAML takes each of the
   three characters for a line end, and the page takes it for text. Written as
   an escape in quotation marks, both read it alike. The script also stops at
-  seven forms that PyYAML and the reader of the page take in different ways.
-  Two are in a text in quotation marks that runs over a line end: a space or a
-  tab at the end of a line, which PyYAML drops and the page keeps, and an empty
+  nine forms that PyYAML and the reader of the page take in different ways. Two
+  are in a text in quotation marks that runs over a line end: a space or a tab
+  at the end of a line, which PyYAML drops and the page keeps, and an empty
   line after a backslash at a line end, which PyYAML reads as a line end and
   the page does not. Three are inside brackets or braces: a question mark right
   before a key, which PyYAML reads as a sign and the page as a part of the key,
@@ -819,16 +821,25 @@ anywhere. It works like this:
   hyphen of the list item, whose value the brackets hold. Where the brackets or
   braces hold the whole record, that line must not be indented less than the
   line on which they open. The page cannot read a file with such a hyphen or
-  such a line. Two are in the file as a whole: more than one end mark of a
-  document, and line ends with two carriage returns. These rules are simple on
-  purpose. The script also stops at such a space, tab, or empty line when only
-  the closing quotation mark follows, and at two carriage returns between two
-  keys, where both would read the same. The script refuses a record with no
-  section, because the page does not take such a file for a memo. The script
-  also refuses a record whose file name holds other characters than letters,
-  digits, dot, underscore, and hyphen. It refuses two names: `custom`, which
-  the page uses for a memo that a reader opens from a file, and `__proto__`,
-  under which a browser cannot keep a reader's changes.
+  such a line. One is in a block text: its sign, `|` or `>`, stands on a line
+  after its key or its hyphen, and it is not indented more than that key or
+  hyphen. PyYAML takes the text as the value all the same, and the page cannot
+  read the file. Three are in the file as a whole: more than one end mark of a
+  document, line ends with two carriage returns, and a byte order mark, the
+  character U+FEFF, after the first character of the file. A browser takes one
+  such mark away when it reads a file, and the reader of the page takes away
+  one more. So the page reads a second mark at the start of a file as no
+  character, and PyYAML reads it as the first character of the first key.
+  Anywhere else the mark is a character that cannot be seen, so the script
+  refuses it there too. One mark at the very start passes. These rules are
+  simple on purpose. The script also stops at such a space, tab, or empty line
+  when only the closing quotation mark follows, and at two carriage returns
+  between two keys, where both would read the same. The script refuses a record
+  with no section, because the page does not take such a file for a memo. The
+  script also refuses a record whose file name holds other characters than
+  letters, digits, dot, underscore, and hyphen. It refuses two names: `custom`,
+  which the page uses for a memo that a reader opens from a file, and
+  `__proto__`, under which a browser cannot keep a reader's changes.
 - **Display rules.** The record names other parts of the memo by their keys,
   for example `interdependency_mapping`. The page writes the title of the part
   instead ("Interdependency Mapping"). It also writes the apostrophe inside a
@@ -949,30 +960,42 @@ anywhere. It works like this:
   the reader may have typed since: Undo shows the version of the other tab when
   that step is taken back. A message that stands above the editor at that
   moment, such as the one about Start over, stays in front of it. It keeps its
-  mark as a confirmation or as an error, and a screen reader hears each of the
-  two messages once. The message also says when the storage refused that write.
-  When another memo is on the page at that moment, the message comes when the
-  reader is back at the memo, and it says then whether the storage has taken
-  the version since. Before a tab opens a file or closes one, it reads the
-  storage again, so that its question is about the file that the storage holds.
-  When another tab put another file in the place of a file, or closed it, a
-  change that this tab had not yet written goes with the file, and so does a
-  picture that is too large for the browser to keep. The tab says so. A change
-  that the reader took back is no such change. When the tab says so right
-  before it opens a file, it does not open the file that the reader chose: the
-  reader reads the message and chooses the file again. Close the file stops
-  when that read changed what the page shows, so that its question is about the
-  memo that the reader sees. The tab reads the storage before it looks at the
-  file that the reader chose, so a message about that file, such as the one
-  about its size, is not replaced a moment later by what the tab finds in the
-  storage. A later change in another tab still brings a message of its own in
-  the place of the one that stands above the editor.
+  mark as a confirmation or as an error, and a screen reader announces each of
+  the two messages once. The page notes for each message whether its
+  announcement is made, so a message under another card that comes in the same
+  moment, such as the one under the lab diagram, is announced with them. The
+  message also says whether the browser keeps the version of the tab, by the
+  rule of the line under the product buttons: the browser did not keep the
+  version when the storage is off or full and does not already hold that text.
+  While the message stands, it follows a later write and a later read of the
+  storage, so that it never says another thing than that line, and a screen
+  reader announces the turn in one short sentence. When another memo is on the
+  page at that moment, the message comes when the reader is back at the memo,
+  and it says then what holds at that time. Before a tab opens a file or closes
+  one, it reads the storage again, so that its question is about the file that
+  the storage holds. When another tab put another file in the place of a file,
+  or closed it, a change that this tab had not yet written goes with the file,
+  and so does a picture that is too large for the browser to keep. The tab says
+  so. A change that the reader took back is no such change. When the tab says
+  so right before it opens a file, it does not open the file that the reader
+  chose: the reader reads the message and chooses the file again. The tab stops
+  in the same way when that read shows a message that waited for the memo on
+  the page. Close the file stops when that read changed what the page shows, so
+  that its question is about the memo that the reader sees. The tab reads the
+  storage before it looks at the file that the reader chose, so a message about
+  that file, such as the one about its size, is not replaced a moment later by
+  what the tab finds in the storage. When that read brings a message that only
+  reports what another tab did, and the chosen file does not open, that message
+  stays behind the message about the file. A file that opens takes its place,
+  because the page then shows the file. A later change in another tab still
+  brings a message of its own in the place of the one that stands above the
+  editor.
 
 Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 403 checks. One
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 425 checks. One
   check compares the text that the page writes for the FortiSwitch memo with a
   fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
   template, that check leaves out the nine blocks that were worded anew and
@@ -1267,8 +1290,9 @@ corrected from the CLI Reference and from the lab chapters. The main ones:
   for a Fill with an answer that itself holds such an item, and the list now
   says that. The rule about a key of digits was written wider than it is: a key
   with a zero in front, as `007`, and a number above 4294967294 keep their
-  places in a browser, so the script lets them pass, such a number in quotation
-  marks only. The bullet **One source** now says so.
+  places in a browser, so the script lets them pass, such a number up to
+  9007199254740991 in quotation marks only, and a larger one with or without
+  them. The bullet **One source** now says so.
 
 A sixth check on the same day tested the corrections of the fifth, again in two
 parts. For the page, 5 of 9 corrections held and 4 held in part. The check
@@ -1330,10 +1354,12 @@ written limit. The main ones:
   fails one.
 - **The tests after the corrections.** The tests of the sixth check ran again
   on the corrected page. In 4,426 chains of Undo and Redo with 35,300 presses,
-  no answer stood at another item. In 72,000 random steps with two and three
-  tabs, an answer stood under another party in 6 of 600 runs, each time by the
-  limit of the RACI table above. No message about another tab was missing or
-  wrong, and the page reported each of the 48 changes that went with a file.
+  no answer stood at another item. 14 of the chains stopped at a step that the
+  test tool could not play, so they did not run to their end. In 72,000 random
+  steps with two and three tabs, an answer stood under another party in 6 of
+  600 runs, each time by the limit of the RACI table above. No message about
+  another tab was missing or wrong, and the page reported each of the 48
+  changes that went with a file.
 - **These documents.** Two sentences of the list of the fifth check were not
   exact: how many of the trial faults no check could reach, and at which rows
   of the RACI table one trial fault shows. They are corrected.
@@ -1382,9 +1408,9 @@ corrected from the CLI Reference. The main ones:
   longer reached the guard that it tests. A new test puts the error where the
   script reads now, and the guard holds.
 - **Labs of Volume CCII.** Labs 3.1, 3.15, and 4.1 use RADIUS over TLS, and
-  they set neither the port nor the CA certificate of the server. It is the gap
-  that the fifth check had found for syslog, and the point of medium weight in
-  the lab text. Labs 3.10 and 3.12 turned on SMTP authentication and gave no
+  they had set neither the port nor the CA certificate of the server. It is the
+  gap that the fifth check had found for syslog, and the point of medium weight
+  in the lab text. Labs 3.10 and 3.12 turned on SMTP authentication and gave no
   account. Step 3 of Lab 4.2 added the second syslog server "in the same way",
   which gave it the certificate name of the first. Chapter 90 of that volume
   records the corrections. They rest on the CLI Reference: no lab has been run.
@@ -1392,12 +1418,12 @@ corrected from the CLI Reference. The main ones:
   not kept the version of the tab, also when a later write had put that version
   into the storage. It now says what is true when it is shown. A message that
   stayed in front of the one about another tab lost its mark as an error, and a
-  screen reader heard it a second time. It now keeps its mark and is heard
-  once. The message about a file of more than 2 MB went after a second when the
-  tab then found the file of another tab in the storage. Open a file now reads
-  the storage first. A later change in another tab still brings a message of
-  its own in the place of the one above the editor. This point stays, and the
-  bullet **Two tabs** of the list above now says so.
+  screen reader announced it a second time. It now keeps its mark and is
+  announced once. The message about a file of more than 2 MB went after a
+  second when the tab then found the file of another tab in the storage. Open a
+  file now reads the storage first. A later change in another tab still brings
+  a message of its own in the place of the one above the editor. This point
+  stays, and the bullet **Two tabs** of the list above now says so.
 - **The self-test.** 25 of 41 trial faults of this part passed it, and 22 of
   them change what a reader gets: 12 are in the code that refuses an anchor,
   and 6 of those let a file with an anchor through. The self-test has 25 new
@@ -1421,14 +1447,15 @@ corrected from the CLI Reference. The main ones:
   and it counts what the page announces.
 - **The tests after the corrections.** The tests of the sixth check ran again
   on the corrected page. In 4,426 chains of Undo and Redo with 35,300 presses,
-  no answer stood at another item. In 108,000 random steps with two and three
-  tabs, an answer stood under another party in 8 of 900 runs, each time by the
-  limit of the RACI table above. No message about another tab was missing or
-  wrong, and the page reported each of the 104 changes that went with a file.
-  The self-test passed while a storage event, a return to the tab, or a tab
-  that goes out of sight came at every step of its clock, at every second one,
-  and at every seventh one, and with clock steps of 1, 50, 400, and 3,000
-  milliseconds.
+  no answer stood at another item. 14 of the chains stopped at a step that the
+  test tool could not play, so they did not run to their end. In 108,000 random
+  steps with two and three tabs, an answer stood under another party in 8 of
+  900 runs, each time by the limit of the RACI table above. No message about
+  another tab was missing or wrong, and the page reported each of the 104
+  changes that went with a file. The self-test passed while a storage event, a
+  return to the tab, or a tab that goes out of sight came at every step of its
+  clock, at every second one, and at every seventh one, and with clock steps of
+  1, 50, 400, and 3,000 milliseconds.
 - **The test with random steps.** The test took a right message for a fault
   when a tab's own Open a file stopped, because its rule did not know that
   step. The rule now takes the file that the storage held before the action as
@@ -1437,18 +1464,126 @@ corrected from the CLI Reference. The main ones:
   is still a step for Undo.
 - **These documents.** The list of the fifth check and the bullet
   **One source** said that the script lets a key pass that is a number above
-  4294967294. It does so only when the number stands in quotation marks, and
-  both now say that. Chapter 90 of Volume CCII said that the corrections of
-  2026-12-03 to the FortiAnalyzer memo are five points, and its list had six
-  bullets. The sixth was about the labs, and it now stands after the list.
+  4294967294. For a number up to 9007199254740991 it does so only when the
+  number stands in quotation marks, and both now say that. Chapter 90 of Volume
+  CCII said that the corrections of 2026-12-03 to the FortiAnalyzer memo are
+  five points, and its list had six bullets. The sixth was about the labs, and
+  it now stands after the list.
 
 The session that made the corrections of this second part also tested them,
 with the tests that the list above names. The full checks ended by one rule: a
 check finds no point of high or medium weight that the corrections before it
-had made. The sixth check found none. A seventh check, of the corrections of
-this second part only, began on 2026-12-04 with three other reviewers. A usage
-limit of the reviewing tool stopped it before a reviewer had reported, so it
-has no result, and it must be run again.
+had made. The sixth check found none.
+
+A seventh check on 2026-12-04 tested the corrections of this second part, with
+three other reviewers, one after another: one for the script, one for the page,
+and one for the labs of Volume CCII and these documents. Its first start ended
+at a usage limit of the reviewing tool before a reviewer had reported, and it
+ran again on the same day. It tested 15 corrections and one question, whether a
+changed line of the page can stop with an error: 10 of the 16 held, and 6 held
+in part. The check found 25 new points: 2 of high weight, 1 of medium weight,
+and 22 of low weight. Both points of high weight are in the script, and the
+point of medium weight is in the lab text of Volume CCII. All 3 are older than
+the corrections that the check tested, and the checks before it had not found
+them. So by the rule above this check found none either. Those corrections had
+made 12 of the 22 points of low weight. Each point was confirmed first and then
+corrected: a point in the script or the page with a test that shows the fault,
+and a point in the lab text against the CLI Reference, because no lab has been
+run. The main ones:
+
+- **The script.** A block text whose sign, `|` or `>`, stands on the line after
+  its key, at the column of the key or of the hyphen of its list item, was
+  published, and the page cannot open such a file. One keystroke makes that
+  form: a line end in the place of the space between `note:` and `>-`. That is
+  one point of high weight. The other is a record that starts with two byte
+  order marks. It was published with a mark inside its first key, and the page
+  reads the same file with the plain key. The script now refuses both and names
+  the line. The message about a YAML tag printed the name of the tag as PyYAML
+  decodes it, so a tag with a percent escape could put a line end or a control
+  character into the output. The message now writes the name as it writes a
+  key. The advice about a hyphen inside brackets or braces was also given where
+  the hyphen does not stand alone, and it now also names a text that starts
+  with a hyphen and a space. A bracket or a brace that is not closed draws the
+  message about a text that goes on in a line with too little indentation, and
+  that message now also says to close it. The bullet
+  **Where the script is stricter** of the list above names the two new rules.
+- **The tests of the script.** The reviewer of the script ran 856,068 records
+  against the script and the page. The script published 3,792 of them that the
+  page cannot open, each with such a sign, and 12 that the page reads as other
+  data, each with more than one byte order mark at its start. The corrected
+  script and the script of before it then ran over the same records. The
+  corrected script refuses each of the 3,792 and each of the 12. For 3,699
+  records that were refused before for another mistake, the message is now the
+  one about the sign, and for 7,217 the message about a text that goes on got
+  the new sentence. The other 841,360 results are the same, so the new rule
+  refuses no record that the page reads. Of the 37 messages about a tag that
+  held a line end or a control character, none holds one now. In the 7,205
+  records of the earlier checks, the corrections changed the words of the
+  advice about a hyphen for 174 records and added the new sentence for 1,209,
+  and nothing else.
+- **Open a file.** Before a tab opens a file, it reads the storage. When that
+  read brought a message, the message about the chosen file took its place in
+  the same step: the one about a file that is too large, or the one that the
+  file is open. So the reader did not see that the page now shows the version
+  of another tab, and a message that had waited for the memo was used up
+  unread. Open a file now stops when the read shows a message that waited, as
+  it does for a change that was not kept. A message that only reports what
+  another tab did stays behind the message about a file that does not open. A
+  file that opens still takes its place, because the page then shows the file.
+- **The message about another tab.** The message said whether the browser kept
+  the version of the tab, as that stood at the write that found the change.
+  When a later write turned out the other way, the message stayed as it was,
+  and it then said the opposite of the line under the product buttons. Both now
+  follow one rule, and the message follows a later write and a later read of
+  the storage while it stands.
+- **Announcements.** The page noted for each of its two kinds of announcement
+  whether one was made, and not for each message. Right after a message under
+  another card, such as the one under the lab diagram, the message in front was
+  announced a second time, and the message under the card was never announced.
+  The page now notes it for each message, and it announces together what waits.
+- **The self-test.** Three of its checks about announcements failed when a
+  browser runs its timers 80 milliseconds late or more, as it can in a tab in
+  the background. The wait of the self-test asked the clock again and again, so
+  it could end before a timer of the page had run. The wait is now one timer.
+  With timers that run up to 79, 80, 100, 250, and 1,000 milliseconds late, and
+  in three runs with clock steps that change at random, the self-test passes.
+  With the wait of before, it fails 10 checks at 80 and at 250 milliseconds. 15
+  of the 30 trial faults that the reviewer put into the page passed the
+  self-test as it was, and 7 of them change what a reader gets. The self-test
+  has 22 new checks, 425 in all: for Open a file with a file that is too large
+  or that cannot be read while the read of the storage brings a message, for a
+  message that waited and stops Open a file, for what the message says after a
+  write that the storage refused or took and after a read of the storage, for
+  the announcement of each turn, for a message of another kind in front, for
+  messages under two cards within a moment, and for a record of exactly
+  2,000,000 bytes, which opens, and one with one byte more, which does not.
+  Each of 40 trial faults in the lines of this round fails a check, among them
+  the like of each of those 7. A Chromium browser passed the 425 checks, and
+  the page wrote the files of each memo as before: the YAML records and the
+  diagrams byte for byte, and the Word files but for the time that they state.
+- **Labs of Volume CCII.** Lab 4.1 tested logons of RADIUS and TACACS+
+  administrators, and no step made an administrator account that names those
+  servers. That is the point of medium weight. The lab now makes one account
+  for each server. Lab 3.12 expected an email about a silent device and had no
+  alert entry. The alert of Lab 3.10 had one recipient where the requirement
+  names two. Step 1 of Lab 3.15 looked at the options of an account that the
+  lab makes only in step 2, and a name that the unit does not hold makes a new
+  account. Step 3 of Lab 4.2 left the second syslog setting to the reader, and
+  the CLI Reference names it. Chapter 90 of that volume records the
+  corrections, and its table of the parts and its paragraph about the rows of
+  Chapters 01 and 02 now name what they had left out. The corrections rest on
+  the CLI Reference: no lab has been run.
+- **These documents.** Three sentences said that the script lets a key that is
+  a number pass only in quotation marks. That holds up to 9007199254740991, and
+  a larger number is text with or without them. One sentence of the list above
+  told of a gap that is closed in the present tense, and two said that a screen
+  reader hears a message, where it announces one. Two sentences about the 4,426
+  chains of Undo and Redo did not say that 14 of the chains stopped at a step
+  that the test tool could not play. Each now says what holds.
+
+The session that made the corrections of the seventh check also tested them,
+with the tests that the list names. A check of them by other reviewers is the
+next step.
 
 `scripts/bash/build-download-site.sh` copies the page, the records, and the
 diagrams to the portal at `interactive/`, and links the page on the portal's
@@ -1574,6 +1709,18 @@ record that it wrote equals the record of the repository. LibreOffice rendered
 the three Word files again. Each has as many pages as before (18, 20, and 21),
 and the text differs only in the caption of Figure 1. The three Word files
 passed the schema validation again.
+
+After the deploy of the seventh commit, the published page, the three records,
+and the three diagrams were the files of that commit, byte for byte. The page
+at the old address sent a reader on to the new one, with the choice of memo
+that the old address carried, and the old addresses of the diagrams gave no
+file. The front page of the portal linked the new address, and the self-test of
+the published page passed 403 checks.
+
+An eighth commit of that day holds the corrections of the seventh check, which
+the list above names: the script, the page with its self-test of 425 checks,
+the lab chapters of Volume CCII, and these documents. No record changed, and
+the page writes the same files as before.
 
 ### The move from Volume CLXXII
 

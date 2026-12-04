@@ -1109,11 +1109,16 @@ var MemoPage = (function () {
   // comes behind it and does not take its place. KIND: the kind of the message LAST. REPLACED: the name of the step
   // for Undo.
   var LAST = '', KIND = '', REPLACED = 'the replacement of the version of another tab';
+  // TOLD: the message about another tab while it stands above the editor: the message in front of it with its
+  // kind, what it says about the browser, and what its announcement held.
+  var TOLD = null;
   // The storage of the browser. The self-test never touches it: it brings a stand-in along, or works with none.
   var TESTING = false, BOX = null;
   function box() { return TESTING ? BOX : window.localStorage; }
   // The notes about how the page read the file that is open, and the timers of the regions that a screen reader announces.
   var SAY = table();
+  // WAITING: for each region, the messages whose announcement is not made yet, each with the card that it stands under.
+  var WAITING = { say: [], sayNow: [] };
 
   /* ---------------------------------------------------------- storage */
   // A lab diagram in the form that is stored: an SVG as its text, another picture as its data URL.
@@ -1220,23 +1225,45 @@ var MemoPage = (function () {
       h.undo.push({ memo: theirs || origJson(id), label: REPLACED, base: fresh.base[id] || '', pending: table(), loose: true, theirs: true });
       if (h.undo.length > MAX_UNDO) h.undo.shift();
       h.run = null;
-      CROSSED[id] = 'new';
+      CROSSED[id] = true;
     });
   }
   // Say once that the version of this tab took the place of the version of another tab, for the memo on the page.
   // first, kind: a message that stands before it, and the kind of that message.
+  // The result: was there such a message to show?
   function tellCrossed(first, kind) {
-    var how = CROSSED[S.id], more, made;
-    if (!how) return;
+    var waits, more, made;
+    if (!CROSSED[S.id]) return false;
     delete CROSSED[S.id];
-    more = 'Another tab of this page changed this memo after this tab last read it. This tab keeps its own version, ' +
-      (how === 'kept' ? 'and the browser now keeps this version.' : 'but the browser did not keep it, because its storage is off or full.') +
-      ' To see the version of the other tab, select Undo until the step "' + REPLACED + '" is taken back.';
+    waits = textWaits(); more = crossedText(waits);
     // The message in front keeps its kind, and it is announced once. When its announcement was made already, only
     // the new sentences are announced, and they wait their turn, so that they do not cut an error message short.
-    made = !!first && !SAY[kind === 'bad' ? 'sayNow' : 'say'];
+    // Whether it was made is a question about that message, not about its region: a message under another card
+    // can wait in the same region.
+    made = !!first && !waiting('msg');
     flash('msg', (first ? first + ' ' : '') + more, first ? kind : '', made ? more : '', made);
     stick = Date.now() + 20000; LAST = ''; KIND = '';
+    TOLD = { first: first || '', kind: (first && kind) || '', waits: waits, made: made, short: false };
+    return true;
+  }
+  // The sentences about another tab. waits: the browser did not keep the version of this tab.
+  function crossedText(waits) {
+    return 'Another tab of this page changed this memo after this tab last read it. This tab keeps its own version, ' +
+      (waits ? 'but the browser did not keep it, because its storage is off or full.' : 'and the browser now keeps this version.') +
+      ' To see the version of the other tab, select Undo until the step "' + REPLACED + '" is taken back.';
+  }
+  // The message about another tab says whether the browser keeps the version of this tab. A later write, or a later
+  // read of the storage, can turn that around while the message stands above the editor. The message then says
+  // what holds now, as the line under the product buttons does, and a sentence about the turn is announced.
+  function retell() {
+    var waits, more, whole;
+    if (!TOLD || (waits = textWaits()) === TOLD.waits) return;
+    TOLD.waits = waits; more = crossedText(waits); whole = (TOLD.first ? TOLD.first + ' ' : '') + more;
+    $('msg').textContent = whole;
+    // The first announcement of the message may not be made yet: it is then made with the new sentence.
+    if (waiting('msg') && !TOLD.short) { speak(TOLD.made ? more : whole, TOLD.kind === 'bad' && !TOLD.made, 'msg'); return; }
+    TOLD.short = true;
+    speak(waits ? 'The browser did not keep the version of this tab, because its storage is off or full.' : 'The browser now keeps the version of this tab.', false, 'msg');
   }
   // The end of a message: a change of this tab that went with its file.
   function lostNote() {
@@ -1263,17 +1290,22 @@ var MemoPage = (function () {
         Object.keys(dirty.memos).forEach(function (id) { if (C.has(saved.memos, id)) TOOK[id] = JSON.stringify(saved.memos[id]); else delete TOOK[id]; });
         dirty = { current: false, stamp: false, custom: false, memos: table(), diagrams: table() };
       } catch (e) { /* the storage is full or off: the state line says so */ }
-      // A write that the storage took holds the version of this tab of every memo, also of a memo whose message
-      // waits since a write that the storage refused. Such a memo is 'new' until then, and 'kept' from then on.
-      if (kept) Object.keys(CROSSED).forEach(function (id) { CROSSED[id] = 'kept'; });
+      // A message that waits for a memo says what holds when it is shown: a write that the storage took holds
+      // the version of this tab of every memo, also of a memo whose message waits since a refused write.
       clash = !!(S.id && CROSSED[S.id]);
       if (S.id && (news || behind())) follow();
       else if (S.id && (kept !== was || clash)) renderState();
       if (clash) tellCrossed(LAST, KIND);
+      retell();
       return;
     }
     if (kept !== was && S.id) renderState();
+    retell();
   }
+  // Does the text of the memo on the page still wait to be written, because the storage refused the last write? It
+  // waits only when the storage, as this tab read it last, does not already hold the same. The line under the
+  // product buttons and the message about another tab both say what this says.
+  function textWaits() { return storeOn && !kept && !!dirty.memos[S.id] && differs('text'); }
   // Would the page show something else for the memo on the page after a reload than this tab keeps for it now? The
   // answer comes from the stored text as this tab read it or wrote it last. A write that the storage refused loses
   // nothing when the storage already holds the same. of: another memo than the one on the page.
@@ -1297,21 +1329,25 @@ var MemoPage = (function () {
     d = diagramFor(S.id);
     return !dirty.diagrams[S.id] && (d.kind !== S.diagram.kind || d.name !== S.diagram.name || d.src !== S.diagram.src);
   }
-  // Show on the page what another tab of this page has changed in the storage. The result: did the page say
-  // that a change of this tab was not kept? Each of the three ways through here says so when LOST is set.
+  // Show on the page what another tab of this page has changed in the storage. The result says what the page put
+  // above the editor: '' for no message; 'owed' for a message that the reader must get to read, because a change
+  // of this tab was not kept or because the message waited for the memo that the page shows now; and 'news' for
+  // any other message about what the other tab did. Each of the three ways through here says that a change of
+  // this tab was not kept when LOST is set.
   function follow() {
-    var now, was, d, said, told = !!LOST, active = document.activeElement, k = (active && active.dataset && active.dataset.k) || '';
+    var now, was, d, said, told = LOST ? 'owed' : '', active = document.activeElement, k = (active && active.dataset && active.dataset.k) || '';
     if (!original(S.id)) {
       select(PRESETS.length ? PRESETS[0].id : null);
       said = 'The memo from a file was closed in another tab of this page.' + lostNote();
-      flash('msg', said, ''); tellCrossed(said, '');
-      return told;
+      flash('msg', said, '');
+      return (tellCrossed(said, '') || told) ? 'owed' : 'news';
     }
     now = JSON.stringify(isEdited(S.id) ? saved.memos[S.id] : original(S.id)); was = JSON.stringify(S.memo);
     if (!S.plain && !dirty.memos[S.id] && now !== was) {
       S.memo = JSON.parse(now); delete HIST[S.id]; delete CROSSED[S.id]; keepPending(was); S.stale = staleNote(S.id);
       refreshNow(); renderEditor(true);
       flash('msg', 'This memo was changed in another tab of this page. This tab now shows that version.' + lostNote(), '');
+      told = told || 'news';
     } else {
       renderPresets(); renderState();
       // A button that was drawn again gets the keyboard focus back.
@@ -1327,13 +1363,15 @@ var MemoPage = (function () {
     return told;
   }
   // Another tab of this page wrote to the storage, or this tab is shown again: take in what the storage holds now.
-  // The result: did the page say that a change of this tab was not kept?
+  // The result: what the page put above the editor about it, as follow() says it.
   function onStorage(e) {
-    if (!storeOn || !S.id || (e && e.key !== null && e.key !== STORE)) return;
-    var fresh = readStore();
-    if (!fresh) return;
+    if (!storeOn || !S.id || (e && e.key !== null && e.key !== STORE)) return '';
+    var fresh = readStore(), told;
+    if (!fresh) return '';
     takeOthers(fresh); SEEN = RAW;
-    return follow();
+    told = follow();
+    retell();
+    return told;
   }
 
   /* ---------------------------------------------------------- presets */
@@ -1853,7 +1891,7 @@ var MemoPage = (function () {
     var from = file ? 'from the file ' + saved.custom.name : 'as published';
     // The last write to the storage was refused. The line names what still waits to be written for this memo.
     // A part waits only when the storage, as this tab read it last, does not already hold the same.
-    var off = storeOn && !kept, wText = off && !!dirty.memos[S.id] && differs('text'), wPic = off && !!dirty.diagrams[S.id] && differs('diagram'), wFile = off && dirty.custom && differs('file');
+    var off = storeOn && !kept, wText = textWaits(), wPic = off && !!dirty.diagrams[S.id] && differs('diagram'), wFile = off && dirty.custom && differs('file');
     var WHY = ', because its storage is off or full', said = [], what = [], again = [], held = [];
     said.push(edited ? ': changed.' : own ? ': the text is ' + from + '. The lab diagram is your own choice.' : ': ' + from + '. Nothing is changed yet.');
     if (edited && !storeOn) said.push('The self-test keeps nothing in this browser.');
@@ -1880,14 +1918,28 @@ var MemoPage = (function () {
     $('resetBtn').disabled = !edited;
     $('closeBtn').hidden = S.id !== 'custom';
   }
+  // Is the announcement of a message of this card still to be made?
+  function waiting(from) { return WAITING.say.concat(WAITING.sayNow).some(function (x) { return x.from === from; }); }
   // Put a text in a region that a screen reader announces. The region is emptied first, so that the same text is
   // announced again, and it is emptied after a while, so that a reader of the whole page does not meet an old message.
-  function speak(text, atOnce) {
-    var id = atOnce ? 'sayNow' : 'say', r = $(id);
+  // from: the card of the message. Until an announcement is made, a newer message of the same card takes its place,
+  // in either region, and a message of another card comes behind it, so that each of them is announced.
+  function speak(text, atOnce, from) {
+    var id = atOnce ? 'sayNow' : 'say', other = atOnce ? 'say' : 'sayNow', r = $(id), others = function (x) { return x.from !== from; };
+    // A message of this card that waits in the other region is not on the page any more. When nothing else waits
+    // there, that region has nothing to announce.
+    if (!WAITING[other].every(others)) {
+      WAITING[other] = WAITING[other].filter(others);
+      if (!WAITING[other].length) { clearTimeout(SAY[other]); SAY[other] = 0; }
+    }
     clearTimeout(SAY[id]); clearTimeout(SAY[id + ':end']);
     r.textContent = '';
-    // SAY[id] is 0 again as soon as the announcement is made.
-    SAY[id] = setTimeout(function () { SAY[id] = 0; r.textContent = text; }, 30);
+    WAITING[id] = WAITING[id].filter(others).concat([{ from: from, text: text }]);
+    SAY[id] = setTimeout(function () {
+      var all = WAITING[id];
+      WAITING[id] = []; SAY[id] = 0;
+      r.textContent = all.map(function (x) { return x.text; }).join(' ');
+    }, 30);
     SAY[id + ':end'] = setTimeout(function () { r.textContent = ''; }, 20000);
   }
   // A message under a card. It is also announced. spoken: another text for the announcement. calm: the
@@ -1895,8 +1947,8 @@ var MemoPage = (function () {
   function flash(id, text, kind, spoken, calm) {
     var m = $(id);
     m.hidden = !text; m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : '');
-    if (id === 'msg') { stick = 0; LAST = text || ''; KIND = (text && kind) || ''; }
-    if (text) speak(spoken || text, kind === 'bad' && !calm);
+    if (id === 'msg') { stick = 0; LAST = text || ''; KIND = (text && kind) || ''; TOLD = null; }
+    if (text) speak(spoken || text, kind === 'bad' && !calm, id);
   }
   function renderStats() {
     var v = version(S.memo), open = C.openItems(S.memo).length, sel = C.getAt(S.memo, ['srg_selection_and_requirement_mapping', 'selected_srgs']);
@@ -2419,12 +2471,19 @@ var MemoPage = (function () {
     $('yamlFile').addEventListener('change', function () {
       var f = this.files && this.files[0]; this.value = '';
       if (!f) return;
-      // Another tab may have opened or changed a file that this tab does not know yet: the question is about that file.
-      // When the page then says that a change of this tab was not kept, this tab stops here: the reader reads the
-      // message and chooses the file again. The storage is read before anything else, so that a message about the
-      // chosen file, such as the one about its size, is not replaced a moment later by what this tab finds there.
-      if (onStorage(null)) return;
-      if (f.size > MAX_YAML_BYTES) { flash('msg', f.name + ' is larger than 2 MB, so it was not opened. A memo record is far smaller.', 'bad'); return; }
+      // Another tab may have opened or changed a file, closed the file of this tab, or changed the memo on the page,
+      // and this tab may not know yet: the question below is about the file that the storage holds now. The storage
+      // is read before anything else, so that a message about the chosen file is not replaced a moment later by
+      // what this tab finds there. When the page then says that a change of this tab was not kept, or shows a
+      // message that waited for the memo that it shows now, this tab stops here: the reader reads the message and
+      // chooses the file again.
+      var news = onStorage(null);
+      if (news === 'owed') return;
+      // Any other message about what the other tab did gives way to the message that the file is open. When the
+      // file does not open, the page still shows something else than before, so that message stays, behind the
+      // message about the file.
+      news = news ? ' ' + LAST : '';
+      if (f.size > MAX_YAML_BYTES) { flash('msg', f.name + ' is larger than 2 MB, so it was not opened. A memo record is far smaller.' + news, 'bad'); return; }
       if (saved.custom && isEdited('custom') && !window.confirm('Open ' + f.name + ' in place of ' + saved.custom.name + '? Your changes to ' + saved.custom.name + ' are only in this browser. Download its YAML record first to keep them.')) return;
       var r = new FileReader();
       r.onload = function () {
@@ -2435,9 +2494,9 @@ var MemoPage = (function () {
           // The notes stay on the page while the memo from the file is open. The message goes at the first change.
           select('custom');
           flash('msg', 'Opened ' + f.name + '.' + (fileNotes() ? ' See the notes about how the page read the file.' : ''), fileNotes() ? '' : 'ok', fileNotes() ? 'Opened ' + f.name + '. ' + fileNotes() : '');
-        } catch (e) { flash('msg', e.message, 'bad'); }
+        } catch (e) { flash('msg', e.message + news, 'bad'); }
       };
-      r.onerror = function () { flash('msg', 'The file cannot be read.', 'bad'); };
+      r.onerror = function () { flash('msg', 'The file cannot be read.' + news, 'bad'); };
       r.readAsText(f);
     });
     $('oiSection').addEventListener('change', function () { S.showAll = false; renderOpen(); });
@@ -2515,7 +2574,7 @@ var MemoPage = (function () {
   function testStore(b) {
     if (!TESTING) return;
     clearTimeout(saveTimer); saveTimer = 0;
-    BOX = b || null; storeOn = !!b; kept = true; RAW = null; SEEN = null; HELD = null; HELDOF = null; TOOK = table(); CROSSED = table(); LOST = ''; LAST = ''; KIND = ''; stick = 0;
+    BOX = b || null; storeOn = !!b; kept = true; RAW = null; SEEN = null; HELD = null; HELDOF = null; TOOK = table(); CROSSED = table(); LOST = ''; LAST = ''; KIND = ''; TOLD = null; stick = 0;
     dirty = { current: false, stamp: false, custom: false, memos: table(), diagrams: table() };
     if (b) {
       dirty.current = dirty.stamp = dirty.custom = true;
@@ -3220,7 +3279,9 @@ function MemoSelfTest() {
     // Each typed answer, with the milestone of its row.
     var typed = function () { sel.value = P.partKey(msPath); sel.dispatchEvent(new Event('change', { bubbles: true })); return rows().map(function (r, i) { var f = byKey(ansKey(i)); return (f && f.value) ? r.milestone + ' = ' + f.value : ''; }).filter(Boolean); };
     var said = function () { return $('msg').hidden ? '' : $('msg').textContent; }, undoSays = function () { var b = byKey('undo'); return b ? b.textContent : ''; }, line = function () { return $('state').textContent; };
-    var redoSays = function () { var b = byKey('redo'); return b ? b.textContent : ''; }, pause = function (ms) { var t0 = Date.now(); return until(function () { return Date.now() - t0 >= ms; }, 'a moment to pass'); };
+    // pause: one timer. A timer that the page set before it has run when it ends, however late the browser runs
+    // its timers, as it does in a tab in the background. A wait that asks the clock again and again can end first.
+    var redoSays = function () { var b = byKey('redo'); return b ? b.textContent : ''; }, pause = function (ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); };
     // What another tab would do: change the second memo, open a file or close the file, and change the memo from its file.
     var other = function (change) { var d = JSON.parse(held), k = P.presets[1].id, m = clone(C.has(d.memos, k) ? d.memos[k] : P.presets[1].memo); change(m); d.memos[k] = m; held = JSON.stringify(d); };
     var small = function (title) { return { title: 'Approved Scoping Memo: ' + title, status: 'FINAL', part: { text: title } }; }, file = function (name, memo) { return new File([P.toYaml(memo)], name, { type: 'text/yaml' }); };
@@ -3232,6 +3293,17 @@ function MemoSelfTest() {
     var svgPic = function (name, n) { return new File(['<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"><rect width="' + n + '" height="30"/></svg>'], name, { type: 'image/svg+xml' }); };
     var largePic = function () { return new File(['<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"><rect width="40" height="30"/><desc>' + new Array(1500002).join('x') + '</desc></svg>'], 'large.svg', { type: 'image/svg+xml' }); };
     var CLASH = 'Another tab of this page changed this memo after this tab last read it.', REPLACED = 'Undo: the replacement of the version of another tab';
+    var KEEPS = 'This tab keeps its own version, and the browser now keeps this version.', NOT_KEPT = 'This tab keeps its own version, but the browser did not keep it, because its storage is off or full.';
+    var SHOWS = 'This memo was changed in another tab of this page. This tab now shows that version.';
+    var BIG = 'large.yaml is larger than 2 MB, so it was not opened. A memo record is far smaller.', PIC = 'Choose a PNG, an SVG, or a JPEG picture. The diagram is not changed.', over, fit, edge;
+    // What the two regions for a screen reader get from now on: listen() starts the count, and listened() ends it.
+    var listen = function () {
+      heard = []; calm = [];
+      watch = [new MutationObserver(function () { heard.push($('sayNow').textContent); }), new MutationObserver(function () { calm.push($('say').textContent); })];
+      watch[0].observe($('sayNow'), { childList: true, characterData: true, subtree: true });
+      watch[1].observe($('say'), { childList: true, characterData: true, subtree: true });
+    };
+    var listened = function () { watch[0].disconnect(); watch[1].disconnect(); heard = heard.filter(Boolean); calm = calm.filter(Boolean); };
     P.select(id);
     P.testStore(box);
     var names = rows().map(function (r) { return r.milestone; }), mine = [names[1] + ' = for row 2', names[2] + ' = for row 3', names[3] + ' = for row 4'];
@@ -3701,6 +3773,186 @@ function MemoSelfTest() {
       elsewhere('', '');
       P.onStorage(null);
       ok(S.id === id && !P.saved.custom && said() === 'The memo from a file was closed in another tab of this page.' && $('msg').className === 'msg', 'two tabs: the message that another tab closed the file has no kind of its own');
+      P.saveNow();
+      // Open a file reads the storage first. Another tab changed the memo on the page, and this tab lost nothing.
+      // A file that opens takes the place of the message about that, as the checks above hold. A file that does
+      // not open leaves the page with other content than before: the message about the other tab then stays,
+      // behind the message about the file, and the two are announced together.
+      theirs(function (m) { m.status = 'THEIRS 20'; });
+      listen();
+      choose('yamlFile', large);
+      return pause(80);
+    }).then(function () {
+      listened();
+      ok(S.memo.status === 'THEIRS 20' && said() === BIG + ' ' + SHOWS && $('msg').className === 'msg bad',
+        'two tabs: when Open a file finds that another tab changed the memo on the page, and the chosen file is too large, the message that the page shows the version of the other tab stays, behind the message about the file');
+      ok(heard.length === 1 && heard[0] === said() && calm.length === 0, 'two tabs: the two messages are announced together, once, as an error');
+      // The same for a file that is no memo record.
+      theirs(function (m) { m.status = 'THEIRS 20B'; });
+      choose('yamlFile', new File(['title: [' + String.fromCharCode(10)], 'broken.yaml', { type: 'text/yaml' }));
+      return until(function () { return $('msg').className === 'msg bad' && said().indexOf(BIG) < 0; }, 'the message about the file broken.yaml');
+    }).then(function () {
+      ok(S.memo.status === 'THEIRS 20B' && said().length > SHOWS.length + 1 && said().indexOf(' ' + SHOWS) === said().length - SHOWS.length - 1,
+        'two tabs: and so it stays behind the message about a file that cannot be read as a memo record');
+      // A message waits for the first memo, and another tab closes the file that this tab shows. The reader chooses
+      // a file that would open: the page stops, so that the message that waited is read and not replaced.
+      choose('yamlFile', file('twenty-two.yaml', small('Twenty-two')));
+      return until(function () { return !!P.saved.custom && P.saved.custom.name === 'twenty-two.yaml'; }, 'the file twenty-two.yaml to open');
+    }).then(function () {
+      P.saveNow();
+      press('preset:' + id);
+      theirs(function (m) { m.status = 'THEIRS 21'; });
+      P.reveal(['status']); type(['status'], 'MINE 23');
+      press('preset:custom');
+      P.saveNow();
+      elsewhere('', '');
+      choose('yamlFile', file('twenty-three.yaml', small('Twenty-three')));
+      shown = said();
+      return pause(60);
+    }).then(function () {
+      ok(S.id === id && !P.saved.custom && shown.indexOf('The memo from a file was closed in another tab of this page. ' + CLASH) === 0 && said() === shown && undoSays() === REPLACED && S.memo.status === 'MINE 23',
+        'two tabs: when Open a file finds that another tab closed the file, the page stops also for a file that would open, so the message that waited for the memo that it then shows is not replaced by the message that a file is open');
+      choose('yamlFile', file('twenty-three.yaml', small('Twenty-three')));
+      return until(function () { return !!P.saved.custom && P.saved.custom.name === 'twenty-three.yaml'; }, 'the file twenty-three.yaml to open at the second choice');
+    }).then(function () {
+      ok(S.id === 'custom' && said() === 'Opened twenty-three.yaml.', 'two tabs: at the next choice the file opens');
+      // Nothing waits, another tab closes the file, and the chosen file is too large: the message about the closed
+      // file stays too, behind the message about the size.
+      P.saveNow();
+      elsewhere('', '');
+      choose('yamlFile', large);
+      ok(said() === BIG + ' The memo from a file was closed in another tab of this page.' && $('msg').className === 'msg bad' && S.id === id && !P.saved.custom,
+        'two tabs: when Open a file finds that another tab closed the file, and the chosen file is too large, the message about the closed file stays, behind the message about the file');
+      // What a message that waited says about the browser. The storage refuses every write, the memo is not on the
+      // page when the write finds the change of the other tab, and the reader comes back to it.
+      P.saveNow();
+      theirs(function (m) { m.status = 'THEIRS 22'; });
+      P.reveal(['status']); type(['status'], 'MINE 24');
+      press('preset:' + P.presets[1].id);
+      full = true; P.saveNow();
+      press('preset:' + id);
+      ok(said().indexOf(CLASH + ' ' + NOT_KEPT) === 0 && line().indexOf('This browser did not keep your version') > 0 && S.memo.status === 'MINE 24' && stored().status === 'THEIRS 22',
+        'two tabs: a message that waited says that the browser did not keep the version when the storage refused the write and has taken none since');
+      return pause(80);
+    }).then(function () {
+      // A later write is taken while that message stands above the editor: the message follows.
+      full = false; P.saveNow();
+      ok(said().indexOf(CLASH + ' ' + KEEPS) === 0 && said().indexOf('did not keep') < 0 && line().indexOf('Your version is kept in this browser') > 0 && stored().status === 'MINE 24',
+        'two tabs: when the storage takes a later write while that message stands, the message says that the browser now keeps the version, as the line under the product buttons does');
+      return pause(80);
+    }).then(function () {
+      ok($('say').textContent === 'The browser now keeps the version of this tab.', 'two tabs: and the turn is announced, in its turn');
+      // The storage took the write before, and it refuses the one that finds a change of the other tab.
+      theirs(function (m) { m.status = 'THEIRS 23'; });
+      P.reveal(['status']); type(['status'], 'MINE 25');
+      full = true; P.saveNow();
+      ok(said().indexOf(CLASH + ' ' + NOT_KEPT) === 0 && said().indexOf('now keeps') < 0 && stored().status === 'THEIRS 23',
+        'two tabs: the message says that the browser did not keep the version when the storage took the write before and refuses the one that finds the change');
+      // The same for a memo that is not on the page then.
+      full = false; P.saveNow();
+      theirs(function (m) { m.status = 'THEIRS 24'; });
+      P.reveal(['status']); type(['status'], 'MINE 26');
+      press('preset:' + P.presets[1].id);
+      full = true; P.saveNow();
+      press('preset:' + id);
+      ok(said().indexOf(CLASH + ' ' + NOT_KEPT) === 0 && said().indexOf('now keeps') < 0 && stored().status === 'THEIRS 24',
+        'two tabs: and so says a message that waited, when the storage took the write before and refused the one that found the change');
+      // The storage takes the next write before that message is announced: it is announced once, with what holds now.
+      listen();
+      full = false; P.saveNow();
+      return pause(80);
+    }).then(function () {
+      listened();
+      ok(said().indexOf(CLASH + ' ' + KEEPS) === 0 && heard.length === 0 && calm.length === 1 && calm[0] === said(),
+        'two tabs: when the turn comes before the message is announced, the message is announced once, with what holds then');
+      // The other way around: the message says that the browser keeps the version, and the storage then refuses a
+      // change that the reader makes while the message stands.
+      P.reveal(['status']); type(['status'], 'MINE 27');
+      full = true; P.saveNow();
+      ok(said().indexOf(CLASH + ' ' + NOT_KEPT) === 0 && said().indexOf('now keeps') < 0 && line().indexOf('This browser did not keep your version') > 0 && stored().status === 'MINE 26',
+        'two tabs: when the storage refuses a later change while the message stands, the message says that the browser did not keep the version, as the line under the product buttons does');
+      full = false;
+      return pause(80);
+    }).then(function () {
+      ok($('say').textContent === 'The browser did not keep the version of this tab, because its storage is off or full.', 'two tabs: and that turn is announced too');
+      // Another tab writes the same text that this tab could not write: the storage holds the version after all,
+      // and the message follows a read of the storage as it follows a write.
+      theirs(function (m) { m.status = 'MINE 27'; });
+      P.onStorage(null);
+      ok(said().indexOf(CLASH + ' ' + KEEPS) === 0 && said().indexOf('did not keep') < 0 && line().indexOf('Your version is kept in this browser') > 0,
+        'two tabs: the message also follows a read of the storage: when another tab wrote the same text, the browser holds the version of this tab, and the message says so');
+      // Another message takes the place of the message about the other tab: a later write leaves that message alone.
+      P.reveal(['status']); type(['status'], 'MINE 27A');
+      full = true; P.saveNow(); full = false;
+      shown = said();
+      choose('yamlFile', large);
+      P.saveNow();
+      ok(shown.indexOf(CLASH + ' ' + NOT_KEPT) === 0 && said() === BIG && $('msg').className === 'msg bad' && line().indexOf('Your version is kept in this browser') > 0,
+        'two tabs: a message that took the place of the message about the other tab is not changed when a later write turns out the other way');
+      return pause(80);
+    }).then(function () {
+      // A message that is no error stands in front, and its announcement is made when the write finds the change
+      // of the other tab: that message is not announced again, and the sentences about the other tab are, once.
+      P.saveNow();
+      theirs(function (m) { m.status = 'THEIRS 25'; });
+      answer = true; $('resetBtn').click();
+      low = said();
+      return pause(80);
+    }).then(function () {
+      listen();
+      P.saveNow();
+      return pause(80);
+    }).then(function () {
+      listened();
+      ok(low.indexOf('The text of the memo is back to the original.') === 0 && said().indexOf(low + ' ' + CLASH) === 0 && $('msg').className === 'msg ok' && heard.length === 0 && calm.length === 1 && low + ' ' + calm[0] === said(),
+        'two tabs: a message of another kind in front, such as the one after Start over, is not announced a second time either, and the sentences about the other tab are announced once');
+      // The message in front stays in front when the message about the other tab turns.
+      P.reveal(['status']); type(['status'], 'MINE 27B');
+      full = true; P.saveNow(); full = false;
+      ok(said().indexOf(low + ' ' + CLASH + ' ' + NOT_KEPT) === 0 && $('msg').className === 'msg ok', 'two tabs: a message in front stays in front, with its kind, when the message about the other tab turns');
+      // An error stands in front and is announced. An error under another card comes a moment before the write
+      // that finds the change of the other tab.
+      theirs(function (m) { m.status = 'THEIRS 26'; });
+      P.reveal(['status']); type(['status'], 'MINE 28');
+      choose('yamlFile', large);
+      low = said();
+      return pause(80);
+    }).then(function () {
+      listen();
+      choose('diagramFile', new File(['x'], 'notes.txt', { type: 'text/plain' }));
+      P.saveNow();
+      return pause(80);
+    }).then(function () {
+      listened();
+      ok(low === BIG && said().indexOf(low + ' ' + CLASH) === 0 && $('msg').className === 'msg bad' && $('diagramMsg').textContent === PIC,
+        'two tabs: a message under another card does not take the kind of an error from the message above the editor');
+      ok(heard.length === 1 && heard[0] === PIC && calm.length === 1 && low + ' ' + calm[0] === said(),
+        'two tabs: when a message under another card waits to be announced at that moment, it is announced, the error in front is not announced a second time, and the sentences about the other tab are announced once, in their turn');
+      // Messages under two cards that come within a moment are announced together. A message above the editor
+      // that another one replaces within that moment is gone from the page, and it is not announced.
+      P.saveNow();
+      listen();
+      answer = true; $('resetBtn').click();
+      choose('diagramFile', new File(['x'], 'notes.txt', { type: 'text/plain' }));
+      choose('yamlFile', large);
+      return pause(80);
+    }).then(function () {
+      listened();
+      ok(said() === BIG && heard.length === 1 && heard[0] === PIC + ' ' + BIG && calm.length === 0,
+        'messages under two cards that come within a moment are announced together, and a message above the editor that another one replaced within that moment is not announced');
+      // The limit for a record: a file of 2,000,000 bytes opens, and a file with one byte more does not.
+      edge = function (n) { var head = P.toYaml(small('Edge')); return new File([head + '#' + new Array(n - head.length - 1).join('x') + '\n'], 'edge.yaml', { type: 'text/yaml' }); };
+      over = edge(2000001); fit = edge(2000000);
+      choose('yamlFile', over);
+      shown = said();
+      choose('yamlFile', fit);
+      return until(function () { return !!P.saved.custom && P.saved.custom.name === 'edge.yaml'; }, 'the file of 2,000,000 bytes to open');
+    }).then(function () {
+      ok(over.size === 2000001 && fit.size === 2000000 && shown === 'edge.yaml is larger than 2 MB, so it was not opened. A memo record is far smaller.' && S.id === 'custom' && S.memo.part.text === 'Edge',
+        'a record of 2,000,000 bytes opens, and a record with one byte more is refused as too large');
+      // The end of this part, as it was before these checks: no file is open, and the first memo is changed.
+      answer = true; $('closeBtn').click();
+      P.reveal(['status']); type(['status'], 'MINE 29');
       P.saveNow();
       P.testStore(null);
       ok(line().indexOf('The self-test keeps nothing in this browser') > 0, 'two tabs: after the stand-in is taken away, the page keeps nothing again');

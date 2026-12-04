@@ -54,8 +54,8 @@ A **requirement lab** configures the FortiAnalyzer setting, proves it with a pos
 
 ## Implementation and Automation
 
-Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted.
-The placeholders are `<LAB_ADMIN>` for a RADIUS-authenticated administrator, `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run, `<PORT>` for the management port of `faz-202`, `<DEVICE>` for the name that `fgt-202` has in Device Manager, and `<MAIL_USER>`, `<MAIL_PASSWORD>`, and `<FAZ_EMAIL>` for the account that `faz-202` has on `mail-202` (Lab 999.3, step 4) and the address of that account. Addresses are those of Chapter 999. A step that names a GUI pane has no CLI command in Chapter 01.
+Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted, and, where a lab says so, from the CLI Reference.
+The placeholders are `<LAB_ADMIN>` for a RADIUS-authenticated administrator, `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run, `<PORT>` for the management port of `faz-202`, `<DEVICE>` for the name that `fgt-202` has in Device Manager, `<MAIL_USER>`, `<MAIL_PASSWORD>`, and `<FAZ_EMAIL>` for the account that `faz-202` has on `mail-202` (Lab 999.3, step 4) and the address of that account, `<SA_EMAIL>` and `<ISSO_EMAIL>` for the addresses of the two mailboxes that the same step makes, and `<ADMIN>` for your own administrator account (Lab 999.2, step 6). Addresses are those of Chapter 999. A step that names a GUI pane has no CLI command in Chapter 01.
 
 Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes.
 
@@ -185,7 +185,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** From `nms-201`, HTTPS and SSH to `faz-202` are refused, because the address is outside the trusted host. From `admin-201`, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. `<LAB_ADMIN>` cannot change a system setting or see another ADOM.
 
-**Evidence.** The profile, the RADIUS entry with its port and its CA certificate, the administrator account, the interface, and the local-in policy from `show full-configuration`, the refused connections from `nms-201`, and the event log lines for the allowed and the refused logons.
+**Evidence.** The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from `show full-configuration`, the refused connections from `nms-201`, and the event log lines for the allowed and the refused logons.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
 
@@ -620,7 +620,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-3. Send an alert by email when the disk fills. `mail-202` requires an account (Lab 999.3, step 4), so the mail entry gives the account of `faz-202`, and the alert names the mail entry and the address that it sends from. The CLI Reference has `set user` and `set passwd` under `mail`, and `set from` and `set smtp-name` under `alert-event`.
+3. Send an alert by email when the disk fills. `mail-202` requires an account (Lab 999.3, step 4), so the mail entry gives the account of `faz-202`, and the alert names the mail entry and the address that it sends from. The CLI Reference has `set user` and `set passwd` under `mail`, and `set from` and `set smtp-name` under `alert-event`. The requirement names the SA and the ISSO, and `set to` takes one address, so the alert has a destination for each.
 
    ```text
    config system locallog setting
@@ -640,6 +640,12 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
                edit 1
                    set type mail
                    set from <FAZ_EMAIL>
+                   set to <SA_EMAIL>
+                   set smtp-name mail-202
+               next
+               edit 2
+                   set type mail
+                   set from <FAZ_EMAIL>
                    set to <ISSO_EMAIL>
                    set smtp-name mail-202
                end
@@ -648,7 +654,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 4. For the negative test, make the profile `lab-readonly` and its local test account `<LAB_READER>` in the ADOM `lab-202`, with the commands of Lab 3.9, step 2. The baseline holds neither: Lab 3.1 and Lab 3.9 make the profile, and each restores the baseline at its end.
 
-**Positive test.** Send logs from `fgt-202` until the ADOM passes 75 percent of its quota: an alert email for the SA and the ISSO arrives on `mail-202`, and the event log records the alert. The retention periods you set are shown in the data policy.
+**Positive test.** Send logs from `fgt-202` until the ADOM passes 75 percent of its quota: an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on `mail-202`, and the event log records the alert. The retention periods you set are shown in the data policy.
 
 **Negative test.** Log on as `<LAB_READER>`, whose profile `lab-readonly` grants no system setting: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.
 
@@ -739,7 +745,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 **Configure.**
 
 1. Let `faz-202` take syslog from `admin-201`: carry out steps 2, 3, 5, 7, and 8 of Lab 3.8. The baseline cannot take it: it holds no CA certificate of `ca-201`, and it takes syslog over TLS on port 514, its default, while the sender of Lab 999.3 uses port 6514.
-2. Detect a device that stops logging, and use the mail server of Lab 3.10 for the alert, with the account of `faz-202` (Lab 3.10, step 3).
+2. Detect a device that stops logging, and send the alert by email. The baseline holds no mail entry and no alert entry, because Lab 3.10 restores the baseline at its end. Make both as Lab 3.10, step 3 does: the mail entry with the account of `faz-202`, and an alert entry with a destination for the SA and one for the ISSO.
 
    ```text
    config system locallog setting
@@ -754,9 +760,25 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set user <MAIL_USER>
            set passwd <MAIL_PASSWORD>
    end
+   config system alert-event
+       edit lab-silent-alert
+           config alert-destination
+               edit 1
+                   set type mail
+                   set from <FAZ_EMAIL>
+                   set to <SA_EMAIL>
+                   set smtp-name mail-202
+               next
+               edit 2
+                   set type mail
+                   set from <FAZ_EMAIL>
+                   set to <ISSO_EMAIL>
+                   set smtp-name mail-202
+               end
+   end
    ```
 
-3. In the GUI under Incidents & Events, create an event handler that matches a test event from more than one device. Give it the severity your organization defines for that event, and add an email notification to the SA and the ISSO. System alerts use `config system alert-event`, as in Lab 3.10.
+3. In the GUI under Incidents & Events, create an event handler that matches a test event from more than one device. Give it the severity your organization defines for that event, and add an email notification to the SA and the ISSO. System alerts, such as the one about a silent device, use the alert entry of step 2.
 4. In the same pane, open an incident for the event. If the handler of your release can create the incident itself, use that, and record the time between the event and the incident.
 5. Chapter 01 also lists indicators of compromise for this requirement (`config system log ioc`). The service needs a license, which this lab does not have, so the lab leaves it out and records that.
 
@@ -764,7 +786,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** While `fgt-202` logs normally, no alert about a silent device is sent. An event that does not match the handler raises nothing. Cause the test event on one device only, if your handler requires several: no event is raised.
 
-**Evidence.** The `locallog` and `mail` settings from `show full-configuration`, the handler, the two alert emails with their times, the event with its severity, and the incident with its time.
+**Evidence.** The `locallog`, `mail`, and `alert-event` settings from `show full-configuration`, the handler, the two alert emails with their times, the event with its severity, and the incident with its time.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202`, `fgt-202`, and `mail-202` (Lab 999.4).
 
@@ -857,7 +879,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Configure.**
 
-1. Confirm that no setting disables an inactive account. In the CLI, enter each of these contexts and type `set ?`, and search the output for an inactivity option. Keep the output.
+1. Confirm that no setting disables an inactive account. In the CLI, enter each of these contexts and type `set ?`, and search the output for an inactivity option. Keep the output. Under `config system admin user`, look at your own account, `<ADMIN>`, and leave with `abort`, which saves nothing: a name that the unit does not hold would make a new account (CLI Reference, `admin user`).
 
    ```text
    config system admin setting
@@ -867,12 +889,12 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
        set ?
    end
    config system admin user
-       edit <LAB_ADMIN>
+       edit <ADMIN>
            set ?
-   end
+   abort
    ```
 
-2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account with the commands of Lab 3.1, step 2, which first install the CA certificate of `ca-201`, and keep one local account for emergencies. Review the local account by a documented procedure.
+2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account. The baseline holds no CA certificate of `ca-201`, no profile `lab-readonly`, and no RADIUS entry. So install the CA certificate with the commands of Lab 3.4, step 1, make the profile with the commands of Lab 3.1, step 1, and then use the commands of Lab 3.1, step 2, which make the RADIUS entry and the account `<LAB_ADMIN>`. Keep one local account for emergencies, and review it by a documented procedure.
 3. Confirm that release 7.6 has no SHA-2 choice for SAML signatures. Chapter 01 lists the four options `digest-method`, `signature-algorithm`, `idp-digest-method`, and `idp-signature-algorithm` as 8.0.0 and later. Type `set ?` in the context and keep the output.
 
    ```text
@@ -893,7 +915,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 ## Lab Verification
 
-Complete this sign-off once Labs 3.1 to 3.15 have been run end to end, including each negative test. Until then, the labs are unverified, and the commands in this chapter come from Chapter 01 and have not been run in this lab.
+Complete this sign-off once Labs 3.1 to 3.15 have been run end to end, including each negative test. Until then, the labs are unverified, and the commands in this chapter come from Chapter 01 and, where a lab says so, from the CLI Reference, and have not been run in this lab.
 
 - **Lab verified by:** *pending*
 - **Date:** *pending*

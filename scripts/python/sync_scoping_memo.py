@@ -46,6 +46,11 @@ the place of each of these:
 - one of the characters U+0085, U+2028, and U+2029 written as it is, because
   PyYAML takes each of them for a line end and the page takes it for text
   (written as an escape in quotation marks, both read it alike);
+- a byte order mark, the character U+FEFF, after the first character of the
+  file, because it cannot be seen, and because the page reads a second mark
+  at the start of a file as no character while PyYAML reads it as the first
+  character of the first key (one mark at the very start passes, and so does
+  the character written as an escape in quotation marks);
 - a key of digits only in a mapping with other keys, because a browser orders
   such keys by their value and puts them before the other keys (a key with a
   zero in front, as 007, and a number from 4294967295 on in quotation marks
@@ -62,6 +67,10 @@ the place of each of these:
   more than the block around the brackets (at the top of a record, where no
   block stands around them: less than the line on which they open). The page
   cannot read a file with the second or the third;
+- a block text whose sign (| or >) stands on a line after its key or its
+  hyphen and is not indented more than that key or hyphen, because PyYAML
+  takes the text as the value all the same, and the page cannot read the
+  file;
 - more than one line with the end mark of a document (three dots), and line
   ends with two carriage returns, because the page does not read such a file
   as YAML does;
@@ -126,6 +135,10 @@ MAX_INDEX_KEY = 4294967295
 # Three characters that PyYAML takes for line ends, by the rules of YAML 1.1, and that the page takes for text.
 ODD_LINE_END = re.compile("[\u0085\u2028\u2029]")
 ODD_LINE_END_NAMES = {"\u0085": "next line", "\u2028": "line separator", "\u2029": "paragraph separator"}
+# One byte order mark at the start of a file is no character for PyYAML and for the page. A browser takes one mark
+# away when it reads a file and the YAML reader of the page takes away one more, so the page reads a second mark at
+# the start as no character too, and PyYAML reads it as the first character of the first key.
+BYTE_ORDER_MARK = chr(0xFEFF)
 YAML_TAG = "tag:yaml.org,2002:"
 # The top-level keys of a record that are not sections (META in the page).
 NOT_SECTIONS = ("title", "status", "note", "header", "revision_history")
@@ -291,10 +304,26 @@ def memo_loader():
             if indent < need and raw[rest] not in "\r\n":
                 raise RecordRule(
                     "a text with no quotation marks inside brackets or braces goes on in a line that is indented too little, "
-                    f"and the page cannot read the file then. Indent the line by {need} or more spaces, or put the text on one line",
+                    f"and the page cannot read the file then. Indent the line by {need} or more spaces, or put the text on one "
+                    "line. If the text ends on the line before, a bracket or a brace is not closed there: close it",
                     start,
                     rest,
                 )
+
+    def block_sign(event, parent):
+        """A block text whose sign (| or >) stands on a line after its key or its hyphen, at the column of that key or
+        hyphen or to the left of it. PyYAML takes the text that follows as the value. The page takes a value on a line
+        of its own only when that line is indented more, and then it cannot read the file."""
+        mark = event.start_mark
+        around = parent.start_mark if parent is not None else None
+        if mark is None or around is None or mark.column > around.column:
+            return
+        raise RecordRule(
+            "the sign of a block text (| or >) stands on a line of its own and is not indented more than the key or the "
+            "hyphen that it belongs to. YAML takes the text as the value all the same, and the page cannot read the file "
+            "then. Put the sign on the line of the key or the hyphen, or indent it more",
+            mark,
+        )
 
     def lone_hyphen(event):
         """A hyphen with no quotation marks that stands alone inside brackets or braces, right before a comma, a
@@ -344,13 +373,15 @@ def memo_loader():
             if tag is not None:
                 name = "!!" + tag[len(YAML_TAG) :] if tag.startswith(YAML_TAG) else tag
                 raise RecordRule(
-                    f"the record holds the YAML tag {name}, and a record has no tags. "
+                    f"the record holds the YAML tag {shown(name)}, and a record has no tags. "
                     "Take the tag out, and put a value that must stay text in quotation marks",
                     mark,
                 )
             if isinstance(event, yaml.ScalarEvent):
                 if event.style in ("'", '"'):
                     quoted_lines(event)
+                elif event.style in ("|", ">"):
+                    block_sign(event, parent)
                 elif event.style is None and self.flow_need is not None:
                     lone_hyphen(event)
                     plain_lines(event, self.flow_need)
@@ -573,6 +604,14 @@ def build() -> tuple[dict, list[str], list[str]]:
                 f"which the page and this script read in different ways (line {line_of(text, odd.start())}). Take it out."
             )
             continue
+        mark = text.find(BYTE_ORDER_MARK, 1)
+        if mark >= 0:
+            problems.append(
+                f"{name}: the record holds a byte order mark, the character U+FEFF, after its first character "
+                f"(line {line_of(text, mark)}). The mark cannot be seen, and at the start of a file the page and this "
+                "script read a second mark in different ways. Take it out."
+            )
+            continue
         doubled = text.find(chr(13) + chr(10))
         if doubled >= 0:
             # read_bytes has made LF of each CR LF, so this is CR CR LF, which a tool can write by mistake. PyYAML
@@ -611,7 +650,10 @@ def build() -> tuple[dict, list[str], list[str]]:
             elif "but got '?'" in what or (flow and "but found '?'" in what):
                 advice = ". Put a text with a question mark inside brackets or braces in quotation marks"
             elif flow and ("but got '-'" in what or "but found '-'" in what):
-                advice = ". Put a hyphen that stands alone inside brackets or braces in quotation marks"
+                advice = (
+                    ". Inside brackets or braces, put a hyphen that stands alone, or a text that starts with a hyphen "
+                    "and a space, in quotation marks"
+                )
             problems.append(f"{name}: {lead}{what}{advice}" + (f" (line {line})" if line else ""))
             continue
         except (ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError) as error:
