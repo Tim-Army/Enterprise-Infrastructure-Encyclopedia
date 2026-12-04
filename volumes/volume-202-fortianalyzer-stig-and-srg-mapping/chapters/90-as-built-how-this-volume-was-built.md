@@ -44,7 +44,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. The baseline holds neither the accounts nor the certificate. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. The lab has not been built |
 | The Lab column of Chapters 01 and 02 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the STIG Scoping Memo Builder | Version 0.2 on 2026-12-03, after a review. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the STIG Scoping Memo Builder | Version 0.2 on 2026-12-03, after a review. Version 0.3 on 2026-12-04, with two changes that the owner asked for. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Written directly from Volume CLXXII's Chapter 90, the two chapters, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -410,6 +410,16 @@ alert email still give the shorter commands. They wait for a change of their
 own, because the CSV files are made from those rows. Until then, the labs hold
 the fuller commands. All of this rests on the 8.0.0 reference: no lab has been
 run.
+
+Version 0.3 of 2026-12-04 has two changes that the owner asked for. The line of
+sources under the table of platforms is gone. The list under TOE Documentation
+now names the documents of one release, 7.6: the New Features Guide, and four
+that the program still fills in, which are the CLI Reference, the
+Administration Guide, the installation guide for the hypervisor, and the
+Release Notes. The list no longer names the New Features Guides of the other
+releases or the 8.0.0 CLI Reference. The commands of the memo still come from
+that reference. The header of the memo and risk R3 say so, and the entry for
+the 7.6 CLI Reference points to that risk.
 
 To change the memo for every reader, edit the record, and then run the script
 that rewrites the copy in the page:

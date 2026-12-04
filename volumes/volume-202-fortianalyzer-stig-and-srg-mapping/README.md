@@ -90,7 +90,7 @@ the DISA approver before the STIG is written. The memo for FortiAnalyzer selects
 Network Device Management SRG, with FortiAnalyzer 7.6.x on a FortiAnalyzer-VM
 as the Target of Evaluation. It follows the memo for the FortiSwitch of
 [Volume CCI](../volume-201-fortiswitch-stig-and-srg-mapping/README.md) section
-by section. It is a draft (version 0.2 of 2026-12-03), and it is not a
+by section. It is a draft (version 0.3 of 2026-12-04), and it is not a
 DISA-published form. Items in `[brackets]` need a decision or a fact from the
 program, and items marked "proposed" need confirmation from DISA.
 

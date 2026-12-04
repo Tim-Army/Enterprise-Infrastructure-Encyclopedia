@@ -6,8 +6,8 @@ note: >-
   a fact from the program. Items marked "proposed" need confirmation.
 
 header:
-  memo_id_version: "[Memo ID] v0.2 (draft)"
-  date: "2026-12-03 (draft)"
+  memo_id_version: "[Memo ID] v0.3 (draft)"
+  date: "2026-12-04 (draft)"
   product: Fortinet FortiAnalyzer
   platforms_covered: "FortiAnalyzer-VM (one unit in the lab, and an optional second unit for log aggregation). [Hardware models, if the deployment uses them]"
   product_versions: >-
@@ -31,6 +31,10 @@ revision_history:
     date: "2026-12-03"
     author: "[Author]"
     modifications: "Figure 1 and Test Configuration: the test workstation is on a management network and reaches the FortiAnalyzer through a gateway. Log Reception Settings, prerequisite 5, and Test Log Sources: strict client certificate mode needs a trusted-client entry for each syslog sender, and it is applied to port 6514. Wording: x in 7.6.x is the patch number, SNMPv3 sends traps, and SRG-APP-000172-AU-002550 is described by its own text."
+  - version: "0.3"
+    date: "2026-12-04"
+    author: "[Author]"
+    modifications: "Platforms: the line of sources under the table is removed. TOE Documentation: the list names the documents of one release, 7.6."
 
 executive_summary_and_charter_alignment:
   memo_overview: >-
@@ -125,16 +129,11 @@ scope_and_toe_description:
       role_in_deployment: "Collector that aggregates its logs to the first unit. Lab host faz-202b. Needed only if several log servers exist."
       resources_and_ports: "[vCPU, memory, log disk size, and ports]"
       other_details: "Same image and build as the first unit."
-  platforms_sources: >-
-    Lab roles: Enterprise Infrastructure Encyclopedia, Volume CCII, Chapter 999.
-    Resource sizes must come from the FortiAnalyzer 7.6 release notes or
-    datasheet and from the program's log volume.
   toe_documentation:
     description: "The documentation versions used are recorded here so the assessment can be repeated. Documentation outside this list is not relied on to configure or assess the FortiAnalyzer."
     documents:
-      - "FortiAnalyzer New Features Guides for 7.0, 7.2, 7.4, 7.6, and 8.0"
-      - "FortiAnalyzer 8.0.0 CLI Reference (to be replaced by the 7.6 CLI Reference; see risk R3)"
-      - "[FortiAnalyzer 7.6 CLI Reference, version]"
+      - "FortiAnalyzer 7.6 New Features Guide"
+      - "[FortiAnalyzer 7.6 CLI Reference, version] (the commands of this memo are not yet checked against it; see risk R3)"
       - "[FortiAnalyzer 7.6 Administration Guide, version]"
       - "[FortiAnalyzer-VM 7.6 installation guide for the hypervisor, version]"
       - "[FortiAnalyzer 7.6 Release Notes, version]"

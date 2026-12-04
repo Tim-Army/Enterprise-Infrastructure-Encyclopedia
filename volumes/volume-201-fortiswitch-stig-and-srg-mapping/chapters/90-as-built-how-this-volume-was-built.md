@@ -1367,6 +1367,14 @@ not ended when this text was written.
 diagrams to the portal at `interactive/`, and links the page on the portal's
 front page.
 
+The page went to the published site with the commit of 2026-12-04. After the
+deploy of that commit, the published page, the two records, and the two
+diagrams were the files of the commit, byte for byte. The front page of the
+portal had the link, and the self-test of the published page passed 324 checks
+in a Chromium browser. A second commit of that day brought version 0.3 of the
+FortiAnalyzer memo, which Chapter 90 of Volume CCII describes. It changed that
+record and its copy in the page, and no code of the page.
+
 ### The move from Volume CLXXII
 
 The move changed these things:
