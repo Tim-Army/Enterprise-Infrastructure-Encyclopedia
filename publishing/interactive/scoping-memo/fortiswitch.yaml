@@ -1,13 +1,13 @@
 title: "STIG Scoping Memo: FortiSwitch"
-status: DRAFT
+status: ""
 note: >-
   This is not a DISA-published form. Confirm with DISA (disa.stig_spt@mail.mil)
   whether a specific format is required. Items in [brackets] need a decision or
   a fact from the program. Items marked "proposed" need confirmation.
 
 header:
-  memo_id_version: "[Memo ID] v0.22 (draft)"
-  date: "2026-10-29 (draft)"
+  memo_id_version: "[Memo ID]"
+  date: "2026-10-29"
   product: Fortinet FortiSwitch (FortiSwitchOS)
   models_covered: FortiSwitch 2048F and FortiSwitch 648F-FPOE (two units of each in the lab)
   product_versions: >-
@@ -27,7 +27,7 @@ revision_history:
   - version: "0.1"
     date: "2026-10-29"
     author: "[Author]"
-    modifications: "Initial draft: SRG selection, boundary, inheritance, signatures."
+    modifications: "Initial version: SRG selection, boundary, inheritance, signatures."
 
 executive_summary_and_charter_alignment:
   memo_overview: >-
@@ -427,7 +427,7 @@ governance_roles_and_authorities:
     gates:
       - {gate: "G1  Intent", criteria: Vendor STIG Intent Form submitted and accepted., decision_by: DISA STIG team}
       - {gate: "G2  Scope", criteria: Applicability questionnaire returned; this memo countersigned., decision_by: DISA approver}
-      - {gate: "G3  Draft", criteria: Initial draft covers every in-scope SRG requirement with a status; inherited items reference their layer., decision_by: DISA STIG reviewer}
+      - {gate: "G3  Initial", criteria: Initial submission covers every in-scope SRG requirement with a status; inherited items reference their layer., decision_by: DISA STIG reviewer}
       - {gate: "G4  Final", criteria: Review comments closed; SRG versions re-verified; memo and STIG consistent., decision_by: DISA approver}
 
 inheritance_and_operational_environment:
@@ -588,7 +588,7 @@ schedule_and_milestone_management:
     - {milestone: Applicability questionnaire returned, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
     - {milestone: Introductory meeting, target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
     - {milestone: Scoping memo countersigned (gate G2), target_date: "[YYYY-MM-DD]", owner: DISA approver}
-    - {milestone: Initial draft submitted (gate G3), target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: Initial submission (gate G3), target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
     - {milestone: DISA review comments returned, target_date: "[YYYY-MM-DD]", owner: DISA STIG reviewer}
     - {milestone: Final submission and publication (gate G4), target_date: "[YYYY-MM-DD]", owner: DISA approver}
   schedule_control: >-
@@ -658,14 +658,14 @@ quality_change_and_compliance_governance:
   version_control: >-
     Before any change, the current memo is copied to the versions folder with its
     version number and date in the file name (for example
-    STIG-Scoping-Memo-FortiSwitch-DRAFT_v0.1_2026-10-29.docx). The version number
+    STIG-Scoping-Memo-FortiSwitch_v0.1_2026-10-29.docx). The version number
     in the header and the revision history are updated with every change.
     Versions are never edited after they are stored.
   regulatory_and_policy_compliance: >-
     The memo follows the DISA vendor STIG process. Cryptography and vendor
     support lifecycle claims are recorded under toe_identification. [Any
     further policy the program must meet.]
-  review_cadence: "[e.g. at each initial-draft milestone and before publication]."
+  review_cadence: "[e.g. at the initial submission milestone and before publication]."
 
 closure_and_signatures:
   statement: >-

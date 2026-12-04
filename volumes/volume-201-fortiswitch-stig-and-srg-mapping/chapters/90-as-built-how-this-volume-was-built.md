@@ -227,7 +227,7 @@ in `diagrams/` beside the Chapter 999 topology.
 ### Lessons learned from the Chapter 08 research
 
 Checking the console server's hardware against the vendor's own sources, over
-several rounds on 2026-11-06, changed the chapter more than the first draft
+several rounds on 2026-11-06, changed the chapter more than its first version
 suggested. The lessons apply to any chapter written without the device in hand.
 
 - **A first answer from a search snippet or a family manual is a guess.** The
@@ -718,6 +718,21 @@ added the record for FortiAnalyzer. On 2026-12-03 and 2026-12-04 the page, the
 script, and the records were reviewed and corrected, and on 2026-12-04 they
 came into the repository.
 
+On 2026-12-04 the owner set three rules, and since then each memo of the page
+is a template. A program takes a memo from the page, gives it its own memo ID
+and version number, and keeps its own revision history. So a record has no
+status word under its title. Its header field Memo ID / version holds
+`[Memo ID]` and no number, and its Date field holds the day of the first
+writing. Its revision history has one row, for the first version. A change to a
+record of the page is not an update of a program's memo, so it adds no row and
+no version number. This chapter and the commit record such a change, by date.
+The FortiSwitch memo still has the 159 blocks of the Word file of 2026-10-29,
+and seven of them were worded anew: the status line, which is now empty and is
+not printed, the header, the first row of the revision history, gate G3 (now G3
+Initial), the milestone of that gate (now Initial submission), and the examples
+under Version Control and Review Cadence. The text of the other 152 blocks is
+the text of that Word file.
+
 The page is one self-contained file. It holds a copy of each record and each
 diagram, the `js-yaml` library (MIT license, with its license text), and the
 code that writes the Word file. It needs no server, and it sends nothing
@@ -843,26 +858,31 @@ anywhere. It works like this:
   chooses it again. When the page mended a file, the browser keeps its notes
   with the file. They stay under the product buttons while the memo from that
   file is open, also after a reload and in a second tab.
-- **File names.** The reader can name the files as copies for the versions
-  folder. The page then adds the version and the date of the memo. It reads the
+- **File names.** The files are named after the product, as in
+  `STIG-Scoping-Memo-FortiSwitch.docx`. When the reader writes a status word
+  under the title, the name ends with it. The reader can name the files as
+  copies for the versions folder. The page then adds the version of the header,
+  when it has one, and the date of the memo. The memos of the page have no
+  version number, so their copies get the date alone. The page reads the
   version from the header field Memo ID / version: a `v` with a number that
   stands alone. A `v` outside brackets counts before one inside them, so
-  `FSW-REV2 v0.22 (draft)` gives 0.22, and `FSW-REV2 (supersedes v0.21)` gives
+  `FSW-REV2 v0.22 (signed)` gives 0.22, and `FSW-REV2 (supersedes v0.21)` gives
   0.21. In each of the two places, the last one counts. The release of an SRG
   or a STIG, as in `V5R5` or `v5r5`, is never the version. After a small `v`,
-  what follows the number does not matter, so `v0.22-DRAFT` gives 0.22 and
+  what follows the number does not matter, so `v0.22-FINAL` gives 0.22 and
   `v1.0-rc1` gives 1.0. A capital `V` whose number is joined to a name, as in
   `V7.6-FSW` or `V2X`, can be a part of an ID. It counts only when the field
   holds nothing else that reads as a version, so `SM-2026 V7.6-FSW` gives 7.6.
   Such a name begins with a capital letter, or after a hyphen or an underscore
-  with a digit, as in `V7.6-2X`. After a hyphen or an underscore, one of the
-  status words draft, final, rc, rev, alpha, and beta, or a number alone, is
-  not a name, so `V1.0-RC1` and `V1.0-2` count like a small `v`. A `v` that
-  ends the memo ID after a hyphen or an underscore, as in `FSW-001-v0.22`,
-  counts when no `v` stands alone, also with one of those status words after
-  it. With a number after it, it counts only when its version has a dot:
-  `FSW-001-v0.22-2` gives 0.22, and `FSW-v2-001` gives no version, because the
-  `v2` there is a part of the ID. The page shows the names before the download.
+  with a digit, as in `V7.6-2X`. After a hyphen or an underscore, a status word
+  that the page knows, such as final, rc, rev, alpha, or beta, or a number
+  alone, is not a name, so `V1.0-RC1` and `V1.0-2` count like a small `v`. A
+  `v` that ends the memo ID after a hyphen or an underscore, as in
+  `FSW-001-v0.22`, counts when no `v` stands alone, also with one of those
+  status words after it. With a number after it, it counts only when its
+  version has a dot: `FSW-001-v0.22-2` gives 0.22, and `FSW-v2-001` gives no
+  version, because the `v2` there is a part of the ID. The page shows the names
+  before the download.
 - **What the browser keeps.** The changes stay in the local storage of the
   reader's browser. The browser keeps the changed text of a memo until the
   reader selects Start over from the original, the choice of lab diagram
@@ -914,15 +934,21 @@ Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 324 checks.
-  One check compares the text that the page writes for the FortiSwitch memo
-  with a fingerprint of the text of the Word file of 2026-10-29. That check
-  applies while the record is version 0.22.
-- **The comparison with the Word file of 2026-10-29.** LibreOffice rendered
-  two Word files to PDF: the one of 2026-10-29, and the one that the page
-  wrote in a browser from the record. Both have 18 pages, the text of every
-  page is the same, and no pixel differs at 60 dots per inch. The comparison
-  was made on 2026-12-02 and again on 2026-12-03, after the corrections.
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 336 checks. One
+  check compares the text that the page writes for the FortiSwitch memo with a
+  fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
+  template, that check leaves out the seven blocks that were worded anew and
+  covers the other 152. Two checks for each memo hold the rules of a template:
+  no status word, no version number in the header, a date alone in the Date
+  field, one row in the revision history, and files named after the product
+  alone.
+- **The comparison with the Word file of 2026-10-29.** LibreOffice rendered two
+  Word files to PDF: the one of 2026-10-29, and the one that the page wrote in
+  a browser from the record. Both have 18 pages, the text of every page is the
+  same, and no pixel differs at 60 dots per inch. The comparison was made on
+  2026-12-02 and again on 2026-12-03, after the corrections. Since 2026-12-04
+  the file of the page differs from the one of 2026-10-29 in the seven blocks
+  of the template, and it still has 18 pages.
 - **The copy check.** `scripts/python/sync_scoping_memo.py --check` runs in
   `scripts/bash/validate.sh`. It fails when a copy in the page differs from
   its record or its diagram. It needs only the Python standard library. It
@@ -975,8 +1001,8 @@ on purpose. The choice of lab diagram is not written into the record. A click
 on a paragraph in the preview opens its part only with a mouse, because the
 list of parts beside the preview opens every part with the keyboard. The SVG
 file that the FortiSwitch record names is not in the repository. The
-FortiSwitch record also keeps the text of version 0.22: two points about its
-wording were corrected in the FortiAnalyzer record only.
+FortiSwitch record also keeps the text of the Word file of 2026-10-29: two
+points about its wording were corrected in the FortiAnalyzer record only.
 
 A second pass on the same day tested each of the 57 points again, by running
 the page and the script, not by reading the corrections. It found 52
@@ -1071,8 +1097,8 @@ corrected from the CLI Reference. The main ones:
   did not move with the parties. A Fill with an answer that itself holds an
   item of the same text put an answer at another item.
 - **The version in the file names.** The rule about a part of an ID also
-  dropped `v0.22-DRAFT` and `v1.0-RC1`, which the page had read before the
-  third pass.
+  dropped a version with a status word after it, such as `v1.0-RC1`, which the
+  page had read before the third pass.
 - **Reading a file.** The line in the message about a YAML tag was the line
   of a comment with an exclamation mark, when one stood before the tag.
 - **The storage.** The line about a storage that is off or full also came
@@ -1352,9 +1378,9 @@ corrected from the CLI Reference. The main ones:
 - **These documents.** The list of the fifth check and the bullet
   **One source** said that the script lets a key pass that is a number above
   4294967294. It does so only when the number stands in quotation marks, and
-  both now say that. Chapter 90 of Volume CCII said that version 0.2 of the
-  FortiAnalyzer memo corrects five points, and its list had six bullets. The
-  sixth was about the labs, and it now stands after the list.
+  both now say that. Chapter 90 of Volume CCII said that the corrections of
+  2026-12-03 to the FortiAnalyzer memo are five points, and its list had six
+  bullets. The sixth was about the labs, and it now stands after the list.
 
 The session that made the corrections of this second part also tested them,
 with the tests that the list above names. The full checks ended by one rule: a
@@ -1371,9 +1397,25 @@ The page went to the published site with the commit of 2026-12-04. After the
 deploy of that commit, the published page, the two records, and the two
 diagrams were the files of the commit, byte for byte. The front page of the
 portal had the link, and the self-test of the published page passed 324 checks
-in a Chromium browser. A second commit of that day brought version 0.3 of the
+in a Chromium browser. A second commit of that day changed two parts of the
 FortiAnalyzer memo, which Chapter 90 of Volume CCII describes. It changed that
-record and its copy in the page, and no code of the page.
+record and its copy in the page, and no code of the page. After its deploy, the
+published files were again the files of the commit, and the self-test of the
+published page passed the same 324 checks.
+
+A third commit of that day made the memos templates, as the second paragraph of
+this section says. It changed both records and four things on the page. The
+second tile at the top shows the date of the memo when the header has no
+version number, and the button of the memo shows the date alone. A status line
+with no text is not printed, in the preview or in the Word file, and the title
+then stands 10 points above the text under it. The text under How the files are
+made says that the memos are templates. The option for the file names says that
+the version is added when the header has one. The self-test has 13 more checks,
+336 in all: the rules of a template, the tile, the status line, and the
+comparison with the Word file of 2026-10-29 in its new form. The checks of the
+tile, of the status line with no text, and of the rules of a template failed
+against the code or the records from before the change, and the comparison
+failed when one word of another block was changed.
 
 ### The move from Volume CLXXII
 

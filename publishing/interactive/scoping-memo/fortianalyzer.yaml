@@ -1,13 +1,13 @@
 title: "STIG Scoping Memo: FortiAnalyzer"
-status: DRAFT
+status: ""
 note: >-
   This is not a DISA-published form. Confirm with DISA (disa.stig_spt@mail.mil)
   whether a specific format is required. Items in [brackets] need a decision or
   a fact from the program. Items marked "proposed" need confirmation.
 
 header:
-  memo_id_version: "[Memo ID] v0.3 (draft)"
-  date: "2026-12-04 (draft)"
+  memo_id_version: "[Memo ID]"
+  date: "2026-12-02"
   product: Fortinet FortiAnalyzer
   platforms_covered: "FortiAnalyzer-VM (one unit in the lab, and an optional second unit for log aggregation). [Hardware models, if the deployment uses them]"
   product_versions: >-
@@ -26,15 +26,7 @@ revision_history:
   - version: "0.1"
     date: "2026-12-02"
     author: "[Author]"
-    modifications: "Initial draft: SRG selection, boundary, inheritance, signatures."
-  - version: "0.2"
-    date: "2026-12-03"
-    author: "[Author]"
-    modifications: "Figure 1 and Test Configuration: the test workstation is on a management network and reaches the FortiAnalyzer through a gateway. Log Reception Settings, prerequisite 5, and Test Log Sources: strict client certificate mode needs a trusted-client entry for each syslog sender, and it is applied to port 6514. Wording: x in 7.6.x is the patch number, SNMPv3 sends traps, and SRG-APP-000172-AU-002550 is described by its own text."
-  - version: "0.3"
-    date: "2026-12-04"
-    author: "[Author]"
-    modifications: "Platforms: the line of sources under the table is removed. TOE Documentation: the list names the documents of one release, 7.6."
+    modifications: "Initial version: SRG selection, boundary, inheritance, signatures."
 
 executive_summary_and_charter_alignment:
   memo_overview: >-
@@ -428,7 +420,7 @@ governance_roles_and_authorities:
     gates:
       - {gate: "G1  Intent", criteria: Vendor STIG Intent Form submitted and accepted., decision_by: DISA STIG team}
       - {gate: "G2  Scope", criteria: "Applicability questionnaire returned; the decisions in section 1 answered; this memo countersigned.", decision_by: DISA approver}
-      - {gate: "G3  Draft", criteria: Initial draft covers every in-scope SRG requirement with a status; inherited items reference their layer., decision_by: DISA STIG reviewer}
+      - {gate: "G3  Initial", criteria: Initial submission covers every in-scope SRG requirement with a status; inherited items reference their layer., decision_by: DISA STIG reviewer}
       - {gate: "G4  Final", criteria: Review comments closed; SRG versions re-verified; memo and STIG consistent., decision_by: DISA approver}
 
 inheritance_and_operational_environment:
@@ -638,7 +630,7 @@ schedule_and_milestone_management:
     - {milestone: Applicability questionnaire returned, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
     - {milestone: Introductory meeting, target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
     - {milestone: Scoping memo countersigned (gate G2), target_date: "[YYYY-MM-DD]", owner: DISA approver}
-    - {milestone: Initial draft submitted (gate G3), target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: Initial submission (gate G3), target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
     - {milestone: DISA review comments returned, target_date: "[YYYY-MM-DD]", owner: DISA STIG reviewer}
     - {milestone: Final submission and publication (gate G4), target_date: "[YYYY-MM-DD]", owner: DISA approver}
   schedule_control: >-
@@ -653,7 +645,7 @@ raid_management:
       response: "Ask Fortinet Federal for the certificate or the validation status of the build, and check the NIST CMVP list, before gate G2. If there is none, choose a validated release or record an open CAT I finding."
     - id: R2
       risk_or_limitation: "67 of the 127 Central Log Server requirements have no mapping yet, 5 of them CAT I."
-      effect: The draft would be incomplete at gate G3.
+      effect: The initial submission would be incomplete at gate G3.
       response: "Give each one a status before gate G3, CAT I first. Many concern the same settings as mapped requirements."
     - id: R3
       risk_or_limitation: "Commands and defaults come from the 8.0.0 CLI Reference, and the lab procedures have not been run."
@@ -721,14 +713,14 @@ quality_change_and_compliance_governance:
   version_control: >-
     Before any change, the current memo is copied to the versions folder with its
     version number and date in the file name (for example
-    STIG-Scoping-Memo-FortiAnalyzer-DRAFT_v0.1_2026-12-02.docx). The version
+    STIG-Scoping-Memo-FortiAnalyzer_v0.1_2026-12-02.docx). The version
     number in the header and the revision history are updated with every change.
     Versions are never edited after they are stored.
   regulatory_and_policy_compliance: >-
     The memo follows the DISA vendor STIG process. Cryptography and vendor
     support lifecycle claims are recorded under TOE Identification. [Log
     retention policy and any further policy the program must meet.]
-  review_cadence: "[e.g. at each initial-draft milestone and before publication]."
+  review_cadence: "[e.g. at the initial submission milestone and before publication]."
 
 closure_and_signatures:
   statement: >-

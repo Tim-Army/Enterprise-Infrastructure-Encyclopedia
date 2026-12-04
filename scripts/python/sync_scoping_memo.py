@@ -107,7 +107,7 @@ TEST_CONFIGURATION = ("assessment_method_evidence_and_test_configuration", "test
 # memo, which is the model for the others. A record that is not listed comes after these, by name.
 ORDER = ["fortiswitch", "fortianalyzer"]
 # Files that a record names and that were never in the repository. The page tells the reader that such a file
-# is not on the page. The FortiSwitch memo, version 0.22, names an SVG file of its diagram.
+# is not on the page. The FortiSwitch memo names an SVG file of its diagram.
 KNOWN_MISSING = {"Lab-Diagram-FortiSwitch.svg"}
 # The page reads a record with these rules (see fromYaml in the page), and so does this script.
 WHOLE_NUMBER = r"^(?:0|-?[1-9][0-9]*)\Z"

@@ -44,7 +44,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. The baseline holds neither the accounts nor the certificate. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. The lab has not been built |
 | The Lab column of Chapters 01 and 02 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the STIG Scoping Memo Builder | Version 0.2 on 2026-12-03, after a review. Version 0.3 on 2026-12-04, with two changes that the owner asked for. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the STIG Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Written directly from Volume CLXXII's Chapter 90, the two chapters, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -276,14 +276,13 @@ the settings are documented to do, so the first run may correct them.
 
 ### The scoping memo
 
-The STIG scoping memo for FortiAnalyzer was written on 2026-12-02 (version
-0.1), on the model of the FortiSwitch memo of Volume CCI (version 0.22 of
-2026-10-29). It has the same eleven sections in the same order. It was written
-from this volume: the SRG selection and the requirement coverage from Chapter
-01, the prerequisites and the lab configuration from Chapters 01 and 999, and
-the gap requirements from the gap lab of Chapter 03. The certification status
-comes from Fortinet's product certification pages for FIPS and Common
-Criteria, read on 2026-12-02.
+The STIG scoping memo for FortiAnalyzer was written on 2026-12-02, on the model
+of the FortiSwitch memo of Volume CCI, which dates from 2026-10-29. It has the
+same eleven sections in the same order. It was written from this volume: the
+SRG selection and the requirement coverage from Chapter 01, the prerequisites
+and the lab configuration from Chapters 01 and 999, and the gap requirements
+from the gap lab of Chapter 03. The certification status comes from Fortinet's
+product certification pages for FIPS and Common Criteria, read on 2026-12-02.
 
 The memo is the record `publishing/interactive/scoping-memo/fortianalyzer.yaml`,
 with the lab diagram `Lab-Diagram-FortiAnalyzer.svg` beside it. The page
@@ -292,7 +291,7 @@ Builder, writes the Word file from the record.
 [Chapter 90 of Volume CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md)
 records how that page works and how it is checked.
 
-The memo is a first draft with these limits:
+The memo has these limits:
 
 - No FIPS 140 validation of FortiAnalyzer 7.6 was found. Fortinet's page lists
   FortiAnalyzer 6.2 as the latest FIPS validation. The cryptography
@@ -306,9 +305,9 @@ The memo is a first draft with these limits:
 - Every SRG version and requirement ID must be confirmed against DISA's own
   files before the memo is signed.
 
-A review on 2026-12-03 compared the memo with this volume, with the Central
-Log Server SRG, and with the FortiAnalyzer 8.0.0 CLI Reference. Version 0.2
-of that day corrects five points:
+A review on 2026-12-03 compared the memo with this volume, with the Central Log
+Server SRG, and with the FortiAnalyzer 8.0.0 CLI Reference. The corrections of
+that day are five points:
 
 - **Figure 1.** The test workstation is on a management network and reaches
   the FortiAnalyzer through a gateway, as `admin-201` does in Chapter 999.
@@ -352,7 +351,7 @@ of that day corrects five points:
   been run.
 - **`SRG-APP-000172-AU-002550`.** The memo now describes the requirement by
   its own text: a FIPS-validated SHA-1 or later protocol for the integrity of
-  password authentication. The first draft had the words of the NDM
+  password authentication. The first text had the words of the NDM
   requirement with the same number, which is about passwords in transmission.
 - **The release number.** In 7.6.x, x is the patch number. Fortinet calls 7.6
   the minor release.
@@ -411,7 +410,7 @@ own, because the CSV files are made from those rows. Until then, the labs hold
 the fuller commands. All of this rests on the 8.0.0 reference: no lab has been
 run.
 
-Version 0.3 of 2026-12-04 has two changes that the owner asked for. The line of
+On 2026-12-04 the memo got two changes that the owner asked for. The line of
 sources under the table of platforms is gone. The list under TOE Documentation
 now names the documents of one release, 7.6: the New Features Guide, and four
 that the program still fills in, which are the CLI Reference, the
@@ -420,6 +419,20 @@ Release Notes. The list no longer names the New Features Guides of the other
 releases or the 8.0.0 CLI Reference. The commands of the memo still come from
 that reference. The header of the memo and risk R3 say so, and the entry for
 the 7.6 CLI Reference points to that risk.
+
+On the same day the owner set three rules for every memo of the page, and the
+memo follows them. It is a template for the memo of a program, so it holds no
+mark of an unfinished state and no history of its own as a template. The status
+word under the title is gone, and so is that word in the text: gate G3 is now
+G3 Initial, its milestone is Initial submission, and risk R2 speaks of the
+initial submission. The header field Memo ID / version holds `[Memo ID]` and no
+number, and the Date field holds 2026-12-02, the day of the first writing. The
+revision history has one row, for the first version. The two rows for the
+corrections of 2026-12-03 and for the two changes of 2026-12-04 are gone,
+because the revision history is for the updates that a program makes to its own
+memo. This chapter is the record of the changes to the template. The files are
+now named `STIG-Scoping-Memo-FortiAnalyzer.docx` and
+`STIG-Scoping-Memo-FortiAnalyzer.yaml`.
 
 To change the memo for every reader, edit the record, and then run the script
 that rewrites the copy in the page:
