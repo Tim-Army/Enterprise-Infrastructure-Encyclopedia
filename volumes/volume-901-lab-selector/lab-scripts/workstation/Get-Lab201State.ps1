@@ -1,0 +1,136 @@
+# Get-Lab201State.ps1
+# Read-only. Answers the start-up questions for the Lab 201 walkthrough by checking the
+# machines and the switches, so nobody has to be asked. It changes nothing: it only reads
+# the VMX files, runs vmrun list, readVariable and listSnapshots, and sends a ping and a
+# TCP connection test to the switches.
+#
+# Usage (from this folder):
+#   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1
+#   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1 -VmRoot 'F:\Virtual Machines'
+#
+# Output: one line per answer, then a NEXT line that says which step comes next.
+
+param(
+  [string] $VmRoot = 'F:\Virtual Machines',
+  [string] $WorkstationDir = '',
+  [string] $Manifest = (Join-Path $PSScriptRoot 'common\lab201-vms.json'),
+  [string] $SnapshotName = 'baseline-201',
+  # Switch management addresses from LAB-VALUES.md (OOB port, host number 11 and 12 in Segment 0).
+  [hashtable] $Switches = [ordered]@{ 'sw-648f-1' = '10.200.0.11'; 'sw-2048f-1' = '10.200.0.12' },
+  [int] $TcpTimeoutMs = 2000
+)
+
+$ErrorActionPreference = 'Stop'
+
+function Find-Vmrun {
+  param([string] $Dir)
+  $candidates = @()
+  if ($Dir) { $candidates += $Dir }
+  $candidates += @(
+    'C:\Program Files (x86)\VMware\VMware Workstation',
+    'C:\Program Files\VMware\VMware Workstation'
+  )
+  foreach ($c in $candidates) {
+    if ($c -and (Test-Path (Join-Path $c 'vmrun.exe'))) { return (Join-Path $c 'vmrun.exe') }
+  }
+  return $null
+}
+
+function Test-TcpPort {
+  param([string] $Address, [int] $Port, [int] $TimeoutMs)
+  $client = New-Object System.Net.Sockets.TcpClient
+  try {
+    $async = $client.BeginConnect($Address, $Port, $null, $null)
+    if (-not $async.AsyncWaitHandle.WaitOne($TimeoutMs)) { return $false }
+    $client.EndConnect($async)
+    return $client.Connected
+  } catch {
+    return $false
+  } finally {
+    $client.Close()
+  }
+}
+
+$answers = [ordered]@{}
+$vmrun = Find-Vmrun $WorkstationDir
+
+# 1. Workstation
+if ($vmrun) {
+  $answers['workstation'] = "found ($vmrun)"
+} else {
+  $answers['workstation'] = 'not found'
+  Write-Output 'workstation=not found'
+  Write-Output 'NEXT=Install VMware Workstation Pro, or pass -WorkstationDir with its install folder. Nothing else can be checked without it.'
+  exit 1
+}
+
+# 2. Manifest and machine list
+if (-not (Test-Path $Manifest)) {
+  Write-Output "manifest=missing ($Manifest)"
+  Write-Output 'NEXT=Download the lab zip again from the Lab Selector. The manifest is missing.'
+  exit 1
+}
+$lab = Get-Content -Raw -Path $Manifest | ConvertFrom-Json
+$names = @($lab.vms | ForEach-Object { $_.name })
+$total = $names.Count
+Write-Output "machines_in_manifest=$total"
+
+# 3. Machines present, running, built and baselined
+$running = @(& $vmrun -T ws list 2>$null)
+$present = @(); $missing = @(); $runningNames = @(); $baselined = @(); $noBaseline = @()
+$states = [ordered]@{}
+foreach ($name in $names) {
+  $vmx = Join-Path $VmRoot "$name\$name.vmx"
+  if (-not (Test-Path $vmx)) { $missing += $name; continue }
+  $present += $name
+  if ($running -contains $vmx) {
+    $runningNames += $name
+    $raw = (& $vmrun -T ws readVariable $vmx guestVar 'lab201' 2>$null | Out-String).Trim()
+    if ($raw -match '^lab201 (\S+)') { $states[$name] = $Matches[1] } else { $states[$name] = 'not-reported' }
+  } else {
+    $states[$name] = 'stopped'
+  }
+  $snaps = @(& $vmrun -T ws listSnapshots $vmx 2>$null)
+  if ($snaps -contains $SnapshotName) { $baselined += $name } else { $noBaseline += $name }
+}
+
+Write-Output "machines_present=$($present.Count)/$total in $VmRoot"
+if ($missing.Count) { Write-Output "machines_missing=$($missing -join ',')" }
+Write-Output "machines_running=$($runningNames.Count)/$($present.Count)"
+Write-Output "first_boot=$(( $states.GetEnumerator() | ForEach-Object { "$($_.Key):$($_.Value)" } ) -join ' ')"
+Write-Output "baseline_$SnapshotName=$($baselined.Count)/$total"
+if ($noBaseline.Count -and $baselined.Count) { Write-Output "no_baseline=$($noBaseline -join ',')" }
+
+$notDone = @($states.GetEnumerator() | Where-Object { $_.Value -in 'not-reported', 'running', 'unknown' } | ForEach-Object { $_.Key })
+$failed  = @($states.GetEnumerator() | Where-Object { $_.Value -eq 'failed' } | ForEach-Object { $_.Key })
+
+# 4. Switches (this PC only; the lab network is not routed to this PC, so a failure here does not mean the switch is down)
+foreach ($sw in $Switches.GetEnumerator()) {
+  $ping = $false
+  try { $ping = Test-Connection -ComputerName $sw.Value -Count 1 -Quiet -ErrorAction SilentlyContinue } catch { $ping = $false }
+  $ssh  = Test-TcpPort -Address $sw.Value -Port 22 -TimeoutMs $TcpTimeoutMs
+  $p = if ($ping) { 'yes' } else { 'no' }
+  $s = if ($ssh) { 'yes' } else { 'no' }
+  Write-Output "switch=$($sw.Key) address=$($sw.Value) ping=$p ssh22=$s"
+  $answers[$sw.Key] = "ping=$p ssh22=$s"
+}
+$switchesReachable = @($answers.GetEnumerator() | Where-Object { $_.Key -like 'sw-*' -and $_.Value -match 'ping=yes|ssh22=yes' }).Count -gt 0
+
+# 5. The next step, decided from the answers above
+if ($present.Count -eq 0) {
+  $next = 'Build the machines: RUN.txt step 1 (-WhatIf preview) first, then step 2 after the user gives the go-ahead. The build changes the machines.'
+} elseif ($missing.Count) {
+  $next = "Some machines are missing ($($missing -join ', ')). Show the preview from RUN.txt step 1, then ask for the go-ahead before step 2."
+} elseif ($failed.Count) {
+  $next = "These machines report a failed first boot: $($failed -join ', '). Log in to one and run lab201-status before any lab."
+} elseif ($notDone.Count) {
+  $next = "First boot not finished on: $($notDone -join ', '). Run RUN.txt step 3 (Status with -Wait) and wait."
+} elseif ($baselined.Count -lt $total) {
+  $next = "Baseline not complete ($($baselined.Count)/$total). Check RUN.txt steps 4 and 5 (remove build adapters, then baseline) before any lab."
+} else {
+  $next = 'Machines are built, booted and baselined. Start Lab 999.1 step 1 in walkthroughs\999-shared-lab.md.'
+}
+if (-not $switchesReachable) {
+  $next += ' The switches are not reachable from this PC: the switch labs (999.3 onward) must wait until they are cabled and reachable.'
+}
+Write-Output "NEXT=$next"
