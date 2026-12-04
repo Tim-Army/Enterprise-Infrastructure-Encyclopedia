@@ -734,8 +734,10 @@ Memo, a colon, and the product, for example
 Scoping Memo. The title is the `title` of the record. The page prints it in
 capital letters as the first line of the Word file, and it writes it into the
 properties of that file. Where a memo names a companion memo, it names it by
-this title. Only the title changed: the files keep their names, which begin
-with `STIG-Scoping-Memo-`, and the page is still the STIG Scoping Memo Builder.
+this title. The owner then asked for the same in the names of the files that
+the page writes. They now begin with `Approved-Scoping-Memo-`, where they began
+with `STIG-Scoping-Memo-`. The page is still the STIG Scoping Memo Builder, and
+its address did not change.
 
 The FortiSwitch memo still has the 159 blocks of the Word file of 2026-10-29,
 and eight of them were worded anew: the title, the status line, which is now
@@ -869,9 +871,10 @@ anywhere. It works like this:
   chooses it again. When the page mended a file, the browser keeps its notes
   with the file. They stay under the product buttons while the memo from that
   file is open, also after a reload and in a second tab.
-- **File names.** The files are named after the product, as in
-  `STIG-Scoping-Memo-FortiSwitch.docx`. When the reader writes a status word
-  under the title, the name ends with it. The reader can name the files as
+- **File names.** The names of the files begin with `Approved-Scoping-Memo-`,
+  and the product of the title follows, as in
+  `Approved-Scoping-Memo-FortiSwitch.docx`. When the reader writes a status
+  word under the title, the name ends with it. The reader can name the files as
   copies for the versions folder. The page then adds the version of the header,
   when it has one, and the date of the memo. The memos of the page have no
   version number, so their copies get the date alone. The page reads the
@@ -945,7 +948,7 @@ Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 377 checks. One
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 383 checks. One
   check compares the text that the page writes for the FortiSwitch memo with a
   fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
   template, that check leaves out the eight blocks that were worded anew and
@@ -954,7 +957,11 @@ Three checks keep the page correct:
   field, one row in the revision history, and files named after the product
   alone. Two more hold the title: each memo has the title Approved Scoping Memo
   with its product, and where a memo names another memo by its title, that
-  title is the title of a memo of the page.
+  title is the title of a memo of the page. Two more hold the names of the
+  files: the name of the files of each memo is its title, with a hyphen in the
+  place of the colon and of each space, and the example of a file name under
+  Version Control is the name that the page gives to a copy for the versions
+  folder.
 - **The comparison with the Word file of 2026-10-29.** LibreOffice rendered two
   Word files to PDF: the one of 2026-10-29, and the one that the page wrote in
   a browser from the record. Both have 18 pages, the text of every page is the
@@ -1464,6 +1471,31 @@ LibreOffice rendered the three Word files from before and after the change.
 Each has as many pages as before (18, 20, and 21), and the text differs only in
 the title and in the sentence about the companion memos. The three Word files
 passed the schema validation again.
+
+The fourth and the fifth commit were published together. A newer push cancels a
+deploy that still runs, so the push of the fifth commit canceled the deploy of
+the fourth. After the deploy of the fifth commit, the published files were the
+files of that commit, the self-test of the published page passed 377 checks,
+and the page showed the three memos with the new title.
+
+A sixth commit of that day named the files after the title, as the owner asked:
+the page now writes `Approved-Scoping-Memo-FortiSwitch.docx` where it wrote
+`STIG-Scoping-Memo-FortiSwitch.docx`. The YAML record, the ZIP file, and a copy
+for the versions folder are named the same way. The rule for the names in the
+code of the page changed in its first word. Each record changed in one place:
+the example of a file name under Version Control in section 10. In the
+FortiSwitch memo that example is in one of the eight blocks that were worded
+anew, so the comparison with the Word file of 2026-10-29 did not change. The
+lab diagrams keep their names. The self-test has six more checks, 383 in all:
+two for each memo, for the name of its files and for the example in section 10.
+Five trial faults were each caught: the code from before the change, the
+self-test from before the change, the records from before the change, an
+example that names the file of another product, and a record with no example. A
+Chromium browser passed the 383 checks and wrote the files of each memo under
+the new names. The data of each YAML record that it wrote equals the record of
+the repository. LibreOffice rendered the three Word files again. Each has as
+many pages as before (18, 20, and 21), and the text differs only in the example
+of the file name. The three Word files passed the schema validation again.
 
 ### The move from Volume CLXXII
 

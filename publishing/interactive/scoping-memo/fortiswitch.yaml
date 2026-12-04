@@ -658,7 +658,7 @@ quality_change_and_compliance_governance:
   version_control: >-
     Before any change, the current memo is copied to the versions folder with its
     version number and date in the file name (for example
-    STIG-Scoping-Memo-FortiSwitch_v0.1_2026-10-29.docx). The version number
+    Approved-Scoping-Memo-FortiSwitch_v0.1_2026-10-29.docx). The version number
     in the header and the revision history are updated with every change.
     Versions are never edited after they are stored.
   regulatory_and_policy_compliance: >-

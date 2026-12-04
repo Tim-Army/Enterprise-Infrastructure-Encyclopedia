@@ -98,15 +98,17 @@ The [STIG Scoping Memo
 Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortimanager)
 holds the memo. On that page you fill in the open items, change the text and
 the table rows, and download the memo as a Word file and as a YAML record, with
-its lab diagram. The YAML record is the source of the Word file: the page opens
-a saved record again and writes the same text and tables from it. A picture
-that you put in place of the lab diagram is not in the record, so you choose it
-again. Nothing that you type leaves your computer. Your browser keeps your work
-in its local storage: the changed text of a memo, until you select Start over
-from the original; your choice of lab diagram, until you select Use the
-original diagram; and a memo that you opened from a file, until you select
-Close the file. It also keeps two settings: the product that you looked at
-last, and the option for the file names.
+its lab diagram. The files are named after the title:
+`Approved-Scoping-Memo-FortiManager.docx` and
+`Approved-Scoping-Memo-FortiManager.yaml`. The YAML record is the source of the
+Word file: the page opens a saved record again and writes the same text and
+tables from it. A picture that you put in place of the lab diagram is not in
+the record, so you choose it again. Nothing that you type leaves your computer.
+Your browser keeps your work in its local storage: the changed text of a memo,
+until you select Start over from the original; your choice of lab diagram,
+until you select Use the original diagram; and a memo that you opened from a
+file, until you select Close the file. It also keeps two settings: the product
+that you looked at last, and the option for the file names.
 
 The record and the diagram are in `publishing/interactive/scoping-memo/`, as
 `fortimanager.yaml` and `Lab-Diagram-FortiManager.svg`. [Chapter
