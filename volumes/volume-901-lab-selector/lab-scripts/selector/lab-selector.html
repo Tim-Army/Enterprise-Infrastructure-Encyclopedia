@@ -12577,6 +12577,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     walkthroughs = names.map(function (w) { return w.short; });
     // What the build holds: the switches under test, the lab sets whose labs have a prefix, and the hosts no script builds.
     var sw = switchesOn(), others = SETS.filter(function (s) { return setOn(s.id) && s.prefix; }), hosts = v.hosts || [];
+    // The Workstation build ships Get-Lab201State.ps1, which answers the start-up questions by reading the machines and the switches.
+    var ws = p.exe === 'Deploy-Lab201-Workstation.ps1';
+    var stateStep = '2. Determine the state yourself. Do not ask the user what exists. Run this read-only script first, and show the user the command: `pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1`. It reports whether the machines exist, are running, have finished first boot, and have the `baseline-201` snapshot' + (sw ? ', and it pings and tests SSH on the two switches from this PC' : '') + '. Its last line, `NEXT=`, says what to do next, and follow that line. Building the machines or restoring the baseline changes them, so each needs the user\'s go-ahead first.' + (sw ? ' A switch that does not answer from this PC does not decide the switch labs by itself. When a switch answers, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab.' : '');
     var setNames = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name + ' (Volume ' + s.roman + ')'; });
     var docsOf = function (s, shared) { return ALL_WALKTHROUGHS.filter(function (w) { return w.set === s.id && !!w.shared === shared; }).map(function (w) { return '`' + w.short + '`'; }); };
     // A lab to show as an example: the first requirement lab of the build, and the first one with a prefix.
@@ -12600,7 +12603,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       '## Start here', '',
       'When the user opens a session in this folder, or says "start", do this:', '',
       '1. Read `LAB-VALUES.md` and `CHECKLIST.md`.',
-      '2. Ask the user what already exists: are the lab machines built (`RUN.txt`)' + (sw ? ', and are the two switches cabled and reachable? When a switch is reachable, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab, because the feature support in `LAB-VALUES.md` is for the model and release it lists.' : '?') +
+      (ws ? stateStep : '2. Ask the user what already exists: are the lab machines built (`RUN.txt`)' + (sw ?', and are the two switches cabled and reachable? When a switch is reachable, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab, because the feature support in `LAB-VALUES.md` is for the model and release it lists.' : '?')) +
         (hosts.length ? ' Ask too which of the hosts that no script builds exist: ' + hosts.map(function (h) { return '`' + h.name + '`'; }).join(', ') + '. `LAB-VALUES.md` lists them, with the walkthrough that builds each one.' : ''),
       first ? '3. Begin with **' + labName(lab) + '** (' + lab.title + ') in `walkthroughs/' + first + '`.' + (lab.id === '999.1'
         ? ' The build script creates the machines that Labs 999.1 and 999.2 describe, so in those two labs verify what the script built instead of building it again.'
@@ -13587,6 +13590,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
       ['../' + p.script, p.script], ['../common/make-seed.py', 'common/make-seed.py'], ['../common/flavors.json', 'common/flavors.json'],
       ['../common/resolve-image.py', 'common/resolve-image.py'], ['../README.md', 'README.md']
     ];
+    // The Workstation build also ships the state check, which sits beside common/ at the top of the zip.
+    if (p.exe === 'Deploy-Lab201-Workstation.ps1') wanted.push(['../' + p.script.split('/')[0] + '/Get-Lab201State.ps1', 'Get-Lab201State.ps1']);
     // A PNG copy of the picture goes beside it where the browser can make one.
     var svg = own.filter(function (f) { return f.path === 'diagrams/lab-topology.svg'; })[0].text;
     var png = svgPng(retag(svg), 1.5).then(function (b) { if (b) files.push({ path: root + 'diagrams/lab-topology.png', bytes: b }); });
