@@ -1,6 +1,6 @@
 # Volume CCIII — FortiManager STIG and SRG Mapping
 
-**Plan a lab build:** [Lab Selector with the FortiManager labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager)
+**Plan a lab build:** [Lab Selector with the FortiManager labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) · **Write the scoping memo:** [STIG Scoping Memo Builder with the FortiManager memo](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortimanager)
 
 > A requirement-by-requirement map of **Fortinet FortiManager** to the DISA
 > Security Requirements Guide (SRG) that applies to it. DISA publishes no
@@ -63,6 +63,55 @@ as its table.
 The files moved with the chapter, so the download addresses changed. The
 addresses under `data/volume-172-disa-srgs-and-stigs/` that began with `13-`
 no longer exist.
+
+## The scoping memo
+
+A STIG scoping memo records the agreed scope for the STIG of a product: which
+SRGs apply, what the STIG covers, and which requirements other layers meet. The
+authoring organization writes it, and it is meant to be countersigned by the
+DISA approver before the STIG is written. The memo for FortiManager selects one
+SRG, the Network Device Management SRG, with FortiManager 7.6.x on a
+FortiManager-VM as the Target of Evaluation. The managed devices are outside
+its scope: a FortiGate keeps its own STIGs. The memo follows the memo for the
+FortiSwitch of [Volume
+CCI](../volume-201-fortiswitch-stig-and-srg-mapping/README.md) section by
+section. It dates from 2026-12-04, and it is not a DISA-published form. It is a
+template for the memo of your program: its header has a place for your memo ID
+and no version number, and its revision history has one row, for the first
+version. Items in `[brackets]` need a decision or a fact from the program, and
+items marked "proposed" need confirmation from DISA.
+
+Know these limits before you use the memo:
+
+- No FIPS 140 validation of FortiManager 7.6 was found. Three CAT I
+  requirements depend on a validated build: SRG-APP-000179-NDM-000265,
+  SRG-APP-000411-NDM-000330, and SRG-APP-000412-NDM-000331. The memo records
+  this as risk R1 and as the first of its five decisions.
+- 20 of the 99 requirements of the Network Device Management SRG have no
+  mapping yet in Chapter 01, two of them CAT I.
+- The commands come from the FortiManager 8.0.1 CLI Reference, not from the 7.6
+  reference, and no lab of Chapters 02 and 999 has been run.
+- The lab has a CA of its own and a certificate file in place of a CAC. It does
+  not show trust in the DoD PKI or the second factor that a CAC gives.
+
+The [STIG Scoping Memo
+Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortimanager)
+holds the memo. On that page you fill in the open items, change the text and
+the table rows, and download the memo as a Word file and as a YAML record, with
+its lab diagram. The YAML record is the source of the Word file: the page opens
+a saved record again and writes the same text and tables from it. A picture
+that you put in place of the lab diagram is not in the record, so you choose it
+again. Nothing that you type leaves your computer. Your browser keeps your work
+in its local storage: the changed text of a memo, until you select Start over
+from the original; your choice of lab diagram, until you select Use the
+original diagram; and a memo that you opened from a file, until you select
+Close the file. It also keeps two settings: the product that you looked at
+last, and the option for the file names.
+
+The record and the diagram are in `publishing/interactive/scoping-memo/`, as
+`fortimanager.yaml` and `Lab-Diagram-FortiManager.svg`. [Chapter
+90](chapters/90-as-built-how-this-volume-was-built.md) records how the memo was
+written.
 
 ## Chapters
 

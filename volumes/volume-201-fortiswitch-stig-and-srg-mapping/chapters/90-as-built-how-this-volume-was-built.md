@@ -716,7 +716,8 @@ files with the same content in the same order: a Word file and a YAML record
 Builder, was built to write the Word file from the record, and Volume CCII
 added the record for FortiAnalyzer. On 2026-12-03 and 2026-12-04 the page, the
 script, and the records were reviewed and corrected, and on 2026-12-04 they
-came into the repository.
+came into the repository. On the same day Volume CCIII added the record for
+FortiManager, the third memo of the page.
 
 On 2026-12-04 the owner set three rules, and since then each memo of the page
 is a template. A program takes a memo from the page, gives it its own memo ID
@@ -934,7 +935,7 @@ Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 336 checks. One
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 374 checks. One
   check compares the text that the page writes for the FortiSwitch memo with a
   fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
   template, that check leaves out the seven blocks that were worded anew and
@@ -963,9 +964,12 @@ Three checks keep the page correct:
   must be corrected before the script is run again. Without PyYAML, the
   check says only that the copy of that record is out of date.
 
-The Word files of both memos were also validated against the Office Open XML
-schemas, except for the core properties part, and LibreOffice opens them.
-They were not opened in Microsoft Word or in Google Docs.
+The Word files of the three memos were also validated against the Office Open
+XML schemas, and LibreOffice opens them. The core properties part is the
+exception: its schema needs the Dublin Core schema files, which the set of
+schema files does not hold, so that part was only checked to be well-formed
+XML. Three copies of a Word file with a fault in the document part failed the
+validation. No Word file was opened in Microsoft Word or in Google Docs.
 
 To change a memo for every reader, edit its record, and then run the script
 without `--check`. It rewrites the copies in the page, which needs the PyYAML
@@ -1386,8 +1390,9 @@ The session that made the corrections of this second part also tested them,
 with the tests that the list above names. The full checks ended by one rule: a
 check finds no point of high or medium weight that the corrections before it
 had made. The sixth check found none. A seventh check, of the corrections of
-this second part only, began on 2026-12-04 with three other reviewers. It had
-not ended when this text was written.
+this second part only, began on 2026-12-04 with three other reviewers. A usage
+limit of the reviewing tool stopped it before a reviewer had reported, so it
+has no result, and it must be run again.
 
 `scripts/bash/build-download-site.sh` copies the page, the records, and the
 diagrams to the portal at `interactive/`, and links the page on the portal's
@@ -1415,7 +1420,22 @@ the version is added when the header has one. The self-test has 13 more checks,
 comparison with the Word file of 2026-10-29 in its new form. The checks of the
 tile, of the status line with no text, and of the rules of a template failed
 against the code or the records from before the change, and the comparison
-failed when one word of another block was changed.
+failed when one word of another block was changed. After the deploy of that
+commit, the published files were the files of the commit, the self-test of
+the published page passed 336 checks, and the text that the page shows held
+no status word.
+
+A fourth commit of that day added the memo for FortiManager, which Chapter 90
+of Volume CCIII describes: its record, its lab diagram, and its place as the
+third memo of the page. The code of the page got one entry, for the column
+widths of the table of managed devices, and the text under How the files are
+made names the new memo. The self-test has 38 more checks, 374 in all: the 37
+checks that it makes for each memo of the page, and one for the widths of that
+table, which failed against the code from before the change. A Chromium browser
+passed the 374 checks, wrote the Word file, the YAML record, and the diagram of
+each memo, and the record that it wrote for FortiManager equals the record of
+the repository. LibreOffice rendered the Word file of the FortiManager memo to
+21 pages.
 
 ### The move from Volume CLXXII
 

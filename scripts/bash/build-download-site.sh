@@ -179,7 +179,7 @@ volume_title() {
       echo "<li><a href=\"interactive/fortiswitch-srg-crosswalk.html\">FortiSwitch SRG Crosswalk &mdash; searchable, sortable table with CSV downloads</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>)</li>"
     fi
     if [[ -f "$output/interactive/stig-scoping-memo.html" ]]; then
-      echo "<li><a href=\"interactive/stig-scoping-memo.html\">STIG Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, and <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>)</li>"
+      echo "<li><a href=\"interactive/stig-scoping-memo.html\">STIG Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>, and <a href=\"html/volume-203-fortimanager-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiManager STIG and SRG Mapping, Volume CCIII</a>)</li>"
     fi
     echo "</ul>"
   fi

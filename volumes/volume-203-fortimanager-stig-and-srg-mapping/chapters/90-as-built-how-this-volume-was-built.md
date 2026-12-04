@@ -9,6 +9,7 @@
 - Regenerate the CSV downloads and check their row counts.
 - Name what the move changed, and what it left where it was.
 - Describe how the requirement labs of Chapters 02 and 999 were built.
+- Say how the scoping memo for FortiManager was written, and name its limits.
 
 ## Theory and Architecture
 
@@ -39,6 +40,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | None. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
+| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the STIG Scoping Memo Builder | None. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -221,6 +223,90 @@ No lab has been run. The sign-off of each lab chapter is pending, and no host
 of Chapter 999 has been built. The tests of each lab were written from what
 the settings are documented to do, so the first run may correct them.
 
+### The scoping memo
+
+The STIG scoping memo for FortiManager was written on 2026-12-04, on the model
+of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume
+CCII. It has the same eleven sections in the same order. It was written from
+this volume: the SRG selection, the requirement coverage, the prerequisites,
+and the limits of the product from Chapter 01, the tests from Chapter 02, and
+the lab configuration from Chapter 999. The counts were made again from the SRG
+file itself. The Network Device Management SRG V5R5 has 99 requirements, 17 of
+them CAT I and 82 CAT II. Chapter 01 maps 79 of them, 15 of them CAT I, and 20
+have no mapping, 2 of them CAT I. The defaults that the memo names come from
+the FortiManager 8.0.1 CLI Reference. The certification status comes from
+Fortinet's product certification pages for FIPS and Common Criteria, read on
+2026-12-04.
+
+The memo is the record `publishing/interactive/scoping-memo/fortimanager.yaml`,
+with the lab diagram `Lab-Diagram-FortiManager.svg` beside it. The page
+`publishing/interactive/stig-scoping-memo.html`, the STIG Scoping Memo Builder,
+writes the Word file from the record. [Chapter 90 of Volume
+CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md)
+records how that page works and how it is checked. The memo is a template, as
+every memo of that page is. Its header field Memo ID / version holds
+`[Memo ID]` and no number, its Date field holds the day of the first writing,
+and its revision history has one row. A change to the record is recorded in
+this chapter, by date, and not in the memo.
+
+The memo differs from the FortiAnalyzer memo in these points:
+
+- **One SRG.** The memo selects the Network Device Management SRG and no other.
+  The managed devices are outside the scope, and a FortiGate keeps its own
+  STIGs. The FortiAnalyzer features of the unit are excluded, because with them
+  the unit is also a log server, which the Central Log Server SRG governs.
+- **Managed devices in place of log sources.** The interfaces table has the
+  FGFM tunnel. Section 6 has the settings for managed devices, for change
+  control, and for the configuration backup. Section 7 tests device
+  authorization with two devices, and change control with two administrators
+  and an approver.
+- **The tunnel in both directions.** In the labs the device opens the tunnel,
+  and an administrator authorizes the device. The CLI Reference also documents
+  the discovery of a device (`discover-timeout`) and a command that reclaims a
+  tunnel (`execute fgfm reclaim-dev-tunnel`), so the interfaces table lists the
+  tunnel as outgoing too, as an open item for the program. No lab of this
+  volume uses that direction.
+- **A table of its own.** The table of managed devices in section 7 is a part
+  that the page did not know. The page prints such a part from its key names,
+  and the code of the page got one entry for the column widths of this table.
+- **The lab diagram.** The figure has the FortiGate-VM and an unauthorized
+  device, two log servers, and an optional FortiAnalyzer. It has no download of
+  revocation lists, because the unit takes them only as files that an
+  administrator imports.
+- **DoW.** The memo writes DoW, as the other two memos do, where this volume
+  writes DoD.
+
+The memo has these limits:
+
+- No FIPS 140 validation of FortiManager 7.6 was found. Fortinet's page lists
+  FortiManager 6.2 as the latest FIPS validation. Three CAT I requirements
+  depend on a validated build, `SRG-APP-000179-NDM-000265`,
+  `SRG-APP-000411-NDM-000330`, and `SRG-APP-000412-NDM-000331`, and so does
+  `SRG-APP-000395-NDM-000310` (CAT II). This is risk R1 and the first of the
+  memo's five decisions.
+- 20 of the 99 requirements of the SRG have no mapping yet (risk R2). The two
+  of CAT I are `SRG-APP-000171-NDM-000258` and `SRG-APP-000178-NDM-000264`.
+- The commands and defaults come from the FortiManager 8.0.1 CLI Reference, and
+  no lab of Chapters 02 and 999 has been run (risk R3).
+- Seven limits that Chapters 01 and 02 document are risks R5 to R10 and R12:
+  revocation lists that are imported by hand, a password change of four
+  characters, no check against compromised passwords, no limit on local
+  accounts, the full text of commands only through TACACS+ accounting, NTP
+  authentication with SHA-256 only from 8.0.0, and a second factor that the lab
+  does not show.
+- Risk R11 is a question for the assessed build. Chapter 01 gives one syslog
+  setting for the unit's own event log, and `SRG-APP-000516-NDM-000350` (CAT I)
+  asks a boundary device for two central log servers.
+- Every SRG version and requirement ID must be confirmed against DISA's own
+  files before the memo is signed.
+
+To change the memo for every reader, edit the record, and then run the script
+that rewrites the copy in the page:
+
+```bash
+python scripts/python/sync_scoping_memo.py
+```
+
 ## Validation and Troubleshooting
 
 To check this volume:
@@ -289,6 +375,8 @@ Common problems:
 6. Why must the paths in a scratch script be changed before it is run again?
 7. Which requirement went to the gap lab, and why did the script not offer
    it as a gap before this run?
+8. Which SRG does the scoping memo select, and why are the managed devices
+   outside its scope?
 
 ## Summary and Completion Checklist
 
@@ -297,12 +385,14 @@ moved here on 2026-11-20 with three CSV files.
 It maps 487 FortiManager features to the release that introduced them, to the
 requirement of the Network Device Management SRG that each one implements or
 must be configured to meet, and to the command or GUI location that meets it.
-Volume CLXXII keeps a pointer page at Chapter 13. Seventeen requirement labs
-in Chapter 02 test the 79 requirements on the lab of Chapter 999, and none
-has been run yet.
+Volume CLXXII keeps a pointer page at Chapter 13. Seventeen requirement labs in
+Chapter 02 test the 79 requirements on the lab of Chapter 999, and none has
+been run yet. The scoping memo for FortiManager, written on 2026-12-04, is a
+record for the STIG Scoping Memo Builder page.
 
 - [ ] Can say how each part of the volume was built, and when.
 - [ ] Can explain why the chapter moved and what Volume CLXXII keeps.
 - [ ] Can run the export script and check the row counts.
 - [ ] Can run the labs check and say what it confirms.
+- [ ] Can say what the scoping memo covers, and name its limits.
 - [ ] Knows that SRG and STIG releases need confirmation with DISA.

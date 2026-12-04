@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800" role="img" aria-label="FortiManager lab configuration"><rect x="0.5" y="0.5" width="999" height="799" fill="#FFFFFF" stroke="#333333"/>
+<text x="500.0" y="32" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#1F3864" text-anchor="middle">Lab configuration: FortiManager-VM as the central management system (proposed)</text>
+<rect x="25" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="79.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">RADIUS /</text>
+<text x="79.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">TACACS+</text>
+<polyline points="79.0,115 79.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="141" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="195.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">CA and</text>
+<text x="195.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">CRL files</text>
+<polyline points="195.0,115 195.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="257" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="311.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">NTP</text>
+<text x="311.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">(authenticated)</text>
+<polyline points="311.0,115 311.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="373" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="427.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">SNMPv3</text>
+<text x="427.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">manager</text>
+<polyline points="427.0,115 427.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="489" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="543.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">Mail</text>
+<text x="543.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">(STARTTLS)</text>
+<polyline points="543.0,115 543.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="605" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="659.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">SFTP</text>
+<text x="659.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">server</text>
+<polyline points="659.0,115 659.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="25" y="148" width="688" height="30" fill="#DEEAF6" stroke="#1F3864" stroke-width="1.5"/>
+<text x="369.0" y="168" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1F3864" text-anchor="middle">Lab services network: SNMPv3, RADIUS / TACACS+, NTP, SMTP, SFTP</text>
+<polyline points="713,163 729,163" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="729" y="138" width="84" height="50" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="771.0" y="159.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Gateway</text>
+<text x="771.0" y="176.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">router</text>
+<polyline points="813,163 831,163" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="831" y="148" width="144" height="30" fill="#DEEAF6" stroke="#1F3864" stroke-width="1.5"/>
+<text x="903.0" y="168" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#1F3864" text-anchor="middle">Management network</text>
+<rect x="849.0" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="903.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">Test</text>
+<text x="903.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">workstation</text>
+<polyline points="903.0,115 903.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<text x="852" y="208" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#1F3864" text-anchor="middle">HTTPS and SSH reach the</text>
+<text x="852" y="223" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#1F3864" text-anchor="middle">FortiManager through the gateway</text>
+<polyline points="500,178 500,350" fill="none" stroke="#1F3864" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="512" y="262" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#1F3864" text-anchor="start">Management and services</text>
+<rect x="345" y="300" width="310" height="190" rx="8" fill="#FAFAFA" stroke="#7F7F7F" stroke-width="1.5" stroke-dasharray="7 4"/>
+<polyline points="500,290 500,350" fill="none" stroke="#1F3864" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="357" y="322" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Hypervisor</text>
+<rect x="375" y="350" width="250" height="95" rx="5" fill="#D9E2F3" stroke="#1F3864" stroke-width="2.2"/>
+<text x="500.0" y="385.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">FortiManager-VM</text>
+<text x="500.0" y="402.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">Device under test</text>
+<text x="500.0" y="419.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#555555" text-anchor="middle">FortiManager 7.6.x</text>
+<text x="140" y="305" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1F3864" text-anchor="middle">Managed devices</text>
+<rect x="35" y="325" width="210" height="62" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="140.0" y="352.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">FortiGate-VM</text>
+<text x="140.0" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">lab support, not assessed</text>
+<rect x="35" y="430" width="210" height="62" rx="5" fill="#F7F7F7" stroke="#7F7F7F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="140.0" y="457.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Unauthorized device</text>
+<text x="140.0" y="474.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">negative test</text>
+<polyline points="247,356 373,380" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="373.0,380.0 361.3,382.9 363.1,373.0" fill="#333333"/>
+<polygon points="247.0,356.0 258.7,353.1 256.9,363.0" fill="#333333"/>
+<text x="298" y="351" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="middle">FGFM tunnel</text>
+<polyline points="245,461 312,424" fill="none" stroke="#C00000" stroke-width="2" stroke-dasharray="3 4"/>
+<polyline points="304,416 320,432" fill="none" stroke="#C00000" stroke-width="3"/>
+<polyline points="320,416 304,432" fill="none" stroke="#C00000" stroke-width="3"/>
+<text x="314" y="454" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#C00000" text-anchor="middle">refused</text>
+<text x="860" y="305" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1F3864" text-anchor="middle">Central log servers</text>
+<rect x="755" y="325" width="210" height="62" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="860.0" y="352.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Log server A</text>
+<text x="860.0" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">syslog over TLS</text>
+<rect x="755" y="405" width="210" height="62" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="860.0" y="432.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Log server B</text>
+<text x="860.0" y="449.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">syslog over TLS</text>
+<rect x="755" y="485" width="210" height="62" rx="5" fill="#FFF2E6" stroke="#C55A11" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="860.0" y="512.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">FortiAnalyzer-VM (optional)</text>
+<text x="860.0" y="529.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">second copy of the event log</text>
+<polyline points="625,380 753,356" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="753.0,356.0 743.1,362.9 741.3,353.1" fill="#333333"/>
+<polyline points="625,408 753,436" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="753.0,436.0 741.2,438.5 743.3,428.8" fill="#333333"/>
+<polyline points="625,432 753,514" fill="none" stroke="#C55A11" stroke-width="2" stroke-dasharray="7 4"/>
+<polygon points="753.0,514.0 741.0,512.3 746.4,503.9" fill="#C55A11"/>
+<text x="860" y="572" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle">Receive the FortiManager&#x27;s own event log</text>
+<rect x="395" y="545" width="210" height="60" rx="5" fill="#EDEDED" stroke="#333333" stroke-width="1.8"/>
+<text x="500.0" y="571.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">VM console</text>
+<text x="500.0" y="588.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">first setup, FIPS-CC mode</text>
+<polyline points="500,545 500,447" fill="none" stroke="#7F7F7F" stroke-width="2" stroke-dasharray="2 4"/>
+<polyline points="40,650 100,650" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="110" y="654" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Tunnel and event log, over TLS</text>
+<polyline points="330,650 390,650" fill="none" stroke="#1F3864" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="400" y="654" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Management and services</text>
+<polyline points="590,650 650,650" fill="none" stroke="#7F7F7F" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="660" y="654" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Console, through the hypervisor</text>
+<polyline points="40,678 100,678" fill="none" stroke="#C55A11" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="110" y="682" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Only when the lab has a FortiAnalyzer</text>
+<polyline points="370,678 430,678" fill="none" stroke="#C00000" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="440" y="682" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Registration the FortiManager must refuse</text>
+<text x="40" y="714" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#444444" text-anchor="start">The services, managed devices, log servers, gateway, test workstation, and hypervisor are outside the assessed boundary.</text>
+<text x="40" y="734" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#444444" text-anchor="start">The FortiManager, the FortiGate-VM, the service hosts, and the log servers are on the lab services network.</text>
+<text x="40" y="754" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#444444" text-anchor="start">The test workstation is on the management network and reaches the FortiManager through the gateway.</text>
+<text x="40" y="774" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#444444" text-anchor="start">An administrator imports the CRL files. The tunnel and the log links are drawn separately to show their direction.</text></svg>

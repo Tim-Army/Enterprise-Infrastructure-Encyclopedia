@@ -4,8 +4,8 @@
 Usage: sync_scoping_memo.py [--check]
 
 publishing/interactive/scoping-memo/ holds one YAML record for each product
-(fortiswitch.yaml, fortianalyzer.yaml) and the lab diagram that the record
-names (an SVG file, or a PNG file when there is no SVG). The page
+(fortiswitch.yaml, fortianalyzer.yaml, fortimanager.yaml) and the lab diagram
+that the record names (an SVG file, or a PNG file when there is no SVG). The page
 publishing/interactive/stig-scoping-memo.html carries a copy of each record
 and each diagram, so that it works as a single file with no server.
 
@@ -105,7 +105,7 @@ BLOCK = re.compile(
 TEST_CONFIGURATION = ("assessment_method_evidence_and_test_configuration", "test_configuration")
 # The order of the memos on the page. The first one opens when the reader has made no choice: the FortiSwitch
 # memo, which is the model for the others. A record that is not listed comes after these, by name.
-ORDER = ["fortiswitch", "fortianalyzer"]
+ORDER = ["fortiswitch", "fortianalyzer", "fortimanager"]
 # Files that a record names and that were never in the repository. The page tells the reader that such a file
 # is not on the page. The FortiSwitch memo names an SVG file of its diagram.
 KNOWN_MISSING = {"Lab-Diagram-FortiSwitch.svg"}

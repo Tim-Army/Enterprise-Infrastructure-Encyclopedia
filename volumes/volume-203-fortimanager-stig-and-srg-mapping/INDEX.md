@@ -17,3 +17,4 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Prerequisites mapped to lab hosts (P1 to P23)** — [Chapter 999](chapters/999-shared-lab-infrastructure.md)
 - **Requirement labs, how they were built (`/srg-labs-for`)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Requirement labs, Network Device Management SRG (Labs 2.1 to 2.17)** — [Chapter 02](chapters/02-network-device-management-srg-requirement-labs.md)
+- **STIG scoping memo** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)

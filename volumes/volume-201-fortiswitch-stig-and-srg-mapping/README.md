@@ -114,8 +114,11 @@ your work in its local storage: the changed text of a memo, until you select
 Start over from the original; your choice of lab diagram, until you select Use
 the original diagram; and a memo that you opened from a file, until you select
 Close the file. It also keeps two settings: the product that you looked at
-last, and the option for the file names. The same page holds the memo for FortiAnalyzer of
-[Volume CCII](../volume-202-fortianalyzer-stig-and-srg-mapping/README.md).
+last, and the option for the file names. The same page holds the memo for
+FortiAnalyzer of
+[Volume CCII](../volume-202-fortianalyzer-stig-and-srg-mapping/README.md) and
+the memo for FortiManager of
+[Volume CCIII](../volume-203-fortimanager-stig-and-srg-mapping/README.md).
 
 The record and the diagram are in `publishing/interactive/scoping-memo/`, as
 `fortiswitch.yaml` and `Lab-Diagram-FortiSwitch.png`.

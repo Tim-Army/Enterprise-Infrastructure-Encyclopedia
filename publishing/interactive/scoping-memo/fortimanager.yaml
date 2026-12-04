@@ -1,0 +1,786 @@
+title: "STIG Scoping Memo: FortiManager"
+status: ""
+note: >-
+  This is not a DISA-published form. Confirm with DISA (disa.stig_spt@mail.mil)
+  whether a specific format is required. Items in [brackets] need a decision or
+  a fact from the program. Items marked "proposed" need confirmation.
+
+header:
+  memo_id_version: "[Memo ID]"
+  date: "2026-12-04"
+  product: Fortinet FortiManager
+  platforms_covered: "FortiManager-VM (one unit in the lab). [Hardware models, if the deployment uses them]"
+  product_versions: >-
+    FortiManager 7.6.x, where x is the patch number. Feature availability
+    checked against the FortiManager New Features Guides for 7.0 to 8.0.
+    Commands checked against the 8.0.1 CLI Reference, not yet against 7.6
+    (risk R3). FIPS validation of 7.6 is not confirmed (risk R1).
+  contract_company: "[Contracting organization]"
+  vendor_authoring_organization: "[Authoring organization]. Product vendor: Fortinet, Inc."
+  reviewing_organization: "[DISA STIG team / program office / AO]"
+  related_records: >-
+    [Vendor STIG Intent Form date, applicability questionnaire date, DISA
+    go/no-go reference]. Companion memos: STIG Scoping Memo: FortiSwitch and
+    STIG Scoping Memo: FortiAnalyzer.
+
+revision_history:
+  - version: "0.1"
+    date: "2026-12-04"
+    author: "[Author]"
+    modifications: "Initial version: SRG selection, boundary, inheritance, signatures."
+
+executive_summary_and_charter_alignment:
+  memo_overview: >-
+    This memo records the agreed scope for the STIG of Fortinet FortiManager.
+    It fixes (1) which SRGs apply, (2) the boundary of what the STIG covers, and
+    (3) which requirements are inherited from other layers. In this memo the
+    Target of Evaluation (TOE) is FortiManager 7.6.x on FortiManager-VM.
+    Authoring proceeds against this scope. Changes require an amended memo
+    signed by both parties.
+  business_case_and_strategic_fit: >-
+    DISA publishes no FortiManager STIG, so a FortiManager is assessed directly
+    against the SRG that matches its functions. It is the central management
+    system for FortiGates and other Fortinet devices, and one of its
+    administrators can change every device it manages. Fixing the scope before
+    authoring prevents rework and gives DISA and the authoring organization one
+    record to review against.
+  core_objectives: >-
+    SRG selection, boundary, inheritance, and countersignature by the DISA
+    approver. Target completion dates and milestones are in Schedule &
+    Milestone Management.
+  governance_authority: >-
+    The Vendor STIG Intent Form and DISA approval open the effort. This memo is
+    countersigned by the DISA approver (Memo Closure & Signatures). Related
+    record dates are in the header table.
+  decisions_needed:
+    description: "These five points change the scope, so they need an answer before gate G2."
+    items:
+      - {number: 1, decision: "Which release and image can claim FIPS validation", why: "No validation of 7.6 was found. Three CAT I requirements depend on it (risk R1).", owner: "[Vendor / authoring lead with Fortinet Federal]"}
+      - {number: 2, decision: "Whether the NDM SRG is the only SRG that applies", why: "It is the only one proposed. The managed devices keep their own STIGs.", owner: "DISA approver"}
+      - {number: 3, decision: "Whether the embedded operating system, web server, and database need their own SRGs", why: "They are proposed as part of the appliance, with no separate SRG.", owner: "DISA approver"}
+      - {number: 4, decision: "Which platforms are covered", why: "Only FortiManager-VM is covered now. Hardware models need an amended memo.", owner: "[Program]"}
+      - {number: 5, decision: "Whether the FortiAnalyzer features of the unit stay off", why: "If they are on, the unit is also a log server, and that part needs the Central Log Server SRG.", owner: "[Program]"}
+  terminology:
+    description: Terms used in this memo.
+    terms:
+      - {term: "TOE", meaning: "Target of Evaluation: the product and version whose security functions are assessed. Here it is FortiManager 7.6.x on FortiManager-VM."}
+      - {term: "SRG", meaning: "Security Requirements Guide published by DISA."}
+      - {term: "STIG", meaning: "Security Technical Implementation Guide."}
+      - {term: "FIPS-CC", meaning: "The FortiManager operating mode for FIPS 140 and Common Criteria. Turning the mode on is not the same as running a validated image."}
+      - {term: "ADOM", meaning: "Administrative domain: a partition of the FortiManager with its own devices, policy packages, and administrators."}
+      - {term: "Managed device", meaning: "A FortiGate or other Fortinet device whose configuration the TOE holds and installs."}
+      - {term: "FGFM", meaning: "FortiGate-to-FortiManager: the Fortinet protocol between a FortiManager and the devices it manages. It runs in a tunnel protected with TLS."}
+      - {term: "Policy package", meaning: "A set of policies and objects that the FortiManager keeps for one or more devices and installs on them."}
+      - {term: "Workspace and workflow modes", meaning: "In workspace mode an administrator locks an ADOM before changing it. Workflow mode adds an approval before a change can be installed."}
+      - {term: "Inheritance", meaning: "A requirement met by a layer outside the TOE instead of by the FortiManager."}
+
+scope_and_toe_description:
+  toe_identification:
+    target_of_evaluation: "FortiManager 7.6.x on FortiManager-VM."
+    product_name: Fortinet FortiManager
+    vendor: "Fortinet, Inc."
+    release_line_and_build: "FortiManager 7.6.x, where x is the patch number. [Exact patch release(s) and build number(s) covered]"
+    platforms_covered: >-
+      FortiManager-VM on [hypervisor and version]. Hardware models are covered
+      only if the program names them here and documents that they run the same
+      feature set.
+    platform_equivalence: >-
+      No equivalence is claimed between FortiManager-VM and the hardware
+      models. Known differences are the console and the Trusted Platform Module
+      (TPM), which only select hardware models have. Use of any other platform
+      needs its own equivalence argument and an amended memo.
+    deployment_model: "Standalone FortiManager that holds the configuration of its managed devices and installs it on them. No HA, no Fabric of FortiManager, and no FortiAnalyzer features."
+    licensing: >-
+      FortiManager-VM license, which sets the number of ADOMs and managed
+      devices. The license is activated through a FortiCloud registration.
+      [License size and support contract]
+    cryptographic_validation: >-
+      Not confirmed for 7.6. The product has a FIPS-CC mode, but Fortinet's
+      certification page, read on 2026-12-04, lists FortiManager 6.2 as the
+      latest FIPS validation. [FIPS 140 certificate number for the assessed
+      build, or the decision on how to proceed without one]
+    common_criteria_niap_status: >-
+      Not confirmed for 7.6. Fortinet's certification page, read on 2026-12-04,
+      lists FortiManager 7.2.9 (EAL4+ ALC_FLR.3) as the latest evaluation.
+      [Protection Profile claimed and certificate number]
+
+  toe_overview:
+    toe_type_and_usage: "The TOE is a central management system. It holds the configuration of FortiGates and other Fortinet devices, installs policy packages and templates on them, keeps a revision history of each device, and upgrades their firmware."
+    major_security_features: "Role-based administration through profiles and ADOMs; administrator authentication through RADIUS, TACACS+, LDAP, or certificates; trusted hosts and local-in policies for the management path; authorization of managed devices and a TLS-protected tunnel to them; locking and approval of changes; revision history; its own audit log with remote syslog over TLS and TACACS+ accounting; authenticated time; SNMPv3; encrypted configuration backup; a warning banner. See the TOE Summary Specification."
+    non_toe_components_required: "The TOE needs managed devices and the external services listed under Interdependency Mapping. They are outside the TOE and are handled under Inheritance."
+  toe_architecture:
+    description: "The TOE sits between its administrators, the devices it manages, and the services it depends on."
+    parts:
+      - {part: "FortiManager 7.6.x", description: "The firmware image: the device database, policy packages and templates, installation, revision history, the GUI, the CLI, and the API. The operating system, web server, and database are part of the image.", boundary: "Inside the TOE"}
+      - {part: "Virtual machine", description: "The virtual disks and network ports that the hypervisor gives the FortiManager-VM, as the TOE uses them.", boundary: "Inside the TOE (proposed)"}
+      - {part: "Hypervisor", description: "The host that runs the virtual machine, its storage, its virtual network, and the VM console.", boundary: "Outside the TOE; see Inheritance"}
+      - {part: "Managed devices", description: "FortiGates, and the FortiSwitches, FortiAPs, and FortiExtenders behind them, whose configuration the TOE holds and installs.", boundary: "Outside the TOE; see Inheritance"}
+      - {part: "Administrator workstation", description: "The computer an administrator uses to reach the management interfaces.", boundary: "Outside the TOE"}
+      - {part: "External services", description: "RADIUS, TACACS+, and LDAP; PKI; central log servers; NTP; SNMP manager; mail server; SFTP server.", boundary: "Outside the TOE; see Inheritance"}
+  platforms:
+    - platform: "FortiManager-VM (under test)"
+      role_in_deployment: "Central management system. Lab host fmg-203. [Role in the deployment]"
+      resources_and_ports: "One network port, for management and for the tunnels to the managed devices, in the lab. [vCPU, memory, disk size, and ports of the deployment]"
+      other_details: "[Hypervisor and version; license size; image file name]"
+  toe_documentation:
+    description: "The documentation versions used are recorded here so the assessment can be repeated. Documentation outside this list is not relied on to configure or assess the FortiManager."
+    documents:
+      - "FortiManager 7.6 New Features Guide"
+      - "[FortiManager 7.6 CLI Reference, version] (the commands of this memo are not yet checked against it; see risk R3)"
+      - "[FortiManager 7.6 Administration Guide, version]"
+      - "[FortiManager-VM 7.6 installation guide for the hypervisor, version]"
+      - "[FortiManager 7.6 Release Notes, version]"
+  scope_definition:
+    in_scope:
+      - >-
+        Product and versions: FortiManager-VM running FortiManager 7.6.x.
+      - >-
+        Functions: the central management of Fortinet devices (the device
+        database, policy packages, templates, installation, revisions, and
+        firmware upgrades), and the administration and security of the
+        FortiManager itself.
+      - "Deployment models: standalone FortiManager."
+    out_of_scope:
+      - >-
+        All other products, including the managed devices themselves. A
+        FortiGate is assessed under its own STIGs, on the FortiGate, whether or
+        not the FortiManager installed its settings.
+      - >-
+        The external services the FortiManager depends on (RADIUS, TACACS+, and
+        LDAP; PKI; central log servers; NTP; SNMP manager; mail server; SFTP
+        server) and the hypervisor. See Inheritance.
+      - "FortiManager Cloud and any FortiManager that a service provider runs."
+      - >-
+        The FortiAnalyzer features of a FortiManager. If the program turns them
+        on, that part is assessed against the Central Log Server SRG under an
+        amended memo.
+      - >-
+        Features that are excluded or that need a separate license (see Excluded
+        Functionality).
+  toe_physical_boundary_and_interfaces:
+    description: >-
+      The boundary is the FortiManager virtual machine. Everything a connection
+      reaches beyond it is outside the boundary and is handled under
+      Inheritance. (proposed) The assessed configuration accepts incoming
+      connections only on the interfaces below and authenticates each one. It
+      makes outgoing connections only to the devices and services below.
+    interfaces:
+      - {direction: Incoming, interface_protocol: "Console (hypervisor console of the VM)", peer: Administrator with access to the hypervisor, purpose: "First setup, emergency access, and turning on FIPS-CC mode, which only the console allows."}
+      - {direction: Incoming, interface_protocol: "HTTPS (GUI) and SSH (CLI)", peer: Administrator workstations on the management network, purpose: "Administration. Limited by trusted hosts and local-in policies."}
+      - {direction: Incoming, interface_protocol: "API over HTTPS", peer: "[API clients, if any]", purpose: "Automation. Off unless the program documents a use."}
+      - {direction: Incoming, interface_protocol: "FGFM tunnel over TLS", peer: "Managed FortiGates and other Fortinet devices", purpose: "A device opens the tunnel to register and to be managed. TLS 1.2, and only devices that an administrator added or authorized."}
+      - {direction: Incoming, interface_protocol: SNMPv3, peer: SNMP manager, purpose: SHA-2 authentication and AES privacy.}
+      - {direction: Outgoing, interface_protocol: "FGFM tunnel over TLS", peer: "Managed FortiGates and other Fortinet devices", purpose: "The FortiManager opens the connection when an administrator adds a device by its address or reclaims a tunnel. [Used or not in the deployment]"}
+      - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+, LDAPS", peer: Authentication servers, purpose: Administrator authentication.}
+      - {direction: Outgoing, interface_protocol: TACACS+ accounting, peer: TACACS+ server, purpose: "The full text of CLI commands, configuration changes, and logons."}
+      - {direction: Outgoing, interface_protocol: "Syslog (TCP with TLS), own event log", peer: "Central log servers (two for a boundary device)", purpose: The FortiManager's own audit records.}
+      - {direction: Outgoing, interface_protocol: "Event log to a FortiAnalyzer (optional)", peer: "A FortiAnalyzer, if the deployment has one", purpose: "A second copy of the event log in real time. [Protocol and encryption setting on the assessed build]"}
+      - {direction: Outgoing, interface_protocol: NTP (authenticated), peer: Authoritative NTP servers, purpose: Time for the time stamps of the audit records.}
+      - {direction: Outgoing, interface_protocol: SNMPv3 notifications, peer: SNMP manager, purpose: "Traps (notifications)."}
+      - {direction: Outgoing, interface_protocol: SMTP with STARTTLS, peer: Mail server, purpose: "Alerts to the SA and the ISSO, and approval requests of the workflow."}
+      - {direction: Outgoing, interface_protocol: SFTP, peer: Backup and file server, purpose: "Configuration backups and firmware images."}
+      - {direction: Outgoing, interface_protocol: HTTPS, peer: "FortiCloud and FortiGuard", purpose: "Registration, license, and downloads. [Allowed, through a proxy, or an offline method]"}
+  toe_logical_boundary:
+    - function_area: Administrator access
+      what_the_fortimanager_does: "Accounts, profiles, and ADOMs; trusted hosts and local-in policies; session limits; lockout, banner, and session timeout; password policy."
+      primary_srg: Network Device Management
+    - function_area: Authentication
+      what_the_fortimanager_does: "RADIUS, TACACS+, and LDAP servers; certificate logon with revocation lists and trust anchors; one local account of last resort."
+      primary_srg: Network Device Management
+    - function_area: Audit
+      what_the_fortimanager_does: "Event log of account changes, logons, privilege use, and configuration changes; TACACS+ accounting for the full text of commands; quota, lifetime, and an alert at 75 percent; off-loading to central log servers."
+      primary_srg: Network Device Management
+    - function_area: Change control of managed devices
+      what_the_fortimanager_does: "Authorization of devices; the FGFM tunnel; profiles that separate editing from installing; locking and approval of changes; revision history."
+      primary_srg: Network Device Management
+    - function_area: Cryptography
+      what_the_fortimanager_does: "TLS 1.2 with strong ciphers for HTTPS, strong algorithms for SSH, SNMPv3 with SHA-2 and AES, and FIPS-CC mode."
+      primary_srg: Network Device Management
+    - function_area: Time
+      what_the_fortimanager_does: "Authenticated NTP from two servers, and time stamps that map to UTC."
+      primary_srg: Network Device Management
+    - function_area: Backup and software
+      what_the_fortimanager_does: "Encrypted configuration backup to another system; a supported release; signed firmware; installation by privileged administrators only."
+      primary_srg: Network Device Management
+  excluded_functionality:
+    description: >-
+      Features this memo does not list fall into two groups. Non-interfering
+      features have no effect on any in-scope requirement and may be used freely.
+      Excluded features could change whether an in-scope requirement is met if
+      they are enabled, so they are left off or documented. A feature that is
+      present but not needed is not excluded: it is assessed under the
+      requirement to prohibit unnecessary functions and services
+      (SRG-APP-000142-NDM-000245). Only the items below and under Out of scope
+      are excluded.
+    features:
+      - feature: "High availability (HA) and the Fabric of FortiManager"
+        category: Excluded (proposed)
+        reason: The deployment model is standalone. Each adds units, links, and shared credentials.
+        required_action: "Leave disabled. Adding either needs an amended memo."
+      - feature: "FortiAnalyzer features on the FortiManager"
+        category: Excluded (proposed)
+        reason: "They make the unit a log server for other devices, which the Central Log Server SRG governs. They are off by default in the 8.0.1 CLI Reference."
+        required_action: "Keep faz-status at disable. Turning them on needs an amended memo."
+      - feature: "FortiAI"
+        category: Excluded (proposed)
+        reason: "Needs a license and an outside connection. It is on by default in the 8.0.1 CLI Reference."
+        required_action: "Set ai-mode to disable. [Confirm the default and the command on 7.6.]"
+      - feature: "SAML single sign-on for administrators, and FortiCloud single sign-on"
+        category: Excluded on 7.6 (proposed)
+        reason: "SHA-256 and SHA-512 signatures for SAML arrive in 8.0.0 (SRG-APP-000179-NDM-000265). FortiCloud single sign-on lets an outside service authenticate administrators."
+        required_action: "Leave disabled. Use certificates or RADIUS."
+      - feature: "Remote access to the FortiOS GUI of a managed device from the FortiManager"
+        category: Excluded (proposed)
+        reason: It gives a FortiManager session a second path into a managed device.
+        required_action: "Set fgt-gui-proxy to disable. If the program needs it, limit it by profile and assess it."
+      - feature: "Management Extension Applications, Fabric connectors, and the FortiSASE connector"
+        category: Excluded (proposed)
+        reason: They run added software or reach systems outside the boundary.
+        required_action: "Do not install or configure, or document the use and assess it."
+      - feature: "FortiGuard Distribution Server for managed devices"
+        category: Excluded (proposed)
+        reason: It makes the unit an update and rating server that the managed devices query.
+        required_action: "Leave the services off. If the devices get their updates from the unit, document the use and assess it."
+      - feature: "Features with no direct requirement, such as monitoring views"
+        category: Non-interfering (proposed)
+        reason: No in-scope requirement depends on them.
+        required_action: "Record what is used. Turn off what is not."
+      - feature: "[Further features the program decides to exclude]"
+        category: "[Excluded or non-interfering]"
+        reason: "[Reason]"
+        required_action: "[Action, and whether the feature is off by default]"
+  clarification_of_scope:
+    - >-
+      The assessment covers only the FortiManager 7.6.x release, the platforms,
+      and the documentation versions named in this memo. Earlier or later
+      releases and other platforms are not covered.
+    - >-
+      Only the SRG requirements selected in SRG Selection & Requirement Mapping
+      are assessed. Other security-related capabilities of the FortiManager are
+      not covered.
+    - >-
+      The assessment looks for vulnerabilities only through the survey described
+      in Assessment Method, Evidence & Test Configuration. It does not search
+      for vulnerabilities that are not obvious.
+    - >-
+      The FortiManager must be installed, configured, and managed as described
+      in the TOE Documentation. Other documentation is not relied on.
+    - >-
+      The memo covers the FortiManager itself. Whether the configuration that
+      it installs on a device meets the STIG of that device is assessed on the
+      device.
+    - >-
+      Functions provided by the environment (the inherited layers) are assessed
+      separately. This memo draws no conclusion about their effectiveness.
+  interdependency_mapping:
+    definition: >-
+      A prerequisite is anything that must exist or be configured before a
+      feature's setting can meet its requirement. A correct setting with a
+      missing prerequisite (an unreachable RADIUS server, a workflow ADOM with
+      no approvers, a FortiGate that was never authorized) does not meet the
+      requirement, and the missing prerequisite is the finding.
+    prerequisites:
+      - number: 1
+        prerequisite: "Managed devices set to use the FortiManager for central management, and authorized on it"
+        enables: "Installation, revision history, install verification, and the tests of change control"
+        how: "Set on each device; authorize in Device Manager; check with diagnose dvm device list"
+      - number: 2
+        prerequisite: "ADOMs enabled and created, with devices and administrators assigned"
+        enables: "Administrator access by ADOM, and workspace or workflow mode by ADOM"
+        how: "config system global; set adom-status enable. Create the ADOMs in the GUI"
+      - number: 3
+        prerequisite: "Workspace or workflow mode, with approvers named for each workflow ADOM"
+        enables: "Locking of an ADOM during a change, and approval before a change is installed"
+        how: "config system global; set workspace-mode. config system workflow approval-matrix"
+      - number: 4
+        prerequisite: "Reachable RADIUS, TACACS+, or LDAP servers, each with a unique shared secret or bind account"
+        enables: "Remote administrator authentication, TACACS+ accounting of commands, and the password rules the FortiManager cannot enforce"
+        how: "config system admin radius, tacacs, or ldap; then config system admin user"
+      - number: 5
+        prerequisite: "PKI: the DoW CA certificates and CRLs, and certificates for administrators and for the HTTPS server"
+        enables: "Certificate (CAC) logon, revocation checks, and a server certificate from an approved provider"
+        how: "config system certificate ca and crl. The CRLs are imported by hand (risk R5)"
+      - number: 6
+        prerequisite: "Mail server with STARTTLS and an account"
+        enables: "Alerts to the SA and ISSO, and the approval requests of the workflow"
+        how: "config system mail"
+      - number: 7
+        prerequisite: SNMPv3 manager with matching user, authentication and privacy settings
+        enables: SNMPv3 queries and notifications with SHA-2 authentication and AES privacy
+        how: "config system snmp user"
+      - number: 8
+        prerequisite: Authoritative NTP servers and their authentication keys
+        enables: "Synchronized, authenticated time for the FortiManager's records"
+        how: "config system ntp. SHA-256 keys need 8.0.0 (risk R10)"
+      - number: 9
+        prerequisite: "Central log servers that accept syslog over TCP with TLS"
+        enables: "Off-loading the FortiManager's own event log in real time"
+        how: "config system syslog with config system locallog syslogd setting"
+      - number: 10
+        prerequisite: "A FortiAnalyzer, if the deployment has one"
+        enables: "A second copy of the event log in real time"
+        how: "config system locallog fortianalyzer setting; authorize the FortiManager on the FortiAnalyzer"
+      - number: 11
+        prerequisite: "An SFTP server and account"
+        enables: "Configuration backups, and loading firmware images"
+        how: "config system backup all-settings; execute backup all-settings; execute restore image"
+      - number: 12
+        prerequisite: "Console access through the hypervisor"
+        enables: "Turning on FIPS-CC mode, and emergency access"
+        how: "config system fips; set status enable, on the console only"
+      - number: 13
+        prerequisite: "FortiCloud account with the unit registered"
+        enables: "Activation of the VM license"
+        how: "Register the unit; check the License Information widget"
+      - number: 14
+        prerequisite: "Valid FortiCare support contract"
+        enables: "Upgrades to a supported release and security updates within 30 days"
+        how: "Register the contract; check with diagnose fmupdate dbcontract and diagnose license list"
+
+srg_selection_and_requirement_mapping:
+  source: >-
+    SRGs and requirement IDs are taken from the Security Requirements Guides
+    that DISA publishes on DoW Cyber Exchange
+    (https://www.cyber.mil/stigs/downloads/; library compilation:
+    https://www.cyber.mil/stigs/compilations/). The versions below are those of
+    the October 2026 library. Confirm each one against the current DISA library
+    before signing.
+  selected_srgs:
+    - number: 1
+      name: Network Device Management (NDM) SRG
+      version: V5R5
+      applies: "Yes"
+      rationale: >-
+        The SRG for the management plane of a network device: administrator
+        accounts, roles, and authentication; sessions and banners; audit
+        records and their protection and off-loading; control of configuration
+        changes and backup; cryptography for management traffic; time; and
+        supported, signed firmware. It also carries the requirement to prohibit
+        unnecessary functions and services (SRG-APP-000142-NDM-000245). The
+        FortiManager forwards no traffic and is not a log server for other
+        devices, so no other SRG in the library fits it better.
+      component_proposed: FortiManager NDM
+  requirement_coverage:
+    description: >-
+      The mapping that exists today covers 79 requirements, each with a written
+      lab procedure. One of the 79 is a gap that the product cannot meet (risk
+      R7). The rest still need a status, and gate G3 is not met until each one
+      has a status.
+    rows:
+      - {srg: NDM V5R5, total: "99", mapped: "79 (15 CAT I, 64 CAT II)", remaining: "20 (2 CAT I, 18 CAT II)"}
+    cat_i_unmapped: >-
+      The two unmapped CAT I requirements are SRG-APP-000171-NDM-000258 (store
+      passwords using an approved salted key derivation function) and
+      SRG-APP-000178-NDM-000264 (obscure the feedback of authentication
+      information during logon). Map these first.
+  srgs_considered_and_excluded_proposed: >-
+    Central Log Server SRG: the FortiManager keeps its own event log, but it is
+    not a log server for other devices while its FortiAnalyzer features are
+    off. Firewall, IDPS, VPN, and Router SRGs: the FortiManager forwards no
+    traffic, so those requirements stay with the managed devices and their
+    STIGs. AAA Services SRG: the FortiManager is a client of the authentication
+    servers, not one of them. General Purpose Operating System, Web Server, and
+    Database SRGs: the operating system, web server, and database are sealed
+    parts of the firmware image that an administrator cannot manage
+    separately. [DISA to confirm each exclusion.] [Other SRGs raised in the
+    applicability questionnaire, with the reason each is excluded.]
+  mapping_method: >-
+    Each feature is mapped to the SRG requirements it can satisfy. The mapping is
+    a starting point, not a ruling, and must be confirmed with the assessor,
+    especially for organization-defined requirements.
+  basis: "[applicability questionnaire dated __; introductory meeting dated __]. Feature and requirement map: Enterprise Infrastructure Encyclopedia, Volume CCIII, Chapter 01."
+
+  toe_summary_specification:
+    description: "Each TOE security function is listed with how the TOE provides it in the assessed configuration, where the detail is, and the SRG that governs it. This is a summary; the SRG Selection table and the Evidence Record carry the requirement-level mapping."
+    functions:
+      - {toe_security_function: "Security management", how_the_toe_provides_it: "Each administrator has an account with a profile and an ADOM. Profiles separate reading, editing, installing, running scripts, and upgrading. Trusted hosts, local-in policies, and session limits protect the management path.", detail_in: "Initial Setup", primary_srg: "NDM"}
+      - {toe_security_function: "Change control of managed devices", how_the_toe_provides_it: "The TOE manages a device only after an administrator adds or authorizes it, over a tunnel with TLS 1.2. An ADOM is locked during a change, and in workflow mode an approver accepts a change before it can be installed. Each installation is kept as a revision.", detail_in: "Managed Device Settings, Change Control Settings", primary_srg: "NDM"}
+      - {toe_security_function: "Security audit of the TOE", how_the_toe_provides_it: "The local event log records account changes, logons, privilege use, and configuration changes. TACACS+ accounting records the full text of commands. The event log is sent to central log servers over TLS. [Events logged by default and events to enable.]", detail_in: "Audit Configuration", primary_srg: "NDM"}
+      - {toe_security_function: "Protection of audit records", how_the_toe_provides_it: "Only the profiles of auditors and security administrators reach the event log. The log has a quota and a lifetime, and the unit sends an alert by email at 75 percent.", detail_in: "Audit Configuration", primary_srg: "NDM"}
+      - {toe_security_function: "Cryptographic support", how_the_toe_provides_it: "TLS 1.2 with high-strength ciphers for HTTPS, strong algorithms for SSH, SNMPv3 with SHA-2 and AES, and FIPS-CC mode. [Validated module for the assessed build.]", detail_in: "Cryptographic Settings", primary_srg: "NDM"}
+      - {toe_security_function: "Identification and authentication", how_the_toe_provides_it: "Administrators sign in with a certificate or through RADIUS, TACACS+, or LDAP. Each has an account of their own. One local account is kept as the account of last resort. [Local account and password policy.]", detail_in: "Administrator Authentication", primary_srg: "NDM"}
+      - {toe_security_function: "TOE access", how_the_toe_provides_it: "A warning banner before logon that the administrator must accept, lockout for 15 minutes after three failures, and session timeout after five minutes.", detail_in: "Warning Banner", primary_srg: "NDM"}
+      - {toe_security_function: "Reliable time", how_the_toe_provides_it: "Authenticated NTP from two servers. The time stamps of the records map to UTC.", detail_in: "Initial Setup", primary_srg: "NDM"}
+      - {toe_security_function: "Backup of the configuration", how_the_toe_provides_it: "An encrypted backup of the configuration goes to an SFTP server on a schedule and after a change.", detail_in: "Configuration Backup", primary_srg: "NDM"}
+      - {toe_security_function: "Protection of the TOE (timely security updates)", how_the_toe_provides_it: "A vendor-supported release, updates within 30 days, firmware images with a valid signature, and installation by privileged administrators only.", detail_in: "Software Updates", primary_srg: "NDM"}
+
+governance_roles_and_authorities:
+  governance_model: >-
+    The authoring organization writes the STIG content. The DISA STIG reviewer
+    reviews it. The DISA approver countersigns this memo and any amendment.
+    Disagreements go first to Fortinet Federal, then to the DISA approver.
+  raci_proposed:
+    legend: "R = Responsible, A = Accountable, C = Consulted, I = Informed."
+    columns: [Vendor / authoring, Contract company, DISA reviewer, DISA approver, Service owners]
+    rows:
+      - {activity: SRG selection, raci: [R, C, C, A, I]}
+      - {activity: Boundary definition, raci: [R, C, C, A, C]}
+      - {activity: Inheritance agreement, raci: [R, C, C, A, R]}
+      - {activity: STIG authoring, raci: [R, A, I, I, C]}
+      - {activity: Technical review, raci: [C, C, R, A, I]}
+      - {activity: Memo amendments, raci: [R, C, C, A, I]}
+      - {activity: Countersignature, raci: [R, C, C, A, I]}
+  approval_thresholds: >-
+    A change to SRG selection, boundary, or inheritance requires an amended memo
+    signed by both parties. A new SRG release or product version requires a
+    re-check of this memo. A change to an inherited layer also needs the consent
+    of that layer's owner.
+  stage_gate_review:
+    description: Each gate must be met before the next phase starts.
+    gates:
+      - {gate: "G1  Intent", criteria: Vendor STIG Intent Form submitted and accepted., decision_by: DISA STIG team}
+      - {gate: "G2  Scope", criteria: "Applicability questionnaire returned; the decisions in section 1 answered; this memo countersigned.", decision_by: DISA approver}
+      - {gate: "G3  Initial", criteria: Initial submission covers every in-scope SRG requirement with a status; inherited items reference their layer., decision_by: DISA STIG reviewer}
+      - {gate: "G4  Final", criteria: Review comments closed; SRG versions re-verified; memo and STIG consistent., decision_by: DISA approver}
+
+inheritance_and_operational_environment:
+  inheritance:
+    description: >-
+      Requirements fulfilled by a layer outside the STIG boundary are not
+      re-authored here. They are met by the inherited-from layer's own STIG/SRG
+      or by the platform.
+    layers:
+      - layer: Hypervisor
+        governing_stig_or_srg: "[STIG of the hypervisor]"
+        inherited: "Protection of the virtual disks and the VM console, host availability, and the virtual network."
+        responsible_party: "[Virtualization owner]"
+        evidence: "Hypervisor checklist; list of accounts that can open the VM console"
+      - layer: RADIUS / TACACS+ / LDAP servers
+        governing_stig_or_srg: "AAA Services SRG; [server STIG]"
+        inherited: "Administrator authentication; the password rules the FortiManager cannot enforce; storage of the TACACS+ accounting records."
+        responsible_party: "[AAA service owner]"
+        evidence: "Server configuration; radius, tacacs, or ldap settings on the FortiManager"
+      - layer: PKI / DoW CA
+        governing_stig_or_srg: "[PKI service STIG or policy]"
+        inherited: "Issuing and revoking certificates for administrators and for the FortiManager, and publishing the CRLs."
+        responsible_party: "[PKI owner]"
+        evidence: "CA certificates and CRLs on the FortiManager, with the date of each import"
+      - layer: Central log servers
+        governing_stig_or_srg: "Central Log Server SRG; [product STIG]"
+        inherited: "Storage and protection of the FortiManager's own event log."
+        responsible_party: "[Log service owner]"
+        evidence: "Syslog settings; a matching record on both systems"
+      - layer: "NTP, SNMP manager, mail, SFTP server"
+        governing_stig_or_srg: "[Platform STIG for each server]"
+        inherited: "Authoritative time, monitoring, delivery of alerts and approval requests, and storage of backups."
+        responsible_party: "[Operations / NMS owner]"
+        evidence: "ntp, snmp, mail, and backup settings; server logs"
+      - layer: Managed devices
+        governing_stig_or_srg: "FortiGate STIGs; [STIG of each other device]"
+        inherited: "Every requirement on the device itself, and the setting that lets the FortiManager manage it."
+        responsible_party: "[Owner of each device]"
+        evidence: "Checklist of the device; its entry in Device Manager"
+    statuses_inside_stig:
+      - Applicable - Configurable
+      - Applicable - Inherently Meets
+      - Applicable - Does Not Meet
+      - Not Applicable
+  security_objectives_for_the_toe_proposed:
+    description: "The TOE meets the following objectives when configured as described in this memo. Each maps to a function in the TOE Summary Specification."
+    objectives:
+      - {objective: "Authenticated management", statement: "Only authenticated administrators can manage the TOE, through the designated interfaces."}
+      - {objective: "Least privilege", statement: "The TOE gives each administrator only the ADOMs and the permissions of the assigned profile, and keeps editing apart from installing."}
+      - {objective: "Trusted managed devices", statement: "The TOE manages only devices that an administrator has added or authorized, over an encrypted tunnel."}
+      - {objective: "Controlled change", statement: "The TOE locks an ADOM during a change, installs a change only for an authorized administrator, and keeps a revision of each installation."}
+      - {objective: "Audit of the TOE", statement: "The TOE records its own security-relevant events with reliable time stamps and sends them to central log servers."}
+      - {objective: "Recoverable configuration", statement: "The TOE keeps an encrypted copy of its configuration on another system."}
+      - {objective: "Trusted updates", statement: "The TOE accepts a firmware image only after a signature check. [Confirm on 7.6.]"}
+      - {objective: "Warning banner", statement: "The TOE displays the notice and consent banner before an administrator session."}
+  security_objectives_for_the_operational_environment_proposed:
+    description: >-
+      The assessment assumes the environment provides the following. A finding
+      caused by a missing objective is recorded against the environment, not the
+      FortiManager.
+    objectives:
+      - {objective: Correct configuration, statement: Administrators configure the FortiManager correctly to create the intended security policy.}
+      - {objective: Physical and host security, statement: "The environment protects the hypervisor and its storage commensurate with the value of the configurations they hold."}
+      - {objective: Trusted administrators, statement: Administrators follow and apply all administrator guidance in a trusted manner.}
+      - {objective: Compliant managed devices, statement: "Each managed device meets its own STIG, and a change made on a device outside the FortiManager is recorded."}
+      - {objective: Dedicated management network, statement: "The FortiManager and the management ports of its devices are on a network that only administrators can reach."}
+  assumptions_proposed:
+    intro: The following hold before a setting is assessed.
+    items:
+      - The prerequisites listed under Interdependency Mapping are in place.
+      - The FortiManager was not compromised before the assessed image was installed.
+      - >-
+        Administrators use only the designated management interfaces (console,
+        HTTPS, SSH) from the management network.
+      - Administrators install software updates according to Fortinet guidance.
+      - Administrators follow this memo and the TOE Documentation to configure and maintain the FortiManager.
+      - The environment prevents negligent or hostile action by an administrator of the FortiManager or the hypervisor.
+
+toe_assessed_configuration_and_preparative_procedures:
+  assessed_configuration: >-
+    FortiManager 7.6.x on FortiManager-VM, standalone, with the prerequisites
+    in place, the FortiAnalyzer features off, and management restricted to the
+    management network. [Reference configuration file or build identifier for
+    the baseline.]
+  obtain_software: >-
+    The FortiManager-VM 7.6.x image is obtained from [Fortinet support portal].
+    [Support entitlement or account needed, the image file name for the
+    hypervisor, and whether a separate FIPS-CC image exists for the build.]
+  verify_the_image: "[Checksum and signature check procedure, and the expected values.]"
+  install_or_upgrade: "[Procedure from the VM installation guide and the Administration Guide.] An upgrade loads the image with execute restore image, after a snapshot and a configuration backup."
+  initial_setup: >-
+    The setup steps the assessor follows before testing: set the address, route,
+    and host name from the console; allow only HTTPS and SSH on the port;
+    register the unit; load the DoW CA certificates and CRLs; set authenticated
+    NTP; enable ADOMs and create them; point the unit at the authentication
+    servers and create administrators with a profile, an ADOM, and trusted
+    hosts; set the local-in policy and the session limits; set the mail server;
+    set the event log, the syslog servers, and TACACS+ accounting; harden the
+    tunnel and authorize the managed devices; set workspace or workflow mode;
+    schedule the backup; turn on FIPS-CC mode last, from the console. [Confirm
+    and order these steps.] The default administrator account must be given a
+    new password or disabled.
+  settings_off_by_default: >-
+    Settings that a requirement needs and that the FortiManager does not enable
+    by default, from the 8.0.1 CLI Reference: ADOMs, the banner before logon and
+    the banner after it, the client certificate for GUI logon, the refusal of
+    unknown devices and the exclusive use of certificates on the tunnel,
+    workspace mode, encryption of private data, and reliable and TLS-protected
+    syslog for its own logs. Five defaults must be tightened: the minimum
+    password length is 8, the idle timeout is 900 seconds, lockout lasts 60
+    seconds and counts by IP address, the alert level of the event log is 80
+    percent, and an unregistered device is added and allowed service. One
+    default must be turned off: FortiAI. [Confirm each default on the assessed
+    7.6 build.]
+  managed_device_settings: >-
+    TLS 1.2 for the FGFM tunnel. The tunnel uses its local and CA certificates
+    exclusively, and not on a best-effort basis (fgfm-cert-exclusive). A device
+    with an unknown serial number cannot register by itself
+    (fgfm-deny-unknown). (proposed) An unregistered device that connects gets
+    no service until an administrator authorizes it in Device Manager. Each
+    managed device belongs to one ADOM. Install verification stays on, so the
+    unit verifies each installation against the configuration of the device.
+    [Confirm each setting and its default on the assessed 7.6 build.]
+  change_control_settings: >-
+    Profiles separate editing from installing: the profile of an editor reads
+    or changes policy packages and has no right to install them
+    (deploy-management none). Each ADOM runs in workspace mode, where an
+    administrator locks the ADOM before a change, or in workflow mode, where an
+    approver named in the approval matrix accepts a change before it can be
+    installed. The unit keeps the revision history of each device, and no
+    ordinary profile can revert or delete a revision. [Mode of each ADOM,
+    approvers, and number of revisions kept.]
+  audit_configuration: >-
+    The local event log records events of every kind and is sent to the central
+    log servers over TCP with TLS. TACACS+ accounting sends the full text of CLI
+    commands, the configuration changes, and the logons to the TACACS+ server.
+    The event log has a quota, a lifetime, and an alert level of 75 percent, and
+    alerts go by email to the SA and the ISSO. [Which events are logged by
+    default, and which must be enabled.]
+  cryptographic_settings: >-
+    TLS 1.2 with the high cipher setting for HTTPS, AES-256 ciphers and SHA-2
+    message authentication for SSH, and TLS 1.2 for the tunnel to the managed
+    devices. SNMPv3 uses SHA-2 authentication and AES privacy. Private data
+    encryption is on. [Cipher suites allowed; confirm FIPS-CC mode is enabled on
+    a validated image.]
+  administrator_authentication: >-
+    Administrators sign in with a certificate or through the remote
+    authentication servers. The unit keeps one local account, the account of
+    last resort. A local password has at least 15 characters, with an uppercase
+    letter, a lowercase letter, a number, and a special character. [Local
+    account and break-glass account handling.]
+  warning_banner: >-
+    The DoW notice and consent banner is displayed before an administrator
+    session, in the GUI and over SSH. After a logon to the GUI it stays on the
+    screen until the administrator accepts it.
+  configuration_backup: >-
+    The configuration is backed up to an SFTP server on a schedule and after
+    each change, and the backup file is encrypted. The documents that describe
+    the unit are kept with the backup files by procedure. [Schedule, server,
+    and who holds the encryption password.]
+  software_updates: >-
+    The release is one the vendor supports. Security updates are installed
+    within 30 days, and a record of release and installation dates is kept.
+  guidance_used: The documents listed under TOE Documentation.
+
+assessment_method_evidence_and_test_configuration:
+  assessment_method:
+    description: >-
+      Each in-scope SRG requirement is recorded with a status and three kinds of
+      evidence: how the FortiManager meets it, the guidance that tells an
+      administrator how, and a test that shows the setting on the unit.
+    evidence:
+      - {evidence: Description, what_it_shows: The feature and setting that meet the requirement., example: Workspace mode locks an ADOM during a change.}
+      - {evidence: Guidance, what_it_shows: Where the documentation tells the administrator how to set it., example: The CLI Reference entry for the command.}
+      - {evidence: Test, what_it_shows: An observation on the FortiManager or on the system it talks to., example: "A refused installation, a refused login, or the same event record on the log server."}
+  evidence_record: >-
+    For each requirement the record holds: requirement ID, status, feature and
+    setting, documentation reference, test or observation, result, assessor, and
+    date. The record is kept for each platform.
+  test_procedures: >-
+    Seventeen lab procedures cover the 79 mapped requirements, each with a
+    positive and a negative test (Enterprise Infrastructure Encyclopedia, Volume
+    CCIII, Chapter 02). One of them is a gap procedure: it shows that the
+    setting of risk R7 is absent and applies the compensating control. They are
+    written but have not been run.
+  test_configuration:
+    description: "The FortiManager-VM is tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
+    diagram: Lab-Diagram-FortiManager.png (also Lab-Diagram-FortiManager.svg)
+    topology:
+      under_test: "One FortiManager-VM on a hypervisor, with one port on the lab services network"
+      managed_devices: "A FortiGate-VM that the FortiManager manages over the FGFM tunnel, and a device that was never authorized"
+      services: "Authentication, PKI, NTP, SNMP, mail, SFTP, and central log server hosts on the lab services network, and an optional FortiAnalyzer"
+      management: "A test workstation on a management network, which reaches the FortiManager over HTTPS and SSH through a gateway, and the hypervisor console"
+    components:
+      - {component: FortiManager-VM, role: Device under test, detail: "FortiManager 7.6.x, lab host fmg-203. [Build, license, hypervisor]"}
+      - {component: FortiGate-VM, role: Managed device, detail: "Lab host fgt-202, in the ADOM lab-203. [FortiOS version]"}
+      - {component: Test workstation, role: "Management and test tools", detail: "[Operating system, tools, and management network connection]"}
+      - {component: Gateway, role: "Routes between the management network and the lab services network", detail: "[Product and version]"}
+      - {component: RADIUS servers (two) and TACACS+ server, role: Administrator authentication and accounting, detail: "[Product and version]"}
+      - {component: CA service, role: Certificates and CRLs, detail: "Stands in for the DoW PKI. [Product and version]"}
+      - {component: Central log servers (two), role: "Receive the unit's own event log (TLS)", detail: "[Product and version]"}
+      - {component: FortiAnalyzer-VM (optional), role: Second copy of the event log, detail: "Lab host faz-202 of the FortiAnalyzer memo"}
+      - {component: NTP servers (two), role: Authenticated time, detail: "[Product and version]"}
+      - {component: SNMPv3 manager, role: SNMP queries and notifications, detail: "[Product and version]"}
+      - {component: Mail server, role: Alert email and approval requests with STARTTLS, detail: "[Product and version]"}
+      - {component: SFTP server, role: Backups and firmware images, detail: "[Product and version]"}
+  test_managed_devices:
+    description: Device authorization is tested with two devices.
+    devices:
+      - {device: "Authorized FortiGate", how_it_connects: "It names the FortiManager as its central management, and an administrator authorizes it in Device Manager. The tunnel uses TLS 1.2.", what_it_tests: "Installation, install verification, the revision history, and the audit records of a change."}
+      - {device: "Unauthorized device", how_it_connects: "A FortiGate that no administrator added tries to register.", what_it_tests: "That the FortiManager refuses the device and gives it no service."}
+  change_control_tests: >-
+    Change control is tested with two administrators and an approver. An
+    administrator with the profile of an editor tries to install a policy
+    package and is refused. While one administrator holds the lock of an ADOM, a
+    second one cannot change it. In workflow mode a change that the approver
+    rejects is not installed, and an approved change is installed with both
+    names in the event log and in the revision history.
+  lab_pki_limitation: >-
+    In the lab a CA service stands in for the DoW PKI, and a certificate file
+    stands in for the CAC. The lab shows how the FortiManager checks a
+    certificate, a revocation list, and a trust anchor. It does not show trust
+    in the DoW PKI or the second factor that a CAC gives. Repeat the certificate
+    tests with the DoW PKI before a requirement is recorded as met. [Place and
+    date of that test.]
+  test_location_and_dates: "[Location; start and end dates.]"
+  vulnerability_survey:
+    description: >-
+      The assessor searches public sources for known vulnerabilities that apply
+      to the assessed image and platforms, and records the date of the last
+      search.
+    sources:
+      - "Fortinet PSIRT advisories (https://www.fortiguard.com/psirt)"
+      - "CVE List (https://www.cve.org)"
+      - "National Vulnerability Database (https://nvd.nist.gov/)"
+      - "CISA Known Exploited Vulnerabilities Catalog (https://www.cisa.gov/known-exploited-vulnerabilities-catalog)"
+    keywords: ["FortiManager", "FortiManager-VM", "FortiManager 7.6", "[cryptographic library names]"]
+    date_of_last_search: "[YYYY-MM-DD]"
+
+schedule_and_milestone_management:
+  milestones_note: Dates are set with DISA at the introductory meeting.
+  milestones:
+    - {milestone: Vendor STIG Intent Form submitted, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: DISA approval (go/no-go), target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
+    - {milestone: Applicability questionnaire returned, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: Introductory meeting, target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
+    - {milestone: Scoping memo countersigned (gate G2), target_date: "[YYYY-MM-DD]", owner: DISA approver}
+    - {milestone: Initial submission (gate G3), target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: DISA review comments returned, target_date: "[YYYY-MM-DD]", owner: DISA STIG reviewer}
+    - {milestone: Final submission and publication (gate G4), target_date: "[YYYY-MM-DD]", owner: DISA approver}
+  schedule_control: >-
+    Milestone dates are reviewed at each gate. A slip of more than four days
+    is recorded in the revision history and raised at the next review.
+
+raid_management:
+  risk_register:
+    - id: R1
+      risk_or_limitation: No FIPS 140 validation was found for FortiManager 7.6.
+      effect: "SRG-APP-000179-NDM-000265, SRG-APP-000411-NDM-000330, and SRG-APP-000412-NDM-000331 (CAT I) and SRG-APP-000395-NDM-000310 (CAT II) cannot be shown as met, even with FIPS-CC mode on."
+      response: "Ask Fortinet Federal for the certificate or the validation status of the build, and check the NIST CMVP list, before gate G2. If there is none, choose a validated release or record open findings."
+    - id: R2
+      risk_or_limitation: "20 of the 99 NDM requirements have no mapping yet, 2 of them CAT I."
+      effect: The initial submission would be incomplete at gate G3.
+      response: "Give each one a status before gate G3, CAT I first. Several concern sessions and logout, which may need no setting."
+    - id: R3
+      risk_or_limitation: "Commands and defaults come from the 8.0.1 CLI Reference, and the lab procedures have not been run."
+      effect: "A command or default may differ on 7.6.x."
+      response: "Check every command against the 7.6 CLI Reference and run the labs on the assessed build. Record each difference."
+    - id: R4
+      risk_or_limitation: "An administrator of the FortiManager can change every managed device."
+      effect: "A weakness inside this scope reaches every managed device, whatever the STIG of the device requires."
+      response: "Keep the unit on a dedicated management network with trusted hosts, certificate logon, separate profiles for editing and installing, and approval of changes. Record who can open the VM console."
+    - id: R5
+      risk_or_limitation: "CRLs are imported by hand. The 8.0.1 CLI Reference has no setting for OCSP or for fetching a CRL."
+      effect: "A revoked certificate works until the next import. SRG-APP-000175-NDM-000262 (CAT I) and SRG-APP-000875-NDM-000280 (CAT II) depend on a procedure."
+      response: "Import the CRLs on a schedule that the program sets and record the date of each import, or meet both requirements on the authentication server."
+    - id: R6
+      risk_or_limitation: "The password policy can require 4 changed characters. The SRG asks for 8."
+      effect: SRG-APP-000170-NDM-000329 (CAT II) is not fully met for local accounts.
+      response: "Use remote authentication. Keep one local account and record the finding."
+    - id: R7
+      risk_or_limitation: "The 8.0.1 CLI Reference has no setting that checks a new password against a list of compromised passwords."
+      effect: SRG-APP-000845-NDM-000220 (CAT II) is not met by the TOE.
+      response: "Meet it on the authentication server, and make every administrator but one a remote account. Record an open finding with this compensating control."
+    - id: R8
+      risk_or_limitation: "Nothing in the FortiManager limits the number of local accounts."
+      effect: SRG-APP-000148-NDM-000346 (CAT II) depends on a review.
+      response: "Keep one local account, the account of last resort, and review the list of administrators by a documented procedure."
+    - id: R9
+      risk_or_limitation: "The full text of privileged commands is recorded only through TACACS+ accounting."
+      effect: "SRG-APP-000101-NDM-000231 (CAT II) is not met while the TACACS+ server cannot be reached."
+      response: "Monitor the TACACS+ server and treat an outage as an audit failure. [Second TACACS+ server, if the build accepts one.]"
+    - id: R10
+      risk_or_limitation: "NTP authentication with SHA-256 arrives in 8.0.0."
+      effect: "SRG-APP-000395-NDM-000347 (CAT II) may be met on 7.6 only with a weaker key type."
+      response: "Use the strongest key type 7.6 offers and record it. Confirm with DISA that it is acceptable."
+    - id: R11
+      risk_or_limitation: "The sources used here show one syslog setting for the unit's own event log."
+      effect: "SRG-APP-000516-NDM-000350 (CAT I) asks a boundary device for two central log servers."
+      response: "Find out on the assessed build whether a second syslog server can be set. If not, use a FortiAnalyzer as the second destination, or record why one server is enough."
+    - id: R12
+      risk_or_limitation: "A second factor from a separate device needs the CAC or FortiToken Cloud, and FortiToken Cloud is a cloud service."
+      effect: "SRG-APP-000149-NDM-000247 (CAT I) and SRG-APP-000820-NDM-000170 (CAT II) are not shown by the lab, which uses a certificate file."
+      response: "Use the CAC with the DoW PKI and test it in the deployment. Leave FortiToken Cloud off unless the program approves the service."
+    - id: R13
+      risk_or_limitation: "The VM license is activated through FortiCloud, and the network may have no internet access."
+      effect: The unit cannot be licensed or updated as planned.
+      response: "Ask Fortinet Federal for the method for closed networks before the installation."
+    - id: R14
+      risk_or_limitation: "An excluded feature is enabled, or a platform not named here is used."
+      effect: "The results do not apply, or a requirement is no longer met."
+      response: "Check the excluded features in the assessed configuration. Assess another platform under an amended memo."
+  issue_management: >-
+    Issues found during authoring are logged with the requirement ID, the status
+    proposed, and the owner. An issue that changes scope goes to the approval
+    thresholds in Governance, Roles & Authorities.
+  assumptions_and_dependencies: >-
+    Prerequisites are under Interdependency Mapping. Inherited layers are under
+    Inheritance. Environment objectives are under Security Objectives for the
+    Operational Environment.
+
+quality_change_and_compliance_governance:
+  quality_assurance: >-
+    Before signing: SRG versions and requirement IDs are checked against the DISA
+    SRG files, commands are checked against the CLI Reference for the release
+    covered, and a second person reviews the mapping.
+  memo_change_management: >-
+    Scope changes (new SRG release, new product version, boundary change) require
+    an amended memo. Re-check this memo when Fortinet publishes a new
+    FortiManager release, when the validation status of a release changes, or
+    when DISA releases a new version of the NDM SRG.
+  version_control: >-
+    Before any change, the current memo is copied to the versions folder with its
+    version number and date in the file name (for example
+    STIG-Scoping-Memo-FortiManager_v0.1_2026-12-04.docx). The version
+    number in the header and the revision history are updated with every change.
+    Versions are never edited after they are stored.
+  regulatory_and_policy_compliance: >-
+    The memo follows the DISA vendor STIG process. Cryptography and vendor
+    support lifecycle claims are recorded under TOE Identification. [Change
+    management policy and any further policy the program must meet.]
+  review_cadence: "[e.g. at the initial submission milestone and before publication]."
+
+closure_and_signatures:
+  statement: >-
+    By signing, each party agrees to the SRG selection, boundary and inheritance
+    above.
+  signers:
+    - {role: Vendor / authoring lead, name: "", title_organization: "", signature: "", date: ""}
+    - {role: DISA STIG reviewer, name: "", title_organization: "", signature: "", date: ""}
+    - {role: DISA countersign / approver, name: "", title_organization: "", signature: "", date: ""}
+  archive: >-
+    The countersigned memo is stored as the current version.
