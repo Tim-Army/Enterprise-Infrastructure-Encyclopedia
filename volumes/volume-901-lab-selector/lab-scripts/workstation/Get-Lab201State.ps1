@@ -7,6 +7,7 @@
 # Usage (from this folder):
 #   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1
 #   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1 -VmRoot 'F:\Virtual Machines'
+#   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1 -SwitchA 'sw-648f-1=10.200.0.11' -SwitchB 'sw-2048f-1=10.200.0.12'
 #
 # Output: one line per answer, then a NEXT line that says which step comes next.
 
@@ -15,8 +16,10 @@ param(
   [string] $WorkstationDir = '',
   [string] $Manifest = (Join-Path $PSScriptRoot 'common\lab201-vms.json'),
   [string] $SnapshotName = 'baseline-201',
-  # Switch management addresses from LAB-VALUES.md (OOB port, host number 11 and 12 in Segment 0).
-  [hashtable] $Switches = [ordered]@{ 'sw-648f-1' = '10.200.0.11'; 'sw-2048f-1' = '10.200.0.12' },
+  # Each switch as name=address: its out-of-band management address (LAB-VALUES.md, Segment 0). The defaults are this build's.
+  # Plain strings, because a table parameter cannot be passed with -File.
+  [string] $SwitchA = 'sw-648f-1=10.200.0.11',
+  [string] $SwitchB = 'sw-2048f-1=10.200.0.12',
   [int] $TcpTimeoutMs = 2000
 )
 
@@ -105,7 +108,11 @@ $notDone = @($states.GetEnumerator() | Where-Object { $_.Value -in 'not-reported
 $failed  = @($states.GetEnumerator() | Where-Object { $_.Value -eq 'failed' } | ForEach-Object { $_.Key })
 
 # 4. Switches (this PC only; the lab network is not routed to this PC, so a failure here does not mean the switch is down)
-foreach ($sw in $Switches.GetEnumerator()) {
+$switchList = foreach ($pair in @($SwitchA, $SwitchB)) {
+  $name, $addr = $pair -split '=', 2
+  [pscustomobject]@{ Key = $name; Value = $addr }
+}
+foreach ($sw in $switchList) {
   $ping = $false
   try { $ping = Test-Connection -ComputerName $sw.Value -Count 1 -Quiet -ErrorAction SilentlyContinue } catch { $ping = $false }
   $ssh  = Test-TcpPort -Address $sw.Value -Port 22 -TimeoutMs $TcpTimeoutMs

@@ -11290,6 +11290,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function defaultKind() { var s = SETS.filter(function (x) { return x.selected; })[0] || SETS[0]; return s ? s.kind : (KINDS[0] || {}).id || ''; }
   function resetVms() {
     state.kind = defaultKind(); state.sets = defaultSets();
+    // The management addresses of the two switches, typed by the user: '' keeps the default (see validateAll).
+    state.swAddr = { a: { oob: '', svi: '' }, b: { oob: '', svi: '' } };
     state.vms = {}; state.sw = { a: SW_DEFAULT.a, b: SW_DEFAULT.b }; state.consolePw = DEFAULT_CONSOLE_PW; state.ports = {}; state.startLab = '999.1'; state.fswVersion = FSW_DEFAULT; state.labsOff = {}; state.gwOs = NET_GW[0][0]; state.fwOs = NET_OS_DEFAULT; state.rangeOn = {}; state.rangeStart = ''; state.rangeNet = ''; state.netText = ''; state.netErr = ''; state.uplink = true; state.masq = null; state.labDns = ''; state.uplinkSet = false; state.uplinkAddr = ''; state.uplinkFw = ''; state.uplinkDns = ''; state.inet = {}; state.fwEdit = ''; state.fwVars = {}; state.gwVars = {}; state.labTag = DEFAULT_TAG;
     state.labPw = DEFAULT_CONSOLE_PW; state.winPw = DEFAULT_CONSOLE_PW; state.hardPw = DEFAULT_CONSOLE_PW; state.keyPw = ''; state.prompt = { console: false, key: false, windows: false, hardened: false };
     BASE.vms.forEach(function (vm) {
@@ -11788,6 +11790,53 @@ document.getElementById("eieBack").addEventListener("click", function () {
       if (/^[A-Za-z0-9][A-Za-z0-9._\/-]{0,31}$/.test(t)) out.ports[p[0]] = t;
       else { out.portErr[p[0]] = 'Use a port name such as port1. The placeholder is kept'; out.errors.push(p[1] + ': ' + out.portErr[p[0]]); }
     });
+    // The switches each have an out-of-band management address (segment 0) and a management address (segment 4).
+    // The default is host 11 (sw-648f-1) or host 12 (sw-2048f-1) of that segment. A typed address is kept when it is a
+    // usable host of the segment that no machine and no other switch address uses; otherwise the default is kept.
+    out.swAddr = { def: {}, eff: {}, err: {}, range: {}, changed: false };
+    var swKinds = [['oob', 0], ['svi', 4]], swHostNo = { a: 11, b: 12 }, swRec = [];
+    ['a', 'b'].forEach(function (k) {
+      swKinds.forEach(function (kk) {
+        var kind = kk[0], id = kk[1], bk = BOOK[id];
+        var base = out.sub.at[id] !== undefined ? out.sub.at[id] : ip4num(p4v + '.0.0') + bk.at - BOOK_START;
+        var def = ip4str(base + swHostNo[k]), first = base + 2, last = base + bk.size - 2, use = def, msg = '';
+        var text = String((state.swAddr && state.swAddr[k] && state.swAddr[k][kind]) || '').trim();
+        if (text) {
+          if (!/^\d+\.\d+\.\d+\.\d+$/.test(text)) msg = 'Type an IPv4 address such as ' + def;
+          else {
+            var x = ip4num(text);
+            if (x < first || x > last) msg = 'Use a host address of ' + out.sub.cidr[id] + ', from ' + ip4str(first) + ' to ' + ip4str(last);
+            else if (x === base + 1) msg = ip4str(base + 1) + ' belongs to the gateway';
+            else use = text;
+          }
+        }
+        (out.swAddr.def[k] = out.swAddr.def[k] || {})[kind] = def;
+        (out.swAddr.eff[k] = out.swAddr.eff[k] || {})[kind] = def;
+        (out.swAddr.err[k] = out.swAddr.err[k] || {});
+        (out.swAddr.range[k] = out.swAddr.range[k] || {})[kind] = out.sub.cidr[id] + ', from ' + ip4str(first) + ' to ' + ip4str(last);
+        if (msg) out.swAddr.err[k][kind] = msg + '. The default is kept';
+        swRec.push({ k: k, kind: kind, def: def, use: use });
+      });
+    });
+    var mUsed = {};
+    Object.keys(out.addr.eff).forEach(function (n) { Object.keys(out.addr.eff[n]).forEach(function (key) { mUsed[String(out.addr.eff[n][key]).split('/')[0]] = n; }); });
+    var swMoved = true;
+    while (swMoved) {
+      swMoved = false;
+      swRec.forEach(function (r) {
+        if (r.use === r.def) return;
+        var other = swRec.filter(function (o) { return o !== r && o.use === r.use; })[0];
+        if (!other && !mUsed[r.use]) return;
+        var by = mUsed[r.use] ? (v.names[mUsed[r.use]] || mUsed[r.use]) : (v.sw.name[other.k] || other.k);
+        out.swAddr.err[r.k][r.kind] = r.use + ' is already used by ' + by + '. The default is kept';
+        r.use = r.def; swMoved = true;
+      });
+    }
+    swRec.forEach(function (r) {
+      out.swAddr.eff[r.k][r.kind] = r.use;
+      if (r.use !== r.def) out.swAddr.changed = true;
+      if (out.swAddr.err[r.k][r.kind]) out.warnings.push((v.sw.name[r.k] || r.k) + (r.kind === 'oob' ? ' out-of-band address: ' : ' management address: ') + out.swAddr.err[r.k][r.kind]);
+    });
     out.startLab = labsNow().filter(function (l) { return l.id === state.startLab; })[0] || labsNow()[0] || null;
     ['a', 'b'].forEach(function (k) {
       if (out.sw.err[k]) out.errors.push(SW_ROLE[k] + ' model: ' + out.sw.err[k]);
@@ -12128,6 +12177,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // changed, for the review before a download.
   function changeLines(m, v, yours) {
     var lines = [], r = v.range, on = state.rangeOn || {};
+    ['a', 'b'].forEach(function (k) { ['oob', 'svi'].forEach(function (x) { if (v.swAddr.eff[k][x] !== v.swAddr.def[k][x]) lines.push('Switch: the ' + SW_ROLE[k].toLowerCase() + (x === 'oob' ? ' out-of-band' : ' management') + ' address is ' + v.swAddr.eff[k][x] + ', not ' + v.swAddr.def[k][x] + '.'); }); });
     ['a', 'b'].forEach(function (k) { if (v.sw.changed[k]) lines.push('Switch: the ' + SW_ROLE[k].toLowerCase() + ' is an ' + v.sw.model[k] + ' named ' + v.sw.name[k] + ', not the ' + SW_DEFAULT[k] + ' (' + swCheckDefaults().name[k] + '). Check the feature matrix for the model.'); });
     if (v.fsw && v.fsw.version !== FSW_BOOK) lines.push('FortiSwitchOS: this build runs ' + v.fsw.version + ', not the ' + FSW_BOOK + ' whose CLI Reference the lab chapters cite. LAB-VALUES.md lists the feature support for ' + v.fsw.version + '. Check a command against the reference for ' + v.fsw.version + ' when the switch refuses it.');
     var setsNow = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name; }), setsDef = SETS.filter(function (s) { return s.selected; }).map(function (s) { return s.name; });
@@ -12398,7 +12448,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return a;
   }
   function anyChange(m, v) {
-    return m.ipv4_prefix !== OLD_V4 || m.ipv6_prefix !== OLD_V6 || v.vlan.any || v.sub.any || v.addr.count > 0 || v.sw.changed.a || v.sw.changed.b || Object.keys(v.ports || {}).length > 0 ||
+    return m.ipv4_prefix !== OLD_V4 || m.ipv6_prefix !== OLD_V6 || v.vlan.any || v.sub.any || v.addr.count > 0 || v.sw.changed.a || v.sw.changed.b || v.swAddr.changed || Object.keys(v.ports || {}).length > 0 ||
       Object.keys(v.names).some(function (k) { return v.names[k] !== k; });
   }
 
@@ -12441,6 +12491,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         if (want && want !== mapDef(sl.def, p4, v.sub)) literal(sl.def.split('/')[0], want.split('/')[0]);
       });
     });
+    // The switch addresses that the user changed: the default address in each chapter becomes the one this build uses.
+    if (uses && v.swAddr) ['a', 'b'].forEach(function (k) { ['oob', 'svi'].forEach(function (x) { var d = v.swAddr.def[k][x], e = v.swAddr.eff[k][x]; if (e !== d) literal(d, e); }); });
     Object.keys(v.names).forEach(function (k) { literal(k, v.names[k]); });
     if (uses) ['a', 'b'].forEach(function (k) {
       literal(def.name[k], v.sw.name[k]);
@@ -12579,7 +12631,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var sw = switchesOn(), others = SETS.filter(function (s) { return setOn(s.id) && s.prefix; }), hosts = v.hosts || [];
     // The Workstation build ships Get-Lab201State.ps1, which answers the start-up questions by reading the machines and the switches.
     var ws = p.exe === 'Deploy-Lab201-Workstation.ps1';
-    var stateStep = '2. Determine the state yourself. Do not ask the user what exists. Run this read-only script first, and show the user the command: `pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1`. It reports whether the machines exist, are running, have finished first boot, and have the `baseline-201` snapshot' + (sw ? ', and it pings and tests SSH on the two switches from this PC' : '') + '. Its last line, `NEXT=`, says what to do next, and follow that line. Building the machines or restoring the baseline changes them, so each needs the user\'s go-ahead first.' + (sw ? ' A switch that does not answer from this PC does not decide the switch labs by itself. When a switch answers, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab.' : '');
+    var swArgs = sw ? " -SwitchA '" + v.sw.name.a + '=' + v.swAddr.eff.a.oob + "' -SwitchB '" + v.sw.name.b + '=' + v.swAddr.eff.b.oob + "'" : '';
+    var stateStep = '2. Determine the state yourself. Do not ask the user what exists. Run this read-only script first, and show the user the command: `pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1' + swArgs + '`. It reports whether the machines exist, are running, have finished first boot, and have the `baseline-201` snapshot' + (sw ? ', and it pings and tests SSH on the two switches from this PC' : '') + '. Its last line, `NEXT=`, says what to do next, and follow that line. Building the machines or restoring the baseline changes them, so each needs the user\'s go-ahead first.' + (sw ? ' A switch that does not answer from this PC does not decide the switch labs by itself. When a switch answers, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab.' : '');
     var setNames = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name + ' (Volume ' + s.roman + ')'; });
     var docsOf = function (s, shared) { return ALL_WALKTHROUGHS.filter(function (w) { return w.set === s.id && !!w.shared === shared; }).map(function (w) { return '`' + w.short + '`'; }); };
     // A lab to show as an example: the first requirement lab of the build, and the first one with a prefix.
@@ -13414,7 +13467,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // The out-of-band network, from the gateway to the management port of each switch.
     path('M36,' + (125 + D) + ' H26 V' + (680 + D) + ' H900 V' + (461 + D) + ' H830', MUTE, 2, '2 5'); path('M26,' + (461 + D) + ' H130', MUTE, 2, '2 5');
     var oob = net.model.ifs[0].ip4, oobGw = net.device ? 'the gateway device .' + oob.split('.')[3] : st(gw) === 'in' ? nm(gw) + ' .' + oob.split('.')[3] : 'no gateway';
-    tag(480, 665 + D, 560, 'Out-of-band management, segment 0 (' + (v.sub.cidr[0] || at(0, 0)) + '): ' + oobGw + ', ' + swA + ' ' + tail(at(0, 11)) + ', ' + swB + ' ' + tail(at(0, 12)));
+    tag(480, 665 + D, 560, 'Out-of-band management, segment 0 (' + (v.sub.cidr[0] || at(0, 0)) + '): ' + oobGw + ', ' + swA + ' ' + tail(v.swAddr.eff.a.oob) + ', ' + swB + ' ' + tail(v.swAddr.eff.b.oob));
 
     // What the lines mean, the segments, and what was changed on the page.
     rect(20, YL, 920, 66, '#ffffff', '#9ca3af', { rx: 4, sw: 1 });
@@ -13461,7 +13514,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: state.subnetOn, subnets: state.subnets, vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: state.sw, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: state.subnetOn, subnets: state.subnets, vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: state.sw, switchAddresses: state.swAddr, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
   // Put a saved choices file back into the page state. Returns notes about values it could not use.
   function applyChoices(s) {
@@ -13532,6 +13585,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     state.startLab = labsNow().some(function (l) { return l.id === s.startLab; }) ? s.startLab : '999.1';
     state.fswVersion = FSW_VERSIONS.some(function (x) { return x[0] === s.fswVersion; }) ? s.fswVersion : FSW_DEFAULT;
     if (s.switches && typeof s.switches === 'object') ['a', 'b'].forEach(function (k) { if (s.switches[k]) state.sw[k] = String(s.switches[k]); });
+    if (s.switchAddresses && typeof s.switchAddresses === 'object') ['a', 'b'].forEach(function (k) { ['oob', 'svi'].forEach(function (x) { if (s.switchAddresses[k] && typeof s.switchAddresses[k][x] === 'string') state.swAddr[k][x] = s.switchAddresses[k][x]; }); });
     state.gwOs = netPick(NET_GW, s.gatewayOs); state.fwOs = netOs(s.firewallOs);
     state.rangeStart = typeof s.rangeStart === 'string' ? s.rangeStart : '';
     state.rangeNet = typeof s.rangeSupernet === 'string' ? s.rangeSupernet : '';
@@ -13797,6 +13851,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ['a', 'b'].forEach(function (k) {
       h += '<label for="sw' + k + '">' + C.SW_ROLE[k] + '</label><div><input type="text" id="sw' + k + '" data-sw="' + k + '" class="wide" style="max-width:200px" list="swmodels" value="' + esc(S.sw[k]) + '"> <span class="small" data-m="sw" data-k="' + k + '"></span></div>';
     });
+    ['a', 'b'].forEach(function (k) {
+      [['oob', 'out-of-band management address'], ['svi', 'management address (VLAN 4)']].forEach(function (kk) {
+        var x = kk[0], dv = v.swAddr.def[k][x];
+        h += '<label for="swaddr-' + k + '-' + x + '">' + C.SW_ROLE[k] + ', ' + kk[1] + '</label><div><input type="text" id="swaddr-' + k + '-' + x + '" data-swaddr="' + k + '.' + x + '" class="wide" style="max-width:200px" placeholder="' + esc(dv) + '" value="' + esc(S.swAddr[k][x]) + '"> <span class="small" data-m="swaddr" data-k="' + k + '.' + x + '"></span></div>';
+      });
+    });
     h += '<datalist id="swmodels">' + C.SW_MODELS.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>';
     $('switches').innerHTML = h;
     var ph = '';
@@ -14035,6 +14095,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'Every name of the build carries it: ' + ['lab201', 'gw-201', 'LAB201_CONSOLE_PASSWORD', 'baseline-201'].map(function (x) { return C.retag(x); }).join(', ') + ', and the script and zip names. ' + (S.labTag === C.DEFAULT_TAG ? 'The chapters use 201.' : 'The chapters use 201, and the walkthroughs in the zip use ' + S.labTag + '.');
     $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. Required for a login at the console: without it ' + C.BASE.admin_user + ' cannot log in there at all, and the console is the only way in when SSH does not work. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Warning: no console password. ' + C.BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console' + (S.platform === 'workstation' ? ', and on VMware Workstation the console is the only way in when SSH does not work' : '') + '. Type one, or tick Prompt.';
     $('conpwnote').className = 'small' + (C.consoleNone() ? ' msg bad' : '');
+    ['a', 'b'].forEach(function (k) {
+      ['oob', 'svi'].forEach(function (x) {
+        var ai = document.querySelector('[data-swaddr="' + k + '.' + x + '"]'), an = document.querySelector('[data-m=swaddr][data-k="' + k + '.' + x + '"]');
+        if (!ai || !an) return;
+        var ae = v.swAddr.err[k][x], eff = v.swAddr.eff[k][x];
+        ai.className = 'wide' + (ae ? ' err' : eff !== v.swAddr.def[k][x] ? ' chg' : '');
+        an.textContent = ae || ('Allowed: ' + v.swAddr.range[k][x] + '. Default ' + v.swAddr.def[k][x] + (eff !== v.swAddr.def[k][x] ? '. Used: ' + eff : '') + '. The address is not a gateway, and no machine or other switch address may use it.');
+      });
+    });
     ['a', 'b'].forEach(function (k) {
       var swi = document.querySelector('[data-sw="' + k + '"]'), swn = document.querySelector('[data-m=sw][data-k="' + k + '"]'), swe = v.sw.err[k];
       swi.className = 'wide' + (swe ? ' err' : v.sw.changed[k] ? ' chg' : '');
@@ -14311,6 +14380,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       else if (t.hasAttribute('data-vlanon')) { var vg = t.getAttribute('data-vlanon'); S.vlanOn[vg] = t.checked; if (t.checked && !String(S.vlans[vg] || '').trim() && lastVlan) S.vlans[vg] = String(lastVlan.eff[vg]); }
       else if (t.hasAttribute('data-subon')) { var sg = t.getAttribute('data-subon'); S.subnetOn[sg] = t.checked; if (t.checked && !S.subnets[sg] && lastSub) S.subnets[sg] = lastSub.cidr[sg]; }
       else if (t.hasAttribute('data-sw')) S.sw[t.getAttribute('data-sw')] = t.value;
+      else if (t.hasAttribute('data-swaddr')) { var sa = t.getAttribute('data-swaddr').split('.'); S.swAddr[sa[0]][sa[1]] = t.value; }
       else if (t.hasAttribute('data-port')) S.ports[t.getAttribute('data-port')] = t.value;
       else if (t.id === 'startlab') S.startLab = t.value;
       else if (t.id === 'fswver') S.fswVersion = t.value;
