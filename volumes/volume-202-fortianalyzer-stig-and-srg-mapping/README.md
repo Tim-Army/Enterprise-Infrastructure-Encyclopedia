@@ -84,18 +84,19 @@ and `38-` no longer exist.
 ## The scoping memo
 
 A STIG scoping memo records the agreed scope for the STIG of a product: which
-SRGs apply, what the STIG covers, and which requirements other layers meet.
-The authoring organization writes it, and it is meant to be countersigned by
-the DISA approver before the STIG is written. The memo for FortiAnalyzer
-selects the Central Log Server SRG and, in part, the Network Device Management
-SRG, with FortiAnalyzer 7.6.x on a FortiAnalyzer-VM as the Target of
-Evaluation. It follows the memo for the FortiSwitch of
-[Volume CCI](../volume-201-fortiswitch-stig-and-srg-mapping/README.md) section
-by section. It dates from 2026-12-02, and it is not a DISA-published form. It
-is a template for the memo of your program: its header has a place for your
-memo ID and no version number, and its revision history has one row, for the
-first version. Items in `[brackets]` need a decision or a fact from the
-program, and items marked "proposed" need confirmation from DISA.
+SRGs apply, what the STIG covers, and which requirements other layers meet. The
+authoring organization writes it, and it is meant to be countersigned by the
+DISA approver before the STIG is written. The memo for FortiAnalyzer selects
+the Central Log Server SRG and, in part, the Network Device Management SRG,
+with FortiAnalyzer 7.6.x on a FortiAnalyzer-VM as the Target of Evaluation. Its
+title is Approved Scoping Memo: FortiAnalyzer. It follows the memo for the
+FortiSwitch of [Volume
+CCI](../volume-201-fortiswitch-stig-and-srg-mapping/README.md) section by
+section. It dates from 2026-12-02, and it is not a DISA-published form. It is a
+template for the memo of your program: its header has a place for your memo ID
+and no version number, and its revision history has one row, for the first
+version. Items in `[brackets]` need a decision or a fact from the program, and
+items marked "proposed" need confirmation from DISA.
 
 Know these limits before you use the memo:
 

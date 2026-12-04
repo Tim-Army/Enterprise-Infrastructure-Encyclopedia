@@ -72,8 +72,8 @@ authoring organization writes it, and it is meant to be countersigned by the
 DISA approver before the STIG is written. The memo for FortiManager selects one
 SRG, the Network Device Management SRG, with FortiManager 7.6.x on a
 FortiManager-VM as the Target of Evaluation. The managed devices are outside
-its scope: a FortiGate keeps its own STIGs. The memo follows the memo for the
-FortiSwitch of [Volume
+its scope: a FortiGate keeps its own STIGs. Its title is Approved Scoping Memo:
+FortiManager. The memo follows the memo for the FortiSwitch of [Volume
 CCI](../volume-201-fortiswitch-stig-and-srg-mapping/README.md) section by
 section. It dates from 2026-12-04, and it is not a DISA-published form. It is a
 template for the memo of your program: its header has a place for your memo ID

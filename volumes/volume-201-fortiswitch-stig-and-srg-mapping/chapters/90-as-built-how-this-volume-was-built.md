@@ -727,12 +727,22 @@ status word under its title. Its header field Memo ID / version holds
 writing. Its revision history has one row, for the first version. A change to a
 record of the page is not an update of a program's memo, so it adds no row and
 no version number. This chapter and the commit record such a change, by date.
+
+On the same day the owner set the title of each memo. It is Approved Scoping
+Memo, a colon, and the product, for example
+`Approved Scoping Memo: FortiSwitch`, where the memo of 2026-10-29 said STIG
+Scoping Memo. The title is the `title` of the record. The page prints it in
+capital letters as the first line of the Word file, and it writes it into the
+properties of that file. Where a memo names a companion memo, it names it by
+this title. Only the title changed: the files keep their names, which begin
+with `STIG-Scoping-Memo-`, and the page is still the STIG Scoping Memo Builder.
+
 The FortiSwitch memo still has the 159 blocks of the Word file of 2026-10-29,
-and seven of them were worded anew: the status line, which is now empty and is
-not printed, the header, the first row of the revision history, gate G3 (now G3
-Initial), the milestone of that gate (now Initial submission), and the examples
-under Version Control and Review Cadence. The text of the other 152 blocks is
-the text of that Word file.
+and eight of them were worded anew: the title, the status line, which is now
+empty and is not printed, the header, the first row of the revision history,
+gate G3 (now G3 Initial), the milestone of that gate (now Initial submission),
+and the examples under Version Control and Review Cadence. The text of the
+other 151 blocks is the text of that Word file.
 
 The page is one self-contained file. It holds a copy of each record and each
 diagram, the `js-yaml` library (MIT license, with its license text), and the
@@ -935,21 +945,23 @@ Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 374 checks. One
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 377 checks. One
   check compares the text that the page writes for the FortiSwitch memo with a
   fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
-  template, that check leaves out the seven blocks that were worded anew and
-  covers the other 152. Two checks for each memo hold the rules of a template:
+  template, that check leaves out the eight blocks that were worded anew and
+  covers the other 151. Two checks for each memo hold the rules of a template:
   no status word, no version number in the header, a date alone in the Date
   field, one row in the revision history, and files named after the product
-  alone.
+  alone. Two more hold the title: each memo has the title Approved Scoping Memo
+  with its product, and where a memo names another memo by its title, that
+  title is the title of a memo of the page.
 - **The comparison with the Word file of 2026-10-29.** LibreOffice rendered two
   Word files to PDF: the one of 2026-10-29, and the one that the page wrote in
   a browser from the record. Both have 18 pages, the text of every page is the
   same, and no pixel differs at 60 dots per inch. The comparison was made on
   2026-12-02 and again on 2026-12-03, after the corrections. Since 2026-12-04
-  the file of the page differs from the one of 2026-10-29 in the seven blocks
-  of the template, and it still has 18 pages.
+  the file of the page differs from the one of 2026-10-29 in the eight blocks
+  that were worded anew, and it still has 18 pages.
 - **The copy check.** `scripts/python/sync_scoping_memo.py --check` runs in
   `scripts/bash/validate.sh`. It fails when a copy in the page differs from
   its record or its diagram. It needs only the Python standard library. It
@@ -1436,6 +1448,22 @@ passed the 374 checks, wrote the Word file, the YAML record, and the diagram of
 each memo, and the record that it wrote for FortiManager equals the record of
 the repository. LibreOffice rendered the Word file of the FortiManager memo to
 21 pages.
+
+A fifth commit of that day changed the title of each memo to Approved Scoping
+Memo, as the owner asked. The three records changed in their `title`, and the
+records for FortiAnalyzer and FortiManager also in the sentence that names
+their companion memos. The code that prints the memo did not change: it takes
+the title from the record, and it names the files by a rule of its own. The
+self-test has three more checks, 377 in all, and its comparison with the Word
+file of 2026-10-29 leaves out the title too. Five trial faults were each
+caught: the records with the old title, a companion memo named by the old
+title, the self-test from before the change, a title with a small letter in the
+wrong place, and one changed word in a block that the comparison covers. A
+Chromium browser passed the 377 checks and wrote the files of each memo.
+LibreOffice rendered the three Word files from before and after the change.
+Each has as many pages as before (18, 20, and 21), and the text differs only in
+the title and in the sentence about the companion memos. The three Word files
+passed the schema validation again.
 
 ### The move from Volume CLXXII
 

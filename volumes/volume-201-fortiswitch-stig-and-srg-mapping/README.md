@@ -96,12 +96,12 @@ SRGs apply, what the STIG covers, and which requirements other layers meet. The
 authoring organization writes it, and it is meant to be countersigned by the
 DISA approver before the STIG is written. The memo for the FortiSwitch selects
 the four SRGs of this volume, with FortiSwitchOS 7.6.x on the FortiSwitch 2048F
-and 648F-FPOE as the Target of Evaluation. It dates from 2026-10-29, and it is
-not a DISA-published form. It is a template for the memo of your program: its
-header has a place for your memo ID and no version number, and its revision
-history has one row, for the first version. Items in `[brackets]` need a
-decision or a fact from the program, and items marked "proposed" need
-confirmation from DISA.
+and 648F-FPOE as the Target of Evaluation. Its title is Approved Scoping Memo:
+FortiSwitch. It dates from 2026-10-29, and it is not a DISA-published form. It
+is a template for the memo of your program: its header has a place for your
+memo ID and no version number, and its revision history has one row, for the
+first version. Items in `[brackets]` need a decision or a fact from the
+program, and items marked "proposed" need confirmation from DISA.
 
 The [STIG Scoping Memo Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortiswitch)
 holds the memo. On that page you fill in the open items, change the text and

@@ -1,4 +1,4 @@
-title: "STIG Scoping Memo: FortiAnalyzer"
+title: "Approved Scoping Memo: FortiAnalyzer"
 status: ""
 note: >-
   This is not a DISA-published form. Confirm with DISA (disa.stig_spt@mail.mil)
@@ -20,7 +20,7 @@ header:
   reviewing_organization: "[DISA STIG team / program office / AO]"
   related_records: >-
     [Vendor STIG Intent Form date, applicability questionnaire date, DISA
-    go/no-go reference]. Companion memo: STIG Scoping Memo: FortiSwitch.
+    go/no-go reference]. Companion memo: Approved Scoping Memo: FortiSwitch.
 
 revision_history:
   - version: "0.1"
