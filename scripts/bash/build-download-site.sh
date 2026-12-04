@@ -111,6 +111,27 @@ if [[ -d publishing/interactive ]]; then
   cp -R publishing/interactive "$output/interactive"
 fi
 
+# The Approved Scoping Memo Builder was the STIG Scoping Memo Builder, at
+# interactive/stig-scoping-memo.html, until 2026-12-04. A page at the old address
+# sends a reader on to the new one, with the choice of memo that the old address
+# carried (for example ?preset=fortiswitch).
+if [[ -f "$output/interactive/approved-scoping-memo.html" && ! -e "$output/interactive/stig-scoping-memo.html" ]]; then
+  cat > "$output/interactive/stig-scoping-memo.html" <<'HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Approved Scoping Memo Builder</title>
+<script>location.replace("approved-scoping-memo.html" + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=approved-scoping-memo.html" /></noscript>
+</head>
+<body>
+<p>The STIG Scoping Memo Builder is now the <a href="approved-scoping-memo.html">Approved Scoping Memo Builder</a>.</p>
+</body>
+</html>
+HTML
+fi
+
 # Downloadable data files (CSV exports of chapter tables, written by
 # scripts/python/export_srg_tables.py). Chapters link to them at
 # data/<volume>/<file>.csv on the portal.
@@ -178,8 +199,8 @@ volume_title() {
     if [[ -f "$output/interactive/fortiswitch-srg-crosswalk.html" ]]; then
       echo "<li><a href=\"interactive/fortiswitch-srg-crosswalk.html\">FortiSwitch SRG Crosswalk &mdash; searchable, sortable table with CSV downloads</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>)</li>"
     fi
-    if [[ -f "$output/interactive/stig-scoping-memo.html" ]]; then
-      echo "<li><a href=\"interactive/stig-scoping-memo.html\">STIG Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>, and <a href=\"html/volume-203-fortimanager-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiManager STIG and SRG Mapping, Volume CCIII</a>)</li>"
+    if [[ -f "$output/interactive/approved-scoping-memo.html" ]]; then
+      echo "<li><a href=\"interactive/approved-scoping-memo.html\">Approved Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>, and <a href=\"html/volume-203-fortimanager-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiManager STIG and SRG Mapping, Volume CCIII</a>)</li>"
     fi
     echo "</ul>"
   fi

@@ -44,7 +44,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. The baseline holds neither the accounts nor the certificate. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. The lab has not been built |
 | The Lab column of Chapters 01 and 02 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the STIG Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number, and its title became Approved Scoping Memo: FortiAnalyzer, which the names of its files follow. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the Approved Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number, and its title became Approved Scoping Memo: FortiAnalyzer, which the names of its files and of its lab diagram follow. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Written directly from Volume CLXXII's Chapter 90, the two chapters, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -285,9 +285,9 @@ from the gap lab of Chapter 03. The certification status comes from Fortinet's
 product certification pages for FIPS and Common Criteria, read on 2026-12-02.
 
 The memo is the record `publishing/interactive/scoping-memo/fortianalyzer.yaml`,
-with the lab diagram `Lab-Diagram-FortiAnalyzer.svg` beside it. The page
-`publishing/interactive/stig-scoping-memo.html`, the STIG Scoping Memo
-Builder, writes the Word file from the record.
+with the lab diagram `Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.svg`
+beside it. The page `publishing/interactive/approved-scoping-memo.html`, the
+Approved Scoping Memo Builder, writes the Word file from the record.
 [Chapter 90 of Volume CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md)
 records how that page works and how it is checked.
 
@@ -440,7 +440,15 @@ STIG Scoping Memo, and the header names the companion memo as
 names of the files that the page writes. They are now named
 `Approved-Scoping-Memo-FortiAnalyzer.docx` and
 `Approved-Scoping-Memo-FortiAnalyzer.yaml`, and the example of a file name
-under Version Control in section 10 names the Word file that way.
+under Version Control in section 10 names the Word file that way. Last, the
+owner asked for new names for the page and for the lab diagrams. The page is
+now the Approved Scoping Memo Builder, at `approved-scoping-memo.html`. It was
+the STIG Scoping Memo Builder, at `stig-scoping-memo.html`. The lab diagram of
+this memo is now `Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.svg`, where
+it was `Lab-Diagram-FortiAnalyzer.svg`. The record names it in the line
+`diagram` under Test Configuration, and the caption of Figure 1 takes the name
+from that line. Chapter 90 of Volume CCI records how the names were chosen and
+what the old address of the page does.
 
 To change the memo for every reader, edit the record, and then run the script
 that rewrites the copy in the page:

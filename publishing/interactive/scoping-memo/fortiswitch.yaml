@@ -541,7 +541,7 @@ assessment_method_evidence_and_test_configuration:
     date. The record is kept for each model.
   test_configuration:
     description: "All four switches (two 2048F and two 648F-FPOE) are tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
-    diagram: Lab-Diagram-FortiSwitch.png (also Lab-Diagram-FortiSwitch.svg)
+    diagram: Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.png (also Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.svg)
     topology:
       core: "Two FortiSwitch 2048F (A and B, core), joined by an inter-switch link"
       access: "Two FortiSwitch 648F-FPOE (A and B, access), each uplinked to both core switches (SFP28, proposed)"

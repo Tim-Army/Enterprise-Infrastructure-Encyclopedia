@@ -43,7 +43,7 @@ only what is specific to the FortiSwitch material. For the workflow itself
 | [Chapter 03](03-cisco-nx-os-switch-and-fortiswitch-stig-crosswalk.md), NX-OS crosswalk | 2026-10-15 | One agent following the crosswalk playbook, as Chapter 37 of Volume CLXXII, reusing Chapter 02's FortiSwitch side | Prerequisites and corrected model-support entries (2026-10-16); Reference and Page columns (2026-10-26) |
 | The SRG mapping workbook | 2026-11-03 saved, 2026-11-04 extended | A feature-map workbook filled in by hand, then analyzed, extended, and checked as described below | Ongoing; rows still to be verified are listed in the workbook |
 | CSV files and the interactive table | 2026-11-04 | Generated from the workbook by `scripts/python/export_srg_workbook.py` | Regenerate whenever the workbook changes |
-| The scoping memo and the STIG Scoping Memo Builder | Memo 2026-10-29; page built 2026-12-02, reviewed 2026-12-03 and 2026-12-04, published 2026-12-04 | The memo was written as a Word file and a YAML record. The page was built to write both from the record, as *The scoping memo and its builder page* below records | Change the record in `publishing/interactive/scoping-memo/`, then run `scripts/python/sync_scoping_memo.py` |
+| The scoping memo and the Approved Scoping Memo Builder | Memo 2026-10-29; page built 2026-12-02, reviewed 2026-12-03 and 2026-12-04, published 2026-12-04 | The memo was written as a Word file and a YAML record. The page was built to write both from the record, as *The scoping memo and its builder page* below records | Change the record in `publishing/interactive/scoping-memo/`, then run `scripts/python/sync_scoping_memo.py` |
 | Chapters 09 to 14, the lab scripts, and the Lab Builder | 2026-11-06 and after | Written and tested as *Chapters 09 to 14 and the lab scripts* below records | The address block moved to `10.200.0.0/16`, and the scripts and the page moved to Volume CMI, where the page is the Lab Selector (2026-11-20). Each lab network took a block of its own size (2026-11-24). The Workstation script and Chapter 11 moved to Workstation Pro 26H1 U1 only, and the script looks for Workstation under Program Files only (2026-11-27) |
 | Move to Volume CCI | 2026-11-04 | Chapters and `data/` files moved with `git mv`; cross-references rewritten; pointer pages left at Chapters 11, 33, and 37 of Volume CLXXII | None |
 | 90, this chapter | 2026-11-04 | Written directly from Volume CLXXII's Chapter 90 and the repository history | Updated whenever the volume changes |
@@ -711,13 +711,15 @@ The STIG scoping memo for the FortiSwitch was written on 2026-10-29 as two
 files with the same content in the same order: a Word file and a YAML record
 (version 0.22). On 2026-12-02 the memo was written as the record
 `publishing/interactive/scoping-memo/fortiswitch.yaml`, with its lab diagram
-`Lab-Diagram-FortiSwitch.png` beside it. On the same day the page
-`publishing/interactive/stig-scoping-memo.html`, the STIG Scoping Memo
-Builder, was built to write the Word file from the record, and Volume CCII
-added the record for FortiAnalyzer. On 2026-12-03 and 2026-12-04 the page, the
-script, and the records were reviewed and corrected, and on 2026-12-04 they
-came into the repository. On the same day Volume CCIII added the record for
-FortiManager, the third memo of the page.
+beside it. On the same day the page was built to write the Word file from the
+record, and Volume CCII added the record for FortiAnalyzer. On 2026-12-03 and
+2026-12-04 the page, the script, and the records were reviewed and corrected,
+and on 2026-12-04 they came into the repository. On the same day Volume CCIII
+added the record for FortiManager, the third memo of the page. The page is
+`publishing/interactive/approved-scoping-memo.html`, the Approved Scoping Memo
+Builder, and the diagram of this memo is
+`Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.png`. Both had other names until
+2026-12-04, which the fourth paragraph of this section gives.
 
 On 2026-12-04 the owner set three rules, and since then each memo of the page
 is a template. A program takes a memo from the page, gives it its own memo ID
@@ -736,15 +738,29 @@ capital letters as the first line of the Word file, and it writes it into the
 properties of that file. Where a memo names a companion memo, it names it by
 this title. The owner then asked for the same in the names of the files that
 the page writes. They now begin with `Approved-Scoping-Memo-`, where they began
-with `STIG-Scoping-Memo-`. The page is still the STIG Scoping Memo Builder, and
-its address did not change.
+with `STIG-Scoping-Memo-`.
+
+Last, the owner asked for new names for the page and for the lab diagrams. The
+page is now the Approved Scoping Memo Builder, at
+`interactive/approved-scoping-memo.html` on the portal. It was the STIG Scoping
+Memo Builder, at `interactive/stig-scoping-memo.html`. A page at the old
+address sends a reader on to the new one, with the choice of memo that the old
+address carried. Each lab diagram now has the name of the files of its memo
+with `-Lab-Diagram` at the end, as in
+`Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.png`, where it was
+`Lab-Diagram-FortiSwitch.png`. The old addresses of the diagrams do not
+forward. The owner did not set the form of these names. The name of the page
+follows the title of the memos. The name of a diagram was a question to the
+owner that got no answer, so the session that made the change chose the form:
+it puts a diagram beside the files of its memo in a list of files.
 
 The FortiSwitch memo still has the 159 blocks of the Word file of 2026-10-29,
-and eight of them were worded anew: the title, the status line, which is now
+and nine of them were worded anew: the title, the status line, which is now
 empty and is not printed, the header, the first row of the revision history,
-gate G3 (now G3 Initial), the milestone of that gate (now Initial submission),
-and the examples under Version Control and Review Cadence. The text of the
-other 151 blocks is the text of that Word file.
+gate G3 (now G3 Initial), the caption of Figure 1, which names the files of the
+lab diagram, the milestone of gate G3 (now Initial submission), and the
+examples under Version Control and Review Cadence. The text of the other 150
+blocks is the text of that Word file.
 
 The page is one self-contained file. It holds a copy of each record and each
 diagram, the `js-yaml` library (MIT license, with its license text), and the
@@ -895,8 +911,16 @@ anywhere. It works like this:
   `FSW-001-v0.22`, counts when no `v` stands alone, also with one of those
   status words after it. With a number after it, it counts only when its
   version has a dot: `FSW-001-v0.22-2` gives 0.22, and `FSW-v2-001` gives no
-  version, because the `v2` there is a part of the ID. The page shows the names
-  before the download.
+  version, because the `v2` there is a part of the ID. The files of the lab
+  diagram have the name that the line `diagram` under Test Configuration gives
+  them. In the memos of the page that is the name of the memo files with
+  `-Lab-Diagram` at the end, as in
+  `Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.png`, and a record that names
+  no file gets a name of that form. Until 2026-12-04 the diagrams were named
+  `Lab-Diagram-FortiSwitch.png` and so on. A record that was saved before that
+  day names its diagram so. The page still shows the published diagram for such
+  a record, and it writes the diagram under the name that the record gives. The
+  page shows the names before the download.
 - **What the browser keeps.** The changes stay in the local storage of the
   reader's browser. The browser keeps the changed text of a memo until the
   reader selects Start over from the original, the choice of lab diagram
@@ -948,26 +972,36 @@ Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 383 checks. One
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-04 it made 403 checks. One
   check compares the text that the page writes for the FortiSwitch memo with a
   fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
-  template, that check leaves out the eight blocks that were worded anew and
-  covers the other 151. Two checks for each memo hold the rules of a template:
-  no status word, no version number in the header, a date alone in the Date
-  field, one row in the revision history, and files named after the product
-  alone. Two more hold the title: each memo has the title Approved Scoping Memo
-  with its product, and where a memo names another memo by its title, that
-  title is the title of a memo of the page. Two more hold the names of the
-  files: the name of the files of each memo is its title, with a hyphen in the
-  place of the colon and of each space, and the example of a file name under
-  Version Control is the name that the page gives to a copy for the versions
-  folder.
+  template, that check leaves out the nine blocks that were worded anew and
+  covers the other 150. A check of its own holds the caption of Figure 1 word
+  for word, with the new name of the files of the diagram. Two checks for each
+  memo hold the rules of a template: no status word, no version number in the
+  header, a date alone in the Date field, one row in the revision history, and
+  files named after the product alone. Two more hold the title: each memo has
+  the title Approved Scoping Memo with its product, and where a memo names
+  another memo by its title, that title is the title of a memo of the page. Two
+  more hold the names of the files: the name of the files of each memo is its
+  title, with a hyphen in the place of the colon and of each space, and the
+  example of a file name under Version Control is the name that the page gives
+  to a copy for the versions folder. Five checks for each memo hold the names
+  of the page and of the lab diagram: the diagram is named after the files of
+  the memo, in the record and on the page; one block of the memo, the caption
+  of Figure 1, names its files; a record that names the diagram by its former
+  name still gets the published diagram; the Word file names the page as the
+  program that wrote it; and the figure of the Word file has the name of the
+  diagram. Four more hold the name of the page in its heading and in the title
+  of its tab, the name of a diagram that its record does not name, the name of
+  one that its record names, and the rule that a record of a product with no
+  published memo gets no published diagram.
 - **The comparison with the Word file of 2026-10-29.** LibreOffice rendered two
   Word files to PDF: the one of 2026-10-29, and the one that the page wrote in
   a browser from the record. Both have 18 pages, the text of every page is the
   same, and no pixel differs at 60 dots per inch. The comparison was made on
   2026-12-02 and again on 2026-12-03, after the corrections. Since 2026-12-04
-  the file of the page differs from the one of 2026-10-29 in the eight blocks
+  the file of the page differs from the one of 2026-10-29 in the nine blocks
   that were worded anew, and it still has 18 pages.
 - **The copy check.** `scripts/python/sync_scoping_memo.py --check` runs in
   `scripts/bash/validate.sh`. It fails when a copy in the page differs from
@@ -1011,11 +1045,14 @@ Two points about the record of 2026-10-29 are recorded here:
   cuts the value at the comma. The Word file of that date has the full text.
   The copy in the repository has the quotation marks. When the page opens a
   record with this fault, it joins the value again and says so.
-- **A file that is not here.** The record names two files for its lab
-  diagram, `Lab-Diagram-FortiSwitch.png` and `Lab-Diagram-FortiSwitch.svg`.
-  Only the PNG file came into the repository. The page tells the reader that
-  the SVG file is not on the page, and the script lists the file as known to
-  be missing, so the check still passes.
+- **A file that is not here.** The record names two files for its lab diagram,
+  a PNG file and an SVG file. They were `Lab-Diagram-FortiSwitch.png` and
+  `Lab-Diagram-FortiSwitch.svg` in the record of 2026-10-29, and since
+  2026-12-04 they are `Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.png` and
+  `Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.svg`. Only the PNG file came
+  into the repository. The page tells the reader that the SVG file is not on
+  the page, and the script lists the file as known to be missing, so the check
+  still passes.
 
 The review of 2026-12-03 raised 57 points about the page, the script, the
 records, and these documents, and each one was tested before it was acted on.
@@ -1415,7 +1452,9 @@ has no result, and it must be run again.
 
 `scripts/bash/build-download-site.sh` copies the page, the records, and the
 diagrams to the portal at `interactive/`, and links the page on the portal's
-front page.
+front page. It also writes a page at the old address of the page,
+`interactive/stig-scoping-memo.html`, which sends a reader on to the new
+address.
 
 The page went to the published site with the commit of 2026-12-04. After the
 deploy of that commit, the published page, the two records, and the two
@@ -1484,18 +1523,57 @@ the page now writes `Approved-Scoping-Memo-FortiSwitch.docx` where it wrote
 for the versions folder are named the same way. The rule for the names in the
 code of the page changed in its first word. Each record changed in one place:
 the example of a file name under Version Control in section 10. In the
-FortiSwitch memo that example is in one of the eight blocks that were worded
-anew, so the comparison with the Word file of 2026-10-29 did not change. The
-lab diagrams keep their names. The self-test has six more checks, 383 in all:
-two for each memo, for the name of its files and for the example in section 10.
-Five trial faults were each caught: the code from before the change, the
-self-test from before the change, the records from before the change, an
-example that names the file of another product, and a record with no example. A
-Chromium browser passed the 383 checks and wrote the files of each memo under
-the new names. The data of each YAML record that it wrote equals the record of
-the repository. LibreOffice rendered the three Word files again. Each has as
-many pages as before (18, 20, and 21), and the text differs only in the example
-of the file name. The three Word files passed the schema validation again.
+FortiSwitch memo that example is in a block that was already worded anew, so
+the comparison with the Word file of 2026-10-29 did not change. The lab
+diagrams kept their names in that commit. The self-test has six more checks,
+383 in all: two for each memo, for the name of its files and for the example in
+section 10. Five trial faults were each caught: the code from before the
+change, the self-test from before the change, the records from before the
+change, an example that names the file of another product, and a record with no
+example. A Chromium browser passed the 383 checks and wrote the files of each
+memo under the new names. The data of each YAML record that it wrote equals the
+record of the repository. LibreOffice rendered the three Word files again. Each
+has as many pages as before (18, 20, and 21), and the text differs only in the
+example of the file name. The three Word files passed the schema validation
+again.
+
+After the deploy of the sixth commit, the published page, the three records,
+and the three diagrams were the files of that commit, byte for byte. The
+self-test of the published page passed 383 checks, and the published page
+showed the new names for the files of each memo.
+
+A seventh commit of that day renamed the page and the lab diagrams, as the
+owner asked and as the fourth paragraph of this section says. The file of the
+page and the three diagram files were renamed. The page has its new name in its
+heading, in the title of its tab, and in the properties of the Word files that
+it writes. Each record changed in one line, the line `diagram` under Test
+Configuration, and the copy check of the script knows the missing SVG file of
+the FortiSwitch memo by its new name. The code of the page takes the name of a
+diagram from that line, as before. Two rules are new: a record that names no
+file gets the name of the memo files with `-Lab-Diagram` at the end, and a
+record that names a diagram by its former name still gets the published
+diagram. `scripts/bash/build-download-site.sh` links the new address and writes
+the page at the old address, on the model of the page that it writes for the
+old address of the Lab Selector. In the FortiSwitch memo the caption of Figure
+1 names the files of the diagram, so it is now the ninth block that is worded
+anew. The fingerprint for the other 150 blocks was computed from the published
+page of the sixth commit, before any text changed. The self-test has 20 more
+checks, 403 in all, which the bullet about the self-test lists. Sixteen trial
+faults were each caught: three wrong rules for the name of a diagram that its
+record does not name, two faults in the search by the former name, another
+program name and another creator in the Word file, the old name in the heading
+of the page and in its code, another start of the file names, a fixed name for
+the figure, another wording of the caption, three cases of a record or a folder
+that still has the old name of a diagram, and a diagram with a third name. A
+seventeenth trial changed a record so that it names one kind of file for its
+diagram. The page follows the record in this, so no check fails, and none
+should. A Chromium browser passed the 403 checks at the new address and wrote
+the files of each memo. The diagrams that it wrote are the files from before
+the change, byte for byte, under their new names, and the data of each YAML
+record that it wrote equals the record of the repository. LibreOffice rendered
+the three Word files again. Each has as many pages as before (18, 20, and 21),
+and the text differs only in the caption of Figure 1. The three Word files
+passed the schema validation again.
 
 ### The move from Volume CLXXII
 

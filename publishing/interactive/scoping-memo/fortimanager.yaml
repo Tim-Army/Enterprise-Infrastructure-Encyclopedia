@@ -618,7 +618,7 @@ assessment_method_evidence_and_test_configuration:
     written but have not been run.
   test_configuration:
     description: "The FortiManager-VM is tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
-    diagram: Lab-Diagram-FortiManager.png (also Lab-Diagram-FortiManager.svg)
+    diagram: Approved-Scoping-Memo-FortiManager-Lab-Diagram.png (also Approved-Scoping-Memo-FortiManager-Lab-Diagram.svg)
     topology:
       under_test: "One FortiManager-VM on a hypervisor, with one port on the lab services network"
       managed_devices: "A FortiGate-VM that the FortiManager manages over the FGFM tunnel, and a device that was never authorized"

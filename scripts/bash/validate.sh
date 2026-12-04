@@ -56,7 +56,7 @@ if [[ -f scripts/python/sync_lab_selector.py ]]; then
   python3 scripts/python/sync_lab_selector.py --check || fail=1
 fi
 
-# The STIG Scoping Memo Builder page carries a copy of each memo record and lab diagram in
+# The Approved Scoping Memo Builder page carries a copy of each memo record and lab diagram in
 # publishing/interactive/scoping-memo/. The copies must match their sources.
 if [[ -f scripts/python/sync_scoping_memo.py ]]; then
   python3 scripts/python/sync_scoping_memo.py --check || fail=1

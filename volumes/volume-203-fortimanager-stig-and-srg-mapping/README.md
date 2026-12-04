@@ -1,6 +1,6 @@
 # Volume CCIII — FortiManager STIG and SRG Mapping
 
-**Plan a lab build:** [Lab Selector with the FortiManager labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) · **Write the scoping memo:** [STIG Scoping Memo Builder with the FortiManager memo](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortimanager)
+**Plan a lab build:** [Lab Selector with the FortiManager labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) · **Write the scoping memo:** [Approved Scoping Memo Builder with the FortiManager memo](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=fortimanager)
 
 > A requirement-by-requirement map of **Fortinet FortiManager** to the DISA
 > Security Requirements Guide (SRG) that applies to it. DISA publishes no
@@ -94,26 +94,26 @@ Know these limits before you use the memo:
 - The lab has a CA of its own and a certificate file in place of a CAC. It does
   not show trust in the DoD PKI or the second factor that a CAC gives.
 
-The [STIG Scoping Memo
-Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/stig-scoping-memo.html?preset=fortimanager)
+The [Approved Scoping Memo Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=fortimanager)
 holds the memo. On that page you fill in the open items, change the text and
 the table rows, and download the memo as a Word file and as a YAML record, with
 its lab diagram. The files are named after the title:
 `Approved-Scoping-Memo-FortiManager.docx` and
-`Approved-Scoping-Memo-FortiManager.yaml`. The YAML record is the source of the
-Word file: the page opens a saved record again and writes the same text and
-tables from it. A picture that you put in place of the lab diagram is not in
-the record, so you choose it again. Nothing that you type leaves your computer.
-Your browser keeps your work in its local storage: the changed text of a memo,
-until you select Start over from the original; your choice of lab diagram,
-until you select Use the original diagram; and a memo that you opened from a
-file, until you select Close the file. It also keeps two settings: the product
-that you looked at last, and the option for the file names.
+`Approved-Scoping-Memo-FortiManager.yaml`. The lab diagram has the same name
+with `-Lab-Diagram` at the end. The YAML record is the source of the Word file:
+the page opens a saved record again and writes the same text and tables from
+it. A picture that you put in place of the lab diagram is not in the record, so
+you choose it again. Nothing that you type leaves your computer. Your browser
+keeps your work in its local storage: the changed text of a memo, until you
+select Start over from the original; your choice of lab diagram, until you
+select Use the original diagram; and a memo that you opened from a file, until
+you select Close the file. It also keeps two settings: the product that you
+looked at last, and the option for the file names.
 
 The record and the diagram are in `publishing/interactive/scoping-memo/`, as
-`fortimanager.yaml` and `Lab-Diagram-FortiManager.svg`. [Chapter
-90](chapters/90-as-built-how-this-volume-was-built.md) records how the memo was
-written.
+`fortimanager.yaml` and `Approved-Scoping-Memo-FortiManager-Lab-Diagram.svg`.
+[Chapter 90](chapters/90-as-built-how-this-volume-was-built.md) records how the
+memo was written.
 
 ## Chapters
 

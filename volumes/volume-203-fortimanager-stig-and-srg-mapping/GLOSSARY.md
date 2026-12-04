@@ -20,7 +20,7 @@ the SRG and STIG terms this volume builds on.
 - **Prerequisite** — anything that must exist or be configured before a row's command can meet its requirement, such as an external server, a PKI, the managed devices, or a license; each has an ID (P1 to P23).
 - **Provisioning template** — a FortiManager template that changes the configuration of managed devices, so access to it is limited to authorized administrators.
 - **Requirement lab** — a lab that configures the setting behind a group of SRG requirements, proves it with a positive test, and proves the control with a negative test.
-- **STIG scoping memo** — the memo that records the agreed scope for the STIG of a product: which SRGs apply, what the STIG covers, and which requirements other layers meet. The STIG Scoping Memo Builder page holds a template of the memo and writes it as a Word file and a YAML record. Its title is Approved Scoping Memo, with the product after a colon.
+- **STIG scoping memo** — the memo that records the agreed scope for the STIG of a product: which SRGs apply, what the STIG covers, and which requirements other layers meet. The Approved Scoping Memo Builder page holds a template of the memo and writes it as a Word file and a YAML record. Its title is Approved Scoping Memo, with the product after a colon.
 - **Target of Evaluation (TOE)** — the product, release, and platform that a scoping memo covers; in the memo of this volume, FortiManager 7.6.x on a FortiManager-VM.
 - **Workflow mode** — the FortiManager mode in which configuration changes are approved and recorded.
 - **Workspace mode** — the FortiManager mode that locks an ADOM or a policy package while an administrator changes it.

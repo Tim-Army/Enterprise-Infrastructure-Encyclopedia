@@ -40,7 +40,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | None. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the STIG Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files follow the title. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -239,10 +239,10 @@ Fortinet's product certification pages for FIPS and Common Criteria, read on
 2026-12-04.
 
 The memo is the record `publishing/interactive/scoping-memo/fortimanager.yaml`,
-with the lab diagram `Lab-Diagram-FortiManager.svg` beside it. The page
-`publishing/interactive/stig-scoping-memo.html`, the STIG Scoping Memo Builder,
-writes the Word file from the record. [Chapter 90 of Volume
-CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md)
+with the lab diagram `Approved-Scoping-Memo-FortiManager-Lab-Diagram.svg`
+beside it. The page `publishing/interactive/approved-scoping-memo.html`, the
+Approved Scoping Memo Builder, writes the Word file from the record.
+[Chapter 90 of Volume CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md)
 records how that page works and how it is checked. The memo is a template, as
 every memo of that page is. Its title is `Approved Scoping Memo: FortiManager`:
 on 2026-12-04, the day on which the memo was written, the owner set that form
@@ -250,10 +250,13 @@ of the title for every memo of the page, and the record got it in a second
 commit of that day. A third commit of that day named the files that the page
 writes after the title: `Approved-Scoping-Memo-FortiManager.docx` and
 `Approved-Scoping-Memo-FortiManager.yaml`. The example of a file name under
-Version Control in section 10 names the Word file that way. Its header field
-Memo ID / version holds `[Memo ID]` and no number, its Date field holds the day
-of the first writing, and its revision history has one row. A change to the
-record is recorded in this chapter, by date, and not in the memo.
+Version Control in section 10 names the Word file that way. A fourth commit of
+that day renamed the page and the lab diagrams, as the owner asked. Until then
+the page was the STIG Scoping Memo Builder, at `stig-scoping-memo.html`, and
+the diagram of this memo was `Lab-Diagram-FortiManager.svg`. In the memo, the
+header field Memo ID / version holds `[Memo ID]` and no number, the Date field
+holds the day of the first writing, and the revision history has one row. A
+change to the record is recorded in this chapter, by date, and not in the memo.
 
 The memo differs from the FortiAnalyzer memo in these points:
 
@@ -394,7 +397,7 @@ must be configured to meet, and to the command or GUI location that meets it.
 Volume CLXXII keeps a pointer page at Chapter 13. Seventeen requirement labs in
 Chapter 02 test the 79 requirements on the lab of Chapter 999, and none has
 been run yet. The scoping memo for FortiManager, written on 2026-12-04, is a
-record for the STIG Scoping Memo Builder page.
+record for the Approved Scoping Memo Builder page.
 
 - [ ] Can say how each part of the volume was built, and when.
 - [ ] Can explain why the chapter moved and what Volume CLXXII keeps.

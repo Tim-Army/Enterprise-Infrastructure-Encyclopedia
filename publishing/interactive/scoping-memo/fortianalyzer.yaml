@@ -581,7 +581,7 @@ assessment_method_evidence_and_test_configuration:
     CCII, Chapters 03 and 04). They are written but have not been run.
   test_configuration:
     description: "The FortiAnalyzer-VM is tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
-    diagram: Lab-Diagram-FortiAnalyzer.png (also Lab-Diagram-FortiAnalyzer.svg)
+    diagram: Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.png (also Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.svg)
     topology:
       under_test: "One FortiAnalyzer-VM on a hypervisor, with one port on the lab services network"
       optional_unit: "A second FortiAnalyzer-VM that aggregates its logs to the first"

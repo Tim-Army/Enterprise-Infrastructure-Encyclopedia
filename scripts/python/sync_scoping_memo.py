@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Keep the memos embedded in the STIG Scoping Memo Builder page in step with their sources.
+"""Keep the memos embedded in the Approved Scoping Memo Builder page in step with their sources.
 
 Usage: sync_scoping_memo.py [--check]
 
 publishing/interactive/scoping-memo/ holds one YAML record for each product
 (fortiswitch.yaml, fortianalyzer.yaml, fortimanager.yaml) and the lab diagram
 that the record names (an SVG file, or a PNG file when there is no SVG). The page
-publishing/interactive/stig-scoping-memo.html carries a copy of each record
+publishing/interactive/approved-scoping-memo.html carries a copy of each record
 and each diagram, so that it works as a single file with no server.
 
 Without --check the copies in the page are rewritten. This needs PyYAML.
@@ -95,7 +95,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SOURCES = os.path.join(ROOT, "publishing", "interactive", "scoping-memo")
-PAGE = os.path.join(ROOT, "publishing", "interactive", "stig-scoping-memo.html")
+PAGE = os.path.join(ROOT, "publishing", "interactive", "approved-scoping-memo.html")
 # The block of the page that holds the data. Both kinds of line end are accepted, because Git for Windows
 # can check the page out with CRLF.
 BLOCK = re.compile(
@@ -108,7 +108,7 @@ TEST_CONFIGURATION = ("assessment_method_evidence_and_test_configuration", "test
 ORDER = ["fortiswitch", "fortianalyzer", "fortimanager"]
 # Files that a record names and that were never in the repository. The page tells the reader that such a file
 # is not on the page. The FortiSwitch memo names an SVG file of its diagram.
-KNOWN_MISSING = {"Lab-Diagram-FortiSwitch.svg"}
+KNOWN_MISSING = {"Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.svg"}
 # The page reads a record with these rules (see fromYaml in the page), and so does this script.
 WHOLE_NUMBER = r"^(?:0|-?[1-9][0-9]*)\Z"
 MAX_SAFE_INTEGER = 2**53 - 1  # larger whole numbers stay text in the page, because JavaScript cannot hold them
@@ -731,7 +731,7 @@ def check_copy(embedded, files: set[str]) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Write the memo records and their lab diagrams into the STIG Scoping Memo Builder page, or check that the page is up to date."
+        description="Write the memo records and their lab diagrams into the Approved Scoping Memo Builder page, or check that the page is up to date."
     )
     parser.add_argument("--check", action="store_true", help="change nothing; exit with status 1 if the page is out of date")
     args = parser.parse_args(argv)
