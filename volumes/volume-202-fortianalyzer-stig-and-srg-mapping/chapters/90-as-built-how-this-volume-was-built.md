@@ -37,8 +37,8 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 
 | Part | Built | How | Later changes |
 | --- | --- | --- | --- |
-| [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), FortiAnalyzer map | 2026-10-07 | One agent, as Chapter 12 of Volume CLXXII, from the five FortiAnalyzer New Features Guides (7.0 to 8.0), the FortiAnalyzer 8.0.0 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt`, which names this chapter as its primary model | CSV downloads (2026-10-08); a reference to the crosswalk (2026-10-15); prerequisites table and column (2026-10-16); the trusted-client entry for strict client certificate mode (2026-12-03) |
-| [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md), Cisco crosswalk | 2026-10-15 | One agent following the crosswalk method, as Chapter 38 of Volume CLXXII: every FortiAnalyzer requirement of Chapter 01 matched against every Cisco STIG | Prerequisites table and columns (2026-10-26); the trusted-client entry for strict client certificate mode (2026-12-03) |
+| [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), FortiAnalyzer map | 2026-10-07 | One agent, as Chapter 12 of Volume CLXXII, from the five FortiAnalyzer New Features Guides (7.0 to 8.0), the FortiAnalyzer 8.0.0 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt`, which names this chapter as its primary model | CSV downloads (2026-10-08); a reference to the crosswalk (2026-10-15); prerequisites table and column (2026-10-16); the trusted-client entry for strict client certificate mode (2026-12-03); the fuller commands of the labs in 13 rows and prerequisites, and `show` in the section on evidence (2026-12-04 and 2026-12-05) |
+| [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md), Cisco crosswalk | 2026-10-15 | One agent following the crosswalk method, as Chapter 38 of Volume CLXXII: every FortiAnalyzer requirement of Chapter 01 matched against every Cisco STIG | Prerequisites table and columns (2026-10-26); the trusted-client entry for strict client certificate mode (2026-12-03); the same commands and prerequisites as Chapter 01 in 13 rows and prerequisites, and `show` in the section on evidence (2026-12-04 and 2026-12-05) |
 | CSV files | 2026-10-08 to 2026-10-26 | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCII | 2026-11-20 | Chapters and `data/` files moved with `git mv`; cross-references rewritten; pointer pages left at Chapters 12 and 38 of Volume CLXXII | None |
 | [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. On 2026-12-04, Labs 3.1, 3.15, and 4.1 took the port and the CA certificate of the RADIUS servers, Labs 3.10 and 3.12 the mail account, and Lab 4.2 the port and the certificate name of the second syslog server. Later on that day, Lab 4.1 took an administrator account for each authentication server, Lab 3.12 its alert entry, the alerts of Labs 3.10 and 3.12 a destination for the SA and one for the ISSO, Lab 3.15 a first step that looks at an account that the unit holds, and Lab 4.2 the commands for the second syslog server. On 2026-12-05, the alert entries of Labs 3.10 and 3.12 took a text criterion, Lab 4.1 a secondary RADIUS server and a negative test that starts the first server again, Lab 4.2 the level `information` for the unit's own log, Lab 3.11 the certificate name of the syslog server, the backup commands of Labs 3.14 and 4.2 the password that protects the content of the file, the Evidence lines `show`, and both chapters a list of their placeholders. On the same day, Lab 3.1 took the SSH logon as a result to record, and Lab 3.15 the step after `abort`, a logon before the account is disabled, and the account enabled again at its end. On 2026-12-07, the alert texts of Labs 3.10 and 3.12 and the banner text of Lab 3.2 took quotation marks, the Evidence lines of Labs 3.2, 3.3, 3.5, 3.6, 3.7, 3.8, and 4.1 name `get` for a value that equals the default, the negative test of Lab 4.2 names the password that it means, the list of Chapter 03 took four placeholders, and step 5 of Lab 999.1 notes the common names of the two syslog certificates. The baseline holds neither the accounts nor the certificate. The labs have not been run |
@@ -510,37 +510,113 @@ which of the RADIUS test administrators `<LAB_ADMIN>` is. In Chapter 999, the
 sentence about the Lab Selector now says select, the American word. All of this
 rests on the 8.0.0 reference: no lab has been run.
 
-Rows and prerequisites of Chapters 01 and 02 still give the shorter commands.
-Prerequisite P4 gives its RADIUS entry with no `set protocol tls`. That is
-plain RADIUS, for which the default port and no CA certificate are right, so
-what it lacks against the labs is the protocol first. It gives the account with
-no profile and no ADOM. The row *RADIUS administrator authentication* sets the
-protocol and gives no port and no CA certificate. No row gives a secondary
-server for a RADIUS entry, and no row gives an account for TACACS+. Those with
-`config system mail` have `set auth enable` and no account: the row *Alert
-email (SMTP)* and prerequisite P8. The row *Disk-full alerting* gives
-`config system alert-event` with one recipient, with no `set from` and no
-`set smtp-name`, and with no text for the entry to match. No row gives the
-alert entry of Lab 3.12: the row *No-logging detection for devices* gives the
-two intervals only, and the row *Event handlers and alerts* names
-`config system alert-event` with no option. Those with `config system syslog`
-and with `config system log-forward` give no port, and the syslog entry names
-no certificate with `set peer-cert-cn`: the rows *Sending FortiAnalyzer event
-logs to a syslog server*, *FortiAnalyzer supports IPv6 address type for syslog
-server configuration*, *Log forwarding to syslog, CEF, or another
-FortiAnalyzer*, and *Log forwarding enhancement*, and prerequisite P11. The
-first of these rows also gives one `syslogd` setting, with no `set severity`,
-where Lab 4.2 gives two. The labs set the port since the fifth check. Lab 4.2
-names the certificate since then, and Lab 3.11 since 2026-12-05. Prerequisite
-P14 and the row *Suggest backup before upgrade* give
-`execute backup all-settings` with no password for the content of the file. One
-line of each chapter names `show full-configuration`, which the CLI Reference
-does not list. Chapter 02 has the same prerequisites, and eight of its
-requirement rows carry these commands in the same form. All of them wait for a
-change of their own, because the CSV files are made from those rows. Until
-then, the labs hold the fuller commands, and both lab chapters say that their
-commands come from Chapter 01 and, where a lab says so, from the CLI Reference.
-All of this rests on the 8.0.0 reference: no lab has been run.
+On 2026-12-04 and 2026-12-05, Chapters 01 and 02 took the fuller commands of
+the labs, in two commits. Until then, their rows and prerequisites gave the
+shorter commands that the labs had started from. The second commit followed
+the corrections of the eighth check. In Chapter 01 these rows and
+prerequisites changed:
+
+- **RADIUS.** The row *RADIUS administrator authentication* has
+  `set port 2083` and `set ca-cert <CA_CERT>` after `set protocol tls`.
+  Prerequisite P4 gave its RADIUS entry with the server and the secret only,
+  and it now gives the entry of the row. The entry names a CA certificate, so
+  the row now lists prerequisite P6 beside P4, as the row *LDAP administrator
+  authentication* does, and P6 names RADIUS over TLS among the things that it
+  makes possible.
+- **Mail.** The row *Alert email (SMTP)* and prerequisite P8 give the account
+  with `set user` and `set passwd`. The entry of the row is named `<SMTP>`, as
+  in P8, where it was `<ID>`, so that an alert can name it.
+- **The disk alert.** The alert entry of the row *Disk-full alerting* names a
+  text to match, with `set enable-generic-text enable` and
+  `set generic-text <ALERT_TEXT>`. It had one destination, for the ISSO. It
+  now has one for the SA and one for the ISSO, and each names the sender with
+  `set from` and the mail entry with `set smtp-name`.
+- **Syslog.** The rows *Sending FortiAnalyzer event logs to a syslog server*
+  and *FortiAnalyzer supports IPv6 address type for syslog server
+  configuration*, and prerequisite P11, have `set port 6514`, and they name
+  the certificate of the server with `set peer-cert-cn`. The `syslogd` setting
+  of the first row has `set severity information`.
+- **Log forwarding.** The row *Log forwarding to syslog, CEF, or another
+  FortiAnalyzer* has `set server-port 6514` and `set peer-cert-cn`.
+  Prerequisite P11 gave the mode and the address only, and it now gives the
+  command of the row.
+- **Backup.** Prerequisite P14 and the row *Suggest backup before upgrade*
+  give `execute backup all-settings` with `<ENCRYPTION_PASSWORD>` as its last
+  argument. The row *Backup strategy and configuration setup added to the
+  FortiAnalyzer setup wizard* gave the scheduled backup with the status, the
+  protocol, and the server only. It now gives the command of the row
+  *Configuration backup*, with the account and `set crptpasswd`, as step 1 of
+  Lab 4.2 does. The CLI Reference says that a password for the backup file is
+  mandatory.
+- **Evidence.** The section Collecting evidence of each chapter named
+  `show full-configuration`, which the CLI Reference does not list. It now
+  names `show`. Chapter 01 adds that `show` leaves out the settings that are
+  in their default state, and that `get` displays them.
+
+Chapter 02 has the same five prerequisites, P4, P6, P8, P11, and P14, in the
+same words. Eight of its requirement rows carry these commands and changed
+with them: `SRG-APP-000148-AU-002270`, `SRG-APP-000358-AU-000100`,
+`SRG-APP-000359-AU-000120`, `SRG-APP-000360-AU-000130`,
+`SRG-APP-000515-AU-000110`, `SRG-APP-000516-AU-000340`,
+`SRG-APP-000516-NDM-000336`, and `SRG-APP-000516-NDM-000350`. The two rows
+with the RADIUS command now list P6 too. In all, 29 cells changed in the two
+chapters, 14 in Chapter 01 and 15 in Chapter 02. The export script wrote the
+same 29 cells to four of the six CSV files. The requirement reference of
+Chapter 01 and the table of unmatched requirements of Chapter 02 did not
+change.
+
+The commands were checked in two ways, with scripts that are not part of the
+repository. The first compared each `config` command that gives statements,
+112 in Chapter 01 and 109 in Chapter 02, with the Syntax blocks of the 8.0.0
+CLI Reference: the path, each nested subcommand, each `set` option at its
+level, and each value of an option that has a list of values. It found no
+problem. The second compared each `config` block and each `execute` statement
+of a row with the block of the same path in the labs that the row links. Each
+command that changed now sets the same options as a block of its lab step,
+and the list below names what the labs hold beyond the rows. The rows keep the
+two port numbers of the labs, and they give a placeholder for each address,
+name, and secret. The `execute backup` commands were read against the syntax
+of the reference.
+
+The reference does not settle four points. The ports 2083 and 6514 are those
+of the lab servers, and the reference gives the range and the defaults, 1812
+and 514. The IPv6 address of the row about IPv6 comes from the FortiAnalyzer
+7.4 New Features Guide, because the reference describes the value of `set ip`
+as an IPv4 address or a host name. The reference lists `set peer-cert-cn`
+under `log-forward` without a description. For `execute backup all-settings`
+it puts the password for the content after an SSH certificate, which it says
+only a backup to an SCP server takes, and its example has neither.
+
+The labs still hold commands that no row gives. Each of these steps names the
+CLI Reference as its source, or the lab step that does:
+
+- The first RADIUS entry of Lab 4.1 names a secondary server, with
+  `set secondary-server` and `set secondary-secret`. The row gives one server.
+  The requirement asks for one, and for two on a boundary device.
+- Step 3 of Lab 4.2 adds a second syslog server and a `syslogd2` setting. The
+  row gives one server and one `syslogd` setting, as the lab says. That
+  requirement also asks for two on a boundary device only.
+- Step 4 of Lab 4.1 makes an account for each authentication server.
+  Prerequisite P4 gives the account for RADIUS. The profile and the ADOM of an
+  account are in the row *Individual administrator accounts*. No row gives the
+  account for TACACS+, and the sources of P4 name its option,
+  `tacacs-plus-server`.
+- Step 2 of Lab 3.12 makes an alert entry for a silent device. The row
+  *No-logging detection for devices* gives the two intervals, and the row
+  *Event handlers and alerts* names `config system alert-event` with no
+  option. The entry is that of the row *Disk-full alerting* with another text,
+  and the sources of this volume do not show the record that the text would
+  come from.
+
+A feature row that sets the options of one feature on an entry that exists,
+with `edit <ID>`, was left as it is. The row *Log forwarding enhancement* is
+one, and the full entry is in the row *Log forwarding to syslog, CEF, or
+another FortiAnalyzer* and in P11. The syslog and log forwarding rows list P11
+and not P6, although the labs install the CA certificate of `ca-201` first,
+because the reference does not say how the unit checks the certificate of a
+syslog server. The session that made the change chose what follows the labs
+and what stays in the labs only, and the owner may decide otherwise. All of
+this rests on the 8.0.0 reference: no lab has been run.
 
 On 2026-12-04 the memo got two changes that the owner asked for. The line of
 sources under the table of platforms is gone. The list under TOE Documentation
