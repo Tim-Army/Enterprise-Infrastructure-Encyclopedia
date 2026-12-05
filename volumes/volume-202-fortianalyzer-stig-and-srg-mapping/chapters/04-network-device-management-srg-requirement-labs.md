@@ -37,9 +37,19 @@ Every requirement here has a FortiAnalyzer setting behind it, so this chapter ha
 ## Implementation and Automation
 
 Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted, and, where a lab says so, from the CLI Reference.
-The placeholders are `<SNMP_USER>` for the SNMPv3 user, `<LAB_ADMIN>`, `<LAB_ADMIN_B>`, and `<LAB_ADMIN_T>` for the test administrators of `radius-201a`, `radius-201b`, and `tacacs-201` (Lab 999.1, steps 2 and 3), `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run, and `<ENCRYPTION_PASSWORD>` for the password that encrypts the backup. Addresses are those of Chapter 999.
 
-Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes.
+The placeholders are:
+
+- `<SNMP_USER>` for the SNMPv3 user.
+- `<LAB_ADMIN>`, `<LAB_ADMIN_B>`, and `<LAB_ADMIN_T>` for the test administrators of `radius-201a`, `radius-201b`, and `tacacs-201` (Lab 999.1, steps 2 and 3).
+- `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run.
+- `<USER>` for the account on `files-201` that takes the backups (Lab 999.1, step 7), and `<FILE>` for the name of the backup file.
+- `<ENCRYPTION_PASSWORD>` for the password that encrypts the backup.
+- `<SYSLOG_CN>` and `<SYSLOG_CN_B>` for the common names in the certificates of `syslog-201a` and `syslog-201b` (Lab 999.1, step 5).
+
+Addresses are those of Chapter 999.
+
+Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes. The **Evidence** lines take the settings from `show`. From the root prompt it lists the whole configuration, and inside a `config` shell it lists that shell, in both cases only what differs from the default (CLI Reference, `show`). Where a value that a lab leaves at its default matters, type `get` in the edit shell: it lists every variable with its value.
 
 ## Validation and Troubleshooting
 
@@ -49,9 +59,11 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | --- | --- | --- |
 | `nms-201` gets no SNMP answer | The user, the authentication key, or the privacy key differs between `nms-201` and `faz-202` | Compare both ends, and check `config system snmp user` |
 | The backup does not arrive | The SFTP account or the directory on `files-201` is wrong | Log on to `files-201` with the same account by hand |
-| No record arrives on `syslog-201a` | The server does not take TLS on TCP port 6514, the entry on `faz-202` names another port, `faz-202` does not hold the CA certificate of `ca-201`, or `set peer-cert-cn` does not give the name in the certificate of the server | Check the listener on `syslog-201a`, the CA certificate under `config system certificate ca`, and the port and the name under `config system syslog` |
+| No record arrives on `syslog-201a` | The server does not take TLS on TCP port 6514, the entry on `faz-202` names another port, `faz-202` does not hold the CA certificate of `ca-201`, `set peer-cert-cn` does not give the name in the certificate of the server, or the record is below the level of `set severity` | Check the listener on `syslog-201a`, the CA certificate under `config system certificate ca`, the port and the name under `config system syslog`, and the level under `config system locallog syslogd setting` |
 | An administrator of a RADIUS server cannot log on | `faz-202` is not a client of that server, the secret differs, the server does not take RADIUS over TLS on TCP port 2083, the entry on `faz-202` names another port or no CA certificate, the server asks for a client certificate that the unit does not have, or no account on `faz-202` names the server | Check the client entry, the secret, and the listener on `radius-201a` and `radius-201b`, the protocol, the port, and the certificates under `config system admin radius`, and the account under `config system admin user` |
-| A logon still works with the first server stopped, and you expected a failure | The second server answered | That is the wanted result; read which server the event log names |
+| `<LAB_ADMIN>` cannot log on while `radius-201a` is stopped | `radius-201b` does not hold that administrator, the password differs between the two servers, or the entry `radius-201a` on `faz-202` has no `set secondary-server` or a wrong `set secondary-secret` | Add the administrator to `radius-201b` with the same password (Lab 999.1, step 2), and check the entry under `config system admin radius` |
+| A logon still works with the first server stopped, and you expected a failure | The second server answered | That is the wanted result; read in the log of `radius-201b` that it took the request |
+| The administrator of `tacacs-201` cannot log on | `faz-202` is not a client of `tacacs-201`, the key differs, the server does not hold the administrator, the server gives no authorization, which `set authorization enable` asks for, or no account on `faz-202` names the server | Check the client entry, the key, and the administrator on `tacacs-201`, the entry under `config system admin tacacs`, and the account under `config system admin user`. If the logon works with `set authorization disable`, record that |
 
 ## Security and Best Practices
 
@@ -110,13 +122,15 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    ```
 
 2. Authenticate both NTP sources, `ntp-201a` and `ntp-201b`, as in Lab 3.7. The note there about the key type on release 7.6 applies here too.
-3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. `set protocol tls` needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1 (Chapter 03): `ca-201` issued the certificates of both servers, and the baseline holds no CA certificate of `ca-201`. The servers take RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port, and name the CA certificate with `set ca-cert`. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says.
+3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. `set protocol tls` needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1 (Chapter 03): `ca-201` issued the certificates of both servers, and the baseline holds no CA certificate of `ca-201`. The servers take RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port, and name the CA certificate with `set ca-cert`. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry `radius-201a` also names `radius-201b` as its secondary server, with `set secondary-server` and `set secondary-secret` (CLI Reference, `admin radius`). `set secondary-secret` takes the secret that `radius-201b` shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from `ca-201`, so the same values fit both.
 
    ```text
    config system admin radius
        edit radius-201a
            set server 10.200.0.42
            set secret <SECRET>
+           set secondary-server 10.200.0.43
+           set secondary-secret <SECRET>
            set protocol tls
            set port 2083
            set ca-cert lab-ca-201
@@ -139,7 +153,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under `config system admin user` that names its server (CLI Reference, `admin user`), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. `Restricted_User` is a predefined access profile, so the baseline holds it.
+4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under `config system admin user` that names its server (CLI Reference, `admin user`), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. `<LAB_ADMIN>` logs on through the entry `radius-201a`, which has `radius-201b` as its secondary server, so both servers hold that administrator (Lab 999.1, step 2). `Restricted_User` is a predefined access profile, so the baseline holds it.
 
    ```text
    config system admin user
@@ -163,13 +177,13 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-**Positive test.** From `nms-201`, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. `<LAB_ADMIN>` logs on through `radius-201a`. Stop `radius-201a`: `<LAB_ADMIN_B>` and `<LAB_ADMIN_T>` still log on, through `radius-201b` and `tacacs-201`, and the event log names the server that answered.
+**Positive test.** From `nms-201`, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. `<LAB_ADMIN>` logs on to the GUI, and the log of `radius-201a` shows the request. `<LAB_ADMIN_B>` and `<LAB_ADMIN_T>` log on to the GUI through `radius-201b` and `tacacs-201`. Stop `radius-201a`: `<LAB_ADMIN>` still logs on, and the log of `radius-201b` shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too.
 
-**Negative test.** From `nms-201`, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Change the secret for `radius-201a` on `faz-202` to a wrong value: a logon of `<LAB_ADMIN>`, which goes through that server, is refused. An NTP source with a wrong key is not accepted (Lab 3.7).
+**Negative test.** From `nms-201`, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start `radius-201a` again, and confirm that `<LAB_ADMIN>` logs on through it. A logon of `<LAB_ADMIN>` with a wrong password is refused. Then change `set secret` and `set secondary-secret` of the entry `radius-201a` on `faz-202` to wrong values: a unit that uses the secrets refuses the logon of `<LAB_ADMIN>`. The CLI Reference does not say whether the unit uses them when the protocol is `tls`, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).
 
-**Evidence.** The `snmp`, `ntp`, `radius`, and `tacacs` settings, the three administrator accounts, and the CA certificate from `show full-configuration`, the answered and the unanswered SNMP queries, and the event log lines that name the authentication server for each logon.
+**Evidence.** The `snmp`, `ntp`, `radius`, and `tacacs` settings, the three administrator accounts, and the CA certificate from `show`, the answered and the unanswered SNMP queries, the lines of the logs of `radius-201a`, `radius-201b`, and `tacacs-201` that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, and what the unit did with the wrong secrets.
 
-**Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), and start `radius-201a` again.
+**Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), and confirm that `radius-201a` runs.
 
 ### Lab 4.2 — Configuration backup and the unit's own logs to a central log server
 
@@ -184,7 +198,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Configure.**
 
-1. Schedule an encrypted backup of the configuration to `files-201`. The SRG asks for a backup when changes occur. Chapter 01 gives the scheduled backup, so after a change also run the backup at once with the second command.
+1. Schedule an encrypted backup of the configuration to `files-201`. The SRG asks for a backup when changes occur. Chapter 01 gives the scheduled backup, so after a change also run the backup at once with the second command. Its last argument is the password that protects the content of the file (`<crptpasswd>` in the CLI Reference, `backup`). The example of the reference leaves it out, and the content is then not protected.
 
    ```text
    config system backup all-settings
@@ -195,10 +209,10 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
        set passwd <PASSWORD>
        set crptpasswd <ENCRYPTION_PASSWORD>
    end
-   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD>
+   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION_PASSWORD>
    ```
 
-2. Send the unit's own event log to `syslog-201a` over TCP with TLS. First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1 (Chapter 03): `ca-201` issued the certificate of `syslog-201a` (Lab 999.1, step 5), and the baseline holds no CA certificate of `ca-201`. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of `set port` is 514, so set the port. `set peer-cert-cn` gives the common name of the certificate of the syslog server. The CLI Reference has both under `syslog`. `<SYSLOG_CN>` is that name in the certificate of `syslog-201a`.
+2. Send the unit's own event log to `syslog-201a` over TCP with TLS. First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1 (Chapter 03): `ca-201` issued the certificate of `syslog-201a` (Lab 999.1, step 5), and the baseline holds no CA certificate of `ca-201`. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of `set port` is 514, so set the port. `set peer-cert-cn` gives the common name of the certificate of the syslog server. The CLI Reference has both under `syslog`. `<SYSLOG_CN>` is that name in the certificate of `syslog-201a`. The unit sends its own messages at the level of `set severity` and above, and the default is `notification` (CLI Reference, `locallog syslogd setting`). The reference does not give the level of the logon and logoff records, so set `information`, as the example of the reference does.
 
    ```text
    config system syslog
@@ -212,10 +226,11 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    config system locallog syslogd setting
        set status enable
        set syslog-name syslog-201a
+       set severity information
    end
    ```
 
-3. Add `syslog-201b` (`10.200.0.46`) in the same way, with port 6514 and with the common name of its own certificate, `<SYSLOG_CN_B>`, for `set peer-cert-cn`, and send the unit's own log to it with a second setting. Chapter 01 gives one `syslogd` setting. The CLI Reference has three: `syslogd`, `syslogd2`, and `syslogd3`. That reference is for 8.0.0, so type `config system locallog ?` to see whether release 7.6 has the second one. If it has not, record that the unit sends its own log to one server.
+3. Add `syslog-201b` (`10.200.0.46`) in the same way, with port 6514 and with the common name of its own certificate, `<SYSLOG_CN_B>`, for `set peer-cert-cn`, and send the unit's own log to it with a second setting at the same level. Chapter 01 gives one `syslogd` setting. The CLI Reference has three: `syslogd`, `syslogd2`, and `syslogd3`. That reference is for 8.0.0, so type `config system locallog ?` to see whether release 7.6 has the second one. If it has not, record that the unit sends its own log to one server.
 
    ```text
    config system syslog
@@ -229,6 +244,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    config system locallog syslogd2 setting
        set status enable
        set syslog-name syslog-201b
+       set severity information
    end
    ```
 
@@ -236,7 +252,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** Run the backup with a wrong password: it fails, and the unit reports the failure. Give `syslog-201a` a certificate of another CA: a unit that checks the certificate of the server sends nothing, and a capture on `syslog-201a` shows no record from `faz-202` in clear text. The CLI Reference does not say how the unit checks that certificate, so record what your release does.
 
-**Evidence.** The `backup`, `syslog`, and `locallog` settings and the CA certificate from `show full-configuration`, the list of backup files on `files-201` with their dates, one record on `syslog-201a` with its time, and one on `syslog-201b` if the unit sends to it, the failed backup, and what the unit and the capture showed while `syslog-201a` had the certificate of another CA.
+**Evidence.** The `backup`, `syslog`, and `locallog` settings and the CA certificate from `show`, the list of backup files on `files-201` with their dates, one record on `syslog-201a` with its time, and one on `syslog-201b` if the unit sends to it, the failed backup, and what the unit and the capture showed while `syslog-201a` had the certificate of another CA.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), delete the test backup files from `files-201`, and give `syslog-201a` its own certificate back.
 

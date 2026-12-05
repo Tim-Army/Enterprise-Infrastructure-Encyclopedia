@@ -122,7 +122,7 @@ scope_and_toe_description:
       resources_and_ports: "[vCPU, memory, log disk size, and ports]"
       other_details: "Same image and build as the first unit."
   toe_documentation:
-    description: "The documentation versions used are recorded here so the assessment can be repeated. Documentation outside this list is not relied on to configure or assess the FortiAnalyzer."
+    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands of this memo were taken from the 8.0.0 CLI Reference and must be checked against the 7.6 CLI Reference first (risk R3)."
     documents:
       - "FortiAnalyzer 7.6 New Features Guide"
       - "[FortiAnalyzer 7.6 CLI Reference, version] (the commands of this memo are not yet checked against it; see risk R3)"
@@ -519,7 +519,8 @@ toe_assessed_configuration_and_preparative_procedures:
     ADOM, and trusted hosts; set the mail server; authorize the log sources; set
     forwarding and backups; turn on FIPS-CC mode last, from the console.
     [Confirm and order these steps.] The default administrator account must be
-    given a new password or disabled.
+    given a new password and trusted hosts. [Whether it is kept as the account
+    of last resort.]
   settings_off_by_default: >-
     Settings that a requirement needs and that the FortiAnalyzer does not enable
     by default, from the 8.0.0 CLI Reference: ADOMs, the pre-login banner,

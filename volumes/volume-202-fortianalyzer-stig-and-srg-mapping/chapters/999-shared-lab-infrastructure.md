@@ -114,7 +114,7 @@ Each prerequisite of [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.m
 
 Host names end in `-202` for hosts this volume adds and in `-201` for hosts of Volume CCI. New hosts take addresses from `10.200.0.54` up. The ADOM of the labs is `lab-202`, the read-only profile is `lab-readonly`, and the snapshot is `baseline-202`.
 
-The lab scripts of [Volume CMI](../../volume-901-lab-selector/README.md) build the reused hosts, and its Lab Selector plans a build for the labs of this volume. [Open it with the FortiAnalyzer lab set ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortianalyzer), or tick that lab set on the page. The scripts do not build the four hosts of this volume, which you deploy by hand in Labs 999.2 and 999.3. The Lab Selector lists them with their addresses in your build.
+The lab scripts of [Volume CMI](../../volume-901-lab-selector/README.md) build the reused hosts, and its Lab Selector plans a build for the labs of this volume. [Open it with the FortiAnalyzer lab set selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortianalyzer), or select that lab set on the page. The scripts do not build the four hosts of this volume, which you deploy by hand in Labs 999.2 and 999.3. The Lab Selector lists them with their addresses in your build.
 
 ### Evidence
 
@@ -168,7 +168,7 @@ The lab is at its baseline when these checks pass without an edit:
 **Goal.** Each reused server accepts `faz-202` as a client before the unit exists, so the requirement labs do not stop at the server.
 
 1. Confirm that the lab of Volume CCI runs: from `admin-201`, ping `10.200.0.33` and each reused host of the address plan.
-2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator on each server, with a name of its own on each: an administrator account on the unit names one server, and Lab 4.1 makes one account for each.
+2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator on each server, with a name of its own on each: an administrator account on the unit names one server, and Lab 4.1 makes one account for each. Add the test administrator of `radius-201a` to `radius-201b` too, with the same password: Lab 4.1 makes `radius-201b` the secondary server of the entry `radius-201a`, and tests that this administrator still logs on when `radius-201a` is stopped.
 3. On `tacacs-201`, which is optional in Volume CCI and needed here for Lab 4.1, add `10.200.0.54` as a client with a key, and add a test administrator with a third name.
 4. On `ntp-201a` and `ntp-201b`, note the key ID and the key that the unit will use.
 5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`.
@@ -232,10 +232,10 @@ The lab is at its baseline when these checks pass without an edit:
 
 **Goal.** A saved state that every requirement lab starts from.
 
-1. Save the configuration of `faz-202` off the unit.
+1. Save the configuration of `faz-202` off the unit. The last argument is a password that protects the content of the file, `<ENCRYPTION_PASSWORD>` (CLI Reference, `backup`). Keep it with the lab's secrets: a restore asks for it.
 
    ```text
-   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD>
+   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION_PASSWORD>
    ```
 
 2. Snapshot `faz-202`, `fgt-202`, and `mail-202`, and `faz-202b` if you built it. Name each snapshot `baseline-202`.

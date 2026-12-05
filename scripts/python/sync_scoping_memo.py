@@ -43,6 +43,13 @@ the place of each of these:
   does not read every tag in every place;
 - a YAML anchor or alias (the signs & and *), because a record needs none and
   the page reads none;
+- a %TAG directive, the line before a document that gives tags a short name,
+  because a record has no tags and the page cannot read every such line (a
+  %YAML line passes);
+- a record of more than 2,000,000 bytes, counted with CRLF line ends, because
+  Open a file of the page takes no larger file;
+- a record with more than 50 levels of lists and mappings, one inside the
+  other, because Open a file of the page takes no such file;
 - one of the characters U+0085, U+2028, and U+2029 written as it is, because
   PyYAML takes each of them for a line end and the page takes it for text
   (written as an escape in quotation marks, both read it alike);
@@ -86,10 +93,23 @@ would read the same text as YAML: at such a space, tab, or empty line when
 only the closing quotation mark follows, and at two carriage returns between
 two keys.
 
+The memos of the page are templates, by the rules of their owner, and the
+script holds each record to these rules, which the page does not ask of a
+file that a reader opens:
+
+- the word draft stands nowhere, in no letter case, in a key or in a value;
+- the status is empty;
+- the header holds [Memo ID] as the memo ID, with no version number, and one
+  date written as YYYY-MM-DD;
+- the revision history has one row, with the version 0.1 and the date of the
+  header. A change to a template is not an update of a memo, so it adds no
+  row and no version number.
+
 To add a product: put its YAML record and its diagram in the folder, add its
 name to ORDER below if it must have a fixed place, then run the script
 without --check. The record must have the same top-level keys as the others:
-title, status, note, header, revision_history, and the sections.
+title, status, note, header, revision_history, and the sections, and it must
+keep the rules for a template above.
 """
 
 from __future__ import annotations
@@ -139,6 +159,17 @@ ODD_LINE_END_NAMES = {"\u0085": "next line", "\u2028": "line separator", "\u2029
 # away when it reads a file and the YAML reader of the page takes away one more, so the page reads a second mark at
 # the start as no character too, and PyYAML reads it as the first character of the first key.
 BYTE_ORDER_MARK = chr(0xFEFF)
+# Open a file of the page takes no file above this size (MAX_YAML_BYTES in the page). The largest record has about
+# 60,000 bytes.
+MAX_RECORD_BYTES = 2000000
+# Open a file of the page takes no file with more levels of lists and mappings, one inside the other, than this
+# (MAX_LEVELS in the page). The top of a record is level 1. The records have six levels.
+MAX_LEVELS = 50
+# The rules of the owner for a template: see the docstring.
+DRAFT = re.compile("draft", re.I)
+MEMO_ID = "[Memo ID]"
+FIRST_VERSION = "0.1"
+ONE_DATE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}\Z")
 YAML_TAG = "tag:yaml.org,2002:"
 # The top-level keys of a record that are not sections (META in the page).
 NOT_SECTIONS = ("title", "status", "note", "header", "revision_history")
@@ -464,6 +495,22 @@ def memo_loader():
     return yaml, MemoLoader
 
 
+def deeper(value, levels: int) -> bool:
+    """Is the value nested more than this many levels of lists and mappings? The count uses no recursion, as the
+    count of the page does, so the answer is the same on every computer."""
+    todo = [(value, 1)]
+    seen: dict[int, int] = {}
+    while todo:
+        item, level = todo.pop()
+        if not isinstance(item, (dict, list)) or seen.get(id(item), 0) >= level:
+            continue
+        if level > levels:
+            return True
+        seen[id(item)] = level
+        todo.extend((child, level + 1) for child in (item.values() if isinstance(item, dict) else item))
+    return False
+
+
 def tidy(value):
     """Text as the page keeps it: LF line ends, and no space at the end."""
     if isinstance(value, dict):
@@ -534,6 +581,53 @@ def check_values(value, where: str, problems: list[str]) -> None:
         problems.append(f"{where}: the text holds half of a character that is written as two backslash-u escapes. Write the character itself.")
 
 
+def template_rules(memo: dict, name: str, problems: list[str]) -> None:
+    """The rules of the owner for the memos of the page, which are templates: the word draft nowhere, no status word,
+    [Memo ID] and one date in the header, and one row in the revision history, with the version 0.1 and that date."""
+
+    def no_draft(value, where: str) -> None:
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if isinstance(key, str) and DRAFT.search(key):
+                    problems.append(
+                        f"{where}: the key {shown(key)} holds the word draft. A memo of the page is a template, and it "
+                        "names no draft. Use another word."
+                    )
+                no_draft(item, f"{where}.{shown(key)}")
+        elif isinstance(value, list):
+            for index, item in enumerate(value):
+                no_draft(item, f"{where}[{index + 1}]")
+        elif isinstance(value, str) and DRAFT.search(value):
+            problems.append(
+                f"{where}: the text holds the word draft. A memo of the page is a template, and it names no draft. "
+                "Use another word."
+            )
+
+    no_draft(memo, name)
+    status = memo.get("status")
+    if status is not None and str(status).strip():
+        problems.append(f'{name}.status: a memo of the page is a template, and it has no status word. Write status: "".')
+    header = memo.get("header")
+    if not isinstance(header, dict):
+        return  # build() names a record with no header table
+    if header.get("memo_id_version") != MEMO_ID:
+        problems.append(
+            f"{name}.header.memo_id_version: a memo of the page is a template. Its header holds {MEMO_ID} as the memo ID, "
+            f'and no version number. Write memo_id_version: "{MEMO_ID}".'
+        )
+    date = header.get("date")
+    dated = isinstance(date, str) and ONE_DATE.match(date) is not None
+    if not dated:
+        problems.append(f"{name}.header.date: the header of a template holds one date, written as YYYY-MM-DD, and nothing else.")
+    history = memo.get("revision_history")
+    row = history[0] if isinstance(history, list) and len(history) == 1 and isinstance(history[0], dict) else None
+    if row is None or row.get("version") != FIRST_VERSION or (dated and row.get("date") != date):
+        problems.append(
+            f"{name}.revision_history: a template has one row, with the version {FIRST_VERSION} and the date of the header. "
+            "A change to a template is not an update of a memo, so it adds no row and no version number."
+        )
+
+
 def diagram_line(memo: dict) -> str:
     """The line of the record that names the files of the lab diagram. The page reads its first 400 characters."""
     node = memo
@@ -591,10 +685,30 @@ def build() -> tuple[dict, list[str], list[str]]:
         if wrong:
             problems.append(wrong)
             continue
+        data = read_bytes(name)
+        # The size is counted with CRLF line ends, the larger of the two forms of a checkout, so that the answer
+        # does not depend on the computer.
+        size = len(data) + data.count(b"\n")
+        if size > MAX_RECORD_BYTES:
+            problems.append(
+                f"{name}: the record has {size:,} bytes with CRLF line ends, and Open a file of the page takes no file "
+                f"above {MAX_RECORD_BYTES:,} bytes. A memo record is far smaller: look for text that does not belong in it."
+            )
+            continue
         try:
-            text = read_bytes(name).decode("utf-8")
+            text = data.decode("utf-8")
         except UnicodeDecodeError as error:
             problems.append(f"{name}: the file is not UTF-8 text (byte {error.start})")
+            continue
+        doubled = text.find(chr(13) + chr(10))
+        if doubled >= 0:
+            # read_bytes has made LF of each CR LF, so this is CR CR LF, which a tool can write by mistake. PyYAML
+            # reads it as one line end, and the page reads two. This test is the first one, so that the line that a
+            # later message names is the line that an editor shows.
+            problems.append(
+                f"{name}: the record has line ends with two carriage returns (line {line_of(text, doubled)}), "
+                "which the page reads as two line ends. Save the file with LF or CRLF line ends."
+            )
             continue
         odd = ODD_LINE_END.search(text)
         if odd:
@@ -606,19 +720,27 @@ def build() -> tuple[dict, list[str], list[str]]:
             continue
         mark = text.find(BYTE_ORDER_MARK, 1)
         if mark >= 0:
+            # An editor does not show the mark, so the message names its place in the line and two ways to take it out.
+            start = max(text.rfind("\n", 0, mark), text.rfind("\r", 0, mark)) + 1
+            if start == 0 and text.startswith(BYTE_ORDER_MARK):
+                start = 1  # the mark that a file may start with is no character of line 1
+            before = mark - start
+            if not text[:mark].strip(BYTE_ORDER_MARK):
+                place = "at the start of the line, after the one mark that a file may start with"
+                why = " The page and this script read a second mark at the start of a file in different ways."
+            else:
+                place = (
+                    "at the start of the line"
+                    if before == 0
+                    else "after the first character of the line"
+                    if before == 1
+                    else f"after the first {before} characters of the line"
+                )
+                why = ""
             problems.append(
                 f"{name}: the record holds a byte order mark, the character U+FEFF, after its first character "
-                f"(line {line_of(text, mark)}). The mark cannot be seen, and at the start of a file the page and this "
-                "script read a second mark in different ways. Take it out."
-            )
-            continue
-        doubled = text.find(chr(13) + chr(10))
-        if doubled >= 0:
-            # read_bytes has made LF of each CR LF, so this is CR CR LF, which a tool can write by mistake. PyYAML
-            # reads it as one line end, and the page reads two.
-            problems.append(
-                f"{name}: the record has line ends with two carriage returns (line {line_of(text, doubled)}), "
-                "which the page reads as two line ends. Save the file with LF or CRLF line ends."
+                f"(line {line_of(text, mark)}, {place}). An editor does not show the mark.{why} Type the line again, "
+                "or search for the character U+FEFF and delete each one that the search finds."
             )
             continue
         reader = None
@@ -649,10 +771,19 @@ def build() -> tuple[dict, list[str], list[str]]:
                 advice = ". Put a text that starts with * in quotation marks"
             elif "but got '?'" in what or (flow and "but found '?'" in what):
                 advice = ". Put a text with a question mark inside brackets or braces in quotation marks"
-            elif flow and ("but got '-'" in what or "but found '-'" in what):
+            elif flow and "but found '-'" in what:
+                # The hyphen stands where an item or a value starts.
                 advice = (
                     ". Inside brackets or braces, put a hyphen that stands alone, or a text that starts with a hyphen "
                     "and a space, in quotation marks"
+                )
+            elif flow and "but got '-'" in what:
+                # The hyphen stands after an item or a value that has ended. Quotation marks around the hyphen alone, or
+                # around the hyphen and what follows it, do not mend that.
+                advice = (
+                    ". Inside brackets or braces, a hyphen with a space after it follows a text in quotation marks or a "
+                    "closing bracket or brace, where only a comma or the closing sign can follow. Put the whole text, "
+                    "with the hyphen and what follows it, in one pair of quotation marks"
                 )
             problems.append(f"{name}: {lead}{what}{advice}" + (f" (line {line})" if line else ""))
             continue
@@ -672,12 +803,30 @@ def build() -> tuple[dict, list[str], list[str]]:
         except RecursionError:
             problems.append(f"{name}: the record is nested too deeply")
             continue
-        ends = [token for token in yaml.scan(text, Loader=loader) if isinstance(token, yaml.DocumentEndToken)]
+        tokens = list(yaml.scan(text, Loader=loader))
+        directive = next((token for token in tokens if isinstance(token, yaml.DirectiveToken) and token.name == "TAG"), None)
+        if directive is not None:
+            # PyYAML takes digits and underscores in the short name of such a line, and a comma or a square bracket at
+            # the start of the long name. The page takes none of these, and then it cannot read the file.
+            problems.append(
+                f"{name}: the record has a %TAG directive (line {line_of(text, directive.start_mark.index)}). A record "
+                "has no tags, so it needs no such line, and the page cannot read every such line. Take the line out."
+            )
+            continue
+        ends = [token for token in tokens if isinstance(token, yaml.DocumentEndToken)]
         if len(ends) > 1:
             # YAML skips a second end mark, and the page takes it for the start of a second document.
             problems.append(
                 f"{name}: the record has more than one line with the end mark of a document, three dots "
                 f"(line {line_of(text, ends[1].start_mark.index)}). The page cannot read the file then. Take those lines out."
+            )
+            continue
+        if deeper(memo, MAX_LEVELS):
+            # The page counts the levels of a file in the same way and refuses the file. Every step below this
+            # line, and every copy of a memo in the page, needs a nested call for each level.
+            problems.append(
+                f"{name}: the record has more than {MAX_LEVELS} levels of lists and mappings, one inside the other, "
+                "and Open a file of the page takes no such file. A memo record has far fewer levels."
             )
             continue
         if not isinstance(memo, dict) or not isinstance(memo.get("title"), str):
@@ -686,6 +835,8 @@ def build() -> tuple[dict, list[str], list[str]]:
         before = len(problems)
         try:
             check_values(memo, name, problems)
+            # The rules for a template hold for the text as the page keeps it.
+            template_rules(tidy(memo), name, problems)
         except RecursionError:
             problems.append(f"{name}: the record is nested too deeply")
         if not isinstance(memo.get("header"), dict):

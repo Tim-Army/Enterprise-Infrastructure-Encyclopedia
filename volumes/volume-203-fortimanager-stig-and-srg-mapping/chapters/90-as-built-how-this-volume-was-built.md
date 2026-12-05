@@ -40,7 +40,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | None. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -246,17 +246,18 @@ Approved Scoping Memo Builder, writes the Word file from the record.
 records how that page works and how it is checked. The memo is a template, as
 every memo of that page is. Its title is `Approved Scoping Memo: FortiManager`:
 on 2026-12-04, the day on which the memo was written, the owner set that form
-of the title for every memo of the page, and the record got it in a second
-commit of that day. A third commit of that day named the files that the page
-writes after the title: `Approved-Scoping-Memo-FortiManager.docx` and
+of the title for every memo of the page. Chapter 90 of Volume CCI counts the
+commits to the page and its memos on that day: the memo came with the fourth,
+and the record got the title with the fifth. The sixth named the files that the
+page writes after the title: `Approved-Scoping-Memo-FortiManager.docx` and
 `Approved-Scoping-Memo-FortiManager.yaml`. The example of a file name under
-Version Control in section 10 names the Word file that way. A fourth commit of
-that day renamed the page and the lab diagrams, as the owner asked. Until then
-the page was the STIG Scoping Memo Builder, at `stig-scoping-memo.html`, and
-the diagram of this memo was `Lab-Diagram-FortiManager.svg`. In the memo, the
-header field Memo ID / version holds `[Memo ID]` and no number, the Date field
-holds the day of the first writing, and the revision history has one row. A
-change to the record is recorded in this chapter, by date, and not in the memo.
+Version Control in section 10 names the Word file that way. The seventh renamed
+the page and the lab diagrams, as the owner asked. Until then the page was the
+STIG Scoping Memo Builder, at `stig-scoping-memo.html`, and the diagram of this
+memo was `Lab-Diagram-FortiManager.svg`. In the memo, the header field Memo
+ID / version holds `[Memo ID]` and no number, the Date field holds the day of
+the first writing, and the revision history has one row. A change to the record
+is recorded in this chapter, by date, and not in the memo.
 
 The memo differs from the FortiAnalyzer memo in these points:
 
@@ -267,8 +268,8 @@ The memo differs from the FortiAnalyzer memo in these points:
 - **Managed devices in place of log sources.** The interfaces table has the
   FGFM tunnel. Section 6 has the settings for managed devices, for change
   control, and for the configuration backup. Section 7 tests device
-  authorization with two devices, and change control with two administrators
-  and an approver.
+  authorization with two devices, and change control with two administrators:
+  one who makes a change and one who approves it.
 - **The tunnel in both directions.** In the labs the device opens the tunnel,
   and an administrator authorizes the device. The CLI Reference also documents
   the discovery of a device (`discover-timeout`) and a command that reclaims a
@@ -281,7 +282,11 @@ The memo differs from the FortiAnalyzer memo in these points:
 - **The lab diagram.** The figure has the FortiGate-VM and an unauthorized
   device, two log servers, and an optional FortiAnalyzer. It has no download of
   revocation lists, because the unit takes them only as files that an
-  administrator imports.
+  administrator imports. Since 2026-12-05 the boxes of the RADIUS servers and
+  of the NTP servers say that there are two of each, as the table of components
+  does. One note says that the tunnel carries traffic both ways and that each
+  log link points to its server. Another says that the unit is registered with
+  FortiCloud once, to activate its license, and that this path is not drawn.
 - **DoW.** The memo writes DoW, as the other two memos do, where this volume
   writes DoD.
 
@@ -303,11 +308,120 @@ The memo has these limits:
   accounts, the full text of commands only through TACACS+ accounting, NTP
   authentication with SHA-256 only from 8.0.0, and a second factor that the lab
   does not show.
-- Risk R11 is a question for the assessed build. Chapter 01 gives one syslog
-  setting for the unit's own event log, and `SRG-APP-000516-NDM-000350` (CAT I)
-  asks a boundary device for two central log servers.
+- Risk R11 is a question for the assessed build. The 8.0.1 CLI Reference has
+  three syslog settings for the unit's own event log: `syslogd`, `syslogd2`,
+  and `syslogd3`. Chapter 01 and Lab 2.11 give the first, and the second is not
+  confirmed on 7.6. `SRG-APP-000516-NDM-000350` (CAT I) asks a boundary device
+  for two central log servers.
+- Risks R15 to R17 are limits of release 7.6 that a check found on 2026-12-04.
+  The limit on the age of the event log arrives in 8.0.0 (R15). The CLI
+  Reference names no setting that sends an email alert when the log disk fills
+  or when access to the audit records is refused (R16). TACACS+ over TLS
+  arrives in 8.0.1 (R17).
 - Every SRG version and requirement ID must be confirmed against DISA's own
   files before the memo is signed.
+
+The eighth check of the page, on 2026-12-04, read this memo twice: once against
+the SRG file and this volume, and once against the FortiManager 8.0.1 CLI
+Reference. Chapter 90 of Volume CCI describes the check. It found 33 points in
+the memo, in its lab diagram, and in this volume: 9 of medium weight and 24 of
+low weight. Both reviewers found two of the 9, so the 9 are 7 things. The
+record and the diagram were corrected on 2026-12-05. The memo is a template, so
+the corrections add no row to its revision history. The main ones:
+
+- **What release 7.6 has.** The memo gave the event log a lifetime in three
+  places. The limit on the age of the log, `log-max-days`, arrives in 8.0.0,
+  and the TOE is 7.6. The memo now names the quota alone, and risk R15 names
+  the limit. TACACS+ over TLS arrives in 8.0.1, which is risk R17. The option
+  `ai-mode`, which turns FortiAI off, arrives in 8.0.0, and the password policy
+  is on by default only from 7.6.4. The memo now says each of these. Where it
+  speaks of a signature check of firmware images, it has an open item to
+  confirm the check on 7.6.
+- **Alerts.** The memo said that the unit sends an alert by email at 75 percent
+  of the log quota. The reference names no setting that sends such an email,
+  and none that names the recipients of an alert. The option
+  `log-disk-full-percentage`, 80 percent by default, is the level at which the
+  log disk counts as full, and not the level of an alert. The memo now
+  describes the quota, that level, and what the unit does when the disk is
+  full, and it names the two warnings of the reference: an SNMP trap and a
+  logged event. How the assessed build alerts the SA and the ISSO is an open
+  item and risk R16. That risk also covers the alert when access to the audit
+  records is refused.
+- **Syslog.** Risk R11 said that the sources show one syslog setting for the
+  unit's own event log. The reference has three. The risk and the table of
+  prerequisites now name the second setting, and the response is to set it and
+  to confirm it on the assessed build.
+- **Defaults.** The paragraph about the settings that are off by default said
+  that five defaults must be tightened and that one, FortiAI, must be turned
+  off. The exclusions of the same memo name more, and both lists were short.
+  The paragraph now gives the main differences and no count. Among the defaults
+  to tighten, it now names the trusted host that allows every address, the SSH
+  ciphers, an SNMPv3 user with no authentication and no privacy, and mail that
+  goes on in plain text when STARTTLS fails. It names three defaults to turn
+  off: FortiAI, the path to the FortiOS GUI of a managed device, and the
+  FortiGuard services `avips`, `geoip`, and `fct-services`, which are on by
+  default in the reference. The exclusion of the FortiGuard services said to
+  leave them off, and it now names the settings to change.
+- **The tunnel and the devices.** By default the reference does not allow a
+  virtual machine on the tunnel (`fgfm-allow-vm`), and the managed device of
+  the lab is a FortiGate-VM. The memo now names the option, with an open item
+  for the value in the deployment. The test of the authorized device no longer
+  names install verification, which no lab sets or tests. The table of
+  components now has a second FortiGate, the device that no administrator
+  added. The change control tests name two administrators, one who makes a
+  change and one who approves it, where they named two administrators and an
+  approver.
+- **Interfaces and services.** The initial setup allowed only HTTPS and SSH on
+  the port, while the interfaces table lists incoming SNMPv3. The setup now
+  allows SNMP if the SNMP manager queries the unit, and the prerequisite for
+  SNMP names the agent and the settings of the user. The interfaces table has a
+  row for DNS. FortiCloud and FortiGuard now stand in the lists of external
+  services, in a layer of their own in the inheritance table, and FortiCloud in
+  the table of components. The excluded feature about remote access to a
+  managed device now covers the CLI too (`term-access`), and FortiToken Cloud
+  is a new excluded feature. The record now has 16 interface rows, 7
+  inheritance layers, 14 components, 10 excluded features, and 17 risks. It
+  still has 5 decisions.
+- **Smaller points.** Risk R2 now names the unmapped requirement that also
+  depends on a validated module, `SRG-APP-000224-NDM-000270`. Risk R9 names the
+  secondary server of a TACACS+ entry. Four rows of the TOE summary
+  specification pointed to a part of section 6 that did not hold the detail.
+  Those parts now hold it, and one row names a second part. The backup after a
+  change is by procedure, because the reference has a schedule only. The
+  default administrator account gets a new password and trusted hosts, because
+  the reference has no option that disables an account. The sentence under TOE
+  Documentation now says that the commands were taken from the 8.0.1 CLI
+  Reference and must be checked against the 7.6 CLI Reference first. The
+  session that made the corrections worded that sentence, and the owner may
+  word it otherwise. In the lab diagram, one dash of the line for management
+  and services was more than twice as long as the others, and it now has their
+  length.
+
+The check also found older faults in the map and the labs of this volume. They
+are not corrected here: Chapters 01, 02, and 999 wait for a change of their
+own, with the CSV files that are made from the rows.
+
+- Lab 2.14 sets `workspace-mode normal` and never sets workflow mode, and its
+  positive test needs an approval. Its Uses line and Chapter 999 name one
+  FortiGate, and its negative test needs a second one, which no administrator
+  added.
+- The row *Event log storage and disk-full alerting* of Chapter 01 and Lab 2.10
+  give the quota of the event log in megabytes. The 8.0.1 CLI Reference gives
+  `log-disk-quota` in GB, from 0 to 50. Both also set
+  `log-disk-full-percentage 75`, and the lab expects an alert email at that
+  level, for which the reference names no setting.
+- Lab 2.10 sets `log-max-days`, which the row *Time-base retention is
+  configurable for the task monitor and event log* lists for 8.0.0 and later.
+- The row *Sending FortiManager event logs to a syslog server* and Lab 2.11
+  give one `syslogd` setting. The lab leaves the second server to the reader,
+  and the reference names `syslogd2` and `syslogd3`.
+- The row *TACACS+ administrator authentication* gives `set protocol tls`,
+  which arrives in 8.0.1, for 7.0.0 or earlier. The two rows about FortiAI give
+  `ai-mode`, an option of 8.0.0, for 7.6.0 and later.
+- No lab sets or tests install verification, which one row of Chapter 01 maps.
+  No lab sets `fgfm-allow-vm`, which Chapter 01 names in one row.
+- Thirteen Evidence lines of Chapter 02 and one line of Chapter 01 name
+  `show full-configuration`, which the reference does not list.
 
 To change the memo for every reader, edit the record, and then run the script
 that rewrites the copy in the page:
@@ -394,10 +508,10 @@ moved here on 2026-11-20 with three CSV files.
 It maps 487 FortiManager features to the release that introduced them, to the
 requirement of the Network Device Management SRG that each one implements or
 must be configured to meet, and to the command or GUI location that meets it.
-Volume CLXXII keeps a pointer page at Chapter 13. Seventeen requirement labs in
-Chapter 02 test the 79 requirements on the lab of Chapter 999, and none has
-been run yet. The scoping memo for FortiManager, written on 2026-12-04, is a
-record for the Approved Scoping Memo Builder page.
+Volume CLXXII keeps a pointer page at Chapter 13. Seventeen labs in Chapter 02,
+sixteen requirement labs and one gap lab, cover the 79 requirements on the lab
+of Chapter 999, and none has been run yet. The scoping memo for FortiManager,
+written on 2026-12-04, is a record for the Approved Scoping Memo Builder page.
 
 - [ ] Can say how each part of the volume was built, and when.
 - [ ] Can explain why the chapter moved and what Volume CLXXII keeps.
