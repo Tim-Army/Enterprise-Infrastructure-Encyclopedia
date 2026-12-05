@@ -25,7 +25,7 @@ The relationship is complementary: snapshots give fast recovery from common prob
 | **Synchronous** | Every write is acknowledged only when both arrays have it | **Zero** | Limited by latency — typically metropolitan |
 | **Active/active** | Both arrays serve the same volumes simultaneously | Zero, with transparent failover | Metropolitan |
 
-The physics that constrains synchronous replication is worth stating explicitly: light in fibre travels roughly 200 km per millisecond, so a 100 km round trip adds about **1 ms** to every single write before any equipment overhead. At 300 km that becomes ~3 ms, which many latency-sensitive databases will not tolerate. **Synchronous replication is a metropolitan technology**, and no amount of tuning changes the speed of light.
+The physics that constrains synchronous replication is worth stating explicitly: light in fiber travels roughly 200 km per millisecond, so a 100 km round trip adds about **1 ms** to every single write before any equipment overhead. At 300 km that becomes ~3 ms, which many latency-sensitive databases will not tolerate. **Synchronous replication is a metropolitan technology**, and no amount of tuning changes the speed of light.
 
 ## Active/active
 
@@ -62,13 +62,13 @@ for c in configs:
         print(f"{'':12} FIX: replicate at least every {need} min, or move to synchronous")
     print()
 print("RPO is set by the replication INTERVAL, not by intent. A 4-hour interval cannot")
-print("deliver a 1-hour RPO no matter what the service catalogue claims.")
+print("deliver a 1-hour RPO no matter what the service catalog claims.")
 EOF
 ```
 
 **Expected result:** Payments and CRM meet their targets, the file share exactly meets its 60-minute target, and reporting **breaches** — a four-hour interval against a one-hour RPO. The closing line is the discipline: RPO is an arithmetic consequence of configuration, so a documented target that the schedule cannot deliver is a fiction that will only be discovered during a recovery.
 
-**Negative test:** Publishing RPO targets in a service catalogue without verifying the replication schedules behind them — the numbers are aspirational and the gap surfaces at the worst possible moment.
+**Negative test:** Publishing RPO targets in a service catalog without verifying the replication schedules behind them — the numbers are aspirational and the gap surfaces at the worst possible moment.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
@@ -78,7 +78,7 @@ EOF
 
 ```bash
 python3 - <<'EOF'
-LIGHT_KM_PER_MS = 200          # ~speed of light in fibre
+LIGHT_KM_PER_MS = 200          # ~speed of light in fiber
 def sync_penalty(distance_km, equipment_ms=0.3):
     round_trip = (distance_km * 2) / LIGHT_KM_PER_MS
     return round_trip + equipment_ms
@@ -128,7 +128,7 @@ print("link DOWN, mediator yes ->", cluster_behavior(False, True,  "A"), "\n")
 print("The mediator/witness is a THIRD site (or cloud service) — it must be independent of both")
 print("arrays, or it fails with the thing it is meant to arbitrate.")
 print("Active/active without a mediator is not a resilience design; it is a corruption waiting")
-print("for a fibre cut.")
+print("for a fiber cut.")
 EOF
 ```
 

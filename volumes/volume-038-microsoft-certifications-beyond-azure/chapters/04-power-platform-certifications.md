@@ -48,7 +48,7 @@ specialists take **PL-500**; and solution architects lead with **PL-600**
 (Expert), which spans Power Platform *and* Dynamics 365 (Chapter 05).
 
 Because **PL-600** and the Dynamics architect credential (MB-700) both
-certify solution architecture, decide which platform centre of gravity the
+certify solution architecture, decide which platform center of gravity the
 role has. **PL-300** is a strong standalone analyst credential and a natural
 companion to the data and Fabric certifications (Chapter 06).
 

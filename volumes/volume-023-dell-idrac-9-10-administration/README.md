@@ -201,7 +201,7 @@ management-tool vocabulary Foundations tests.
 | --- | --- | --- |
 | 1 | Servers, components, storage (HDD/SSD/PERC/BOSS/M.2/backplanes), generations and nomenclature. Chapters 01 and 07 here. | 28% |
 | 2 | Architecture and roles, form factors, data flow, storage topologies, workload positioning. Chapter 01, plus `ESSVRD05641` for the portfolio material this volume does not carry. | 22% |
-| 3 | Management concepts (in-band, out-of-band, at-the-box, BIOS vs UEFI, iDRAC licensing tiers, OMSA), maintenance, security, networking. Chapters 03, 04, 05, 06, 08. **Sit the exam.** | 50% |
+| 3 | Management concepts (in-band, out-of-band, at-the-box, BIOS vs UEFI, iDRAC licensing tiers, OMSA), maintenance, security, networking. Chapters 03, 04, 05, 06, 08. **Take the exam.** | 50% |
 
 **Weeks 4–7 — Operate (D-PE-OE-01)**
 
@@ -210,7 +210,7 @@ management-tool vocabulary Foundations tests.
 | 4 | Server Management: iDRAC settings, the tool landscape (Lifecycle Controller, RACADM, iSM, OME), and storage management. Chapters 01, 05, 07, 09, plus [Volume XXII](../volume-022-dell-openmanage-enterprise/README.md) 01–04. | 22% |
 | 5 | Monitoring and System Administration: health checks, iDRAC monitoring, OS installation via virtual media, server security. Chapters 04, 05, 06. | 40% |
 | 6 | Troubleshooting and Maintenance: hardware faults, proactive detection, firmware and BIOS updates through iDRAC, Lifecycle Controller, and CLI. Chapters 02, 06, 08. | 38% |
-| 7 | Consolidation on the capstone in [Chapter 09](chapters/09-racadm-redfish-openmanage-automation-and-capstone-operations.md), which exercises the whole blueprint end to end. **Sit the exam.** | — |
+| 7 | Consolidation on the capstone in [Chapter 09](chapters/09-racadm-redfish-openmanage-automation-and-capstone-operations.md), which exercises the whole blueprint end to end. **Take the exam.** | — |
 
 Because v2 is flat, resist the urge to over-weight any single week. The
 plan above deliberately pairs domains rather than isolating them.

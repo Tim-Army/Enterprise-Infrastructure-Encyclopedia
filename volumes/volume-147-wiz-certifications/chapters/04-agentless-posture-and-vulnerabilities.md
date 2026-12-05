@@ -65,7 +65,7 @@ print("\nTwo lenses on ONE dataset:")
 print("  COMPLIANCE view — every failing control matters for the AUDIT (fix them all")
 print("     eventually); it's a live % across the estate, not a yearly scramble.")
 print("  RISK view — bucket-public + sg-open-ssh are on an ACTIVE attack path")
-print("     (exposure + reachable data), so they jump the queue over root-MFA and")
+print("     (exposure + reachable data), so they jump ahead of root-MFA and")
 print("     flow-logs, which are real audit gaps but not part of a breach path today.")
 print("\nCSPM feeds the graph; the graph decides urgency. A misconfiguration is a NODE,")
 print("not just a checklist line — 'public bucket' becomes urgent when the graph shows")
@@ -73,7 +73,7 @@ print("it holds PII and an exposed role can reach it. Compliance AND risk, one p
 EOF
 ```
 
-**Expected result:** The same misconfiguration findings viewed two ways — a compliance score across mapped controls, and a risk ranking by attack-path membership — with exposure-and-data findings jumping the queue over real-but-non-path audit gaps. The two-lens lesson is that CSPM feeds one posture that answers both the auditor (every failing control, as a live percentage) and the responder (which findings are on a breach path now).
+**Expected result:** The same misconfiguration findings viewed two ways — a compliance score across mapped controls, and a risk ranking by attack-path membership — with exposure-and-data findings jumping ahead of real-but-non-path audit gaps. The two-lens lesson is that CSPM feeds one posture that answers both the auditor (every failing control, as a live percentage) and the responder (which findings are on a breach path now).
 
 **Negative test:** Working misconfigurations in compliance-ID order. Root-without-MFA is a serious audit finding but not on today's attack path, while the public bucket and open SSH form a live exposure — risk context, not control numbering, sets the order.
 

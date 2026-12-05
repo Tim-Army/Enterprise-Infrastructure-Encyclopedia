@@ -30,7 +30,7 @@ def ch01():
                  "segment (VMnet2 host-only, 10.10.20.0/24) holds three VEN-enforced workloads: il-app01 (nginx), "
                  "il-db01 (PostgreSQL, the crown jewels), and il-win01 (Windows Server SCADA/HMI, enforced through "
                  "the Windows Filtering Platform). The OT cell (VMnet3 host-only, 10.10.30.0/24) is isolated with no "
-                 "host adapter and holds il-ot01, a Modbus PLC that can run no agent; it is modelled as an unmanaged "
+                 "host adapter and holds il-ot01, a Modbus PLC that can run no agent; it is modeled as an unmanaged "
                  "workload and protected by policy on its managed neighbors and on il-gw. Two flows are legitimate "
                  "and allowed: il-app01 to il-db01 on TCP 5432, and il-win01 (the HMI) to il-ot01 on Modbus TCP 502. "
                  "The lateral-movement flow from the compromised il-win01 to il-db01 on 5432 is denied by the "

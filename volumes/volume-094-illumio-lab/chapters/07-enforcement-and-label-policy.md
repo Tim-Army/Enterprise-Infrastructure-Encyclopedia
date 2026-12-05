@@ -85,7 +85,7 @@ Test-NetConnection -ComputerName 10.10.20.12 -Port 5432   # expect TcpTestSuccee
 
 **Track 1 — Real Illumio.**
 
-**Step 1.** Imagine a second web server `il-app02` (10.10.20.13). Pair it and label it Role **Web**, Application **ILLab**. Because the rule names the **Web** role, `il-app02` may reach the database the instant it is labelled — no rule change.
+**Step 1.** Imagine a second web server `il-app02` (10.10.20.13). Pair it and label it Role **Web**, Application **ILLab**. Because the rule names the **Web** role, `il-app02` may reach the database the instant it is labeled — no rule change.
 
 **Step 2.** Now relabel it Role **HMI**. Provision. It immediately loses database access. The policy did not change; the label did.
 

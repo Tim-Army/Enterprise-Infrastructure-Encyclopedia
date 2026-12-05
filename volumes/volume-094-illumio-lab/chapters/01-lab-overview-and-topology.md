@@ -140,7 +140,7 @@ A text-only rendering of the same topology follows for reference:
 The design choices here are deliberate and each teaches something:
 
 - **VMnet3 has no host virtual adapter.** The Windows host has no Layer 2 presence in the OT cell. The only way a packet reaches the PLC is through `il-gw`. That physical property is what lets a managed neighbor enforce policy *on behalf of* a device that can run no agent: because all of the PLC's traffic transits `il-gw`, a rule on `il-gw` polices the PLC completely.
-- **VMnet2 does have a host virtual adapter (10.10.20.1).** This is your out-of-band management path. It deliberately survives every policy you write. Real segmentation deployments always retain a management channel, and the discipline of *knowing* which path is your break-glass — rather than discovering it under pressure — is worth practising. Lab 9.2 uses it.
+- **VMnet2 does have a host virtual adapter (10.10.20.1).** This is your out-of-band management path. It deliberately survives every policy you write. Real segmentation deployments always retain a management channel, and the discipline of *knowing* which path is your break-glass — rather than discovering it under pressure — is worth practicing. Lab 9.2 uses it.
 - `il-gw` **is the default gateway for the Data Center segment as well.** All east-west traffic between segments and all egress traverses it, so you can observe flows at a choke point and, later, enforce there. This mirrors how most organizations start: flow data at the router, long before agents.
 
 ### Address plan

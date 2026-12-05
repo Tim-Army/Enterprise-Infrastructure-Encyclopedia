@@ -72,7 +72,7 @@ Manager tracks that state, and the lifecycle upgrade path moves the
 cluster from one validated state to the next as a unit.
 
 The consequence is a genuine loss of autonomy, and it should be
-understood before purchase rather than discovered afterwards:
+understood before purchase rather than discovered afterward:
 
 - **You do not patch ESXi independently.** Applying a hypervisor patch
   outside the VxRail bundle takes the cluster out of its validated state
@@ -281,7 +281,7 @@ not.
   management plane reaches further.
 - **Do not defer certificate planning.** VxRail deployment generates
   certificates for its components; replacing them with
-  internal-CA-issued certificates afterwards is more disruptive than
+  internal-CA-issued certificates afterward is more disruptive than
   planning for it beforehand.
 - **Record the support entitlement alongside the design.** The single
   point of contact is only useful if the entitlement is current and the

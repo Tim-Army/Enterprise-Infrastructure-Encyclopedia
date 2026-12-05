@@ -27,7 +27,7 @@ TrueFort's distinguishing traits shape the product chapters. It is **application
 **EDR-leveraged** — reasoning over process, network, and identity telemetry from an EDR you already
 run — and its signature is following **identity**: it binds a service account to the process and host
 that legitimately use it, so a stolen credential presented from anywhere else is denied and alerted.
-The native track makes that concrete with an `nftables` socket-owner match, the OS-level analogue of
+The native track makes that concrete with an `nftables` socket-owner match, the OS-level analog of
 "only the sanctioned process may use this path."
 
 ### An honest scope note

@@ -49,7 +49,7 @@ sudo nft add rule inet illumio segmentation ip daddr 10.10.30.50 \
 
 **Background.** The host VEN protects the endpoints it runs on. It does **not**, by default, police traffic merely *transiting* a Linux router. In production, path-based enforcement for unmanaged assets is a **Network Enforcement Node (NEN)** pushing an ACL to the switch, or Illumio for OT. Here you implement the same idea natively on `il-gw`'s forward path — and you should read this as "the native stand-in for a NEN," not "the Illumio host VEN."
 
-**Track 1 — Design Exercise.** Describe how you would deliver this with Illumio: a NEN paired to the PCE, the PLC modelled as an unmanaged workload behind a managed switch, and the PCE compiling the HMI→PLC 502 rule into a switch ACL the NEN programs. State the one property of the lab topology (`il-gw` is the sole path to VMnet3) that makes a single enforcement point sufficient.
+**Track 1 — Design Exercise.** Describe how you would deliver this with Illumio: a NEN paired to the PCE, the PLC modeled as an unmanaged workload behind a managed switch, and the PCE compiling the HMI→PLC 502 rule into a switch ACL the NEN programs. State the one property of the lab topology (`il-gw` is the sole path to VMnet3) that makes a single enforcement point sufficient.
 
 **Track 2 — Native equivalent.** Add a default-deny **forward** chain on `il-gw`, permitting only HMI→PLC 502 in transit:
 

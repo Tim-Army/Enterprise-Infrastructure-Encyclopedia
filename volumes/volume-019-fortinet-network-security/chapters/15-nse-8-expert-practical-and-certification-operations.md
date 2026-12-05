@@ -22,7 +22,7 @@ change: candidates pass an **NSE 8 Core practical exam module** and one
 completed **within one year** of the core; the credential is valid
 **two years** and now earns recertification points (verified against
 Fortinet Training Institute on 22 July 2026). The legacy FCX practical
-(NSE8_870) delivered its final sitting on 15 March 2026; new candidates
+(NSE8_870) delivered its final session on 15 March 2026; new candidates
 take the restructured two-module path. Each track's NSE 7 chain is the
 on-ramp.
 
@@ -52,10 +52,10 @@ held credential converted — read it rather than assuming.
 - NSE 8 lab topologies want the Security Fabric wired end to end —
   FortiGate VMs plus the track's products; FortiGate/FortiManager/
   FortiAnalyzer VMs cover most of it on the Chapters 03–09 / Volume XXVI lab host
-- Time-boxed full mocks are the only honest readiness gauge; two clean
-  mocks before booking the core, and plan the specialization within the
+- Time-boxed full mock exams are the only honest readiness gauge; two clean
+  mock exams before booking the core, and plan the specialization within the
   one-year window
-- Budget: NSE 8 is premium and reschedule-hostile; the mock gate
+- Budget: NSE 8 is premium and reschedule-hostile; the mock-exam gate
   protects real money
 
 ## Implementation and Automation
@@ -73,13 +73,13 @@ diagnose vpn tunnel list | grep -i down            # IPsec
 
 ## Validation and Troubleshooting
 
-- Practice failure archaeology: start mocks from a fabric a partner or
+- Practice failure archaeology: start mock exams from a fabric a partner or
   script has sabotaged (five seeded faults) — finding them is the skill
   written exams cannot test
 - Keep an error journal by category (policy direction, routing
   asymmetry, fabric-connector auth, HA sync); readiness is a shrinking
   journal
-- Grade mocks by service outcomes against a rubric, mirroring NSE 8's
+- Grade mock exams by service outcomes against a rubric, mirroring NSE 8's
   outcome grading
 - Recovery drill: from any broken state, reach a known-good baseline
   (FortiManager revision, config backup) without erasing the evidence
@@ -181,7 +181,7 @@ maintained.
 
 ## Lab Verification
 
-Verification means the mock ran under exam conditions, all seeded
+Verification means the mock exam ran under exam conditions, all seeded
 faults were found or accounted for, outcomes were scored honestly, the
 error journal gained entries, and the NSE 8 core/specialization plan
 respects the one-year rule.
@@ -193,6 +193,6 @@ respects the one-year rule.
 
 - [ ] NSE 8 two-module structure and validity recorded from source
 - [ ] Fabric verification battery built into practice loops
-- [ ] One full mock completed and graded by outcomes
+- [ ] One full mock exam completed and graded by outcomes
 - [ ] Portfolio/recertification strategy mapped across the four tracks
-- [ ] Booking gate (two clean mocks) and the one-year rule respected
+- [ ] Booking gate (two clean mock exams) and the one-year rule respected

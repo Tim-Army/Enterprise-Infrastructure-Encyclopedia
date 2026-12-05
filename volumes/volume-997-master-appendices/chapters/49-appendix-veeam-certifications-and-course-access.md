@@ -10,7 +10,7 @@ Third-party exam-dump sites were excluded as sources.
 
 **How access works.** Veeam's training is delivered through a **Veeam University Pro** subscription,
 sold through the **Veeam channel and Authorized Education Centers** (not directly from Veeam).
-**Attending the required trainings is a hard prerequisite** to sit the exam. Exams are delivered
+**Attending the required trainings is a hard prerequisite** to take the exam. Exams are delivered
 **proctored through Pearson VUE (Pearson Professional Assessments)**, and passing earns a **Credly**
 digital badge. Hands-on practice uses the **free Veeam Backup & Replication Community Edition**, which
 runs real jobs and the Veeam PowerShell module without a license. Certifications carry a validity period

@@ -17,7 +17,7 @@ and the Cloud Security Alliance (CSA)** and maps to the CSA's guidance and the
 **shared-responsibility model**. It requires **five years** of experience (with
 substitutions: a CISSP counts for the full requirement, a CCSK for one domain).
 
-The exam is **125 items in 3 hours**, pass mark **700/1000**. The current outline
+The exam is **125 items in 3 hours**, passing score **700/1000**. The current outline
 weights the domains:
 
 | # | Domain | Weight |

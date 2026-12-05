@@ -59,7 +59,7 @@ sudo dmesg | grep -c 'WOULD-DENY'
 **Track 1 & 2 — Walkthrough.** A firewall segments what **transits** it. It does not help with:
 
 - **Intra-zone / same-subnet east-west** — two hosts in the same zone on the same switch never reach the SRX. Put sensitive peers in different zones, or add host controls / access-layer enforcement.
-- **Encrypted or tunnelled payloads** the policy cannot inspect beyond L4 without decryption.
+- **Encrypted or tunneled payloads** the policy cannot inspect beyond L4 without decryption.
 - **Endpoints the firewall never routes for** — anything on a bypassed path.
 
 ```bash

@@ -5,7 +5,7 @@
 - Write alert rules with the rule builder / query language.
 - Configure transports to deliver notifications.
 - Customize alert templates.
-- Use acknowledgements and maintenance windows.
+- Use acknowledgments and maintenance windows.
 - Complete a walkthrough for each alerting building block.
 
 ## Theory and Architecture
@@ -132,7 +132,7 @@ storm** — schedule maintenance.
 ## Summary and Completion Checklist
 
 Alerting is rules (conditions with severity/delay) firing through transports rendered by
-templates, with acknowledgements and maintenance windows to control noise. This chapter
+templates, with acknowledgments and maintenance windows to control noise. This chapter
 built a rule, a transport, a template, and a maintenance window.
 
 - [ ] I can write a scoped, delayed alert rule.

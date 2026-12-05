@@ -19,7 +19,7 @@ See the [master glossary](../../GLOSSARY.md) for cross-volume terms.
 - **Veeam ONE** — the Veeam Data Platform's monitoring, reporting, and analytics component.
 - **Veeam Recovery Orchestrator (VRO)** — Veeam's orchestrated disaster-recovery product for recovery plans, automated testing, and documentation.
 - **Veeam Threat Center** — a dashboard scoring backup health, immutability coverage, and detected threats.
-- **Veeam University Pro** — the subscription that delivers the trainings required to sit VMCE+ and VMCSE.
+- **Veeam University Pro** — the subscription that delivers the trainings required to take VMCE+ and VMCSE.
 - **VMCA** — Veeam Certified Architect, retired 30 November 2025.
 - **VMCE** — Veeam Certified Engineer, the legacy flagship whose exam retires 31 March 2026.
 - **VMCE+** — Veeam Certified Engineer Plus, the current v13-aligned flagship certification.

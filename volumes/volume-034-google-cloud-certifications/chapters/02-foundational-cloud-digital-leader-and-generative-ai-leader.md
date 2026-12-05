@@ -38,7 +38,7 @@ description of its value.
 Its function is a shared vocabulary. When a product manager, a finance
 analyst, and an engineer all mean the same thing by "project," "billing
 account," and "committed use discount," planning conversations get
-shorter. That is a legitimate reason to sit it even where the technical
+shorter. That is a legitimate reason to take it even where the technical
 content is already familiar.
 
 ### Generative AI Leader: a foundational credential for a new conversation
@@ -219,7 +219,7 @@ gcloud services list --available --format='value(name)' | wc -l
 ```
 
 **Expected result:** a count in the hundreds — the breadth of the service
-catalogue a digital-transformation conversation draws on. The leader
+catalog a digital-transformation conversation draws on. The leader
 credential is about knowing this surface exists, not operating it.
 
 **Rollback:** None — read-only; this lab only inspects state and makes no changes, so there is nothing to revert.

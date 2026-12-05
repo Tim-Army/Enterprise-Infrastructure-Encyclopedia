@@ -222,7 +222,7 @@ manual mistake: an entry with a mistyped serial.
 ### Templates before the first switch
 
 Decide template changes (VLAN IDs, a different reserved network, no optional
-VLANs) before the first switch is ever authorized, because afterwards they
+VLANs) before the first switch is ever authorized, because afterward they
 cannot be created (p. 34). This volume keeps the defaults; Chapter 01's
 addresses (`10.255.11.1/24` and so on) assume them. If you rebuild the lab on a
 new controller and want different values, change them in Lab 2.2, before any
@@ -1022,7 +1022,7 @@ binding.
 password is unchanged, and `get system global` shows the backup setting; the
 custom command changed `admintimeout` to 15 when executed once and when bound;
 synchronization was forced and the switch returned to an in-sync state without
-FLAG `E`; afterwards the custom commands are gone and `admintimeout` is back at
+FLAG `E`; afterward the custom commands are gone and `admintimeout` is back at
 `<ORIG_TIMEOUT>`. Track 2: the profile exists and is bound to the stand-in entry
 (if it exists).
 

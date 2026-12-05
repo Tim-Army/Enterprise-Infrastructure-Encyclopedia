@@ -38,7 +38,7 @@ The certification is worth holding and the tooling is genuinely useful, and both
 - **Accountability does not transfer.** The engineer who merges is responsible for the change, whatever produced it.
 - **Untrusted content is untrusted, even when an agent reads it.** An agent that ingests an issue comment, a web page, or a dependency's README is processing text that someone else wrote — and that text may contain instructions aimed at the agent. Tool permissions and human approval on consequential actions are what contain that risk.
 
-And a piece of program trivia with a sharp edge: GitLab's exam Code of Conduct **prohibits using artificial intelligence or automated tools during exams**. You may be certified in operating AI agents; you may not use one to sit the exam.
+And a piece of program trivia with a sharp edge: GitLab's exam Code of Conduct **prohibits using artificial intelligence or automated tools during exams**. You may be certified in operating AI agents; you may not use one to take the exam.
 
 ## Hands-On Lab
 

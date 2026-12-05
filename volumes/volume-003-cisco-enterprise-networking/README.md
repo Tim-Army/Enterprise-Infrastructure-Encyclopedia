@@ -170,7 +170,7 @@ the exam topics contain no reference to wireless, WLC, roaming, or access
 points. [Chapter 05](chapters/05-catalyst-wireless-architecture-and-operations.md)
 remains required for **CCNA**, whose Network Access domain still covers
 Cisco wireless architectures, AP modes, WLAN components, and the WLC GUI.
-It is simply not ENCOR material any more — that content moved to the new
+It is simply not ENCOR material anymore — that content moved to the new
 professional wireless track, covered in **The CCNP Wireless track**
 below.
 

@@ -43,7 +43,7 @@ the reliable source for a scripted currency check.
 ## Design Considerations
 
 Build a **renewal discipline**: track every held credential's expiry, and
-diarize the renewal window (six months before). For teams, centralize this —
+calendar the renewal window (six months before). For teams, centralize this —
 a lapsed credential is wasted investment. Treat the **free renewal
 assessment** as lightweight but real; it reflects the current blueprint, so a
 credential that renews also stays current on content.

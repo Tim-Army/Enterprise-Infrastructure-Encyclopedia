@@ -97,7 +97,7 @@ From the **Certification Exam FAQs**:
   US$300 exam fee. If a certification lapses, the Credly badge expires with it.
 - **Registration & delivery.** Register on the **Pearson VUE** platform (a
   **Zscaler Cyber Academy** account and a Zscaler Client Candidate ID are the
-  prerequisite). Sit the exam **in-person at a Pearson VUE test center** or
+  prerequisite). Take the exam **in-person at a Pearson VUE test center** or
   **online-proctored with OnVUE**. OnVUE is **not offered in China** (in-person
   only there), and exams are **not offered at all** in Cuba, Iran, North Korea,
   Russia, Syria, Ukraine, or in Quebec, Canada.

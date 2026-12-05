@@ -266,7 +266,7 @@ at registration.
 For a reader who has completed the SAA-C03 path above, or who has
 equivalent AWS breadth. Someone coming to this exam without that
 breadth should work Chapters 01–07 first — the security exam assumes the
-architecture, not the other way round.
+architecture, not the other way around.
 
 | Week | Focus | Chapters | Domain |
 | --- | --- | --- | --- |

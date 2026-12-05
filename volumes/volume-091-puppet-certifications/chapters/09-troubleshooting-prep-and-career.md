@@ -18,7 +18,7 @@ application. Common code problems are dependency cycles, missing relationships, 
 the **server** (Puppet Server logs, catalog compilation errors), **certificates** (unsigned/expired), and
 **PuppetDB** connectivity; **`facter`** confirms the data a catalog is built from. For **certification**,
 prepare across all eight domains with Puppet's official training and the free open-source Puppet for
-hands-on practice, then sit the **$200 Questionmark** exam. A Puppet career ladders from configuration
+hands-on practice, then take the **$200 Questionmark** exam. A Puppet career ladders from configuration
 management into DevOps, platform engineering, and SRE roles. This chapter closes with troubleshooting,
 prep, and career walkthroughs.
 
@@ -122,7 +122,7 @@ prep = [
   "Practice on free open-source Puppet 8 (same language as PE)",
   "Study all 8 domains (concepts/language/modules/Hiera/classification/environments/admin/orchestration)",
   "Follow the Puppet Language Style Guide; lint + rspec-puppet",
-  "Register + sit PPT-PCP-24 ($200, Questionmark, 60 Q / 90 min)",
+  "Register + take PPT-PCP-24 ($200, Questionmark, 60 Q / 90 min)",
 ]
 for p in prep: print("-", p)
 career = "Config management -> DevOps engineer -> platform engineer / SRE"

@@ -67,7 +67,7 @@ db.orders.insertMany([
   { cust: "amy", total: 120, status: "shipped" },
   { cust: "ben", total: 45,  status: "shipped" },
   { cust: "amy", total: 300, status: "shipped" },
-  { cust: "amy", total: 60,  status: "cancelled" }
+  { cust: "amy", total: 60,  status: "canceled" }
 ])
 db.orders.aggregate([
   { $match: { status: "shipped" } },
@@ -82,7 +82,7 @@ db.orders.aggregate([
 
 **Expected result:** shipped-order revenue and count per customer, sorted — a match→group→sort pipeline.
 
-**Negative test:** put `$match` after `$group`; the group processes cancelled orders too — filter
+**Negative test:** put `$match` after `$group`; the group processes canceled orders too — filter
 **first**.
 
 **Rollback:** none yet.

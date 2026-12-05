@@ -425,7 +425,7 @@ self-hosted route). A test endpoint. No production access network.
    service) and connect a new endpoint. Observe how the port behaves under
    your fallback configuration — confirming whether your design fails open
    or closed, and demonstrating why that decision must be made
-   deliberately rather than discovered. Restore reachability afterwards.
+   deliberately rather than discovered. Restore reachability afterward.
 
 **Expected results**
 

@@ -68,7 +68,7 @@ plan = [
   "2. Weight study by exam weight: Orchestration 25%, Images 20%, then Install/Net/Sec/Storage",
   "3. Mirantis training / bootcamp to fill gaps; read the docs",
   "4. Rehearse the DOMC (Yes/No, no going back) style",
-  "5. Register via Mirantis; sit the exam ($199; 13 MC + 42 DOMC / 90 min)",
+  "5. Register via Mirantis; take the exam ($199; 13 MC + 42 DOMC / 90 min)",
 ]
 for step in plan: print(step)
 PY

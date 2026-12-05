@@ -67,7 +67,7 @@ Get-NetIPAddress -InterfaceAlias "*VMnet3*" -AddressFamily IPv4 -ErrorAction Sil
 
 **Expected result.** No output. The host cannot reach `10.10.30.0/24` directly — the property that makes `zn-gw` the single, complete enforcement point for the PLC.
 
-**Negative test.** Ticking the host adapter here gives the host a path that bypasses `zn-gw`; every enforcement result in Chapter 08 would then be measured on the wrong path. Leave it unchecked.
+**Negative test.** Selecting the host adapter here gives the host a path that bypasses `zn-gw`; every enforcement result in Chapter 08 would then be measured on the wrong path. Leave it unchecked.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -163,7 +163,7 @@ unconfigured window.
   order in the deployment template (Terraform module, OVF customization
   spec) so that `ethernet1/1` is always the untrust-facing interface across
   every instance built from that template — inconsistent ordering across
-  instances is a common source of "the new firewall's zones are backwards"
+  instances is a common source of "the new firewall's zones are backward"
   incidents.
 
 ## Implementation and Automation

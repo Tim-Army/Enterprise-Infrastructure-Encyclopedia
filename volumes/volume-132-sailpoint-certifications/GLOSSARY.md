@@ -17,7 +17,7 @@
 | **Orphan account** | An account whose owner is invalid or terminated — an audit finding and a live attack path. |
 | **Privilege creep** | Access accumulating over a career because mover events grant new access without revoking the old. |
 | **Professional Certification** | SailPoint's proctored, paid, role-based credential ($300–$400, two attempts, 364 days to schedule), renewed every two years. |
-| **Recertification Program** | Launched February 2026; extends a SailPoint certification two years through training, projects, and events rather than a re-sit. |
+| **Recertification Program** | Launched February 2026; extends a SailPoint certification two years through training, projects, and events rather than a retake. |
 | **Role** | A bundle of access profiles aligned to a job, so approvers review a job rather than raw entitlements. |
 | **Role explosion** | The failure state where exceptions have multiplied roles past the point of reviewability (more roles than identities, many single-member). |
 | **Rule** | Code (Java/BeanShell) used where a transform cannot express the logic; carries development, deployment, and maintenance cost. |

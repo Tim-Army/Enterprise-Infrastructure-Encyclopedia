@@ -142,7 +142,7 @@ and certification program materials before planning a study timeline.
   formal certification, but the certification blueprint's balance of
   general security/networking/cloud knowledge and Gigamon-specific skill
   is a reasonable framework for structuring internal onboarding even for
-  engineers who will not sit the exam.
+  engineers who will not take the exam.
 - **Plan the capstone (and any major fabric change) with a rollback path
   defined before starting**, consistent with the change-management
   discipline in [Volume I](../../volume-001-enterprise-engineering-foundations/README.md) — a capstone-scale exercise touching
@@ -287,7 +287,7 @@ enforced check.
 3. What does the Gigamon Certified Professional exam blueprint's split
    between general knowledge and product-specific knowledge suggest about
    how a team should structure internal onboarding, even for engineers
-   who will not sit the exam?
+   who will not take the exam?
 4. Why does an integrated capstone change deserve a defined rollback path
    even when every individual component was already validated in its own
    chapter's lab?

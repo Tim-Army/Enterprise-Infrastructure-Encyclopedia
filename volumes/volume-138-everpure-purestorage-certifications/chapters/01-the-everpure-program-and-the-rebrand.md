@@ -162,7 +162,7 @@ print("\nRecord your expiry date at pass time: three years is long enough to for
 EOF
 ```
 
-**Expected result:** The twelve certifications print by level with pricing, and the recertification check shows the Associate maintaining itself for anyone progressing upward. That auto-renewal is worth planning around — someone who intends to earn a Professional certification anyway should sit the Associate first, because it then costs nothing to keep.
+**Expected result:** The twelve certifications print by level with pricing, and the recertification check shows the Associate maintaining itself for anyone progressing upward. That auto-renewal is worth planning around — someone who intends to earn a Professional certification anyway should take the Associate first, because it then costs nothing to keep.
 
 **Negative test:** Assuming CEE credits will renew any certification — they apply to *selected FlashArray exams* only, so a Portworx or Cyber Resilience holder planning on them will find themselves retaking the exam.
 

@@ -21,7 +21,7 @@ approved credential); those who pass without the experience become an
 **Associate of ISC2** with up to six years to earn it.
 
 The exam is **Computer Adaptive Testing (CAT)**: **100–150 items in up to 3
-hours**, pass mark **700/1000**. The outline effective **15 April 2024** weights
+hours**, passing score **700/1000**. The outline effective **15 April 2024** weights
 the domains:
 
 | # | Domain | Weight |

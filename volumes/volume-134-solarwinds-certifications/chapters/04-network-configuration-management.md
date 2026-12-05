@@ -34,7 +34,7 @@ A **compliance policy** is a rule evaluated against a configuration: SSH rather 
 
 ## Change management
 
-Controlled change looks the same everywhere: **review → back up → deploy to a pilot → verify → deploy widely → keep a rollback path**. Configuration management tooling adds the ability to do that across hundreds of devices consistently — and, critically, to **prove afterwards what was changed and by whom**.
+Controlled change looks the same everywhere: **review → back up → deploy to a pilot → verify → deploy widely → keep a rollback path**. Configuration management tooling adds the ability to do that across hundreds of devices consistently — and, critically, to **prove afterward what was changed and by whom**.
 
 ## Hands-On Lab
 

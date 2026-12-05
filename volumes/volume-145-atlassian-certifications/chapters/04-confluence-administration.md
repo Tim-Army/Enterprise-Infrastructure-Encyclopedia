@@ -35,7 +35,7 @@ Confluence permissions operate at two levels, and confusing them is the classic 
 - **Space permissions** — who can view, add, or administer content in a space. The primary control.
 - **Page restrictions** — additional limits on *individual pages*, which can *further restrict* (never broaden) beyond the space permissions.
 
-The inheritance rule that trips people up: **page restrictions can only narrow, not widen.** A page in an open space can be restricted to a few people; a page in a restricted space *cannot* be opened to more people than the space allows. Access is the intersection of space permission and page restriction, and an admin who thinks a page restriction can grant access has the model backwards — the lab makes this concrete, because it is a real source of "why can't they see this page?" tickets.
+The inheritance rule that trips people up: **page restrictions can only narrow, not widen.** A page in an open space can be restricted to a few people; a page in a restricted space *cannot* be opened to more people than the space allows. Access is the intersection of space permission and page restriction, and an admin who thinks a page restriction can grant access has the model backward — the lab makes this concrete, because it is a real source of "why can't they see this page?" tickets.
 
 ## Templates and macros: maintainability
 

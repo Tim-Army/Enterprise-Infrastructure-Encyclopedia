@@ -1,7 +1,7 @@
 <svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
   <title>Chapter 1 lab flow: an AWS account baseline hardened with a cost guardrail and a registered Well-Architected workload, tested against malformed budget input</title>
   <desc>
-    Caller identity and Region defaults are confirmed, root is verified to have no access keys, and a monthly cost guardrail budget ($10, 80% threshold) is created and confirmed with a near-zero actual spend. A sample workload registers in the Well-Architected Tool, returning a WorkloadId. As a negative test, a second budget is submitted with an invalid time unit (FORTNIGHTLY instead of a supported value); the Budgets API returns a ValidationException rather than creating a partially configured guardrail, confirming malformed input is rejected outright.
+    Caller identity and Region defaults are confirmed, root is verified to have no access keys, and a monthly cost guardrail budget ($10, 80% threshold) is created and confirmed with a near-zero actual spend. A sample workload registers in the Well-Architected Tool, returning a WorkloadId. As a negative test, a second budget is submitted with an invalid time unit (BIWEEKLY instead of a supported value); the Budgets API returns a ValidationException rather than creating a partially configured guardrail, confirming malformed input is rejected outright.
   </desc>
   <defs>
     <marker id="arrow-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#166534"/></marker>
@@ -22,7 +22,7 @@
   <line x1="320" y1="200" x2="400" y2="200" stroke="#33415c" stroke-width="1.75" marker-end="url(#arrow-mgmt)"/>
   <rect x="700" y="140" width="220" height="120" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
   <text x="810.0" y="177.2" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">Negative Test</text>
-  <text x="810.0" y="195.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">TimeUnit: FORTNIGHTLY</text>
+  <text x="810.0" y="195.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">TimeUnit: BIWEEKLY</text>
   <text x="810.0" y="213.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">(invalid)</text>
   <text x="810.0" y="231.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">→ ValidationException</text>
   <line x1="640" y1="200" x2="700" y2="200" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrow-warn)"/>

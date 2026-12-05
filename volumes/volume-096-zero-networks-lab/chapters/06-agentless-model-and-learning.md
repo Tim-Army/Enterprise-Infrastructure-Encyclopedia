@@ -49,7 +49,7 @@ Zero Networks' method is **monitor, learn, least-privilege, then enforce** — a
 
 **Track 1 — Real Zero Networks.** In the console, add the hosts to the deployment and grant the service account the privilege to manage each host's firewall. Confirm each host shows as reachable and in **Monitoring** (learning) state — the platform is observing but not yet enforcing.
 
-**Track 2 — Native equivalent.** Put each host's native firewall into a monitoring posture: enabled, logging, but permissive — the native analogue of "Monitoring".
+**Track 2 — Native equivalent.** Put each host's native firewall into a monitoring posture: enabled, logging, but permissive — the native analog of "Monitoring".
 
 **Step 1 — zn-app01, zn-db01, zn-gw.**
 

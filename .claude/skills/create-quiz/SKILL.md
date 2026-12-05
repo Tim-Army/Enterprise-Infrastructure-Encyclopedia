@@ -45,7 +45,7 @@ Run ONE agent at a time: launch a `general-purpose` agent for a lesson, wait for
 - Lesson id, name, frames folder, frame count, output file `WORK\lessons\L<NN>.json`.
 - Only read and write inside REPO.
 - Read EVERY frame in numeric time order; read slide text AND any speaker-notes panel; ignore repeats, title and black frames.
-- Questions: exactly 4 options, one correct; plausible, topical distractors; grounded strictly in the frames (no outside knowledge); self-contained wording; mixed difficulty; favour concepts, behaviours, defaults, order of operations, CLI/GUI paths and troubleshooting over trivia.
+- Questions: exactly 4 options, one correct; plausible, topical distractors; grounded strictly in the frames (no outside knowledge); self-contained wording; mixed difficulty; favor concepts, behaviors, defaults, order of operations, CLI/GUI paths and troubleshooting over trivia.
 - Write as many high-quality questions as the frames genuinely support, up to the lesson's cap: the quiz-wide maximum (default **1000**, or whatever the user sets) split across lessons in proportion to their frame counts. Never pad to reach the cap. No duplicates.
 - 3–6 sections, answer key balanced across A–D, 3–6 objectives, `source` = absolute path of the best supporting frame.
 - Output shape:
@@ -54,12 +54,12 @@ Run ONE agent at a time: launch a `general-purpose` agent for a lesson, wait for
 
 ## 4. Verify (one background agent per lesson, after its draft lands)
 
-When a lesson's draft finishes, launch (on its own) a separate `general-purpose` agent to check it adversarially. For every question it reads the `source` frame (and neighbouring frames if needed) and decides:
+When a lesson's draft finishes, launch (on its own) a separate `general-purpose` agent to check it adversarially. For every question it reads the `source` frame (and neighboring frames if needed) and decides:
 - `confirmed`: the marked answer is clearly supported and no distractor is also true.
 - `refuted`: the marked answer is wrong or unsupported, or a distractor is also correct. It gives a fix.
 - `unclear`: the frames don't show enough to tell.
 
-It writes `WORK\verify\L<NN>.json` as `{"verdicts":[{"n":1,"verdict":"...","observed":"...","issue":"...","suggested_fix":"..."}]}` and fixes the lesson file in place: it applies fixes for `refuted` items where the frame supports a correct version, and drops the question otherwise. `unclear` items are dropped or rewritten to what the frame does show. It renumbers the questions and re-balances A–D afterwards. It replies with confirmed / fixed / dropped counts.
+It writes `WORK\verify\L<NN>.json` as `{"verdicts":[{"n":1,"verdict":"...","observed":"...","issue":"...","suggested_fix":"..."}]}` and fixes the lesson file in place: it applies fixes for `refuted` items where the frame supports a correct version, and drops the question otherwise. `unclear` items are dropped or rewritten to what the frame does show. It renumbers the questions and re-balances A–D afterward. It replies with confirmed / fixed / dropped counts.
 
 ## 4b. Balance answer lengths
 

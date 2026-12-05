@@ -168,7 +168,7 @@ Three routes give genuine console time without one:
 
 | Route | Cost | What it gives you |
 | --- | --- | --- |
-| [GigaVUE-FM Test Drive](https://www.gigamon.com/lp/fm-test-drive.html) | Free | A hosted GigaVUE-FM with a step-by-step guide covering flow mapping, TLS/SSL decryption, and Application Intelligence — the closest free analogue to a lab |
+| [GigaVUE-FM Test Drive](https://www.gigamon.com/lp/fm-test-drive.html) | Free | A hosted GigaVUE-FM with a step-by-step guide covering flow mapping, TLS/SSL decryption, and Application Intelligence — the closest free analog to a lab |
 | AWS Test Drive | Free | A launched environment with emailed access, time-boxed to about three hours per session |
 | Trial licensing | Free, own infrastructure | GigaVUE-FM ships a 30-day trial bundle, plus a one-time 60-day 1TB SecureVUE Plus volume-based license from installation |
 | [Live demos](https://www.gigamon.com/lp/free-trial.html) | Free | Expert-led sessions for data-center and hybrid-cloud visibility — watching, not driving |

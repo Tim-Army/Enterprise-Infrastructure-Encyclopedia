@@ -27,7 +27,7 @@ show cts sxp connections brief       # is SXP up?
 **Track 2 — Walkthrough.**
 
 ```bash
-cat /etc/cts/sgt-names               # group catalogue
+cat /etc/cts/sgt-names               # group catalog
 sudo nft list map inet cts sgtmap    # bindings
 sudo nft list chain inet cts forward # matrix + counters
 ```

@@ -60,7 +60,7 @@ PATHS = {
     ("PingFederate Advanced Administrator",   "deepen the flagship"),
   ],
   "cloud-first": [
-    ("Certified Professional - PingOne",        "cloud SSO + MFA (75% pass mark)"),
+    ("Certified Professional - PingOne",        "cloud SSO + MFA (75% passing score)"),
     ("Certified Professional - PingOne DaVinci", "identity orchestration flows"),
     ("Certified Professional - PingOne Identity Governance", "the 'should'"),
   ],

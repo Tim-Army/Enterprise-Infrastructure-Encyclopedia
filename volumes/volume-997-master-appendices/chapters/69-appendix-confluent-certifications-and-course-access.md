@@ -37,11 +37,11 @@ recommendations. Training is **recommended but not required**.
 ## Fees, delivery, and renewal
 
 - **Fees:** the Fundamentals Accreditations are **free**; the three certifications are paid (confirm current pricing on the certification page).
-- **Delivery:** **90-minute proctored** exams administered remotely worldwide by **Honorlock**. Question types are **multiple-choice, matching, and list order**. Requires a webcam, microphone and speakers, **Google Chrome**, a strong internet connection, and a **government ID**. Install the **Honorlock Chrome Extension** and run a **System Check** in advance — an inadequate connection **may forfeit the attempt**. Reference materials and mobile phones are prohibited. **Results appear immediately** on the testing screen.
+- **Delivery:** **90-minute proctored** exams administered remotely worldwide by **Honorlock**. Question types are **multiple-choice, matching, and list order**. Requires a webcam, microphone and speakers, **Google Chrome**, a strong internet connection, and a **government ID**. Install the **Honorlock Chrome Extension** and run a **System Check** in advance — an inadequate connection **may forfeit the attempt**. Reference materials and cell phones are prohibited. **Results appear immediately** on the testing screen.
 - **Prerequisites:** none formal; training is recommended, not required.
 - **Validity/renewal:** certifications **expire after two years**; recertification is required.
 - **Retake:** wait **7 days** before repurchasing and retaking the same exam.
-- **Cancel/reschedule:** **5 or more calendar days** before the appointment. Inside five days, rescheduling is unavailable, cancelling requires reapplying, and a no-show forfeits the fee.
+- **Cancel/reschedule:** **5 or more calendar days** before the appointment. Inside five days, rescheduling is unavailable, canceling requires reapplying, and a no-show forfeits the fee.
 - **Accommodations:** contact `certification@confluent.io` at least **21 days** before the test date.
 
 ## The certifications

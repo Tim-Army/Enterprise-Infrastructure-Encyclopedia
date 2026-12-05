@@ -55,7 +55,7 @@ that reason.
   vLabs cover ENT/SP/DC topologies credibly, vSRX covers SEC —
   hardware is optional, discipline is not
 - Time-boxed mock labs (full six hours, no notes) are the only honest
-  readiness gauge; two clean mocks before booking is the working rule
+  readiness gauge; two clean mock labs before booking is the working rule
 - Budget: JNCIE exams are premium-priced and reschedule-hostile; the
   mock-lab gate protects real money
 
@@ -81,13 +81,13 @@ five-minute loops of configure→verify, not one long configure.
 
 ## Validation and Troubleshooting
 
-- Practice **failure archaeology**: start every mock from a topology a
+- Practice **failure archaeology**: start every mock lab from a topology a
   script has sabotaged (five seeded faults, unknown to you) — finding
   them is the skill the written exams cannot test
 - Keep a personal error journal by category (policy direction misses,
   zone host-inbound, MTU, RT typos); expert readiness is a shrinking
   journal
-- Grade mocks by service outcomes against a rubric, never by "felt
+- Grade mock labs by service outcomes against a rubric, never by "felt
   good" — mirror the exam's outcome grading
 - Recovery drill: from any broken state, how fast can you reach a
   known-good baseline (`rollback`, archived configs) without erasing
@@ -108,7 +108,7 @@ five-minute loops of configure→verify, not one long configure.
 - JNCIE-ENT (JPR-946), JNCIE-SP (JPR-962), JNCIE-SEC (JPR-935),
   JNCIE-DC (JPR-981) pages on Juniper's certification site — format,
   booking, and current code authority
-- Juniper JNCIE self-study bundles and proctored mock offerings;
+- Juniper JNCIE self-study bundles and proctored mock lab offerings;
   vLabs sandbox catalog
 
 Knowledge checks:
@@ -118,7 +118,7 @@ Knowledge checks:
 2. Your JNCIP-SEC expires in four months and you hold JNCIS-ENT and
    JNCIA-DevOps. Name every credential one JNCIP-any pass renews and
    why.
-3. Design a five-fault seed list for an ENT mock that exercises three
+3. Design a five-fault seed list for an ENT mock lab that exercises three
    different diagnostic layers.
 
 ## Hands-On Lab
@@ -254,7 +254,7 @@ auto-rolls-back and is the expert's safety net under time.
 
 ## Lab Verification
 
-Verification means the mock ran the full six hours under exam
+Verification means the mock lab ran the full six hours under exam
 conditions, all seeded faults were found or accounted for, the
 outcome rubric was scored honestly, and the error journal gained its
 entries — the readiness verdict follows the evidence, not the mood.
@@ -266,6 +266,6 @@ entries — the readiness verdict follows the evidence, not the mood.
 
 - [ ] All four JNCIE codes and formats recorded from primary source
 - [ ] Verification-battery habit built into practice loops
-- [ ] One honest six-hour mock completed and graded
+- [ ] One honest six-hour mock lab completed and graded
 - [ ] Re-certification strategy mapped for the personal portfolio
-- [ ] Booking gate defined (two clean mocks) and respected
+- [ ] Booking gate defined (two clean mock labs) and respected

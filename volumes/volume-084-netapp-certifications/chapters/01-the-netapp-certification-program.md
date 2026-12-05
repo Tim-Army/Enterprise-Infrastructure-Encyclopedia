@@ -126,7 +126,7 @@ PY
 
 **Expected result:** the tiers in order with the NCDA as the anchor before Specialist and Expert.
 
-**Negative test:** plan to sit **Implementation Engineer — Data Protection (NS0-528)** with no NCDA;
+**Negative test:** plan to take **Implementation Engineer — Data Protection (NS0-528)** with no NCDA;
 the Specialist credential assumes ONTAP administration — earn the NCDA first.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

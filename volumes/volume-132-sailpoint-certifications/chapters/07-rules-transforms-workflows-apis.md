@@ -102,7 +102,7 @@ def choose(requirement, needs_external_lookup, needs_complex_branching, expressi
 
 cases = [
   ("Lowercase the email domain",              False, False, True),
-  ("Department code -> cost centre (static map)", False, False, True),
+  ("Department code -> cost center (static map)", False, False, True),
   ("Look up manager in an external HR API",   True,  False, False),
   ("15-way branch on 6 attributes",           False, True,  False),
 ]
@@ -114,7 +114,7 @@ EOF
 
 **Expected result:** The first two resolve to transforms (even the lookup table — that is a declarative `lookup` transform), while only the external API call and the genuinely complex branching justify rules. This decision is an exam favorite because it is a real architectural judgment: teams that reach for rules by habit accumulate a codebase inside their IGA platform that nobody wants to own three years later.
 
-**Negative test:** Writing a rule for a static department-to-cost-centre map — you have converted a two-line configuration change into a code deployment with a review cycle.
+**Negative test:** Writing a rule for a static department-to-cost-center map — you have converted a two-line configuration change into a code deployment with a review cycle.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

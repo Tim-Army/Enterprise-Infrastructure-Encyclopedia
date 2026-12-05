@@ -308,7 +308,7 @@ Get-WindowsFeature Web-Server | Select-Object Name,InstallState
 
 **Expected result:** the installed features listed and IIS installed via `Install-WindowsFeature` —
 Windows Server capability is delivered as **roles and features** installed declaratively with
-`Install-WindowsFeature` (scriptable/idempotent), the Windows analogue of installing packages on
+`Install-WindowsFeature` (scriptable/idempotent), the Windows analog of installing packages on
 Linux.
 
 **Negative test:** install roles by clicking through Server Manager on many servers; it does not scale

@@ -12,7 +12,7 @@
 
 Most CompTIA certifications are valid for **three years** from the date earned
 and are kept current through the **CompTIA Continuing Education (CE) program**.
-The CE program lets certified professionals renew **without re-sitting the
+The CE program lets certified professionals renew **without retaking the
 exam** by earning **Continuing Education Units (CEUs)** over the three-year
 cycle and paying the annual CE fee. As described on comptia.org (verify current
 specifics there):

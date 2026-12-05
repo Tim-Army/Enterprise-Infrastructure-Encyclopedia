@@ -10,7 +10,7 @@ See the [master glossary](../../GLOSSARY.md) for cross-volume terms.
 - **Break-glass** — a pre-arranged recovery path when a policy locks you out: the out-of-band adapter, a revert to monitoring, a rule flush, or a snapshot restore.
 - **EDR-leveraged** — sourcing telemetry from an endpoint detection and response agent (CrowdStrike, SentinelOne, Microsoft Defender for Endpoint) already deployed, so no new agent is required.
 - **Identity-aware policy** — policy that permits a flow based on the process and account behind it, not only the source address and port.
-- **nftables skuid owner match** — an `nftables` rule that matches the UID owning the local socket, used here to permit only the sanctioned service identity to egress to the database — the native analogue of binding a permission to a process identity.
+- **nftables skuid owner match** — an `nftables` rule that matches the UID owning the local socket, used here to permit only the sanctioned service identity to egress to the database — the native analog of binding a permission to a process identity.
 - **PLC (Programmable Logic Controller)** — an industrial controller that runs no agent and emits no telemetry; protected from its managed neighbor rather than baselined directly.
 - **Process attribution** — identifying the process (and user) behind a network connection, via `ss -tnp` on Linux; the signal that distinguishes the app from a webshell on the same host.
 - **Service account** — a non-human identity an application uses to reach a resource (here `svc_app` for the database). Its theft and reuse is a common lateral-movement technique.

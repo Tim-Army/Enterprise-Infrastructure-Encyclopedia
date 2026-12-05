@@ -443,7 +443,7 @@ sudo landscape-config --computer-title "web01" --account-name standalone \
 
 **Expected result:** the machine registers to Landscape for centralized patching, script
 execution, and monitoring across a fleet — Landscape is Canonical's management plane (the
-Ubuntu analogue of Satellite/Landscape-vs-RHEL-Satellite), turning per-host administration into
+Ubuntu analog of Satellite/Landscape-vs-RHEL-Satellite), turning per-host administration into
 fleet-wide operations.
 
 **Negative test:** patch and audit 500 servers by SSHing to each; it does not scale and drifts —

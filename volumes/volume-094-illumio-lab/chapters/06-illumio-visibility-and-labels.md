@@ -169,7 +169,7 @@ Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction, LogBl
 | Workload "Online" | nftables loaded / firewall profile enabled |
 | Visibility Only | segmentation chain ends in `accept` + `log`; WFP default Allow + logging |
 | Full Enforcement (Chapter 07) | segmentation chain ends in `drop`; WFP default Block |
-| Label / labelled group | nftables named `set`; Windows firewall rule `-RemoteAddress` groups |
+| Label / labeled group | nftables named `set`; Windows firewall rule `-RemoteAddress` groups |
 | Rule in a ruleset | nftables rule / `New-NetFirewallRule` |
 | Provision draft policy | `nft -f` reload / apply the firewall rule |
 
@@ -196,7 +196,7 @@ Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction, LogBl
 | il-win01 | HMI | OT-Supervisory | Production | DC |
 | il-gw | Router | Infrastructure | Production | DC |
 
-**Step 2.** Create an **Unmanaged Workload** (or an **IP List**) named `il-ot01-plc` for the PLC at `10.10.30.50`, labelled Role **PLC**, Application **OT-Supervisory**. Illumio cannot place a VEN there, but it can still be a first-class object in policy.
+**Step 2.** Create an **Unmanaged Workload** (or an **IP List**) named `il-ot01-plc` for the PLC at `10.10.30.50`, labeled Role **PLC**, Application **OT-Supervisory**. Illumio cannot place a VEN there, but it can still be a first-class object in policy.
 
 **Track 2 — Native equivalent.**
 
@@ -269,5 +269,5 @@ You now know exactly where the boundary must sit.
 
 - [ ] Lab 6.1 complete, including its negative test.
 - [ ] Lab 6.2 complete: four workloads in Visibility Only (or the native logging-only layer).
-- [ ] Lab 6.3 complete: every workload labelled; the PLC an unmanaged object.
+- [ ] Lab 6.3 complete: every workload labeled; the PLC an unmanaged object.
 - [ ] Lab 6.4 complete: a flow map that distinguishes legitimate from unwanted flows.

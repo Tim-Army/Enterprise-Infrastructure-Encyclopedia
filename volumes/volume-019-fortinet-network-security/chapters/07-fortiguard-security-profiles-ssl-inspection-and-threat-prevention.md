@@ -598,7 +598,7 @@ appcat="Web.Client" app="HTTP.BROWSER" agent="Wget" httpmethod="GET" url="/"
 msg="Web.Client: HTTP.BROWSER" apprisk="medium"
 ```
 
-- **Signature, not port.** HTTP on `dstport 8080` is still labelled `HTTP.BROWSER` — a port-based
+- **Signature, not port.** HTTP on `dstport 8080` is still labeled `HTTP.BROWSER` — a port-based
   control would never flag 8080 as web. App control even parsed the request internals (`GET /`, the
   `Wget` agent), which is the whole point of the negative test below.
 - **Fully offline.** Every FortiGuard fetch fails on this box (Lab 7.3: `diagnose autoupdate versions`

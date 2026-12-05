@@ -76,7 +76,7 @@ matter:
   version (MLA-C02) opens 1 September 2026**.
 - A beta of the updated exam (**ME1-C02**) is offered in English only.
 
-If you are preparing now and can sit the exam before the changeover, MLA-C01
+If you are preparing now and can take the exam before the changeover, MLA-C01
 is the target. If your study plan runs past the changeover, prepare against
 MLA-C02's guide once it publishes rather than finishing against a blueprint
 that is being replaced. This is the same judgment call the encyclopedia
@@ -120,14 +120,14 @@ five is a large investment that rarely reflects a real role.
 ## Design Considerations
 
 - **Pick by the job you do, not by sequence.** These are peers, not steps.
-  An engineer running production workloads should sit CloudOps Engineer
+  An engineer running production workloads should take CloudOps Engineer
   before Developer regardless of which is more famous, and vice versa for
   an application team.
 - **Check the code, not the name, for CloudOps Engineer.** Because
   SysOps Administrator and CloudOps Engineer name the same credential,
   resource currency is judged by `SOA-C03`, not by which title the cover
   uses.
-- **Decide the ML Engineer version by your test date.** Sitting before the
+- **Decide the ML Engineer version by your test date.** Testing before the
   changeover means MLA-C01; a plan extending past 1 September 2026 should
   target MLA-C02's published guide rather than finishing against a
   superseded blueprint.
@@ -226,7 +226,7 @@ aws athena start-query-execution \
   Developer drills deliberately break things.
 - Scope drill IAM roles to least privilege as
   [Chapter 2](02-multi-account-identity-governance-and-landing-zones.md)
-  teaches. Practising with an over-permissive role builds exactly the habit
+  teaches. Practicing with an over-permissive role builds exactly the habit
   the Security material warns against, and the exams test the correct one.
 - Deliberately introduced faults must be reverted before the sandbox is
   left unattended; a broken permission left in place becomes a confusing
@@ -935,7 +935,7 @@ aws glue get-crawler --name dea-crawler --query 'Crawler.State' --output text
 **Expected result:** a catalog database and a `READY` crawler — schema
 inferred and registered so query engines can find the data.
 
-**Negative test:** run Athena against uncatalogued S3 data; queries fail
+**Negative test:** run Athena against uncataloged S3 data; queries fail
 without a table definition, showing the catalog is the schema source.
 
 **Rollback:** delete the crawler and database.
@@ -1002,7 +1002,7 @@ queue, not silently.
 
 ### Lab 11.36 — Analyze data by using AWS services
 
-**Objective:** Run an Athena query over catalogued S3 data.
+**Objective:** Run an Athena query over cataloged S3 data.
 
 ```bash
 QE=$(aws athena start-query-execution \
@@ -1016,7 +1016,7 @@ sleep 4; aws athena get-query-execution --query-execution-id "$QE" \
 **Expected result:** `SUCCEEDED` with a row count in the results — SQL over
 the lake without moving data. **Cost:** Athena bills per TB scanned.
 
-**Negative test:** query a column not in the catalogued schema; the state is
+**Negative test:** query a column not in the cataloged schema; the state is
 `FAILED` with a column-not-found error.
 
 **Rollback:** delete the Athena result objects under `athena/`.

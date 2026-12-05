@@ -15,7 +15,7 @@
 - Map Solutions Architect – Professional and DevOps Engineer – Professional
   onto this volume's multi-account, networking, reliability, and operations
   chapters.
-- Decide whether to sit an associate exam first, given that AWS imposes no
+- Decide whether to take an associate exam first, given that AWS imposes no
   prerequisite but assumes roughly two years of hands-on experience.
 - Build a pacing plan for a 180-minute, 75-question scenario exam, since
   time pressure at this tier comes from reading speed as much as recall.
@@ -73,7 +73,7 @@ Four things change, and preparing for the wrong one is the common failure:
 
 ### Associate first?
 
-AWS imposes **no prerequisite** — you may sit SAP-C02 without holding
+AWS imposes **no prerequisite** — you may take SAP-C02 without holding
 SAA-C03. AWS does state an expectation of roughly **two or more years of
 hands-on AWS experience** for this tier, and that expectation, not a rule,
 is what should drive the decision:
@@ -235,7 +235,7 @@ reproductions of any AWS exam item)*
    why "the questions are harder" is an inadequate summary.
 3. Compute the per-question time budget for a professional exam and
    describe the flag-and-move rule you would rehearse.
-4. AWS requires no prerequisite for SAP-C02. Give one case for sitting it
+4. AWS requires no prerequisite for SAP-C02. Give one case for taking it
    directly and one for taking an associate exam first.
 5. Why is being strong on this volume a poor predictor of AIP-C01
    readiness?
@@ -980,7 +980,7 @@ aws ec2 get-ebs-encryption-by-default --query 'EbsEncryptionByDefault' --output 
 **Expected result:** `True` — data-at-rest protection enforced by default,
 the pattern an SCP would replicate across every account.
 
-**Negative test:** relying on developers to tick "encrypt" per volume leaves
+**Negative test:** relying on developers to select "encrypt" per volume leaves
 gaps; the default closes them automatically.
 
 **Rollback:** leave enabled (secure default).

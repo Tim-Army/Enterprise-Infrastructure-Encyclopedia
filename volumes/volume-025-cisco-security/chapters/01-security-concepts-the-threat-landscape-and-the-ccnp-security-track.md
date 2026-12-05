@@ -188,7 +188,7 @@ state.
 - **Can you read a certificate chain without notes?** Issuer, subject,
   validity, and whether the chain is complete. This is a prerequisite for
   Chapters 03, 04, and 07, not an optional extra.
-- **Do you know which SCOR edition you are sitting?** If the answer is not
+- **Do you know which SCOR edition you are taking?** If the answer is not
   immediate and specific, resolve it before building a study schedule —
   the v1.1/v2.0 domains differ enough to waste weeks.
 

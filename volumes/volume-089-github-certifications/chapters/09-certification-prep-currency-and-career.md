@@ -71,7 +71,7 @@ plan = [
   "2. Learning path + docs for the skills measured on that exam",
   "3. Hands-on practice (this volume's git/gh/Actions labs)",
   "4. Register via PSI (test center or online-proctored)",
-  "5. Sit the exam ($99; Foundations 50% off; 100 minutes)",
+  "5. Take the exam ($99; Foundations 50% off; 100 minutes)",
 ]
 for step in plan: print(step)
 PY

@@ -1029,7 +1029,7 @@ set network-monitoring disable
 end
 ```
 
-If step 7's `show` differed from the recorded lists afterwards, put
+If step 7's `show` differed from the recorded lists afterward, put
 `quarantine` back with `append allowed-vlans "quarantine"` and `append
 untagged-vlans "quarantine"` under `port2`. Confirm that endpoint B reaches
 `10.174.43.1`, that `show firewall policy` lists only P1 and P2 (on C2, P3 is
@@ -1186,7 +1186,7 @@ interface setting run live; the port step runs on the stand-in only with Lab
    The switch lists endpoint B's system name on `port2`. Record whether the controller's device entry for
    `<MAC_B>` now shows that host name: `update-user-device` includes `lldp`,
    but the guide documents LLDP-based detection only for voice devices
-   (p. 164). Stop `lldpd` afterwards (`sudo systemctl disable --now lldpd`).
+   (p. 164). Stop `lldpd` afterward (`sudo systemctl disable --now lldpd`).
 
 **Track 2:** Run steps 1 to 4 on your controller. If Lab 2.2's third outcome
 applies, run step 5 against `S248EPTF18000000`. Check with `show

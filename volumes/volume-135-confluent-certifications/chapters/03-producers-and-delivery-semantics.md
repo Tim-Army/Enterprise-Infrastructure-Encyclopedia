@@ -2,12 +2,12 @@
 
 ## Learning Objectives
 
-- Configure producer acknowledgements and understand what each level risks.
+- Configure producer acknowledgments and understand what each level risks.
 - Distinguish at-most-once, at-least-once, and exactly-once delivery.
 - Use idempotent producers and transactions to achieve exactly-once semantics.
 - Tune batching and compression without breaking ordering.
 
-## Acknowledgements
+## Acknowledgments
 
 The `acks` setting decides when a producer considers a write successful, and it is the central durability knob:
 
@@ -27,7 +27,7 @@ The `acks` setting decides when a producer considers a write successful, and it 
 | **At least once** | Records never lost, may be duplicated | `acks=all` with retries (the common default) |
 | **Exactly once** | Neither lost nor duplicated | Idempotent producer + transactions |
 
-**At-least-once produces duplicates for an unavoidable reason:** if a producer sends a record, the broker writes it, and the acknowledgement is lost in transit, the producer retries — and the broker now has two copies. The producer cannot tell a lost record from a lost acknowledgement.
+**At-least-once produces duplicates for an unavoidable reason:** if a producer sends a record, the broker writes it, and the acknowledgment is lost in transit, the producer retries — and the broker now has two copies. The producer cannot tell a lost record from a lost acknowledgment.
 
 ## Idempotence and transactions
 
@@ -47,7 +47,7 @@ Python models producer semantics. **Cost:** none.
 
 ### Lab 3.1 — Acks and what each level loses
 
-**Objective:** Model failure at each acknowledgement level.
+**Objective:** Model failure at each acknowledgment level.
 
 ```bash
 python3 - <<'EOF'
@@ -109,7 +109,7 @@ print("Idempotence gives each record a sequence number so the broker can drop th
 EOF
 ```
 
-**Expected result:** The plain producer writes `order-2` twice because its acknowledgement was lost; the idempotent producer writes each record exactly once because the broker recognizes the retried sequence number. The explanation underneath is the part worth remembering: duplication is not a bug in at-least-once delivery, it is the **unavoidable consequence** of an unreliable acknowledgement path — and sequence numbers are what resolve it.
+**Expected result:** The plain producer writes `order-2` twice because its acknowledgment was lost; the idempotent producer writes each record exactly once because the broker recognizes the retried sequence number. The explanation underneath is the part worth remembering: duplication is not a bug in at-least-once delivery, it is the **unavoidable consequence** of an unreliable acknowledgment path — and sequence numbers are what resolve it.
 
 **Negative test:** Deduplicating in the consumer instead — workable but expensive, and it pushes correctness into every consumer rather than solving it once at the producer.
 

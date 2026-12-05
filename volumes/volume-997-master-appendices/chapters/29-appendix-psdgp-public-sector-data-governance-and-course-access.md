@@ -10,7 +10,7 @@ Third-party exam-dump sites were excluded as sources.
 **How access works.** Certification is issued by the **Institute for the Certification of
 Computing Professionals (ICCP)**. Training is delivered by **R2C (TheR2C)** and **Buchanan &
 Edwards** as a **three-day virtual, instructor-led course** ($1,495) that ends in a
-**proctored certification exam** on day three. You do **not** need to be an ICCP member to sit
+**proctored certification exam** on day three. You do **not** need to be an ICCP member to take
 the exam. The credential is **valid three years** and renewed through **Continuing
 Professional Development (CPD)**.
 

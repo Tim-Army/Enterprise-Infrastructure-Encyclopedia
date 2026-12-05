@@ -488,7 +488,7 @@ gcloud sql tiers list --format='table(tier, RAM, DiskQuota)' | head -6
 ```
 
 **Expected result:** available Cloud SQL machine tiers — the sizing
-catalogue section 1.1 asks you to select from. Then record, for a stated
+catalog section 1.1 asks you to select from. Then record, for a stated
 RPO/RTO: zonal, regional, or multi-regional, and why the other two fail.
 
 Machine Learning Engineer — serving and monitoring (sections 4 and 6):

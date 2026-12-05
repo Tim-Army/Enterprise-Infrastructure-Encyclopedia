@@ -151,7 +151,7 @@ curl -sSL -A "Mozilla/5.0" "https://www.comptia.org/en-us/certifications/cloud/"
 CLO-002 *certification* retired 25 Sep 2025) and **CV0-004** (Cloud+, the
 technical certification) — a business course versus an engineering certification.
 
-**Negative test:** plan to sit the **Cloud Essentials+ (CLO-002)** exam; it
+**Negative test:** plan to take the **Cloud Essentials+ (CLO-002)** exam; it
 retired 25 September 2025 — the current offering is the Cloud Essentials course.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

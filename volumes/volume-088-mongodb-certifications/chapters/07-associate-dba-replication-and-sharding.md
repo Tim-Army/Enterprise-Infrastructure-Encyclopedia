@@ -85,7 +85,7 @@ number of voting members (or an arbiter).
 
 ### Lab 7.2 — Set write concern for durability
 
-**Objective:** Require majority acknowledgement.
+**Objective:** Require majority acknowledgment.
 
 ```javascript
 // mongosh

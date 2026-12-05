@@ -37,7 +37,7 @@ Palo Alto Networks **retired its product-centric exams during 2025** —
 PCNSA on 31 January and PCNSE on 31 July, along with PCCET, PCDRA, PCCSE,
 PCSAE, and PCSFE. They were replaced by a role-based portfolio of four
 levels across three tracks. A reader holding PCNSA or PCNSE still holds a
-valid credential; there is simply no longer an exam by that name to sit,
+valid credential; there is simply no longer an exam by that name to take,
 and the material below is where that knowledge now maps.
 
 The Network Security track, which this volume covers:

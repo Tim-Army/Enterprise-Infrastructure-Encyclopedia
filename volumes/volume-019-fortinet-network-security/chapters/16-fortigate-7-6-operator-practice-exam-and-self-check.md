@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Map every FortiGate 7.6 Operator exam domain to the Volume XIX chapters
-  that teach it, and identify your own weakest domains before sitting the
+  that teach it, and identify your own weakest domains before taking the
   assessment.
 - Work through an original, answer-keyed practice bank that mirrors the
   operator assessment's style — single- and multi-select — and read the
@@ -2105,7 +2105,7 @@ matches the key exactly — no partial credit, mirroring the assessment.
 
 **Readiness thresholds.** Aim for **≥ 85 % in every domain**, not just an
 85 % average. A domain sitting below 70 % is a fail risk on its own; bring
-it up before sitting the assessment. Two consecutive clean passes of a
+it up before taking the assessment. Two consecutive clean passes of a
 weak set — several days apart — is a better readiness signal than one
 lucky run.
 
@@ -2147,7 +2147,7 @@ lucky run.
   any change, so a bad edit is one restore away.
 - Reach for **read-only diagnostics first** (`get`, `diagnose`,
   `execute log display`) before changing anything, and confirm the
-  effect with `get` afterwards.
+  effect with `get` afterward.
 - Resolve the browser certificate warning by **installing a trusted
   certificate**, not by teaching users to click through warnings.
 - Enable **Log Allowed Traffic** deliberately — *All Sessions* is
@@ -2241,7 +2241,7 @@ certificate (Lab 16.5 and Chapter 04 cover replacing it). Log in, then on
 
 - **System Information** — hostname, serial, firmware, and uptime.
 - **Licenses** — FortiCare and FortiGuard reachability (green when
-  registered and reachable, grey when not).
+  registered and reachable, gray when not).
 - **Administrators** — who is currently logged in and by which method.
 - **Security Fabric** — the device's Fabric role and topology.
 
@@ -2269,7 +2269,7 @@ serve DHCP from it, and verify a lease.
 
 In the GUI: **Network > Interfaces**, edit the chosen port — set an
 **Alias** (`LAN-HQ`), **Role** `LAN`, **Addressing mode** Manual,
-`172.16.10.1/24`, tick **HTTPS** and **PING** under Administrative
+`172.16.10.1/24`, select **HTTPS** and **PING** under Administrative
 Access, then enable **DHCP Server** and set an address range. The
 equivalent CLI:
 
@@ -2392,7 +2392,7 @@ end
 
 **Expected result:** `operator1` logs in from `172.16.10.0/24` and sees a
 read-only GUI — status and logs are visible, but create/edit controls are
-absent or greyed out.
+absent or grayed out.
 
 **Negative test:** as `operator1`, attempt any configuration change — the
 CLI returns a permission error and the GUI blocks it; then log in from a

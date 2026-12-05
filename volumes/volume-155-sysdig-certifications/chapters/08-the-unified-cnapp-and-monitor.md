@@ -50,7 +50,7 @@ print(f"   WITH runtime: prioritize CVEs in {runtime_facts['loaded_packages']} (
 print("      + it's INTERNET-EXPOSED -> those are top priority\n")
 print("POSTURE (CSPM):")
 print("   without runtime: a list of misconfigs across all resources")
-print(f"   WITH runtime: this workload is RUNNING + EXPOSED -> its misconfigs jump the queue\n")
+print(f"   WITH runtime: this workload is RUNNING + EXPOSED -> its misconfigs jump to the front of the queue\n")
 print("ENTITLEMENTS (CIEM):")
 print(f"   without runtime: guess what permissions to keep")
 print(f"   WITH runtime: used = {runtime_facts['used_permissions']} -> remove the rest\n")

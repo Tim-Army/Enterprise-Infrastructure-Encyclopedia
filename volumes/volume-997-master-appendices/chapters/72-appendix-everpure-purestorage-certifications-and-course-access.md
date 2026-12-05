@@ -53,7 +53,7 @@ options:
 
 1. **Retake the updated exam** — always available.
 2. **Automatic renewal of the Associate (DSA)** — earning any **Professional, Specialist, or Expert**
-   certification renews it. Sitting the Associate first therefore costs $200 once and maintains itself
+   certification renews it. Taking the Associate first therefore costs $200 once and maintains itself
    for anyone progressing.
 3. **Continuing Everpure Education (CEE) credits** — available for **select FlashArray exams** only.
    Check the individual exam page rather than assuming it applies.
@@ -63,7 +63,7 @@ Accommodation Request Form**.
 
 ## Notes
 
-- **Sit the Associate first.** It is the cheapest credential, covers the foundations the others assume,
+- **Take the Associate first.** It is the cheapest credential, covers the foundations the others assume,
   and renews itself as you progress — the single most useful planning fact in this program.
 - **Implementation and Support are deliberately separate** Specialist certifications for the same
   products. Deploying a system and diagnosing a misbehaving one are different jobs; hold the one that

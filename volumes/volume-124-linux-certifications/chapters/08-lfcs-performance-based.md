@@ -133,4 +133,4 @@ id lfcsuser
 
 - [ ] All five LFCS domains drilled as timed tasks with verification steps.
 - [ ] The daemon-reload, mount -a, ss-not-ps, and visudo -cf habits installed.
-- [ ] Simulator scheduled (included with registration) before the real sitting.
+- [ ] Simulator scheduled (included with registration) before the real exam.

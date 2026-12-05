@@ -42,7 +42,7 @@ Verified from the program page and its [FAQ](https://support.solarwinds.com/sola
 - **Fee: US$200** — or **60,000 THWACK points** exchanged in the THWACK store for an **SCP Voucher**,
   emailed within **three business days** and applied at PSI checkout. Follow the "How to Register for an
   SCP Exam" payment instructions before registering with PSI.
-- **Eligibility: none.** SolarWinds does not require eligibility to sit an SCP exam; you schedule with PSI
+- **Eligibility: none.** SolarWinds does not require eligibility to take an SCP exam; you schedule with PSI
   after registering on the SolarWinds website.
 - **Recommended experience** (a recommendation, not a requirement): at minimum **one year in a technical
   role** across network, systems, applications, or security and compliance management or engineering;

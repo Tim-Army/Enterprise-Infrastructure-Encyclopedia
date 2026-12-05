@@ -40,7 +40,7 @@ without being a local administrator.
 steps to declarative state. A configuration document names resources
 (`WindowsFeature`, `File`, `Service`, `Registry`) and their desired state;
 the Local Configuration Manager compiles it to a MOF and continuously
-enforces it, correcting drift. DSC is the Windows analogue of the
+enforces it, correcting drift. DSC is the Windows analog of the
 Ansible/Puppet model covered in Volume IX and the foundation for
 configuration-as-code on Windows.
 

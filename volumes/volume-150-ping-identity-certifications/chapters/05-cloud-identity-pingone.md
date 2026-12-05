@@ -7,7 +7,7 @@
 - Understand multi-tenancy and the cloud operating model.
 - Recognize the trade-offs of cloud versus on-premises identity.
 
-*Cert relevance: PingOne and Advanced Identity Cloud are the **cloud** certifications (PingOne 75% pass mark; Advanced Identity Cloud 70%).*
+*Cert relevance: PingOne and Advanced Identity Cloud are the **cloud** certifications (PingOne 75% passing score; Advanced Identity Cloud 70%).*
 
 ## Identity as a service
 

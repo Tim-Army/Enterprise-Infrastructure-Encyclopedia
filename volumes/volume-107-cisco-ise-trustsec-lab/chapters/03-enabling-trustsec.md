@@ -27,7 +27,7 @@ Work Centers > TrustSec > Components > Security Groups > Add
 
 **Negative test.** ISE refuses a duplicate value — two groups cannot share tag 10; the tag is the identity, so it must be unique.
 
-**Track 2 — Walkthrough.** Record the same group catalogue as a file the enforcer reads:
+**Track 2 — Walkthrough.** Record the same group catalog as a file the enforcer reads:
 
 ```bash
 sudo mkdir -p /etc/cts
@@ -69,7 +69,7 @@ show cts environment-data
 # Security Group Name Table: 0-Unknown 10-WEB 20-DB 30-HMI 40-PLC
 ```
 
-**Expected result.** `Current state = COMPLETE` and the Security Group Name Table lists your SGTs — the NAD has learned the group catalogue from ISE.
+**Expected result.** `Current state = COMPLETE` and the Security Group Name Table lists your SGTs — the NAD has learned the group catalog from ISE.
 
 **Negative test.** A mismatched `cts credentials` password leaves the environment data in `state = INCOMPLETE`; the NAD never learns the groups, so no SGACL will download later. The trust is the foundation.
 

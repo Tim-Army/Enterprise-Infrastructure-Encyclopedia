@@ -362,7 +362,7 @@ scope org ; scope fw-host-pack default ; show fault
 ```
 
 **Expected result:** the firmware **FSM** stage where it stalled and any
-host-pack fault — an upgrade halted at `user-ack` awaits acknowledgement; one
+host-pack fault — an upgrade halted at `user-ack` awaits acknowledgment; one
 halted on an incompatible bundle names the version conflict.
 
 **Negative test:** assume the upgrade hung when it is correctly waiting at a

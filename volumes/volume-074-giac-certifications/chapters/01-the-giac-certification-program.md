@@ -16,7 +16,7 @@ Credentials are organized into **eight focus areas**: **Cybersecurity & IT Essen
 Defense**, **Offensive Operations**, **Digital Forensics and Incident Response (DFIR)**, **Cloud
 Security**, **Industrial Control Systems (ICS) Security**, **Cybersecurity Leadership**, and a new
 **Artificial Intelligence** area. Each certification aligns to a SANS course (SEC/FOR/LDR/ICS
-numbers) but the course is **not required** to sit the exam. Exams are **proctored** (Pearson VUE
+numbers) but the course is **not required** to take the exam. Exams are **proctored** (Pearson VUE
 testing centers or remote proctoring) and **open-book** (candidates bring a printed index and
 references), and many include **CyberLive** — **hands-on practical testing** where the candidate
 performs real tasks on live virtual machines with actual tools, not just multiple-choice questions.

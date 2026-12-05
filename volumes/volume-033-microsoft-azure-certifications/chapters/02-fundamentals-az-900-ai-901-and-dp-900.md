@@ -39,7 +39,7 @@ governance (cost management, SLAs, policy, RBAC, monitoring tooling).
 Its real function is a **shared vocabulary**. A team where the project
 manager, the finance analyst, and the engineer all mean the same thing by
 "resource group" and "availability zone" argues less. That is a legitimate
-reason to sit it even where the technical content is already familiar.
+reason to take it even where the technical content is already familiar.
 
 ### AI-901 replaced AI-900
 
@@ -67,7 +67,7 @@ track that Chapter 07 develops through DP-300, DP-420, and DP-750.
 
 ### The concepts all three assume
 
-Whichever you sit, the same platform scaffolding underlies it:
+Whichever you take, the same platform scaffolding underlies it:
 
 - **Subscription** — the billing and quota boundary, and the unit most
   governance attaches to.

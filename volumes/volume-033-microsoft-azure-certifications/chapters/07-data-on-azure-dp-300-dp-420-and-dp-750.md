@@ -37,7 +37,7 @@ SQL Server and Azure SQL — provisioning and configuring, securing,
 monitoring and optimizing performance, automating routine tasks, and
 planning high availability and disaster recovery.
 
-It is the closest data analogue to AZ-104: the operational,
+It is the closest data analog to AZ-104: the operational,
 keep-it-running credential. If your job title contains "DBA" and your
 platform is Azure SQL, this is the certification that maps to it.
 

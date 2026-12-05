@@ -20,5 +20,5 @@
 | **Runtime placement** | The architecture decision of where to run an Atom/Molecule/Atom Cloud, driven by data residency, high availability, and connectivity (e.g. inside a firewall to reach an on-prem database). The Runtime Architect focus. |
 | **Shape** | A building block placed on the process canvas — Connector, Map, Decision, Branch, Route, Data Process, Try/Catch, Stop — wired together to define an integration's logic visually. |
 | **Trading Partner** | A Boomi component representing one external partner and its communication + document standards, used with the Trading Partner step to send/receive EDI (X12, EDIFACT) documents. |
-| **X12** | The dominant North American EDI standard; documents are identified by numeric transaction sets — 850 (Purchase Order), 810 (Invoice), 856 (Advance Ship Notice), 997 (Functional Acknowledgement). Certified as Associate EDI for X12. |
+| **X12** | The dominant North American EDI standard; documents are identified by numeric transaction sets — 850 (Purchase Order), 810 (Invoice), 856 (Advance Ship Notice), 997 (Functional Acknowledgment). Certified as Associate EDI for X12. |
 | **Open-book / open-platform exam** | Boomi's exam format — you may consult documentation and the live Boomi platform during the exam, with no time limit, mixing multiple-choice/multiple-response with a hands-on practical section. |

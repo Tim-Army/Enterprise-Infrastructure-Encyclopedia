@@ -251,7 +251,7 @@ The design choices here are deliberate and each teaches something:
   write. Real segmentation deployments always retain a management
   channel, and the discipline of *knowing* which path is your
   break-glass — rather than discovering it under pressure — is worth
-  practising. Lab 9.2 uses it.
+  practicing. Lab 9.2 uses it.
 - `ct-gw` **is the default gateway for the Data Center segment as
   well.** All east-west traffic between segments and all egress
   traverses it, so you can observe flows at a choke point before you
@@ -275,7 +275,7 @@ in this lab ends at it.
 
 DNS for all guests: `192.168.170.2` (the VMware NAT service forwards to
 your host’s resolvers). This matters more than it looks — the Xshield
-agent must resolve its instance FQDN or it will never enrol, and DNS is
+agent must resolve its instance FQDN or it will never enroll, and DNS is
 the single most common cause of a stuck agent.
 
 ### Resource budget

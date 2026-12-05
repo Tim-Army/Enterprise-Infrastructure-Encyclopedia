@@ -488,7 +488,7 @@ SW1# show vrf
 ```
 
 **Expected result:** the `RED` VRF as an isolated virtual routing instance —
-the on-device analogue of server virtualization/containers the topic
+the on-device analog of server virtualization/containers the topic
 compares.
 
 **Negative test:** assuming one physical switch means one routing table;

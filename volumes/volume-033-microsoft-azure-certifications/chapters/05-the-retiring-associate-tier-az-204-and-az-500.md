@@ -4,7 +4,7 @@
 
 - State exactly what is retiring, on what date, and what a retirement does
   and does not do to a credential you already hold
-- Decide whether to sit AZ-204 or AZ-500 before their retirement dates, or
+- Decide whether to take AZ-204 or AZ-500 before their retirement dates, or
   redirect that study time
 - Describe what each certification covered, since the subject matter
   remains professionally essential after the credential closes

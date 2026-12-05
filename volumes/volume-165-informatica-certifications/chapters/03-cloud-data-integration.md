@@ -64,7 +64,7 @@ python3 - <<'EOF'
 SOURCE = [  # raw orders extracted from a source system
   {"order_id": 1, "cust": "C1", "region_code": "NA", "amount": 120, "status": "paid"},
   {"order_id": 2, "cust": "C1", "region_code": "NA", "amount":  80, "status": "paid"},
-  {"order_id": 3, "cust": "C2", "region_code": "EU", "amount": 200, "status": "cancelled"},
+  {"order_id": 3, "cust": "C2", "region_code": "EU", "amount": 200, "status": "canceled"},
   {"order_id": 4, "cust": "C2", "region_code": "EU", "amount":  50, "status": "paid"},
   {"order_id": 5, "cust": "C3", "region_code": "AP", "amount": 300, "status": "paid"},
 ]

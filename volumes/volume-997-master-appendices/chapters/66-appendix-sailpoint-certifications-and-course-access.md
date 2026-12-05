@@ -20,7 +20,7 @@ Badges issue via Identity University and **Credly** (the public
 
 > **Currency.** In **February 2026** SailPoint launched the **Recertification Program** (extends a
 > certification **two years** through training, projects, events, and similar activity rather than a
-> re-sit) together with a new certification, the **SailPoint Certified Identity Security Administrator** —
+> retake) together with a new certification, the **SailPoint Certified Identity Security Administrator** —
 > bringing the program to **seven exams**. The community exceeds **12,000 certified professionals**, having
 > **quadrupled** over the preceding year. A new product path, **SailPoint Agentic Fabric** (identity
 > security for agentic AI), has training but no separate certification yet. Re-verify the catalog on

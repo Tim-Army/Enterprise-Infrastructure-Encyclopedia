@@ -237,7 +237,7 @@ account, which is free, and no subscription.
 **The open lab is the one to return to.** *Red Hat Enterprise Linux open
 lab* runs 50 minutes on **RHEL 10 specifically** — the same release EX200
 now tests — and gives a system with no prescribed task list. That makes
-it the closest free analogue to exam conditions: set yourself an
+it the closest free analog to exam conditions: set yourself an
 objective from the RHCSA blueprint and work it unaided. Every other lab
 here is guided.
 

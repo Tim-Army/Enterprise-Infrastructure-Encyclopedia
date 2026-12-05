@@ -121,7 +121,7 @@ set per exam and are not restated here; confirm them at registration.
 
 **The CCNP Security core and the ISE concentration both refresh on 26–27
 August 2026**, and anyone beginning study now needs to know which edition
-they will sit.
+they will take.
 
 | Exam | Current edition | Incoming edition | Last day for current |
 | --- | --- | --- | --- |
@@ -237,7 +237,7 @@ place. Without it, work Volumes II–III first.
 | 5 | Endpoint protection and detection (Secure Endpoint), and the content-security topics folded in from v1.1 | Endpoint 15% | 04 |
 | 6–7 | Secure network access, visibility, and enforcement: 802.1X, TrustSec, NetFlow/telemetry, and the ISE role | Access/Visibility 15% | 05, 06 |
 | 8 | Automation and programmability of the security stack — APIs across the portfolio | (cross-domain) | 09 |
-| 9 | Weak-area drill against the v2.0 blueprint, and confirm you are sitting v2.0 not v1.1 | — | — |
+| 9 | Weak-area drill against the v2.0 blueprint, and confirm you are taking v2.0 not v1.1 | — | — |
 | 10 | Full-blueprint timed review | — | — |
 
 **Then one concentration — four to six weeks each**, taken while SCOR is
@@ -323,7 +323,7 @@ and VMware volumes than to the free-to-run Ubuntu or Wireshark ones.
 
 | Route | Cost | What it gives you |
 | --- | --- | --- |
-| Cisco dCloud | Free with a Cisco account | Guided, time-boxed labs on Secure Firewall, ISE, and more — the closest free analogue to hands-on time |
+| Cisco dCloud | Free with a Cisco account | Guided, time-boxed labs on Secure Firewall, ISE, and more — the closest free analog to hands-on time |
 | Cisco Modeling Labs (CML) | Paid (personal tier is modestly priced) | Build routed and firewalled topologies; the practical route for SVPN site-to-site and routing-adjacent work |
 | Secure Firewall / ISE evaluation | Free eval licenses, time-limited | Stand up FMC/FTD and ISE in a hypervisor; the route to sustained ISE and firewall practice |
 | Employer or partner lab | Varies | The only way to exercise the licensed, integrated stack as it behaves in production |

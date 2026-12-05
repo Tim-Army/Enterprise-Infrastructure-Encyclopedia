@@ -42,7 +42,7 @@ An estate covered by scanning alone systematically under-reports the roaming pop
 
 ## Placement and reachability
 
-Scan engines must **reach their targets**, and a scan engine sitting the wrong side of a firewall reports assets as "down" rather than reporting an error you would notice. Distributed sites generally want a local engine, both for reachability and to avoid dragging scan traffic across a WAN.
+Scan engines must **reach their targets**, and a scan engine sitting on the wrong side of a firewall reports assets as "down" rather than reporting an error you would notice. Distributed sites generally want a local engine, both for reachability and to avoid dragging scan traffic across a WAN.
 
 Collectors follow the same logic for log sources: place them where the sources can send to them, and remember that a collector is a **funnel** — sizing it below the event rate means dropped or delayed data, which silently degrades detection.
 

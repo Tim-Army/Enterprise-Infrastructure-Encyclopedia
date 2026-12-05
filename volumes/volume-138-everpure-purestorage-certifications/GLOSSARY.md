@@ -5,7 +5,7 @@
 | **ActiveCluster** | Everpure's active/active configuration presenting the same volume from two arrays simultaneously; requires an independent third-site mediator to prevent split brain. |
 | **CEE credits** | Continuing Everpure Education credits — an alternative recertification path available for **select FlashArray exams** only. |
 | **Data reduction ratio** | Data written divided by physical space used (deduplication + compression); the number to plan capacity with, unlike total efficiency. |
-| **DirectFlash** | Managing raw flash from the array software rather than through commodity SSD firmware, enabling global wear levelling and consistent latency. |
+| **DirectFlash** | Managing raw flash from the array software rather than through commodity SSD firmware, enabling global wear leveling and consistent latency. |
 | **DSA** | The Associate-level Data Storage certification; **renews automatically** when any Professional, Specialist, or Expert certification is earned. |
 | **Evergreen** | The architecture allowing controllers, media, and capacity to be upgraded non-disruptively without repurchasing the array. |
 | **Evergreen//One** | The subscription consumption model — capacity and performance as a service, with the vendor carrying refresh risk. |

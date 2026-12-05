@@ -52,7 +52,7 @@ Confluent publishes paths that combine free and paid material:
 - **Developer path:** Kafka Fundamentals (free) → Confluent Developer Skills for Apache Kafka (paid) → Stream Processing using Kafka Streams (paid) → **CCDAK**
 - **Confluent Cloud paths** follow the same shape for operators and developers.
 
-Training is **not required** to sit an exam, but the study guide review is recommended.
+Training is **not required** to take an exam, but the study guide review is recommended.
 
 ## Exam mechanics
 
@@ -65,7 +65,7 @@ These are unusually well documented, and several details have practical conseque
 | **Proctoring** | **Honorlock**, remote, worldwide |
 | **Requirements** | Webcam, microphone and speakers, **Google Chrome**, strong internet, **government ID** |
 | **Before exam day** | Install the **Honorlock Chrome Extension** and run a **System Check** — insufficient internet speed **may forfeit your attempt** |
-| **Not allowed** | Reference materials and mobile phones |
+| **Not allowed** | Reference materials and cell phones |
 | **Results** | Immediately on the testing screen |
 | **On passing** | Credential, digital badge, and the right to use the title and logo |
 | **Validity** | **Two years**; recertification required |

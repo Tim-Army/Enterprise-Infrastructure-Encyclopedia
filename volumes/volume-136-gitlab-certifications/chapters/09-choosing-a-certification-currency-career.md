@@ -29,14 +29,14 @@ The economics make this unambiguous. Exams cost **$150** with **no discounted re
 
 Two mechanics to plan around, both from the handbook:
 
-- **The 14-day access window starts at purchase**, and enrollment auto-expires whether or not you sat the exam. Buy when you can actually sit it.
+- **The 14-day access window starts at purchase**, and enrollment auto-expires whether or not you took the exam. Buy when you can actually take it.
 - **Two attempts per window.** Fail both and you wait out the window before repurchasing.
 
 ## Currency: track versions, not dates
 
 GitLab's model inverts the usual advice. Certifications **do not expire**; they are governed by **product versioning**. Recertification may be required when a major version materially changes the validated skills, with advance notice, multiple options, and existing certifications valid through the transition.
 
-So there is no renewal date to diary. What you should track instead is **GitLab's release cadence and major version changes** — that is the trigger for revalidation, and it is also simply how you stay useful, since the platform ships continuously.
+So there is no renewal date to put on your calendar. What you should track instead is **GitLab's release cadence and major version changes** — that is the trigger for revalidation, and it is also simply how you stay useful, since the platform ships continuously.
 
 The **Duo Agent Platform** certification is the one most exposed to this. It covers the newest, fastest-moving surface of the product (agentic flows, MCP tool connection), so expect its content to move more than, say, the CI/CD fundamentals.
 
@@ -110,7 +110,7 @@ for e, chs in exams.items():
     flag = f"   <-- weak in {weak}" if weak else ""
     print(f"  {e:26} {', '.join(chs)}{flag}")
 print("\nFundamentals is broad (ch02-04, 06), so a weak ch06 blocks it AND the Security exam.")
-print("Study for your TARGET exam's scope — a low ch07 is irrelevant unless you're sitting Duo.")
+print("Study for your TARGET exam's scope — a low ch07 is irrelevant unless you're taking Duo.")
 EOF
 ```
 

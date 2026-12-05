@@ -43,7 +43,7 @@ def ch01():
     c.node_box(70, 330, 120, 50, "neutral", [Line("hmi", 11, 700, "#111827"), Line(".30", 9, 400, "#374151")])
     c.node_box(710, 330, 130, 50, "data", [Line("plc · :502", 10, 700, "#111827"), Line(".40", 9, 400, "#374151")])
 
-    # isolated spokes (plain grey) for hmi and plc
+    # isolated spokes (plain gray) for hmi and plc
     c.raw('<line x1="190" y1="355" x2="360" y2="250" stroke="#94a3b8" stroke-width="1.2"/>')
     c.raw('<line x1="710" y1="355" x2="600" y2="250" stroke="#94a3b8" stroke-width="1.2"/>')
     # sanctioned flow: web -> enforcer -> db

@@ -426,7 +426,7 @@ leaving unused artifacts in the account.
      --budget '{
        "BudgetName": "lab-invalid",
        "BudgetLimit": {"Amount": "10", "Unit": "USD"},
-       "TimeUnit": "FORTNIGHTLY",
+       "TimeUnit": "BIWEEKLY",
        "BudgetType": "COST"
      }'
    ```

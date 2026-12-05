@@ -239,7 +239,7 @@ for volume_dir in volumes/*/; do
     if [[ -f "$output/downloads/$slug/lab-scripts/selector/lab-selector.html" ]]; then
       echo "<li><a href=\"../../downloads/$slug/lab-scripts/selector/lab-selector.html\">Lab Selector: choose the labs, a platform, and options, and get the manifest, the commands, the checklist, and the walkthroughs</a></li>"
     fi
-    # A volume whose labs the Lab Selector offers gets a link that opens the page with those labs ticked.
+    # A volume whose labs the Lab Selector offers gets a link that opens the page with those labs selected.
     if [[ -n "$set_links" && -f "$output/$selector_page" ]]; then
       while IFS=$'\t' read -r set_volume set_id set_name; do
         set_name="${set_name%$'\r'}"

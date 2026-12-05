@@ -311,7 +311,7 @@ qm set 124 --serial0 socket
 no dependency on the guest's network. The same serial line is in the web UI at *VM → Console →*
 dropdown *→ Serial terminal 0*. This is the path used to bootstrap every FortiGate-VM and Alpine cell
 in this lab *before* it had an address ([Chapter 08](08-deploying-the-virtual-machines.md)), and the
-recovery path whenever a guest's networking is misconfigured — the software analogue of
+recovery path whenever a guest's networking is misconfigured — the software analog of
 [Chapter 01](01-idrac-out-of-band-access-and-first-configuration.md)'s iDRAC out-of-band console for
 the node itself.
 

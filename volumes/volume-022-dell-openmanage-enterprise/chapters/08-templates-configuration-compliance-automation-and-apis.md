@@ -398,7 +398,7 @@ is slow — a captured template makes deployment consistent and repeatable.
 ```
 
 **Expected result:** a per-device compliance view showing which BIOS/iDRAC attributes differ from
-the template — configuration compliance is the config analogue of firmware compliance: it detects
+the template — configuration compliance is the config analog of firmware compliance: it detects
 drift from the golden profile and lets you remediate back to it, so servers stay uniform over time.
 
 **Negative test:** deploy a template once and never check compliance; manual changes and

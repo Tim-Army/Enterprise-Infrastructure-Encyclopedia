@@ -82,7 +82,7 @@ version against the VxRail release's support matrix. The wizard will
 refuse, correctly, and the remedy — upgrading vCenter — is not a task to
 begin on deployment day.
 
-### What the wizard configures that you do not touch afterwards
+### What the wizard configures that you do not touch afterward
 
 VxRail creates and owns a distributed switch, its port groups, and the
 VMkernel adapters on it. Those objects are visible in vCenter and appear
@@ -110,9 +110,9 @@ exists, it just moves.
 - **Set the management account passwords deliberately.** Deployment
   establishes credentials for ESXi root, vCenter administrator, VxRail
   Manager, and the service accounts. These are tier-0 credentials
-  belonging in a vault from the moment they are set, not afterwards.
+  belonging in a vault from the moment they are set, not afterward.
 - **Decide the cluster name carefully.** It propagates into object names,
-  certificates, and support records, and renaming afterwards ranges from
+  certificates, and support records, and renaming afterward ranges from
   awkward to unsupported.
 - **Expect validation to fail at least once on a first deployment.**
   Treat that as the system working. The failure names a prerequisite; fix
@@ -408,7 +408,7 @@ it changes anything, which is why a well-prepared deployment either
 succeeds or fails harmlessly at validation. The decisions that matter are
 made before the wizard opens — the vCenter topology, the addressing, the
 names — and the wizard itself should be transcription from a reviewed
-plan. Afterwards, the cluster's own reporting of success is not
+plan. Afterward, the cluster's own reporting of success is not
 verification: confirm build consistency across nodes, confirm the VxRail
 plugin registered, and capture a dated baseline while the cluster is
 still in the state it was designed to be in.

@@ -105,7 +105,7 @@ combo> Red Hat half: OpenShift Administration — the platform the Cloud Pak run
 
 **Expected result:** Why the certification bundles two exams: the Cloud Pak is a containerized security fabric, so the credential validates both the security product and the OpenShift platform under it. [Chapter 09](09-red-hat-combos-choosing-currency-career.md) covers the combo mechanics across all six.
 
-**Negative test:** Studying only the IBM half — the Red Hat OpenShift exam is a separate sitting with its own objectives; both are required.
+**Negative test:** Studying only the IBM half — the Red Hat OpenShift exam is a separate session with its own objectives; both are required.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

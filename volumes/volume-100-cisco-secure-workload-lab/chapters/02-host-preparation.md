@@ -47,7 +47,7 @@ Get-Service -Name "VMware*" | Where-Object { $_.Status -eq "Running" } |
 
 **Expected result.** `VMwareHostd`, `VMnetDHCP`, and `VMware NAT Service` are Running; **Edit → Virtual Network Editor** opens.
 
-**Negative test.** A greyed-out Virtual Network Editor means the install was not elevated; repair via **Apps → VMware Workstation → Modify** and reboot.
+**Negative test.** A grayed-out Virtual Network Editor means the install was not elevated; repair via **Apps → VMware Workstation → Modify** and reboot.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

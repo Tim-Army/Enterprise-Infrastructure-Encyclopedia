@@ -205,7 +205,7 @@ date. Remove it.
    ProjectLibre, note where the remaining work of task 14 is scheduled.
 
 **Expected result:** with retained logic, task 14's remaining work waits for task
-11 to finish; with progress override, it continues straight away and finishes
+11 to finish; with progress override, it continues right away and finishes
 earlier.
 
 **Negative test:** decide which result is right by asking whether task 14 really

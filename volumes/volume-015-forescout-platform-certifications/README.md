@@ -90,7 +90,7 @@ this volume for exam preparation.
 
 Forescout issues digital badges through Credly, whose published earning
 criteria state a **minimum passing score of 80%** and require completing
-the corresponding course before sitting the exam.
+the corresponding course before taking the exam.
 
 ### What Forescout does not publish
 

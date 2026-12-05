@@ -53,7 +53,7 @@ Rapid7's distinctive contributions to this shelf are **deception technology** as
 
 ### Lab 9.1 — Build your Rapid7 certification plan
 
-**Objective:** Choose an exam and a realistic route to sitting it.
+**Objective:** Choose an exam and a realistic route to taking it.
 
 ```bash
 cat > my-rapid7-plan.md <<'EOF'
@@ -76,7 +76,7 @@ EOF
 cat my-rapid7-plan.md
 ```
 
-**Expected result:** A plan that picks one exam, names the realistic route to sitting it, and lists explicitly the facts to confirm rather than assume. The purchase-order line is the one that changes calendars — discovering it the week you hoped to certify is a needless delay.
+**Expected result:** A plan that picks one exam, names the realistic route to taking it, and lists explicitly the facts to confirm rather than assume. The purchase-order line is the one that changes calendars — discovering it the week you hoped to certify is a needless delay.
 
 **Negative test:** Planning around a validity period or passing score quoted by a third-party site — Rapid7 does not publish those, so any figure you find elsewhere is unsourced.
 
@@ -111,7 +111,7 @@ print("\nChapter coverage per exam:")
 for e, chs in exams.items():
     print(f"  {e:38} {', '.join(chs)}")
 print("\nThis profile is VM-strong and detection-weak: InsightVM is nearly ready (only ch04/ch05")
-print("need work), while InsightIDR needs ch06 AND ch07 from a low base. Sit the exam your")
+print("need work), while InsightIDR needs ch06 AND ch07 from a low base. Take the exam your")
 print("current knowledge supports, and study toward the other rather than splitting effort.")
 EOF
 ```

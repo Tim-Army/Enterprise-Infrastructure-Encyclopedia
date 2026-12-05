@@ -85,7 +85,7 @@ cleanly; it fragments or drops, and the symptom is degraded throughput
 under load rather than a failed ping.
 
 Two practical rules follow. Configure MTU consistently before deployment
-rather than changing it afterwards, and test it with a
+rather than changing it afterward, and test it with a
 do-not-fragment ping at full payload size rather than assuming it — the
 command is in *Validation and Troubleshooting* below.
 

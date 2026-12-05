@@ -99,7 +99,7 @@ l2vpn
  xconnect group CUST-C
   p2p EVPN-VPWS-1
    interface GigabitEthernet0/0/0/4
-   evpn evi 100 target 10 source 20   ! EVPN-signalled pseudowire
+   evpn evi 100 target 10 source 20   ! EVPN-signaled pseudowire
  !
  bridge group CUST-D
   bridge-domain SITE-LAN

@@ -7,7 +7,7 @@
 - Place orchestration as the glue across a multi-vendor identity estate.
 - Recognize how orchestration balances security and user experience.
 
-*Cert relevance: PingOne DaVinci is the **orchestration** certification (68% pass mark) — flows, connectors, and identity journeys.*
+*Cert relevance: PingOne DaVinci is the **orchestration** certification (68% passing score) — flows, connectors, and identity journeys.*
 
 ## The orchestration problem
 

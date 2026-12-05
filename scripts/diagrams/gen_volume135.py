@@ -33,7 +33,7 @@ def ch01():
                  "administered remotely by Honorlock, requiring Google Chrome, a webcam, a microphone, and a "
                  "government ID, with multiple-choice, matching, and list-order questions. Results appear "
                  "immediately, certifications expire after two years and require recertification, a retake needs a "
-                 "seven-day wait, and rescheduling or cancelling requires five or more days notice. Learning paths "
+                 "seven-day wait, and rescheduling or canceling requires five or more days notice. Learning paths "
                  "run free fundamentals, then paid intermediate and advanced courses, then the certification. "
                  "Confluent Certification is not affiliated with the Apache Software Foundation. The volume models "
                  "the underlying streaming concepts free in Python.")

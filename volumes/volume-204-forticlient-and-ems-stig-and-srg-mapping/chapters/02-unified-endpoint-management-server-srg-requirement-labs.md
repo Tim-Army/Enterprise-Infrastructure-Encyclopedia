@@ -811,7 +811,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 ### Lab 2.22 — Logout and session identifiers of the console
 
-**Goal.** Show that an administrator can log out of the console, that the console says so, that the session identifier is of no use afterwards, and that the console accepts only identifiers it issued, over an authenticated TLS session.
+**Goal.** Show that an administrator can log out of the console, that the console says so, that the session identifier is of no use afterward, and that the console accepts only identifiers it issued, over an authenticated TLS session.
 
 | SRG ID | CAT | Requirement | Features in Chapter 01 |
 | --- | --- | --- | --- |

@@ -140,7 +140,7 @@ response), keeping the standing secret's scope as small as achievable.
 [Chapter 05](05-automation-pipelines-testing-and-policy-gates.md)'s pipeline used two separate IAM roles: a read-only plan role
 and a write-capable apply role. Design the corresponding Vault or cloud
 IAM policies to match that separation explicitly — the plan-stage identity
-should be unable to write, full stop, not merely "trusted not to," because
+should be unable to write, period, not merely "trusted not to," because
 a read-only policy is a technical control that survives a compromised or
 buggy plan-stage script, while a discipline of "the plan stage just
 doesn't call apply" is not.

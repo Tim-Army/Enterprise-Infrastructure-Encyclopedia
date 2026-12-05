@@ -114,7 +114,7 @@ EOF
 
 **Expected result:** The switch uses SNMPv3, the local Windows box WMI, the firewalled Linux host an **agent**, and the cloud function the provider API. The rule to internalize: an **agent is the answer to a network-path problem**, not automatically the better method — agentless is simpler to operate where the path is open, and agents earn their maintenance cost when they cross segmentation.
 
-**Negative test:** Standardizing on SNMPv2c because "v3 is fiddly to configure" — you have put a plaintext credential on every device and made monitoring traffic readable by anyone on the path.
+**Negative test:** Standardizing on SNMPv2c because "v3 is finicky to configure" — you have put a plaintext credential on every device and made monitoring traffic readable by anyone on the path.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

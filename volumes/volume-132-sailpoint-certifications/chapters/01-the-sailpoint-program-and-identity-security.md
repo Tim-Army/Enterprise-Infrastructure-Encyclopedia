@@ -64,9 +64,9 @@ All three are **adaptive**: the exam may end early once you have reached the req
 | **SailPoint Certified IdentityIQ Associate** | IdentityIQ | 1 year | $300 |
 | **SailPoint Certified IdentityIQ Engineer** | IdentityIQ | 1 year | $400 |
 
-Enrollment mechanics are uniform: after registering you have **364 days** to schedule and sit the exam, and **two attempts are included** (status reads Passed, Not Complete, or Not Passed).
+Enrollment mechanics are uniform: after registering you have **364 days** to schedule and take the exam, and **two attempts are included** (status reads Passed, Not Complete, or Not Passed).
 
-The **Identity Security Administrator** certification is the program's newest, launched alongside the **Recertification Program** in February 2026 — which extends a certification for **two years** through training, projects, events, and similar activity, rather than a re-sit. That launch made seven exams in total, serving a community of **over 12,000 SailPoint certified professionals** — a population that quadrupled in the preceding year.
+The **Identity Security Administrator** certification is the program's newest, launched alongside the **Recertification Program** in February 2026 — which extends a certification for **two years** through training, projects, events, and similar activity, rather than a retake. That launch made seven exams in total, serving a community of **over 12,000 SailPoint certified professionals** — a population that quadrupled in the preceding year.
 
 ## How the domains map to this volume
 

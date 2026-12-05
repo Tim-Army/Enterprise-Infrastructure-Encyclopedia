@@ -125,7 +125,7 @@ Each prerequisite of [Chapter 01](01-forticlient-and-ems-feature-version-and-srg
 
 Host names end in `-204` for the hosts this volume adds, in `-202` for hosts of Volume CCII, and in `-201` for hosts of Volume CCI. The last letter of an endpoint name is its operating system type: `w` Windows, `s` Windows Server, `m` macOS, `u` Ubuntu, `r` Red Hat family, `i` iOS or iPadOS, `a` Android, and `c` Chromebook. The DNS zone and the Active Directory domain are `lab204.example`, the VPN gateway name of `fgt-202` is `vpn-204.lab204.example`, the suffix of `ds-204` is `dc=ds204,dc=example`, the FQDN of EMS is `ems-204.lab204.example`, and the snapshot is `baseline-204`.
 
-The lab scripts of [Volume CMI](../../volume-901-lab-selector/README.md) build the reused hosts of Volume CCI, and its Lab Selector plans a build for the labs of this volume. [Open it with the FortiClient and EMS lab set ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems), or tick that lab set on the page. The scripts do not build the hosts of this chapter, which you deploy by hand in the labs below.
+The lab scripts of [Volume CMI](../../volume-901-lab-selector/README.md) build the reused hosts of Volume CCI, and its Lab Selector plans a build for the labs of this volume. [Open it with the FortiClient and EMS lab set selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems), or select that lab set on the page. The scripts do not build the hosts of this chapter, which you deploy by hand in the labs below.
 
 ### Evidence
 

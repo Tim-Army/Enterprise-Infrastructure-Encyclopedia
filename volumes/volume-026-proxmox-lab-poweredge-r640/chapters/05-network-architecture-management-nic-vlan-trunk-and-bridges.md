@@ -153,7 +153,7 @@ which is often how it is done in practice:
 
 2. **Create the bridge.** Click **Create → Linux Bridge**, then configure the
    bridge's port settings in the dialog — set **Bridge ports** to the trunk
-   NIC (`port1`), tick **VLAN aware**, and (for the trunk bridge) leave the
+   NIC (`port1`), select **VLAN aware**, and (for the trunk bridge) leave the
    bridge itself without an IP.
 
    ![The Create dropdown open on the Network panel with Linux Bridge highlighted, above the Linux Bond, Linux VLAN, and OVS bridge options.](../../../diagrams/volume-026-proxmox-lab-poweredge-r640/chapter-05-webui-2-create-linux-bridge.svg)
@@ -164,7 +164,7 @@ which is often how it is done in practice:
    a comma-separated list (`3,6,10`) is a common mistake that is rejected or
    misread. This is the GUI equivalent of `bridge-vids 3 6 10 200 202` above.
 
-   ![The Edit Linux Bridge dialog for vmbr1: Autostart and VLAN aware ticked, Bridge ports set to nic2, MTU 1500, and the VLAN IDs field holding 3 6 99 entered space-separated rather than comma-separated.](../../../diagrams/volume-026-proxmox-lab-poweredge-r640/chapter-05-webui-3-edit-bridge-vlan-ids.svg)
+   ![The Edit Linux Bridge dialog for vmbr1: Autostart and VLAN aware selected, Bridge ports set to nic2, MTU 1500, and the VLAN IDs field holding 3 6 99 entered space-separated rather than comma-separated.](../../../diagrams/volume-026-proxmox-lab-poweredge-r640/chapter-05-webui-3-edit-bridge-vlan-ids.svg)
 
 4. **Apply the pending change.** Proxmox **stages** network edits rather than
    applying them live — the panel shows them as *pending* until you click the
@@ -198,7 +198,7 @@ raw NIC.
    choose **Mode** `LACP (802.3ad)`, and a transmit hash policy such as
    `layer2+3`. Leave the bond without an IP; it is a bridge port, not an endpoint.
 
-   ![The Edit Linux Bond dialog: Name bond2, Autostart ticked, Slaves nic3 nic4 entered space-separated, Mode LACP (802.3ad), and hash policy layer2+3.](../../../diagrams/volume-026-proxmox-lab-poweredge-r640/chapter-05-webui-7-edit-linux-bond.svg)
+   ![The Edit Linux Bond dialog: Name bond2, Autostart selected, Slaves nic3 nic4 entered space-separated, Mode LACP (802.3ad), and hash policy layer2+3.](../../../diagrams/volume-026-proxmox-lab-poweredge-r640/chapter-05-webui-7-edit-linux-bond.svg)
 
 3. **Apply the pending change.** Click **Apply Configuration** — the bond is
    staged until you do.
@@ -210,7 +210,7 @@ raw NIC.
    ![The Confirm dialog asking whether to apply pending network changes, with Yes and No buttons.](../../../diagrams/volume-026-proxmox-lab-poweredge-r640/chapter-05-webui-5-confirm-apply.svg)
 
 5. **Put a bridge on the bond.** Run **Create → Linux Bridge** as in section 4,
-   but set **Bridge ports** to `bond2` instead of a raw NIC (tick **VLAN aware**
+   but set **Bridge ports** to `bond2` instead of a raw NIC (select **VLAN aware**
    if it carries tagged VLANs), then **Apply Configuration** and **Yes** again.
 
 The same result from the CLI — edit `/etc/network/interfaces`, then `ifreload -a`:

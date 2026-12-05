@@ -16,7 +16,7 @@ Everpure's approach — **DirectFlash** — manages raw flash directly from the 
 | Property | Why it follows |
 |:---|:---|
 | Consistent low latency | The array schedules flash operations globally rather than each drive deciding independently |
-| Better endurance | Global wear levelling and garbage collection, rather than per-drive |
+| Better endurance | Global wear leveling and garbage collection, rather than per-drive |
 | Higher density | No duplicated translation layer |
 
 The exam-relevant point is the principle, not the marketing: **software that knows it is driving flash makes different decisions from software written for disks.**

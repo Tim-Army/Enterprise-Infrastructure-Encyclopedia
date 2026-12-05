@@ -901,7 +901,7 @@ address in the host table.
    .\Deploy-Lab201-Workstation.ps1 -Action Snapshot -SnapshotName lab999-2
    ```
 
-   Start the machines again afterwards.
+   Start the machines again afterward.
 
 **Expected result.** Each service answers locally, and `ss -lntu` shows the
 listeners on the right addresses, with `10.200.0.41:389` and `10.200.0.41:636`
@@ -934,7 +934,7 @@ gateway before the switches join:
   The lease is the first pool address, `10.200.0.99`, from `10.200.0.98`,
   with the router `10.200.0.97` and the DNS server `10.200.0.33`, and
   `/var/lib/kea/kea-leases4.csv` on `dhcp-201` has the row. The address is
-  not configured on the interface, and the interface is gone afterwards.
+  not configured on the interface, and the interface is gone afterward.
 
 ### Lab 999.3 — Baseline the switches
 

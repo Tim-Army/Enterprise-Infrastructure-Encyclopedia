@@ -54,7 +54,7 @@ Windows STIG IDs encode the product and the policy area. For Windows Server
 | `00` | General requirements, often manual |
 
 The `DC` and `MS` codes matter: on a member server, `DC` rules are Not
-Applicable, and the other way round. Rules without either code apply to both.
+Applicable, and the other way around. Rules without either code apply to both.
 
 ### Group Policy does most of the work
 

@@ -2,7 +2,7 @@
 
 Microsoft's role-based certification program **outside Azure**, organized by
 family and tier, with each credential's exam code, fee band, and the free
-training that prepares it. Azure itself is catalogued separately in
+training that prepares it. Azure itself is cataloged separately in
 [Chapter 09](09-appendix-microsoft-azure-certifications-and-course-access.md);
 this appendix covers **Microsoft 365, Security (SC), Power Platform (PL),
 Dynamics 365 (MB), Data and Analytics (DP), AI, and GitHub (GH)**. The lineup

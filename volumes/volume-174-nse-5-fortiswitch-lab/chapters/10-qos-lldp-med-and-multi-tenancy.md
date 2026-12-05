@@ -1621,7 +1621,7 @@ FGT # end
 Predict and observe: the ping fails. The tenant VDOM's routing table holds only
 its connected network `10.174.45.0/24`; it has no route, interface, or policy
 toward `root`, and VDOMs exchange traffic only through an inter-VDOM link and
-policies, which this lab does not build. Delete the route afterwards (`sudo ip
+policies, which this lab does not build. Delete the route afterward (`sudo ip
 route del 10.174.41.0/24`). Track 2: prediction 1 is the negative test.
 
 **Rollback:** Undo in the reverse order: the tenant's settings, then the

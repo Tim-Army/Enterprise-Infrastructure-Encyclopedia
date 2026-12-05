@@ -837,7 +837,7 @@ end
 
 Predict and observe: the ping succeeds although nobody authenticated (FortiLink
 Guide 7.6.7, p. 240); the guide's example shows the state as
-`authorized:open_auth` (p. 232). Set `open-auth disable` again afterwards. Track
+`authorized:open_auth` (p. 232). Set `open-auth disable` again afterward. Track
 2: prediction 2 is the negative test.
 
 **Rollback:** Normally keep the policy on `port1` for Lab 7.3. To remove it,

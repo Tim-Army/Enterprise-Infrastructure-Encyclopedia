@@ -1,6 +1,6 @@
 # Volume CCIII — FortiManager STIG and SRG Mapping
 
-**Plan a lab build:** [Lab Selector with the FortiManager labs ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) · **Write the scoping memo:** [Approved Scoping Memo Builder with the FortiManager memo](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=fortimanager)
+**Plan a lab build:** [Lab Selector with the FortiManager labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) · **Write the scoping memo:** [Approved Scoping Memo Builder with the FortiManager memo](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=fortimanager)
 
 > A requirement-by-requirement map of **Fortinet FortiManager** to the DISA
 > Security Requirements Guide (SRG) that applies to it. DISA publishes no
@@ -135,7 +135,7 @@ memo was written.
   product maps and crosswalks that have not moved, and the Cisco chapters.
 - [Volume CMI — Lab Selector](../volume-901-lab-selector/README.md), whose page plans a lab build for the
   requirement labs of this volume:
-  [open it with the FortiManager lab set ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager).
+  [open it with the FortiManager lab set selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager).
 - [Volume XIX — Fortinet NSE Certification Program](../volume-019-fortinet-network-security/README.md).
 
 ## Lab coverage

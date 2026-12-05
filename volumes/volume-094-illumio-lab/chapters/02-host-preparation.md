@@ -49,7 +49,7 @@ Get-Service -Name "VMware*" |
 
 **Expected result.** `VMwareHostd`, `VMnetDHCP`, and `VMware NAT Service` appear as Running. **Edit → Virtual Network Editor** opens without error.
 
-**Negative test.** If the Virtual Network Editor menu item is missing or greyed out, the install did not complete elevated; repair the installation from **Apps → VMware Workstation → Modify** and reboot.
+**Negative test.** If the Virtual Network Editor menu item is missing or grayed out, the install did not complete elevated; repair the installation from **Apps → VMware Workstation → Modify** and reboot.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

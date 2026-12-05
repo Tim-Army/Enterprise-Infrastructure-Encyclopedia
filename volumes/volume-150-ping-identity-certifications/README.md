@@ -6,8 +6,8 @@
 > **PingAccess** (access management, PAP-001), **PingDirectory** (PDP-001), **PingOne** (cloud SSO+MFA, POP-001),
 > **PingOne DaVinci** (orchestration, PODV-001), **PingOne Advanced Identity Cloud** (PAICP-001), **PingOne Identity
 > Governance** (IGAP-001), and **PingAM** (PT-AM-CPE). Ping **publishes** the mechanics: each exam is remotely
-> **proctored**, multiple choice, roughly **70 questions in 90 minutes**, priced **~$395** (€365/£310), with pass
-> marks that **vary by product** (64% PingFederate/PingAccess, 67% PingDirectory, 68% DaVinci, 70% Advanced Identity
+> **proctored**, multiple choice, roughly **70 questions in 90 minutes**, priced **~$395** (€365/£310), with passing
+> scores that **vary by product** (64% PingFederate/PingAccess, 67% PingDirectory, 68% DaVinci, 70% Advanced Identity
 > Cloud/Governance, 75% PingOne), and a voucher valid for a single attempt. The portfolio reflects the **2023 Ping +
 > ForgeRock merger** — Ping-origin plus rebranded ForgeRock-origin products. Every lab runs free in Python; PingOne
 > offers free trials.

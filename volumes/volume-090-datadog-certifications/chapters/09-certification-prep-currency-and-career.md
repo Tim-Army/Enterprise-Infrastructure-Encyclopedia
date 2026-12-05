@@ -67,7 +67,7 @@ plan = [
   "2. Datadog Learning Center course for the target certification",
   "3. Hands-on labs (this volume's Agent/API/pipeline labs)",
   "4. Take the practice exam; review weak domains",
-  "5. Register and sit the exam ($100; 90 questions)",
+  "5. Register and take the exam ($100; 90 questions)",
 ]
 for step in plan: print(step)
 PY

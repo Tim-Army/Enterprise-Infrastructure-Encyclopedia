@@ -154,7 +154,7 @@ az deployment group what-if --resource-group rg-az305-lab \
   certifications were updated in 2026; a course published earlier may
   omit current content.
 - **Use `what-if` before deployment, always.** It is the infrastructure-
-  as-code analogue of a dry run and the habit AZ-400 rewards; it also
+  as-code analog of a dry run and the habit AZ-400 rewards; it also
   catches the drift that causes most "it worked in staging" failures.
 - **Verify governance from the top down.** Policy assigned at a
   management group applies to everything beneath it; inspecting a single

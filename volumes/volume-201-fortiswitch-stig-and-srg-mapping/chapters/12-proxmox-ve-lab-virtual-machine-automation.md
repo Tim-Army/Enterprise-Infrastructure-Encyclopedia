@@ -176,7 +176,7 @@ The script uses `qm set ... --scsi0 <storage>:0,import-from=<image>`, which impo
 2. What happens if you put the T1 and T2 NICs in a single VLAN-aware host bridge as well as bridging them in `gw-201`?
 3. What does a custom `user=` snippet replace, and how do you see what a machine will get?
 4. Why does `gw-201`'s trunk NIC use `trunks=` and not `tag=`?
-5. Which command removes a machine's build NIC, and what happens to the gateway's internet access afterwards?
+5. Which command removes a machine's build NIC, and what happens to the gateway's internet access afterward?
 
 ## Hands-On Lab
 

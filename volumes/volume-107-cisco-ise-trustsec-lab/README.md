@@ -43,7 +43,7 @@ must be a deliberate decision, paired with host controls where the fabric has no
 
 ## What you will be able to do
 
-- Define SGTs and register an enforcer so it learns the group catalogue from ISE.
+- Define SGTs and register an enforcer so it learns the group catalog from ISE.
 - Assign tags by IP-SGT mapping and distribute them with SXP.
 - Author SGACLs and place them in a default-deny egress matrix.
 - Prove the lateral flow is denied and read the per-cell drop counters.

@@ -27,7 +27,7 @@ The discipline: **start from the question, then pick the chart that answers it m
 
 ## Show Me and the marks card
 
-Tableau's **Show Me** panel suggests appropriate chart types based on the fields you have selected — a helpful nudge toward suitable visualizations (and it greys out charts your fields cannot support). It is a teaching tool, but the skilled analyst knows *why* Show Me suggests what it does and often builds the viz manually for precise control.
+Tableau's **Show Me** panel suggests appropriate chart types based on the fields you have selected — a helpful nudge toward suitable visualizations (and it grays out charts your fields cannot support). It is a teaching tool, but the skilled analyst knows *why* Show Me suggests what it does and often builds the viz manually for precise control.
 
 The **marks card** is where the fine control lives: it controls how data is drawn — the **mark type** (bar, line, circle, square), and the visual encodings **Color**, **Size**, **Label**, **Detail**, and **Tooltip**. Dragging a dimension to **Color** colors marks by category; a measure to **Size** sizes them by value. Mastering the marks card — encoding the *right* fields in the *right* visual channels ([perceptual accuracy, Chapter 2](02-what-is-data-visualization.md)) — is what separates a clear viz from a cluttered one. The lab is covered within the chart-selection exercise.
 

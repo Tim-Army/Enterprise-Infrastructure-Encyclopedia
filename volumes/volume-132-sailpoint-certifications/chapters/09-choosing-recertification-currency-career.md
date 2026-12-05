@@ -25,7 +25,7 @@ Budget note: each Professional Certification enrollment includes **two attempts*
 
 ## Recertification
 
-SailPoint launched its **Recertification Program in February 2026**. Certifications extend for **two years** through participation — training courses, projects, events, and similar professional activity — rather than by re-sitting the exam. Knowledge Credential badges, by contrast, **never expire**.
+SailPoint launched its **Recertification Program in February 2026**. Certifications extend for **two years** through participation — training courses, projects, events, and similar professional activity — rather than by retaking the exam. Knowledge Credential badges, by contrast, **never expire**.
 
 This is the currency discipline for this vendor: track your certification's expiry, and accumulate qualifying activity through the year rather than scrambling at renewal.
 

@@ -118,7 +118,7 @@ change until the 2026 exams arrive for the **26.04** cycle. This volume
 is written against 26.04. The gap is mostly immaterial for fundamentals —
 filesystem navigation and process management do not change between LTS
 releases — but anything this volume covers *because* it is new in 26.04
-is by definition not yet examinable. Check which edition you are sitting.
+is by definition not yet examinable. Check which edition you are taking.
 
 **This volume does not cover Ubuntu Desktop.** *Using Ubuntu Desktop* is
 one of the four required exams, and it is out of scope here: this is a
@@ -156,7 +156,7 @@ it is the one exam this volume does not serve.
 | 2 | Managing System Resources (33%) | 03, 05 | Log locations and rotation, `fdisk`/`fsck`/`parted`, crontab format, reading logs while troubleshooting |
 | 3 | Securing Filesystem Access (33%) | 04, 06 | SSH keys, password complexity and expiry, sudo policy, user and group management, ownership and permissions |
 
-The three domains are near-equal, so split time evenly. Sit this exam
+The three domains are near-equal, so split time evenly. Take this exam
 before starting Block 2 — it is the cheapest of the four to pass and
 confirms your practice environment works.
 
@@ -208,7 +208,7 @@ experienced administrator.
 **Readiness signals.** Because the exams are partly performance-based,
 the useful check is not a practice score but a timed rebuild: provision a
 server unattended, harden it, stand up a service, and verify it — inside
-the exam's time budget, unaided. If that is comfortable, sit the exam.
+the exam's time budget, unaided. If that is comfortable, take the exam.
 
 ### Study materials
 

@@ -99,7 +99,7 @@ print( "   symptom — it is later, milder, and downstream of a different caller
 print( "   Correlation would have included it. Causation excludes it.\n")
 print("Two things the topology supplied that timestamps alone could not:")
 print("   1. DIRECTION — postgres is called BY payments, so it can cause payments' latency,")
-print("      not the other way round. Timestamps alone cannot establish that.")
+print("      not the other way around. Timestamps alone cannot establish that.")
 print("   2. EXCLUSION — a coincidental anomaly is rejected because no causal path")
 print("      connects it to the symptom.")
 EOF

@@ -462,7 +462,7 @@ real systems to real threats.
    then re-run the test-domain lookups. Confirm the malicious domains now
    resolve normally — demonstrating that a bypassed control provides no
    protection, and that verifying the *path* matters as much as the
-   configuration. Restore the Umbrella resolvers afterwards.
+   configuration. Restore the Umbrella resolvers afterward.
 
 **Expected results**
 

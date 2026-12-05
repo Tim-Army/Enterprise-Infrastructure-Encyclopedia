@@ -4,7 +4,7 @@
 Chapter 1: the product-specific Ping Identity Certified Professional program
 (PingFederate / PingAccess / PingDirectory / PingOne / DaVinci / Advanced
 Identity Cloud / Identity Governance / PingAM) over the merged Ping + ForgeRock
-portfolio. ~$395, proctored, ~70Q/90min, pass marks 64-75% (published).
+portfolio. ~$395, proctored, ~70Q/90min, passing scores 64-75% (published).
 
 Run from scripts/diagrams:  python3 gen_volume150.py
 """
@@ -27,7 +27,7 @@ def ch01():
                  "and multi-factor authentication, PingOne DaVinci for identity orchestration, PingOne "
                  "Advanced Identity Cloud, PingOne Identity Governance, and PingAM for access management. "
                  "Each exam is remotely proctored, multiple choice, roughly seventy questions in ninety "
-                 "minutes, priced around three hundred ninety-five US dollars, with pass marks that vary by "
+                 "minutes, priced around three hundred ninety-five US dollars, with passing scores that vary by "
                  "product from sixty-four to seventy-five percent, and a voucher valid for a single attempt; "
                  "Ping publishes these mechanics. The portfolio reflects the 2023 Ping Identity and "
                  "ForgeRock merger, spanning Ping-origin products PingFederate, PingAccess, PingDirectory, "
@@ -75,7 +75,7 @@ def ch01():
     c.raw('<text x="40" y="366" font-size="9.5" font-weight="700" fill="#166534">'
           'Completes the identity shelf: Okta (IDaaS, LXXVI) · SailPoint (IGA, CXXXII) · CyberArk (PAM) · Ping (federation + access). CAN (access mgmt) vs SHOULD (governance).</text>')
     c.raw('<text x="40" y="385" font-size="9.5" font-weight="400" fill="#b91c1c">'
-          'Pass marks VARY by product (64% PingFederate/PingAccess · 67% PingDirectory · 68% DaVinci · 70% Advanced Identity Cloud/Governance · 75% PingOne) — verified per exam.</text>')
+          'Passing scores VARY by product (64% PingFederate/PingAccess · 67% PingDirectory · 68% DaVinci · 70% Advanced Identity Cloud/Governance · 75% PingOne) — verified per exam.</text>')
     c.raw('<text x="40" y="404" font-size="9.5" font-weight="400" fill="#374151">'
           'Modeled free in Python: program-by-product · portfolio-to-function map · authN-vs-authZ · SSO/federated trust · signed assertion (forgery rejected) · least-privilege OAuth scopes ·</text>')
     c.raw('<text x="40" y="421" font-size="9.5" font-weight="400" fill="#374151">'

@@ -179,7 +179,7 @@ off-cluster.
 - **State the recovery objectives before choosing a mechanism.** Recovery
   time and recovery point objectives determine whether a stretched
   cluster is warranted or whether backup and restore suffices. Choosing
-  the mechanism first and deriving the objectives from it is backwards
+  the mechanism first and deriving the objectives from it is backward
   and expensive.
 - **Do not let a stretched cluster substitute for backup in the
   design document.** If the document does not have both, it is incomplete
@@ -309,7 +309,7 @@ loss. Test the failure you are claiming to survive.
 | VMs do not restart after host failure | HA admission control exhausted, or HA disabled |
 | Restore succeeds but application does not start | Backup was crash-consistent where the application needed quiescing |
 
-The last row is the one that turns a successful backup programme into a
+The last row is the one that turns a successful backup program into a
 failed recovery, and it is found only by testing the restore rather than
 the backup.
 

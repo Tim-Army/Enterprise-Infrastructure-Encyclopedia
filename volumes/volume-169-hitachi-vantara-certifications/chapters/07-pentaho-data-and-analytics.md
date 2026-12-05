@@ -54,7 +54,7 @@ python3 - <<'EOF'
 SOURCE = [
   {"order":1,"region":"East","amount":"120","status":"paid"},
   {"order":2,"region":"West","amount":"80", "status":"paid"},
-  {"order":3,"region":"East","amount":"200","status":"cancelled"},
+  {"order":3,"region":"East","amount":"200","status":"canceled"},
 ]
 def pdi_transformation(rows):
     # step: filter (keep paid) -> step: calculate (amount to number + tax) -> step: output
@@ -89,7 +89,7 @@ EOF
 
 **Expected result:** A PDI transformation filtering to paid orders and calculating a taxed amount, a job orchestrating it, and a Business Analytics report aggregating by region. The lesson is Pentaho: Data Integration (PDI) builds visual ETL transformations orchestrated by jobs, and Business Analytics reports and dashboards over the prepared data — PDI feeds analytics, the two halves of the Pentaho track and the data-software side of Hitachi Vantara.
 
-**Negative test:** Reporting directly on the raw source without the PDI transformation. Cancelled orders and string amounts corrupt the totals; the ETL transformation (filter, type-convert, calculate) is what prepares clean, correct data for the analytics to present.
+**Negative test:** Reporting directly on the raw source without the PDI transformation. Canceled orders and string amounts corrupt the totals; the ETL transformation (filter, type-convert, calculate) is what prepares clean, correct data for the analytics to present.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

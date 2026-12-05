@@ -697,7 +697,7 @@ Common problems:
 | `register.py: chapter already in book.yml` | The chapter was registered before | Do not register it twice; edit the files by hand if needed |
 | A table has no CSV link | Its heading does not match the exporter's patterns, or the file name does not end in `-map.md` or `-crosswalk.md` | Use the exact heading and file-name suffix |
 | The link check fails on `temp/` | A `.md` file was written under `temp/` | Rename it to `.txt` |
-| A pushed change is not on the site | A newer push cancelled the Pages build in progress | Check that the newest build succeeded |
+| A pushed change is not on the site | A newer push canceled the Pages build in progress | Check that the newest build succeeded |
 | An agent stopped part way | A usage limit was reached | Resume the same agent with a message saying where it stopped |
 
 ## Security and Best Practices

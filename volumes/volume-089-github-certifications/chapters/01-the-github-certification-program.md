@@ -117,7 +117,7 @@ PY
 
 **Expected result:** the five certifications mapped to their focus.
 
-**Negative test:** plan to sit **Administration** to learn Git basics; **Foundations** grounds Git and
+**Negative test:** plan to take **Administration** to learn Git basics; **Foundations** grounds Git and
 collaboration — start there.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

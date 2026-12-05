@@ -31,7 +31,7 @@ The **Wiz Certified** program launched in February 2025 and is an *expanding por
 
 ## What is published
 
-Wiz publishes the program, the delivery model, and the **Defend Fundamentals specifics**: **60 multiple-choice questions in 150 minutes**, a **two-year certification**, and a **shareable badge**. Wiz recommends the *Wiz for Threat Detection and Response* course plus **two months of hands-on time** in Wiz Defend before sitting it.
+Wiz publishes the program, the delivery model, and the **Defend Fundamentals specifics**: **60 multiple-choice questions in 150 minutes**, a **two-year certification**, and a **shareable badge**. Wiz recommends the *Wiz for Threat Detection and Response* course plus **two months of hands-on time** in Wiz Defend before taking it.
 
 > **The published-versus-portal split:** Defend Fundamentals' mechanics are public and stated here. Exact question counts and durations for Cloud User and Cloud Fundamentals are not uniformly published; this volume asserts the Defend numbers and points at the Wiz Certified homepage for the rest. Training is **free** through the CloudSec Academy — this is a low-barrier program to *learn*, with proctored exams to *certify*.
 

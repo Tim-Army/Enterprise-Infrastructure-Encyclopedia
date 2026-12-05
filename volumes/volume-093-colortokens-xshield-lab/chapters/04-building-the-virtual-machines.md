@@ -309,7 +309,7 @@ curl -sSI https://ubuntu.com | head -1
 ```
 
 Expected: `HTTP/2 200`. If this fails, fix it now. An agent that cannot
-resolve DNS or reach port 443 outbound will never enrol, and that is the
+resolve DNS or reach port 443 outbound will never enroll, and that is the
 number-one cause of a stuck onboarding.
 
 **Part 6 — Enable routing**

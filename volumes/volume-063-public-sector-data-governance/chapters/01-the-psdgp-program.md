@@ -122,7 +122,7 @@ PY
 **Expected result:** `eligible: True {'degree+exp': True, 'core-cert': False}` — the
 degree-plus-experience path qualifies; a core ICCP cert (DGSP) is the alternate.
 
-**Negative test:** assume anyone may sit; PSDGP has an **education + experience** gate (or a
+**Negative test:** assume anyone may take the exam; PSDGP has an **education + experience** gate (or a
 core-cert alternate) — check before registering.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

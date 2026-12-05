@@ -196,7 +196,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Configure.**
 
-1. In the profile `lab-system` under *Endpoint Profiles > System Settings*, set the log *Level* to Info and tick every entry under *Features*.
+1. In the profile `lab-system` under *Endpoint Profiles > System Settings*, set the log *Level* to Info and select every entry under *Features*.
 
    ```text
    system/log_settings/level=6

@@ -82,7 +82,7 @@ Get-NetIPAddress -InterfaceAlias "*VMnet3*" -AddressFamily IPv4 -ErrorAction Sil
 
 **Expected result.** No output. The host cannot reach `10.10.30.0/24` directly — exactly the property that later lets `il-gw` be the single, complete enforcement point for the PLC.
 
-**Negative test.** Tick "Connect a host virtual adapter" for VMnet3 and the host gains a direct path to the PLC that bypasses `il-gw`. Every enforcement result in Chapter 08 would then be a lie, because you would be testing from a host that does not traverse the choke point. Leave it unchecked.
+**Negative test.** Select "Connect a host virtual adapter" for VMnet3 and the host gains a direct path to the PLC that bypasses `il-gw`. Every enforcement result in Chapter 08 would then be a lie, because you would be testing from a host that does not traverse the choke point. Leave it unchecked.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

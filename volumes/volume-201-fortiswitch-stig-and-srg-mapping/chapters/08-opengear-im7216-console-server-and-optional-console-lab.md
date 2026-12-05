@@ -321,7 +321,7 @@ Press Enter at the console. The FortiSwitchOS login prompt appears. Log in, run 
    Restart `freeradius` on both servers. On `gw-201`, allow UDP 1812 and 1813 from `10.200.0.13` to `10.200.0.42` and `10.200.0.43`.
 
 2. On the console server, create groups named `netops` (access to ports 1 and 2) and `audit` (no ports). Keep the built-in `admin` group for the administrators.
-3. Under *Serial & Network > Authentication*, choose the *RADIUSDownLocal* method: remote first, and local only when the RADIUS servers are down. Enter both servers as a comma-separated list (each is tried in turn), the shared secret, and, if you want a separate accounting list, the accounting servers (otherwise the same servers are used). Choose **MS-CHAPv2**, the default for new configurations, and tick **Require Message-Authenticator**, which blocks a forged reply (the BlastRADIUS attack).
+3. Under *Serial & Network > Authentication*, choose the *RADIUSDownLocal* method: remote first, and local only when the RADIUS servers are down. Enter both servers as a comma-separated list (each is tried in turn), the shared secret, and, if you want a separate accounting list, the accounting servers (otherwise the same servers are used). Choose **MS-CHAPv2**, the default for new configurations, and select **Require Message-Authenticator**, which blocks a forged reply (the BlastRADIUS attack).
 4. Create two RADIUS users, `lab-netops` and `lab-audit`, and give each its group with the standard `Framed-Filter-Id` attribute, which the console server reads in the form `:group_name=<group>:`. In FreeRADIUS `users` (or `mods-config/files/authorize`):
 
    ```text
@@ -350,10 +350,10 @@ Press Enter at the console. The FortiSwitchOS login prompt appears. Log in, run 
 
 **Configure.**
 
-1. Under *System > Date & Time*, set the time zone, tick **Enable NTP**, enter `10.200.0.47` as the NTP server, and enter the authentication key and key index from Chapter 999. The user guide shows one NTP server field, so `ntp-201b` is not used here. Click Apply NTP Settings.
+1. Under *System > Date & Time*, set the time zone, select **Enable NTP**, enter `10.200.0.47` as the NTP server, and enter the authentication key and key index from Chapter 999. The user guide shows one NTP server field, so `ntp-201b` is not used here. Click Apply NTP Settings.
 2. Under *Status > Syslog*, set the remote syslog server address `10.200.0.45` and its port (the guide does not describe a TCP option, so use the default and record what the 5.5.3 screen offers). On `gw-201`, allow the syslog port from `10.200.0.13`.
 3. On each serial port, keep logging level 2 and set a syslog **facility and priority** for the port (for example `local0` and `info`), so the port's traffic reaches `syslog-201a`. Confirm that the storage target from Lab 8.2 is still set.
-4. Under *Alerts & Logging > SNMP*, tick **Enable the SNMP service** (it is off by default) and allow SNMP in Service Access for NET1. Create one SNMPv3 user at the `authPriv` level with SHA and AES and unique keys of at least 8 characters (generate them per Chapter 999). Create no community string, so v1 and v2c have nothing to answer with.
+4. Under *Alerts & Logging > SNMP*, select **Enable the SNMP service** (it is off by default) and allow SNMP in Service Access for NET1. Create one SNMPv3 user at the `authPriv` level with SHA and AES and unique keys of at least 8 characters (generate them per Chapter 999). Create no community string, so v1 and v2c have nothing to answer with.
 5. On the *Primary SNMP Manager* tab, add `10.200.0.49` as the manager, choose version 3, and enter the user, engine ID, security level, and keys. On `nms-201`, create the matching v3 user with that engine ID. A v3 trap is rejected if the user does not already exist on the manager.
 
 **Positive test.** The console server's time matches `ntp-201a` (compare `date -u` on both), and the status page shows the NTP server as in use. Open and close a session on port 1: `/var/log/lab201/` on `syslog-201a` holds the login, logout, and console lines. From `nms-201`:

@@ -139,7 +139,7 @@ Common failure modes:
 ## Security and Best Practices
 
 - Set a strong `root` password (or disable root SSH and use a sudo/`doas` user)
-  during `setup-alpine`, not afterwards.
+  during `setup-alpine`, not afterward.
 - Choose **openssh** over dropbear for a server, and disable password
   authentication once a key is in place.
 - Convert DHCP lab nodes to **static** addressing before they carry a service, so

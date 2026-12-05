@@ -18,8 +18,8 @@ applies) and is often described as the "technician's CISSP": the same breadth of
 concepts, focused on **doing** rather than governing.
 
 Following the outline effective **September 2024** and a **new item format in
-2025**, the exam moved to **Computer Adaptive Testing** with a **700/1000** pass
-mark across seven weighted domains:
+2025**, the exam moved to **Computer Adaptive Testing** with a **700/1000** passing
+score across seven weighted domains:
 
 | # | Domain | Weight |
 |---|--------|--------|

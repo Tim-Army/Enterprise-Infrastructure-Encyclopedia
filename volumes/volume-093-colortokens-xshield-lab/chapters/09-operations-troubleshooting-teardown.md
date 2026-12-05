@@ -15,7 +15,7 @@ actually hit — on the real product and on the native equivalent.
 
 **Walkthrough — the five failures that account for most tickets**
 
-**Failure 1 — Agent will not enrol / asset never becomes “Reachable”
+**Failure 1 — Agent will not enroll / asset never becomes “Reachable”
 (Track 1).** Cause, in order of likelihood: DNS cannot resolve the
 instance FQDN; outbound 443 to Xshield is blocked; a competing firewall
 product on Windows; a proxy in the path. Diagnose:
@@ -75,7 +75,7 @@ Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_D
 ```
 
 **Expected result.** A repeatable, five-check diagnostic routine
-covering enrolment, over-tight policy, under-tight policy, OT flow
+covering enrollment, over-tight policy, under-tight policy, OT flow
 breakage, and host performance.
 
 **Negative test.** Try to diagnose a dropped flow with no logging

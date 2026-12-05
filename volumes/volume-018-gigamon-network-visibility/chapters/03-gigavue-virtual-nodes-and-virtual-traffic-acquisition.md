@@ -347,7 +347,7 @@ agent or provider mirroring before the fabric can process it.
 ```
 
 **Expected result:** only the selected cloud traffic is filtered, optionally transformed,
-and tunneled to the tool — the monitoring session is the cloud analogue of Flow Mapping
+and tunneled to the tool — the monitoring session is the cloud analog of Flow Mapping
 (Chapter 05), deciding what happens to acquired traffic.
 
 **Negative test:** forward all tapped traffic to a tool in another VPC with no tunnel; it never

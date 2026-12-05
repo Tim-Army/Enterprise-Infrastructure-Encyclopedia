@@ -21,7 +21,7 @@
 
 **Objective.** Understand the real deployment.
 
-**Track 1 — Walkthrough.** The **APIC** cluster is the single point of configuration for the Nexus 9000 spine-leaf fabric. You model applications as **tenants → application profiles → EPGs**, connect EPGs to **bridge domains**, and control traffic with **contracts**. The **ACI Simulator** reproduces the APIC control plane for practising configuration, though it does not forward data-plane traffic — which is why Track 2 builds the enforcement result.
+**Track 1 — Walkthrough.** The **APIC** cluster is the single point of configuration for the Nexus 9000 spine-leaf fabric. You model applications as **tenants → application profiles → EPGs**, connect EPGs to **bridge domains**, and control traffic with **contracts**. The **ACI Simulator** reproduces the APIC control plane for practicing configuration, though it does not forward data-plane traffic — which is why Track 2 builds the enforcement result.
 
 **Expected result (design).** An APIC managing EPGs and contracts. Track 2 makes the whitelist enforcement concrete.
 

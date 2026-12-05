@@ -73,7 +73,7 @@ by [EDITORIAL_STANDARDS.md](../../EDITORIAL_STANDARDS.md).
 This volume maps to Microsoft's **Microsoft 365** and **Security** role-based
 certifications, as recorded in
 [CERTIFICATION_BLUEPRINTS.md](../../CERTIFICATION_BLUEPRINTS.md). The broader
-role-based program beyond Azure is catalogued in Volume XXXVIII; this is a
+role-based program beyond Azure is cataloged in Volume XXXVIII; this is a
 product/administration volume mapped to the exams below.
 
 | Certification | Exam | Primarily covered by |

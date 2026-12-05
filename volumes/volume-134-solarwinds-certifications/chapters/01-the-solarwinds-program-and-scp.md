@@ -36,7 +36,7 @@ The program is deliberately simple, described by SolarWinds as **three easy step
 
 Exams are delivered by **PSI Services** using proprietary **remote proctoring** — "anywhere, anytime testing with integrity." That means an ID check, environment and system requirements, a compatibility check beforehand, and admission rules you should read rather than discover on exam day. Special accommodations are available.
 
-### Who should sit it, and validity
+### Who should take it, and validity
 
 **There are no eligibility prerequisites** — SolarWinds does not gate registration, so you can schedule with PSI as soon as you have registered on the SolarWinds site. What SolarWinds publishes instead is a **recommended profile**, and it is worth measuring yourself against honestly:
 

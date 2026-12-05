@@ -14,7 +14,7 @@ def ch01():
                   "a monthly cost guardrail budget ($10, 80% threshold) is created and confirmed with a near-zero "
                   "actual spend. A sample workload registers in the Well-Architected Tool, returning a "
                   "WorkloadId. As a negative test, a second budget is submitted with an invalid time unit "
-                  "(FORTNIGHTLY instead of a supported value); the Budgets API returns a ValidationException "
+                  "(BIWEEKLY instead of a supported value); the Budgets API returns a ValidationException "
                   "rather than creating a partially configured guardrail, confirming malformed input is rejected "
                   "outright.")
     c.node_box(60, 140, 260, 120, "mgmt", [
@@ -30,7 +30,7 @@ def ch01():
     c.connector(320, 200, 400, 200, "mgmt")
     c.node_box(700, 140, 220, 120, "warn", [
         Line("Negative Test", 12, 700, "#7f1d1d"),
-        Line("TimeUnit: FORTNIGHTLY", 10.5, 700, "#7f1d1d"),
+        Line("TimeUnit: BIWEEKLY", 10.5, 700, "#7f1d1d"),
         Line("(invalid)", 10.5, 700, "#7f1d1d"),
         Line("→ ValidationException", 10.5, 700, "#7f1d1d"),
     ])

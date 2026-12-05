@@ -48,7 +48,7 @@ Two things are *not* on the public pages, and the same discipline applies as eve
 
 > **Question count and passing score live in the per-exam Exam Guides, which sit behind a free sign-in. No validity or expiration policy is stated on any public page.** This volume asserts none of these. Get them from the Exam Guide for your exam, and treat any third-party source stating them as unverified.
 
-The honest summary: New Relic publishes roughly everything a candidate needs to *decide*, and keeps the details a candidate needs to *sit the exam* one free registration away. That is a much better deal than most vendors offer, and it still leaves numbers you should refuse to take from a search result.
+The honest summary: New Relic publishes roughly everything a candidate needs to *decide*, and keeps the details a candidate needs to *take the exam* one free registration away. That is a much better deal than most vendors offer, and it still leaves numbers you should refuse to take from a search result.
 
 ## Hands-On Lab
 

@@ -57,7 +57,7 @@ exam assumes, not a gate you must pass through:
 - **Specialty** — deep expertise in one technical domain. 170 minutes,
   65 questions.
 
-You may sit a professional exam first. Whether you *should* is a different
+You may take a professional exam first. Whether you *should* is a different
 question, addressed in [Chapter 12](12-the-professional-tier-solutions-architect-devops-engineer-and-generative-ai-developer.md).
 
 ### The twelve current certifications
@@ -146,7 +146,7 @@ quietly changes.
   aimed.
 - **Sequence recertification deliberately.** Because a higher certification
   extends lower ones, a reader planning both an associate and a
-  professional exam should sit them close enough together that the
+  professional exam should take them close enough together that the
   professional pass carries the associate's clock forward, rather than
   renewing the associate separately.
 - **Budget for reading speed, not just knowledge.** The format differences
@@ -166,7 +166,7 @@ quietly changes.
 ```text
 # Rate each certification 1-5 for current readiness. Below 3 means the
 # volume chapters listed need lab time before the exam is worth booking.
-# Only fill rows you actually intend to sit — most readers need two or
+# Only fill rows you actually intend to take — most readers need two or
 # three, not twelve.
 
 Level        | Certification (code)             | Chapters      | Rating
@@ -223,7 +223,7 @@ TRACKER
   language version, not to CLF-C02. Read which noun the notice attaches to
   before concluding a certification is closing.
 - **Verify the level's format, not just its name.** If you have prepared
-  for a 65-question associate exam and are sitting a 75-question
+  for a 65-question associate exam and are taking a 75-question
   professional one, the pacing plan is wrong even if the knowledge is
   right. Confirm duration and question count from the exam page.
 - **Recertification assumptions age badly.** Before relying on a higher
@@ -282,7 +282,7 @@ reproductions of any AWS exam item)*
 3. Which certification was previously named SysOps Administrator –
    Associate, and did its exam code prefix change?
 4. Distinguish the audiences for Cloud Practitioner and AI Practitioner,
-   and name one reader who should sit neither.
+   and name one reader who should take neither.
 5. How does earning a professional certification affect the validity of an
    associate one you already hold, and where would you confirm that?
 
@@ -958,7 +958,7 @@ up.
    currency check in Chapter 13 is due.
 
 2. **Confirm three codes (target 10 minutes).** For three certifications
-   you might sit, open each certification's own page and extract the code
+   you might take, open each certification's own page and extract the code
    from its Skill Builder exam-prep link.
 
    **Expected result:** three codes confirmed from primary sources, not
@@ -1017,7 +1017,7 @@ code from AWS's own pages rather than from any summary, including this one.
       suffix.
 - [ ] Knows CloudOps Engineer – Associate is the renamed SysOps
       Administrator.
-- [ ] Can say who should and should not sit the foundational exams.
+- [ ] Can say who should and should not take the foundational exams.
 - [ ] Understands the three-year validity and how higher certifications
       extend lower ones.
 - [ ] Has confirmed at least three exam codes from primary AWS sources.

@@ -10,7 +10,7 @@
 
 ## Theory and Architecture
 
-Four CNCF associate exams cover how software is **delivered, catalogued, and
+Four CNCF associate exams cover how software is **delivered, cataloged, and
 governed** on Kubernetes — all multiple-choice, 90 minutes, no prerequisite:
 
 - **Certified Argo Project Associate (CAPA)** — the Argo ecosystem. Domains:
@@ -518,7 +518,7 @@ scoped **PolicyException** instead, keeping the policy in force elsewhere.
 
 ## Summary and Completion Checklist
 
-Four associates cover delivering, cataloguing, and governing software on
+Four associates cover delivering, cataloging, and governing software on
 Kubernetes: **CAPA** (Argo: Workflows/CD/Rollouts/Events), **CGOA** (GitOps
 terminology, the four principles, patterns, tooling), **CBA** (Backstage dev
 workflow, infrastructure, catalog, customization), and **KCA** (Kyverno

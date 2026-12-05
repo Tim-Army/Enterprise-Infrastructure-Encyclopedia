@@ -20,9 +20,9 @@ EDI is still the backbone of supply chains, retail, healthcare, and logistics. B
 Boomi models partner exchange with **Trading Partners**:
 
 - A **Trading Partner** component represents **one partner** (a specific supplier or customer) and its **communication** setup (how you connect — AS2, SFTP, etc.) and **document standards**.
-- The **Trading Partner step** in a process **sends to or receives from** a partner, handling the EDI envelope and acknowledgements.
+- The **Trading Partner step** in a process **sends to or receives from** a partner, handling the EDI envelope and acknowledgments.
 - **Standards** define the document formats:
-  - **X12** — the dominant standard in North America. Documents are identified by **numeric transaction sets**: **850** (Purchase Order), **810** (Invoice), **856** (Advance Ship Notice), **997** (Functional Acknowledgement).
+  - **X12** — the dominant standard in North America. Documents are identified by **numeric transaction sets**: **850** (Purchase Order), **810** (Invoice), **856** (Advance Ship Notice), **997** (Functional Acknowledgment).
   - **EDIFACT** — the international standard (ORDERS, INVOIC, DESADV), common in Europe and global trade.
   - **CUSTOM** — flat-file and other partner-specific formats.
 
@@ -42,7 +42,7 @@ Flow extends Boomi from **system integration** to **human-centered applications*
 
 This chapter covers two entry-level tracks:
 
-- **Associate EDI for X12** — validates configuring **Trading Partners** and handling **X12** EDI: parsing and generating transaction sets (850, 810, 856), envelopes, and acknowledgements.
+- **Associate EDI for X12** — validates configuring **Trading Partners** and handling **X12** EDI: parsing and generating transaction sets (850, 810, 856), envelopes, and acknowledgments.
 - **Associate Flow Essentials** — validates building **low-code workflow apps**: steps, user interfaces, decisions, and calling integrations.
 
 Both are foundational, open-book/open-platform credentials that specialize Boomi skills into **partner exchange** and **human workflow** respectively. The lab exercises both. *(Flow's low-code app-building echoes the low-code platforms elsewhere on this shelf, e.g. [Pega (Vol CLXIV)](../../volume-164-pega-certifications/README.md) and [ServiceNow (Vol LXXX)](../../volume-080-servicenow-certifications/README.md).)*

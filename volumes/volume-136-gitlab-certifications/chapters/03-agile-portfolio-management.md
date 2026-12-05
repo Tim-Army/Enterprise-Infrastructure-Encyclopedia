@@ -74,7 +74,7 @@ EOF
 
 **Expected result:** Scoped labels replace one another within `workflow::` while `priority::high` survives (different scope); unscoped labels accumulate until the issue sits in three columns simultaneously. That accumulation is precisely the failure scoped labels exist to prevent, and it is why board design starts with choosing a scope.
 
-**Negative test:** Building a workflow board on plain labels and relying on people to remove the old one — they forget under pressure, and within a fortnight the board is a lie.
+**Negative test:** Building a workflow board on plain labels and relying on people to remove the old one — they forget under pressure, and within two weeks the board is a lie.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -93,7 +93,7 @@ sudo nft list set inet guardicore app_tier
 sudo nft delete element inet guardicore app_tier '{ 10.10.20.13 }'
 ```
 
-Order: in nftables the first matching rule wins, so a `drop` for a dangerous port placed before the `accept` fall-through enforces "block wins" — the native analogue of ordering a block rule ahead of allows.
+Order: in nftables the first matching rule wins, so a `drop` for a dangerous port placed before the `accept` fall-through enforces "block wins" — the native analog of ordering a block rule ahead of allows.
 
 **Expected result.** Membership (the label), not a rule edit, decides access; ordering a block ahead of allows enforces it first.
 

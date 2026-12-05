@@ -21,7 +21,7 @@
 | Work in cloud or migrations | **Specialist: Cloud** or **Migration** ($300) | 04, 06 |
 | Design whole solutions | **Expert: Platform Architect** ($400) | all |
 
-**Start with the Associate**, for a reason that is more than convention: it costs $200, covers the foundations the others assume — and, critically, **renews itself automatically** once you earn any higher certification. Sit it first and it maintains itself for as long as you keep progressing.
+**Start with the Associate**, for a reason that is more than convention: it costs $200, covers the foundations the others assume — and, critically, **renews itself automatically** once you earn any higher certification. Take it first and it maintains itself for as long as you keep progressing.
 
 The **Implementation versus Support** split is worth choosing deliberately rather than by availability. Implementation is about deploying correctly; Support is about diagnosing something already deployed and misbehaving. They are different skills, and the certification that matches your actual work is the one worth holding.
 
@@ -73,7 +73,7 @@ cat > my-everpure-plan.md <<'EOF'
 Products I work with:  FlashArray / FlashBlade / Portworx / Evergreen//One
 My role:               operate / implement / support / architect
 STEP 1:  Associate — Data Storage (DSA)          $200
-         ...sit this FIRST: it auto-renews when you earn any higher certification
+         ...take this FIRST: it auto-renews when you earn any higher certification
 STEP 2:  Professional matching daily work        $300
          FlashArray Storage | FlashBlade Storage | Portworx Enterprise | Cyber Resilience
 STEP 3:  Specialist (narrow) or Expert (broaden) $300 / $400
@@ -91,9 +91,9 @@ EOF
 cat my-everpure-plan.md
 ```
 
-**Expected result:** A plan that sits the Associate first to exploit auto-renewal, then progresses by role, and records the expiry date at pass time. The Implementation-versus-Support note is deliberate: choosing by what you actually do produces a more credible credential than choosing by whichever exam is scheduled soonest.
+**Expected result:** A plan that takes the Associate first to exploit auto-renewal, then progresses by role, and records the expiry date at pass time. The Implementation-versus-Support note is deliberate: choosing by what you actually do produces a more credible credential than choosing by whichever exam is scheduled soonest.
 
-**Negative test:** Skipping the Associate to go straight to a Professional — you forgo a $200 credential that would then have maintained itself for free, and you sit the higher exam without the foundation it assumes.
+**Negative test:** Skipping the Associate to go straight to a Professional — you forgo a $200 credential that would then have maintained itself for free, and you take the higher exam without the foundation it assumes.
 
 **Rollback:** Keep the plan.
 
@@ -141,7 +141,7 @@ EOF
 
 ## Summary and Completion Checklist
 
-- [ ] A role-matched certification chosen, with the Associate sat first for auto-renewal.
+- [ ] A role-matched certification chosen, with the Associate taken first for auto-renewal.
 - [ ] Implementation and Support distinguished as different jobs.
 - [ ] Both recertification paths understood, including CEE's limitation to select FlashArray exams.
 - [ ] Everpure placed against NetApp, Dell, and the data-protection volumes.

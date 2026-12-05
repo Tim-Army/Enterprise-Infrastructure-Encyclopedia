@@ -53,7 +53,7 @@ object-state question it was never built to hold is not.
 ### Logging and tracing
 
 **Logging** in Kubernetes has no built-in aggregation — kubelet retains
-each container's stdout/stderr locally and rotates it, full stop. A
+each container's stdout/stderr locally and rotates it, period. A
 production logging pipeline needs a node-level collector (Fluent Bit or
 the Fluentd/Fluent Bit successor ecosystem, or an OpenTelemetry Collector
 running in agent mode) running as a DaemonSet ([Chapter 03](03-kubernetes-workloads-scheduling-and-capacity.md)) that tails

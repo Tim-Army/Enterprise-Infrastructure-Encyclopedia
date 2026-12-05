@@ -14,7 +14,7 @@ Earning and keeping Veeam credentials in 2026 follows the new model. For **VMCE+
 required Veeam University Pro trainings** (Backup & Replication: Configure/Manage/Recover; Veeam ONE;
 Veeam Recovery Orchestrator — about 55+ hours) **before** booking the **Pearson VUE** exam (100
 questions, 150 minutes). For **VMCSE**, hold a valid **VMCE+** and complete the **Enterprise Data
-Security** training, then sit the exam when it launches in **Q2 2026**. Holders of the legacy **VMCE**
+Security** training, then take the exam when it launches in **Q2 2026**. Holders of the legacy **VMCE**
 should migrate to **VMCE+** before the VMCE exam retires on **31 March 2026** (VMCA already retired 30
 November 2025). Certifications carry a validity period and are re-earned by passing the current version;
 because Veeam ties exams to product versions (VMCE+ = **v13**), plan to re-certify as the platform
@@ -94,7 +94,7 @@ from datetime import date
 vmce_retires = date(2026, 3, 31)
 today = date(2026, 7, 29)
 status = "PAST DEADLINE — VMCE exam retired; go straight to VMCE+" if today > vmce_retires else \
-         f"{(vmce_retires - today).days} days left to sit VMCE"
+         f"{(vmce_retires - today).days} days left to take VMCE"
 print(f"VMCE exam retirement: {vmce_retires} -> {status}")
 print("VMCSE path: valid VMCE+  +  Enterprise Data Security training  ->  VMCSE exam (Q2 2026)")
 PY
@@ -103,7 +103,7 @@ PY
 **Expected result:** the VMCSE prerequisites and a clear read that VMCE has retired — plan directly for
 VMCE+.
 
-**Negative test:** bank on sitting VMCE now; it retired 31 March 2026 — pursue **VMCE+** instead.
+**Negative test:** bank on taking VMCE now; it retired 31 March 2026 — pursue **VMCE+** instead.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

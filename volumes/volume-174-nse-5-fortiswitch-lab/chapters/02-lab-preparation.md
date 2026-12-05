@@ -257,7 +257,7 @@ seconds; if your devices use a longer interval, raise it.
   has no host IP address, and is not connected to the Nexus.
 - **Remove temporary access.** The switch's temporary VLAN 99 address and the
   Nexus access port used for the firmware upgrade are removed at the end of Lab
-  2.4 by the factory reset; shut the Nexus port afterwards.
+  2.4 by the factory reset; shut the Nexus port afterward.
 - **Treat the RADIUS secret as a secret.** Use a long random value, keep it out
   of screenshots and notes, and limit `clients.conf` to the three source
   networks this lab needs.
@@ -886,7 +886,7 @@ NIC appears in FortiOS as `port3` (C2) or `port4` (C3).
 **Negative test:** On Option A, clear the mask and repeat the check. LLDP from
 FGT-1 still appears on the tap device but no longer on the NIC, because the
 bridge now drops it; with `fortilink-neighbor-detect lldp`, a switch on the far
-side would never be discovered. Restore the mask afterwards:
+side would never be discovered. Restore the mask afterward:
 
 ```bash
 # on proxmox-1

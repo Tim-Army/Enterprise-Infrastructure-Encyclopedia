@@ -9,7 +9,7 @@ Third-party exam-dump sites were excluded as sources.
 
 **How access works.** GIAC is owned by the **SANS Institute**. Each certification aligns to a SANS
 course (**SEC/FOR/LDR/ICS** numbers) delivered live or on-demand with hands-on labs, but the course
-is **not required** to sit the exam. Exams are **proctored** (Pearson VUE testing centers or remote
+is **not required** to take the exam. Exams are **proctored** (Pearson VUE testing centers or remote
 proctoring) and **open-book** (a printed personal index is permitted), and many include **CyberLive**
 — hands-on practical testing on live virtual machines with real tools. Certifications are valid
 **four years** and renew through continuing professional education (CPE) or re-examination.

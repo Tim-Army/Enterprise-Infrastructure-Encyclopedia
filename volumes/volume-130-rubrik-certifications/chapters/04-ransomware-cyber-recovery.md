@@ -85,7 +85,7 @@ EOF
 
 ```bash
 python3 - <<'EOF'
-# An IOC (malicious file hash / path) is discovered today; hunt backwards to scope the intrusion
+# An IOC (malicious file hash / path) is discovered today; hunt backward to scope the intrusion
 ioc = "evil.dll"
 snapshots = {
   "Jul 01": [], "Jul 15": [], "Jul 28": ["evil.dll"],   # first appearance

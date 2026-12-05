@@ -1,6 +1,6 @@
 # Chapter 01: The Ping Identity Certification Program
 
-![The Ping Identity certification program and the portfolio beneath it. The program is product-specific: proctored exams at the Certified Professional level, plus Advanced Administrator and Expert tiers, each tied to a product in the portfolio. Certified Professional exams include PingFederate for federation, PingAccess for access management, PingDirectory for the directory, PingOne for cloud SSO and MFA, PingOne DaVinci for identity orchestration, PingOne Advanced Identity Cloud, PingOne Identity Governance, and PingAM for access management. Each exam is remotely proctored, multiple choice, roughly seventy questions in ninety minutes, priced around three hundred ninety-five US dollars, with pass marks that vary by product from sixty-four to seventy-five percent, and a voucher valid for a single attempt. The PingFederate exam is seventy items with a sixty-four percent pass mark. Preparation is through Ping Identity Training with learning pathways and on-demand courses. The portfolio reflects the 2023 Ping Identity and ForgeRock merger, spanning Ping-origin products PingFederate, PingAccess, PingDirectory, PingOne, PingID, PingOne DaVinci, and PingOne Protect, and ForgeRock-origin products rebranded as PingOne Advanced Identity Cloud, PingAM, PingIDM, PingDS, PingGateway, and PingOne Identity Governance, covering workforce identity, customer identity, federation, access management, directory, governance, orchestration, and threat protection.](../../../diagrams/volume-150-ping-identity-certifications/chapter-01-certification-program.svg)
+![The Ping Identity certification program and the portfolio beneath it. The program is product-specific: proctored exams at the Certified Professional level, plus Advanced Administrator and Expert tiers, each tied to a product in the portfolio. Certified Professional exams include PingFederate for federation, PingAccess for access management, PingDirectory for the directory, PingOne for cloud SSO and MFA, PingOne DaVinci for identity orchestration, PingOne Advanced Identity Cloud, PingOne Identity Governance, and PingAM for access management. Each exam is remotely proctored, multiple choice, roughly seventy questions in ninety minutes, priced around three hundred ninety-five US dollars, with passing scores that vary by product from sixty-four to seventy-five percent, and a voucher valid for a single attempt. The PingFederate exam is seventy items with a sixty-four percent passing score. Preparation is through Ping Identity Training with learning pathways and on-demand courses. The portfolio reflects the 2023 Ping Identity and ForgeRock merger, spanning Ping-origin products PingFederate, PingAccess, PingDirectory, PingOne, PingID, PingOne DaVinci, and PingOne Protect, and ForgeRock-origin products rebranded as PingOne Advanced Identity Cloud, PingAM, PingIDM, PingDS, PingGateway, and PingOne Identity Governance, covering workforce identity, customer identity, federation, access management, directory, governance, orchestration, and threat protection.](../../../diagrams/volume-150-ping-identity-certifications/chapter-01-certification-program.svg)
 
 *Figure 1-1. Product-specific certifications over the merged Ping + ForgeRock identity portfolio.*
 
@@ -47,9 +47,9 @@ Ping publishes the exam mechanics clearly — a refreshing contrast to the porta
 
 - **Format:** remotely **proctored**, **multiple choice**, roughly **70 questions in 90 minutes** (PingOne is 60–70; PingAM is ~100).
 - **Price:** **~$395** (€365 / £310); a voucher is valid for a **single attempt**.
-- **Pass marks vary by product:** PingFederate and PingAccess **64%**, PingDirectory **67%**, PingOne DaVinci **68%**, PingOne Advanced Identity Cloud and Identity Governance **70%**, PingOne **75%**.
+- **Passing scores vary by product:** PingFederate and PingAccess **64%**, PingDirectory **67%**, PingOne DaVinci **68%**, PingOne Advanced Identity Cloud and Identity Governance **70%**, PingOne **75%**.
 
-Preparation is via **Ping Identity Training** (learning pathways, on-demand courses, an Authorized Training Partner network). The lab reads the program by product and pass mark.
+Preparation is via **Ping Identity Training** (learning pathways, on-demand courses, an Authorized Training Partner network). The lab reads the program by product and passing score.
 
 ## Hands-On Lab
 
@@ -57,7 +57,7 @@ The labs in this volume model IAM concepts in Python at no cost — Ping is ente
 
 ### Lab 1.1 — Read the product-specific program
 
-**Objective:** Place an exam by product, portfolio heritage, and pass mark.
+**Objective:** Place an exam by product, portfolio heritage, and passing score.
 
 ```bash
 python3 - <<'EOF'
@@ -81,7 +81,7 @@ print("    cert). Pick the products your org runs.")
 print("  - TWO HERITAGES: Ping-origin (PingFederate/Access/Directory/One/DaVinci) +")
 print("    ForgeRock-origin, rebranded (Advanced Identity Cloud, PingAM, Governance).")
 print("    The 2023 merger is why the portfolio — and the program — is this broad.")
-print("  - PASS MARKS VARY by product (64%-75%). PingOne is the strictest (75%).")
+print("  - PASSING SCORES VARY by product (64%-75%). PingOne is the strictest (75%).")
 print("  - all ~$395, proctored, MC, ~70Q/90min — Ping PUBLISHES its mechanics")
 print("    (refreshingly, vs the portal-gated vendors).")
 print("\nCertify for the products you operate: a federation shop takes PingFederate; a")
@@ -90,7 +90,7 @@ print("shop takes PingOne. The program mirrors the merged portfolio, product by 
 EOF
 ```
 
-**Expected result:** The Certified Professional exams placed by product, Ping-versus-ForgeRock heritage, and their varying pass marks (64–75%), all proctored MC at ~$395. The product-specific lesson is that Ping certifies you on individual products across a merged two-heritage portfolio — you certify for the products your organization runs, not on a single general IAM ladder.
+**Expected result:** The Certified Professional exams placed by product, Ping-versus-ForgeRock heritage, and their varying passing scores (64–75%), all proctored MC at ~$395. The product-specific lesson is that Ping certifies you on individual products across a merged two-heritage portfolio — you certify for the products your organization runs, not on a single general IAM ladder.
 
 **Negative test:** Expecting one general "Ping Identity certification." The program is product-specific — PingFederate, PingAccess, PingOne, and PingAM are separate exams, and you pick the ones matching the products you operate.
 
@@ -143,4 +143,4 @@ EOF
 - [ ] The Ping program understood as product-specific, proctored, at Professional (and Advanced/Expert) levels.
 - [ ] The exams placed across the portfolio by product and Ping-versus-ForgeRock heritage.
 - [ ] The 2023 Ping + ForgeRock merger recognized as the shaper of the broad portfolio and program.
-- [ ] Published mechanics known (~$395, proctored, ~70Q/90min, pass marks 64–75%), and Ping placed in the IAM landscape.
+- [ ] Published mechanics known (~$395, proctored, ~70Q/90min, passing scores 64–75%), and Ping placed in the IAM landscape.

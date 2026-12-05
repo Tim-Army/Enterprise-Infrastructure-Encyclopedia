@@ -41,7 +41,7 @@ Microsoft Learn.
 
 For a **Microsoft 365 administrator**, the path is **MS-900 → MS-102**, with
 **MD-102** if the role owns endpoints and **MS-700/MS-721** if it owns Teams
-and voice. MS-102 is labelled **Expert** and is broad — tenant, identity,
+and voice. MS-102 is labeled **Expert** and is broad — tenant, identity,
 security, and compliance — so it rewards real administrative experience and
 the identity/security depth of the SC family (Chapter 03). Endpoint-focused
 staff should prioritize **MD-102**, which maps directly to the Intune,

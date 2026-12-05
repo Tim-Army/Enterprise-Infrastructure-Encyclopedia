@@ -63,7 +63,7 @@ Most vendor certifications expire on a clock — two years for [Confluent](../..
 
 Recertification may be required when a **major product version** materially changes the skills a certification validates. When that happens, GitLab commits to advance notice, multiple recertification options, and existing certifications remaining valid during the transition.
 
-This is a defensible model: a time-based clock assumes knowledge decays at a fixed rate, whereas version-based recertification ties revalidation to the thing that actually invalidates knowledge — the product changing. The practical implication for you is the reverse of the usual advice: there is no renewal date to diary, but you *should* track major GitLab releases, because that is what will trigger revalidation.
+This is a defensible model: a time-based clock assumes knowledge decays at a fixed rate, whereas version-based recertification ties revalidation to the thing that actually invalidates knowledge — the product changing. The practical implication for you is the reverse of the usual advice: there is no renewal date to put on your calendar, but you *should* track major GitLab releases, because that is what will trigger revalidation.
 
 ## Free preparation
 
@@ -114,17 +114,17 @@ def plan(free_path_done, practice_score, days_free_in_window):
         notes.append("Work the FREE learning path first — same content, no cost, and retakes are full price")
         ready = False
     if practice_score < PASS_PCT:
-        notes.append(f"Practice at {practice_score}% is below the {PASS_PCT}% pass mark — keep studying")
+        notes.append(f"Practice at {practice_score}% is below the {PASS_PCT}% passing score — keep studying")
         ready = False
     if days_free_in_window < 3:
         notes.append(f"Only {days_free_in_window} usable day(s) in the {WINDOW_DAYS}-day window — "
-                     "buy when you can actually sit it; enrollment auto-expires")
+                     "buy when you can actually take it; enrollment auto-expires")
         ready = False
     return ready, notes
 
 for case in [(False, 60, 10), (True, 68, 10), (True, 82, 1), (True, 88, 9)]:
     ready, notes = plan(*case)
-    print(f"\nfree_path={case[0]} practice={case[1]}% days_free={case[2]} -> {'BUY AND SIT' if ready else 'NOT YET'}")
+    print(f"\nfree_path={case[0]} practice={case[1]}% days_free={case[2]} -> {'BUY AND TAKE IT' if ready else 'NOT YET'}")
     for n in notes: print(f"   - {n}")
 
 print(f"\nMechanics: ${FEE} · {MINUTES} min · {QUESTIONS} questions · {PASS_PCT}% to pass")
@@ -133,7 +133,7 @@ print(f"Pace: {MINUTES*60/QUESTIONS:.0f} seconds per question.")
 EOF
 ```
 
-**Expected result:** Only the last case clears every gate. The 14-day window is the trap the handbook makes explicit and candidates still fall into — **purchase starts the clock**, and enrollment expires whether or not you sat the exam. Buying "to commit yourself" and then getting busy costs the full $150 with nothing to show. The closing line converts the format into a pace: 90 seconds per question.
+**Expected result:** Only the last case clears every gate. The 14-day window is the trap the handbook makes explicit and candidates still fall into — **purchase starts the clock**, and enrollment expires whether or not you took the exam. Buying "to commit yourself" and then getting busy costs the full $150 with nothing to show. The closing line converts the format into a pace: 90 seconds per question.
 
 **Negative test:** Buying the exam before working the free learning path — you pay $150 for content that was available at no cost, and a failed second attempt means paying again at full price.
 

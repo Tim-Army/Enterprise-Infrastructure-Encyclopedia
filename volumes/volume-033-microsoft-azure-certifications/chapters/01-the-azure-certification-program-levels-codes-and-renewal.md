@@ -96,7 +96,7 @@ Learn, available in the six months before expiry. There is no fee and no
 test center.
 
 Two consequences follow. First, the real cost of holding an Azure
-certification is an hour a year, not a re-sit — cheaper than the
+certification is an hour a year, not a retake — cheaper than the
 three-year proctored re-examination model AWS and others use. Second, a
 renewal assessment tracks the *current* blueprint, so a certification you
 renew is quietly re-based onto newer content each year. Fundamentals

@@ -77,7 +77,7 @@ The project finishes on day 99. The critical path runs through the requirements,
 design review, bill of materials, ordering, the 30-day hardware delivery,
 receiving, lab testing, the four cutovers, and acceptance testing. The design
 document and template development have 21 days of float, because they wait on
-the hardware, not the other way round. That is a useful insight: speeding up the
+the hardware, not the other way around. That is a useful insight: speeding up the
 design document does nothing for the finish date, while a faster supplier does.
 
 ### Critical path definitions

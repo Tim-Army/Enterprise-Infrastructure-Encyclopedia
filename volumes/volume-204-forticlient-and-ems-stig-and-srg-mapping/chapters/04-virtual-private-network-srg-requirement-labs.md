@@ -185,7 +185,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    vpn/ipsecvpn/connections/connection/ike_settings/version=2
    ```
 
-2. Under *DH Groups*, tick group 16 or higher only, and set the phase 1 *Key Life* to 28800 seconds or less.
+2. Under *DH Groups*, select group 16 or higher only, and set the phase 1 *Key Life* to 28800 seconds or less.
 
    ```text
    vpn/ipsecvpn/connections/connection/ike_settings/dhgroup=<DH_GROUPS>
@@ -200,7 +200,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 4. Export the profile, and record the values that the release wrote in place of `<DH_GROUPS>` and `<PROPOSAL>`.
 5. Add the profile to the policy `lab-204`, and wait for the endpoint to receive it.
 
-**Positive test.** The tunnel comes up. The IKE security association on `fgt-202` shows version 2, AES-256, SHA-384, and the group you ticked, with a lifetime of 28800 seconds or less. Leave the tunnel up past a shortened key life, for example 600 seconds on both sides, and see the association renegotiate.
+**Positive test.** The tunnel comes up. The IKE security association on `fgt-202` shows version 2, AES-256, SHA-384, and the group you selected, with a lifetime of 28800 seconds or less. Leave the tunnel up past a shortened key life, for example 600 seconds on both sides, and see the association renegotiate.
 
 **Negative test.** On `fgt-202`, accept only group 16 and higher, then change the profile to a lower group: the negotiation fails, and the FortiClient log names the phase 1 failure. Do the same with an AES-128 proposal. Then put a tunnel that the gateway offers only with IKEv1 in front of the client: FortiClient 8.0 does not connect.
 
@@ -480,7 +480,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    system/log_settings/remote_logging/log_upload_ssl_enabled=1
    ```
 
-2. Confirm that the VPN feature is ticked under *Features* of the log settings.
+2. Confirm that the VPN feature is selected under *Features* of the log settings.
 3. Add the profile to the policy `lab-204`, and wait for the endpoint to receive it.
 
 **Positive test.** Connect and disconnect the tunnel `lab-204`. The log server holds a record of each event with the time, the user, and the gateway, and the records arrived over TLS.

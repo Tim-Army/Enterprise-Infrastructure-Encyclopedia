@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Place AZ-700 as the networking depth beyond AZ-104's virtual-networking
-  coverage, and identify who should sit it
+  coverage, and identify who should take it
 - Design hybrid connectivity with VPN Gateway and ExpressRoute, and choose
   between them from stated requirements
 - Explain hub-and-spoke topology, virtual network peering, and Azure
@@ -25,7 +25,7 @@ connectivity, routing design, private access to PaaS, and the
 load-balancing portfolio. It carries no announced retirement date
 (verified 23 July 2026) and renews annually.
 
-Sit it if you design or operate connectivity between Azure and
+Take it if you design or operate connectivity between Azure and
 on-premises, run a multi-region estate, or own the network in an
 organization where that is a distinct role.
 

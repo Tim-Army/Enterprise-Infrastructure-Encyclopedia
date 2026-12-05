@@ -29,7 +29,7 @@ Two distinctions the exams probe:
 
 A leaked credential is different from other findings in one crucial way: **removing it from the code does not fix it.** Git history retains the secret, and anyone who cloned or forked the repository already has it.
 
-The correct response order is: **rotate the credential first**, then remove it from the code, then consider history rewriting. Teams routinely do this backwards — deleting the line, closing the finding, and leaving a live credential in the history of a repository with fifty forks.
+The correct response order is: **rotate the credential first**, then remove it from the code, then consider history rewriting. Teams routinely do this backward — deleting the line, closing the finding, and leaving a live credential in the history of a repository with fifty forks.
 
 ## The vulnerability lifecycle
 

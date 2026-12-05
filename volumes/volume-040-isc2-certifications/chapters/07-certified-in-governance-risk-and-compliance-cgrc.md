@@ -19,7 +19,7 @@ system owners, and authorization staff who run the **Risk Management Framework
 **NIST SP 800-37 (RMF)**, **SP 800-53 (controls)**, and privacy frameworks. It
 requires **two years** of experience.
 
-The exam is **125 items in 3 hours**, pass mark **700/1000**. The outline
+The exam is **125 items in 3 hours**, passing score **700/1000**. The outline
 effective **15 June 2024** weights the domains:
 
 | # | Domain | Weight |

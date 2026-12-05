@@ -155,7 +155,7 @@ PY
 
 **Expected result:** the current exam version and the certification ladder — a prep and career plan.
 
-**Negative test:** study 8.15-only topics for an exam you will sit after 1 September 2026; prepare for
+**Negative test:** study 8.15-only topics for an exam you will take after 1 September 2026; prepare for
 **9.3** (ES|QL, semantic search, RBAC).
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

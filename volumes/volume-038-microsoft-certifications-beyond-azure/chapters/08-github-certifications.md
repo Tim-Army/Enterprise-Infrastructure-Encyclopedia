@@ -105,7 +105,7 @@ stated validity on Microsoft Learn.
 
 **Knowledge checks**
 
-1. What exam code prefix do GitHub certifications use, and where are they catalogued?
+1. What exam code prefix do GitHub certifications use, and where are they cataloged?
 2. How does GitHub Copilot (GH-300) differ from the M365 Copilot administration credential?
 3. Which GitHub credential pairs naturally with the Azure AZ-400 DevOps Expert?
 

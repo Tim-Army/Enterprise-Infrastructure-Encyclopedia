@@ -17,7 +17,7 @@ under its **One Million Certified in Cybersecurity** pledge. CC proves a
 candidate understands the foundational vocabulary and concepts that every later
 ISC2 credential assumes.
 
-The exam is **100 multiple-choice items in 2 hours**, pass mark **700/1000**,
+The exam is **100 multiple-choice items in 2 hours**, passing score **700/1000**,
 across five weighted domains. The outline effective **1 October 2025** — current
 through 31 August 2026 — weights them:
 

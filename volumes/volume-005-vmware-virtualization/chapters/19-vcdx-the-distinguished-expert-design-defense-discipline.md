@@ -107,7 +107,7 @@ questioning.
   the exact discipline the defense tests. The older VCAP-DCV Design
   (3V0-21.23) rehearses it too, but it **retired 31 July 2026** — so for
   anyone starting now, the VCF Architect exams are the on-ramp to build on.
-  Treat these not as boxes to tick toward a prerequisite but as graduated
+  Treat these not as boxes to check toward a prerequisite but as graduated
   practice for the defense itself.
 - **Prerequisites gate entry — verify the exact set.** The Distinguished
   Expert path requires specific advanced-tier certifications before you may

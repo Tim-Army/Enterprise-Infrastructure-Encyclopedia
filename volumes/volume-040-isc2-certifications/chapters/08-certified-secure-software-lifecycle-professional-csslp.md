@@ -17,7 +17,7 @@ security engineers, and DevSecOps practitioners, and it requires **four years**
 of experience in the SDLC. Where CISSP Domain 8 touches software security
 broadly, CSSLP goes deep across the whole lifecycle.
 
-The exam is **125 items in 3 hours**, pass mark **700/1000**. The outline
+The exam is **125 items in 3 hours**, passing score **700/1000**. The outline
 effective **15 September 2023** weights the domains:
 
 | # | Domain | Weight |

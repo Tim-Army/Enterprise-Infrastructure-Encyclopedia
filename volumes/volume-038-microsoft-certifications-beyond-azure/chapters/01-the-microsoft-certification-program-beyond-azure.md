@@ -60,7 +60,7 @@ outcomes and a cheaper failure surface.
 
 Treat **currency** as a first-class concern. Microsoft renames and retires
 exams frequently, so verify a target exam's **code, name, and status** on
-Microsoft Learn before investing study time, and diarize the **free renewal**
+Microsoft Learn before investing study time, and calendar the **free renewal**
 window so a hard-won credential does not lapse. For teams, map required roles
 to credentials, track renewals centrally, and use the free practice
 assessments to gate exam registration.

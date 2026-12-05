@@ -363,7 +363,7 @@ levels with different scenarios, which matters because the value is in
 working an unfamiliar problem rather than repeating a remembered one.
 
 Use the guided labs to see a feature work, then Odyssey to prove you can
-do it cold. That pairing is a closer analogue to the exams than either
+do it cold. That pairing is a closer analog to the exams than either
 half alone, and it is free.
 
 **One real gap remains.** No lab walks through deploying NSX from

@@ -98,7 +98,7 @@ flags stale study material. Here, checking currency means:
 - comparing the **exam guide's section list** against your study material;
 - reading any **program notice**, such as the Next '26 refresh.
 
-A re-levelled certification — Google Workspace Administrator now sits at
+A re-leveled certification — Google Workspace Administrator now sits at
 associate level — leaves no trace in its name.
 
 ## Cost of holding a certification

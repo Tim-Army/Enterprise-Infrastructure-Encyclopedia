@@ -297,7 +297,7 @@ and ERSPAN, so on S1 and S2 the RSPAN step is read-and-predict.
 | P3 | `P3-snmp-174`, `ubuntu-ws` to the FortiLink port, service `SNMP`, from Lab 12.2 to Lab 12.6 (C1: with source NAT) | Lab 12.6 |
 | Routes and interfaces | None added | — |
 
-On C2 that uses all three policy slots from Lab 12.2 onwards. No other lab in
+On C2 that uses all three policy slots from Lab 12.2 onward. No other lab in
 this chapter needs a policy: the fault clinic, the captures, and the hardening
 use only existing paths. If your C2 P1 does not exist, P3 is still the only
 policy this chapter adds.
@@ -385,7 +385,7 @@ paths.
 | Backups, console captures, and images | VM 140, console host | Every chapter | Yes |
 | This chapter's objects (see the names table) | Controller, `ubuntu-ws` | Labs 12.2–12.5 | Created here |
 
-Lab 12.6 removes each row and the final checklist ticks it off.
+Lab 12.6 removes each row and the final checklist checks it off.
 
 ## Implementation and Automation
 
@@ -471,7 +471,7 @@ NX-OS pattern, and the host commands their manual pages.
 
 - **Prefer SNMPv3 with authentication and privacy.** SNMPv1 and v2c send the
   community in clear text; use them only as briefly as Lab 12.2 does, and
-  remove the community afterwards. Volume CCI asks for SHA-2 authentication
+  remove the community afterward. Volume CCI asks for SHA-2 authentication
   and AES privacy (its row uses AES-256); the controller offers `aes256` as well
   (FortiLink Guide, p. 304), so use it if your SNMP manager supports it.
 - **Open only the path you need.** An SNMP poller needs one policy from the

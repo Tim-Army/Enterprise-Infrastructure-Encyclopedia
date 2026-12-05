@@ -189,7 +189,7 @@ SDSI validation is design review, and the questions are architectural:
 - **Can the design be operated and observed?** A design with no assurance
   story cannot be run safely.
 - **Does product selection follow the design or drive it?** If the design
-  reads as a product list, the reasoning ran backwards.
+  reads as a product list, the reasoning ran backward.
 
 ### The requirements-gap failure
 

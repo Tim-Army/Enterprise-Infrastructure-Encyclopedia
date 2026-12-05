@@ -216,7 +216,7 @@ candidates add 05 for EVPN campus; SEC candidates add 03 for the
 routing depth JNCIP-SEC assumes) and weekly timed scenario blocks.
 
 **JNCIE — twelve weeks minimum** on Chapter 09's regimen: weekly
-half-mocks, two full six-hour mocks as the booking gate, error journal
+half-length mock labs, two full six-hour mock labs as the booking gate, error journal
 throughout.
 
 ## Study materials

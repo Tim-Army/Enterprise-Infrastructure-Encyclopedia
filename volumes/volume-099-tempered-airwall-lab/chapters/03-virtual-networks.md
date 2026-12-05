@@ -67,7 +67,7 @@ Get-NetIPAddress -InterfaceAlias "*VMnet3*" -AddressFamily IPv4 -ErrorAction Sil
 
 **Expected result.** No output. Only `aw-gw` can reach the OT cell — exactly what an Airwall Gateway relies on to carry an un-agentable device onto the overlay.
 
-**Negative test.** Ticking the host adapter here gives a path that bypasses the gateway; the PLC could then be reached off-overlay. Leave it unchecked.
+**Negative test.** Selecting the host adapter here gives a path that bypasses the gateway; the PLC could then be reached off-overlay. Leave it unchecked.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

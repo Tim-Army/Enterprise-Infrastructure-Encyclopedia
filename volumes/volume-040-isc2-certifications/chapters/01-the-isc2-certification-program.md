@@ -5,7 +5,7 @@
 - Explain what ISC2 is and why its credentials sit at the governance and architecture tier above the vendor and CompTIA tracks.
 - Describe the ISC2 credential ladder: CC, SSCP, CISSP, CCSP, CGRC, CSSLP, and the CISSP concentrations.
 - Explain the experience requirement, endorsement, and the Associate of ISC2 path.
-- Describe the exam experience: Pearson VUE, Computer Adaptive Testing (CAT), and the 700/1000 pass mark.
+- Describe the exam experience: Pearson VUE, Computer Adaptive Testing (CAT), and the 700/1000 passing score.
 - Explain the Continuing Professional Education (CPE) and Annual Maintenance Fee (AMF) renewal model and the ISC2 Code of Ethics.
 
 ## Theory and Architecture
@@ -201,7 +201,7 @@ security profession. Its credentials form an experience-gated ladder — CC,
 SSCP, CISSP (with the ISSAP/ISSEP/ISSMP concentrations), CCSP, CGRC, and CSSLP —
 each requiring the Code of Ethics, endorsement, CPE, and an Annual Maintenance
 Fee. Exams run on Pearson VUE, CISSP and others via Computer Adaptive Testing,
-with a 700/1000 pass mark and weighted, dated exam outlines.
+with a 700/1000 passing score and weighted, dated exam outlines.
 
 - [ ] I can place ISC2 in the encyclopedia's certification stack.
 - [ ] I can name the nine credentials and their experience gates.

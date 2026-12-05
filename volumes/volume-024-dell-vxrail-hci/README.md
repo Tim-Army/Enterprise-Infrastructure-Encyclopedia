@@ -44,7 +44,7 @@ delivered and then operated:
   boot: HCI architecture and where VxRail sits among the alternatives,
   the platform and node models, VxRail Manager's role, physical
   installation, and the network prerequisites that must be correct
-  *before* deployment because they are painful to change afterwards.
+  *before* deployment because they are painful to change afterward.
 - **Chapters 04–05** cover the virtualization layer as VxRail presents
   it — vSphere and vSAN integration, and what VxRail manages on your
   behalf versus what remains yours — followed by cluster expansion,
@@ -255,7 +255,7 @@ redirect it.
 ### Study materials
 
 Dell's recommended training, transcribed from the exam descriptions with
-course numbers so they can be found in the catalogue. These are paid,
+course numbers so they can be found in the catalog. These are paid,
 commercial courses.
 
 **For D-VXR-DY-01 Deploy** — all on-demand:

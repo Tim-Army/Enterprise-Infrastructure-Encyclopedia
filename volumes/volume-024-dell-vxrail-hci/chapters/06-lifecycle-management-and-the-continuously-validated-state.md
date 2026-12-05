@@ -161,7 +161,7 @@ is more likely to fail and harder to diagnose when it does.
   updates that precede the host loop.
 - **Do not run an upgrade on a cluster that is nearly full.** It needs
   capacity to run with a host out, and the pre-check will say so, but
-  planning around it beforehand avoids a cancelled window.
+  planning around it beforehand avoids a canceled window.
 - **Decide the connectivity posture deliberately.** Connected upgrades
   are much lower friction; whether the cluster should reach the internet
   is a security decision that belongs with the security team, not with
@@ -228,7 +228,7 @@ operation, and no amount of scheduling will change that.
 ### 3. Capturing pre-upgrade evidence
 
 Whatever the outcome, the state before the change is what the
-troubleshooting afterwards is measured against:
+troubleshooting afterward is measured against:
 
 ```powershell
 $stamp = Get-Date -Format 'yyyy-MM-dd-HHmm'

@@ -209,7 +209,7 @@ PYEOF
 | Strangler migration stalls indefinitely with legacy and new systems both in production | The hardest, highest-risk portion of the legacy surface was deferred to last and never scheduled; "temporary" coexistence became permanent |
 | Modernized system reintroduces the same architectural debt within a year | Rearchitecture addressed the symptom (technology choice) without addressing the underlying cause (unclear ownership boundaries, absent testing discipline) |
 | Dual-write period produces silently diverging data between legacy and new systems | No reconciliation job or idempotency guarantee; the distributed-consistency risk was not designed for explicitly |
-| A rewrite project is cancelled after significant investment, reverting to the legacy system | Second-system-effect scope growth; original requirements were not re-validated against actual current need before committing to a full rebuild |
+| A rewrite project is canceled after significant investment, reverting to the legacy system | Second-system-effect scope growth; original requirements were not re-validated against actual current need before committing to a full rebuild |
 
 ### Troubleshooting a Stalled Migration
 

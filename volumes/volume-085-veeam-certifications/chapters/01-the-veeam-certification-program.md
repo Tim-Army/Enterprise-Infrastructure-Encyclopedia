@@ -23,7 +23,7 @@ available only through **31 March 2026** — and the **VMCA (Veeam Certified Arc
 - **VMCSE (Veeam Certified Security Expert)** — arriving **Q2 2026**, focused on cyber resilience. It
   **requires a valid VMCE+** plus the **Enterprise Data Security** training.
 
-A distinctive feature is that **attending the required trainings is a hard prerequisite** to sit the
+A distinctive feature is that **attending the required trainings is a hard prerequisite** to take the
 exam — you must complete them before scheduling. Those trainings are delivered through a **Veeam
 University Pro** subscription (sold through the Veeam channel and Authorized Education Centers, not
 directly). VMCE+ requires three courses — **Veeam Backup & Replication: Configure, Manage, and Recover**;
@@ -116,7 +116,7 @@ PY
 
 **Expected result:** the ladder with VMCA retired, VMCE ending, VMCE+ live, and VMCSE requiring VMCE+.
 
-**Negative test:** plan to sit **VMCSE** without **VMCE+**; VMCE+ is a hard prerequisite — earn it first.
+**Negative test:** plan to take **VMCSE** without **VMCE+**; VMCE+ is a hard prerequisite — earn it first.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

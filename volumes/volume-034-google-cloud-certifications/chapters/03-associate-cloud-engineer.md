@@ -276,7 +276,7 @@ gcloud compute machine-types list --filter="zone:us-central1-a AND name~'^e2-'" 
 
 **Expected result:** a short table including `e2-micro` with `guestCpus: 2`
 and `memoryMb: 1024`. Sizing is a selection problem before it is a
-provisioning problem — this is the catalogue you select from.
+provisioning problem — this is the catalog you select from.
 
 **Rollback:** None — read-only; this lab only inspects state and makes no changes, so there is nothing to revert.
 

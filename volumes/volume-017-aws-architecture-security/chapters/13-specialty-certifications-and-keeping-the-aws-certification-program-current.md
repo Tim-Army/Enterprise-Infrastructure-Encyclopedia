@@ -118,7 +118,7 @@ cadence, against primary sources.
 
 ## Design Considerations
 
-- **Do not start Advanced Networking now unless you can sit it in time.**
+- **Do not start Advanced Networking now unless you can take it in time.**
   With registration closing 25 August 2026, a plan that does not reach a
   test date before then should redirect to the networking material for its
   own sake — [Chapter 3](03-secure-networking-hybrid-connectivity-and-edge.md)

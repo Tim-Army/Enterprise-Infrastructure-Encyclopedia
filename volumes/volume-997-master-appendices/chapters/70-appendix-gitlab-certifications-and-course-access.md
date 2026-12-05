@@ -18,7 +18,7 @@ rules, and accommodation policy are all stated in the handbook rather than left 
 > **GitLab product versioning** rather than time-based expiration. Recertification may be required when a
 > major product version significantly changes the skills a certification validates; GitLab commits to
 > advance notice, multiple recertification options, and existing certifications remaining valid during
-> transition periods. Practically: there is **no renewal date to diary** — track GitLab's **major
+> transition periods. Practically: there is **no renewal date to put on your calendar** — track GitLab's **major
 > releases** instead. Contrast the time-based cycles of
 > [Confluent CXXXV](../../volume-135-confluent-certifications/README.md) and
 > [SailPoint CXXXII](../../volume-132-sailpoint-certifications/README.md) (two years) and
@@ -46,11 +46,11 @@ rules, and accommodation policy are all stated in the handbook rather than left 
 | Recommended experience | 3–6 months hands-on GitLab | 1–2 years professional development or DevSecOps |
 
 - **Passing score: 75%** for all levels, criterion-referenced, counting scored questions only.
-- **Access period: 14 days** from purchase, with **automatic unenrollment** afterward regardless of completion — the clock starts when you pay, so buy when you can sit it.
+- **Access period: 14 days** from purchase, with **automatic unenrollment** afterward regardless of completion — the clock starts when you pay, so buy when you can take it.
 - **Attempts: 2 per 14-day window.** Failing both means waiting out the window before repurchasing; purchases are unlimited but **retakes are full price with no discount**.
 - **Results immediately** on completion, then Credly badge and certificate.
 - **Requirements:** government photo ID (proctored exams), agreement to the Terms & Conditions, fee payment, and a valid email for badge delivery.
-- **Prohibited during exams:** mobile phones, smartwatches and electronic devices; reference materials, notes, and books; other people in the testing area — and explicitly **"using artificial intelligence or automated tools."**
+- **Prohibited during exams:** cell phones, smartwatches and electronic devices; reference materials, notes, and books; other people in the testing area — and explicitly **"using artificial intelligence or automated tools."**
 - **Accommodations:** email `university@gitlab.com` with documentation from a qualified professional; allow **5 business days** for review. Note the 14-day access window begins on the **approval date**.
 - **Corporate vouchers** (365-day validity) and **partner pricing** are available.
 - **Support:** `university@gitlab.com`, 2 business days, Monday–Friday 8 AM–5 PM PST.
@@ -72,7 +72,7 @@ are **Associate** level.
 
 - **Work the free learning path before buying.** Exams are $150 with no discounted retake, and the paths
   cover the same material at no cost — there is no scenario where skipping them is economical.
-- **The 14-day window is the common expensive mistake:** enrollment expires whether or not you sat the
+- **The 14-day window is the common expensive mistake:** enrollment expires whether or not you took the
   exam, so purchasing to create commitment can simply forfeit the fee.
 - **Associate exams are unproctored**, resting on the Code of Conduct rather than surveillance;
   violations carry score invalidation, certification revocation, and program bans.

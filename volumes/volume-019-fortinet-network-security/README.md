@@ -208,10 +208,10 @@ changes how the numbers should be read:
 
 **The ranges do not sum to 100% at either bound** — the minimums total
 85% and the maximums 110%. That is not an error to correct; it is what
-ranges mean. Any given sitting lands somewhere inside, and the practical
+ranges mean. Any given exam lands somewhere inside, and the practical
 consequence is that you cannot budget study time by exact proportion the
 way a Dell or Cisco blueprint allows. Plan against the *upper* bound of
-each objective, because a sitting weighted toward the top of one range is
+each objective, because an exam weighted toward the top of one range is
 entirely possible.
 
 **Content inspection is the largest single objective** at up to 30%, and
@@ -235,7 +235,7 @@ largely awareness-level.
 
 | Week | Focus | Objective weight |
 | --- | --- | --- |
-| 1 | NSE 1–3 end to end: cybersecurity awareness, threat landscape, the Fortinet portfolio, and Security Fabric concepts. Chapters 01–03. Sit all three as you finish them. | — |
+| 1 | NSE 1–3 end to end: cybersecurity awareness, threat landscape, the Fortinet portfolio, and Security Fabric concepts. Chapters 01–03. Take all three as you finish them. | — |
 | 2 | First FortiGate deployment: initial configuration, licensing, administrative access, DHCP, logging and diagnostics, hardening. Chapter 04. | part of 20–25% |
 | 3 | Interfaces, routing, NAT, VDOMs, and FGCP high availability. Chapters 04–05. Add SD-WAN load balancing from Chapter 08 here, since routing owns it. | 10–15% + rest of 20–25% |
 | 4 | Firewall policies, inspection modes, SNAT and DNAT with VIPs, and authentication — LDAP, RADIUS, FSSO. Chapter 06. | 20–25% |
