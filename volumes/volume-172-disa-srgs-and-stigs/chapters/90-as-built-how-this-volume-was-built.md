@@ -492,8 +492,15 @@ python .claude/skills/stig-volume-for/move_product.py "<product>" --check
    `cspell.json`, and `scripts/python/export_srg_tables.py`, runs the export,
    and writes the new volume's README, index, glossary, and Chapter 90.
 3. **Check.** It fails while a comment that starts `TODO stig-volume-for`
-   remains, a moved chapter names a chapter without a volume, a link of the
-   new volume does not resolve, or the export changes a file.
+   remains, a chapter of the new volume names a chapter that the volume does
+   not have and names no volume, a link to a chapter of another volume has a
+   chapter reference in its text and no volume in the text or right next to
+   it, the text of a link names one volume and the link leads to a chapter
+   of another, a link of the new volume does not resolve, a CSV link still
+   uses the address of this volume, or the export changes a file. The
+   chapters of the new volume are the chapter files of its `chapters/`
+   folder, so the check also holds after `/srg-labs-for` has added the lab
+   chapters.
 
 Two parts of a move stay with a person or Claude. The script leaves a
 reference to a group of chapters that mixes chapters that stay and chapters
@@ -518,6 +525,84 @@ five references to groups of chapters, which it lists for a person, and the
 same changes to this volume's README, index, and Chapter 90, to `book.yml`,
 and to the root `README.md` and `PROJECT_STATUS.md`. The FortiManager move
 was its first run on the repository itself.
+
+The check was corrected on 2026-12-05. Until then it took only the moved
+chapters and Chapter 90 for chapters of the new volume, and it read only one
+form as the name of a volume, "Volume CLXXII Chapter 03". So nearly every
+reference that it reported was no fault. It reported 147 in Volume CCI, 30 in
+Volume CCII, 19 in Volume CCIII, and 46 in Volume CCIV. Of these 242
+references, 206 were to a chapter that the volume got after its move. In
+Volumes CCII, CCIII, and CCIV these are the lab chapters that `/srg-labs-for`
+added, with 62 of the references. In Volume CCI they are Chapters 04 to 14 and
+999, with 144 of the references, and that workflow did not write them. Another
+30 references named their volume in another form, most of them with a comma
+("Volume CLXXII, Chapter 03"). Six were left. The check now takes every chapter
+file of the volume, and one function of the script decides whether a reference
+names its volume. `SKILL.md` lists the forms. The check also reads the text of
+a link, with two tests. A chapter reference in the text of a link to a chapter
+of another volume needs a volume, in the text or right next to the link. And
+where a chapter reference in the text of a link names a volume by its number,
+the link must lead to a chapter of that volume. The second test holds for
+every link to a chapter, a link inside the new volume included.
+
+The same function serves `--apply`, in running text and in the text of a link.
+Before the correction, `--apply` would have changed "Volume CCI, Chapter 03" to
+"Volume CCI, Volume CLXXII Chapter 03", and "Chapter 03 of Volume CCI" to
+"Volume CLXXII Chapter 03 of Volume CCI". In the text of a link to a chapter of
+this volume it did not look for a volume at all, so the link text "Volume
+CLXXII Chapter 03" would have become "Volume CLXXII Volume CLXXII Chapter 03".
+No chapter that a move rewrites holds such a form, and the two moves that the
+script has made, of FortiManager and of FortiClient and EMS, left no such text.
+So no move was affected. For the 16 products that are still here, the corrected
+script makes the same plan as the script before it, and it rewrites the 19
+chapters with their 597 chapter references in the same way.
+
+A reference that names its volume stays as it is, and a link always gets its
+new address. So if the text of a link names Volume CLXXII and the chapter of
+the link moves in this run or moved earlier, the text names the old place
+afterward. The plan lists such a text with the references that need a person,
+and the check reports it until a person has corrected it. No chapter of this
+volume has such a link today.
+
+The corrected check found the six references that were left, and one more.
+Five in Chapter 04 of Volume CCIV said "Chapter 30" and meant Chapter 30 of
+this volume. One in Chapter 03 of Volume CCI was no reference. In "120 reuse
+Chapter 02 and 22 were aligned in this chapter", the check takes 22 for a
+chapter, because a number that follows a chapter number after "and" counts
+as one. The one more was a link in Chapter 09 of Volume CCI that led to
+Chapter 02 of Volume CMI under the text "Chapter 02". All seven places were
+changed by hand, and the check now passes for the four volumes.
+
+The check still cannot see one kind of reference, and `SKILL.md` says so. In
+running text, a reference to a chapter of another volume that names no volume
+passes when the new volume has a chapter of the same number. Only a link shows
+the check where such a reference leads. So name the volume in every reference
+to a chapter of another volume.
+
+The session that made the correction tested it. Two reviewers and a skeptic,
+who had not written it, then read it on the same day. They confirmed the counts
+above and found ten points. One was that `--apply` rewrote the text of a link
+without asking whether the text already names a volume. Another reviewer and
+another skeptic then read the corrections. They held the ten points to be
+resolved and found four smaller ones, among them that nothing listed a link
+text that keeps the old place. A third reviewer and a third skeptic read those
+corrections on 2026-12-06. They held the four points to be resolved and found
+two more, both of low weight. One sentence of this section said that the second
+test of link texts holds only for a link to another volume. And the script read
+one volume where the words around a chapter reference in the text of a link
+name two. With one volume in front of the reference and another after it, it
+read the one in front. It now reads the one after it, as in "In Volume CCI,
+Chapter 03 of Volume CLXXII". In "Chapter 03 of Volume CCI and Volume CCII" it
+reads Volume CCI, as before, and the script now says so. A fourth reviewer and
+a fourth skeptic read that correction on the same day. They held the two points
+to be resolved and found one more of low weight: a volume after a link then
+also counted before a volume in the text of the link itself. A volume that the
+text of a link names for a chapter reference now counts before one next to the
+link, and the session tested this with a table of 1,620 link texts. A fifth
+reviewer and a fifth skeptic held that point to be resolved and found one of
+wording: the rule holds for each chapter reference of a link text, and the
+texts had stated it for the link as a whole. No link has one of these forms
+today. The script and this section hold the corrections of the five passes.
 
 ### Requirement labs for a product volume
 

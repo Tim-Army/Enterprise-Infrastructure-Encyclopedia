@@ -534,12 +534,18 @@ To check this volume:
   `python scripts/python/export_srg_tables.py` and confirm a clean `git status`
   afterward.
 - **The move.** `python .claude/skills/stig-volume-for/move_product.py "FortiManager" --check`
-  looks for chapter references that were not rewritten, links of this volume
-  that do not resolve, and an export that changes a file. It reports 19
-  chapter references that name no volume, and they are not faults. The check
-  knows only Chapter 01, which moved, and Chapter 90 as chapters of this
-  volume, so it reports the 18 references to Chapters 02 and 999. The other
-  one is *Volume CLXXII, Chapter 03*, where a comma follows the volume number.
+  looks for chapter references that name no volume and are not chapters of
+  this volume, links to a chapter of another volume that name a chapter and
+  no volume, links whose text names one volume while they lead to a chapter
+  of another, links of this volume that do not resolve, and an export that
+  changes a file.
+  Until 2026-12-05 it reported 19 chapter references here, and none was a
+  fault. Eleven were references to Chapters 02 and 999, which the check did
+  not know as chapters of this volume. Eight named another volume in a form
+  that the check did not read, for example *Volume CLXXII, Chapter 03*, where
+  a comma follows the volume number.
+  [Volume CLXXII's Chapter 90](../../volume-172-disa-srgs-and-stigs/chapters/90-as-built-how-this-volume-was-built.md)
+  records the correction of the check.
 - **The labs.** `python .claude/skills/srg-labs-for/labs.py FortiManager --check`
   confirms that the 17 labs hold the 79 requirements, that each lab has all of
   its parts, and that the Lab column matches the labs.

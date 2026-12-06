@@ -125,8 +125,8 @@ Each NX-OS rule was aligned in four steps:
    V2R3) and the FortiSwitch setting from the FortiSwitchOS 8.0.0 CLI
    Reference.
 4. **Judge how well the setting meets the requirement**, and assign one of
-   the alignment categories below. Of the 142 rows, 120
-   reuse Chapter 02 and 22 were aligned in this chapter.
+   the alignment categories below. Of the 142 rows, 120 reuse Chapter 02,
+   and the other 22 were aligned in this chapter.
 
 Two cautions apply:
 

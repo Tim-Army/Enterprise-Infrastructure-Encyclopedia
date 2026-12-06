@@ -100,6 +100,13 @@ that need a person". Read each sentence and name every volume, for example
 "the other crosswalks (Volume CCI Chapters 02 and 03, and Volume CLXXII
 Chapters 34 to 36)". Do not add a volume name without reading the sentence.
 
+The list also holds the text of a link that names one volume while the link
+leads to a chapter of another. The script leaves a text that already names its
+volume, and it gives every link its new address. So a link text that names
+Volume CLXXII for a chapter that moves in this run, or that moved earlier,
+names the old place afterward. Give such a text the volume and the number that
+the link leads to.
+
 ### 4. Write the prose the script marks
 
 The new volume's files hold a comment that starts `TODO stig-volume-for`
@@ -133,12 +140,48 @@ python .claude/skills/stig-volume-for/move_product.py "<product>" --check
 bash scripts/bash/validate.sh
 ```
 
-The check fails while a TODO comment remains, a chapter reference in a moved
-chapter names no volume, a link of the new volume does not resolve, a CSV
-link still uses the Volume CLXXII address, or the CSV export changes a file.
-`validate.sh` then checks `book.yml`, every relative link in the book,
-markdownlint, and CSpell. Fix every failure. Also confirm that the CSV row
-counts in the script's output are the ones the chapters had before the move.
+The check fails while a TODO comment remains, a chapter reference names no
+volume and is not a chapter of the new volume, a link to a chapter of another
+volume has a chapter reference in its text and no volume in the text or right
+next to it, the text of a link names one volume and the link leads to a chapter
+of another, a link of the new volume does not resolve, a CSV link still uses
+the Volume CLXXII address, or the CSV export changes a file. `validate.sh` then
+checks `book.yml`, every relative link in the book, markdownlint, and CSpell.
+Fix every failure. Also confirm that the CSV row counts in the script's output
+are the ones the chapters had before the move.
+
+The check reads every chapter of the new volume but Chapter 90. It can be run
+again at any time, also after `/srg-labs-for` has added the lab chapters. It
+reads a chapter reference in this way:
+
+- **The chapters of the volume** are the chapter files of its `chapters/`
+  folder, by the number before the first hyphen of the file name. A
+  reference to one of them needs no volume.
+- **A reference names its volume** in one of these forms: "Volume CLXXII
+  Chapter 03", "Volume CLXXII, Chapter 03", "Volume CLXXII's Chapter 90",
+  "that volume's Chapter 999", and "Chapter 03 of Volume CLXXII". Write a
+  reference to a chapter of another volume in one of them. A comma after the
+  volume number counts in every case: in "Unlike Volume CCI, Chapter 05 has
+  no such table", the check takes Chapter 05 for a chapter of Volume CCI.
+- **A link** to a chapter of another volume needs a volume for each chapter
+  reference in its text. The volume can stand in the text, as in
+  `[Volume CMI, Chapter 02](...)`, or right before or after the link, as in
+  `[Chapter 02](...) of Volume CMI`. Only the link lets the check tell such
+  a reference from a chapter of the new volume with the same number. In
+  plain text, "Chapter 02" for a chapter of another volume passes when the
+  new volume has a Chapter 02. If a chapter reference in the text of a link
+  names a volume by its number, the link must lead to a chapter of that
+  volume: the check reports `[Volume CLXXII Chapter 30](...)` when its link
+  leads to a chapter of any other volume, the new volume included. A volume
+  that the text of the link names for a reference counts before one next to
+  the link. Where the text names none for that reference, and one volume
+  stands right before the link and another right after it, the one after it
+  counts: `In Volume CCI, [Chapter 03](...) of Volume CLXXII` names Volume
+  CLXXII.
+- **A number after a chapter number** counts as another chapter when a comma,
+  "and", "or", "to", or "through" joins the two. So "120 reuse Chapter 02 and
+  22 were aligned here" is reported. Write such a sentence in another way,
+  for example "120 reuse Chapter 02, and the other 22 were aligned here".
 
 ### 7. Keep the records current
 
@@ -178,8 +221,13 @@ link back.
 - **What a reference becomes.** A chapter that moves in this run keeps the
   word "Chapter" and takes its new number. A chapter that stays becomes
   "Volume CLXXII Chapter NN". A chapter that moved earlier becomes
-  "Volume <ROMAN> Chapter NN". A reference that already names a volume is
-  left alone.
+  "Volume <ROMAN> Chapter NN". A reference that already names a volume, in
+  one of the forms that step 6 lists, is left alone, in running text and in
+  the text of a link. A link always gets its new address. So if the text of
+  a link names Volume CLXXII and the chapter of the link moves in this run
+  or moved earlier, the text names the old place afterward. The plan lists
+  such a text under "Chapter references that need a person", and the check
+  of step 6 reports it until it is corrected.
 - **What it does not touch.** Chapters that stay in Volume CLXXII keep their
   links to the old chapter numbers, which the pointer pages resolve. The
   scratch folders under `temp/` are local and untracked; the new Chapter 90

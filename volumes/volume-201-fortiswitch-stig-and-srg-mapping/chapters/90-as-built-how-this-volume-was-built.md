@@ -40,11 +40,11 @@ only what is specific to the FortiSwitch material. For the workflow itself
 | --- | --- | --- | --- |
 | [Chapter 01](01-fortiswitch-feature-version-and-srg-map.md), FortiSwitch map | 2026-10-07 | One agent following the product-map playbook, as Chapter 11 of Volume CLXXII, from the FortiSwitchOS feature matrices (7.0.0 to 8.0.0), the FortiSwitchOS 8.0.0 CLI Reference, and the October 2026 DISA library | Command column (2026-10-07); CSV downloads (2026-10-08); prerequisites (2026-10-16); Reference and Page columns and the `detect-ip-conflict` note (2026-10-26) |
 | [Chapter 02](02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk.md), Catalyst crosswalk | 2026-10-14 | One agent following the crosswalk playbook, as Chapter 33 of Volume CLXXII: every Cisco IOS XE Switch STIG rule aligned through its SRG ID | OS version columns (2026-10-14); prerequisites and corrected model-support entries (2026-10-16); Reference and Page columns (2026-10-26) |
-| [Chapter 03](03-cisco-nx-os-switch-and-fortiswitch-stig-crosswalk.md), NX-OS crosswalk | 2026-10-15 | One agent following the crosswalk playbook, as Chapter 37 of Volume CLXXII, reusing Chapter 02's FortiSwitch side | Prerequisites and corrected model-support entries (2026-10-16); Reference and Page columns (2026-10-26) |
+| [Chapter 03](03-cisco-nx-os-switch-and-fortiswitch-stig-crosswalk.md), NX-OS crosswalk | 2026-10-15 | One agent following the crosswalk playbook, as Chapter 37 of Volume CLXXII, reusing Chapter 02's FortiSwitch side | Prerequisites and corrected model-support entries (2026-10-16); Reference and Page columns (2026-10-26); one sentence of the method reworded, so that a count does not read as a chapter number (2026-12-05) |
 | The SRG mapping workbook | 2026-11-03 saved, 2026-11-04 extended | A feature-map workbook filled in by hand, then analyzed, extended, and checked as described below | Ongoing; rows still to be verified are listed in the workbook |
 | CSV files and the interactive table | 2026-11-04 | Generated from the workbook by `scripts/python/export_srg_workbook.py` | Regenerate whenever the workbook changes |
 | The scoping memo and the Approved Scoping Memo Builder | Memo 2026-10-29; page built 2026-12-02, reviewed 2026-12-03 and 2026-12-04, published 2026-12-04 | The memo was written as a Word file and a YAML record. The page was built to write both from the record, as *The scoping memo and its builder page* below records | Change the record in `publishing/interactive/scoping-memo/`, then run `scripts/python/sync_scoping_memo.py` |
-| Chapters 09 to 14, the lab scripts, and the Lab Builder | 2026-11-06 and after | Written and tested as *Chapters 09 to 14 and the lab scripts* below records | The address block moved to `10.200.0.0/16`, and the scripts and the page moved to Volume CMI, where the page is the Lab Selector (2026-11-20). Each lab network took a block of its own size (2026-11-24). The Workstation script and Chapter 11 moved to Workstation Pro 26H1 U1 only, and the script looks for Workstation under Program Files only (2026-11-27) |
+| Chapters 09 to 14, the lab scripts, and the Lab Builder | 2026-11-06 and after | Written and tested as *Chapters 09 to 14 and the lab scripts* below records | The address block moved to `10.200.0.0/16`, and the scripts and the page moved to Volume CMI, where the page is the Lab Selector (2026-11-20). Each lab network took a block of its own size (2026-11-24). The Workstation script and Chapter 11 moved to Workstation Pro 26H1 U1 only, and the script looks for Workstation under Program Files only (2026-11-27). A link of Chapter 09 to Chapter 02 of Volume CMI names that volume in its text (2026-12-05) |
 | Move to Volume CCI | 2026-11-04 | Chapters and `data/` files moved with `git mv`; cross-references rewritten; pointer pages left at Chapters 11, 33, and 37 of Volume CLXXII | None |
 | 90, this chapter | 2026-11-04 | Written directly from Volume CLXXII's Chapter 90 and the repository history | Updated whenever the volume changes |
 
@@ -2042,6 +2042,24 @@ The move changed these things:
   `data/volume-172-disa-srgs-and-stigs/` to
   `data/volume-201-fortiswitch-stig-and-srg-mapping/`, with new file names.
 
+The move was made by hand on 2026-11-04, before the `/stig-volume-for`
+workflow was written. Until 2026-12-05 the check of that workflow reported
+147 chapter references in this volume, and only one of them needed a change.
+Of the others, 144 were references to Chapters 04 to 14 and 999, which the
+check did not know as chapters of this volume, and two named Volume CLXXII
+with a comma after the volume number, a form that the check did not read.
+[Volume CLXXII's Chapter 90](../../volume-172-disa-srgs-and-stigs/chapters/90-as-built-how-this-volume-was-built.md)
+records the correction of the check. The corrected check reported two
+places, and both were changed by hand:
+
+- Chapter 03 said "120 reuse Chapter 02 and 22 were aligned in this chapter".
+  The check takes 22 for a chapter there, so this was the one reference of
+  the 147 that it still reported. The sentence now reads "120 reuse Chapter
+  02, and the other 22 were aligned in this chapter".
+- A link of Chapter 09 led to Chapter 02 of Volume CMI under the text
+  "Chapter 02". The check did not read the text of a link before. The text
+  now names the volume.
+
 ## Validation and Troubleshooting
 
 To check this volume:
@@ -2054,6 +2072,12 @@ To check this volume:
   should report 438 crosswalk rows, 17 prerequisites rows, and 235
   model-support rows, and leave the generated page unchanged if the workbook
   has not changed.
+- **The move.** `python .claude/skills/stig-volume-for/move_product.py "FortiSwitch" --check`
+  looks for chapter references that name no volume and are not chapters of
+  this volume, links to a chapter of another volume that name a chapter and
+  no volume, links whose text names one volume while they lead to a chapter
+  of another, links of this volume that do not resolve, and an export that
+  changes a file.
 - **Repository checks.** `scripts/bash/validate.sh` checks `book.yml`, internal
   links, markdownlint, and cspell. The `imports/` folder is not tracked, and
   its local files can fail the spelling check without affecting the volume.

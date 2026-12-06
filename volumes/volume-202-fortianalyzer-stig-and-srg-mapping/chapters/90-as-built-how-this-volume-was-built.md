@@ -211,6 +211,13 @@ references to groups of chapters, which it leaves for a person, and the same
 changes to Volume CLXXII's README, index, and Chapter 90, to `book.yml`, and
 to the root `README.md` and `PROJECT_STATUS.md`.
 
+Until 2026-12-05 the check of that workflow reported 30 chapter references in
+this volume, and none was a fault. Twenty-four were references to Chapters
+03, 04, and 999, which the check did not know as chapters of this volume. Six
+named another volume in a form that the check did not read, with a comma or
+a possessive after the volume number. Volume CLXXII's Chapter 90 records the
+correction of the check.
+
 The move left one thing where it was. The scratch folders that built the
 chapters (`temp/faz/`, `temp/xw-faz/`, `temp/pq-faz/`, and `temp/pq-xw-faz/`)
 are not tracked, and their scripts still name the Volume CLXXII paths. Change
@@ -608,6 +615,12 @@ To check this volume:
   16 prerequisites. The CSV files must match: run
   `python scripts/python/export_srg_tables.py` and confirm a clean `git status`
   afterward.
+- **The move.** `python .claude/skills/stig-volume-for/move_product.py "FortiAnalyzer" --check`
+  looks for chapter references that name no volume and are not chapters of
+  this volume, links to a chapter of another volume that name a chapter and
+  no volume, links whose text names one volume while they lead to a chapter
+  of another, links of this volume that do not resolve, and an export that
+  changes a file.
 - **The labs.** `python .claude/skills/srg-labs-for/labs.py FortiAnalyzer --check --scope map`
   confirms that the 17 labs hold the 65 requirements, that each lab has all of
   its parts, and that the Lab column matches the labs.

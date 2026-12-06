@@ -34,7 +34,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | Part | Built | How | Later changes |
 | --- | --- | --- | --- |
 | [Chapter 01](01-forticlient-and-ems-feature-version-and-srg-map.md), FortiClient and EMS feature, version, and SRG map | 2026-10-09 | One agent, as Chapter 27 of Volume CLXXII, from the four FortiClient & FortiClient EMS New Features Guides, the release notes of both products, and the 7.0.0 and 8.0.0 EMS and FortiClient documents; the 8.0.0 panes, XML settings, and commands were machine-checked | FortiClient and EMS prerequisites table and column (2026-10-18) |
-| [Chapters 02](02-unified-endpoint-management-server-srg-requirement-labs.md), [03](03-unified-endpoint-management-agent-srg-requirement-labs.md), and [04](04-virtual-private-network-srg-requirement-labs.md), requirement labs | 2026-12-01 | The `/srg-labs-for` workflow: the requirements grouped into 36 labs, the chapters scaffolded by its script, and each lab written from the panes, XML settings, and commands of Chapter 01 | 22 labs for the 119 requirements that no feature cites (2026-12-01). No lab has been run |
+| [Chapters 02](02-unified-endpoint-management-server-srg-requirement-labs.md), [03](03-unified-endpoint-management-agent-srg-requirement-labs.md), and [04](04-virtual-private-network-srg-requirement-labs.md), requirement labs | 2026-12-01 | The `/srg-labs-for` workflow: the requirements grouped into 36 labs, the chapters scaffolded by its script, and each lab written from the panes, XML settings, and commands of Chapter 01 | 22 labs for the 119 requirements that no feature cites (2026-12-01). Five places of Chapter 04 that said "Chapter 30" for Chapter 30 of Volume CLXXII corrected (2026-12-05). No lab has been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab infrastructure | 2026-12-01 | Scaffolded by the same script, then written from the prerequisites of Chapter 01 and the Chapter 999 of Volumes CCI and CCII | None. No host has been built |
 | The lab set of the Lab Selector | 2026-12-01 | One entry in `lab-catalog.json` of Volume CMI, read with the lab chapters by `scripts/python/sync_lab_selector.py` | Run the sync after a lab chapter changes |
 | The Lab column of Chapter 01 | 2026-12-01 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
@@ -377,6 +377,16 @@ are not tracked, and their scripts still name the Volume CLXXII paths. Change
 those paths before you run one of them again, or it reads a pointer page or
 writes over one.
 
+Until 2026-12-05 the check of the workflow reported 46 chapter references in
+this volume. Forty-one were not faults. Twenty-seven were references to
+Chapters 02 to 04 and 999, which the check did not know as chapters of this
+volume, and 14 named another volume in a form that the check did not read,
+most of them with a comma after the volume number. Five were faults: Chapter
+04 said "Chapter 30" in five places and meant Chapter 30 of Volume CLXXII.
+Four of the places now name that volume, and the fifth says "That chapter"
+right after a sentence that names it. Volume CLXXII's Chapter 90 records the
+correction of the check.
+
 ## Validation and Troubleshooting
 
 To check this volume:
@@ -385,8 +395,11 @@ To check this volume:
   `python scripts/python/export_srg_tables.py` and confirm a clean `git status`
   afterward.
 - **The move.** `python .claude/skills/stig-volume-for/move_product.py "FortiClient and EMS" --check`
-  looks for chapter references that were not rewritten, links of this volume
-  that do not resolve, and an export that changes a file.
+  looks for chapter references that name no volume and are not chapters of
+  this volume, links to a chapter of another volume that name a chapter and
+  no volume, links whose text names one volume while they lead to a chapter
+  of another, links of this volume that do not resolve, and an export that
+  changes a file.
 - **The labs.** `python .claude/skills/srg-labs-for/labs.py "FortiClient and EMS" --check`
   confirms that the 58 labs hold the 243 requirements, that each lab has all of
   its parts, and that the Lab column matches the labs.

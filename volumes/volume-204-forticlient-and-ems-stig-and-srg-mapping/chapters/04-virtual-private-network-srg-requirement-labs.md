@@ -649,7 +649,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-**Positive test.** An authorized administrator reads the local log. Stopping the log target, for example by disconnecting `faz-202`, produces the log failure event, and the email reaches the ISSO and the SCA mailbox on `mail-202`. Three failed VPN logons produce the second email. At the portal, a fourth logon within the block time is refused, also with the right password. The discussion of `SRG-NET-000335-VPN-001270` also asks for a message on the administrator console, and counts a full log store as a log failure: record what the console and the GUI of `fgt-202` show during the failure, and whether a log disk that is nearly full produces the event. Chapter 30 has no command for either.
+**Positive test.** An authorized administrator reads the local log. Stopping the log target, for example by disconnecting `faz-202`, produces the log failure event, and the email reaches the ISSO and the SCA mailbox on `mail-202`. Three failed VPN logons produce the second email. At the portal, a fourth logon within the block time is refused, also with the right password. The discussion of `SRG-NET-000335-VPN-001270` also asks for a message on the administrator console, and counts a full log store as a log failure: record what the console and the GUI of `fgt-202` show during the failure, and whether a log disk that is nearly full produces the event. Volume CLXXII Chapter 30 has no command for either.
 
 **Negative test.** The test administrator cannot open the log, and cannot delete or clear it: each attempt is refused and leaves a record. No administrator can edit a single record. If the read-only administrator can clear the log, `SRG-NET-000100-VPN-000390` fails. The discussion counts the log settings as audit information: the test administrator cannot change the settings of step 1 either.
 
@@ -698,7 +698,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-3. Read the session termination period and the number of sessions for each user in the SSP. The check text of `SRG-NET-000213-VPN-000721` makes a missing period a finding by itself: the period has to come from a risk assessment and be written in the SSP. For the lab, write down the values you test with. Then set the time after which the gateway ends a remote access session. Chapter 30 gives the key life of phase 1, which forces a new authentication when the client holds no saved password (Lab 4.2). The fix text says to end all remote access connections after the period, so a portal of step 2 needs the period too. The idle timeout there ends only a session without traffic, and Chapter 30 has no command for a fixed session time of the portal: set it in words, and record it.
+3. Read the session termination period and the number of sessions for each user in the SSP. The check text of `SRG-NET-000213-VPN-000721` makes a missing period a finding by itself: the period has to come from a risk assessment and be written in the SSP. For the lab, write down the values you test with. Then set the time after which the gateway ends a remote access session. Volume CLXXII Chapter 30 gives the key life of phase 1, which forces a new authentication when the client holds no saved password (Lab 4.2). The fix text says to end all remote access connections after the period, so a portal of step 2 needs the period too. The idle timeout there ends only a session without traffic, and Volume CLXXII Chapter 30 has no command for a fixed session time of the portal: set it in words, and record it.
 
    ```text
    config vpn ipsec phase1-interface
@@ -734,7 +734,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
 **Configure.**
 
-1. Set the minimum TLS version of SSL VPN on `fgt-202`. The command is from Volume CLXXII Chapter 30. Chapter 30 has no command for the minimum version of the ZTNA access proxy: set it in words, and record it.
+1. Set the minimum TLS version of SSL VPN on `fgt-202`. The command is from Volume CLXXII Chapter 30. That chapter has no command for the minimum version of the ZTNA access proxy: set it in words, and record it.
 
    ```text
    config vpn ssl settings
@@ -943,7 +943,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-2. Give the remote users an address range of their own in the mode configuration of the tunnel, apart from the lab segments. Chapter 30 has the mode configuration of the dial-up tunnel and no command for the range: set it in words.
+2. Give the remote users an address range of their own in the mode configuration of the tunnel, apart from the lab segments. Volume CLXXII Chapter 30 has the mode configuration of the dial-up tunnel and no command for the range: set it in words.
 
    ```text
    config vpn ipsec phase1-interface

@@ -25,10 +25,39 @@ The dry run and --apply make the same plan. --apply then:
   comment that starts "TODO stig-volume-for" wherever a person or Claude has
   to write prose.
 
-It does not commit. --check fails while a TODO comment or a chapter reference
-that was not rewritten remains. Every edit to an existing file is worked out
-before the first file is written, so a plan that cannot be carried out stops
-with nothing changed.
+It does not commit. Every edit to an existing file is worked out before the
+first file is written, so a plan that cannot be carried out stops with nothing
+changed.
+
+--check fails while a TODO comment remains, or a chapter reference that names
+no volume and is not a chapter of the new volume. The chapters of the volume
+are the chapter files of its chapters/ folder, so the lab chapters that
+/srg-labs-for adds count. A reference names its volume in one of these forms:
+
+  Volume CLXXII Chapter 03        Volume CLXXII's Chapter 90
+  Volume CLXXII, Chapter 03       that volume's Chapter 999
+  Chapter 03 of Volume CLXXII     the Chapter 999 of Volumes CCI and CCII
+
+A comma after the volume number counts in every case: in "Unlike Volume CCI,
+Chapter 05 has no such table", Chapter 05 reads as a chapter of Volume CCI.
+A number that follows a chapter number after a comma, "and", "or", "to", or
+"through" counts as another chapter: "Chapter 02 and 22 were aligned" reads as
+Chapters 02 and 22.
+
+--apply leaves a reference in one of these forms as it is, in running text and
+in the text of a link. A link always gets its new address. So if the text of a
+link names Volume CLXXII and the chapter of the link moves in this run or
+moved earlier, the text names the old place afterward. The plan lists such a
+text with the references that need a person, and --check reports it until it
+is corrected.
+
+--check also reads the text of each link that leads to a chapter. If the link
+leads to a chapter of another volume, a chapter reference in its text must
+name a volume: the volume can stand in the text of the link, or right before
+or after the link. If a reference in the text of a link names a volume by its
+number, the link must lead to that volume. Only a link shows where a reference
+leads: in running text, a reference to a chapter of another volume that names
+no volume passes when the new volume has a chapter of the same number.
 """
 import argparse
 import contextlib
@@ -54,6 +83,11 @@ POINTER_RE = re.compile(
     r"\(\.\./\.\./(volume-\d+-[a-z0-9-]+)/chapters/([^)]+\.md)\)", re.S)
 LINK_RE = re.compile(r"\[([^\]\n]*)\]\(([^)\s#]+)(#[^)\s]*)?\)")
 REF_RE = re.compile(r"\b(Chapters?)(\s+)(\d+)((?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+(?:to|and|or|through)\s+)\d+)*)")
+# How a chapter reference names its volume. Before the reference: "Volume CLXXII", with nothing, a comma, or a
+# possessive after it, or "that volume's". After the reference: "of Volume CLXXII" or "of Volumes CCI and CCII".
+# A reference can be the text of a link, so a "[" may follow the volume and the rest of the link may come first.
+VOLUME_BEFORE_RE = re.compile(r"(?:\bVolume\s+([A-Z]+)(?:,|['\u2019]s)?|\bthat\s+volume['\u2019]s)\s+\[?$")
+VOLUME_AFTER_RE = re.compile(r"(?:\]\([^)\s]*\))?\s+of\s+(Volumes?)\s+([A-Z]+)\b")
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 
 
@@ -122,6 +156,23 @@ def sentence_case(title):
     return " ".join(out)
 
 
+def names_volume(text, start, end):
+    """True if the chapter reference at text[start:end] says which volume it means."""
+    return bool(VOLUME_BEFORE_RE.search(text[max(0, start - 40):start]) or VOLUME_AFTER_RE.match(text, end))
+
+
+def volume_named(text, start, end):
+    """The number of the one volume that the chapter reference at text[start:end] names. None if it names no
+    volume, names one without its number ("that volume's"), or names several in the plural ("of Volumes CCI and
+    CCII"). The function reads one name. A volume right after the reference counts before one in front of it:
+    in "In Volume CCI, Chapter 03 of Volume CLXXII", the reference names Volume CLXXII. Of the volumes after the
+    reference, only the first is read: in "Chapter 03 of Volume CCI and Volume CCII", it names Volume CCI."""
+    after = VOLUME_AFTER_RE.match(text, end)
+    before = None if after else VOLUME_BEFORE_RE.search(text[max(0, start - 40):start])
+    number = after.group(2) if after and after.group(1) == "Volume" else before.group(1) if before else None
+    return unroman(number) if number and re.match(r"[IVXLCDM]+$", number) else None
+
+
 class Rewriter:
     """Rewrites links and 'Chapter NN' references of Volume CLXXII for a file in the new volume."""
 
@@ -161,12 +212,15 @@ class Rewriter:
             number = name.split("-", 1)[0]
             if folder == V172 + "/chapters" and self.names.get(number) == name:
                 prefix, new = self.where(number)
-                label = re.sub(r"\bChapter %s\b" % number, "%sChapter %s" % (prefix, new), label)
+                whole, at = match.string, match.start(1)
+                label = re.sub(r"\bChapter %s\b" % number,
+                               lambda m: m.group(0) if names_volume(whole, at + m.start(), at + m.end())
+                               else "%sChapter %s" % (prefix, new), label)
             new_target = posixpath.relpath(self.path(source), target_dir)
             return "\x00[%s](%s%s)\x01" % (label, new_target, anchor)
 
         def reference(match, segment):
-            if re.search(r"Volume\s+[A-Z]+\s+$", segment[max(0, match.start() - 40):match.start()]):
+            if names_volume(segment, match.start(), match.end()):
                 return match.group(0)
             word, gap, first, rest = match.groups()
             numbers = [first] + re.findall(r"\d+", rest)
@@ -198,11 +252,58 @@ def unrewritten(text, own):
     """(line, phrase) for each chapter reference that names no volume and is not one of this volume's chapters."""
     found = []
     for match in REF_RE.finditer(text):
-        if re.search(r"Volume\s+[A-Z]+\s+$", text[max(0, match.start() - 40):match.start()]):
+        if names_volume(text, match.start(), match.end()):
             continue
         numbers = [match.group(3)] + re.findall(r"\d+", match.group(4))
         if any(n not in own for n in numbers):
             found.append((text.count("\n", 0, match.start()) + 1, " ".join(match.group(0).split())))
+    return found
+
+
+def unnamed_links(text, path, folder):
+    """(line, phrase, volume folder) for each chapter reference that names no volume in the text of a link to a
+    chapter of another volume. unrewritten() takes such a reference for a chapter of this volume when this
+    volume has a chapter of the same number; the link shows where it leads."""
+    found = []
+    for link in LINK_RE.finditer(text):
+        target = link.group(2)
+        if "://" in target or target.startswith("mailto:"):
+            continue
+        goal = re.match(r"(volumes/[^/]+)/chapters/[^/]+\.md$",
+                        posixpath.normpath(posixpath.join(posixpath.dirname(path), target)))
+        if not goal or goal.group(1) == folder:
+            continue
+        for match in REF_RE.finditer(link.group(1)):
+            start = link.start(1) + match.start()
+            if not names_volume(text, start, link.start(1) + match.end()):
+                found.append((text.count("\n", 0, start) + 1, " ".join(match.group(0).split()), goal.group(1)))
+    return found
+
+
+def misnamed_links(text, path):
+    """(line, phrase, volume named, volume folder) for each chapter reference in the text of a link to a chapter
+    that names one volume by its number while the link leads to a chapter of another. A volume that the text of
+    the link names for the reference counts before one next to the link. --apply leaves such a text when the
+    chapter of the link moves: a reference that names its volume stays, and the link gets its new address."""
+    found = []
+    for link in LINK_RE.finditer(text):
+        target = link.group(2)
+        if "://" in target or target.startswith("mailto:"):
+            continue
+        goal = re.match(r"(volumes/volume-(\d+)-[^/]+)/chapters/[^/]+\.md$",
+                        posixpath.normpath(posixpath.join(posixpath.dirname(path), target)))
+        if not goal:
+            continue
+        label = link.group(1)
+        for match in REF_RE.finditer(label):
+            start = link.start(1) + match.start()
+            if names_volume(label, match.start(), match.end()):
+                number = volume_named(label, match.start(), match.end())
+            else:
+                number = volume_named(text, start, link.start(1) + match.end())
+            if number is not None and number != int(goal.group(2)):
+                found.append((text.count("\n", 0, start) + 1, " ".join(match.group(0).split()), roman(number),
+                              goal.group(1)))
     return found
 
 
@@ -303,6 +404,10 @@ def make_plan(args):
         names=names, before=before, date=args.date or datetime.date.today().isoformat())
     plan.now = dict((old.split("-", 1)[0], new) for old, new in moves)
     plan.own = set(new.split("-", 1)[0] for _, new in moves) | {"90"}
+    if args.check and os.path.isdir(plan.folder + "/chapters"):
+        # A finished volume can hold more chapters than the move gave it: /srg-labs-for adds the lab chapters.
+        # check() reports a volume that has no chapters/ folder, so its absence must not stop the plan here.
+        plan.own |= set(n.split("-", 1)[0] for n in os.listdir(plan.folder + "/chapters") if re.match(r"\d+-.+\.md$", n))
     plan.rewriter = Rewriter(names, plan.now, before, slug)
     return plan
 
@@ -836,6 +941,9 @@ def report(plan, texts, pending, manual, applied):
     for name in plan.stray:
         print("  left in Volume CLXXII, check it: %s" % name)
     left = [(new, line, phrase) for _, new in plan.moves for line, phrase in unrewritten(texts[new], plan.own)]
+    left += [(new, line, "%s (the text of a link: it names Volume %s, and the link leads to %s)" % (phrase, named, volume))
+             for _, new in plan.moves
+             for line, phrase, named, volume in misnamed_links(texts[new], "%s/chapters/%s" % (plan.folder, new))]
     print("Chapter references that need a person: %d" % len(left))
     for new, line, phrase in left:
         print("  %s line %d: %s" % (new, line, phrase))
@@ -864,8 +972,17 @@ def check(plan):
             path = posixpath.join(folder.replace(os.sep, "/"), name)
             text = read(path)
             if posixpath.dirname(path).endswith("/chapters") and name != AS_BUILT:
-                for line, phrase in unrewritten(text, plan.own):
-                    problems.append("%s line %d: '%s' names no volume" % (path, line, phrase))
+                bare = unrewritten(text, plan.own)
+                for line, phrase in bare:
+                    problems.append("%s line %d: '%s' names no volume and is not a chapter of this volume"
+                                    % (path, line, phrase))
+                for line, phrase, volume in unnamed_links(text, path, plan.folder):
+                    if (line, phrase) not in bare:
+                        problems.append("%s line %d: the link text '%s' names no volume, and the link leads to %s"
+                                        % (path, line, phrase, volume))
+                for line, phrase, named, volume in misnamed_links(text, path):
+                    problems.append("%s line %d: the link text '%s' names Volume %s, and the link leads to %s"
+                                    % (path, line, phrase, named, volume))
             for match in LINK_RE.finditer(text):
                 target = match.group(2)
                 if "://" not in target and not target.startswith("mailto:") and not os.path.exists(
