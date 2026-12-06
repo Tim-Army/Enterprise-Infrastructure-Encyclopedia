@@ -150,8 +150,10 @@ Chapter 01. The Lab column of Chapter 01 links each SRG ID to its lab.
 The labs have not been run. Each lab chapter carries a sign-off that stays
 pending until a person has run its labs. The commands come from Chapter 01,
 which checked them against the FortiManager 8.0.1 CLI Reference, and a test
-command or an option that a lab adds comes from that reference too. The labs
-are written for release 7.6, and they say where that release differs.
+command or an option that a lab adds comes from that reference too. The one
+exception is `config system alert-event`, which Lab 2.10 only tries: the
+FortiAnalyzer 8.0.0 CLI Reference documents it for the sister product. The
+labs are written for release 7.6, and they say where that release differs.
 
 ## Software and platform baseline
 

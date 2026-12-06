@@ -2046,7 +2046,9 @@ Word file differs in two paragraphs, the risk and the response of R16. The
 three Word files passed the schema validation again. LibreOffice rendered the
 FortiManager memo again. It has 23 pages, as before, and the text of its pages
 differs only in those two cells, on page 22. The session that made the change
-also tested it.
+also tested it. A further check, by other reviewers, read the eleventh commit
+on the same day. It found nothing to correct in the memo or in the page, and
+Chapter 90 of Volume CCIII records what it found in the labs.
 
 ### The move from Volume CLXXII
 

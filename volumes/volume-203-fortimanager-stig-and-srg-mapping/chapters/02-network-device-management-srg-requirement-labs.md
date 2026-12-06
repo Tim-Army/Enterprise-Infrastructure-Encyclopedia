@@ -58,7 +58,7 @@ A **requirement lab** configures the FortiManager setting, proves it with a posi
 
 ## Implementation and Automation
 
-Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted. A test command, and an option that a step adds to a command of Chapter 01, come from the FortiManager 8.0.1 CLI Reference itself.
+Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted. A test command, and an option that a step adds to a command of Chapter 01, come from the FortiManager 8.0.1 CLI Reference itself. The one exception is `config system alert-event`, which Lab 2.10, step 5 only tries: the FortiAnalyzer 8.0.0 CLI Reference documents that command for the sister product.
 
 The placeholders are:
 
@@ -89,18 +89,18 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 | `<LAB_ADMIN>` cannot log on | `fmg-203` is not a client of the RADIUS server, the secret differs, the server does not take RADIUS over TLS on TCP port 2083, the entry on `fmg-203` names another port or no CA certificate, the server asks for a client certificate that the unit does not have, or no account on `fmg-203` names the entry | Check the client entry, the secret, and the listener on `radius-201a` and `radius-201b`, the protocol, the port, and the certificates under `config system admin radius`, and the account under `config system admin user` |
 | `<LAB_ADMIN>` cannot log on while `radius-201a` is stopped | `radius-201b` does not hold that administrator, the password differs between the two servers, or the entry on `fmg-203` has no `set secondary-server` or a wrong `set secondary-secret` | Add the administrator to `radius-201b` with the same password (Lab 999.1, step 2), and check the entry under `config system admin radius` |
 | `<LAB_ADMIN_T>` cannot log on | `fmg-203` is not a client of `tacacs-201`, the key differs, the server does not hold the administrator, the server gives no authorization, which `set authorization enable` asks for, or no account on `fmg-203` names the entry | Check the client entry, the key, and the administrator on `tacacs-201`, the entry under `config system admin tacacs`, and the account under `config system admin user`. If the logon works with `set authorization disable`, record that |
-| No record arrives on `syslog-201a` | The server does not take TLS on TCP port 6514, the entry on `fmg-203` names another port, `fmg-203` does not hold the CA certificate of `ca-201`, `set peer-cert-cn` does not give the name in the certificate of the server, or the record is below the level of `set severity` | Check the listener on `syslog-201a`, the CA certificate under `config system certificate ca`, the port and the name under `config system syslog`, and the level under `config system locallog syslogd setting` |
+| No record arrives on `syslog-201a` | The server does not take TLS on TCP port 6514, the entry on `fmg-203` names another port, the unit checks the certificate of the server against a CA certificate that it does not hold (the CLI Reference does not say whether it checks), `set peer-cert-cn` does not give the name in the certificate of the server, or the record is below the level of `set severity` | Check the listener on `syslog-201a`, the CA certificate under `config system certificate ca`, the port and the name under `config system syslog`, and the level under `config system locallog syslogd setting` |
 | `fgt-202` does not appear in Device Manager | The FortiGate does not point at `10.200.0.58`, the unit does not allow a virtual machine on the tunnel (7.6.3 and later), or unknown devices are refused and the device was not added first | Check central management on the FortiGate and `fgfm-allow-vm` on the unit (Lab 999.3), and add the device in Device Manager |
 | An install to `fgt-202` is refused | The ADOM or the policy package is locked by another session, or the change is waiting for approval | Unlock it, or approve the change (Lab 2.14) |
 | No approval email arrives | `mail-202` is unreachable, the account or the STARTTLS setting is wrong, the account of the approver has no email address, or the approval matrix names the mail server in a form that the build does not take | Send a test message with `diagnose test connection mailserver` (Lab 2.14), and check `config system mail`, the `email-address` of the approver, the value of `set mail-server` in the approval matrix (Lab 2.14, step 5), and the mail log on `mail-202` |
 | No email arrives for a full log disk or for a refused access to the event log | The CLI Reference documents no setting that sends one, and the build may not take the alert entry of Lab 2.10, step 5 | Alert from the SNMP manager, which receives the trap `disk_low`, or from the central log servers, which receive the event log (Lab 2.11), and record what the build sends |
-| You are locked out after a lockout or trusted-host test | The test hit your own account or address | Use the console of `fmg-203`, or restore the baseline |
+| You are locked out after a lockout, trusted-host, or local-in policy test | The test hit your own account or address, or a drop entry of the local-in policy matched `admin-201` | Use the console of `fmg-203`, or restore the baseline |
 
 ## Security and Best Practices
 
 - Run every test inside the lab network, and never point a negative test at a production FortiManager or at a production device it manages.
 - Generate fresh secrets, keys, and passwords for each run, write them as `<SECRET>` in the evidence, and delete them in the cleanup.
-- Keep the console of `fmg-203` open while you test lockout, trusted hosts, and FIPS-CC mode.
+- Keep the console of `fmg-203` open while you test lockout, trusted hosts, the local-in policy, and FIPS-CC mode.
 - Install to `fgt-202` only. A lab that pushes configuration must not have a second, real device in its ADOM.
 - Treat a negative test that fails to refuse as a finding, not as a lab error.
 
@@ -194,7 +194,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Positive test.** `<LAB_ADMIN>` logs on to the GUI from `admin-201`, and the log of `radius-201a` shows the request. The administrator sees only the ADOM `lab-203`, and can read the configuration of `fgt-202` and its policy package.
 
-**Negative test.** `<LAB_ADMIN>` cannot open the system settings, cannot change a policy, and cannot install to `fgt-202`: each action is refused or not offered. The administrator sees no device of another ADOM. A logon with a name that `radius-201a` holds and that has no account on the unit is refused.
+**Negative test.** `<LAB_ADMIN>` cannot open the system settings, cannot change a policy, and cannot install to `fgt-202`: each action is refused or not offered. The administrator cannot open another ADOM, such as the root ADOM: the unit offers only `lab-203`. A logon with a name that `radius-201a` holds and that has no account on the unit is refused.
 
 **Evidence.** The profile, the CA certificate, the RADIUS entry, and the administrator account from `show`, the line of the log of `radius-201a` for the logon, the refused actions of `<LAB_ADMIN>`, and the event log lines for the logon and the refused actions.
 
@@ -213,7 +213,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 | `SRG-APP-000435-NDM-000315` | II | Protect the unit against known kinds of denial-of-service attack. | Administrative access to FortiManager controlled by IPv4/IPv6 local-in policy |
 | `SRG-APP-000001-NDM-000200` | II | Limit the concurrent sessions of each administrator account. | Concurrent administrator sessions |
 
-**Uses.** `fmg-203` and `admin-201`. For the negative test, a lab host outside the admin network, for example `nms-201`.
+**Uses.** `fmg-203` with its hypervisor console, and `admin-201`. For the negative test, a lab host outside the admin network, for example `nms-201`.
 
 **Configure.**
 
@@ -229,14 +229,21 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-2. Limit what reaches the management port with a local-in policy.
+2. Limit what reaches the management port with a local-in policy. The lab accepts HTTPS and SSH from the Admin segment, with one entry for each port. From 7.6.4 one entry takes more than one port (Chapter 01), so on such a build `set dport 22 443` in entry 1 serves as well. The CLI Reference gives the source address in the form of the block, an address and the length of its prefix. If the build refuses that form, type `set src ?`, and record the form that it takes. The reference does not say what the unit does with traffic that matches no entry, nor in which order it reads the entries. The negative test records both.
 
    ```text
    config system local-in-policy
        edit 1
            set intf <PORT>
-           set src 10.200.0.64 255.255.255.240
+           set src 10.200.0.64/28
            set dport 443
+           set protocol tcp
+           set action accept
+       next
+       edit 2
+           set intf <PORT>
+           set src 10.200.0.64/28
+           set dport 22
            set protocol tcp
            set action accept
    end
@@ -266,11 +273,11 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-**Positive test.** From `admin-201`, `<LAB_LOCAL>` logs on to the GUI over HTTPS, and a second session of the account is accepted while the first is open. A logon of your own account `<ADMIN>` over SSH from `admin-201` shows that the port takes SSH.
+**Positive test.** From `admin-201`, `<LAB_LOCAL>` logs on to the GUI over HTTPS, and a second session of the account is accepted while the first is open. A logon of your own account `<ADMIN>` over SSH from `admin-201` shows that the port and entry 2 of the local-in policy take SSH.
 
-**Negative test.** From `nms-201`, HTTPS and SSH to `fmg-203` are refused, because the address is outside the trusted host and the local-in policy. From `admin-201`, HTTP and Telnet are refused, because the port does not allow them. A third session of `<LAB_LOCAL>` is refused while two are open.
+**Negative test.** From `nms-201`, try HTTPS and SSH to `fmg-203`, with `<LAB_LOCAL>` and then with your own account `<ADMIN>`. The trusted host of step 1 refuses `<LAB_LOCAL>` from that address, whatever the local-in policy does. If `<ADMIN>` has no trusted host, as in the baseline of Chapter 999, only the local-in policy can keep `nms-201` from its logon: when the two connections get no answer, the unit drops what no entry accepts. If the unit answers them, record that, and add entries 3 and 4, which are entries 1 and 2 with `set src 0.0.0.0/0` and `set action drop`. Then try again from both hosts: `nms-201` gets no answer, and `admin-201` still connects if the unit reads the entries in the order of their numbers. If `admin-201` is cut off too, delete entries 3 and 4 from the console, and record that. From `admin-201`, HTTP and Telnet are refused, because the port does not allow them. A third session of `<LAB_LOCAL>` is refused while two are open.
 
-**Evidence.** The administrator account, the local-in policy, and the interface from `show`, the refused connections from `nms-201`, the refused third session, and the event log lines for each.
+**Evidence.** The administrator account, the local-in policy, and the interface from `show`, the values of `debug-tool` and `admin-login-max` from `get system global` and `get system admin setting`, because `show` leaves a default out, the accepted second session and the SSH logon, what `nms-201` got with each account, before and after entries 3 and 4 if you added them, the refused HTTP and Telnet connections, the refused third session, and the event log lines for each.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4).
 
@@ -337,7 +344,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Negative test.** Fail three logons for `<LAB_LOCAL>`: the fourth attempt, even with the right password, is refused for 15 minutes. Read the lockout in the event log. Decline the banner after logon: the session does not open.
 
-**Evidence.** The banner in the SSH client transcript and on the GUI logon page, the lockout lines of the event log with their times, and the idle-timeout disconnect.
+**Evidence.** The settings of steps 1 to 3 from `show system global` and `show system admin setting`, and from `get` where a value is the default, the account `<LAB_LOCAL>` from `show`, the banner in the SSH client transcript and on the GUI logon page, the banner after the logon and the session that did not open when you declined it, the lockout lines of the event log with their times, and the idle-timeout disconnect.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4).
 
@@ -389,7 +396,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 | `SRG-APP-000156-NDM-000250` | II | Use replay-resistant authentication for network access to privileged accounts. | RADIUS administrator authentication; SAML assertions and SAML requests can be now signed to better support third-party IdPs |
 | `SRG-APP-000148-NDM-000346` | II | Keep only one local account, the account of last resort. | Account of last resort |
 
-**Uses.** `fmg-203`, `radius-201a`, `radius-201b`, `tacacs-201`, `ca-201` for the first step, and `admin-201`.
+**Uses.** `fmg-203` with its hypervisor console, `radius-201a`, `radius-201b`, `tacacs-201`, `ca-201` for the first step, and `admin-201`.
 
 **Configure.**
 
@@ -409,7 +416,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-2. Add the TACACS+ server. Lab 2.9 makes the same entry for accounting. The 8.0.1 CLI Reference lists `set protocol tls` for TACACS+ as added in 8.0.1. On release 7.6 the TACACS+ traffic therefore goes over TCP with the protection of the protocol only: keep it on the Lab-Services segment, and record the limit. On 8.0.1 and later, add `set protocol tls` if the TACACS+ server accepts TLS.
+2. Add the TACACS+ server. Lab 2.9 makes the same entry for accounting. The 8.0.1 CLI Reference lists three options of the entry as added in 8.0.1: `protocol`, `ca-cert`, and `client-cert`. It has the two certificate options only when the protocol is `tls`. On release 7.6 the TACACS+ traffic therefore goes over TCP with the protection of the protocol only: keep it on the Lab-Services segment, and record the limit. On 8.0.1 and later, if `tacacs-201` accepts TLS with a certificate from `ca-201`, add `set protocol tls` and `set ca-cert lab-ca-201`, which names the CA certificate of step 1. Add `set client-cert` too if the server asks the client for a certificate, and set the port if the listener does not use 49, the default of `set port`.
 
    ```text
    config system admin tacacs
@@ -503,22 +510,32 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-3. Use a certificate that `ca-201` issued for the HTTPS server of the unit.
+3. Ask `ca-201` for a certificate for the HTTPS server of the unit. The baseline holds none: Lab 999.1, step 8 only planned it. The CLI Reference gives the way under `certificate local`: generate a certificate request on the unit, have the CA sign it, and install the signed certificate. `<DOD_ISSUED_CERT>` is the name that the request and the certificate have on the unit. The address of the unit is the subject, and 2048 is the largest key size that the reference lists for a request. The reference gives the three values in this order. Type `?` in the command to see what the build asks for next.
 
    ```text
+   execute certificate local generate <DOD_ISSUED_CERT> 10.200.0.58 2048
+   ```
+
+4. Take the request to `ca-201`, sign it there, and install the signed certificate under the name of the request. The reference has `execute certificate local export`, which sends a request to a TFTP server, and the lab has none. The entry of the request under `config system certificate local` has a `csr` value, so show the entry and copy the request from it. If the build does not show the request there, take the way of the Administration Guide of your release, and record it. `<SIGNED_CERTIFICATE>` is the signed certificate in PEM format. Then name the certificate for the HTTPS server.
+
+   ```text
+   config system certificate local
+       edit <DOD_ISSUED_CERT>
+           set certificate <SIGNED_CERTIFICATE>
+   end
    config system admin setting
        set admin_server_cert <DOD_ISSUED_CERT>
    end
    ```
 
-4. Read the list under `config system certificate ca` and keep only the trust anchors your organization approves.
-5. Chapter 01 also lists FortiToken Cloud as a second factor (`set two-factor-auth ftc-ftm`). It needs a FortiToken Cloud subscription, which this lab does not have, so the lab proves the certificate logon only. On a CAC the PIN unlocks the private key, which makes the logon multifactor. The certificate file of the lab does not prove that part.
+5. Read the list under `config system certificate ca` and keep only the trust anchors your organization approves.
+6. Chapter 01 also lists FortiToken Cloud as a second factor (`set two-factor-auth ftc-ftm`). It needs a FortiToken Cloud subscription, which this lab does not have, so the lab proves the certificate logon only. On a CAC the PIN unlocks the private key, which makes the logon multifactor. The certificate file of the lab does not prove that part.
 
 **Positive test.** From `admin-201`, open the GUI with the certificate of `<LAB_PKI_ADMIN>`: the browser shows the server certificate that `ca-201` issued, the logon succeeds, and the event log names the administrator.
 
-**Negative test.** Connect with no certificate: the unit refuses the session. Connect with a certificate that another CA issued: refused. Revoke the administrator's certificate on `ca-201`, import the new list, and try again: refused. Before the new list is imported the revoked certificate still works, which is the limit that Chapter 01 documents. Record how old the list may get under your procedure.
+**Negative test.** Connect with no certificate: the unit refuses the session. Connect with a certificate that `ca-201` did not issue, for example a self-signed one with the subject of `<LAB_PKI_ADMIN>`, which you make on `admin-201`: refused. Revoke the administrator's certificate on `ca-201`, import the new list, and try again: refused. Before the new list is imported the revoked certificate still works, which is the limit that Chapter 01 documents. Record how old the list may get under your procedure.
 
-**Evidence.** The CA, the revocation list, the administrator, and the server certificate from `show`, the event log lines for the successful and the refused logons, and the date of the imported list.
+**Evidence.** The CA, the revocation list, the administrator, and the `admin_server_cert` setting from `show`, the output of `get system certificate local <DOD_ISSUED_CERT>`, which names the issuer, how the request left the unit, the event log lines for the successful and the refused logons, and the date of the imported list.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4).
 
@@ -551,11 +568,11 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-**Positive test.** Make a local test account, `<LAB_LOCAL>`, with the commands of Lab 2.3, step 4. Change its profile from `Restricted_User` to `Standard_User`, which is another predefined profile, and back. Log on with it, and try a function that its profile does not grant, for example System Settings. A profile hides what it does not grant (CLI Reference, `admin profile`), so the unit may offer nothing to try: record what the build shows and what it logs. Log off, fail one logon with a wrong password, and delete the account. The event log has a record for the creation of the account, for each change of its profile, and for its removal, and a record for the successful logon, the failed logon, and the logoff. For the disabling of an account (`SRG-APP-000028-NDM-000210`), the syntax of `admin user` in the CLI Reference has no option that disables an account. Look for one in the GUI of your build. If the build has one, disable an account and read the record. If it has none, record that an account is disabled on the authentication server, which then holds the record of it. Restart `fmg-203`: the event log has records from the start of the unit.
+**Positive test.** Make a local test account, `<LAB_LOCAL>`, with the commands of Lab 2.3, step 4. Change its profile from `Restricted_User` to `Standard_User`, which is another predefined profile, and back. Log on with it, and try a function that its profile does not grant, for example System Settings. A profile hides what it does not grant (CLI Reference, `admin profile`), so the unit may offer nothing to try: record what the build shows and what it logs. Then try to change privileges with that account, because `SRG-APP-000495-NDM-000318` asks for a record of an attempt that fails as well as of one that succeeds. Look for the list of administrators in the GUI, and over SSH type `config system admin user` and try to give `<LAB_LOCAL>` the profile `Super_User`. The reference puts CLI access under the permission for the system settings, so the unit may refuse the SSH logon itself: record how far the account gets. Log off, fail one logon with a wrong password, and delete the account. The event log has a record for the creation of the account, for each change of its profile, and for its removal, and a record for the successful logon, the failed logon, and the logoff. Read what it holds for the attempt of `<LAB_LOCAL>` to change a profile. If the account reached the command or the pane and the unit refused the change without a record, that is a finding. For the disabling of an account (`SRG-APP-000028-NDM-000210`), the syntax of `admin user` in the CLI Reference has no option that disables an account. Look for one in the GUI of your build. If the build has one, disable an account and read the record. If it has none, record that an account is disabled on the authentication server, which then holds the record of it. Restart `fmg-203`: the event log has records from the start of the unit.
 
 **Negative test.** Set the status of the local event log to `disable`, create a second test account, and confirm that no record is written. This shows that the records depend on the setting. Enable the log again.
 
-**Evidence.** The event log records for each action, with their times, what the build offered for the function that the profile does not grant and for disabling an account, the records after the restart, and the setting from `get system locallog disk setting`. Both values of step 1 are defaults in the CLI Reference, and `show` leaves a default out.
+**Evidence.** The event log records for each action, with their times, what the build offered for the function that the profile does not grant, for the attempt to change a profile, and for disabling an account, the records after the restart, what the event log held for the second test account of the negative test, and the setting from `get system locallog disk setting`. Both values of step 1 are defaults in the CLI Reference, and `show` leaves a default out.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4).
 
@@ -587,11 +604,11 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 2. Open the event log in the GUI under System Settings, cause one successful and one failed action, for example a policy change with your own account and a logon with a wrong password, and read the two records field by field.
 
-**Positive test.** Each of the two records shows the type of event, the date and time, the part of the unit where it occurred, the source address, the outcome, and the administrator. In the GUI under Policy & Objects, the policy that was changed shows who created it.
+**Positive test.** Each of the two records shows the type of event, the date and time, the part of the unit where it occurred, the source address, the outcome, and the administrator. In the GUI under Policy & Objects, the Last Modified field of the policy that you changed names `<ADMIN>` with the time of the change, and its Created Time field names who created it, by the New Features Guide for 7.2. A policy of the baseline came from the import of Lab 999.3, step 5, so record what that field holds for it, and create a new policy if you want to see your own name there.
 
 **Negative test.** Look for a record that lacks one of the six items, among the records of this lab and of Lab 2.7. A record without one of them is a finding: note the event type and the missing item.
 
-**Evidence.** The two records with each of the six items marked, and any record that lacks an item.
+**Evidence.** The two records with each of the six items marked, the two fields of the changed policy, and any record that lacks an item.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4).
 
@@ -656,6 +673,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
        edit tacacs-201
            set server 10.200.0.44
            set key <KEY>
+           set authorization enable
    end
    config system locallog tacacs+accounting setting
        set status enable
@@ -668,11 +686,11 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-**Positive test.** Change an object, change a policy, and install to `fgt-202`. The event log has a record for each, with the administrator. The revision history of `fgt-202` has a new revision with its author. Enter three CLI commands: `tacacs-201` has an accounting record with the full text of each.
+**Positive test.** Change an object, change a policy, and install to `fgt-202`. The event log has a record for each, with the administrator. The revision history of `fgt-202` has a new revision with its author. Enter three CLI commands with your own account `<ADMIN>`: `tacacs-201` has an accounting record with the full text of each. The CLI Reference does not say whether accounting covers an administrator whom the TACACS+ server did not authenticate. If no record arrives for `<ADMIN>`, record that, and make the account `<LAB_ADMIN_T>` with its lines of Lab 2.5, step 3, but with the profile `Super_User`, because the reference puts CLI access under the permission for the system settings. Log on with it over SSH, and enter the three commands again.
 
 **Negative test.** Log on as `<LAB_EDITOR>`, and try to revert `fgt-202` to an earlier revision and to delete a revision: the unit refuses both or does not offer them. Read what the event log records for the attempts. Then set `config-revert read-write` and `device-revision-deletion read-write` in the profile, and log on again: the unit now offers both, which shows that these two settings decide. Stop `tacacs-201` and enter a CLI command: the event log still records the change, and the full command text is missing on the server. Record that as the reason the server must be available.
 
-**Evidence.** The filter, the `dm`, the profile, and the accounting settings from `show`, and from `get` where a value is the default, the event log records, the revision history of `fgt-202`, what `<LAB_EDITOR>` was refused and was later offered, and the accounting records on `tacacs-201`.
+**Evidence.** The filter, the `dm`, the profile, and the accounting settings from `show`, and from `get` where a value is the default, the event log records, the revision history of `fgt-202`, what `<LAB_EDITOR>` was refused and was later offered, and the accounting records on `tacacs-201`, with the account that each names.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4), and start `tacacs-201` again.
 
@@ -758,7 +776,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-5. Give the unit its settings for email, and try an alert entry. The FortiManager 8.0.1 CLI Reference has `config system mail` for the mail servers of the unit and `config system alertemail` for the SMTP settings of alert email. It documents no command that says which event sends an email or who receives it. Its list of table sizes (`get system tablesize`) does name a table `system.alert-event` with a sub-table `alert-destination`, and the FortiAnalyzer 8.0.0 CLI Reference documents the command of that name for the sister product: an entry of `config system alert-event` reports a log message that matches it, by its level or by a text in it, to a destination of the type `mail`, `snmp`, or `syslog` (Volume CCII, Chapter 03, Lab 3.10, step 3). No text at hand says whether a FortiManager on release 7.6 takes that command. So enter the two commands below, and then type `config system alert-event`. If the build takes it, make an entry as that lab does, with `<FMG_EMAIL>` as the sender, `<ISSO_EMAIL>` as the recipient, `mail-202` as the mail server, and a text to match that you take from the record of the negative test. Type `set ?` at each level, and record every line that the build refuses. If the build does not take the command, record that. The reference says that all variables of `alertemail` are required when authentication is enabled, so the block also sets the name of the sender, and the port keeps its default, 25. The reference names no TLS option under `alertemail`. If `mail-202` refuses a logon without STARTTLS, record that too.
+5. Give the unit its settings for email, and try an alert entry. The FortiManager 8.0.1 CLI Reference has `config system mail` for the mail servers of the unit and `config system alertemail` for the SMTP settings of alert email. It documents no command that says which event sends an email or who receives it. Its list of table sizes (`get system tablesize`) does name a table `system.alert-event` with a sub-table `alert-destination`, and the FortiAnalyzer 8.0.0 CLI Reference documents the command of that name for the sister product: an entry of `config system alert-event` reports a log message that matches it, by its level or by a text in it, to a destination of the type `mail`, `snmp`, or `syslog` (Volume CCII, Chapter 03, Lab 3.10, step 3). No text at hand says whether a FortiManager on release 7.6 takes that command. So enter the two commands below, and then type `config system alert-event`. If the build takes it, make an entry as that lab does, with `<FMG_EMAIL>` as the sender, `<ISSO_EMAIL>` as the recipient, `mail-202` as the mail server, and a text to match that you take from the record of the negative test. Both references say that alert email uses DNS (FortiManager CLI Reference, `dns`), and Chapter 999 gives the unit no DNS server. The mail entries of this step name the server by its address, and the texts do not say whether the unit needs a name server then. Type `set ?` at each level, and record every line that the build refuses. If the build does not take the command, record that. The reference says that all variables of `alertemail` are required when authentication is enabled, so the block also sets the name of the sender, and the port keeps its default, 25. The reference names no TLS option under `alertemail`. If `mail-202` refuses a logon without STARTTLS, record that too.
 
    ```text
    config system mail
@@ -781,7 +799,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Positive test.** `get system locallog disk setting` shows the quota, the level, and the action. `<LAB_AUDITOR>` logs on and opens the event log under System Settings. `diagnose test connection mailserver mail-202 <FMG_EMAIL> <ISSO_EMAIL>` sends a test message, and it arrives in the mailbox of the ISSO on `mail-202`, so the unit can send mail. Then test the path of a trap. The lab does not fill the log disk: the level cannot be set below 50 percent of the disk, and the events of a lab do not come near it. Type `diagnose test application snmpd ?`. The CLI Reference lists test traps there, one of them for a log alert. Send the test trap that the build offers, and read it on `nms-201`.
 
-**Negative test.** `<LAB_READER>` logs on: the unit does not offer the system settings, so the administrator cannot open the event log, clear it, or change its settings. A profile hides what it does not grant (CLI Reference, `admin profile`), so try to reach the event log another way: with the address of the pane that `<LAB_AUDITOR>` had open, and over SSH, because the reference puts CLI access under `system-setting` too. Record each attempt, and what the event log of the unit writes for it. `<LAB_AUDITOR>` can read the event log and cannot change a log setting, because the profile grants `read` only. While the log disk is below the level, `nms-201` receives no `disk_low` trap. Chapter 01 maps the alert on unauthorized access to audit information to the alert email, and the CLI Reference documents no setting for it. So record what leaves the unit when a refused attempt occurs: any email on `mail-202`, and any trap on `nms-201`. If the build took the alert entry of step 5, give it a phrase of the record of the refused attempt as its text, repeat the attempt, and look for the email in the mailbox of the ISSO. If nothing but the record leaves the unit, the alert to the administrators and the ISSO must come from the central log server or from the SNMP manager. Record that as the result.
+**Negative test.** `<LAB_READER>` logs on: the unit does not offer the system settings, so the administrator cannot open the event log, clear it, or change its settings. A profile hides what it does not grant (CLI Reference, `admin profile`), so try to reach the event log another way: with the address of the pane that `<LAB_AUDITOR>` had open, and over SSH, because the reference puts CLI access under `system-setting` too. Record each attempt, and what the event log of the unit writes for it. `<LAB_AUDITOR>` can read the event log and cannot change a log setting, because the profile grants `read` only. While the log disk is below the level, `nms-201` receives no `disk_low` trap. Chapter 01 maps the alert on unauthorized access to audit information to the alert email, and the CLI Reference documents no setting for it. So record what leaves the unit when a refused attempt occurs: any email on `mail-202`, and any trap on `nms-201`. If the build took the alert entry of step 5, give it a phrase of the record of the refused attempt as its text, repeat the attempt, and look for the email in the mailbox of the ISSO. If the entry sends no email, note that the unit had no DNS server (step 5), and do not take the missing email as proof that the build sends none. If nothing but the record leaves the unit, the alert to the administrators and the ISSO must come from the central log server or from the SNMP manager. Record that as the result.
 
 **Evidence.** The two profiles, the two accounts, and the `locallog`, `snmp`, `mail`, and `alertemail` settings from `show`, the output of `get system locallog disk setting`, the test message on `mail-202` and the test trap on `nms-201` with their times, what the build did with `config system alert-event`, the refused attempts with the event log records for them, and a note of what the build wrote and sent when access was refused.
 
@@ -800,7 +818,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Configure.**
 
-1. Send the event log to `syslog-201a` over TCP with TLS. First install the CA certificate of `ca-201` with the `config system certificate ca` command of Lab 2.6, step 1: `ca-201` issued the certificate of `syslog-201a` (Lab 999.1, step 5), and the baseline holds no CA certificate of `ca-201`. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of `set port` is 514, so set the port. `set peer-cert-cn` gives the common name of the certificate of the syslog server. The CLI Reference has both under `syslog`. `<SYSLOG_CN>` is that name in the certificate of `syslog-201a`. The unit sends its own messages at the level of `set severity` and above, and the default is `notification` (CLI Reference, `locallog syslogd setting`). The reference does not give the level of the logon and logoff records, so set `information`.
+1. Send the event log to `syslog-201a` over TCP with TLS. `ca-201` issued the certificate of `syslog-201a` (Lab 999.1, step 5), and the baseline holds no CA certificate of `ca-201`. The syslog entry has no option that names a CA certificate (CLI Reference, `syslog`), and the reference does not say whether the unit checks the certificate of the server against the CA certificates under `config system certificate ca`. So install the CA certificate of `ca-201` first, with the `config system certificate ca` command of Lab 2.6, step 1, so that a unit that checks can do so. The negative test records what your release does. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of `set port` is 514, so set the port. `set peer-cert-cn` gives the common name of the certificate of the syslog server. The CLI Reference has both under `syslog`. `<SYSLOG_CN>` is that name in the certificate of `syslog-201a`. The unit sends its own messages at the level of `set severity` and above, and the default is `notification` (CLI Reference, `locallog syslogd setting`). The reference does not give the level of the logon and logoff records, so set `information`.
 
    ```text
    config system syslog
@@ -850,9 +868,9 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Positive test.** Run `diagnose test connection syslogserver syslog-201a`, and the same for `syslog-201b`, and keep the output. Log on and log off: the records appear on `syslog-201a` and on `syslog-201b` within seconds, received over TLS on TCP port 6514, with `fmg-203` as their source. With `faz-202`, the same records appear in its Log View.
 
-**Negative test.** Give `syslog-201a` a certificate of another CA: a unit that checks the certificate of the server sends nothing to it, and a capture on `syslog-201a` shows no record from `fmg-203` in clear text or over UDP. The CLI Reference does not say how the unit checks that certificate, so record what your release does. Then give the server its own certificate back, set a wrong name with `set peer-cert-cn`, and record whether the unit still sends. The records reach `syslog-201b` all the while, which is what the second server is for.
+**Negative test.** Give `syslog-201a` a certificate that `ca-201` did not issue, for example a self-signed one with the same common name, which you make on the server: a unit that checks the certificate of the server sends nothing to it, and a capture on `syslog-201a` shows no record from `fmg-203` in clear text or over UDP. The CLI Reference does not say how the unit checks that certificate, so record what your release does. Then give the server its own certificate back, set a wrong name with `set peer-cert-cn`, and record whether the unit still sends. The records reach `syslog-201b` all the while, which is what the second server is for.
 
-**Evidence.** The CA certificate and the `syslog` and `locallog` settings from `show`, the output of the two connection tests, one record on `fmg-203` and the same record on `syslog-201a` and on `syslog-201b` with their times, and what the unit and the capture showed while `syslog-201a` had the certificate of another CA and while the name was wrong.
+**Evidence.** The CA certificate and the `syslog` and `locallog` settings from `show`, the output of the two connection tests, one record on `fmg-203` and the same record on `syslog-201a` and on `syslog-201b` with their times, and what the unit and the capture showed while `syslog-201a` had the other certificate and while the name was wrong.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4), and give `syslog-201a` its own certificate back.
 
@@ -868,7 +886,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 | `SRG-APP-000116-NDM-000234` | II | Use the internal system clock for the time stamps of audit records. | NTP server |
 | `SRG-APP-000374-NDM-000299` | II | Record time stamps that map to UTC. | NTP server |
 
-**Uses.** `fmg-203`, `ntp-201a`, and `ntp-201b`.
+**Uses.** `fmg-203`, `ntp-201a`, `ntp-201b`, and `admin-201`.
 
 **Configure.**
 
@@ -1020,7 +1038,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-3. Lock what an administrator changes, with workspace mode. The CLI Reference lists `workspace-mode` among the options that 8.0.1 changed, so type `set workspace-mode ?` first and record the values that your build offers. Run the lock tests in this mode before step 5.
+3. Lock what an administrator changes, with workspace mode. The CLI Reference lists `workspace-mode` among the options that 8.0.1 changed, so type `set workspace-mode ?` first and record the values that your build offers. Run the tests of this mode before step 5: the lock test of the positive test, and the two install tests and the lock test of the negative test.
 
    ```text
    config system global
@@ -1071,7 +1089,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Positive test.** In workspace mode (step 3), `<LAB_EDITOR>` locks the ADOM, changes a policy, saves, and unlocks. In workflow mode (step 5), `<LAB_EDITOR>` locks the ADOM, changes a policy, and submits the change for approval. `<APPROVER>` receives the notification on `mail-202`, approves, and installs the change to `fgt-202`. Read the installation log of that task, and record what it says about the verification of the installation against the configuration of the device. The event log and the revision history name both administrators.
 
-**Negative test.** `<LAB_EDITOR>` tries to install: the unit refuses it or does not offer it. Then, in workspace mode, set `deploy-management read-write` in the profile: the same administrator can now install, which shows that this one setting decides. Set `none` again. In each mode, `<APPROVER>` tries to change the ADOM that `<LAB_EDITOR>` holds locked: refused. A change that the approver rejects is not installed. Run the registration test last, with your own account `<ADMIN>`, because it removes the managed device. Lock the ADOM `lab-203` first: the New Features Guide for 8.0 says that an administrator needed the lock to add a device in workspace mode until 8.0.0 added an option for it. The guide does not speak of a deletion, so record whether the build asks for the lock, and whether workflow mode asks for an approval of the deletion. On 7.6.3 and later, first set `fgfm-allow-vm disable` while `fgt-202` is still managed, record from `diagnose dvm device list` whether its tunnel stays up, and set `enable` again. Then delete `fgt-202` from Device Manager, in the GUI or with `diagnose dvm device delete lab-203 <DEVICE>`. The FortiGate still names `10.200.0.58` as its central management and tries to register, and its serial number is now unknown to the unit: `fmg-203` refuses it, and Device Manager lists no unauthorized device. Then set `fgfm-deny-unknown disable`. By the CLI Reference the FortiGate now appears as an unauthorized device, which shows that it was trying. With `unreg_dev_opt add_no_service` the unit adds such a device and denies its service requests, by the same reference: record what the event log of `fmg-203` and the central management status on `fgt-202` show for it. Delete that entry. On 7.6.3 and later, set `fgfm-allow-vm disable` as well. By the New Features Guides a new FortiGate-VM cannot register then, although unknown devices may. Record what the build does in each of the three cases.
+**Negative test.** In workspace mode, before step 5, `<LAB_EDITOR>` tries to install: the unit refuses it or does not offer it. Still in that mode, set `deploy-management read-write` in the profile: the same administrator can now install, which shows that this one setting decides. Set `none` again. In each mode, `<APPROVER>` tries to change the ADOM that `<LAB_EDITOR>` holds locked: refused. In workflow mode, a change that the approver rejects is not installed. Run the registration test last, with your own account `<ADMIN>`, because it removes the managed device. Lock the ADOM `lab-203` first: the New Features Guide for 8.0 says that an administrator needed the lock to add a device in workspace mode until 8.0.0 added an option for it. The guide does not speak of a deletion, so record whether the build asks for the lock, and whether workflow mode asks for an approval of the deletion. On 7.6.3 and later, first set `fgfm-allow-vm disable` while `fgt-202` is still managed, record from `diagnose dvm device list` whether its tunnel stays up, and set `enable` again. Then delete `fgt-202` from Device Manager, in the GUI or with `diagnose dvm device delete lab-203 <DEVICE>`. The FortiGate still names `10.200.0.58` as its central management and tries to register, and its serial number is now unknown to the unit: `fmg-203` refuses it, and Device Manager lists no unauthorized device. Then set `fgfm-deny-unknown disable`. By the CLI Reference the FortiGate now appears as an unauthorized device, which shows that it was trying. With `unreg_dev_opt add_no_service` the unit adds such a device and denies its service requests, by the same reference: record what the event log of `fmg-203` and the central management status on `fgt-202` show for it. Delete that entry. On 7.6.3 and later, set `fgfm-allow-vm disable` as well. By the New Features Guides a new FortiGate-VM cannot register then, although unknown devices may. Record what the build does in each of the three cases.
 
 **Evidence.** The `global`, `admin setting`, profile, administrator, `mail`, and approval matrix settings from `show`, the output of `get` for the profile and of `get system dm`, the test message, the refused install and change, the install that the changed profile allowed, the notification and its approval, the installation log, the revision history of `fgt-202`, and, for each case of the registration test, the list of unauthorized devices and what the unit and the FortiGate showed.
 
@@ -1146,15 +1164,15 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    execute restore image sftp <IMAGE_PATH> 10.200.0.51 <USER> <PASSWORD>
    ```
 
-4. For the negative test, make the profile `lab-readonly` and its local test account `<LAB_READER>` with the commands of Lab 2.10, step 1. The baseline holds neither.
+4. For the negative test, make the profile `lab-readonly` and its local test account `<LAB_READER>` with their lines of the commands of Lab 2.10, step 1. The baseline holds neither. Leave the lines of `lab-auditor` and `<LAB_AUDITOR>` out: this lab does not use them.
 
 **Positive test.** The release of `fmg-203` is on the vendor's list of supported releases, and the patch record shows each security update installed within 30 days. If you run step 3 as a privileged administrator, the unit installs the vendor's image and starts on the new release.
 
 **Negative test.** `<LAB_READER>`, whose profile `lab-readonly` grants no system setting, cannot upgrade the unit: the upgrade is refused or not offered. Change one byte of a copy of the image and try to load the copy: the unit refuses it. If the unit accepts an altered image, record that as a finding.
 
-**Evidence.** The output of `get system status` and of the two `diagnose` commands, the vendor's list with its date, the patch record, the refused upgrade, and the refused image.
+**Evidence.** The output of `get system status` and of the two `diagnose` commands, the vendor's list with its date, the patch record, the profile and the account of step 4 from `show`, the refused upgrade, and the refused image.
 
-**Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4), unless the upgrade is meant to stay. In that case take a new baseline.
+**Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4), unless the upgrade is meant to stay. In that case delete the account `<LAB_READER>` and then the profile `lab-readonly`, with `delete` in the shells of `config system admin user` and `config system admin profile`. Confirm with `show` that no test account and no profile of the labs is left, and take a new baseline (Lab 999.4).
 
 ### Lab 2.17 — Gaps: passwords checked against a list of compromised passwords
 
@@ -1179,14 +1197,14 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-2. Apply the compensating control that Chapter 01 names: meet the requirement on the authentication server. Make every administrator a RADIUS account. The baseline holds no CA certificate of `ca-201`, no profile `lab-readonly`, and no RADIUS entry, so use the commands of Lab 2.1, steps 2 and 3, which install the CA certificate and make the profile, the RADIUS entry, and the account `<LAB_ADMIN>`. Let the directory behind `radius-201a` refuse listed passwords.
+2. Apply the compensating control that Chapter 01 names: meet the requirement on the authentication server. Make every administrator a RADIUS account. The baseline holds no CA certificate of `ca-201`, no profile `lab-readonly`, and no RADIUS entry, so use the commands of Lab 2.1, steps 2 and 3, which install the CA certificate and make the profile, the RADIUS entry, and the account `<LAB_ADMIN>`. The password of that administrator now lies on the authentication server, and the check against a list is the work of the system that holds the passwords there. `radius-201a` keeps its test administrators in a file of the server, where an operator writes each password (Volume CCI, Chapter 999), and nothing there checks a password against a list. So the lab shows where the password lies, and it cannot show the check. Name the system that holds the passwords of the administrators in your deployment, and take the proof of its list check from that system.
 3. The one local account of last resort has no such check. Give it a long random password that a password manager generates, and record how it is stored.
 
-**Positive test.** The `set ?` output shows no option for a password list. A RADIUS administrator whose password is changed to a listed password on the directory side is refused there, so the listed password never reaches `fmg-203`.
+**Positive test.** The `set ?` output shows no option for a password list. `<LAB_ADMIN>` logs on through `radius-201a`, and the log of the server shows the request, so the unit asked the server to check the password. If the system that holds the passwords in your deployment checks them against a list, change a password there to a listed one, and keep the refusal. The lab server has no such check, so with it this part stays open: record that.
 
 **Negative test.** Make a local test account, `<LAB_LOCAL>`, with the commands of Lab 2.3, step 4, and give it a commonly used password of 15 characters that would meet the policy of Lab 2.4: `fmg-203` accepts it. That is the gap, and it is the reason local accounts are limited to the account of last resort.
 
-**Evidence.** The `set ?` output of the two contexts, the refusal on the directory side, the accepted common password on the local test account, and the disposition: an open finding with the compensating control.
+**Evidence.** The `set ?` output of the two contexts, the CA certificate, the profile, the RADIUS entry, and the account of step 2 from `show`, the line of the log of `radius-201a` for the logon, the refusal on the system that holds the passwords, or a note that the lab server has no list check, the accepted common password on the local test account, and the disposition: an open finding with the compensating control.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4).
 

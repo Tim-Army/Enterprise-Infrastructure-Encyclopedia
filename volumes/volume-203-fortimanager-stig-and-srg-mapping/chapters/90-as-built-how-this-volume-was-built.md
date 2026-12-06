@@ -34,11 +34,11 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 
 | Part | Built | How | Later changes |
 | --- | --- | --- | --- |
-| [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), FortiManager feature, version, and SRG map | 2026-10-07 | One agent, as Chapter 13 of Volume CLXXII, from the five FortiManager New Features Guides (7.0 to 8.0), the FortiManager 8.0.1 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt` | CSV downloads for the SRG map tables (2026-10-08); FortiManager prerequisites table and column (2026-10-16); 3 prerequisite rows and 14 feature rows corrected after a check, with two notes on the limits (2026-12-05); 6 feature rows and three notes corrected after the tenth check (2026-12-06) |
+| [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), FortiManager feature, version, and SRG map | 2026-10-07 | One agent, as Chapter 13 of Volume CLXXII, from the five FortiManager New Features Guides (7.0 to 8.0), the FortiManager 8.0.1 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt` | CSV downloads for the SRG map tables (2026-10-08); FortiManager prerequisites table and column (2026-10-16); 3 prerequisite rows and 14 feature rows corrected after a check, with two notes on the limits (2026-12-05); 6 feature rows and three notes corrected after the tenth check (2026-12-06); 4 more feature rows corrected after a check of those corrections, on the same day |
 | CSV files | With the chapter | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCIII | 2026-11-20 | Chapter and `data/` files moved with `git mv` by the `/stig-volume-for` workflow; cross-references rewritten; pointer page left at Chapter 13 of Volume CLXXII | None |
-| [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). After the tenth check, on 2026-12-06, every lab but Labs 2.6 and 2.13 changed: a lab now makes the accounts, the profiles, the server entries, and the CA certificate that it needs. The labs have not been run |
-| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. On 2026-12-05, after a check, Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one. Step 6 of Lab 999.1 now plans the two passwords of the SNMPv3 user and makes the manager ready for the traps. The chapter now names the three options of the labs that 8.0 added, the second syslog server and the SNMP manager among the hosts that take copies, and the FortiGate that Lab 2.14 deletes for its test. After the tenth check, on 2026-12-06, Lab 999.1 names the ports and the certificates of RADIUS and of syslog over TLS and the test administrators, Lab 999.3 sends the test message that its result names, and the chapter says that the baseline holds no profile of the labs and no test account. The lab has not been built |
+| [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). After the tenth check, on 2026-12-06, every lab but Labs 2.6 and 2.13 changed: a lab now makes the accounts, the profiles, the server entries, and the CA certificate that it needs. A check of those corrections, on the same day, changed 14 labs, all but Labs 2.4, 2.13, and 2.15. The labs have not been run |
+| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. On 2026-12-05, after a check, Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one. Step 6 of Lab 999.1 now plans the two passwords of the SNMPv3 user and makes the manager ready for the traps. The chapter now names the three options of the labs that 8.0 added, the second syslog server and the SNMP manager among the hosts that take copies, and the FortiGate that Lab 2.14 deletes for its test. After the tenth check, on 2026-12-06, Lab 999.1 names the ports and the certificates of RADIUS and of syslog over TLS and the test administrators, Lab 999.3 sends the test message that its result names, and the chapter says that the baseline holds no profile of the labs and no test account. After a check of those corrections, on the same day, the chapter names the one test command that comes from the FortiAnalyzer reference, and Lab 999.1 says where the server certificate of the unit is made. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
 | The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
@@ -220,9 +220,9 @@ so: a password change of four characters where the SRG asks for eight (Lab
 imported by hand (Lab 2.6), the full text of commands only through TACACS+
 accounting (Lab 2.9), and NTP authentication with SHA-256, which needs 8.0.0
 (Lab 2.12). Since 2026-12-05 Lab 2.10 says the same of the two alert
-requirements: the reference documents a trap and a logged event for a full
-log disk, and no command that says which event sends an email or who
-receives it.
+requirements, and since 2026-12-06 in these words: the reference documents a
+trap and a logged event for a full log disk, and no command that says which
+event sends an email or who receives it.
 
 No lab has been run. The sign-off of each lab chapter is pending, and no host
 of Chapter 999 has been built. The tests of each lab were written from what
@@ -352,7 +352,8 @@ the corrections add no row to its revision history. The main ones:
   full, and it names the two warnings of the reference: an SNMP trap and a
   logged event. How the assessed build alerts the SA and the ISSO is an open
   item and risk R16. That risk also covers the alert when access to the audit
-  records is refused.
+  records is refused. The correction of 2026-12-05 worded the sentence on
+  email more broadly, and the tenth check corrected it (see below).
 - **Syslog.** Risk R11 said that the sources show one syslog setting for the
   unit's own event log. The reference has three. The risk and the table of
   prerequisites now name the second setting, and the response is to set it and
@@ -537,7 +538,9 @@ Guides. One read the labs as a person who must run them. One read the records
 of the change. A fourth reader then tried to refute each point. The reviewers
 reported 33 points: 2 of high weight, 19 of medium weight, and 12 of low
 weight. Of the 33, 25 held, 6 held in part, and 2 did not hold. A further
-change corrected them on 2026-12-06. No lab was run, so every command still
+change, on 2026-12-06, corrected 30 of the 31 that held in full or in part.
+It missed one, a row in Chapter 90 of Volume CMI, and the next section says
+how that was found and corrected. No lab was run, so every command still
 rests on the texts.
 
 Most points about the labs had one cause. The labs took for granted that the
@@ -578,7 +581,8 @@ The corrections:
   where an account is disabled if the build has none. Chapter 01 has the same
   point in its note on the account of last resort.
 - **Tests that show what they claim.** A new profile grants nothing, so a
-  refused revert or install did not show that the setting of the step decides.
+  refused revert or install would not have shown that the setting of the step
+  decides.
   The negative tests of Labs 2.9 and 2.14 now turn the withheld permission on
   once and show the difference. Lab 2.9 makes the TACACS+ entry that its
   accounting setting names. Lab 2.7 has an administrator try a function that
@@ -657,6 +661,132 @@ build:
 
 The session that made these corrections also tested them. The labs check and
 the move check of the volume, the two sync checks, and
+`scripts/bash/validate.sh` pass.
+
+### The check of those corrections, on 2026-12-06
+
+A further check read the corrections above on the day of the change. Four
+reviewers worked one after another, and none of them had written the change.
+One read each command against the FortiManager 8.0.1 CLI Reference and the New
+Features Guides. One read the labs as a person who must run them. One took the
+33 points of the tenth check one by one and looked for the correction of each.
+One read the records of the change. A fifth reader then tried to refute each
+point. The reviewers reported 24 points: none of high weight, 9 of medium
+weight, and 15 of low weight. The fifth reader refuted none. Of 23 points, 19
+held and 4 held in part, and two of the medium points went down to low weight.
+The last point got no verdict of its own, because two others name the same
+fault. Three points name that fault and two name another, so the 24 points are
+21 faults.
+
+Of the 31 points of the tenth check that held, the change above had corrected
+30. It had missed one: Chapter 90 of Volume CMI had no row for the change of
+2026-12-05 to the lab data of the Lab Selector. The row is there now. The two
+points that did not hold had been left alone, and this check agreed. Some of
+the 21 faults lay in text that the corrections had written, and others in older
+text of the labs that no check had named before. A change of the same day
+corrected them. No lab was run, so every command still rests on the texts.
+
+The corrections:
+
+- **The management path.** The local-in policy of Lab 2.2 accepted HTTPS alone,
+  and the tests of the lab use SSH too. The policy now has an entry for each
+  port. The reference does not say what the unit does with traffic that no
+  entry matches, nor in which order it reads the entries. The negative test now
+  records both, with two drop entries that the reader adds only if the unit
+  answers a host outside the Admin segment. One more fault showed while that
+  block was open, and no reviewer had named it. The lab and two rows of Chapter
+  01 gave the source address of the policy as an address and a mask, and the
+  reference gives it as an address and the length of its prefix. The lab and
+  the two rows now have the form of the reference, and the row of the feature
+  of 7.6.4 shows two ports in one entry. Whether a build takes the form with a
+  mask was not tried.
+- **The server certificate.** Lab 2.6 named a certificate of `ca-201` for the
+  HTTPS server of the unit, and no step put one on the unit. Two steps now make
+  the request on the unit, with the command of the reference, and install the
+  signed certificate. The reference sends a request to a TFTP server, which the
+  lab does not have. The step therefore copies the request from its entry, and
+  it asks the reader to record how the request left the unit.
+- **Certificates that the lab CA did not issue.** The negative tests of Labs
+  2.6 and 2.11 asked for a certificate of another CA, and the lab has no second
+  CA. They now ask for a self-signed certificate, as Lab 3.4 of Volume CCII
+  does.
+- **TLS to the syslog server.** Step 1 of Lab 2.11 and a row of the
+  troubleshooting table said as a fact that the unit needs the CA certificate
+  of `ca-201`. The syslog entry has no option for a CA certificate, and the
+  reference does not say whether the unit checks the certificate of the server
+  against its CA certificates. The step now says this. It still installs the
+  certificate, so that a unit that checks can do so, and it leaves the answer
+  to the negative test.
+- **TACACS+.** The reference lists three options as added in 8.0.1: the
+  protocol, and the two certificate options that go with `tls`. Lab 2.5 and the
+  row of Chapter 01 named the protocol alone, and they now name all three. Lab
+  2.5 said that Lab 2.9 makes the same entry, and the entry of Lab 2.9 had no
+  authorization line. It has the line now. Lab 2.9 did not say which account
+  enters the commands of its accounting test. It now names the reader's own
+  account, and it asks the reader to record whether accounting covers an
+  administrator whom the server did not authenticate.
+- **Attempts to modify privileges.** The SRG asks for a record of an attempt
+  that fails, as well as of one that succeeds, and Lab 2.7 had the successful
+  change alone. The test account now tries to give itself another profile, and
+  the reader records how far it gets and what the event log holds.
+- **The password list.** Lab 2.17 told the reader to let the directory behind
+  `radius-201a` refuse listed passwords. Nothing in the lab can do that,
+  because the server keeps its test administrators in a file. The lab now says
+  so. It shows where the password lies, and for the proof of the check it sends
+  the reader to the system that holds the passwords in the deployment.
+- **A new baseline.** Lab 2.16 makes a profile and a test account, and it told
+  the reader to take a new baseline if the upgrade stays. The reader now
+  deletes both first, so that the baseline holds neither.
+- **Alert email and DNS.** Both references say that alert email uses DNS, and
+  Chapter 999 gives the unit no DNS server. The mail entries of Lab 2.10 name
+  the server by its address, and the texts do not say whether the unit needs a
+  name server then. The lab now says this, so that a missing email is not taken
+  as proof that the build sends none.
+- **Smaller points.** Lab 2.14 says which tests run in workspace mode, before
+  the switch to workflow mode. Lab 2.8 reads the field that names who last
+  modified the changed policy, as the New Features Guide for 7.2 describes it:
+  the policy came from an import, so its creator is not the administrator of
+  the test. Lab 2.1 no longer has a test that cannot fail. The Uses lines of
+  Labs 2.2 and 2.5 name the console, and the one of Lab 2.12 names `admin-201`.
+  The Evidence lines of Labs 2.2, 2.3, 2.6, 2.7, 2.8, 2.9, 2.16, and 2.17 name
+  what their labs set and show. Chapter 02, Chapter 999, and the README name
+  the one test command that comes from the FortiAnalyzer reference. The row
+  *Event log storage and disk-full alerting* named another row in italics, and
+  the marks of the italics went into the command column of the CSV file. The
+  row now names it in plain text. The export script keeps such marks, as the
+  prerequisites files of the product volumes show, and it was left as it is.
+
+Three places of this chapter were corrected as well. The paragraph on Lab 2.10
+and the item on the alerts of the memo had been put into the words of
+2026-12-06 without a note, and each has its note now. A sentence on the tests
+of Labs 2.9 and 2.14 spoke as if a test had been run, and it now says what a
+test would have shown. The section on the tenth check said that a change
+corrected all its points, and it now says which one was missed.
+
+Chapter 01 changed in 4 feature rows. The feature map file of `data/` was made
+again with `python scripts/python/export_srg_tables.py`: 4 of its 487 rows
+changed, each in the column of the command, and the two other files did not
+change. The data of the Lab Selector was made again with
+`python scripts/python/sync_lab_selector.py`: `admin-201` and its segment
+joined Lab 2.12, and no other line of the page changed. The tests of the page
+ran again on a scratch copy with the one line corrected, and they passed there.
+Chapter 90 of Volume CMI has the record. The memo did not change: none of its
+cells says what this change corrected.
+
+This change adds these points to those that the texts leave open and that a
+step records on the build:
+
+- what the unit does with traffic that no entry of the local-in policy matches,
+  and in which order it reads the entries;
+- how a certificate request leaves the unit when there is no TFTP server;
+- whether TACACS+ accounting covers an administrator whom the server did not
+  authenticate;
+- what the event log holds for a refused attempt to change a profile;
+- whether the unit needs a DNS server for alert email when the mail server is
+  set by its address.
+
+The session that made these corrections also tested them. The labs check and
+the move check of the four product volumes, the two sync checks, and
 `scripts/bash/validate.sh` pass.
 
 ## Validation and Troubleshooting
