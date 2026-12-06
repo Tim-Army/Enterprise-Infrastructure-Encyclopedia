@@ -2048,7 +2048,9 @@ FortiManager memo again. It has 23 pages, as before, and the text of its pages
 differs only in those two cells, on page 22. The session that made the change
 also tested it. A further check, by other reviewers, read the eleventh commit
 on the same day. It found nothing to correct in the memo or in the page, and
-Chapter 90 of Volume CCIII records what it found in the labs.
+Chapter 90 of Volume CCIII records what it found in the map, the labs, and the
+records. A second reading, of the change that followed that check, found
+nothing to correct in the memo or in the page either.
 
 ### The move from Volume CLXXII
 
