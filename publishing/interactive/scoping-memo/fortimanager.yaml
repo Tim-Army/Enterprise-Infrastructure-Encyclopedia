@@ -658,13 +658,13 @@ assessment_method_evidence_and_test_configuration:
     diagram: Approved-Scoping-Memo-FortiManager-Lab-Diagram.png (also Approved-Scoping-Memo-FortiManager-Lab-Diagram.svg)
     topology:
       under_test: "One FortiManager-VM on a hypervisor, with one port on the lab services network"
-      managed_devices: "A FortiGate-VM that the FortiManager manages over the FGFM tunnel, and a device that was never authorized"
+      managed_devices: "A FortiGate-VM that the FortiManager manages over the FGFM tunnel, and a FortiGate that no administrator added"
       services: "Authentication, PKI, NTP, SNMP, mail, SFTP, and central log server hosts on the lab services network, and an optional FortiAnalyzer"
       management: "A test workstation on a management network, which reaches the FortiManager over HTTPS and SSH through a gateway, and the hypervisor console"
     components:
       - {component: FortiManager-VM, role: Device under test, detail: "FortiManager 7.6.x, lab host fmg-203. [Build, license, hypervisor]"}
       - {component: FortiGate-VM, role: Managed device, detail: "Lab host fgt-202, in the ADOM lab-203. [FortiOS version]"}
-      - {component: Second FortiGate (not added), role: Unauthorized device, detail: "A FortiGate that no administrator added in Device Manager. [Unit and FortiOS version]"}
+      - {component: Unauthorized FortiGate, role: Unauthorized device, detail: "A FortiGate that no administrator added in Device Manager: a second FortiGate, or the FortiGate-VM after its deletion from Device Manager, as the lab procedure does it. [Unit and FortiOS version]"}
       - {component: Test workstation, role: "Management and test tools", detail: "[Operating system, tools, and management network connection]"}
       - {component: Gateway, role: "Routes between the management network and the lab services network", detail: "[Product and version]"}
       - {component: RADIUS servers (two) and TACACS+ server, role: Administrator authentication and accounting, detail: "[Product and version]"}
@@ -677,7 +677,7 @@ assessment_method_evidence_and_test_configuration:
       - {component: SFTP server, role: Backups and firmware images, detail: "[Product and version]"}
       - {component: FortiCloud, role: "Registration and license activation, once", detail: "[Direct, through a proxy, or an offline license]"}
   test_managed_devices:
-    description: Device authorization is tested with two devices.
+    description: "Device authorization is tested in two cases. One FortiGate can serve in both: the lab procedure deletes the FortiGate-VM from Device Manager for the second case."
     devices:
       - {device: "Authorized FortiGate", how_it_connects: "An administrator adds the device in Device Manager, and the device names the FortiManager as its central management. The tunnel uses TLS 1.2.", what_it_tests: "Installation, the revision history, and the audit records of a change."}
       - {device: "Unauthorized device", how_it_connects: "A FortiGate that no administrator added tries to register.", what_it_tests: "That the FortiManager refuses the device by its unknown serial number and gives it no service."}
@@ -767,7 +767,7 @@ raid_management:
       effect: "SRG-APP-000395-NDM-000347 (CAT II) may be met on 7.6 only with a weaker key type."
       response: "Use the strongest key type 7.6 offers and record it. Confirm with DISA that it is acceptable."
     - id: R11
-      risk_or_limitation: "The 8.0.1 CLI Reference has three syslog settings for the unit's own event log (syslogd, syslogd2, and syslogd3). The lab procedure sets the first, and the second is not confirmed on 7.6."
+      risk_or_limitation: "The 8.0.1 CLI Reference has three syslog settings for the unit's own event log (syslogd, syslogd2, and syslogd3). The lab procedure sets the first two, and the second is not confirmed on 7.6."
       effect: "SRG-APP-000516-NDM-000350 (CAT I) asks a boundary device for two central log servers."
       response: "Set the second server with syslogd2 and confirm it on the assessed build (risk R3). If the build does not take it, use a FortiAnalyzer as the second destination, or record why one server is enough."
     - id: R12

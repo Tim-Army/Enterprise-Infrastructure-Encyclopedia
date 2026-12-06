@@ -5402,7 +5402,8 @@
     "OOBE",
     "firstlogin",
     "guestinfo",
-    "getpass"
+    "getpass",
+    "syslogserver"
   ],
   "ignorePaths": [
     "node_modules/**",

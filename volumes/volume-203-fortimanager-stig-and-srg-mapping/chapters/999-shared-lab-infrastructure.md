@@ -25,7 +25,7 @@ the FortiGate-VM, which becomes the managed device, and the mail server. This ch
 
 The labs are written for a **FortiManager-VM on release 7.6**, named `fmg-203`. Three facts about it shape the labs:
 
-- **The commands come from release 8.0.1.** Chapter 01 checked every command against the FortiManager 8.0.1 CLI Reference. Its version column shows that one setting the labs use was introduced in 8.0.0: NTP authentication with SHA-256. Lab 2.12 says what to do on release 7.6. If the unit rejects any other option, type `set ?` in that context and record what the release offers.
+- **The commands come from release 8.0.1.** Chapter 01 checked every command against the FortiManager 8.0.1 CLI Reference. That reference lists three options of the labs as added after 7.6: NTP authentication with SHA-256 and the age limit of the event log, both from 8.0.0, and TLS for TACACS+, from 8.0.1. Labs 2.12, 2.10, and 2.5 say what to do on release 7.6. If the unit rejects any other option, type `set ?` in that context and record what the release offers.
 - **The license sets the limits.** Chapter 01 records that the model or the VM license sets the number of ADOMs and of managed devices, and that a VM license is activated through a FortiCloud registration. The labs need one ADOM besides the root ADOM and one managed device. Check the License Information widget of your unit before you plan more.
 - **The console matters.** FIPS-CC mode can be enabled only from the console, which for a virtual machine is the console of the hypervisor.
 
@@ -38,7 +38,7 @@ A hardware FortiManager can take the place of `fmg-203`. The commands are the sa
 - **Administrators** connect from `admin-201` on the Admin segment, through the gateway `gw-201`.
 - **The managed device**, `fgt-202`, registers with it and receives its configuration over the FGFM tunnel.
 - **Services** answer it on the same segment: the RADIUS, TACACS+, NTP, and certificate hosts.
-- **Copies leave it** for other hosts of the segment: its event log goes to `syslog-201a`, and to `faz-202` if the lab has one, backups go to `files-201`, and alert and approval email goes to `mail-202`.
+- **Copies leave it** for other hosts of the segment: its event log goes to `syslog-201a` and `syslog-201b`, and to `faz-202` if the lab has one, its traps go to `nms-201`, backups go to `files-201`, and approval email goes to `mail-202`, with alert email if the build sends it (Lab 2.10).
 
 This volume has no diagram of its own yet. The diagram of Volume CCI's Chapter 999 shows the segment and the hosts of that volume.
 
@@ -99,7 +99,8 @@ Each prerequisite of [Chapter 01](01-fortimanager-feature-version-and-srg-map.md
 
 - **Reuse before you build.** The hosts of Volume CCI already meet six of the prerequisites (P7, P9, P12, P13, P14, and P16), and the hosts of Volume CCII meet three more (P1, P11, and P15). Building them twice would give two secrets, two certificate authorities, and two sources of time to keep apart.
 - **Keep the lab closed.** The lab network must not reach a production network. The one outward step is the registration of `fmg-203` with FortiCloud, which activates its license.
-- **One managed device, and it is a lab device.** `fmg-203` installs configuration on what it manages. Keep `fgt-202` as the only device in the ADOM `lab-203`, and never add a production device to this unit.
+- **One managed device, and it is a lab device.** `fmg-203` installs configuration on what it manages. Keep `fgt-202` as the only device in the ADOM `lab-203`, and never add a production device to this unit. Lab 2.14 also tests a FortiGate that no administrator added. It deletes `fgt-202` from Device Manager for that test and restores the baseline afterward, so this chapter builds no second FortiGate. If you have one, it serves as well, and it stays outside the ADOM.
+- **A virtual machine must be allowed on the tunnel.** From 7.6.3 the unit does not register a new FortiGate-VM by default. `fgt-202` is one, so Lab 999.3 sets `fgfm-allow-vm enable` before it adds the device, and the baseline keeps that value. A unit that manages hardware only keeps the default, `disable`, as Chapter 01 gives it.
 - **A FortiGate can serve both volumes.** `fgt-202` can send its logs to `faz-202` and be managed by `fmg-203` at the same time. The two settings are independent on the FortiGate.
 - **One baseline for this volume.** The snapshots of `fmg-203` and of `fgt-202` in its managed state are named `baseline-203`. The reused hosts of Volume CCI keep their `baseline-201` state, and `mail-202` and `faz-202` keep `baseline-202`. A lab of this volume that changes a reused host, such as a stopped RADIUS server, puts it back by hand.
 - **Make the unit a client everywhere first.** `fmg-203` can use a RADIUS, TACACS+, NTP, or syslog server only after that server knows its address and shares a secret, a key, or a certificate with it. Lab 999.1 does that once.
@@ -129,7 +130,7 @@ The lab is at its baseline when these checks pass without an edit:
 | --- | --- | --- |
 | `fmg-203` cannot be reached from `admin-201` | The port has no address, the wrong VLAN, or no default route to `10.200.0.33` | Check the port from the console and the port group or bridge of the virtual machine |
 | The GUI asks for registration and offers nothing else | The unit is not registered with FortiCloud | Register it with your own account (Lab 999.2) |
-| `fgt-202` does not appear in Device Manager | The FortiGate does not point at `10.200.0.58`, or the two cannot reach each other | Check the central management setting on the FortiGate and ping between the two |
+| `fgt-202` does not appear in Device Manager | The FortiGate does not point at `10.200.0.58`, the two cannot reach each other, or the unit does not allow a virtual machine on the tunnel (7.6.3 and later) | Check the central management setting on the FortiGate, ping between the two, and check `fgfm-allow-vm` (Lab 999.3, step 2) |
 | `fgt-202` appears and cannot be authorized | The license of `fmg-203` allows no more devices, or the release of the FortiGate is newer than the unit supports | Check the License Information widget, and the release notes for the FortiOS releases the unit manages |
 | A reused server refuses `fmg-203` | The server has no client entry for `10.200.0.58` | Add the entry (Lab 999.1) |
 
@@ -171,7 +172,7 @@ The lab is at its baseline when these checks pass without an edit:
 3. On `tacacs-201`, which is optional in Volume CCI and needed here for Labs 2.5 and 2.9, add `10.200.0.58` as a client with a key, turn on accounting, and add a test administrator.
 4. On `ntp-201a` and `ntp-201b`, note the key ID and the key that the unit will use.
 5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`.
-6. On `nms-201`, plan the SNMPv3 user, with SHA-256 authentication and AES-256 privacy.
+6. On `nms-201`, plan the SNMPv3 user and its two passwords, with SHA-256 authentication and AES-256 privacy, and make the manager ready to receive the traps of `10.200.0.58`.
 7. On `files-201`, create an account and a directory for the backups of `fmg-203`.
 8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, issue a client certificate for a test administrator, and plan the server certificate of `fmg-203`.
 
@@ -213,16 +214,24 @@ The lab is at its baseline when these checks pass without an edit:
 **Goal.** `fmg-203` manages one FortiGate, and a mail server takes its alerts and its approval notifications.
 
 1. If the lab of Volume CCII exists, start its `fgt-202` and `mail-202`. If it does not, deploy the two hosts as Lab 999.3 of that volume's Chapter 999 describes: a FortiGate-VM with a port at `10.200.0.56/27`, and a small Linux host at `10.200.0.57/27` with an SMTP server that offers STARTTLS and requires an account. You do not need `faz-202` for this.
-2. On `fgt-202`, set `10.200.0.58` as the FortiManager for central management. The command is in the FortiOS documentation, not in this volume.
-3. Authorize `fgt-202` on `fmg-203` in the GUI under Device Manager, put it in the ADOM `lab-203`, and check it.
+2. On `fmg-203`, allow a virtual machine on the tunnel. The New Features Guides for 7.2 and 7.4 say that the registration of a new FortiGate-VM is disabled by default, and Chapter 01 lists the feature for 7.6.3 and later. The CLI Reference names this option for it, with `disable` as the default. An earlier 7.6 build does not have the option: skip the step there. The baseline keeps `enable`, because the texts do not say what `disable` does to a virtual machine that is already managed. Lab 2.14 records it.
+
+   ```text
+   config system global
+       set fgfm-allow-vm enable
+   end
+   ```
+
+3. On `fgt-202`, set `10.200.0.58` as the FortiManager for central management. The command is in the FortiOS documentation, not in this volume.
+4. Authorize `fgt-202` on `fmg-203` in the GUI under Device Manager, put it in the ADOM `lab-203`, and check it.
 
    ```text
    diagnose dvm device list
    ```
 
-4. Import the policy of `fgt-202` into a policy package in the GUI, so that the labs have a package to change and to install.
-5. On `mail-202`, create a mailbox for an approver and one for the ISSO, and an account for `fmg-203`.
-6. Point both `fgt-202` and `fmg-203` at the same time sources, `ntp-201a` and `ntp-201b`. Lab 2.12 adds the authentication.
+5. Import the policy of `fgt-202` into a policy package in the GUI, so that the labs have a package to change and to install.
+6. On `mail-202`, create a mailbox for an approver and one for the ISSO, and an account for `fmg-203`.
+7. Point both `fgt-202` and `fmg-203` at the same time sources, `ntp-201a` and `ntp-201b`. Lab 2.12 adds the authentication.
 
 **Expected result.** `fgt-202` is a managed device in the ADOM `lab-203` with a policy package, and a test email reaches a mailbox on `mail-202`.
 

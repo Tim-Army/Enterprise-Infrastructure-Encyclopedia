@@ -716,7 +716,9 @@ record, and Volume CCII added the record for FortiAnalyzer. On 2026-12-03 and
 2026-12-04 the page, the script, and the records were reviewed and corrected,
 and on 2026-12-04 they came into the repository. On the same day Volume CCIII
 added the record for FortiManager, the third memo of the page. An eighth check
-ran on that day, and its corrections came on 2026-12-05. The page is
+ran on that day, and its corrections came on 2026-12-05. On that day four
+cells of the FortiManager record also followed a change to the labs of Volume
+CCIII. The page is
 `publishing/interactive/approved-scoping-memo.html`, the Approved Scoping Memo
 Builder, and the diagram of this memo is
 `Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.png`. Both had other names until
@@ -1080,7 +1082,7 @@ Three checks keep the page correct:
   more for each memo hold its tables: the page knows every table of the memo,
   and the table of the test devices has its set column widths and stays on one
   page. One more holds the button of the memo, with the product, the date, and
-  the words As published. The record of the ninth commit, at the end of this
+  the words As published. The record of the ninth commit, near the end of this
   section, names the other checks that came on 2026-12-05. A wait of the
   self-test counts 200 looks of 20 milliseconds and does not ask the clock, so
   it also ends when the clock of the computer stands still or jumps.
@@ -1957,13 +1959,14 @@ corrected, on 2026-12-05. The main ones:
   the FortiAnalyzer memo. Chapter 90 of Volume CCIII now counts the commits as
   this chapter does, and it gives the number of requirement labs as it is.
 
-Three things stay open. The FortiSwitch memo still prints a line of sources
-under the table of hardware platforms. That line is text of the Word file of
-2026-10-29, in one of the 150 blocks that the comparison covers, and the owner
-took the like line out of the FortiAnalyzer memo. Whether that holds for every
-memo is a question to the owner. The check also found older faults in the map
-and the labs of Volume CCIII, which Chapter 90 of that volume lists, and they
-wait for a change of their own. No lab of Volumes CCII and CCIII has been run.
+Three things stayed open after these corrections. The FortiSwitch memo still
+prints a line of sources under the table of hardware platforms. That line is
+text of the Word file of 2026-10-29, in one of the 150 blocks that the
+comparison covers, and the owner took the like line out of the FortiAnalyzer
+memo. Whether that holds for every memo is a question to the owner. The check
+also found older faults in the map and the labs of Volume CCIII. The tenth
+commit, at the end of this section, corrects them. No lab of Volumes CCII and
+CCIII has been run.
 
 A ninth commit to the page and its memos, on 2026-12-05, holds these
 corrections: the script, the page with its self-test of 469 checks, the records
@@ -1984,6 +1987,41 @@ memo has 18 pages and the FortiAnalyzer memo 20, as before, and no word of the
 FortiSwitch memo changed. The FortiManager memo has 23 pages where it had 21:
 the corrections gave its Word file 31 more paragraphs. The three Word files
 passed the schema validation again.
+
+After the deploy of the ninth commit, the published page, the three records,
+and the three diagrams were the files of that commit, byte for byte. The page
+at the old address still sent a reader on to the new one, the front page of the
+portal linked the page, and the self-test of the published page passed 469
+checks in a Chromium browser.
+
+A ninth check, by other reviewers, started on 2026-12-05 for the ninth commit.
+Its first reviewer stopped at a usage limit before it gave a result. The check
+is still to be run.
+
+A tenth commit, on the same day, corrects the older faults in the map and the
+labs of Volume CCIII, which Chapter 90 of that volume records. The record of
+the FortiManager memo follows the labs in four cells. Risk R11 says that the
+lab procedure sets the first two syslog settings, where it said the first. The
+component *Second FortiGate (not added)* is now *Unauthorized FortiGate*. Its
+detail names a second FortiGate, or the FortiGate-VM after its deletion from
+Device Manager, as the lab does it. The line of the topology about the managed
+devices names a FortiGate that no administrator added. The test of managed
+devices speaks of two cases, where it spoke of two devices. The memo is a
+template, so the change adds no row to its revision history. The script wrote
+the new copy of the record into the page, and nothing else in the page
+changed.
+
+Before the tenth commit, the self-test passed its 469 checks in the stand-in
+and in a Chromium browser, and the browser wrote the files of each memo. The
+files of the FortiSwitch memo and of the FortiAnalyzer memo are the files from
+before, the Word files but for the time that they state. The YAML file of the
+FortiManager memo holds the data of the record. Its Word file differs in four
+paragraphs and in the alternative text of the figure, which is the topology of
+the record. The three Word files passed the schema validation again.
+LibreOffice rendered the FortiManager memo again. It has 23 pages, as before,
+and the text of its pages differs only by those cells and by one table row and
+one paragraph that moved to the next page. The session that made the change
+also tested it. A check by other reviewers is the next step.
 
 ### The move from Volume CLXXII
 
