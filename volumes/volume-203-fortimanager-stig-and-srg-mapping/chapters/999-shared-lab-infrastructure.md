@@ -25,7 +25,7 @@ the FortiGate-VM, which becomes the managed device, and the mail server. This ch
 
 The labs are written for a **FortiManager-VM on release 7.6**, named `fmg-203`. Three facts about it shape the labs:
 
-- **The commands come from release 8.0.1.** Chapter 01 checked every command against the FortiManager 8.0.1 CLI Reference. That reference lists three options of the labs as added after 7.6: NTP authentication with SHA-256 and the age limit of the event log, both from 8.0.0, and TLS for TACACS+, from 8.0.1. Labs 2.12, 2.10, and 2.5 say what to do on release 7.6. If the unit rejects any other option, type `set ?` in that context and record what the release offers.
+- **The commands come from release 8.0.1.** Chapter 01 checked every command of its command column against the FortiManager 8.0.1 CLI Reference, and the labs take their test commands, and the options that they add to a command of Chapter 01, from the same reference. That reference lists three options of the labs as added after 7.6: NTP authentication with SHA-256 and the age limit of the event log, both from 8.0.0, and TLS for TACACS+, from 8.0.1. Labs 2.12, 2.10, and 2.5 say what to do on release 7.6. If the unit rejects any other option, type `set ?` in that context and record what the release offers.
 - **The license sets the limits.** Chapter 01 records that the model or the VM license sets the number of ADOMs and of managed devices, and that a VM license is activated through a FortiCloud registration. The labs need one ADOM besides the root ADOM and one managed device. Check the License Information widget of your unit before you plan more.
 - **The console matters.** FIPS-CC mode can be enabled only from the console, which for a virtual machine is the console of the hypervisor.
 
@@ -50,7 +50,7 @@ The addresses follow the plan of Volume CCI: the IPv6 address of a host ends in 
 | --- | --- | --- | --- | --- |
 | fmg-203 | FortiManager-VM 7.6 under test | This volume | `10.200.0.58` | `fd00:db8:201::21a` |
 | fgt-202 | FortiGate-VM, the device that `fmg-203` manages | Volume CCII | `10.200.0.56` | `fd00:db8:201::218` |
-| mail-202 | SMTP server with STARTTLS and an account, for alert and approval email | Volume CCII | `10.200.0.57` | `fd00:db8:201::219` |
+| mail-202 | SMTP server with STARTTLS and an account, for approval email, and for alert email if the build sends it | Volume CCII | `10.200.0.57` | `fd00:db8:201::219` |
 | faz-202 | FortiAnalyzer-VM that takes the event log in Lab 2.11 (optional) | Volume CCII | `10.200.0.54` | `fd00:db8:201::216` |
 | gw-201 | Default gateway of the segment | Volume CCI | `10.200.0.33` | See Volume CCI |
 | radius-201a | RADIUS server 1 | Volume CCI | `10.200.0.42` | `fd00:db8:201::20a` |
@@ -109,7 +109,7 @@ Each prerequisite of [Chapter 01](01-fortimanager-feature-version-and-srg-map.md
 
 ### Addressing and naming rules
 
-Host names end in `-203` for the host this volume adds, in `-202` for hosts of Volume CCII, and in `-201` for hosts of Volume CCI. `fmg-203` has the address `10.200.0.58`. The ADOM of the labs is `lab-203`, the read-only profile is `lab-readonly`, the profile that edits and cannot install is `lab-editor`, and the snapshot is `baseline-203`.
+Host names end in `-203` for the host this volume adds, in `-202` for hosts of Volume CCII, and in `-201` for hosts of Volume CCI. `fmg-203` has the address `10.200.0.58`. The ADOM of the labs is `lab-203`, and the snapshot is `baseline-203`. The labs name three profiles: `lab-readonly`, which reads the devices and the policy, `lab-auditor`, which reads the system settings, and `lab-editor`, which edits and cannot install. The baseline holds none of them, and no test account, no authentication server entry, and no CA certificate of `ca-201`: a lab that needs one makes it.
 
 The lab scripts of [Volume CMI](../../volume-901-lab-selector/README.md) build the reused hosts of Volume CCI, and its Lab Selector plans a build for the labs of this volume. [Open it with the FortiManager lab set ticked](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager), or tick that lab set on the page. The scripts do not build `fmg-203`, `fgt-202`, or `mail-202`, which you deploy by hand in Labs 999.2 and 999.3. The Lab Selector lists them with their addresses in your build.
 
@@ -123,7 +123,7 @@ The lab is at its baseline when these checks pass without an edit:
 
 - `fmg-203` answers a ping from `admin-201`, and `get system status` shows the release.
 - `diagnose dvm device list` shows `fgt-202` as a managed device in the ADOM `lab-203`.
-- A test message from the account of `fmg-203` reaches a mailbox on `mail-202`.
+- A test message that is sent from `admin-201` with the account of `fmg-203` reaches a mailbox on `mail-202`.
 - The checks of Lab 999.1 pass.
 
 | Symptom | Cause | Fix |
@@ -168,10 +168,10 @@ The lab is at its baseline when these checks pass without an edit:
 **Goal.** Each reused server accepts `fmg-203` as a client before the unit exists, so the requirement labs do not stop at the server.
 
 1. Confirm that the lab of Volume CCI runs: from `admin-201`, ping `10.200.0.33` and each reused host of the address plan.
-2. On `radius-201a` and `radius-201b`, add `10.200.0.58` as a client with a shared secret, and make the servers accept RADIUS over TLS, because the commands of Chapter 01 use `set protocol tls`. Add a test administrator.
-3. On `tacacs-201`, which is optional in Volume CCI and needed here for Labs 2.5 and 2.9, add `10.200.0.58` as a client with a key, turn on accounting, and add a test administrator.
+2. On `radius-201a` and `radius-201b`, add `10.200.0.58` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator, `<LAB_ADMIN>`, to both servers with the same password: Lab 2.5 makes `radius-201b` the secondary server of its entry, and tests that this administrator still logs on when `radius-201a` is stopped. Add a second name to `radius-201a` that gets no account on the unit: Lab 2.1 tests that the unit refuses it.
+3. On `tacacs-201`, which is optional in Volume CCI and needed here for Labs 2.5 and 2.9, add `10.200.0.58` as a client with a key, turn on accounting, and add a test administrator with another name, `<LAB_ADMIN_T>`: an administrator account on the unit names one server entry, and Lab 2.5 makes one account for each kind of server. Let the server answer authorization requests for that administrator, because the entry of Lab 2.5 sets `authorization enable`.
 4. On `ntp-201a` and `ntp-201b`, note the key ID and the key that the unit will use.
-5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`.
+5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP port 6514, and that its certificate comes from `ca-201`. Note the common name in the certificate of each server: Lab 2.11 gives it to the unit.
 6. On `nms-201`, plan the SNMPv3 user and its two passwords, with SHA-256 authentication and AES-256 privacy, and make the manager ready to receive the traps of `10.200.0.58`.
 7. On `files-201`, create an account and a directory for the backups of `fmg-203`.
 8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, issue a client certificate for a test administrator, and plan the server certificate of `fmg-203`.
@@ -211,7 +211,7 @@ The lab is at its baseline when these checks pass without an edit:
 
 ### Lab 999.3 — Add the managed device and the mail server
 
-**Goal.** `fmg-203` manages one FortiGate, and a mail server takes its alerts and its approval notifications.
+**Goal.** `fmg-203` manages one FortiGate, and a mail server is ready for its approval notifications, and for its alert email if the build sends one (Lab 2.10).
 
 1. If the lab of Volume CCII exists, start its `fgt-202` and `mail-202`. If it does not, deploy the two hosts as Lab 999.3 of that volume's Chapter 999 describes: a FortiGate-VM with a port at `10.200.0.56/27`, and a small Linux host at `10.200.0.57/27` with an SMTP server that offers STARTTLS and requires an account. You do not need `faz-202` for this.
 2. On `fmg-203`, allow a virtual machine on the tunnel. The New Features Guides for 7.2 and 7.4 say that the registration of a new FortiGate-VM is disabled by default, and Chapter 01 lists the feature for 7.6.3 and later. The CLI Reference names this option for it, with `disable` as the default. An earlier 7.6 build does not have the option: skip the step there. The baseline keeps `enable`, because the texts do not say what `disable` does to a virtual machine that is already managed. Lab 2.14 records it.
@@ -230,10 +230,10 @@ The lab is at its baseline when these checks pass without an edit:
    ```
 
 5. Import the policy of `fgt-202` into a policy package in the GUI, so that the labs have a package to change and to install.
-6. On `mail-202`, create a mailbox for an approver and one for the ISSO, and an account for `fmg-203`.
+6. On `mail-202`, create a mailbox for an approver and one for the ISSO, and an account for `fmg-203`. From `admin-201`, send a test message to each mailbox with that account and STARTTLS, with any SMTP client, and read it in the mailbox. The unit gets its own mail settings in Labs 2.10 and 2.14, so the baseline holds none.
 7. Point both `fgt-202` and `fmg-203` at the same time sources, `ntp-201a` and `ntp-201b`. Lab 2.12 adds the authentication.
 
-**Expected result.** `fgt-202` is a managed device in the ADOM `lab-203` with a policy package, and a test email reaches a mailbox on `mail-202`.
+**Expected result.** `fgt-202` is a managed device in the ADOM `lab-203` with a policy package, and the test messages of step 6 are in the two mailboxes on `mail-202`.
 
 ### Lab 999.4 — Take the baseline and reset to it
 

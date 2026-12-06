@@ -5403,7 +5403,14 @@
     "firstlogin",
     "guestinfo",
     "getpass",
-    "syslogserver"
+    "syslogserver",
+    "fromaddress",
+    "fromname",
+    "maxpoll",
+    "minpoll",
+    "smtppassword",
+    "smtpserver",
+    "smtpuser"
   ],
   "ignorePaths": [
     "node_modules/**",

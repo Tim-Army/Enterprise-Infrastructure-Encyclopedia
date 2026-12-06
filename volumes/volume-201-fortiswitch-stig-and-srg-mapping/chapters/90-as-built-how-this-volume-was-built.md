@@ -2011,8 +2011,9 @@ template, so the change adds no row to its revision history. The script wrote
 the new copy of the record into the page, and nothing else in the page
 changed.
 
-Before the tenth commit, the self-test passed its 469 checks in the stand-in
-and in a Chromium browser, and the browser wrote the files of each memo. The
+Before the tenth commit, the self-test passed its 469 checks in the test tool
+that stands in for a browser and in a Chromium browser, and the browser wrote
+the files of each memo. The
 files of the FortiSwitch memo and of the FortiAnalyzer memo are the files from
 before, the Word files but for the time that they state. The YAML file of the
 FortiManager memo holds the data of the record. Its Word file differs in four
@@ -2021,7 +2022,31 @@ the record. The three Word files passed the schema validation again.
 LibreOffice rendered the FortiManager memo again. It has 23 pages, as before,
 and the text of its pages differs only by those cells and by one table row and
 one paragraph that moved to the next page. The session that made the change
-also tested it. A check by other reviewers is the next step.
+also tested it. A tenth check, by other reviewers, read the tenth commit on
+the same day, and Chapter 90 of Volume CCIII records what it found.
+
+An eleventh commit to the page and its memos, on 2026-12-06, corrects what the
+tenth check found, and Chapter 90 of Volume CCIII records it. The record of the
+FortiManager memo follows in the two text cells of risk R16. The risk said that
+the CLI Reference names no setting that sends an email alert and none that
+names the recipients. The reference has settings for the mail server and for
+the sender of alert email. The risk now says so, and that no documented command
+says which event sends an email or who receives it. The response now says what
+the lab records, and that the lab does not fill the log disk. The memo is a
+template, so the change adds no row to its revision history. The script wrote
+the new copy of the record into the page, and nothing else in the page changed.
+
+Before the eleventh commit, the self-test passed its 469 checks in the test
+tool that stands in for a browser and in a Chromium browser, and the browser
+wrote the files of each memo. The files of the FortiSwitch memo and of the
+FortiAnalyzer memo are the files from before, the Word files but for the time
+that they state, and the lab diagrams of the three memos are the same, byte for
+byte. The YAML file of the FortiManager memo holds the data of the record. Its
+Word file differs in two paragraphs, the risk and the response of R16. The
+three Word files passed the schema validation again. LibreOffice rendered the
+FortiManager memo again. It has 23 pages, as before, and the text of its pages
+differs only in those two cells, on page 22. The session that made the change
+also tested it.
 
 ### The move from Volume CLXXII
 

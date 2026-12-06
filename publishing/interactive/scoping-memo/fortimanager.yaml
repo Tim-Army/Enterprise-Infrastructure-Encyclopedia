@@ -787,9 +787,9 @@ raid_management:
       effect: "On 7.6 only the quota limits the local event log (SRG-APP-000357-NDM-000293, CAT II), and a procedure that sets the age limit fails."
       response: "Set the quota on the unit, and keep the records for the required time on the central log servers."
     - id: R16
-      risk_or_limitation: "The 8.0.1 CLI Reference names no setting that sends an email alert when the log disk fills or when access to the audit records is refused, and none that names the recipients of an alert."
+      risk_or_limitation: "The 8.0.1 CLI Reference has settings for the mail server and for the sender of alert email. It documents no command that says which event sends an email alert or who receives it, for a full log disk or for a refused access to the audit records."
       effect: "SRG-APP-000360-NDM-000295 and SRG-APP-000795-NDM-000130 (CAT II) are not shown as met by a setting of the unit."
-      response: "Record in the lab what the assessed build sends. If it sends nothing, alert the SA and the ISSO from the SNMP manager or from the central log server."
+      response: "Record in the lab which alert settings the assessed build takes, and what it sends when access to the audit records is refused. The lab does not fill the log disk. Where the unit sends nothing, alert the SA and the ISSO from the SNMP manager or from the central log server."
     - id: R17
       risk_or_limitation: "TACACS+ over TLS arrives in 8.0.1."
       effect: "On 7.6 the logons and the command text of TACACS+ cross the network with the protection of the protocol only."

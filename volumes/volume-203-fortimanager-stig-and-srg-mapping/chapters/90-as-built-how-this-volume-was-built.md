@@ -34,13 +34,13 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 
 | Part | Built | How | Later changes |
 | --- | --- | --- | --- |
-| [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), FortiManager feature, version, and SRG map | 2026-10-07 | One agent, as Chapter 13 of Volume CLXXII, from the five FortiManager New Features Guides (7.0 to 8.0), the FortiManager 8.0.1 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt` | CSV downloads for the SRG map tables (2026-10-08); FortiManager prerequisites table and column (2026-10-16); 3 prerequisite rows and 14 feature rows corrected after a check, with two notes on the limits (2026-12-05) |
+| [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), FortiManager feature, version, and SRG map | 2026-10-07 | One agent, as Chapter 13 of Volume CLXXII, from the five FortiManager New Features Guides (7.0 to 8.0), the FortiManager 8.0.1 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt` | CSV downloads for the SRG map tables (2026-10-08); FortiManager prerequisites table and column (2026-10-16); 3 prerequisite rows and 14 feature rows corrected after a check, with two notes on the limits (2026-12-05); 6 feature rows and three notes corrected after the tenth check (2026-12-06) |
 | CSV files | With the chapter | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCIII | 2026-11-20 | Chapter and `data/` files moved with `git mv` by the `/stig-volume-for` workflow; cross-references rewritten; pointer page left at Chapter 13 of Volume CLXXII | None |
-| [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). The labs have not been run |
-| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one (2026-12-05). The lab has not been built |
+| [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). After the tenth check, on 2026-12-06, every lab but Labs 2.6 and 2.13 changed: a lab now makes the accounts, the profiles, the server entries, and the CA certificate that it needs. The labs have not been run |
+| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. On 2026-12-05, after a check, Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one. Step 6 of Lab 999.1 now plans the two passwords of the SNMPv3 user and makes the manager ready for the traps. The chapter now names the three options of the labs that 8.0 added, the second syslog server and the SNMP manager among the hosts that take copies, and the FortiGate that Lab 2.14 deletes for its test. After the tenth check, on 2026-12-06, Lab 999.1 names the ports and the certificates of RADIUS and of syslog over TLS and the test administrators, Lab 999.3 sends the test message that its result names, and the chapter says that the baseline holds no profile of the labs and no test account. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -220,8 +220,9 @@ so: a password change of four characters where the SRG asks for eight (Lab
 imported by hand (Lab 2.6), the full text of commands only through TACACS+
 accounting (Lab 2.9), and NTP authentication with SHA-256, which needs 8.0.0
 (Lab 2.12). Since 2026-12-05 Lab 2.10 says the same of the two alert
-requirements: the reference names a trap and a logged event for a full log
-disk, and no setting that sends an email or that names who receives an alert.
+requirements: the reference documents a trap and a logged event for a full
+log disk, and no command that says which event sends an email or who
+receives it.
 
 No lab has been run. The sign-off of each lab chapter is pending, and no host
 of Chapter 999 has been built. The tests of each lab were written from what
@@ -321,9 +322,8 @@ The memo has these limits:
   log servers.
 - Risks R15 to R17 are limits of release 7.6 that a check found on 2026-12-04.
   The limit on the age of the event log arrives in 8.0.0 (R15). The CLI
-  Reference names no setting that sends an email alert when the log disk fills
-  or when access to the audit records is refused (R16). TACACS+ over TLS
-  arrives in 8.0.1 (R17).
+  Reference documents no command that says which event sends an email alert
+  or who receives it (R16). TACACS+ over TLS arrives in 8.0.1 (R17).
 - Every SRG version and requirement ID must be confirmed against DISA's own
   files before the memo is signed.
 
@@ -344,8 +344,8 @@ the corrections add no row to its revision history. The main ones:
   speaks of a signature check of firmware images, it has an open item to
   confirm the check on 7.6.
 - **Alerts.** The memo said that the unit sends an alert by email at 75 percent
-  of the log quota. The reference names no setting that sends such an email,
-  and none that names the recipients of an alert. The option
+  of the log quota. The reference documents no command that sends an email
+  for such an event or that names the recipients of an alert. The option
   `log-disk-full-percentage`, 80 percent by default, is the level at which the
   log disk counts as full, and not the level of an alert. The memo now
   describes the quota, that level, and what the unit does when the disk is
@@ -438,13 +438,14 @@ The seven faults, and what became of each:
 2. **The quota was in megabytes, and an alert email was promised.** The
    reference gives `log-disk-quota` in GB, from 0 to 50. It gives
    `log-disk-full-percentage`, from 50 to 90, as the level at which the log
-   disk counts as full. It names two warnings, a logged event and the SNMP
-   trap `disk_low`, and no setting that sends an email or that names who
-   receives an alert. The rows *Event log storage and disk-full alerting* and
-   *Alert email (SMTP)*, prerequisite P11, and Lab 2.10 now say this. The lab
-   does not fill the log disk. It sends a test message and a test trap, and
-   it records what the build writes and sends when access to the event log is
-   refused.
+   disk counts as full. It documents two warnings, a logged event and the
+   SNMP trap `disk_low`, and no command that says which event sends an email
+   or who receives it. The rows *Event log storage and disk-full alerting*
+   and *Alert email (SMTP)*, prerequisite P11, and Lab 2.10 now say this. The
+   lab does not fill the log disk. It sends a test message and a test trap,
+   and it records what the build writes and sends when access to the event
+   log is refused. The change worded the sentence on email more broadly, and
+   the tenth check corrected it: the next section says how.
 3. **Lab 2.10 set `log-max-days` on 7.6.** The reference lists the option as
    added in 8.0.0. The step now applies to 8.0.0 and later only.
 4. **One syslog setting.** The row *Sending FortiManager event logs to a
@@ -482,8 +483,9 @@ too:
   refresh* gave `hitcount-monitor`, added in 8.0.1. The row *Add LLDP support
   on FMG and FAZ* gave `lldp-reception` and `lldp-transmission`, which 8.0.0
   put in the place of `lldp`. That row now gives `set lldp disable`, from the
-  7.2 New Features Guide. It is the one option of the command column that the
-  8.0.1 reference does not list.
+  7.2 New Features Guide. It is the one option of the command column that is
+  not in the syntax of the 8.0.1 reference, which lists it as removed in
+  8.0.0.
 - **SNMP.** The reference gives the SNMP agent as off by default, and it
   lists `snmp` among the access types of a port. Prerequisite P12 and Labs
   2.10 and 2.13 now enable the agent, Lab 2.13 allows SNMP on the port, and
@@ -525,6 +527,137 @@ after its deletion from Device Manager, as Lab 2.14 does it. The topology
 names a FortiGate that no administrator added, where it named a device that
 was never authorized. The test of managed devices speaks of two cases, where
 it spoke of two devices.
+
+### The tenth check of 2026-12-05 and its corrections
+
+A tenth check read the change above on the day of the change. Three reviewers
+worked one after another, and none of them had written the change. One read
+each command against the FortiManager 8.0.1 CLI Reference and the New Features
+Guides. One read the labs as a person who must run them. One read the records
+of the change. A fourth reader then tried to refute each point. The reviewers
+reported 33 points: 2 of high weight, 19 of medium weight, and 12 of low
+weight. Of the 33, 25 held, 6 held in part, and 2 did not hold. A further
+change corrected them on 2026-12-06. No lab was run, so every command still
+rests on the texts.
+
+Most points about the labs had one cause. The labs took for granted that the
+unit holds test accounts, the profiles of the labs, an entry for each
+authentication server, and the CA certificate of `ca-201`. Chapter 999 builds
+none of these, and every lab ends with a restore of the baseline. The labs of
+Volume CCII had the same fault, and the ninth commit to the memo page had
+corrected it there. Each lab of this volume now makes what it needs, and
+Chapter 02 says so once in its design notes. That rule reached labs that no
+reviewer had named, so every lab of Chapter 02 but Labs 2.6 and 2.13 changed.
+
+The corrections:
+
+- **Accounts and profiles.** An administrator who logs on through RADIUS or
+  TACACS+ is an account of the unit that names its server entry. Labs 2.1, 2.5,
+  and 2.17 now make that account. Labs 2.2, 2.3, 2.4, 2.7, and 2.17 make a
+  local test account, and Labs 2.9, 2.10, 2.14, and 2.16 make the profile and
+  the account that their tests name. The profile `lab-editor` granted nothing
+  but a read of the policy packages, although Chapter 999 says that it edits.
+  It now grants the ADOM lock, the Device Manager, and the policy, and it
+  withholds the install, the revert, and the deletion of a revision. Lab 2.10
+  got the profile `lab-auditor` for the auditor of its tests.
+- **TLS to the RADIUS and syslog servers.** Labs 2.1, 2.5, 2.11, and 2.17 first
+  install the CA certificate of `ca-201`. The RADIUS entry names TCP port 2083,
+  because the default of the option is 1812, and the CA certificate, and it has
+  the secret of the secondary server. The syslog entries name TCP port 6514,
+  because the default is 514, and the name in the certificate of each server.
+  The copy of the event log for a FortiAnalyzer got the level `information`,
+  which the two syslog settings had. Lab 999.1 names the two ports and what to
+  note about the certificates.
+- **The account of last resort.** The reference says that the built-in account
+  `admin` cannot be deleted, and it gives no command that disables or renames
+  an account. Lab 2.5 therefore makes `admin` the account of last resort, with
+  a new password and a trusted host, and it records where the name and the
+  password are kept, as the check of the SRG asks. Lab 2.7 told the reader to
+  disable an account and gave no way to do it. It now asks the reader to look
+  for one on the build, and to record the authentication server as the place
+  where an account is disabled if the build has none. Chapter 01 has the same
+  point in its note on the account of last resort.
+- **Tests that show what they claim.** A new profile grants nothing, so a
+  refused revert or install did not show that the setting of the step decides.
+  The negative tests of Labs 2.9 and 2.14 now turn the withheld permission on
+  once and show the difference. Lab 2.9 makes the TACACS+ entry that its
+  accounting setting names. Lab 2.7 has an administrator try a function that
+  the profile does not grant. Lab 2.12 shows the two poll intervals, which give
+  the frequency of the comparison with the time source, and it expects MD5 on
+  release 7.6, as the reference describes the option. In Lab 2.14, the
+  registration test locks the ADOM first, and it names what to observe for a
+  device that the unit adds without service.
+- **Alert email.** The change above said that the reference names no setting
+  that sends an email and none that names who receives an alert. That was too
+  broad. The reference has `config system alertemail` for the SMTP server and
+  the sender of alert email, and its example of `get system tablesize` lists a
+  table `system.alert-event` with a sub-table `alert-destination`. It documents
+  no command that says which event sends an email or who receives it. The
+  FortiAnalyzer 8.0.0 CLI Reference documents `config system alert-event` for
+  that product, and Lab 3.10 of Volume CCII uses it. The note on the limits and
+  two rows of Chapter 01 now say this, and Lab 2.10 sets `alertemail` and tries
+  the alert command on the build. The goal and the evidence of Lab 2.10
+  promised a record of what the unit sends when the log disk fills, which the
+  lab does not cause. They now name what the lab shows.
+- **The hit count option.** `hitcount-monitor` belongs to the feature of 8.0.1,
+  *Configure automatic retrieval of policy hit count data*, as the 8.0 New
+  Features Guide shows. That row now has the command. The row of 7.0.2, *Policy
+  hit count added in GUI supports on-demand per-policy package refresh*, has a
+  dash, because the texts name no switch for it.
+- **Smaller points.** The sentence on `set lldp` now says that the reference
+  lists the option as removed. The row *Add TLS-SSL support for local log
+  SYSLOG forwarding* sets `reliable enable`, without which the reference does
+  not offer `secure-connection`. The RADIUS row has `secondary-secret`. Chapter
+  02 lists its placeholders, and `<DAYS>` no longer has two meanings. Chapter
+  02, Chapter 999, and the README say that a test command and an option that a
+  lab adds come from the CLI Reference itself. Chapter 999 says that `mail-202`
+  takes alert email only if the build sends it, and Lab 999.3 sends the test
+  message that its result names.
+
+Two points did not hold. The sentence of Lab 2.14 on
+`fgfm-deny-unknown disable` is the reference's own line, and the reference
+gives `allow_register disable` as the default too. The memo counts two cases of
+device authorization, and the lab counts three settings of its registration
+test: each count is right for what it counts.
+
+Chapter 01 changed in 6 feature rows and in three notes. The feature map file
+of `data/` was made again with `python scripts/python/export_srg_tables.py`: 6
+of its 487 rows changed, each in the column of the command. The file of the
+prerequisites, with 23 rows, and the file of the requirements, with 79 rows,
+did not change. The data of the Lab Selector in Volume CMI was made again with
+`python scripts/python/sync_lab_selector.py`: `ca-201` joined the machines of
+Labs 2.1, 2.5, 2.11, and 2.17, `admin-201` and its segment joined Lab 999.3,
+and the role of `mail-202` now names approval email first. No other line of the
+page changed, and the check of the script passes. The page of the Lab Selector
+stops at its start since a change of 2026-12-04 to its switch section, which is
+no part of this volume. Its tests therefore ran on a scratch copy with that one
+line corrected, and they passed there. Chapter 90 of Volume CMI has the record.
+
+The memo followed in risk R16, which had the sentence on email in its broad
+form. The risk now says that the reference has settings for the mail server and
+for the sender of alert email, and that it documents no command that says which
+event sends an email or who receives it. The response now says what the lab
+records, and that the lab does not fill the log disk. The memo is a template,
+so the change adds no row to its revision history. Chapter 90 of Volume CCI
+records how the page and the files of the memo were checked.
+
+The texts leave these points open as well, and a step now records each on the
+build:
+
+- whether the build takes `config system alert-event`, and what it then sends
+  when access to the event log is refused;
+- whether the unit uses the two RADIUS secrets when the protocol is `tls`, and
+  when it asks the secondary server;
+- how the unit checks the certificate of a syslog server, and what it does with
+  a wrong name in `peer-cert-cn`;
+- whether the build offers a way to disable an account;
+- whether the deletion of a device needs the ADOM lock, or an approval in
+  workflow mode;
+- what a FortiGate gets that the unit adds with `add_no_service`.
+
+The session that made these corrections also tested them. The labs check and
+the move check of the volume, the two sync checks, and
+`scripts/bash/validate.sh` pass.
 
 ## Validation and Troubleshooting
 
