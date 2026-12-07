@@ -71,7 +71,7 @@ issuing a `PATCH`), handles the case where a resource already exists
 uses the session-token authentication pattern — establishing a session,
 using its token for subsequent calls, and explicitly deleting the session
 when done — that this encyclopedia has used consistently since Volume
-XXII, [Chapter 1](01-architecture-generations-licensing-and-first-access.md)'s OME bootstrap example, because it avoids either leaving
+XXII, [Chapter 1](../../volume-022-dell-openmanage-enterprise/chapters/01-architecture-requirements-deployment-and-first-configuration.md)'s OME bootstrap example, because it avoids either leaving
 idle sessions to expire uncleanly or repeatedly re-authenticating with
 full credentials on every call.
 
@@ -342,7 +342,7 @@ collection has added coverage for newer iDRAC features.
 - [Dell Technologies, `dellemc.openmanage` Ansible Collection documentation
   (Ansible Galaxy / Dell GitHub)](https://docs.ansible.com/projects/ansible/latest/collections/dellemc/openmanage/index.html)
 - Dell Technologies, *OpenManage Enterprise RESTful API Guide* (Volume
-  XXII, [Chapter 1](01-architecture-generations-licensing-and-first-access.md) reference)
+  XXII, [Chapter 1](../../volume-022-dell-openmanage-enterprise/chapters/01-architecture-requirements-deployment-and-first-configuration.md) reference)
 - [DMTF, *Redfish Specification* (DSP0266) and *Redfish Schema Supplement*](https://www.dmtf.org/standards/redfish)
 - [`SOFTWARE_VERSIONS.md`](../../../SOFTWARE_VERSIONS.md) in this repository for the dated iDRAC9/iDRAC10
   baseline
