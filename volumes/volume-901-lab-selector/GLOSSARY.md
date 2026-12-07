@@ -20,7 +20,7 @@ for the terms of the shared lab and the build scripts.
 - **Lab plan** — the labs of the build that you plan to run. The page keeps the machines those labs use, and Claude skips the labs that are left out.
 - **Lab Selector** — the page of this volume that plans a lab build for the labs you choose.
 - **Lab set** — the labs of one volume, as the catalog lists them: its requirement lab chapters and, if it has one, the Chapter 999 that builds its own hosts.
-- **Link with lab sets** — an address of the page that ends in `?sets=` and the ids of lab sets, such as `?sets=fortianalyzer`. The page starts with those lab sets ticked, once, and keeps the result.
+- **Link with lab sets** — an address of the page that ends in `?sets=` and the ids of lab sets, such as `?sets=fortianalyzer`. The page starts with those lab sets selected, once, and keeps the result.
 - **Manifest (`lab201-vms.json`)** — the file that lists the machines of the shared lab, their sizes, networks, and IPv4 addresses, and the IPv4 block of every lab network. The build scripts read it, and the page writes a copy with your changes.
 - **Port of the gateway device** — the trunk port or the out-of-band port of a network device that is the gateway of the lab. Section 10 of the page asks for both, and puts them into the gateway text in place of placeholders such as `<GW_TRUNK_PORT>`.
 - **Prefix** — the short name of a lab set that comes before the number of its labs and the file names of its walkthroughs, such as `faz` and `fmg`. The FortiSwitch lab set has none.

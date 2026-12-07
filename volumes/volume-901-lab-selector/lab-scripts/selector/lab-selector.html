@@ -11301,7 +11301,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   };
   // The passwords of a build. The lab password is the one every password field starts with, and a field follows it
   // until you type another value there. The SSH key passphrase starts empty and follows nothing. A field whose Prompt
-  // box is ticked is asked for by the build script instead.
+  // box is selected is asked for by the build script instead.
   function setLabPw(pw) {
     ['consolePw', 'winPw', 'hardPw'].forEach(function (k) { if (state[k] === state.labPw) state[k] = pw; });
     state.labPw = pw;
@@ -11579,7 +11579,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         r.err = integerOnly ? 'Enter a whole number' : 'Enter a number of GB';
         res.eff[key] = def;
       } else if (val < min && !row.override) {
-        r.err = 'Minimum ' + (key === 'mem' ? min / 1024 + ' GB' : min) + '. Tick Override to go lower';
+        r.err = 'Minimum ' + (key === 'mem' ? min / 1024 + ' GB' : min) + '. Select Override to go lower';
         res.eff[key] = def;
       } else {
         res.eff[key] = val; r.changed = val !== def || r.raised; r.below = val < min;
@@ -11597,7 +11597,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   }
 
   // The VLAN ID of each shared segment. It is the number of the segment, as in Chapter 999, wherever the subnet of the
-  // segment lies. A segment whose Override box is ticked takes the VLAN ID you type. The VXLAN tenant network has a
+  // segment lies. A segment whose Override box is selected takes the VLAN ID you type. The VXLAN tenant network has a
   // VLAN ID and a VNI of its own number.
   function vlanCheck(sub) {
     var res = { eff: {}, def: {}, err: {}, on: {}, any: false, own: [], vx: null }, used = {}, on = state.vlanOn || {};
@@ -11642,7 +11642,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // the order of that table, and have the same blocks in every build. Each other network that the build uses then
   // takes the lowest free block of its size, in the order of the table, so the lab needs the smallest network range.
   // A build with every network gets the plan of Chapter 999. The starting IP is the start of the IPv4 block unless
-  // you set it. A shared segment whose Set subnet box is ticked takes the block you type, and the page places the
+  // you set it. A shared segment whose Set subnet box is selected takes the block you type, and the page places the
   // other networks around it. The IPv6 address of a host comes from the number of its segment and from its host
   // number, so it does not change when a subnet moves.
   function subnetCheck(p4, included) {
@@ -11872,7 +11872,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (out.uplink.err.fw) out.errors.push('Uplink, address of the external firewall: ' + out.uplink.err.fw + '. DHCP is used');
     if (out.uplink.err.dns) out.errors.push('Uplink, DNS server: ' + out.uplink.err.dns + '. DHCP is used');
     if (out.uplink.err.labDns) out.errors.push('Uplink, DNS servers of the machines with internet access: ' + out.uplink.err.labDns);
-    if (out.uplink.on && !out.uplink.masq && state.platform === 'workstation') out.warnings.push('On VMware Workstation the uplink of ' + out.uplink.gw + ' ends at the NAT network of the build, which has no route back to the lab. Tick No external firewall in section 10, so that ' + out.uplink.gw + ' translates addresses itself, unless a firewall on that network has the route back to the lab.');
+    if (out.uplink.on && !out.uplink.masq && state.platform === 'workstation') out.warnings.push('On VMware Workstation the uplink of ' + out.uplink.gw + ' ends at the NAT network of the build, which has no route back to the lab. Select No external firewall in section 10, so that ' + out.uplink.gw + ' translates addresses itself, unless a firewall on that network has the route back to the lab.');
     if (consoleNone()) out.warnings.push(consoleWarn());
     // The values that section 11 asks for. They take the place of the placeholders in the external firewall text.
     out.fw = fwVarCheck(out, p4v);
@@ -12288,7 +12288,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var fl = []; vmRows().forEach(function (e) { var f = v.flavors[e.base.name]; if (f && f !== DEFAULT_FLAVOR) fl.push((v.names[e.base.name]) + ': ' + FLAVOR[f].name); });
     if (fl.length) lines.push('Linux flavors: ' + fl.join('; ') + '. All others use ' + FLAVOR[DEFAULT_FLAVOR].name + '.');
     if (PLATFORMS[state.platform].singleTrunk) lines.push('One trunk: T1 and T2 are one network on ' + (state.platform === 'workstation' ? 'Workstation, which supports one bridged network' : 'VxRail') + '. The gateway has one trunk NIC, and the peers\' T2 links (VLANs 2003 and 2004) use it too.');
-    // The uplink is ticked in a new build, so the list of your own changes names it only with an address you set.
+    // The uplink is selected in a new build, so the list of your own changes names it only with an address you set.
     if (v.uplink.on && !(yours && !v.uplink.addr && typeof state.masq !== 'boolean')) lines.push('Uplink: ' + v.uplink.gw + ' keeps its uplink' + (v.uplink.masq ? ', ' : ' to the external firewall, ') + (v.uplink.addr ? 'with the address ' + v.uplink.cidr + ' and the firewall at ' + v.uplink.fw : 'with an address from DHCP') + '. Step 4 leaves its adapter in place.' +
       (v.uplink.masq ? ' No external firewall: ' + v.uplink.gw + ' translates the addresses of the machines with internet access itself, so the rules file in the folder external-firewall is not needed.' : ''));
     if (v.uplink.on && v.uplink.labDns.length && !(yours && !String(state.labDns || '').trim())) lines.push('DNS: the machines with internet access ask ' + listAnd(v.uplink.labDns) + ', on the adapter that holds their default route.');
@@ -13152,7 +13152,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var MASQ_DNS = ['1.1.1.1', '9.9.9.9'];
   function masqOn() { return typeof state.masq === 'boolean' ? state.masq : state.platform === 'workstation'; }
   // What the page says about a build with no console password.
-  function consoleWarn() { return 'No console password: ' + BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console. Type one in section 4, or tick Prompt there.'; }
+  function consoleWarn() { return 'No console password: ' + BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console. Type one in section 4, or select Prompt there.'; }
   function consoleNone() { return state.platform !== 'wsl' && !(state.prompt || {}).console && String(state.consolePw || '') === ''; }
   function uplinkCheck(v) {
     var gwB = BASE.vms.filter(function (x) { return x.role === 'gateway'; })[0], built = !!gwB && rowIncluded(gwB, state.vms[gwB.name]), device = netPick(NET_GW, state.gwOs) !== NET_GW[0][0];
@@ -13274,7 +13274,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'The IPv6 addresses of the lab are unique local addresses, which are not routed on the internet, so no machine gets IPv6 internet access.',
       f.device ? 'The lab needs a way to this firewall: give the gateway device an uplink to it and a default route.'
         : f.uplink ? 'The lab reaches this firewall through ' + f.gw + ', which keeps its uplink (section 10) and forwards only the traffic of the machines with internet access. Put these rules on the firewall after step 4: during the build, every machine installs its packages over a build adapter, and the last rule drops that traffic.'
-        : f.gwBuilt ? 'The lab needs a way to this firewall. ' + f.gw + ' has none after step 4, because its uplink is a build adapter. Tick Uplink in section 10 to keep it.'
+        : f.gwBuilt ? 'The lab needs a way to this firewall. ' + f.gw + ' has none after step 4, because its uplink is a build adapter. Select Uplink in section 10 to keep it.'
           : 'The lab needs a way to this firewall, and this build has no gateway.'];
     if (os === 'iosxe') {
       L.push('ip route ' + net + ' ' + maskOf(len) + ' ' + FW_GW, '!', 'ip access-list extended ' + acl, ' remark ' + own, ' permit ip ' + net + ' ' + wildOf(len) + ' ' + net + ' ' + wildOf(len));
@@ -13779,8 +13779,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var h = '';
     // The labs of the build come first: the kind of labs, the lab sets, and the labs of each set that you plan to run.
     h += '<div class="card" id="labcard"><h2><span class="n star">&#9733;</span> Labs</h2><p class="hint">Choose the kind of labs, then the lab sets to build for. Every lab set runs on the shared lab: the gateway, the VLANs, and the service hosts, which the scripts build. A lab set can add hosts that no script builds, and step 5 lists them.</p>';
-    h += '<div class="opts" id="kinds"></div><div class="sets" id="sets"></div><p class="small" id="setnote" style="margin:10px 0 0"></p><p class="small" id="setlinkbox" style="margin:4px 0 0">A link that opens this page with these lab sets ticked: <a id="setlink" href="#"></a></p><p class="small" id="linknote" hidden style="margin:4px 0 0"></p>';
-    h += '<details id="planbox"><summary>Labs you plan to run: <span id="plancount"></span></summary><p class="hint">Untick a lab, or a whole chapter, that you will not run. The labs that build the shared lab, and the labs that build the hosts of a lab set, are always in the plan. CLAUDE.md in the zip tells Claude to skip what you untick. Hold the pointer over a lab to see the machines and the hosts its text names.</p><div id="planlabs"></div></details></div>';
+    h += '<div class="opts" id="kinds"></div><div class="sets" id="sets"></div><p class="small" id="setnote" style="margin:10px 0 0"></p><p class="small" id="setlinkbox" style="margin:4px 0 0">A link that opens this page with these lab sets selected: <a id="setlink" href="#"></a></p><p class="small" id="linknote" hidden style="margin:4px 0 0"></p>';
+    h += '<details id="planbox"><summary>Labs you plan to run: <span id="plancount"></span></summary><p class="hint">Clear the box of a lab, or of a whole chapter, that you will not run. The labs that build the shared lab, and the labs that build the hosts of a lab set, are always in the plan. CLAUDE.md in the zip tells Claude to skip what you leave out. Hold the pointer over a lab to see the machines and the hosts its text names.</p><div id="planlabs"></div></details></div>';
     h += '<div class="card"><h2><span class="n">1</span> Platform</h2><p class="hint">Where the machines will run.</p><div class="opts" id="platforms"></div></div>';
     h += '<div class="card"><h2><span class="n">2</span> Version</h2><p class="hint" id="verhint"></p><div class="pills" id="versions"></div></div>';
     h += '<div class="card"><h2><span class="n">3</span> Platform settings</h2><p class="hint">Names of the hosts, storage, and network connections the script needs. Empty fields show a placeholder in the command.</p><div class="field" id="params"></div></div>';
@@ -13790,11 +13790,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
       [['conpw', 'console', 'Console and sudo'], ['keypw', 'key', 'SSH key passphrase'], ['winpw', 'windows', 'Windows admin'], ['hardpw', 'hardened', 'Hardened flavors']].map(function (x) {
         return '<label for="' + x[0] + '" data-pwrow="' + x[1] + '">' + x[2] + '</label><div data-pwrow="' + x[1] + '"><input type="text" id="' + x[0] + '" class="wide" style="max-width:220px" autocomplete="off" spellcheck="false"> <label class="small"><input type="checkbox" data-prompt="' + x[1] + '"> Prompt when the script runs</label><span class="small" style="display:block" id="' + x[0] + 'note"></span></div>';
       }).join('') + '</div><div class="opts" id="flavors"></div><p class="small" id="flavornote"></p><details><summary>Which flavors can run which machines (proposed)</summary><div id="matrix"></div></details></div>';
-    h += '<div class="card"><h2><span class="n">5</span> Machines and sizes</h2><p class="hint">Untick a machine the lab does not need. Change a name, flavor, size, or address by editing it. The address of one end of a routed link and of a loopback is fixed. A size below the proposed minimum is refused unless that machine\'s Override box is ticked, and the default stays in use.</p>';
+    h += '<div class="card"><h2><span class="n">5</span> Machines and sizes</h2><p class="hint">Clear the box of a machine the lab does not need. Change a name, flavor, size, or address by editing it. The address of one end of a routed link and of a loopback is fixed. A size below the proposed minimum is refused unless that machine\'s Override box is selected, and the default stays in use.</p>';
     h += '<div class="field" style="margin-bottom:10px"><label for="labtag">Lab name</label><div><input type="text" id="labtag" class="wide" style="max-width:120px" autocomplete="off" spellcheck="false"> <span class="small" id="labtagnote"></span></div></div>';
     h += '<p class="small" id="plannote"></p><div class="actions" style="margin-top:6px;margin-bottom:10px"><button class="btn" id="planapply">Match the machines to these labs</button></div>';
     h += '<div class="tscroll"><table id="machines"></table></div><div id="handhosts"></div></div>';
-    h += '<div class="card"><h2><span class="n">6</span> IP addressing</h2><p class="hint">The lab takes one subnet for each of its networks. A network takes the smallest block that holds its hosts: a /28 unless it needs another size. The out-of-band network and the shared segments have the same blocks in every build, and each other network takes the lowest free block, so the supernet of the lab stays small. The table starts with the supernet and its first and last address. Under it the table lists every network of this build in the order of their addresses, from the first subnet on. A VLAN ID is the number of its segment: <span id="vlanex"></span>. Tick <b>Override</b> to set a value yourself, or <b>Set subnet</b> to type another block of the same size for a segment. A build with every network in ' + C.BOOK_RANGE.cidr + ' is the plan of Chapter 999. For any other build, the walkthroughs in the zip are rewritten with its values. Change a machine\'s address in step 5. The gateway of a subnet is its first host address.</p>';
+    h += '<div class="card"><h2><span class="n">6</span> IP addressing</h2><p class="hint">The lab takes one subnet for each of its networks. A network takes the smallest block that holds its hosts: a /28 unless it needs another size. The out-of-band network and the shared segments have the same blocks in every build, and each other network takes the lowest free block, so the supernet of the lab stays small. The table starts with the supernet and its first and last address. Under it the table lists every network of this build in the order of their addresses, from the first subnet on. A VLAN ID is the number of its segment: <span id="vlanex"></span>. Select <b>Override</b> to set a value yourself, or <b>Set subnet</b> to type another block of the same size for a segment. A build with every network in ' + C.BOOK_RANGE.cidr + ' is the plan of Chapter 999. For any other build, the walkthroughs in the zip are rewritten with its values. Change a machine\'s address in step 5. The gateway of a subnet is its first host address.</p>';
     h += '<div class="field" id="rangebox">';
     h += '<label for="rnet">Supernet</label><div><span class="sub rangeval" id="rnetv"></span><input type="text" id="rnet" class="addr subin" autocomplete="off" aria-label="Supernet of the lab"><label class="subset small"><input type="checkbox" data-rangeon="net"> Override</label><span class="msg bad" id="rnetmsg"></span><span class="msg small" id="rnetnote"></span></div>';
     h += '<label>Subnets</label><div><span class="sub rangeval" id="rcountv"></span><span class="msg small" id="rcountnote"></span></div>';
@@ -13805,7 +13805,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<div class="card" id="imagecard" hidden><h2><span class="n">8</span> Images you supply</h2><p class="hint" id="imagehint"></p><div class="field" id="images"></div></div>';
     h += '<div class="card"><h2><span class="n">9</span> Licensing</h2><p class="hint">Products your choices need a license for. <b>Do not type a license key here.</b> The scripts that can apply keys read them from a JSON file on your computer, and this page writes a template for it. Here you record only where you keep each key.</p><div class="field" style="margin-bottom:10px"><label for="licfile">License file the script reads</label><div><input type="text" id="licfile" class="wide"></div></div><div class="tscroll"><table id="lics"></table></div></div>';
     var optsOf = function (list) { return list.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join(''); };
-    h += '<div class="card"><h2><span class="n">10</span> Gateway configuration</h2><p class="hint">The gateway holds the first host address of every shared segment and lets the lab segments reach each other. The scripts build the Linux router gw-201 for that. It is also the lab\'s own firewall, and it needs no text from this section. Tick <b>Uplink</b> to keep its way to the external firewall of section 11. Tick <b>No external firewall</b> when nothing outside the lab routes back to it, as on the NAT network of VMware Workstation: gw-201 then translates the addresses of the machines with internet access itself, and section 11 is not needed. Pick another OS type only if a network device takes the place of gw-201. The build then leaves gw-201 out, and the page writes a starting configuration for the device, on one 802.1Q trunk port and the out-of-band port. Type those two ports under the OS type, and the text names them. The zip holds that text in the folder gateway-device. That text lets every lab segment reach every other one, which is wider than the policy of Lab 999.1 that gw-201 applies, and it adds no route and no address translation to anything outside the lab. The Diagram tab shows your choice.</p>';
+    h += '<div class="card"><h2><span class="n">10</span> Gateway configuration</h2><p class="hint">The gateway holds the first host address of every shared segment and lets the lab segments reach each other. The scripts build the Linux router gw-201 for that. It is also the lab\'s own firewall, and it needs no text from this section. Select <b>Uplink</b> to keep its way to the external firewall of section 11. Select <b>No external firewall</b> when nothing outside the lab routes back to it, as on the NAT network of VMware Workstation: gw-201 then translates the addresses of the machines with internet access itself, and section 11 is not needed. Pick another OS type only if a network device takes the place of gw-201. The build then leaves gw-201 out, and the page writes a starting configuration for the device, on one 802.1Q trunk port and the out-of-band port. Type those two ports under the OS type, and the text names them. The zip holds that text in the folder gateway-device. That text lets every lab segment reach every other one, which is wider than the policy of Lab 999.1 that gw-201 applies, and it adds no route and no address translation to anything outside the lab. The Diagram tab shows your choice.</p>';
     h += '<div class="field"><label for="gwos">OS type</label><div><select id="gwos">' + optsOf(C.NET_GW) + '</select></div>';
     h += '<label for="gwuplink" id="gwuplabel">Uplink</label><div id="gwupbox"><label class="subset" style="margin-left:0;white-space:normal"><input type="checkbox" id="gwuplink"> Keep the uplink of <span id="gwupname"></span> to the external firewall</label></div>';
     h += '<label for="upaddr" id="upaddrlabel">Uplink address</label><div id="upaddrbox"><span class="sub rangeval" id="upauto"></span><span id="upstatic"><span class="small" id="upgwname"></span> <input type="text" id="upaddr" class="addr subin" autocomplete="off" placeholder="192.168.50.2/24" aria-label="Uplink address of the gateway"> <span class="small">external firewall</span> <input type="text" id="upfw" class="addr subin" autocomplete="off" placeholder="192.168.50.1" aria-label="Address of the external firewall"> <span class="small">DNS</span> <input type="text" id="updns" class="addr subin" autocomplete="off" placeholder="the external firewall" aria-label="DNS server for the gateway"></span><label class="subset small"><input type="checkbox" id="upset"> Override</label><span class="msg bad" id="upmsg"></span></div>';
@@ -13916,7 +13916,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }).join('');
   }
 
-  // The labs you can plan, one chapter after another, for the lab sets of the build. refresh() ticks the boxes from the state.
+  // The labs you can plan, one chapter after another, for the lab sets of the build. refresh() sets the boxes from the state.
   function renderPlan() {
     var by = {}, order = [];
     C.PLAN_LABS.forEach(function (l) { var ch = C.planKey(l); if (!by[ch]) { by[ch] = []; order.push(ch); } by[ch].push(l); });
@@ -14179,7 +14179,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('labtag').className = 'wide' + (!tagOk ? ' err' : S.labTag !== C.DEFAULT_TAG ? ' chg' : '');
     $('labtagnote').textContent = !tagOk ? 'Use 1 to 5 lowercase letters and digits. ' + C.DEFAULT_TAG + ' is used.' :
       'Every name of the build carries it: ' + ['lab201', 'gw-201', 'LAB201_CONSOLE_PASSWORD', 'baseline-201'].map(function (x) { return C.retag(x); }).join(', ') + ', and the script and zip names. ' + (S.labTag === C.DEFAULT_TAG ? 'The chapters use 201.' : 'The chapters use 201, and the walkthroughs in the zip use ' + S.labTag + '.');
-    $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. Required for a login at the console: without it ' + C.BASE.admin_user + ' cannot log in there at all, and the console is the only way in when SSH does not work. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Warning: no console password. ' + C.BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console' + (S.platform === 'workstation' ? ', and on VMware Workstation the console is the only way in when SSH does not work' : '') + '. Type one, or tick Prompt.';
+    $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. Required for a login at the console: without it ' + C.BASE.admin_user + ' cannot log in there at all, and the console is the only way in when SSH does not work. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Warning: no console password. ' + C.BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console' + (S.platform === 'workstation' ? ', and on VMware Workstation the console is the only way in when SSH does not work' : '') + '. Type one, or select Prompt.';
     $('conpwnote').className = 'small' + (C.consoleNone() ? ' msg bad' : '');
     // The address fields of the switches. An empty field shows the default of this build, which moves with its subnet.
     // A default that a machine has too is said here only when a lab set runs on the switches, like its warning.
@@ -14296,7 +14296,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('labdnsnote').textContent = up.labDns.length ? 'The machines with internet access (section 11) ask ' + up.labDns.join(' and ') + ', on the adapter that holds their default route.' + (S.labDns.trim() ? '' : ' Type other servers to change that.')
       : 'Empty: the machines with internet access have no DNS server once step 4 removes their build adapters. Type one that the external firewall lets them reach, with commas between several.';
     $('fwmasq').hidden = !up.masq;
-    $('fwmasq').textContent = up.masq ? 'Not needed for this build. Section 10 has No external firewall ticked, so ' + up.gw + ' translates the addresses of the machines with internet access itself. The zip still holds this text, and you can leave it unused. The machines ticked under Internet access still count: ' + up.gw + ' forwards and translates only their traffic.' : '';
+    $('fwmasq').textContent = up.masq ? 'Not needed for this build. Section 10 has No external firewall selected, so ' + up.gw + ' translates the addresses of the machines with internet access itself. The zip still holds this text, and you can leave it unused. The machines selected under Internet access still count: ' + up.gw + ' forwards and translates only their traffic.' : '';
     $('gwuplink').checked = !!S.uplink; $('upset').checked = !!S.uplinkSet; $('gwupname').textContent = up.gw; $('upgwname').textContent = up.gw;
     $('upauto').textContent = 'DHCP, on the network of the build adapters';
     [['upaddr', S.uplinkAddr, up.err.addr], ['upfw', S.uplinkFw, up.err.fw], ['updns', S.uplinkDns, up.err.dns]].forEach(function (x) {
@@ -14312,7 +14312,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       : 'Without the uplink, step 4 removes the adapter of ' + esc(up.gw) + ' on the build network with the other build adapters, and no lab traffic reaches the external firewall.';
     // The gateway in the text about the external firewall, which is an additional firewall.
     $('fwnotgw').textContent = n.device ? 'It is not the gateway device of section 10.' : n.model.gwBuilt ? 'It is not ' + n.model.gw + ', which stays the lab\'s own firewall and filters between the lab segments (Lab 999.1).' : '';
-    // The supernet. The page picks it unless its box is ticked.
+    // The supernet. The page picks it unless its box is selected.
     var r = n.range, netOn = C.supernetSet(), netErr = S.netErr || r.err.start || r.err.net, rin = $('rnet'), rval = $('rnetv'), rwant = netOn ? C.supernetText() : '';
     document.querySelector('[data-rangeon="net"]').checked = netOn;
     rval.style.display = netOn ? 'none' : ''; rin.style.display = netOn ? '' : 'none'; rval.textContent = r.cidr;
@@ -14382,7 +14382,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // What a link that names lab sets did, for the note under the lab sets.
   function linkText(link, linked, kept) {
     var names = link.ids.map(function (id) { return C.SET[id].name; }), one = names.length === 1;
-    return (linked ? 'The link you followed ticked the lab set' + (one ? ' ' : 's ') + C.listAnd(names) + (kept ? '. Your other choices from last time stayed, and the note in section 5 says whether the machines match these labs.' : ' and matched the machines to ' + (one ? 'its' : 'their') + ' labs.')
+    return (linked ? 'The link you followed selected the lab set' + (one ? ' ' : 's ') + C.listAnd(names) + (kept ? '. Your other choices from last time stayed, and the note in section 5 says whether the machines match these labs.' : ' and matched the machines to ' + (one ? 'its' : 'their') + ' labs.')
       + (link.unknown.length ? ' It also names ' + (link.unknown.length === 1 ? 'a lab set' : 'lab sets') + ' that this page does not have: ' + link.unknown.join(', ') + '.' : '')
       : 'The link you followed names no lab set that this page has (' + link.unknown.join(', ') + '), so nothing changed.');
   }
@@ -14485,7 +14485,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       }
       else if (t.id === 'rnet') C.setSupernet(t.value);
       else if (t.hasAttribute('data-rangeon')) {
-        // A supernet that is set starts from the one the page shows, so ticking the box alone changes nothing.
+        // A supernet that is set starts from the one the page shows, so selecting the box alone changes nothing.
         if (t.checked) C.setSupernet(C.validateAll().range.cidr); else C.clearSupernet();
       }
       else if (t.id === 'gwuplink') S.uplink = t.checked;
@@ -15335,7 +15335,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(S.uplink === true && v.uplink.on && !!m.uplink && !C.changeLines(m, v, true).some(function (l) { return l.indexOf('Uplink:') === 0; }) && C.changeLines(m, v).some(function (l) { return l.indexOf('Uplink:') === 0; }),
       'a new build keeps the uplink of the gateway, and the review before the download does not list it as a change');
     reset(); v = C.validateAll(); m = C.buildManifest(v);
-    ok(!v.uplink.on && v.uplink.show && m.uplink === undefined && C.commandText(m).indexOf('keeps its') < 0 && C.netConfigs(v).firewall.notes.some(function (x) { return x.indexOf('Tick Uplink in section 10 to keep it') > 0; }),
+    ok(!v.uplink.on && v.uplink.show && m.uplink === undefined && C.commandText(m).indexOf('keeps its') < 0 && C.netConfigs(v).firewall.notes.some(function (x) { return x.indexOf('Select Uplink in section 10 to keep it') > 0; }),
       'without the uplink, the manifest keeps no adapter for the gateway, and the firewall notes say what is missing');
     var upOf = function (mm) { return mm.uplink || { internet: [], dns: [] }; };
     S.uplink = true; v = C.validateAll(); m = C.buildManifest(v); var upNet = C.netConfigs(v), gwName = v.uplink.gw;
@@ -15496,7 +15496,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       oddErr.length === 1 && oddErr[0].indexOf('need a block of ' + bookFit.size + ' addresses, and such a block cannot start at 10.77.1.0. Start at 10.77.0.0 or ' + str(num('10.77.0.0') + bookFit.size)) > 0 &&
       !C.supernetSet() && S.v4 === C.OLD_V4 && !S.rangeOn.start && !S.rangeOn.net && S.netErr === '' && v.range.cidr === C.BOOK_RANGE.cidr && !v.errors.length,
       'the page picks the size when the supernet has none, refuses a text it cannot use, and takes the plan of Chapter 999 back when the box is cleared');
-    // A VLAN ID that you type holds only while its box is ticked, and it gives way to the VLAN IDs that keep the number of their segment.
+    // A VLAN ID that you type holds only while its box is selected, and it gives way to the VLAN IDs that keep the number of their segment.
     reset(); S.vlans[5] = '140'; v = C.validateAll(); var typedOnly = v.vlan.eff[5] === 5 && !v.vlan.any;
     S.vlanOn[5] = true; v = C.validateAll(); m = C.buildManifest(v);
     var own140 = v.vlan.eff[5] === 140 && v.vlan.def[5] === 5 && v.vlan.own.join() === '5' && m.vlan_segments['140'] === 5 && v.warnings.some(function (w) { return w === 'Segment 5 uses VLAN 140, which you set. Make the same change on the switches.'; });
@@ -15744,7 +15744,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       lk2.ids.join() === [setA.id, setR.id].join() && lk2.unknown.join() === 'nosuch' && C.linkSets('?sets=%E0%A4%A').ids.length === 0 && C.linkSets('?sets=constructor').ids.length === 0,
       'a link names lab sets by their ids, in any case, and a name that the page does not know is reported and left out');
     ok(C.applyLinkSets(lk.ids, true) && (v = C.validateAll()) && Object.keys(S.sets).join() === setA.id && S.kind === setA.kind && C.buildManifest(v).vms.map(nameOf).join() === keepA.join() && v.plan.unused.length === 0 && v.plan.missing.length === 0 &&
-      C.setsLink() === '?sets=' + setA.id && v.hosts.length === setA.hosts.length, 'a link on a new build ticks exactly its lab sets and matches the machines to their labs');
+      C.setsLink() === '?sets=' + setA.id && v.hosts.length === setA.hosts.length, 'a link on a new build selects exactly its lab sets and matches the machines to their labs');
     reset(); S.vms[svcB.name].include = false; S.startLab = labsOf(swSet, false)[0].id;
     ok(C.applyLinkSets([setA.id, setR.id], false) && (v = C.validateAll()) && Object.keys(S.sets).sort().join() === [setA.id, setR.id].sort().join() && S.vms[svcB.name].include === false && v.plan.missing.indexOf(svcB.name) >= 0 && S.startLab === '999.1' &&
       C.setsLink() === '?sets=' + C.SETS.filter(function (s) { return C.setOn(s.id); }).map(function (s) { return s.id; }).join(',') && !C.applyLinkSets([], true) && Object.keys(S.sets).length === 2 && (function () { S.sets = {}; return C.setsLink() === ''; })(),
@@ -15828,7 +15828,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var mem = type('input[data-vm="svc-201b"][data-f="mem"]', '1');
     ok(/err/.test(mem.className) && stat(2) === '23.5 GB', 'a memory size below the minimum shows an error and keeps the total');
     document.querySelector('input[data-vm="svc-201b"][data-f="override"]').click();
-    ok(!/err/.test(document.querySelector('input[data-vm="svc-201b"][data-f="mem"]').className) && stat(2) === '20.5 GB', 'ticking Override accepts it and lowers the total');
+    ok(!/err/.test(document.querySelector('input[data-vm="svc-201b"][data-f="mem"]').className) && stat(2) === '20.5 GB', 'selecting Override accepts it and lowers the total');
     ok(/err/.test(type('input[data-vm="static-2"][data-f="name"]', 'Static_2').className), 'an invalid name is marked');
     ok(!/err/.test(type('input[data-vm="static-2"][data-f="name"]', 'edge-host').className), 'a valid name is accepted');
     // per-machine flavor
@@ -15881,12 +15881,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
       $('gwos').closest('.card').querySelector('h2 .n').textContent === '10' && document.querySelectorAll('#left > .card').length === 12 && document.querySelector('#left > .card').id === 'labcard' && $('fwnotes').textContent.indexOf('This is an additional firewall') > 0,
       'the external firewall is section 11 and is marked as an additional firewall, which is not the gateway');
     // The uplink of the gateway. The Manifest tab is open at this point.
-    ok($('gwupbox').style.display === '' && $('gwuplink').checked && $('gwupnote').textContent.indexOf('With the uplink kept') === 0 && body().indexOf('"uplink": {') > 0, 'the uplink of the gateway is offered for the Linux router, and it is ticked at the start');
+    ok($('gwupbox').style.display === '' && $('gwuplink').checked && $('gwupnote').textContent.indexOf('With the uplink kept') === 0 && body().indexOf('"uplink": {') > 0, 'the uplink of the gateway is offered for the Linux router, and it is selected at the start');
     $('gwuplink').click();
-    ok(!S.uplink && $('upaddrbox').style.display === 'none' && $('gwupnote').textContent.indexOf('Without the uplink') === 0 && body().indexOf('"uplink": {') < 0, 'unticking Uplink leaves the adapter of the gateway out of the manifest');
+    ok(!S.uplink && $('upaddrbox').style.display === 'none' && $('gwupnote').textContent.indexOf('Without the uplink') === 0 && body().indexOf('"uplink": {') < 0, 'clearing Uplink leaves the adapter of the gateway out of the manifest');
     $('gwuplink').click();
     ok(S.uplink === true && $('upaddrbox').style.display === '' && $('upauto').textContent.indexOf('DHCP') === 0 && $('upstatic').style.display === 'none' && $('gwupnote').textContent.indexOf('With the uplink kept') === 0 && body().indexOf('"uplink": {') > 0 &&
-      body().indexOf('"vm": "' + gwNow + '"') > 0 && $('fwnotes').textContent.indexOf('keeps its uplink (section 10)') > 0, 'ticking Uplink keeps the adapter of the gateway in the manifest, and the firewall notes follow');
+      body().indexOf('"vm": "' + gwNow + '"') > 0 && $('fwnotes').textContent.indexOf('keeps its uplink (section 10)') > 0, 'selecting Uplink keeps the adapter of the gateway in the manifest, and the firewall notes follow');
     $('upset').click(); type('#upaddr', '192.168.50.2/24'); type('#upfw', '192.168.50.1');
     ok(S.uplinkSet && $('upstatic').style.display === '' && $('upauto').style.display === 'none' && body().indexOf('"address": "192.168.50.2/24"') > 0 && body().indexOf('"gateway": "192.168.50.1"') > 0 && fwText().indexOf('set gateway 192.168.50.2\n') > 0 &&
       fwText().indexOf('<LAB_GATEWAY_ADDRESS>') < 0 && $('upmsg').textContent === '' && /"dns": \[\s*"192\.168\.50\.1"\s*\]/.test(body()) && $('gwupnote').textContent.indexOf('asks 192.168.50.1, the external firewall') > 0,
@@ -15902,7 +15902,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var masqOff = !C.masqOn() && body().indexOf('"masquerade": true') < 0 && $('fwmasq').hidden && $('upmasqbox').style.display === '' && $('labdnsbox').style.display === '';
     $('upmasq').click();
     ok(masqOff && S.masq === true && body().indexOf('"masquerade": true') > 0 && /"dns": \[\s*"1\.1\.1\.1",\s*"9\.9\.9\.9"\s*\]/.test(body()) && !$('fwmasq').hidden && $('fwmasq').textContent.indexOf('Not needed for this build') === 0 &&
-      $('gwupnote').textContent.indexOf('translates their addresses to its own uplink address') > 0 && $('labdns').placeholder === '1.1.1.1, 9.9.9.9', 'ticking No external firewall puts masquerade and two DNS servers into the manifest, and section 11 says that it is not needed');
+      $('gwupnote').textContent.indexOf('translates their addresses to its own uplink address') > 0 && $('labdns').placeholder === '1.1.1.1, 9.9.9.9', 'selecting No external firewall puts masquerade and two DNS servers into the manifest, and section 11 says that it is not needed');
     type('#labdns', '192.168.50.53'); var dnsTyped = /"dns": \[\s*"192\.168\.50\.53"\s*\]/.test(body()) && /chg/.test($('labdns').className) && $('labdnsmsg').textContent === ''; type('#labdns', 'ns1.example');
     ok(dnsTyped && /err/.test($('labdns').className) && $('labdnsmsg').textContent.indexOf('Use the IPv4 address') === 0 && $('issues').textContent.indexOf('Uplink, DNS servers of the machines with internet access') >= 0, 'a DNS server that is typed for the machines with internet access goes into the manifest, and a name is refused');
     type('#labdns', ''); $('upmasq').click(); S.masq = null;
@@ -15984,14 +15984,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(/err/.test($('rnet').className) && $('rnetmsg').textContent === 'Use a private range: 10.x, 172.16 to 172.31, or 192.168' && S.v4 === '10.77', 'a supernet outside the private ranges is refused');
     type('#rnet', '10.77.0.0');
     ok(!S.rangeOn.net && C.validateAll().range.cidr === rng.cidr && seg40() === str(at77[5]) + pl(5) && vlanOf(2) === '2' && $('rnetmsg').textContent === '', 'with the first address back, the page picks the same range again');
-    // Clearing the Override box hands the supernet back to the page, and ticking it starts from the value of the page.
+    // Clearing the Override box hands the supernet back to the page, and selecting it starts from the value of the page.
     type('#rnet', '10.77.64.0'); rbox('net').click();
     var bookNet = C.validateAll().range.cidr, netCleared = !rbox('net').checked && !C.supernetSet() && S.v4 === C.OLD_V4 && $('rnet').style.display === 'none' && $('rnetv').style.display === '' && $('rnetv').textContent === bookNet && bookNet.indexOf(C.OLD_V4 + '.0.0/') === 0 &&
       seg40() === cidr4(5) && vlanOf(2) === '2' && $('rnetnote').textContent.indexOf('The smallest block that holds') > 0;
     var phBack = phIs(phAddr, phSlot.def) && phIs(phOutAddr, phOutSlot.def) && phIs('[data-sub="5"]', cidr4(5)) && phSubs();
     rbox('net').click();
     ok(netCleared && rbox('net').checked && C.supernetSet() && S.rangeOn.net && $('rnet').style.display === '' && $('rnet').value === bookNet && C.validateAll().range.cidr === bookNet && seg40() === cidr4(5),
-      'clearing the Override box of the supernet takes the plan of Chapter 999 back, and ticking it starts from the supernet of the page');
+      'clearing the Override box of the supernet takes the plan of Chapter 999 back, and selecting it starts from the supernet of the page');
     // A field is open for a machine of the build with an address in a lab subnet, and closed for one end of a routed
     // link, for a loopback, and for a machine that is left out.
     var opAll = []; C.BASE.vms.forEach(function (b) { C.addrSlots(b).forEach(function (sl) { opAll.push({ inc: document.querySelector('input[data-vm="' + b.name + '"][data-f="include"]').checked, f: document.querySelector('[data-f=addr][data-vm="' + b.name + '"][data-slot="' + sl.key + '"]'), len: sl.def.split('/')[1] }); }); });
@@ -16002,7 +16002,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     type('#rnet', '10.77.0.0');
     ok(inetBox('svc-201a').checked && inetBox('svc-201b').checked && !inetBox('admin-201').checked && !inetBox('gw-201') && fwText().indexOf('set comment "svc-201a"') > 0 && fwText().indexOf('set comment "admin-201"') < 0, 'the hosts of the NTP servers have internet access from the start');
     inetBox('admin-201').click(); inetBox('svc-201a').click();
-    ok(S.inet['admin-201'] === true && S.inet['svc-201a'] === false && inetBox('admin-201').checked && fwText().indexOf('set comment "admin-201"') > 0 && fwText().indexOf('set comment "svc-201a"') < 0, 'ticking a machine gives it internet access in the firewall text');
+    ok(S.inet['admin-201'] === true && S.inet['svc-201a'] === false && inetBox('admin-201').checked && fwText().indexOf('set comment "admin-201"') > 0 && fwText().indexOf('set comment "svc-201a"') < 0, 'selecting a machine gives it internet access in the firewall text');
     // The values of the firewall: a field for each placeholder of the text.
     ok(!!fwVar('FW_LAB_INTERFACE') && !!fwVar('FW_INTERNET_INTERFACE') && !!fwVar('LAB_GATEWAY_ADDRESS') && fwVar('FW_LAB_INTERFACE').value === '' && fwVar('FW_LAB_INTERFACE').placeholder === '<FW_LAB_INTERFACE>' && fwText().indexOf('set device "<FW_LAB_INTERFACE>"') > 0 &&
       fwVarMsg('LAB_GATEWAY_ADDRESS').indexOf('The address that the lab gateway has') === 0, 'section 11 has a field for each placeholder of the firewall text');
@@ -16055,7 +16055,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(body().indexOf('-UseExistingSwitch') > 0 && stat(0) === '13', 'the VxRail platform is available');
     document.querySelector('[data-platform="esxi"]').click(); document.querySelector('[data-version="9"]').click();
     ok(body().indexOf('-VsphereVersion 9') > 0, 'choosing ESXi 9 changes the command');
-    ok(document.querySelectorAll('#platforms button[disabled]').length === 0, 'no platform is disabled any more');
+    ok(document.querySelectorAll('#platforms button[disabled]').length === 0, 'no platform is disabled anymore');
     type('input[data-lic="esx"]', 'password manager: lab ESXi');
     document.querySelector('[data-tab="checklist"]').click();
     ok(body().indexOf('password manager: lab ESXi') > 0, 'a license note reaches the checklist');
@@ -16078,14 +16078,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(S.sets[addSetU.id] === true && document.querySelectorAll('[data-planlab]').length === nPlanU + addLabsU.length && document.querySelectorAll('#hostrows tr[data-host]').length === addSetU.hosts.length &&
       $('setnote').textContent.indexOf('the labs of ' + swSetU.name + ' and ' + addSetU.name + '.') > 0 && !!document.querySelector('[data-planch="' + C.planKey(addLabsU[0]) + '"]') && !!$('startlab').querySelector('option[value="' + addSetU.prefix + '-999.1"]') &&
       setBox(addSetU).parentNode.className === 'setopt sel' && $('planapply').disabled,
-      'ticking a lab set adds its chapters to the lab plan, its hosts to step 5, and its labs to the start list, and needs no other machine');
+      'selecting a lab set adds its chapters to the lab plan, its hosts to step 5, and its labs to the start list, and needs no other machine');
     var wantLink = '?sets=' + swSetU.id + ',' + addSetU.id;
     ok(!$('setlinkbox').hidden && $('setlink').href.slice(-wantLink.length) === wantLink && $('setlink').textContent === $('setlink').href && $('linknote').hidden,
       'the Labs card shows the link that opens the page with the lab sets of the build');
     setBox(swSetU).click();
     ok(!S.sets[swSetU.id] && !$('swnote').hidden && / requirement labs$/.test($('plancount').textContent) && document.querySelectorAll('[data-planlab]').length === addLabsU.length && !$('planapply').disabled &&
       $('plannote').textContent.indexOf('The labs you plan do not use: ') === 0 && !$('startlab').querySelector('option[value="4.1"]'),
-      'unticking the switch lab set takes its labs out of the plan, says so in the switch section, and offers to match the machines');
+      'clearing the switch lab set takes its labs out of the plan, says so in the switch section, and offers to match the machines');
     $('planapply').click();
     ok(Number(stat(0)) < C.BASE.vms.length && $('planapply').disabled && body().length > 0, 'Match the machines then leaves out the machines that only the switch labs use');
     C.resetVms(); renderLabs(); renderPlan(); renderSwitches(); refresh();

@@ -26,7 +26,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Lab plan (labs you plan to run, Match the machines)** — [Chapter 01](chapters/01-the-lab-selector.md)
 - **Lab Selector page** — [Chapter 01](chapters/01-the-lab-selector.md)
 - **Lab set, adding one** — [Chapter 02](chapters/02-lab-data-and-how-to-add-a-lab-set.md)
-- **Links that tick lab sets (`?sets=`)** — [Chapter 01](chapters/01-the-lab-selector.md), [Chapter 02](chapters/02-lab-data-and-how-to-add-a-lab-set.md)
+- **Links that select lab sets (`?sets=`)** — [Chapter 01](chapters/01-the-lab-selector.md), [Chapter 02](chapters/02-lab-data-and-how-to-add-a-lab-set.md)
 - **Manifest (`lab201-vms.json`)** — [Chapter 02](chapters/02-lab-data-and-how-to-add-a-lab-set.md)
 - **Move of the page and the scripts from Volume CCI** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Old addresses and the forward to the new page** — [Chapter 02](chapters/02-lab-data-and-how-to-add-a-lab-set.md), [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)

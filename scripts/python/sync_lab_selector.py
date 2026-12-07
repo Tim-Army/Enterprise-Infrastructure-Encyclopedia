@@ -49,7 +49,7 @@ lab chapters, each under the short name it has in the zip of the Lab Selector.
 With --set-links the script prints one line for each lab set: the folder of its
 volume, its id, and its name, with tabs between them. The site build gives the
 portal page of each such volume a link that opens the Lab Selector with that
-lab set ticked (lab-selector.html?sets=<id>).
+lab set selected (lab-selector.html?sets=<id>).
 """
 
 import ipaddress

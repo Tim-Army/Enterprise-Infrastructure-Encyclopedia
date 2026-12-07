@@ -41,7 +41,7 @@ The file names keep `lab201`, the host names keep `-201`, and the IPv6 prefix ke
 - **`base`** names the shared lab: its `volume`, the `chapter` that builds it, the `short` name of that chapter in the zip, and its `diagram`. `always` lists the labs of that chapter that every build has. `set` names the lab set that the other labs of the chapter belong to.
 - **`sets`** lists the lab sets. Each one has an `id`, its `kind`, a `name`, its `volume` and the Roman numeral of that volume (`roman`), a `prefix`, and a line of text (`about`). `selected` marks the lab set that a new build has. `switches` marks the lab set that runs on the two switches under test. `release_command` is optional: it names the command that shows the release of the product under test, for the evidence instructions of the zip. Without it the page writes `get system status`, which is right for a FortiOS-style product. The FortiClient and EMS lab set has `sudo emscli system get info`. `shared` names the chapter that builds the hosts of the set, if it has one. `chapters` lists its lab chapters. Every chapter has its `file`, a `short` name for the zip, and a `name` for the lab plan.
 
-The `id` of a lab set is also its name in a link: `lab-selector.html?sets=<id>` opens the page with that lab set ticked ([Chapter 01](01-the-lab-selector.md)). An id therefore has lowercase letters, digits, and hyphens only, and it should not change once a link to it is published.
+The `id` of a lab set is also its name in a link: `lab-selector.html?sets=<id>` opens the page with that lab set selected ([Chapter 01](01-the-lab-selector.md)). An id therefore has lowercase letters, digits, and hyphens only, and it should not change once a link to it is published.
 
 A short name keeps the paths in the zip short for Windows, and it has to be unique, because the chapters of several volumes share one folder there. The short names of a lab set start with its prefix.
 
@@ -84,7 +84,7 @@ The site build publishes the folder under `downloads/volume-901-lab-selector/`:
 - `lab-scripts/diagrams/lab-topology.svg`, the diagram of the shared lab, with a PNG copy when `rsvg-convert` is installed.
 - `volume-901-lab-selector-lab-scripts.zip`, the same files in one zip.
 
-The portal links the page under **Interactive companions** and on the page of this volume. The portal page of the volume of each lab set has a link that opens the page with that lab set ticked. `sync_lab_selector.py --set-links` gives the site build the lab sets for those links. Until 2026-11-20 the folder was published under `downloads/volume-201-fortiswitch-stig-and-srg-mapping/`. A page at the old address of the Lab Builder forwards to the Lab Selector. The old address of the zip has no forward.
+The portal links the page under **Interactive companions** and on the page of this volume. The portal page of the volume of each lab set has a link that opens the page with that lab set selected. `sync_lab_selector.py --set-links` gives the site build the lab sets for those links. Until 2026-11-20 the folder was published under `downloads/volume-201-fortiswitch-stig-and-srg-mapping/`. A page at the old address of the Lab Builder forwards to the Lab Selector. The old address of the zip has no forward.
 
 ## Design Considerations
 
