@@ -22,7 +22,10 @@ reads the service names of the Hosts table with their hosts and addresses, and
 the networks of the Segments table, each with its IPv4 block. From the Chapter
 999 of every other lab set
 it reads the Address plan table: the hosts that the set adds, which no script
-builds, and the hosts of another set that it reuses.
+builds, and the hosts of another set that it reuses. From all the lab chapters
+it reads the addresses that the labs use in the two networks of the switch
+management addresses, beyond the machines and the switches, so that the page
+refuses them for a switch.
 
 Without --check the copies are rewritten. With --check the script prints a
 message and exits with status 1 if a copy is out of date, which validate.sh uses.
@@ -84,6 +87,11 @@ PLAN_ROW = re.compile(r"^\| ([a-z][a-z0-9-]*) \| ([^|]*?) \| (This volume|Volume
 TOKEN = re.compile(r"`([a-z][a-z0-9-]*)`")
 # The host names of the two switches under test in the lab chapters (SW_DEFAULT in the Lab Selector page).
 SWITCHES = {"sw-648f-1": "a", "sw-2048f-1": "b"}
+# The lab network that holds the management interface of each switch, by its name in the Segments table. The other
+# management address of a switch is on segment 0, the out-of-band network (SW_ADDR in the Lab Selector page).
+SWITCH_MGMT = "Switch-Mgmt"
+# An IPv4 address in the text of a chapter, and not a part of a longer row of numbers and dots.
+ADDRESS = re.compile(r"(?<![0-9.])(\d+\.\d+\.\d+\.\d+)(?![0-9]|\.[0-9])")
 # Names in the lab text that look like hosts and are not.
 NOT_HOSTS = {"baseline-201", "baseline-202", "baseline-203", "lab-202", "lab-203"}
 WARNINGS = []
@@ -192,6 +200,58 @@ def check_supernet_row(catalog, networks, prefix):
                              % (m.group(1), " and ".join(said) or "none", want, first, last))
     if any(NETWORK_ROW.match(line) for line in lines[:rows[0]]):
         PLAN_PROBLEMS.append("The supernet row of the Segments table of the shared lab has to be the first row of the table")
+
+
+def load_kept(catalog, networks):
+    """The addresses that the lab chapters use in the two networks of the switch management addresses, beyond
+    the machines and the switches.
+
+    The Lab Selector takes two management addresses for each switch: one on segment 0, the out-of-band network,
+    and one in the Switch-Mgmt segment. A typed address must be one that no chapter gives to something else, or
+    the copy of a chapter would hold one address for two things. The page knows the machines and the switches.
+    This list has the rest: every other address of the two networks that a lab chapter holds, such as the address
+    of a device that no script builds, or an address that a lab gives a switch for a time. The network address,
+    the first host address (the gateway), and the broadcast address are left out, because the page refuses them
+    with reasons of their own.
+
+    An entry has the number of the network, the host number in its block, the name that the Hosts table of the
+    shared lab gives the address ("" when it gives none), and the short names of the chapters that hold it.
+    """
+    blocks = dict((n["id"], ipaddress.IPv4Network(n["cidr"])) for n in networks
+                  if n.get("cidr") and (n["id"] == 0 or n["name"] == SWITCH_MGMT))
+    known = set()
+    for vm in load_json(MANIFEST)["vms"]:
+        for part in vm.get("nics", []) + vm.get("dummies", []):
+            known.update(str(ipaddress.IPv4Interface(a).ip) for a in part.get("ipv4", []))
+    names, name = {}, None
+    for line in base_lines(catalog):
+        m = HOST_ADDR_ROW.match(line)
+        if not m:
+            if not line.startswith("|"):
+                name = None
+            continue
+        name = m.group(1) or name
+        if name in SWITCHES:
+            known.add(m.group(2))
+        elif name:
+            names.setdefault(m.group(2), name)
+    found = {}
+    for item in walkthrough_list(catalog):
+        with open(chapter_path(item["volume"], item["file"]), "r", encoding="utf-8") as chapter:
+            text = chapter.read()
+        for address in ADDRESS.findall(text):
+            try:
+                ip = ipaddress.IPv4Address(address)
+            except ValueError:
+                continue
+            for net, block in blocks.items():
+                host = int(ip) - int(block.network_address)
+                if ip in block and 1 < host < block.num_addresses - 1 and address not in known:
+                    docs = found.setdefault((net, host), [])
+                    if item["short"] not in docs:
+                        docs.append(item["short"])
+    return [{"net": net, "host": host, "name": names.get(str(blocks[net].network_address + host), ""), "docs": docs}
+            for (net, host), docs in sorted(found.items())]
 
 
 def net_of(address, networks):
@@ -418,7 +478,8 @@ def load_labs():
         sets.append({"id": entry["id"], "kind": entry["kind"], "name": entry["name"], "volume": entry["volume"], "roman": entry["roman"],
                      "prefix": entry["prefix"], "selected": bool(entry.get("selected")), "switches": bool(entry.get("switches")),
                      "about": entry["about"], "release": entry.get("release_command", "get system status"), "hosts": hosts, "reuses": reuses})
-    return {"kinds": kinds, "sets": sets, "walkthroughs": walkthroughs, "labs": labs, "services": load_services(catalog), "networks": networks}
+    return {"kinds": kinds, "sets": sets, "walkthroughs": walkthroughs, "labs": labs, "services": load_services(catalog), "networks": networks,
+            "kept": load_kept(catalog, networks)}
 
 
 BLOCKS = [

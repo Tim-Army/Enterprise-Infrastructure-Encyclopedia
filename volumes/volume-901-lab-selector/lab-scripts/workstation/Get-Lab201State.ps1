@@ -16,7 +16,9 @@ param(
   [string] $WorkstationDir = '',
   [string] $Manifest = (Join-Path $PSScriptRoot 'common\lab201-vms.json'),
   [string] $SnapshotName = 'baseline-201',
-  # Each switch as name=address: its out-of-band management address (LAB-VALUES.md, Segment 0). The defaults are this build's.
+  # Each switch as name=address: its host name and its out-of-band management address, which LAB-VALUES.md lists
+  # under "Switches under test". The defaults are the names and the addresses of Chapter 999. The CLAUDE.md of a
+  # build passes the ones of that build, so a build with other switch models, subnets, or addresses needs them.
   # Plain strings, because a table parameter cannot be passed with -File.
   [string] $SwitchA = 'sw-648f-1=10.200.0.11',
   [string] $SwitchB = 'sw-2048f-1=10.200.0.12',
@@ -108,10 +110,28 @@ $notDone = @($states.GetEnumerator() | Where-Object { $_.Value -in 'not-reported
 $failed  = @($states.GetEnumerator() | Where-Object { $_.Value -eq 'failed' } | ForEach-Object { $_.Key })
 
 # 4. Switches (this PC only; the lab network is not routed to this PC, so a failure here does not mean the switch is down)
-$switchList = foreach ($pair in @($SwitchA, $SwitchB)) {
-  $name, $addr = $pair -split '=', 2
-  [pscustomobject]@{ Key = $name; Value = $addr }
+# A value that is not name=address is said in a line of its own, and nothing is sent for it. The line names the part
+# that is missing. It calls the address malformed when the part behind the first equals sign holds a second equals
+# sign or a blank, as two values pasted into one do. The script does not check an address further.
+$switchList = @()
+$switchValuesBad = 0
+foreach ($pair in @($SwitchA, $SwitchB)) {
+  $name, $addr = "$pair" -split '=', 2
+  $name = "$name".Trim(); $addr = "$addr".Trim()
+  $addrBad = $addr -match '[=\s]'
+  if (-not $name -or -not $addr -or $addrBad) {
+    $what = @()
+    if (-not $name) { $what += 'name=missing' }
+    if (-not $addr) { $what += 'address=missing' }
+    if ($addrBad) { $what += 'address=malformed' }
+    Write-Output "switch=$pair $($what -join ' ') ping=no ssh22=no (write each switch as name=address, such as sw-648f-1=10.200.0.11)"
+    $switchValuesBad++
+    continue
+  }
+  $switchList += [pscustomobject]@{ Key = $name; Value = $addr }
 }
+# A switch counts when it answers, whatever its host name is, also when both values give one name.
+$switchesReachable = $false
 foreach ($sw in $switchList) {
   $ping = $false
   try { $ping = Test-Connection -ComputerName $sw.Value -Count 1 -Quiet -ErrorAction SilentlyContinue } catch { $ping = $false }
@@ -119,9 +139,8 @@ foreach ($sw in $switchList) {
   $p = if ($ping) { 'yes' } else { 'no' }
   $s = if ($ssh) { 'yes' } else { 'no' }
   Write-Output "switch=$($sw.Key) address=$($sw.Value) ping=$p ssh22=$s"
-  $answers[$sw.Key] = "ping=$p ssh22=$s"
+  if ($ping -or $ssh) { $switchesReachable = $true }
 }
-$switchesReachable = @($answers.GetEnumerator() | Where-Object { $_.Key -like 'sw-*' -and $_.Value -match 'ping=yes|ssh22=yes' }).Count -gt 0
 
 # 5. The next step, decided from the answers above
 if ($present.Count -eq 0) {
@@ -137,7 +156,15 @@ if ($present.Count -eq 0) {
 } else {
   $next = 'Machines are built, booted and baselined. Start Lab 999.1 step 1 in walkthroughs\999-shared-lab.md.'
 }
-if (-not $switchesReachable) {
-  $next += ' The switches are not reachable from this PC: the switch labs (999.3 onward) must wait until they are cabled and reachable.'
+if ($switchValuesBad) {
+  $next += " Not every switch value could be read ($switchValuesBad of 2): write each switch as name=address, as the switch lines above say, and run this script again."
+}
+if ($switchList.Count -and -not $switchesReachable) {
+  # With one value that could not be read, the script tested one switch only, and the sentence is about that one.
+  if ($switchList.Count -eq 2) {
+    $next += ' The switches are not reachable from this PC: the switch labs (999.3 onward) must wait until they are cabled and reachable.'
+  } else {
+    $next += " The one switch that was tested, $($switchList[0].Key), is not reachable from this PC: the switch labs (999.3 onward) must wait until both switches are cabled and reachable."
+  }
 }
 Write-Output "NEXT=$next"

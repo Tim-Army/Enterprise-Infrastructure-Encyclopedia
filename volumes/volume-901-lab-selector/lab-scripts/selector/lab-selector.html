@@ -10997,6 +10997,25 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "vlan": "99",
       "hosts": false
     }
+  ],
+  "kept": [
+    {
+      "net": 0,
+      "host": 13,
+      "name": "og-201",
+      "docs": [
+        "999-shared-lab.md",
+        "08-console-lab.md"
+      ]
+    },
+    {
+      "net": 4,
+      "host": 14,
+      "name": "",
+      "docs": [
+        "08-console-lab.md"
+      ]
+    }
   ]
 }
 </script>
@@ -11118,6 +11137,20 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var NET_GW = [['linux', 'Linux router gw-201 (built by the scripts)']].concat(NET_OS), NET_FW = NET_OS;
   // The two switches under test. The labs were written for these models.
   var SW_DEFAULT = { a: 'FS-648F-FPOE', b: 'FS-2048F' }, SW_LICENSE = { a: 'FS-SW-LIC-600', b: 'FS-SW-LIC-2000' }, SW_ROLE = { a: 'Access switch', b: 'Aggregation switch' };
+  // Each switch has two management addresses: one on its management port, which is on the out-of-band network
+  // (segment 0), and one on its interface in the Switch-Mgmt segment. An entry is the key of the address, the number
+  // of its network, and the words that name it. In the plan of Chapter 999 the access switch is host number 11 of
+  // each of the two networks, and the aggregation switch is host number 12.
+  var SW_ADDR = [['oob', 0, 'out-of-band management address'], ['svi', NET.mgmt, 'management address']], SW_HOST = { a: 11, b: 12 };
+  // The address that the chapters give a switch in a network. A walkthrough holds it until its copy is rewritten.
+  function swBookAddr(k, id) { return ip4str(BOOK[id].at + SW_HOST[k]); }
+  // The other addresses of those two networks that a lab chapter uses and the page does not build: the address of a
+  // device that no script builds, such as the console server og-201 of Chapter 08, or an address that a lab gives
+  // a switch for a time. sync_lab_selector.py reads them from the lab chapters. An entry has the number of its
+  // network (net), its host number there (host), the name that the Hosts table of Chapter 999 gives it (name, or
+  // '' when it gives none), and the chapters that hold it (docs). A switch cannot take such an address.
+  var SW_KEPT = LABDATA.kept || [];
+  function swKeptBy(x) { return x.name || 'a step of the labs (' + (x.docs || []).join(', ') + ')'; }
   // Suggestions only. Any FortiSwitch model name can be typed.
   var SW_MODELS = ['FS-108F', 'FS-108F-POE', 'FS-108F-FPOE', 'FS-124F', 'FS-124F-POE', 'FS-124F-FPOE', 'FS-148F', 'FS-148F-POE', 'FS-148F-FPOE', 'FS-110G-FPOE', 'FS-124G', 'FS-124G-FPOE',
     'FS-224E', 'FS-224E-POE', 'FS-248E-POE', 'FS-248E-FPOE', 'FS-324G', 'FS-324G-FPOE', 'FS-348G', 'FS-348G-FPOE', 'FS-424E', 'FS-424E-POE', 'FS-424E-FPOE', 'FS-448E', 'FS-448E-POE', 'FS-448E-FPOE',
@@ -11300,7 +11333,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function defaultKind() { var s = SETS.filter(function (x) { return x.selected; })[0] || SETS[0]; return s ? s.kind : (KINDS[0] || {}).id || ''; }
   function resetVms() {
     state.kind = defaultKind(); state.sets = defaultSets();
-    // The management addresses of the two switches, typed by the user: '' keeps the default (see validateAll).
+    // The management addresses of the two switches as you typed them. '' keeps the default (see swAddrCheck).
     state.swAddr = { a: { oob: '', svi: '' }, b: { oob: '', svi: '' } };
     state.vms = {}; state.sw = { a: SW_DEFAULT.a, b: SW_DEFAULT.b }; state.consolePw = DEFAULT_CONSOLE_PW; state.ports = {}; state.startLab = '999.1'; state.fswVersion = FSW_DEFAULT; state.labsOff = {}; state.gwOs = NET_GW[0][0]; state.fwOs = NET_OS_DEFAULT; state.rangeOn = {}; state.rangeStart = ''; state.rangeNet = ''; state.netText = ''; state.netErr = ''; state.uplink = true; state.masq = null; state.labDns = ''; state.uplinkSet = false; state.uplinkAddr = ''; state.uplinkFw = ''; state.uplinkDns = ''; state.inet = {}; state.fwEdit = ''; state.fwVars = {}; state.gwVars = {}; state.labTag = DEFAULT_TAG;
     state.labPw = DEFAULT_CONSOLE_PW; state.winPw = DEFAULT_CONSOLE_PW; state.hardPw = DEFAULT_CONSOLE_PW; state.keyPw = ''; state.prompt = { console: false, key: false, windows: false, hardened: false };
@@ -11721,6 +11754,65 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return out;
   }
 
+  // The management addresses of the two switches in this build (SW_ADDR). The default of a field is the address of
+  // the chapters, at its host number in the block that the network has here. An address that you type is used when
+  // it is a host address of that block, is not the gateway, and is free: no machine, no host of a lab set, no other
+  // field of the switches, and no lab chapter (SW_KEPT) has it. Otherwise the default stays in use, and err says
+  // why. clash names a machine or a host that has the address in use, which can only happen to a default, because a
+  // default never moves. The check needs the subnets, the machine addresses, the hosts, and the switch names of v.
+  function swAddrCheck(v) {
+    var out = { def: {}, eff: {}, err: {}, range: {}, clash: {}, changed: false }, recs = [], taken = {};
+    ['a', 'b'].forEach(function (k) {
+      out.def[k] = {}; out.eff[k] = {}; out.err[k] = {}; out.range[k] = {}; out.clash[k] = {};
+      SW_ADDR.forEach(function (x) {
+        var kind = x[0], id = x[1], at = v.sub.at[id], size = BOOK[id].size, def = ip4str(at + SW_HOST[k]), first = ip4str(at + 2), last = ip4str(at + size - 2), use = def, msg = '';
+        var text = String(((state.swAddr || {})[k] || {})[kind] || '').trim();
+        if (text) {
+          // The text as a number, and its place in the block. The address in use is written the plain way.
+          var n = ip4num(text), host = n - at;
+          if (isNaN(n)) msg = 'Type an IPv4 address with no prefix length, such as ' + def;
+          else if (host < 0 || host >= size) msg = 'Stay inside ' + v.sub.cidr[id];
+          else if (host === 1) msg = v.sub.gw[id] + ' belongs to the gateway';
+          else if (host < 1 || host > size - 2) msg = 'Use a host address of ' + v.sub.cidr[id] + ', from ' + first + ' to ' + last;
+          else use = ip4str(n);
+        }
+        out.def[k][kind] = def; out.range[k][kind] = v.sub.cidr[id] + ', from ' + first + ' to ' + last;
+        if (msg) out.err[k][kind] = msg + '. The default is kept';
+        recs.push({ k: k, kind: kind, def: def, use: use, drop: false });
+      });
+    });
+    // Who has each address of this build: its machines, and the hosts of its lab sets that no script builds.
+    Object.keys(v.addr.eff).forEach(function (n) { Object.keys(v.addr.eff[n]).forEach(function (key) { taken[String(v.addr.eff[n][key]).split('/')[0]] = v.names[n] || n; }); });
+    (v.hosts || []).forEach(function (h) { if (!taken[h.ipv4]) taken[h.ipv4] = h.name; });
+    // And what the lab chapters use in these networks beside the machines and the switches. Such an address moves
+    // with its subnet, like every address of a chapter that nothing in the build replaces.
+    SW_KEPT.forEach(function (x) {
+      if (v.sub.at[x.net] === undefined) return;
+      var a = ip4str(v.sub.at[x.net] + x.host);
+      if (!taken[a]) taken[a] = swKeptBy(x);
+    });
+    // An address that is used twice is a problem for the field that you typed in. A default never moves.
+    var again = true;
+    while (again) {
+      again = false;
+      var owners = {};
+      recs.forEach(function (r) { (owners[r.use] = owners[r.use] || []).push(r); });
+      recs.forEach(function (r) {
+        if (r.use === r.def || (!taken[r.use] && owners[r.use].length < 2)) return;
+        var other = owners[r.use].filter(function (o) { return o !== r; })[0];
+        out.err[r.k][r.kind] = r.use + ' is already used by ' + (taken[r.use] || v.sw.name[other.k]) + '. The default is kept';
+        r.drop = true;
+      });
+      recs.forEach(function (r) { if (r.drop) { r.use = r.def; r.drop = false; again = true; } });
+    }
+    recs.forEach(function (r) {
+      out.eff[r.k][r.kind] = r.use;
+      if (r.use !== r.def) out.changed = true;
+      if (taken[r.use]) out.clash[r.k][r.kind] = taken[r.use];
+    });
+    return out;
+  }
+
   function validateAll() {
     var out = { errors: [], warnings: [], rows: {}, names: {}, included: [], vlan: null, addr: null, flavors: {} };
     var seen = {};
@@ -11800,52 +11892,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
       if (/^[A-Za-z0-9][A-Za-z0-9._\/-]{0,31}$/.test(t)) out.ports[p[0]] = t;
       else { out.portErr[p[0]] = 'Use a port name such as port1. The placeholder is kept'; out.errors.push(p[1] + ': ' + out.portErr[p[0]]); }
     });
-    // The switches each have an out-of-band management address (segment 0) and a management address (segment 4).
-    // The default is host 11 (sw-648f-1) or host 12 (sw-2048f-1) of that segment. A typed address is kept when it is a
-    // usable host of the segment that no machine and no other switch address uses; otherwise the default is kept.
-    out.swAddr = { def: {}, eff: {}, err: {}, range: {}, changed: false };
-    var swKinds = [['oob', 0], ['svi', 4]], swHostNo = { a: 11, b: 12 }, swRec = [];
+    // The management addresses of the switches. An address that cannot be used is named like every other value that
+    // cannot be used. A default that a machine or a host of the build has too is a warning, because nothing moves it.
+    out.swAddr = swAddrCheck(out);
     ['a', 'b'].forEach(function (k) {
-      swKinds.forEach(function (kk) {
-        var kind = kk[0], id = kk[1], bk = BOOK[id];
-        var base = out.sub.at[id] !== undefined ? out.sub.at[id] : ip4num(p4v + '.0.0') + bk.at - BOOK_START;
-        var def = ip4str(base + swHostNo[k]), first = base + 2, last = base + bk.size - 2, use = def, msg = '';
-        var text = String((state.swAddr && state.swAddr[k] && state.swAddr[k][kind]) || '').trim();
-        if (text) {
-          if (!/^\d+\.\d+\.\d+\.\d+$/.test(text)) msg = 'Type an IPv4 address such as ' + def;
-          else {
-            var x = ip4num(text);
-            if (x < first || x > last) msg = 'Use a host address of ' + out.sub.cidr[id] + ', from ' + ip4str(first) + ' to ' + ip4str(last);
-            else if (x === base + 1) msg = ip4str(base + 1) + ' belongs to the gateway';
-            else use = text;
-          }
-        }
-        (out.swAddr.def[k] = out.swAddr.def[k] || {})[kind] = def;
-        (out.swAddr.eff[k] = out.swAddr.eff[k] || {})[kind] = def;
-        (out.swAddr.err[k] = out.swAddr.err[k] || {});
-        (out.swAddr.range[k] = out.swAddr.range[k] || {})[kind] = out.sub.cidr[id] + ', from ' + ip4str(first) + ' to ' + ip4str(last);
-        if (msg) out.swAddr.err[k][kind] = msg + '. The default is kept';
-        swRec.push({ k: k, kind: kind, def: def, use: use });
+      SW_ADDR.forEach(function (x) {
+        var e = out.swAddr.err[k][x[0]], c = out.swAddr.clash[k][x[0]];
+        if (e) out.errors.push(SW_ROLE[k] + ', ' + x[2] + ': ' + e);
+        if (c && switchesOn()) out.warnings.push(out.sw.name[k] + ' has ' + out.swAddr.eff[k][x[0]] + ' as its ' + x[2] + ', and this build gives that address to ' + c + ' too. Type another address for the switch in section 7.');
       });
-    });
-    var mUsed = {};
-    Object.keys(out.addr.eff).forEach(function (n) { Object.keys(out.addr.eff[n]).forEach(function (key) { mUsed[String(out.addr.eff[n][key]).split('/')[0]] = n; }); });
-    var swMoved = true;
-    while (swMoved) {
-      swMoved = false;
-      swRec.forEach(function (r) {
-        if (r.use === r.def) return;
-        var other = swRec.filter(function (o) { return o !== r && o.use === r.use; })[0];
-        if (!other && !mUsed[r.use]) return;
-        var by = mUsed[r.use] ? (v.names[mUsed[r.use]] || mUsed[r.use]) : (v.sw.name[other.k] || other.k);
-        out.swAddr.err[r.k][r.kind] = r.use + ' is already used by ' + by + '. The default is kept';
-        r.use = r.def; swMoved = true;
-      });
-    }
-    swRec.forEach(function (r) {
-      out.swAddr.eff[r.k][r.kind] = r.use;
-      if (r.use !== r.def) out.swAddr.changed = true;
-      if (out.swAddr.err[r.k][r.kind]) out.warnings.push((v.sw.name[r.k] || r.k) + (r.kind === 'oob' ? ' out-of-band address: ' : ' management address: ') + out.swAddr.err[r.k][r.kind]);
     });
     out.startLab = labsNow().filter(function (l) { return l.id === state.startLab; })[0] || labsNow()[0] || null;
     ['a', 'b'].forEach(function (k) {
@@ -12187,8 +12242,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // changed, for the review before a download.
   function changeLines(m, v, yours) {
     var lines = [], r = v.range, on = state.rangeOn || {};
-    ['a', 'b'].forEach(function (k) { ['oob', 'svi'].forEach(function (x) { if (v.swAddr.eff[k][x] !== v.swAddr.def[k][x]) lines.push('Switch: the ' + SW_ROLE[k].toLowerCase() + (x === 'oob' ? ' out-of-band' : ' management') + ' address is ' + v.swAddr.eff[k][x] + ', not ' + v.swAddr.def[k][x] + '.'); }); });
     ['a', 'b'].forEach(function (k) { if (v.sw.changed[k]) lines.push('Switch: the ' + SW_ROLE[k].toLowerCase() + ' is an ' + v.sw.model[k] + ' named ' + v.sw.name[k] + ', not the ' + SW_DEFAULT[k] + ' (' + swCheckDefaults().name[k] + '). Check the feature matrix for the model.'); });
+    // A switch address that you typed. It changes the IPv4 address only. The IPv6 address of the switch keeps the
+    // host number that the chapters give it, and it changes only with the IPv6 prefix of the build, like every other.
+    ['a', 'b'].forEach(function (k) { SW_ADDR.forEach(function (x) { if (v.swAddr.eff[k][x[0]] !== v.swAddr.def[k][x[0]]) lines.push('Switch: ' + v.sw.name[k] + ' uses ' + v.swAddr.eff[k][x[0]] + ' as its ' + x[2] + ' (segment ' + x[1] + '), instead of ' + v.swAddr.def[k][x[0]] + '. Its IPv6 address does not change with it.'); }); });
     if (v.fsw && v.fsw.version !== FSW_BOOK) lines.push('FortiSwitchOS: this build runs ' + v.fsw.version + ', not the ' + FSW_BOOK + ' whose CLI Reference the lab chapters cite. LAB-VALUES.md lists the feature support for ' + v.fsw.version + '. Check a command against the reference for ' + v.fsw.version + ' when the switch refuses it.');
     var setsNow = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name; }), setsDef = SETS.filter(function (s) { return s.selected; }).map(function (s) { return s.name; });
     if (setsNow.join() !== setsDef.join()) lines.push('Lab sets: this build has the labs of ' + (listAnd(setsNow) || 'no lab set, only the shared lab') + '. A new build has the labs of ' + listAnd(setsDef) + '.');
@@ -12501,8 +12558,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
         if (want && want !== mapDef(sl.def, p4, v.sub)) literal(sl.def.split('/')[0], want.split('/')[0]);
       });
     });
-    // The switch addresses that the user changed: the default address in each chapter becomes the one this build uses.
-    if (uses && v.swAddr) ['a', 'b'].forEach(function (k) { ['oob', 'svi'].forEach(function (x) { var d = v.swAddr.def[k][x], e = v.swAddr.eff[k][x]; if (e !== d) literal(d, e); }); });
+    // A switch address that you typed. The text still holds the address that the chapters give the switch, and the
+    // default of this build is another address when the build has other subnets, so the address of the chapters is
+    // the one to replace. An address that was not changed moves with its subnet, like every other address.
+    if (uses) ['a', 'b'].forEach(function (k) { SW_ADDR.forEach(function (x) { var e = v.swAddr.eff[k][x[0]]; if (e !== v.swAddr.def[k][x[0]]) literal(swBookAddr(k, x[1]), e); }); });
     Object.keys(v.names).forEach(function (k) { literal(k, v.names[k]); });
     if (uses) ['a', 'b'].forEach(function (k) {
       literal(def.name[k], v.sw.name[k]);
@@ -12577,8 +12636,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     });
     L.push('');
     if (sw) {
-    L.push('## Switches under test', '', '| Role | Host name | Model |', '| --- | --- | --- |');
-    ['a', 'b'].forEach(function (k) { L.push('| ' + SW_ROLE[k] + ' | `' + v.sw.name[k] + '` | ' + v.sw.model[k] + (v.sw.changed[k] ? ' (the labs were written for the ' + SW_DEFAULT[k] + ')' : '') + ' |'); });
+    // The two management addresses of each switch follow its model, so a reader of the first three columns finds them as before.
+    L.push('## Switches under test', '', '| Role | Host name | Model |' + SW_ADDR.map(function (x) { return ' ' + x[2].charAt(0).toUpperCase() + x[2].slice(1) + ' (segment ' + x[1] + ') |'; }).join(''), '| --- | --- | --- |' + SW_ADDR.map(function () { return ' --- |'; }).join(''));
+    ['a', 'b'].forEach(function (k) { L.push('| ' + SW_ROLE[k] + ' | `' + v.sw.name[k] + '` | ' + v.sw.model[k] + (v.sw.changed[k] ? ' (the labs were written for the ' + SW_DEFAULT[k] + ')' : '') + ' |' + SW_ADDR.map(function (x) { return ' `' + v.swAddr.eff[k][x[0]] + '` |'; }).join('')); });
     L.push('', '## FortiSwitchOS and feature support', '', '- FortiSwitchOS release: ' + v.fsw.version);
     if (!v.fsw.has) L.push('- No feature data is loaded for this release.');
     else {
@@ -13447,9 +13507,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
     // The two switches under test, their trunks, and the routed links.
     ['a', 'b'].forEach(function (k) {
-      var h = k === 'a' ? 11 : 12;
+      // The two management addresses are the ones of this build, which you can type in section 7. The loopback is not.
       box('switch-' + k, 'in', 'sw', k === 'a' ? 130 : 540, YS, 290, 82, v.sw.name[k] + '  (' + v.sw.model[k] + ')', [k === 'a' ? 'Access switch: 802.1X, MAB, DHCP snooping, routing' : 'Aggregation: routing, VXLAN, second end of pair tests',
-        'Mgmt port ' + at(0, h) + '; SVI ' + at(NET.mgmt, h), 'Loopback ' + at(NET.loop, h)], { center: true, ts: 13, t0: 20, l0: 36 });
+        'Mgmt port ' + v.swAddr.eff[k].oob + '; SVI ' + v.swAddr.eff[k].svi, 'Loopback ' + at(NET.loop, SW_HOST[k])], { center: true, ts: 13, t0: 20, l0: 36 });
     });
     path('M250,' + (310 + D) + ' V' + YS, wsl ? '#9ca3af' : '#0f172a', 4, wsl ? '6 4' : ''); path('M720,' + (310 + D) + ' V' + YS, wsl ? '#9ca3af' : '#0f172a', 4, wsl ? '6 4' : '');
     if (one) { out.push('<g data-link="one-trunk">'); path('M250,' + (326 + D) + ' H720', '#0f172a', 4); tag(485, 318 + D, 200, 'one trunk: T1 and T2 are one network'); out.push('</g>'); }
@@ -13683,7 +13743,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     choicesText: choicesText, applyChoices: applyChoices, adaptWalkthrough: adaptWalkthrough, labValuesText: tagged(labValuesText), claudeText: tagged(claudeText), startText: tagged(startText), claudeHelpText: tagged(claudeHelpText),
     fswFor: fswFor, fswCompare: fswCompare, FSW_BOOK: FSW_BOOK, FSW_DEFAULT: FSW_DEFAULT, get PLAN_LABS() { return planLabs(); }, PLAN_CHAPTERS: PLAN_CHAPTERS, BASE_MACHINES: BASE_MACHINES, labPlanned: labPlanned, planCheck: planCheck, applyPlan: applyPlan,
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
-    swCheck: swCheck, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SEGNAMES: SEGNAMES,
+    swCheck: swCheck, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
     checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, VLAN_NETS: VLAN_NETS, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
@@ -13728,7 +13788,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<label for="v6">IPv6 prefix</label><div><input type="text" id="v6" class="wide" style="max-width:220px"> <span class="small" id="v6note"></span></div>';
     h += '<label>Subnet allocation</label><div><span class="sub rangeval" id="rplanv"></span><span class="msg small" id="rplannote"></span></div></div><div id="rangewarn"></div>';
     h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID. The page places every other network, and the routed links keep VLANs 2001 to 2005.</p><p class="small" id="addrpreview"></p></div>';
-    h += '<div class="card"><h2><span class="n">7</span> Switches under test</h2><div class="note info" id="swnote" hidden style="margin:0 0 10px">No lab set of this build runs on the switches, so nothing in this section changes the build. It matters once you choose a lab set that does, such as FortiSwitch.</div><p class="hint">The labs were written for an FS-648F-FPOE (access) and an FS-2048F (aggregation). Pick or type the models you have. The lab walkthroughs in the zip then name your models and their host names. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9).</p><div class="field" id="switches"></div><div class="field" style="margin-top:12px"><label for="fswver">FortiSwitchOS version</label><div><select id="fswver"></select> <span class="small">Sets which Fortinet feature matrix the page reads. The lab chapters cite the FortiSwitchOS 7.6.7 CLI Reference, so another release adds a note to the walkthroughs.</span></div></div><div id="fswtable"></div><div id="fswcompare"></div><p class="hint" style="margin-top:12px">Switch ports: the labs write the ports as placeholders such as <code>&lt;PORT_EP1&gt;</code>. Type the ports you use and the walkthroughs in the zip show them. An empty field keeps the placeholder. One name serves both switches, so leave a field empty where the two differ.</p><div class="field" id="ports"></div><div class="field" style="margin-top:12px"><label for="startlab">Start Claude at lab</label><div><select id="startlab"></select> <span class="small">The lab that CLAUDE.md in the zip tells Claude to begin with.</span></div></div></div>';
+    h += '<div class="card"><h2><span class="n">7</span> Switches under test</h2><div class="note info" id="swnote" hidden style="margin:0 0 10px">No lab set of this build runs on the switches, so nothing in this section changes the build. It matters once you choose a lab set that does, such as FortiSwitch.</div><p class="hint">The labs were written for an FS-648F-FPOE (access) and an FS-2048F (aggregation). Pick or type the models you have. The lab walkthroughs in the zip then name your models and their host names. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9). Each switch has two management addresses, one on its management port and one in the switch management segment. Type the ones your switches have, and the walkthroughs, the picture, and <code>LAB-VALUES.md</code> use them. An empty field keeps the default, which the note beside it names.</p><div class="field" id="switches"></div><div class="field" style="margin-top:12px"><label for="fswver">FortiSwitchOS version</label><div><select id="fswver"></select> <span class="small">Sets which Fortinet feature matrix the page reads. The lab chapters cite the FortiSwitchOS 7.6.7 CLI Reference, so another release adds a note to the walkthroughs.</span></div></div><div id="fswtable"></div><div id="fswcompare"></div><p class="hint" style="margin-top:12px">Switch ports: the labs write the ports as placeholders such as <code>&lt;PORT_EP1&gt;</code>. Type the ports you use and the walkthroughs in the zip show them. An empty field keeps the placeholder. One name serves both switches, so leave a field empty where the two differ.</p><div class="field" id="ports"></div><div class="field" style="margin-top:12px"><label for="startlab">Start Claude at lab</label><div><select id="startlab"></select> <span class="small">The lab that CLAUDE.md in the zip tells Claude to begin with.</span></div></div></div>';
     h += '<div class="card" id="imagecard" hidden><h2><span class="n">8</span> Images you supply</h2><p class="hint" id="imagehint"></p><div class="field" id="images"></div></div>';
     h += '<div class="card"><h2><span class="n">9</span> Licensing</h2><p class="hint">Products your choices need a license for. <b>Do not type a license key here.</b> The scripts that can apply keys read them from a JSON file on your computer, and this page writes a template for it. Here you record only where you keep each key.</p><div class="field" style="margin-bottom:10px"><label for="licfile">License file the script reads</label><div><input type="text" id="licfile" class="wide"></div></div><div class="tscroll"><table id="lics"></table></div></div>';
     var optsOf = function (list) { return list.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join(''); };
@@ -13861,10 +13921,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ['a', 'b'].forEach(function (k) {
       h += '<label for="sw' + k + '">' + C.SW_ROLE[k] + '</label><div><input type="text" id="sw' + k + '" data-sw="' + k + '" class="wide" style="max-width:200px" list="swmodels" value="' + esc(S.sw[k]) + '"> <span class="small" data-m="sw" data-k="' + k + '"></span></div>';
     });
+    // The two management addresses of each switch. The label names the segment, because its VLAN ID can be set. The
+    // default of a field changes with the subnets of the build, so refresh writes it, as the placeholder and in the note.
     ['a', 'b'].forEach(function (k) {
-      [['oob', 'out-of-band management address'], ['svi', 'management address (VLAN 4)']].forEach(function (kk) {
-        var x = kk[0], dv = v.swAddr.def[k][x];
-        h += '<label for="swaddr-' + k + '-' + x + '">' + C.SW_ROLE[k] + ', ' + kk[1] + '</label><div><input type="text" id="swaddr-' + k + '-' + x + '" data-swaddr="' + k + '.' + x + '" class="wide" style="max-width:200px" placeholder="' + esc(dv) + '" value="' + esc(S.swAddr[k][x]) + '"> <span class="small" data-m="swaddr" data-k="' + k + '.' + x + '"></span></div>';
+      C.SW_ADDR.forEach(function (a) {
+        var x = a[0];
+        h += '<label for="swaddr-' + k + '-' + x + '">' + C.SW_ROLE[k] + ', ' + a[2] + ' (segment ' + a[1] + ', ' + esc(C.NET_NAME[a[1]]) + ')</label><div><input type="text" id="swaddr-' + k + '-' + x + '" data-swaddr="' + k + '.' + x + '" class="wide" style="max-width:200px" value="' + esc(S.swAddr[k][x]) + '"> <span class="small" data-m="swaddr" data-k="' + k + '.' + x + '"></span></div>';
       });
     });
     h += '<datalist id="swmodels">' + C.SW_MODELS.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>';
@@ -14105,13 +14167,19 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'Every name of the build carries it: ' + ['lab201', 'gw-201', 'LAB201_CONSOLE_PASSWORD', 'baseline-201'].map(function (x) { return C.retag(x); }).join(', ') + ', and the script and zip names. ' + (S.labTag === C.DEFAULT_TAG ? 'The chapters use 201.' : 'The chapters use 201, and the walkthroughs in the zip use ' + S.labTag + '.');
     $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. Required for a login at the console: without it ' + C.BASE.admin_user + ' cannot log in there at all, and the console is the only way in when SSH does not work. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Warning: no console password. ' + C.BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console' + (S.platform === 'workstation' ? ', and on VMware Workstation the console is the only way in when SSH does not work' : '') + '. Type one, or tick Prompt.';
     $('conpwnote').className = 'small' + (C.consoleNone() ? ' msg bad' : '');
+    // The address fields of the switches. An empty field shows the default of this build, which moves with its subnet.
+    // A default that a machine has too is said here only when a lab set runs on the switches, like its warning.
     ['a', 'b'].forEach(function (k) {
-      ['oob', 'svi'].forEach(function (x) {
-        var ai = document.querySelector('[data-swaddr="' + k + '.' + x + '"]'), an = document.querySelector('[data-m=swaddr][data-k="' + k + '.' + x + '"]');
+      C.SW_ADDR.forEach(function (a) {
+        var x = a[0], ai = document.querySelector('[data-swaddr="' + k + '.' + x + '"]'), an = document.querySelector('[data-m=swaddr][data-k="' + k + '.' + x + '"]');
         if (!ai || !an) return;
-        var ae = v.swAddr.err[k][x], eff = v.swAddr.eff[k][x];
-        ai.className = 'wide' + (ae ? ' err' : eff !== v.swAddr.def[k][x] ? ' chg' : '');
-        an.textContent = ae || ('Allowed: ' + v.swAddr.range[k][x] + '. Default ' + v.swAddr.def[k][x] + (eff !== v.swAddr.def[k][x] ? '. Used: ' + eff : '') + '. The address is not a gateway, and no machine or other switch address may use it.');
+        var ae = v.swAddr.err[k][x], ac = C.switchesOn() ? v.swAddr.clash[k][x] : '', eff = v.swAddr.eff[k][x], def = v.swAddr.def[k][x];
+        // retagPage writes each placeholder again from data-ph at the end of refresh, so the default goes there too.
+        ai.placeholder = def; ai.setAttribute('data-ph', def);
+        ai.className = 'wide' + (ae ? ' err' : eff !== def ? ' chg' : '');
+        an.className = 'small' + (ae || ac ? ' msg bad' : '');
+        an.textContent = ae ? ae + ': ' + def + '.' : ac ? ac + ' has ' + eff + ' too. Type another address here.'
+          : 'The default is ' + def + (eff !== def ? ', and you set ' + eff : '') + '. Allowed: a host address of ' + v.swAddr.range[k][x] + ', that nothing else in the build and no lab chapter has.';
       });
     });
     ['a', 'b'].forEach(function (k) {
@@ -14673,6 +14741,176 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!!v.sw.err.a && v.sw.model.a === 'FS-648F-FPOE' && v.sw.name.a === 'sw-648f-1' && v.sw.name.b === 'sw-648f-2', 'a model that is not a FortiSwitch is refused, and two switches of one model get different names');
     reset(); S.sw.b = 'FS-1048E'; var swSaved = C.choicesText(); reset(); C.applyChoices(JSON.parse(swSaved));
     ok(S.sw.b === 'FS-1048E' && S.sw.a === 'FS-648F-FPOE', 'the choices file keeps the switch models');
+    // The management addresses of the switches (section 7): each switch has one on the out-of-band network and one in
+    // the Switch-Mgmt segment, M4. A field is named by its switch and its address: a.oob, a.svi, b.oob, b.svi. swTry
+    // starts a new build, makes the changes of first, types the fields that it is given, and checks the build.
+    var M4 = C.NET.mgmt, swKeys = ['a.oob', 'a.svi', 'b.oob', 'b.svi'], swOf = function (o, key) { return o[key.charAt(0)][key.slice(2)]; };
+    // The lab chapters use some addresses of these two networks for something that no script builds (C.SW_KEPT). The
+    // checks that follow run without them, so that they hold for any plan, and a check after them puts them back.
+    var swKeptReal = C.SW_KEPT.splice(0);
+    var swTry = function (typed, first, platform) {
+      reset(platform); if (first) first();
+      Object.keys(typed || {}).forEach(function (key) { S.swAddr[key.charAt(0)][key.slice(2)] = typed[key]; });
+      v = C.validateAll(); m = C.buildManifest(v);
+    };
+    var swU = function (key) { return swOf(v.swAddr.eff, key); }, swD = function (key) { return swOf(v.swAddr.def, key); }, swWords = function (key) { return C.SW_ADDR.filter(function (x) { return x[0] === key.slice(2); })[0][2]; };
+    // A field that is in use as it was typed, and a field that was refused: the reason, the default in use, and the line
+    // among the errors of the build.
+    var swYes = function (key, addr) { return swU(key) === addr && !swOf(v.swAddr.err, key); };
+    var swNo = function (key, why) { return swOf(v.swAddr.err, key) === why + '. The default is kept' && swU(key) === swD(key) && v.errors.indexOf(C.SW_ROLE[key.charAt(0)] + ', ' + swWords(key) + ': ' + why + '. The default is kept') >= 0; };
+    var swLinesOf = function (yours) { return C.changeLines(m, v, yours).filter(function (l) { return l.indexOf('Switch: ') === 0; }); };
+    var last0 = netSize(0) - 2, last4 = netSize(M4) - 2;
+    swTry();
+    ok(C.SW_ADDR.map(function (x) { return x[0] + ':' + x[1]; }).join() === 'oob:0,svi:' + M4 && swKeys.map(swU).join() === [sub4(0, 11), sub4(M4, 11), sub4(0, 12), sub4(M4, 12)].join() && swKeys.every(function (key) { return swYes(key, swD(key)) && !swOf(v.swAddr.clash, key); }) &&
+      ['a', 'b'].every(function (k) { return C.swBookAddr(k, 0) === v.swAddr.def[k].oob && C.swBookAddr(k, M4) === v.swAddr.def[k].svi; }) && !v.swAddr.changed && !v.errors.length && !swLinesOf().length &&
+      v.swAddr.range.a.oob === cidr4(0) + ', from ' + sub4(0, 2) + ' to ' + sub4(0, last0) && v.swAddr.range.b.svi === cidr4(M4) + ', from ' + sub4(M4, 2) + ' to ' + sub4(M4, last4),
+      'each switch starts with the two management addresses of Chapter 999, one on the out-of-band network and one in the Switch-Mgmt segment');
+    // An address with zeros before its numbers and spaces around it is the same address, and it is used the plain way.
+    swTry({ 'a.oob': ' ' + sub4(0, 5).replace(/\d+/g, function (d) { return ('00' + d).slice(-3); }) + ' ', 'b.svi': sub4(M4, 9), 'b.oob': '   ' });
+    ok(swYes('a.oob', sub4(0, 5)) && swYes('b.svi', sub4(M4, 9)) && swYes('a.svi', sub4(M4, 11)) && swYes('b.oob', sub4(0, 12)) && v.swAddr.changed && !v.errors.length && swLinesOf().length === 2 && swLinesOf(true).join('\n') === swLinesOf().join('\n') &&
+      swLinesOf()[0] === 'Switch: ' + v.sw.name.a + ' uses ' + sub4(0, 5) + ' as its out-of-band management address (segment 0), instead of ' + sub4(0, 11) + '. Its IPv6 address does not change with it.' &&
+      swLinesOf()[1] === 'Switch: ' + v.sw.name.b + ' uses ' + sub4(M4, 9) + ' as its management address (segment ' + M4 + '), instead of ' + sub4(M4, 12) + '. Its IPv6 address does not change with it.',
+      'a host address that you type for a switch is used, written the plain way, the list of changes names it, and a field with nothing but spaces keeps the default');
+    swTry({ 'a.oob': sub4(0, 2), 'b.oob': sub4(0, last0), 'a.svi': sub4(M4, 2), 'b.svi': sub4(M4, last4) });
+    ok(swYes('a.oob', sub4(0, 2)) && swYes('b.oob', sub4(0, last0)) && swYes('a.svi', sub4(M4, 2)) && swYes('b.svi', sub4(M4, last4)) && !v.errors.length && swLinesOf().length === 4,
+      'the first host address after the gateway and the last host address of a network are accepted for a switch');
+    ok(['ten', sub4(0, 5) + pl(0), C.OLD_V4 + '.0.300', C.OLD_V4 + '.0', sub4(0, 5) + '.1', sub4(0, 5) + ' ' + sub4(0, 6), '::1'].every(function (text) {
+      swTry({ 'a.oob': text });
+      return swNo('a.oob', 'Type an IPv4 address with no prefix length, such as ' + sub4(0, 11)) && !v.swAddr.changed && v.errors.length === 1 && !swLinesOf().length;
+    }), 'text that is not one IPv4 address, such as an address with a prefix length, is refused for a switch, and the default stays in use');
+    swTry({ 'a.oob': sub4(M4, 5), 'a.svi': sub4(0, 5), 'b.oob': sub4(0, netSize(0)), 'b.svi': str(book[M4] - 1) });
+    ok(swNo('a.oob', 'Stay inside ' + cidr4(0)) && swNo('b.oob', 'Stay inside ' + cidr4(0)) && swNo('a.svi', 'Stay inside ' + cidr4(M4)) && swNo('b.svi', 'Stay inside ' + cidr4(M4)) && v.errors.length === 4 && !v.swAddr.changed,
+      'an address outside the network of its field is refused for a switch');
+    swTry({ 'a.oob': sub4(0, 0), 'b.oob': sub4(0, netSize(0) - 1), 'a.svi': sub4(M4, 1), 'b.svi': sub4(M4, netSize(M4) - 1) });
+    var swEdge = swNo('a.oob', 'Use a host address of ' + cidr4(0) + ', from ' + sub4(0, 2) + ' to ' + sub4(0, last0)) && swNo('b.oob', 'Use a host address of ' + cidr4(0) + ', from ' + sub4(0, 2) + ' to ' + sub4(0, last0)) &&
+      swNo('b.svi', 'Use a host address of ' + cidr4(M4) + ', from ' + sub4(M4, 2) + ' to ' + sub4(M4, last4)) && swNo('a.svi', sub4(M4, 1) + ' belongs to the gateway') && v.sub.gw[M4] === sub4(M4, 1);
+    swTry({ 'b.oob': sub4(0, 1) });
+    ok(swEdge && swNo('b.oob', sub4(0, 1) + ' belongs to the gateway') && v.sub.gw[0] === sub4(0, 1) && v.errors.length === 1,
+      'the first and the last address of a network are refused for a switch, and so is the address of the gateway, with a reason of its own');
+    swTry({ 'a.oob': sub4(0, 12) });
+    var swOther = swNo('a.oob', sub4(0, 12) + ' is already used by ' + v.sw.name.b) && swYes('b.oob', sub4(0, 12)) && v.errors.length === 1;
+    swTry({ 'a.svi': sub4(M4, 7), 'b.svi': sub4(M4, 7) });
+    ok(swOther && swNo('a.svi', sub4(M4, 7) + ' is already used by ' + v.sw.name.b) && swNo('b.svi', sub4(M4, 7) + ' is already used by ' + v.sw.name.a) && v.errors.length === 2 && !v.swAddr.changed,
+      'the address of the other switch is refused for a switch, and one address that you type for both switches is refused for both');
+    swTry({ 'a.svi': sub4(M4, 12), 'b.svi': sub4(M4, 11) });
+    var swSwap = swYes('a.svi', sub4(M4, 12)) && swYes('b.svi', sub4(M4, 11)) && !v.errors.length && swLinesOf().length === 2;
+    swTry({ 'a.oob': sub4(0, 12), 'b.oob': sub4(0, 5) });
+    var swFreed = swYes('a.oob', sub4(0, 12)) && swYes('b.oob', sub4(0, 5)) && !v.errors.length;
+    // The address that would free a default is refused here, so the default stays, and the other switch cannot have it.
+    swTry({ 'a.oob': sub4(0, 12), 'b.oob': sub4(0, 1) });
+    ok(swSwap && swFreed && swNo('b.oob', sub4(0, 1) + ' belongs to the gateway') && swNo('a.oob', sub4(0, 12) + ' is already used by ' + v.sw.name.b) && v.errors.length === 2,
+      'two switches can swap their addresses, and a switch can take the default of the other one only when the other one has another address in use');
+    // The one machine with an address on the out-of-band network is the gateway, and that address is a choice of the build.
+    var swGw = C.BASE.vms.filter(function (b) { return b.role === 'gateway'; })[0], swGwSlot = C.addrSlots(swGw).filter(function (sl) { return C.bookNet(num(sl.def.split('/')[0])) === 0; })[0] || {};
+    swTry({ 'a.oob': sub4(0, 9) }, function () { S.vms[swGw.name].name = 'edge-fw'; S.vms[swGw.name].addr[swGwSlot.key] = sub4(0, 9) + pl(0); });
+    var swMachine = swNo('a.oob', sub4(0, 9) + ' is already used by edge-fw') && v.addr.eff[swGw.name][swGwSlot.key] === sub4(0, 9) + pl(0) && v.errors.length === 1 && !v.swAddr.clash.a.oob;
+    swTry({}, function () { S.vms[swGw.name].addr[swGwSlot.key] = sub4(0, 11) + pl(0); });
+    var swWarnText = function () { return v.sw.name.a + ' has ' + sub4(0, 11) + ' as its out-of-band management address, and this build gives that address to ' + swGw.name + ' too. Type another address for the switch in section 7.'; };
+    var swClash = v.swAddr.clash.a.oob === swGw.name && !v.swAddr.clash.b.oob && !v.swAddr.clash.a.svi && swYes('a.oob', sub4(0, 11)) && !v.errors.length && v.warnings.indexOf(swWarnText()) >= 0;
+    // With another address for the switch the warning is gone. With no lab set that runs on the switches, nothing warns.
+    swTry({ 'a.oob': sub4(0, 5) }, function () { S.vms[swGw.name].addr[swGwSlot.key] = sub4(0, 11) + pl(0); });
+    var swCleared = swYes('a.oob', sub4(0, 5)) && !v.swAddr.clash.a.oob && !v.errors.length && !v.warnings.some(function (w) { return w.indexOf(' as its out-of-band management address') > 0; });
+    swTry({}, function () { S.vms[swGw.name].addr[swGwSlot.key] = sub4(0, 11) + pl(0); C.SETS.forEach(function (s) { if (s.switches) S.sets[s.id] = false; }); });
+    ok(swMachine && swClash && swCleared && !C.switchesOn() && v.swAddr.clash.a.oob === swGw.name && v.warnings.indexOf(swWarnText()) < 0,
+      'an address that a machine of the build has is refused for a switch, and a default that a machine took gives a warning that names both, as long as a lab set runs on the switches');
+    swTry({ 'a.svi': str(at77[M4] + 7), 'b.oob': sub4(0, 5) }, function () { S.v4 = '10.77'; });
+    var swBlock = swKeys.map(swD).join() === [str(at77[0] + 11), str(at77[M4] + 11), str(at77[0] + 12), str(at77[M4] + 12)].join() && swYes('a.svi', str(at77[M4] + 7)) && swNo('b.oob', 'Stay inside ' + str(at77[0]) + pl(0)) && v.errors.length === 1;
+    swTry({ 'a.svi': '192.168.44.21' }, function () { S.subnetOn[M4] = true; S.subnets[M4] = '192.168.44.16' + pl(M4); });
+    ok(swBlock && !v.errors.length && v.sub.cidr[M4] === '192.168.44.16' + pl(M4) && swD('a.svi') === '192.168.44.27' && swD('b.svi') === '192.168.44.28' && swYes('b.svi', '192.168.44.28') && swYes('a.svi', '192.168.44.21') && swD('a.oob') === sub4(0, 11) &&
+      swLinesOf().join('\n') === 'Switch: ' + v.sw.name.a + ' uses 192.168.44.21 as its management address (segment ' + M4 + '), instead of 192.168.44.27. Its IPv6 address does not change with it.',
+      'the default of a switch address is its host number in the subnet that the network has in the build, and an address that you type has to be in that subnet');
+    // A copy of a chapter. The chapter has the addresses of Chapter 999, an IPv6 address of a switch, an address that is
+    // one digit longer than the address of a switch, and the gateway of the Switch-Mgmt segment.
+    var swLong = sub4(0, 11) + '0', swLongNet = C.bookNet(num(swLong)), swV6 = C.OLD_V6 + six(M4, 11);
+    var swSrc = '# T\n\n`sw-648f-1` has ' + sub4(0, 11) + ' and ' + sub4(M4, 11) + pl(M4) + ' (`' + swV6 + '`), and `sw-2048f-1` has ' + sub4(0, 12) + ' and ' + sub4(M4, 12) + '. A host has ' + swLong + '. The gateway has ' + sub4(M4, 1) + '.\n';
+    var swText = function (aOob, aSvi, bOob, bSvi, host, gw) { return '`' + v.sw.name.a + '` has ' + aOob + ' and ' + aSvi + pl(M4) + ' (`' + swV6 + '`), and `' + v.sw.name.b + '` has ' + bOob + ' and ' + bSvi + '. A host has ' + host + '. The gateway has ' + gw + '.\n'; };
+    var swCopyHas = function (own, want) { return C.adaptWalkthrough(swSrc, m, v, [], own).indexOf(want) > 0; };
+    // The note at the top of a copy says whether the values of the copy are those of the chapter.
+    var swTop = function () { return C.adaptWalkthrough(swSrc, m, v, []).split('\n').filter(function (l) { return l.indexOf('> **Lab Selector copy.**') === 0; }).join('\n'); };
+    var swTopSame = '> **Lab Selector copy.** This build uses the Chapter 999 defaults, so the lab values in this copy match the original chapter.';
+    var swTopOwn = '> **Lab Selector copy.** The addresses, VLAN IDs, machine names, and switch models in this copy are the ones chosen for this build.';
+    swTry();
+    var swSame = swLongNet > 0 && swLongNet !== M4 && swCopyHas(undefined, swText(sub4(0, 11), sub4(M4, 11), sub4(0, 12), sub4(M4, 12), swLong, sub4(M4, 1)));
+    var swTopPlain = swTop().indexOf(swTopSame) === 0;
+    swTry({ 'b.svi': sub4(M4, 9) });
+    ok(swTopPlain && v.swAddr.changed && swTop().indexOf(swTopOwn) === 0 && swTop().indexOf('match the original chapter') < 0,
+      'the note at the top of a copy says that its values are those of the build when the only change is an address of a switch');
+    swTry({ 'a.oob': sub4(0, 5), 'b.svi': sub4(M4, 9) });
+    var swTyped = swCopyHas(undefined, swText(sub4(0, 5), sub4(M4, 11), sub4(0, 12), sub4(M4, 9), swLong, sub4(M4, 1)));
+    // In a build with other subnets the chapter still has the addresses of Chapter 999, which are not the defaults of the build.
+    swTry({ 'a.oob': str(at77[0] + 5), 'b.svi': str(at77[M4] + 9) }, function () { S.v4 = '10.77'; });
+    var swNets = !v.errors.length && swD('a.oob') !== sub4(0, 11) && swCopyHas(undefined, swText(str(at77[0] + 5), str(at77[M4] + 11), str(at77[0] + 12), str(at77[M4] + 9), str(at77[swLongNet] + num(swLong) - book[swLongNet]), str(at77[M4] + 1)));
+    // A typed address changes the IPv4 address only. The IPv6 address of the switch keeps its host number, and it takes
+    // the IPv6 prefix of the build, like every other IPv6 address of a copy. The chapter gives the access switch host
+    // number 11 of the Switch-Mgmt segment in both addresses, and the test types host number 7 for the IPv4 address.
+    var swP6 = 'fd77:1:2::';
+    swTry({ 'a.svi': sub4(M4, 7) }, function () { S.v6 = swP6; });
+    ok(swSame && swTyped && swNets && !v.errors.length && m.ipv6_prefix === swP6 && swP6 !== C.OLD_V6 && swV6 !== swP6 + six(M4, 11) &&
+      swCopyHas(undefined, swText(sub4(0, 11), sub4(M4, 7), sub4(0, 12), sub4(M4, 12), swLong, sub4(M4, 1)).split(swV6).join(swP6 + six(M4, 11))) && C.adaptWalkthrough(swSrc, m, v, []).indexOf(C.OLD_V6) < 0 &&
+      swLinesOf().length === 1 && swLinesOf()[0].indexOf('. Its IPv6 address does not change with it.') > 0 &&
+      C.changeLines(m, v).indexOf('IPv6 prefix: ' + C.OLD_V6 + ' is now ' + swP6 + '. Every IPv6 address of the lab uses the new prefix.') >= 0,
+      'a walkthrough takes a switch address that you typed in place of the address of the chapter, also in a build with other subnets, and keeps an address that is one digit longer. The IPv6 address of the switch keeps its host number and changes only with the IPv6 prefix of the build');
+    swTry({ 'a.svi': sub4(M4, 12), 'b.svi': sub4(M4, 11) });
+    var swSwapped = swCopyHas(undefined, swText(sub4(0, 11), sub4(M4, 12), sub4(0, 12), sub4(M4, 11), swLong, sub4(M4, 1)));
+    // A chapter of a lab set that does not run on the switches takes nothing from section 7, so it keeps the address of the plan.
+    var swElse = C.ALL_WALKTHROUGHS.filter(function (w) { return w.set && !(C.SET[w.set] || {}).switches; })[0];
+    swTry({ 'a.oob': sub4(0, 5), 'b.svi': sub4(M4, 9) });
+    ok(swSwapped && !!swElse && C.adaptWalkthrough(swSrc, m, v, [], swElse).indexOf(' has ' + sub4(0, 11) + ' and ' + sub4(M4, 11) + pl(M4) + ' (`' + swV6 + '`), and `sw-2048f-1` has ' + sub4(0, 12) + ' and ' + sub4(M4, 12) + '. A host has ' + swLong + '.') > 0,
+      'a walkthrough swaps the addresses of two switches that you swapped, and a chapter of a lab set that does not run on the switches keeps the addresses of the plan');
+    // What the zip says about the switch addresses: LAB-VALUES.md, the picture, and the state check of a Workstation build.
+    swTry({ 'a.oob': sub4(0, 5), 'b.svi': sub4(M4, 9) }, null, 'workstation');
+    var swLv = C.labValuesText(m, v), swRows = swLv.split('\n').filter(function (l) { return /^\| (Access switch|Aggregation switch) \| `([^`]+)` \|/.test(l); }), swSvg = C.topologySvg(m, v), swMd = C.claudeText(m, v, []);
+    ok(swLv.indexOf('\n| Role | Host name | Model | Out-of-band management address (segment 0) | Management address (segment ' + M4 + ') |\n| --- | --- | --- | --- | --- |\n') > 0 && swRows.length === 2 &&
+      swRows[0] === '| Access switch | `' + v.sw.name.a + '` | ' + v.sw.model.a + ' | `' + sub4(0, 5) + '` | `' + sub4(M4, 11) + '` |' && swRows[1] === '| Aggregation switch | `' + v.sw.name.b + '` | ' + v.sw.model.b + ' | `' + sub4(0, 12) + '` | `' + sub4(M4, 9) + '` |' &&
+      swSvg.indexOf('>Mgmt port ' + sub4(0, 5) + '; SVI ' + sub4(M4, 11) + '<') > 0 && swSvg.indexOf('>Mgmt port ' + sub4(0, 12) + '; SVI ' + sub4(M4, 9) + '<') > 0 && swSvg.indexOf(', ' + v.sw.name.a + ' .' + (num(sub4(0, 5)) % 256) + ', ' + v.sw.name.b + ' .' + (num(sub4(0, 12)) % 256)) > 0 &&
+      swMd.indexOf("Get-Lab201State.ps1 -SwitchA '" + v.sw.name.a + '=' + sub4(0, 5) + "' -SwitchB '" + v.sw.name.b + '=' + sub4(0, 12) + "'`") > 0,
+      'LAB-VALUES.md lists the two management addresses of each switch after its role, host name, and model, and the picture and the state check of a Workstation build use the addresses of the build');
+    // The state check and the picture name each switch on its own, so the other switch is typed here.
+    swTry({ 'b.oob': sub4(0, 6) }, null, 'workstation');
+    swSvg = C.topologySvg(m, v);
+    ok(C.claudeText(m, v, []).indexOf("Get-Lab201State.ps1 -SwitchA '" + v.sw.name.a + '=' + sub4(0, 11) + "' -SwitchB '" + v.sw.name.b + '=' + sub4(0, 6) + "'`") > 0 &&
+      swSvg.indexOf('>Mgmt port ' + sub4(0, 11) + '; SVI ' + sub4(M4, 11) + '<') > 0 && swSvg.indexOf('>Mgmt port ' + sub4(0, 6) + '; SVI ' + sub4(M4, 12) + '<') > 0 &&
+      swSvg.indexOf(', ' + v.sw.name.a + ' .' + (num(sub4(0, 11)) % 256) + ', ' + v.sw.name.b + ' .' + (num(sub4(0, 6)) % 256)) > 0,
+      'the state check and the picture also use an out-of-band address that you type for the aggregation switch');
+    // The choices file keeps what you typed, also what the page refuses, so that the field shows it with its reason.
+    swTry({ 'a.oob': sub4(0, 5), 'b.svi': 'ten' });
+    var swFile = C.choicesText(), swJson = JSON.parse(swFile).switchAddresses;
+    reset(); var swNotes = C.applyChoices(JSON.parse(swFile)); v = C.validateAll(); m = C.buildManifest(v);
+    var swKept = JSON.stringify(swJson) === JSON.stringify({ a: { oob: sub4(0, 5), svi: '' }, b: { oob: '', svi: 'ten' } }) && !swNotes.length && S.swAddr.a.oob === sub4(0, 5) && S.swAddr.b.svi === 'ten' && swYes('a.oob', sub4(0, 5)) &&
+      swNo('b.svi', 'Type an IPv4 address with no prefix length, such as ' + sub4(M4, 12)) && C.choicesText() === swFile;
+    // A file from before the fields has no addresses, and a value that is not text is not taken.
+    var swOld = JSON.parse(swFile); delete swOld.switchAddresses;
+    S.swAddr.a.svi = sub4(M4, 7); C.applyChoices(swOld);
+    var swNone = swKeys.every(function (key) { return swOf(S.swAddr, key) === ''; });
+    swOld.switchAddresses = { a: { oob: 5, svi: null }, b: 'text', c: { oob: sub4(0, 6) } }; C.applyChoices(swOld); v = C.validateAll();
+    var swOdd = swKeys.every(function (key) { return swOf(S.swAddr, key) === ''; }) && !v.errors.length && !S.swAddr.c;
+    swOld.switchAddresses = [sub4(0, 6)]; C.applyChoices(swOld);
+    ok(swKept && swNone && swOdd && swKeys.every(function (key) { return swOf(S.swAddr, key) === ''; }) && !C.validateAll().swAddr.changed,
+      'the choices file keeps the switch addresses as you typed them, a file without them loads with empty fields, and a value that is not text is not taken');
+    // An address that a lab chapter uses for something that no script builds is refused for a switch. First with two
+    // entries of the test, one with a name and one without. Then with the entries that the page has from the chapters.
+    C.SW_KEPT.push({ net: 0, host: 9, name: 'trial-201', docs: ['one.md'] }, { net: M4, host: 6, name: '', docs: ['one.md', 'two.md'] });
+    var swStep = ' is already used by a step of the labs (one.md, two.md)';
+    swTry({ 'a.oob': sub4(0, 9), 'b.svi': sub4(M4, 6), 'a.svi': sub4(M4, 9), 'b.oob': sub4(0, 6) });
+    var swLab = swNo('a.oob', sub4(0, 9) + ' is already used by trial-201') && swNo('b.svi', sub4(M4, 6) + swStep) && swYes('a.svi', sub4(M4, 9)) && swYes('b.oob', sub4(0, 6)) && v.errors.length === 2;
+    swTry({ 'b.oob': str(at77[0] + 9), 'a.svi': str(at77[M4] + 6) }, function () { S.v4 = '10.77'; });
+    var swLab77 = swNo('b.oob', str(at77[0] + 9) + ' is already used by trial-201') && swNo('a.svi', str(at77[M4] + 6) + swStep) && v.errors.length === 2;
+    // A machine of the build that has such an address is named, because the build gives the address to it.
+    swTry({ 'a.oob': sub4(0, 9) }, function () { S.vms[swGw.name].name = 'edge-fw'; S.vms[swGw.name].addr[swGwSlot.key] = sub4(0, 9) + pl(0); });
+    var swLabMachine = swNo('a.oob', sub4(0, 9) + ' is already used by edge-fw') && v.errors.length === 1;
+    C.SW_KEPT.splice(0); Array.prototype.push.apply(C.SW_KEPT, swKeptReal);
+    // What the page has from the chapters changes with them, so the check takes each entry as it is and names no
+    // address of its own. An entry is never the default of a switch. A host of a lab set that has such an address is
+    // named first, like a machine.
+    ok(swLab && swLab77 && swLabMachine && C.SW_KEPT.length === swKeptReal.length && C.SW_KEPT.every(function (x) {
+      var kind = x.net === 0 ? 'oob' : 'svi';
+      return (x.net === 0 || x.net === M4) && x.host > 1 && x.host < netSize(x.net) - 1 && x.host !== C.SW_HOST.a && x.host !== C.SW_HOST.b && ['a', 'b'].every(function (k) {
+        var typed = {}; typed[k + '.' + kind] = sub4(x.net, x.host); swTry(typed);
+        var host = (v.hosts || []).filter(function (h) { return h.ipv4 === sub4(x.net, x.host); })[0];
+        return swNo(k + '.' + kind, sub4(x.net, x.host) + ' is already used by ' + (host ? host.name : C.swKeptBy(x))) && v.errors.length === 1 && !v.swAddr.changed;
+      });
+    }), 'an address that a lab chapter uses for something that no script builds is refused for a switch, with the name of its host or with the chapters that hold it, also in a build with other subnets');
+    reset();
     reset('workstation');
     ok(C.claudeHelpText().indexOf('claude "Start the lab walkthrough."') > 0 && C.claudeHelpText().indexOf('VMware Workstation Pro') > 0 && C.startText().indexOf('claude "Start the lab walkthrough."') > 0 && !!document.querySelector('#tabs button[data-tab="claude"]'), 'the page explains how to hand the zip to Claude');
     reset('workstation'); cmd = C.commandText(man());
@@ -15369,6 +15607,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); back = loadLocal();
     ok(!canStore || (back && back.notes.length === 1 && S.vlanOn[5] === true && S.vlans[5] === '140' && C.validateAll().vlan.eff[5] === 140 && keptText(back).indexOf('browser. Note: these choices are from before the lab plan was renumbered') > 0 &&
       keptText({ pwCustom: false, notes: [] }).indexOf('Note:') < 0 && keptText(null).indexOf('This browser keeps your choices') === 0), 'choices kept from before the plan was renumbered come back by their old segment numbers, and the page says so');
+    // The browser keeps the switch addresses as they were typed. One that the page refuses comes back with its
+    // reason, and the build is made with the default. The start of the page is not in this check: the test of the
+    // controls draws the fields with a refused address. Like the other checks of the switch addresses, this one runs
+    // without the addresses that the lab chapters keep (C.SW_KEPT), so that it holds for any address of a chapter.
+    var swKeptS = C.SW_KEPT.splice(0);
+    reset(); S.swAddr.a.oob = sub4(0, 5); S.swAddr.b.svi = 'ten'; saveLocal(); reset(); back = loadLocal(); v = C.validateAll();
+    ok(!canStore || (!!back && S.swAddr.a.oob === sub4(0, 5) && S.swAddr.b.svi === 'ten' && swYes('a.oob', sub4(0, 5)) && swNo('b.svi', 'Type an IPv4 address with no prefix length, such as ' + sub4(M4, 12)) && v.errors.length === 1 && C.buildManifest(v).vms.length === C.BASE.vms.length),
+      'the browser keeps the switch addresses, and one that is refused comes back with its reason, the default stays in use, and the build is still made');
+    Array.prototype.push.apply(C.SW_KEPT, swKeptS);
     forgetLocal(); reset(); ok(loadLocal() === null, 'Start over forgets the kept choices');
     storeKey = realKey; storeOn = wasOn;
     var z = C.makeZip([{ path: 'a/b.txt', bytes: new TextEncoder().encode('hello') }]);
@@ -15764,6 +16011,54 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('planapply').click();
     ok(Number(stat(0)) < C.BASE.vms.length && $('planapply').disabled && body().length > 0, 'Match the machines then leaves out the machines that only the switch labs use');
     C.resetVms(); renderLabs(); renderPlan(); renderSwitches(); refresh();
+    // The address fields of the switches in section 7. What the checks expect comes from the build as it stands here.
+    // They run without the addresses that the lab chapters keep (C.SW_KEPT), like the checks of the core, so that an
+    // address which a chapter starts to use does not make them fail.
+    var swKeptU = C.SW_KEPT.splice(0);
+    var swIn = function (key) { return document.querySelector('[data-swaddr="' + key + '"]'); }, swNote = function (key) { return document.querySelector('[data-m=swaddr][data-k="' + key + '"]'); };
+    var swLabel = function (key) { var l = document.querySelector('label[for="' + swIn(key).id + '"]'); return l ? l.textContent : ''; };
+    var swKeys = ['a.oob', 'a.svi', 'b.oob', 'b.svi'], M4 = C.NET.mgmt, swV = C.validateAll(), swAt = function (id, host) { return str(swV.sub.at[id] + host); };
+    var swAllowed = function (id) { return 'Allowed: a host address of ' + swV.sub.cidr[id] + ', from ' + swAt(id, 2) + ' to ' + swAt(id, netSize(id) - 2) + ', that nothing else in the build and no lab chapter has.'; };
+    ok(document.querySelectorAll('[data-swaddr]').length === 4 && swKeys.every(function (key) { return !!swIn(key) && swIn(key).value === '' && swIn(key).className === 'wide' && swNote(key).className === 'small' && swIn(key).closest('.card') === document.querySelector('[data-sw="a"]').closest('.card'); }) &&
+      swKeys.map(function (key) { return swIn(key).placeholder; }).join() === [swAt(0, 11), swAt(M4, 11), swAt(0, 12), swAt(M4, 12)].join() &&
+      swLabel('a.oob') === 'Access switch, out-of-band management address (segment 0, ' + C.NET_NAME[0] + ')' && swLabel('b.svi') === 'Aggregation switch, management address (segment ' + M4 + ', ' + C.NET_NAME[M4] + ')' &&
+      swNote('a.oob').textContent === 'The default is ' + swAt(0, 11) + '. ' + swAllowed(0) && swNote('b.svi').textContent === 'The default is ' + swAt(M4, 12) + '. ' + swAllowed(M4),
+      'section 7 has two address fields for each switch, each with the default of the build as its placeholder and a note that says which addresses it takes');
+    type('[data-swaddr="a.oob"]', swAt(0, 5)); document.querySelector('[data-tab="changes"]').click();
+    var swSet = S.swAddr.a.oob === swAt(0, 5) && swIn('a.oob').className === 'wide chg' && swNote('a.oob').className === 'small' && swNote('a.oob').textContent === 'The default is ' + swAt(0, 11) + ', and you set ' + swAt(0, 5) + '. ' + swAllowed(0) && swIn('b.oob').className === 'wide' &&
+      body().indexOf(' uses ' + swAt(0, 5) + ' as its out-of-band management address (segment 0), instead of ' + swAt(0, 11) + '.') > 0;
+    document.querySelector('[data-tab="diagram"]').click();
+    var swPic = function () { return $('tabbody').querySelector('svg').textContent; };
+    ok(swSet && swPic().indexOf('Mgmt port ' + swAt(0, 5) + '; SVI ' + swAt(M4, 11)) >= 0 && $('issues').textContent.indexOf('management address:') < 0,
+      'an address that you type for a switch marks its field as changed, and the note, the Changes tab, and the picture show it');
+    type('[data-swaddr="a.oob"]', swAt(0, 1));
+    var swWhy = swAt(0, 1) + ' belongs to the gateway. The default is kept';
+    var swBad = swIn('a.oob').className === 'wide err' && swIn('a.oob').value === swAt(0, 1) && swNote('a.oob').className === 'small msg bad' && swNote('a.oob').textContent === swWhy + ': ' + swAt(0, 11) + '.' &&
+      $('issues').textContent.indexOf('Access switch, out-of-band management address: ' + swWhy) >= 0 && swPic().indexOf('Mgmt port ' + swAt(0, 11) + '; SVI ' + swAt(M4, 11)) >= 0;
+    type('[data-swaddr="a.oob"]', '');
+    ok(swBad && S.swAddr.a.oob === '' && swIn('a.oob').className === 'wide' && swNote('a.oob').className === 'small' && swNote('a.oob').textContent === 'The default is ' + swAt(0, 11) + '. ' + swAllowed(0) && $('issues').textContent.indexOf('management address:') < 0,
+      'an address that a switch cannot have marks its field, the note and the list of refused changes say why, the default is used, and an emptied field is the default again');
+    // The default of a field follows the subnet of its network, and what you typed stays when the section is drawn again.
+    type('[data-swaddr="b.svi"]', swAt(M4, 9));
+    document.querySelector('[data-subon="' + M4 + '"]').click(); type('input[data-sub="' + M4 + '"]', '192.168.44.16' + pl(M4));
+    var swFollows = swIn('a.svi').placeholder === '192.168.44.27' && swIn('b.svi').placeholder === '192.168.44.28' && swIn('b.svi').className === 'wide err' && swNote('b.svi').textContent === 'Stay inside 192.168.44.16' + pl(M4) + '. The default is kept: 192.168.44.28.' && swIn('a.oob').placeholder === swAt(0, 11);
+    type('[data-swaddr="b.svi"]', '192.168.44.25'); setBox(addSetU).click();
+    var swDrawn = S.sets[addSetU.id] === true && swIn('b.svi').value === '192.168.44.25' && swIn('b.svi').className === 'wide chg' && swIn('b.svi').placeholder === '192.168.44.28' && S.swAddr.b.svi === '192.168.44.25';
+    setBox(addSetU).click(); type('[data-swaddr="b.svi"]', ''); type('input[data-sub="' + M4 + '"]', ''); document.querySelector('[data-subon="' + M4 + '"]').click();
+    ok(swFollows && swDrawn && !S.sets[addSetU.id] && !S.subnetOn[M4] && swKeys.every(function (key) { return swIn(key).value === '' && swIn(key).className === 'wide'; }) && swIn('b.svi').placeholder === swAt(M4, 12),
+      'the default of a switch address follows the subnet of its network, and what you typed stays in its field when the section is drawn again');
+    // A default that a machine of the build has too. The address of the machine is set here as a choices file sets it.
+    var swGwU = C.BASE.vms.filter(function (b) { return b.role === 'gateway'; })[0], swSlotU = C.addrSlots(swGwU).filter(function (sl) { return C.bookNet(num(sl.def.split('/')[0])) === 0; })[0] || {};
+    S.vms[swGwU.name].addr[swSlotU.key] = swAt(0, 11) + pl(0); refresh();
+    var swBoth = swIn('a.oob').className === 'wide' && swNote('a.oob').className === 'small msg bad' && swNote('a.oob').textContent === swGwU.name + ' has ' + swAt(0, 11) + ' too. Type another address here.' && swNote('b.oob').className === 'small' &&
+      $('issues').textContent.indexOf(' has ' + swAt(0, 11) + ' as its out-of-band management address, and this build gives that address to ' + swGwU.name + ' too.') > 0;
+    setBox(swSetU).click();
+    var swQuiet = !C.switchesOn() && swNote('a.oob').className === 'small' && swNote('a.oob').textContent === 'The default is ' + swAt(0, 11) + '. ' + swAllowed(0) && $('issues').textContent.indexOf(' as its out-of-band management address') < 0;
+    setBox(swSetU).click(); delete S.vms[swGwU.name].addr[swSlotU.key]; refresh();
+    ok(swBoth && swQuiet && C.switchesOn() && swNote('a.oob').className === 'small' && $('issues').textContent.indexOf(' as its out-of-band management address') < 0,
+      'a default of a switch that a machine of the build has too is said beside its field and among the warnings, as long as a lab set runs on the switches');
+    Array.prototype.push.apply(C.SW_KEPT, swKeptU);
+    document.querySelector('[data-tab="licenses"]').click();
     var probe = document.createElement('div');
     probe.style.cssText = 'position:absolute;left:0;top:0;width:300px;visibility:hidden';
     probe.innerHTML = '<div class="field"><label>Probe</label><div><select><option>' + new Array(121).join('wide ') + '</option></select></div></div>';
@@ -15831,7 +16126,29 @@ document.getElementById("eieBack").addEventListener("click", function () {
       // A VLAN ID is the number of its segment unless it is set, so every shared segment gets one that is set.
       C.setSupernet('10.77.64.0'); S.v6 = 'fd77:1:2::'; SEGMENTS.forEach(function (s) { S.vlanOn[s] = true; S.vlans[s] = String(100 + 10 * s); }); S.vms['svc-201a'].name = 'radius-a'; S.labTag = '305';
       S.sw.a = 'FS-424E-FPOE'; S.sw.b = 'FS-1048E'; C.PORTS.forEach(function (p, i) { S.ports[p[0]] = 'port' + (i + 1); }); S.fswVersion = '8.0.1';
+      // Two of the four switch addresses are typed, so that the copies have to hold an address that was typed and an
+      // address that only moved with its subnet. Each takes the first host number of its network that the page accepts
+      // and that is not the default of a switch, so a chapter that starts to use an address does not stop the test. The
+      // counts below need the second part: a typed address at a host number of the other switch would be counted twice.
+      var swPick = function (k, kind, id) {
+        for (var h = 2; h < C.BOOK[id].size - 1; h++) {
+          if (h === C.SW_HOST.a || h === C.SW_HOST.b) continue;
+          S.swAddr[k][kind] = C.ip4str(C.validateAll().sub.at[id] + h);
+          if (C.validateAll().swAddr.eff[k][kind] === S.swAddr[k][kind]) return S.swAddr[k][kind];
+        }
+        S.swAddr[k][kind] = '';
+        return '';
+      };
+      var swTyped = { a: { svi: swPick('a', 'svi', C.NET.mgmt) }, b: { oob: swPick('b', 'oob', 0) } };
       var wv = C.validateAll(), wm = C.buildManifest(wv), bad = [], done = 0;
+      if (!swTyped.a.svi || !swTyped.b.oob || wv.swAddr.eff.a.svi !== swTyped.a.svi || wv.swAddr.eff.b.oob !== swTyped.b.oob || wv.swAddr.eff.a.oob !== wv.swAddr.def.a.oob || wv.swAddr.eff.b.svi !== wv.swAddr.def.b.svi) bad.push('the build of the test does not use the switch addresses that the test typed');
+      // The addresses of the two networks of the switches that the page knows without the list from the chapters:
+      // those of the machines of the manifest, and the four that Chapter 999 gives the switches.
+      var swKnown = {}, swNew = [];
+      C.BASE.vms.forEach(function (b) { (b.nics || []).concat(b.dummies || []).forEach(function (p) { (p.ipv4 || []).forEach(function (a) { swKnown[String(a).split('/')[0]] = true; }); }); });
+      ['a', 'b'].forEach(function (k) { C.SW_ADDR.forEach(function (x) { swKnown[C.swBookAddr(k, x[1])] = true; }); });
+      // How often a text holds an address, and not a longer one that starts or ends with it.
+      var count = function (text, a) { return (text.match(new RegExp('(?<![0-9.])' + a.replace(/\./g, '\\.') + '(?![0-9]|\\.[0-9])', 'g')) || []).length; };
       // A check with true as its third item is for a chapter of the lab set that runs on the switches only.
       var checks = [[/7\.6\.x/g, 'release the chapters expect', true], [/10\.200\./g, 'old IPv4 block'], [/fd00:db8:201::/g, 'old IPv6 prefix'], [/\b(?:VLAN|vlanid|native-vlan) [2-8]\b/g, 'old VLAN ID'], [/\bvlan[2-8]\b/g, 'old VLAN interface'],
         [/^\| (\d+) \| \1(?: \(VNI \d+\))? \| (?:Lab-Services|Admin|Switch-Mgmt|Users-8021X|Users-MAB|Static-Hosts|Guest-AuthFail) \|/gm, 'old VLAN in the Segments table'], [/Repeat the block for [2-8],/g, 'old VLAN list'], [/^\s*edit [2-8]\n\s*set description [A-Z]/gm, 'old VLAN in a switch block'], [/\binner [2-8]\b/g, 'old inner VLAN'],
@@ -15852,6 +16169,37 @@ document.getElementById("eieBack").addEventListener("click", function () {
           var stray = (out.match(/\b10\.77\.\d+\.\d+/g) || []).filter(function (a) { return !inBuild(a); })
             .concat((out.match(/fd77:1:2::[0-9a-f]{3,4}\b/g) || []).filter(function (a) { return !inBuild6(a); }));
           if (stray.length) bad.push(w.short + ': ' + stray.length + ' address outside the subnets of the build (' + stray[0] + ')');
+          // A copy of a chapter that runs on the switches holds each switch address of the build as often as the chapter
+          // holds the address that Chapter 999 gives the switch, and it holds no default in place of a typed address.
+          // same is the address of the chapters that moves to the address of the build with its subnet.
+          if (onSw) ['a', 'b'].forEach(function (k) {
+            C.SW_ADDR.forEach(function (x) {
+              var from = C.swBookAddr(k, x[1]), to = wv.swAddr.eff[k][x[0]], def = wv.swAddr.def[k][x[0]], same = C.ip4str(C.BOOK[x[1]].at + C.ip4num(to) - wv.sub.at[x[1]]);
+              var want = count(t, from) + (same === from ? 0 : count(t, same)), got = count(out, to);
+              if (got !== want) bad.push(w.short + ': ' + got + ' of ' + to + ', the ' + x[2] + ' of ' + wv.sw.name[k] + ', where the chapter has ' + want + ' of ' + from);
+              if (to !== def && count(out, def)) bad.push(w.short + ': ' + count(out, def) + ' of ' + def + ', the default in place of the ' + x[2] + ' that was typed for ' + wv.sw.name[k]);
+            });
+          });
+          // An address that the labs keep for something else (SW_KEPT) is in the copy as often as it is in the
+          // chapter, at its host number in the subnet of the build, so no address of a switch took its place.
+          C.SW_KEPT.forEach(function (x) {
+            var from = C.ip4str(C.BOOK[x.net].at + x.host), to = C.ip4str(wv.sub.at[x.net] + x.host);
+            if (x.docs.indexOf(w.short) >= 0 !== count(t, from) > 0) bad.push(w.short + ': the page ' + (count(t, from) ? 'does not name' : 'names') + ' this chapter for ' + from + ', which the labs keep for ' + C.swKeptBy(x));
+            if (count(out, to) !== count(t, from)) bad.push(w.short + ': ' + count(out, to) + ' of ' + to + ', which the labs keep for ' + C.swKeptBy(x) + ', where the chapter has ' + count(t, from) + ' of ' + from);
+          });
+          // And the other way: every host address of these two networks that the chapter holds belongs to a machine of
+          // the manifest or to a switch, or the page has it in that list. One that it does not have means that the page
+          // is older than the chapter, and that it would take the address for a switch.
+          (t.match(/(?<![0-9.])\d+\.\d+\.\d+\.\d+(?![0-9]|\.[0-9])/g) || []).forEach(function (a) {
+            var n = C.ip4num(a);
+            if (isNaN(n) || swKnown[a] || swNew.indexOf(w.short + ' ' + a) >= 0) return;
+            C.SW_ADDR.forEach(function (x) {
+              var host = n - C.BOOK[x[1]].at;
+              if (host < 2 || host > C.BOOK[x[1]].size - 2 || C.SW_KEPT.some(function (kept) { return kept.net === x[1] && kept.host === host; })) return;
+              swNew.push(w.short + ' ' + a);
+              bad.push(w.short + ': the chapter holds ' + a + ', which no machine and no switch has, and the page does not refuse it for a switch. Run sync_lab_selector.py');
+            });
+          });
           // The supernet row of the Segments table has the supernet of the build, its first address, and its last one.
           (out.match(/^\|[^|\n]*\|[^|\n]*\| Supernet \|[^\n]*$/gm) || []).forEach(function (row) {
             if ([wv.range.cidr, wv.range.net, wv.range.last].some(function (x) { return row.indexOf('`' + x + '`') < 0; })) bad.push(w.short + ': the supernet row is not the supernet of the build (' + row + ')');

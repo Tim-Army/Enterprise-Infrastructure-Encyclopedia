@@ -41,17 +41,17 @@ Section 11 writes the rules for the external firewall, an additional firewall th
 
 The texts of sections 10 and 11 were written from the vendors' documentation and have not been run on a device, so check them against the reference for your release.
 
-The **Diagram** tab draws the lab from your choices: the platform, the machines with their names and addresses, the machines you left out, the VLAN IDs, the subnets of the shared segments, the switch models, the gateway with its uplink when the build keeps it, and the external firewall with the machines that have internet access and the supernet. Change a choice and the picture changes with it. The zip holds that picture as `diagrams/lab-topology.svg`, with a PNG copy where the browser can make one.
+The **Diagram** tab draws the lab from your choices: the platform, the machines with their names and addresses, the machines you left out, the VLAN IDs, the subnets of the shared segments, the switch models and management addresses, the gateway with its uplink when the build keeps it, and the external firewall with the machines that have internet access and the supernet. Change a choice and the picture changes with it. The zip holds that picture as `diagrams/lab-topology.svg`, with a PNG copy where the browser can make one.
 
 ## Walk the labs with Claude
 
 The zip that the Lab Selector makes is ready for a Claude session. Besides the
 scripts and the manifest, it holds:
 
-- `LAB-VALUES.md`: the values of your build in one place (the lab sets, switch
-  models and host names, VLAN IDs, subnets, machine names and addresses, the
-  hosts that no script builds, the ports of a gateway device, and the values of
-  the external firewall text).
+- `LAB-VALUES.md`: the values of your build in one place (the lab sets, the
+  models, host names, and management addresses of the switches, VLAN IDs,
+  subnets, machine names and addresses, the hosts that no script builds, the
+  ports of a gateway device, and the values of the external firewall text).
 - `walkthroughs/`: the lab chapters this build is for (the chapter of the
   shared lab and the lab chapters of the lab sets you chose), rewritten with
   those values. A chapter of another volume than Volume CCI has a prefix in
@@ -86,6 +86,14 @@ switch refuses a command.
 On the Lab Selector you can also type the switch ports you use, which replace
 placeholders such as `<PORT_EP1>` in the walkthroughs, and pick the lab that
 Claude starts with.
+
+Section 7 of the Lab Selector also takes the two management addresses of each
+switch: one on the out-of-band network and one in the Switch-Mgmt segment. The
+walkthroughs, the picture, and `LAB-VALUES.md` then name the addresses of your
+build. In a Workstation build with a lab set that runs on the switches,
+`CLAUDE.md` passes the host name and the out-of-band management address of
+each switch to `Get-Lab201State.ps1`, the read-only state check that Claude
+runs first, as `-SwitchA` and `-SwitchB`.
 
 Claude logs each step in `PROGRESS.md`, as a table with the columns Lab, Step,
 Result, Date, Note, and Evidence. When the tests of a lab are finished, it adds
