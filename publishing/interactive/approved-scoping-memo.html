@@ -2829,7 +2829,7 @@ function MemoSelfTestRun(T) {
     // under that table, whatever its key and its shape, and no block of the memo is a paragraph of sources. The page
     // still prints such a paragraph for a memo that has one, and a check under "sources:" below holds that.
     var memoLines = C.toLines(b), platAt = b.map(function (x, i) { return x.t === 'table' && x.p && x.p.length === 2 && /^(?:hardware_)?platforms$/.test(x.p[1]) ? i : -1; }).filter(function (i) { return i >= 0; });
-    eq([platAt.length, platAt.length === 1 && b[platAt[0] + 1] ? b[platAt[0] + 1].t + ' ' + memoLines[platAt[0] + 1] : '', b.filter(function (x) { return x.t === 'src'; }).map(function (x) { return x.text; })], [1, 'sub TOE Documentation', []],
+    eq([platAt.length, platAt.length === 1 && b[platAt[0] + 1] ? b[platAt[0] + 1].t + ' ' + memoLines[platAt[0] + 1] : '', b.filter(function (x) { return x.t === 'src'; }).map(function (x) { return x.text; }), memoLines.join('\n').replace(/Log Sources:/g, '').split('Sources:').length - 1], [1, 'sub TOE Documentation', [], 1],
       p.id + ': the heading TOE Documentation follows the table of the platforms at once, and the memo has no paragraph of sources, as the owner asked for the memos of the page');
   });
   var fsw = byId(ORIGINAL.id), lines = fsw ? C.toLines(C.build(fsw.memo)) : [];
@@ -2888,12 +2888,12 @@ function MemoSelfTestRun(T) {
   // the Word file. On the page the paragraph keeps the path of its key, so that a click on it opens its field. Its
   // text is shown like any other text of a memo, with the name of a part in the place of its key. A list under such a
   // key, and a text under a key that ends in sources with no underscore before it, are printed like any other key.
-  var srcMemo = { title: 'Approved Scoping Memo: Test', part: { hardware_platforms: [{ model: 'M', role_in_deployment: 'R' }], hardware_platforms_sources: 'SOURCE-ONE (see closure_and_signatures); SOURCE-TWO.', toe_documentation: { description: 'x' }, resources: 'NOT-SOURCES', list_sources: ['NOT-A-PARAGRAPH'] } };
+  var srcMemo = { title: 'Approved Scoping Memo: Test', part: { hardware_platforms: [{ model: 'M', role_in_deployment: 'R' }], hardware_platforms_sources: 'SOURCE-ONE (see toe_documentation); SOURCE-TWO.', toe_documentation: { description: 'x' }, resources: 'NOT-SOURCES', list_sources: ['NOT-A-PARAGRAPH'], hardware_platforms_sources_note: 'NOT-SOURCES-EITHER' } };
   var srcBlocks = C.build(srcMemo), srcLines = C.toLines(srcBlocks), srcPage = C.toHtml(srcBlocks, null), srcDoc = part(C.docxFiles(srcMemo, null), 'word/document.xml');
-  var srcPara = '<p class="m-src" data-p="[&quot;part&quot;,&quot;hardware_platforms_sources&quot;]">Sources: SOURCE-ONE (Memo Closure &amp; Signatures); SOURCE-TWO.</p>';
-  var srcRun = '<w:rPr><w:i/><w:iCs/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">Sources: SOURCE-ONE (Memo Closure &amp; Signatures); SOURCE-TWO.</w:t>';
+  var srcPara = '<p class="m-src" data-p="[&quot;part&quot;,&quot;hardware_platforms_sources&quot;]">Sources: SOURCE-ONE (see TOE Documentation); SOURCE-TWO.</p>';
+  var srcRun = '<w:rPr><w:i/><w:iCs/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">Sources: SOURCE-ONE (see TOE Documentation); SOURCE-TWO.</w:t>';
   eq([srcBlocks.map(function (x) { return x.t; }).join(' '), srcLines.slice(3, 6), srcLines.slice(8), srcPage.split(srcPara).length - 1, (srcPage.match(/class="m-src"/g) || []).length, srcDoc.split(srcRun).length - 1, srcDoc.split('Sources: ').length - 1],
-    ['title h1 sub table src gap sub text item sub bullet', ['Model | Role in deployment\nM | R', 'Sources: SOURCE-ONE (Memo Closure & Signatures); SOURCE-TWO.', ''], ['Resources: NOT-SOURCES', 'List Sources', 'NOT-A-PARAGRAPH'], 1, 1, 1, 1],
+    ['title h1 sub table src gap sub text item sub bullet item', ['Model | Role in deployment\nM | R', 'Sources: SOURCE-ONE (see TOE Documentation); SOURCE-TWO.', ''], ['Resources: NOT-SOURCES', 'List Sources', 'NOT-A-PARAGRAPH', 'Hardware Platforms Sources Note: NOT-SOURCES-EITHER'], 1, 1, 1, 1],
     'sources: a key that ends in _sources and holds a text is one paragraph under its table, which starts with Sources:, keeps the path of its key on the page, shows the name of a part for its key, and stands in small italic letters in the Word file, and a list under such a key, or a text under a key that only ends in sources, is printed like any other key');
 
   /* YAML */

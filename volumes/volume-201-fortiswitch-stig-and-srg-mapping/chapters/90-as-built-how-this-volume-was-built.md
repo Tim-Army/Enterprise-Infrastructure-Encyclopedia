@@ -2390,6 +2390,19 @@ found that one of the nine faults in a record that are counted above puts the
 old words under a key that ends in `_sources`, so it is the first of the nine
 once more.
 
+A later commit of the same day made two of these checks hold more, and the
+self-test still has 485 checks. The check for each memo now also counts the
+word `Sources:` in the lines of the memo, apart from the label Test Log
+Sources, and holds that it stands there once, as the label of the list in the
+Vulnerability Survey. The check of the paragraph now has a key that only the
+list of references names, and a text under a key with `_sources` in its middle,
+which is printed like any other key. The seven faults ran again in the
+stand-in. Five now fail the self-test: the two in the code that these changes
+are for, and the three in a record. Two still pass, the open item that is not
+marked in a paragraph of sources and the style without italic letters, and they
+are left. The self-test passed in the stand-in and in the browser on the page
+of that commit.
+
 ### The move from Volume CLXXII
 
 The move changed these things:
