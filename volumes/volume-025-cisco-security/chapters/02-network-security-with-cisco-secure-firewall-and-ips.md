@@ -340,7 +340,7 @@ curl -sk -H "X-auth-access-token: $FT" "$FMC/api/fmc_platform/v1/info/serververs
 ```
 
 **Expected result:** the FMC version/system settings — the management plane
-for the whole FTD estate.
+for the whole FTD environment.
 
 **Negative test:** an FMC and FTD on incompatible versions cannot deploy
 policy; check the compatibility matrix.
@@ -453,7 +453,7 @@ curl -sk -H "X-auth-access-token: $FT" "$FMC/api/fmc_config/v1/domain/$DOMAIN/he
 ```
 
 **Expected result:** health alerts and event dashboards — the operational
-view of the FTD estate.
+view of the FTD environment.
 
 **Negative test:** a dashboard with no data source configured shows nothing;
 the correlation/reporting feed must be on.

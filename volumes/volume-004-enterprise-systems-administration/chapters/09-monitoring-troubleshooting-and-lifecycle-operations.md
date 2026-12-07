@@ -434,7 +434,7 @@ dependency or the OS — correlating across logs in the time window reveals the 
 
 ### Lab 9.4 — Design Exercise: a cross-platform operations model (Topic: Synthesis)
 
-**Objective:** Design the operating model for a mixed Linux/Windows estate.
+**Objective:** Design the operating model for a mixed Linux/Windows environment.
 
 > **Scenario.** You run 400 servers (60% Linux, 40% Windows Server) across data center and cloud.
 > Design consistent administration: identity, standardized builds, configuration/patch management,
@@ -448,7 +448,7 @@ how cross-platform automation keeps the small team effective.
 
 **Expected result:** a written operating model where both platforms are managed by the same
 disciplines — unified identity, config/patch-as-code, tested backups, enforced hardening, and unified
-monitoring — so a small team runs a large mixed estate consistently rather than per-host and per-OS.
+monitoring — so a small team runs a large mixed environment consistently rather than per-host and per-OS.
 
 **Negative test:** manage Linux and Windows as two disconnected silos with separate identity, tooling,
 and processes; the team doubles its effort and consistency suffers — a unified operating model with

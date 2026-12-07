@@ -52,8 +52,8 @@ is optional — the free Microsoft Learn content is the primary path.
 - **Credential:** a **Credly** digital badge plus a certificate.
 - **Validity and renewal:** role-based certifications are valid for **one
   year** and renew through a **free, unproctored online assessment** on
-  Microsoft Learn, available in the **six months before expiry** — no re-exam,
-  no fee. Confirm the Fundamentals expiry policy on each credential's page.
+  Microsoft Learn, available in the **six months before expiration** — no re-exam,
+  no fee. Confirm the Fundamentals expiration policy on each credential's page.
 
 ## Certifications by family and tier
 
@@ -164,7 +164,7 @@ number at harvest — confirm on the certification page.
 - **Fees are US pricing and approximate** (~$99 Fundamentals, ~$165 role-based)
   and vary by country and tax — confirm at Pearson VUE registration.
 - **Renewal is free and annual** through Microsoft Learn's online assessment
-  in the six months before expiry — the same low-cost-to-hold model as the
+  in the six months before expiration — the same low-cost-to-hold model as the
   Azure program (Chapter 09).
 - **The AI and agent family changes fastest.** Several credentials are beta or
   assessment-based; re-verify against the Catalog API on a cadence.

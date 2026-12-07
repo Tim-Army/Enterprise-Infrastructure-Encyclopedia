@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Stand up the Track 1 estate: a Check Point Management server and a Security Gateway.
-- Stand up the Track 2 estate: a Linux host modeling four segments with nftables.
+- Stand up the Track 1 environment: a Check Point Management server and a Security Gateway.
+- Stand up the Track 2 environment: a Linux host modeling four segments with nftables.
 - Establish trust (SIC) between management and gateway, and confirm baseline reachability.
 
 ## What you need

@@ -63,7 +63,7 @@ EOF
 
 **Expected result:** The free-first ladder — vendor-neutral CIP + Associate certs (free) building toward paid product Professionals and the OT Security Expert. This structure organizes the volume: [Chapter 02](02-cip-fundamentals.md) covers ICIP/OCFA, [03–04](03-file-security-cdr.md) OFSA, [05](05-endpoint-compliance.md) OECA, [06](06-network-security.md) ONSA, [07](07-secure-data-flow-ot.md) OSSA + OT boundary, [08](08-metadefender-professional-ot-expert.md) the product/Expert tier.
 
-**Negative test:** Assuming the certifications never expire — some Associate badges carry a validity window; the exam program and Credly show expiry, so re-verify rather than assume permanence.
+**Negative test:** Assuming the certifications never expire — some Associate badges carry a validity window; the exam program and Credly show expiration, so re-verify rather than assume permanence.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

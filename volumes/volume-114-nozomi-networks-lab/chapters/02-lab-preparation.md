@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: a Guardian sensor on a SPAN feeding Vantage.
-- Stand up the Track 2 estate: a minimal Modbus PLC, an operator, and a function-aware proxy.
+- Understand the Track 1 environment: a Guardian sensor on a SPAN feeding Vantage.
+- Stand up the Track 2 environment: a minimal Modbus PLC, an operator, and a function-aware proxy.
 - Confirm the operator can read the PLC before any segmentation exists.
 
 ## What you need

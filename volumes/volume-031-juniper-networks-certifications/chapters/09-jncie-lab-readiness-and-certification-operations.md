@@ -40,7 +40,7 @@ actual exam skills.
 Juniper certifications live three years; **any same-or-higher-level
 exam pass in any track re-certifies everything at or below that
 level** — one JNCIP written every three years can sustain an entire
-multi-track portfolio, and a JNCIE defense refreshes the estate. Plan
+multi-track portfolio, and a JNCIE defense refreshes the environment. Plan
 renewals against exam refresh calendars (this year's JN0-352/JN0-650
 /JPR-946 wave shows how quickly codes roll) and always re-verify codes
 at registration on Juniper's certification pages — the tracker tables
@@ -195,7 +195,7 @@ show security ipsec security-associations
 ```
 
 **Expected result:** a healthy cluster, hit-counted policies, working NAT, and IPsec
-SAs — the JNCIE-SEC lab tests building an SRX estate: **chassis cluster** HA, zone-
+SAs — the JNCIE-SEC lab tests building an SRX environment: **chassis cluster** HA, zone-
 based **security policies**, **NAT** (source/destination/static), **IPsec VPNs**,
 IDP/UTM/ATP, and identity-aware policy, then troubleshooting under time.
 

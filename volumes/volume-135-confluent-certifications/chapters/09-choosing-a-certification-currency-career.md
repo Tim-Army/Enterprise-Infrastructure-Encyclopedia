@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Choose between CCDAK, CCAAK, and CCAC, and sequence the free accreditations first.
-- Plan for the two-year expiry and recertification.
+- Plan for the two-year expiration and recertification.
 - Place Confluent among the encyclopedia's other data-platform programs.
 - Keep current with a platform expanding beyond Kafka.
 
@@ -23,7 +23,7 @@ A practical sequence: **Kafka Fundamentals (free) → the paid course on your pa
 
 ## Recertification
 
-Confluent certifications **expire after two years**, with recertification required. Record the expiry date the day you pass — this is the same discipline SailPoint's two-year cycle demands ([Volume CXXXII](../../volume-132-sailpoint-certifications/README.md)), and lapses happen for calendar reasons rather than knowledge ones.
+Confluent certifications **expire after two years**, with recertification required. Record the expiration date the day you pass — this is the same discipline SailPoint's two-year cycle demands ([Volume CXXXII](../../volume-132-sailpoint-certifications/README.md)), and lapses happen for calendar reasons rather than knowledge ones.
 
 ## Exam-day logistics worth planning
 
@@ -79,7 +79,7 @@ Then paid path: Operator  -> Apache Kafka Administration      -> CCAAK
 Exam day:       Honorlock System Check + Chrome extension DAYS AHEAD (slow internet can forfeit)
                 government ID; no reference materials or phone
 Rules:          reschedule/cancel 5+ days ahead; retake = 7-day wait; accommodations 21 days
-Expiry:         2 years from pass date -> RECORD THE RECERT DATE NOW: ____________
+Expiration:     2 years from pass date -> RECORD THE RECERT DATE NOW: ____________
 Prepare with:   official Exam Guides + Confluent training. NOT braindumps — the
                 Certification Program Agreement forbids it and can invalidate the credential.
 EOF
@@ -134,7 +134,7 @@ EOF
 
 - [ ] A target certification chosen from CCDAK, CCAAK, and CCAC by role and platform.
 - [ ] Both free Fundamentals Accreditations sequenced first.
-- [ ] Two-year expiry recorded and recertification planned.
+- [ ] Two-year expiration recorded and recertification planned.
 - [ ] Honorlock logistics, cancellation, and retake rules planned around.
 - [ ] Official Exam Guides adopted and braindumps rejected as an agreement violation.
 - [ ] Confluent placed as data-in-motion among the encyclopedia's data-platform volumes.

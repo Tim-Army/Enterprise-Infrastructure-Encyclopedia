@@ -26,7 +26,7 @@ load-balancing portfolio. It carries no announced retirement date
 (verified 23 July 2026) and renews annually.
 
 Take it if you design or operate connectivity between Azure and
-on-premises, run a multi-region estate, or own the network in an
+on-premises, run a multi-region environment, or own the network in an
 organization where that is a distinct role.
 
 ### Hybrid connectivity: two mechanisms, different guarantees
@@ -96,7 +96,7 @@ or application) and **what scope** it spans (one region or many).
 ## Design Considerations
 
 - **Design from the non-transitivity of peering.** Almost every Azure
-  topology question reduces to it. Decide early whether the estate needs a
+  topology question reduces to it. Decide early whether the environment needs a
   hub with routing appliances or Virtual WAN's managed transitivity.
 - **Choose hybrid links by constraint, not preference.** Let the stated
   latency, compliance, and bandwidth requirements select VPN or

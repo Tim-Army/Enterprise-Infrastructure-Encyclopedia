@@ -50,7 +50,7 @@ assessments, and status. Used in Chapter 01.
 
 **Renewal** — The free, unproctored online assessment on Microsoft Learn that
 extends a role-based certification for another year, available in the six
-months before expiry. Used in Chapters 01 and 09.
+months before expiration. Used in Chapters 01 and 09.
 
 **Role-based certification** — A credential that validates the skills of a job
 role (administrator, developer, analyst, architect) rather than a single

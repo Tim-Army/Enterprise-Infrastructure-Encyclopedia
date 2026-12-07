@@ -12,7 +12,7 @@ You learned and reviewed the allow-list in Chapter 06. Now you enforce it — an
 
 ### Lab 7.1 — Enforce the learned rules
 
-**Objective.** Flip the estate from monitoring to default-deny, permitting only the reviewed allow-list.
+**Objective.** Flip the environment from monitoring to default-deny, permitting only the reviewed allow-list.
 
 **Track 1 — Real Zero Networks.** Move the hosts from **Monitoring** to **Protected**. The platform writes the reviewed least-privilege rules into each host's firewall and sets the default to deny. Because the rules came from observed traffic, correctly-behaving applications keep working.
 

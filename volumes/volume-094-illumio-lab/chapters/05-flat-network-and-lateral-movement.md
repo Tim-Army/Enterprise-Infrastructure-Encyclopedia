@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Establish and record the estate's baseline reachability with a repeatable script.
+- Establish and record the environment's baseline reachability with a repeatable script.
 - Prove that a flat network permits lateral movement an attacker would exploit.
 - Frame the two legitimate east-west flows and the unwanted ones, so later policy has a specification.
 
@@ -63,7 +63,7 @@ chmod +x ~/reach.sh
 
 **Expected result.** Two "yes" rows, everything else "no". This table is the policy you will implement in Chapters 06–08.
 
-**Negative test.** Try to justify flow 3 ("maybe the HMI reports to the database"). It does not — the HMI's only job is polling the PLC. Every "convenient" allow you cannot tie to a real dependency is how estates stay flat. Keep flow 3 a "no".
+**Negative test.** Try to justify flow 3 ("maybe the HMI reports to the database"). It does not — the HMI's only job is polling the PLC. Every "convenient" allow you cannot tie to a real dependency is how environments stay flat. Keep flow 3 a "no".
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

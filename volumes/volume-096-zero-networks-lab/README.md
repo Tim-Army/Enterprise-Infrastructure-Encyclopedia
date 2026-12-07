@@ -20,7 +20,7 @@ Volume XCVI is a **hands-on lab volume**. Where
 compares vendors and
 [its Chapter 05](../volume-087-microsegmentation-options/chapters/05-zero-networks.md)
 summarizes Zero Networks, this volume is the **build**: 31 walkthrough labs that construct the
-estate, break it, and segment it.
+environment, break it, and segment it.
 
 Zero Networks' distinguishing traits shape the product chapters and make the native track unusually
 faithful. Because the platform is **agentless** — it enforces by remotely programming the native
@@ -74,4 +74,4 @@ and the real MFA identity flow — are marked **Design Exercise** with a model a
 ## See also
 
 - [Volume LXXXVII — Microsegmentation Options](../volume-087-microsegmentation-options/README.md) — the vendor-neutral decision guide this lab pairs with.
-- [Volume XCIII — ColorTokens Xshield](../volume-093-colortokens-xshield-lab/README.md), [Volume XCIV — Illumio](../volume-094-illumio-lab/README.md), and [Volume XCV — Akamai Guardicore](../volume-095-akamai-guardicore-lab/README.md) — the same estate contained with other platforms.
+- [Volume XCIII — ColorTokens Xshield](../volume-093-colortokens-xshield-lab/README.md), [Volume XCIV — Illumio](../volume-094-illumio-lab/README.md), and [Volume XCV — Akamai Guardicore](../volume-095-akamai-guardicore-lab/README.md) — the same environment contained with other platforms.

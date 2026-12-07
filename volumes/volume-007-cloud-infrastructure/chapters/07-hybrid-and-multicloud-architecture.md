@@ -41,8 +41,8 @@ cloud." The recurring drivers are:
   jitter guarantees a shared public cloud region cannot contractually
   provide.
 - **Incremental migration** — an organization migrating an existing
-  estate to cloud over time necessarily operates a hybrid environment
-  during the migration window, which for a large estate can span years.
+  environment to cloud over time necessarily operates a hybrid environment
+  during the migration window, which for a large environment can span years.
 - **Elastic burst capacity ("cloud bursting")** — steady-state capacity
   runs on-premises (already paid for as sunk capital cost), and demand
   spikes burst into public cloud capacity provisioned only when needed.
@@ -580,7 +580,7 @@ abstraction layers like Kubernetes and provider-abstracted IaC modules,
 and covered the identity, network, and data consistency work required to
 make a hybrid or multicloud boundary function coherently, including the
 autonomy and reconciliation design edge computing adds on top. [Chapter 08](08-cloud-governance-security-and-finops.md)
-covers governing this multi-provider estate with consistent policy and
+covers governing this multi-provider environment with consistent policy and
 cost management, and [Chapter 09](09-cloud-automation-observability-resilience-and-lifecycle-operations.md) covers the automation and observability
 practices that keep it operationally sound.
 

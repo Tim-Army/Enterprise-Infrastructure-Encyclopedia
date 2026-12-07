@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume XCIX (Tempered Airwall Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the segmented estate showing Airwall's
+Chapter 1 (Lab Overview and Topology): the segmented environment showing Airwall's
 HIP encrypted-overlay model. aw-gw is the three-legged router that is the
 overlay hub and the Airwall Gateway for the agentless PLC. The servers and
 HMI run an overlay agent (WireGuard in Track 2); after cloaking they are dark
@@ -21,7 +21,7 @@ def ch01():
     c = Canvas(960, 680,
         title="Chapter 1 Lab Topology: Tempered Airwall HIP Encrypted Overlay",
         subtitle="aw-gw is the overlay hub and Airwall Gateway; after cloaking the underlay goes dark and protected devices talk only over the encrypted overlay (10.99.0.0/24)",
-        svg_title="Chapter 1 lab topology: a five-VM estate segmented with Tempered Airwall, an encrypted HIP overlay over three underlay segments",
+        svg_title="Chapter 1 lab topology: a five-VM environment segmented with Tempered Airwall, an encrypted HIP overlay over three underlay segments",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts three virtual-network underlay segments "
                  "joined by one three-legged Linux router, aw-gw, which is the overlay hub and the Airwall Gateway "
                  "for the OT cell. The IT/Corporate segment (VMnet8 NAT, 192.168.170.0/24) carries the host, which "

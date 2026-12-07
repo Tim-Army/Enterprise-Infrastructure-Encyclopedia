@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Stand up the Track 1 estate: an ISE evaluation VM and an IOS-XE enforcement device.
-- Stand up the Track 2 estate: a Linux enforcement host and four endpoint namespaces.
+- Stand up the Track 1 environment: an ISE evaluation VM and an IOS-XE enforcement device.
+- Stand up the Track 2 environment: a Linux enforcement host and four endpoint namespaces.
 - Confirm baseline reachability before any tagging exists.
 
 ## What you need

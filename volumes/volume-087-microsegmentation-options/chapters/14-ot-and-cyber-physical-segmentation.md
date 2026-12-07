@@ -58,7 +58,7 @@ item than licenses, because the work is site surveys and process negotiation rat
 
 **Implementation time (estimate, not a vendor commitment).** Passive visibility is quick: **2–6 weeks**
 per site to tap, collect, and produce an inventory. Enforcement is slow and governed by plant change
-control, not technology: **6–18 months** for a multi-site industrial estate, with per-cell cutovers
+control, not technology: **6–18 months** for a multi-site industrial environment, with per-cell cutovers
 scheduled around planned outages. Any plan that promises enforcement across a plant in weeks has not met
 the operations team.
 
@@ -115,7 +115,7 @@ validate the permitted control flow first and continuously, then the denials.
 ## Security and Best Practices
 
 Keep enforcement out of band from safety systems. Preserve a documented manual override. Treat the
-inventory as sensitive: a complete map of an industrial estate is itself a target, and it should not
+inventory as sensitive: a complete map of an industrial environment is itself a target, and it should not
 leave the environment without a decision.
 
 ## Hands-On Lab
@@ -157,7 +157,7 @@ for site, cfg in sites.items():
 
 **Expected result.** One of three sites supports the model; two need a different mechanism.
 
-**Negative test.** Standardize on a DHCP-proxy approach estate-wide after a successful pilot at
+**Negative test.** Standardize on a DHCP-proxy approach environment-wide after a successful pilot at
 plant-a. Two plants cannot adopt it — statically addressed and vendor-managed networks have no DHCP to
 proxy. Confirm per site.
 
@@ -211,7 +211,7 @@ what determines whether an OT program finishes; do not weight it away.
 
 ## Summary and Completion Checklist
 
-OT segmentation splits into visibility platforms that map the estate and enforcement platforms that
+OT segmentation splits into visibility platforms that map the environment and enforcement platforms that
 constrain it; the tier is unmatched for agentless reach and disconnected operation, but is governed by
 plant change control rather than technology, and its compliance posture must be read precisely — Xage
 holds a current FIPS 140-3 certificate, while Claroty's federal offering is in process rather than

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume CVIII (Juniper Connected Security Build-It-Yourself Lab) topology.
 
-Chapter 1: a vSRX firewall segments a four-zone estate. Endpoints web (zone
+Chapter 1: a vSRX firewall segments a four-zone environment. Endpoints web (zone
 APP), db (zone DB, :5432), hmi (zone MGMT), plc (zone OT, :502) sit in four
 security zones. Security policies permit APP->DB:5432 and MGMT->OT:502 and rely
 on the SRX default inter-zone deny; the MGMT->DB (hmi->db) lateral flow is
@@ -20,8 +20,8 @@ def ch01():
     c = Canvas(960, 500,
         title="Chapter 1 Lab Topology: Firewall Microsegmentation with Juniper Connected Security",
         subtitle="A vSRX segments four security zones; policies permit APP->DB:5432 and MGMT->OT:502, the default denies the rest, and a dynamic group can quarantine a host",
-        svg_title="Chapter 1 lab topology: a vSRX firewall enforcing zone policies over a four-zone estate",
-        svg_desc="A vSRX firewall, optionally managed by Security Director, segments a four-zone estate. The web "
+        svg_title="Chapter 1 lab topology: a vSRX firewall enforcing zone policies over a four-zone environment",
+        svg_desc="A vSRX firewall, optionally managed by Security Director, segments a four-zone environment. The web "
                  "endpoint is in zone APP, db is in zone DB listening on 5432, hmi is in zone MGMT, and plc is in "
                  "zone OT listening on 502. Security policies permit APP to DB on 5432 and MGMT to OT on 502, and the "
                  "SRX default inter-zone deny drops everything else, including the MGMT to DB lateral flow from hmi to "

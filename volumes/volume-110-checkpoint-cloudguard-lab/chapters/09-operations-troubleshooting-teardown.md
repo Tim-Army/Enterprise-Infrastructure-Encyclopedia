@@ -97,7 +97,7 @@ sudo nft list ruleset | grep -c cpg
 - **Publish then install — install is what enforces.** The classic Check Point gotcha.
 - **Tag-based objects so policy follows workloads.** Onboarding becomes tagging, not a firewall change.
 - **Identity Awareness for who, tags for what.** Combine workload and user identity.
-- **One policy package, many gateways.** Central authoring, estate-wide enforcement.
+- **One policy package, many gateways.** Central authoring, environment-wide enforcement.
 - **Native + gateway.** Pair with host controls (Volumes XCIII–CVI) for intra-segment and bypassed traffic.
 
 ## Final Completion Checklist

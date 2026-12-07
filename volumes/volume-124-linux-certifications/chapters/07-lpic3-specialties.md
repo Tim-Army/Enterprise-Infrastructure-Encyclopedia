@@ -95,7 +95,7 @@ EOF
 echo "306 stack: Pacemaker (resources/constraints) + Corosync (membership/quorum), fencing/STONITH, DRBD replication, HAProxy/keepalived, GFS2/Ceph awareness"
 ```
 
-**Expected result:** `votes=2 quorum=2 → RUNS`, then `votes=1 → STOPS` — quorum arithmetic, the reason clusters have odd node counts and stop rather than split-brain. Around it: Pacemaker resources and constraints, Corosync membership, fencing (STONITH), DRBD block replication, and load balancing — exam 306's estate.
+**Expected result:** `votes=2 quorum=2 → RUNS`, then `votes=1 → STOPS` — quorum arithmetic, the reason clusters have odd node counts and stop rather than split-brain. Around it: Pacemaker resources and constraints, Corosync membership, fencing (STONITH), DRBD block replication, and load balancing — exam 306's environment.
 
 **Negative test:** A two-node cluster without special quorum handling — one failure kills the majority; why two-node clusters need qdevice/fencing tweaks is a guaranteed exam topic.
 

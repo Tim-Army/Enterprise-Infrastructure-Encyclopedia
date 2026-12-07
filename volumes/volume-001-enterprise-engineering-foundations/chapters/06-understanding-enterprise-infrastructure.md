@@ -33,7 +33,7 @@ from smaller-scale IT:
 1. **Scale and heterogeneity.** Enterprise environments run hundreds to tens
    of thousands of assets across multiple vendors, generations of hardware,
    and consumption models simultaneously. No single technology choice
-   applies uniformly across the whole estate.
+   applies uniformly across the whole environment.
 2. **Shared risk and multi-tenancy.** Infrastructure is consumed by many
    applications and business units at once. A single misconfigured shared
    component — a core switch, an identity provider, a storage array — can
@@ -68,7 +68,7 @@ reference.
 | --- | --- | --- |
 | Engineering foundations | Workstation, repository, automation, and documentation practices that every other domain depends on | Volume I (this volume) |
 | Networking | Protocol architecture, addressing, switching, routing | [Volume II](../../volume-002-network-engineering-foundations/README.md), with vendor depth in [Volume III](../../volume-003-cisco-enterprise-networking/README.md) |
-| Systems administration | Operating system management across the estate | [Volume IV](../../volume-004-enterprise-systems-administration/README.md), with distribution depth in Volumes XIV and XXI |
+| Systems administration | Operating system management across the environment | [Volume IV](../../volume-004-enterprise-systems-administration/README.md), with distribution depth in Volumes XIV and XXI |
 | Virtualization | Hypervisors, compute abstraction, virtual networking and storage | [Volume V](../../volume-005-vmware-virtualization/README.md) |
 | Storage and data protection | Block/file/object storage, backup, replication, recovery | [Volume VI](../../volume-006-enterprise-storage-data-protection/README.md) |
 | Cloud infrastructure | Public cloud architecture patterns and shared responsibility | [Volume VII](../../volume-007-cloud-infrastructure/README.md), with AWS depth in [Volume XVII](../../volume-017-aws-architecture-security/README.md) |

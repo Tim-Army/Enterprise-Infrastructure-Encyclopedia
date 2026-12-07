@@ -347,7 +347,7 @@ jq -r --arg cutoff "$(date -u -v+180d +%Y-%m-%d 2>/dev/null || date -u -d '+180 
 - **Change category misclassification discovered only after an incident.**
   If a change classified as "Standard" causes an outage, that is a signal
   the pre-approval criteria for that runbook were too broad, not simply a
-  one-off failure; feed change-failure data back into the risk-tiering
+  one-time failure; feed change-failure data back into the risk-tiering
   calibration described in Design Considerations.
 - **EOL exposure discovered with no lead time.** An asset that reaches its
   EOS date with no refresh project already underway indicates the EOL

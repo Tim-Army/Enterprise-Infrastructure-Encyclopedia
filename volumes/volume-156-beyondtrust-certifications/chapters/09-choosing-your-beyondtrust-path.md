@@ -19,7 +19,7 @@ BeyondTrust certifies **per product** ([Chapter 1](01-the-beyondtrust-program.md
 | **Endpoint / desktop engineer** | EPM for your OS ([Ch 4](04-endpoint-privilege-management.md)) | Password Safe |
 | **Help desk / IT support** | Remote Support ([Ch 6](06-remote-support.md)) | PRA |
 | **Cloud / platform engineer** | Entitle ([Ch 8](08-entitle.md)) | Password Safe |
-| **Systems (mixed estate)** | AD Bridge ([Ch 7](07-ad-bridge.md)) | EPM Linux/Mac |
+| **Systems (mixed environment)** | AD Bridge ([Ch 7](07-ad-bridge.md)) | EPM Linux/Mac |
 
 **Password Safe is the natural anchor** for most PAM roles — it is the credential-and-session core the discipline centers on. From there, certify on each product you actually run. Because the credential is per-product and validates hands-on administration, **certify on what you operate**, in the order your role touches it. The lab builds a role-based sequence.
 

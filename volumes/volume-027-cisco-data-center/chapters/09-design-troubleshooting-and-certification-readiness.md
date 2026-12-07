@@ -7,7 +7,7 @@
 - Run a structured troubleshooting methodology across network,
   compute, and storage, with evidence at every elimination — DCIT's
   discipline
-- Operate the estate on purpose: upgrades, capacity, configuration
+- Operate the environment on purpose: upgrades, capacity, configuration
   management, and the management-and-operations practices DCIT
   weights at 20%
 - Assemble a personal readiness plan for DCCOR and your chosen
@@ -21,7 +21,7 @@ DCID's four domains — network design 35%, compute 25%, storage 20%,
 automation 20% — share one method. Gather **requirements**
 (applications, growth, availability targets, compliance); surface
 **constraints** (budget, facilities power/cooling — decisive since
-Chapter 07 — existing estate, team skills); then make **traceable
+Chapter 07 — existing environment, team skills); then make **traceable
 decisions**. A design decision without a requirement behind it is
 taste; the exam's scenario questions and real design reviews both
 probe for the trace.
@@ -146,7 +146,7 @@ evidence — which is the point of the method.
 - Rehearsed rollback is a security control: the fastest way out of a
   bad change is the difference between an incident and an outage.
 - Upgrade currency is vulnerability management for infrastructure —
-  the estate that fears its upgrade process accumulates CVEs with
+  the environment that fears its upgrade process accumulates CVEs with
   its technical debt (Chapter 03's ACI note, generalized).
 - Evidence discipline doubles as audit readiness; the same artifacts
   serve postmortems and compliance.
@@ -626,7 +626,7 @@ Until then, the lab is unverified.
 Design traces decisions to requirements; troubleshooting eliminates
 hypotheses with evidence; operations rehearses change until it is
 boring. Those three disciplines are DCID and DCIT by name, but they
-are also simply how the estate this volume built stays up. With the
+are also simply how the environment this volume built stays up. With the
 core and five concentrations verified, mapped, and practiced, the
 track is yours to schedule.
 

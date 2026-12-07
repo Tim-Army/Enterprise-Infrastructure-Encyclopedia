@@ -57,18 +57,18 @@ Python assembles a personal Jamf plan. **Cost:** none.
 python3 - <<'EOF'
 PATHS = {
   "corporate Apple admin": [
-    ("Jamf 100", "Associate–Pro", "no expiry", "self-paced $100, the foundation"),
+    ("Jamf 100", "Associate–Pro", "no expiration", "self-paced $100, the foundation"),
     ("Jamf 200", "Tech–Pro",      "3 years",   "instructor-led + practical tasks"),
     ("Jamf 300", "Admin–Pro",     "3 years",   "graded scenarios — judgment"),
     ("Jamf 400", "Expert–Pro",    "3 years",   "scenario-based — design/troubleshoot"),
   ],
   "education IT": [
-    ("Jamf 140", "Associate–School", "no expiry", "self-paced, education foundation"),
+    ("Jamf 140", "Associate–School", "no expiration", "self-paced, education foundation"),
     ("Jamf 240", "Tech–School",      "3 years",   "shared devices, classroom workflows"),
-    ("Jamf 100", "Associate–Pro",    "no expiry", "optional: general Apple-mgmt depth"),
+    ("Jamf 100", "Associate–Pro",    "no expiration", "optional: general Apple-mgmt depth"),
   ],
   "Apple security / SOC": [
-    ("Jamf 170", "Associate–Protect", "no expiry", "self-paced, endpoint-security foundation"),
+    ("Jamf 170", "Associate–Protect", "no expiration", "self-paced, endpoint-security foundation"),
     ("Jamf 270", "Tech–Protect",      "3 years",   "telemetry, threat prevention"),
     ("Jamf 370", "Admin–Protect",     "3 years",   "compliance, SOC integration"),
   ],
@@ -80,7 +80,7 @@ print(f"   {'step':10}{'certification':20}{'validity':>11}   note")
 renew = []
 for course, cert, val, note in PATHS[role]:
     print(f"   {course:10}{cert:20}{val:>11}   {note}")
-    if val != "no expiry": renew.append(course)
+    if val != "no expiration": renew.append(course)
 print(f"\nrenewal planning: {', '.join(renew)} renew every 3 years")
 print("   -> the Associate rung is permanent; the hands-on rungs track a moving")
 print("      platform (yearly macOS, DDM, new Jamf features) and renew.")

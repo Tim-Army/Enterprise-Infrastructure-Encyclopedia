@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume XCIII (ColorTokens Xshield Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the segmented IT/OT estate showing where
+Chapter 1 (Lab Overview and Topology): the segmented IT/OT environment showing where
 each Xshield enforcement mode lands -- a host agent on the three servers
 and the agentless Gatekeeper for the PLC -- with ct-gw as the single
 routing choke point between the three virtual-network segments, the two
@@ -19,9 +19,9 @@ OUT = "../../diagrams/volume-093-colortokens-xshield-lab"
 
 def ch01():
     c = Canvas(960, 680,
-        title="Chapter 1 Lab Topology: ColorTokens Xshield Across a Segmented IT/OT Estate",
+        title="Chapter 1 Lab Topology: ColorTokens Xshield Across a Segmented IT/OT Environment",
         subtitle="Host agent on the servers, agentless Gatekeeper for the PLC — ct-gw is the one routing choke point between three segments",
-        svg_title="Chapter 1 lab topology: a five-VM IT/OT estate segmented with ColorTokens Xshield, host agents on the servers and an agentless Gatekeeper for the PLC",
+        svg_title="Chapter 1 lab topology: a five-VM IT/OT environment segmented with ColorTokens Xshield, host agents on the servers and an agentless Gatekeeper for the PLC",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts three virtual-network segments joined by "
                  "one three-legged Linux router, ct-gw, which also plays the agentless Xshield Gatekeeper for the "
                  "OT cell. The IT/Corporate segment (VMnet8 NAT, 192.168.170.0/24) carries the host itself, which "

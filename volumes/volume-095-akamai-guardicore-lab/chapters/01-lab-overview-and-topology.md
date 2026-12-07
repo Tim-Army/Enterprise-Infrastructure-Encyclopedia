@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - State what this lab builds and the two tracks it is written on (a real Akamai Guardicore Centra deployment and agent, or the native enforcement equivalent).
-- Read the topology, address plan, and resource budget for the five-VM estate.
+- Read the topology, address plan, and resource budget for the five-VM environment.
 - Assemble the bill of materials before starting.
 - Explain why the OT segment deliberately has no host adapter, and how Guardicore treats a device that can run no agent.
 
@@ -18,7 +18,7 @@ Guardicore (formerly Guardicore Centra; acquired by **Akamai** in 2021) is a hos
 - Its **Reveal** map is drawn from flow telemetry that includes **process and user context**, not just IP and port — so a rule can say "only the `postgres` process, run by the `postgres` user, may serve 5432," which is a stronger statement than an address-and-port ACL.
 - Its policy is a list of ordered **allow / block / alert** rules that you can run in an **alert-only** posture before you enforce, so you validate a rule by watching what it *would* do first.
 
-The estate you build is intentionally heterogeneous — modern Linux servers, a Windows server, and an unpatchable "programmable logic controller" that cannot accept a security agent — because that mix is the reason segmentation platforms exist.
+The environment you build is intentionally heterogeneous — modern Linux servers, a Windows server, and an unpatchable "programmable logic controller" that cannot accept a security agent — because that mix is the reason segmentation platforms exist.
 
 ### An honest scope note — please read this before you start
 
@@ -85,7 +85,7 @@ Three isolated Layer 2 segments, joined by a single multi-homed Linux router tha
 
 ![Lab topology: the Windows 11 host, three VMware virtual networks (VMnet8 NAT "IT/Corporate", VMnet2 host-only "Data Center", VMnet3 host-only "OT Cell"), the five virtual machines, and the legitimate versus lateral-movement flows. gc-gw is the sole path between segments and the managed enforcement point protecting the agentless PLC.](../../../diagrams/volume-095-akamai-guardicore-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM IT/OT estate this lab builds: Guardicore agents on the router and the Data Center servers, the agentless PLC protected by policy on its managed neighbor (gc-gw), the two legitimate east-west flows allowed, and the compromised-HMI-to-database lateral movement denied.*
+*Figure 1-1. The five-VM IT/OT environment this lab builds: Guardicore agents on the router and the Data Center servers, the agentless PLC protected by policy on its managed neighbor (gc-gw), the two legitimate east-west flows allowed, and the compromised-HMI-to-database lateral movement denied.*
 
 A text-only rendering of the same topology follows for reference:
 

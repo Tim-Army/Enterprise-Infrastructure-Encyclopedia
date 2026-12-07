@@ -22,7 +22,7 @@ Administrator (IMA)** validates operating it. Topic areas: **discovery/inventory
 Let NetMRI **discover** the network (SNMP/CLI credentials), back up configs and diff
 **changes**, enforce **compliance policies** (e.g., no telnet, required banners), and
 **automate** remediation with CCS scripts and jobs. It is the operations/compliance layer
-over the device estate.
+over the device environment.
 
 ## Implementation and Automation
 
@@ -65,7 +65,7 @@ curl -sS -k -u admin:admin "https://<netmri>/api/3.5/devices/index?limit=5" \
 **Expected result:** discovered **devices** with inventory data — the discovery topic.
 
 **Negative test:** maintain a device spreadsheet; **discovery** reconciles the live
-estate — use it.
+environment — use it.
 
 **Rollback:** none (read-only).
 

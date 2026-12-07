@@ -4,7 +4,7 @@
 
 - Prove the Gatekeeper sits in the only path to the agentless device.
 - Enforce default-deny for an OT cell, permitting one control flow.
-- Argue why a heterogeneous estate needs both agent and Gatekeeper coverage.
+- Argue why a heterogeneous environment needs both agent and Gatekeeper coverage.
 
 This is where Xshield does something host-agent-only tools cannot:
 protect a device that can host no agent. Your `ct-gw` VM has been the
@@ -286,7 +286,7 @@ snapshot `C1-base-router` or reload the Part C ruleset.
 
 ### Lab 8.3 — Compare Gatekeeper coverage to agent coverage **Design Exercise**
 
-**Objective.** Articulate precisely why the estate needs *both* the host
+**Objective.** Articulate precisely why the environment needs *both* the host
 agent and the Gatekeeper — the IT/OT convergence argument that is
 Xshield’s signature.
 
@@ -355,13 +355,13 @@ one.
 ```
 
 **Expected result.** A clear, defensible statement of why heterogeneous
-estates need multiple enforcement modes under one console — the core
+environments need multiple enforcement modes under one console — the core
 Xshield thesis, argued from your own lab evidence.
 
 **Negative test (conceptual).** Argue for a single enforcement mode
-across the whole estate. Whichever you pick, you strand an asset class:
+across the whole environment. Whichever you pick, you strand an asset class:
 agent-only strands the PLC; Gatekeeper-only cripples the servers. The
-estate’s heterogeneity is exactly why single-mode tools lose here.
+environment’s heterogeneity is exactly why single-mode tools lose here.
 
 **Rollback:** None — read-only; this lab only inspects state and makes no changes, so there is nothing to revert.
 

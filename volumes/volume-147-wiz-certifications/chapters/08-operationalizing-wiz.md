@@ -46,7 +46,7 @@ ROOT_CAUSES = [
   ("outdated openssl", "base-image: base-os:2.3",   "platform-team",    58),
 ]
 total = sum(c[3] for c in ROOT_CAUSES)
-print(f"RAW: {total} individual findings across the estate. A wall of alerts.\n")
+print(f"RAW: {total} individual findings across the environment. A wall of alerts.\n")
 print("GROUPED into Posture Issues (by shared root cause):")
 print(f"   {'issue':22}{'instances':>10}{'owner':>16}   one fix")
 for name, cause, owner, count in sorted(ROOT_CAUSES, key=lambda x: -x[3]):

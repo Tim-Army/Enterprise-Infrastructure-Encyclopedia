@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Run the day-two checks for an observe-then-enforce estate.
+- Run the day-two checks for an observe-then-enforce environment.
 - Work a troubleshooting playbook from symptom to cause.
 - Tear down the Track 2 lab cleanly.
 

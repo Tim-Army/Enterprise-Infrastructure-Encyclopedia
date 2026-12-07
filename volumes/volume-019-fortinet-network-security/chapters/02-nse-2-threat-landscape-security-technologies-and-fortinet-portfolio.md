@@ -87,7 +87,7 @@ which kill-chain stage(s) each category interrupts.
 | Web application firewall (WAF) | Exploitation | Protects internet-facing applications against injection, request forgery, and other application-layer attacks |
 | Cloud security (CASB/CNAPP) | Reconnaissance, actions on objectives | Visibility and policy enforcement over SaaS usage and cloud workload configuration/posture |
 | Network access control (NAC) | Reconnaissance, installation | Identifies and controls what devices are permitted to join the network, including unmanaged and IoT/OT devices |
-| SIEM / SOAR | All stages (detection and response) | Aggregates and correlates logs across the estate, and automates response playbooks |
+| SIEM / SOAR | All stages (detection and response) | Aggregates and correlates logs across the environment, and automates response playbooks |
 
 ### The Fortinet Security Fabric portfolio
 
@@ -121,7 +121,7 @@ Fortinet also maintains a **Fabric-Ready Partner** ecosystem: third-party
 products (identity providers, SIEM platforms, cloud providers, ticketing
 systems) integrate with the Security Fabric through published APIs and
 Fabric Connectors rather than requiring an entirely closed, single-vendor
-estate. This matters for enterprise architecture decisions: an
+environment. This matters for enterprise architecture decisions: an
 organization is not forced into an all-Fortinet stack to benefit from
 Security Fabric telemetry sharing, though the deepest integration exists
 between native fabric components.

@@ -11,7 +11,7 @@
 ## Theory and Architecture
 
 CrowdStrike certifications are valid for **three years** and renewed by **passing the
-current version of the exam** on expiry. The program tracks the platform: the
+current version of the exam** on expiration. The program tracks the platform: the
 **Next-Gen SIEM** pair (CCSA/CCSE) and the **specialist** exams (CCIS, CCCS) reflect
 Falcon's expansion beyond endpoint into SIEM, identity, and cloud. Exam guides are
 revised regularly (the current set dates from January–July 2026).

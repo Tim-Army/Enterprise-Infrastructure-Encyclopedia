@@ -14,7 +14,7 @@
 | **Democratization** | Routing each security issue to the team that owns the resource, in their own workflow (PR/Slack/Jira), rather than funneling everything through a central team — so security scales with the organization. |
 | **Effective permissions** | What an identity can *actually* do once the whole graph of policies, groups, and assumable roles is resolved — as opposed to what is directly assigned. The gap is where escalation hides. |
 | **Posture Issue** | A Wiz grouping of many related findings into one actionable outcome with a single root cause, owner, and fix (e.g. 180 log4j findings → one base-image fix) — turning a backlog into a to-do list. |
-| **Security Graph** | The Wiz substrate: a graph whose nodes are cloud resources and whose edges are their relationships, turning security questions into graph queries and letting attack paths be computed across the whole estate. |
+| **Security Graph** | The Wiz substrate: a graph whose nodes are cloud resources and whose edges are their relationships, turning security questions into graph queries and letting attack paths be computed across the whole environment. |
 | **Shift-left** | Moving security earlier — from production back toward development — so risk is caught in the pull request (a review comment) rather than in the cloud (a ticket) or at runtime (a breach). |
 | **Toxic combination** | A set of individually-common issues that together form serious risk — canonically public exposure + a critical vulnerability + high privilege + access to sensitive data. The combination, not any single factor, is the risk. |
 | **Wiz Cloud** | The CNAPP posture pillar — CSPM, CWPP, CIEM, DSPM, and vulnerability management, agentless. The subject of the Cloud Fundamentals exam. |

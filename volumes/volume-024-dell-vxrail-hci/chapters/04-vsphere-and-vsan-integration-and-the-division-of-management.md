@@ -145,9 +145,9 @@ treated as such.
 
 - **Choose the storage policy deliberately and revisit it.** It is the
   highest-leverage capacity decision available after purchase, and the
-  default is rarely the right long-term answer for the whole estate.
+  default is rarely the right long-term answer for the whole environment.
 - **Do not apply one policy to everything.** Different workloads warrant
-  different resilience. A test estate on erasure coding and a production
+  different resilience. A test environment on erasure coding and a production
   database on mirroring is a sensible outcome, not an inconsistency.
 - **Set DRS to fully automated unless you have a specific reason not
   to.** VxRail lifecycle assumes it, and the reason for any deviation

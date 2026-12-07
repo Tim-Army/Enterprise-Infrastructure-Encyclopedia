@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Map the integration portfolio: MQ, App Connect Enterprise, API Connect, DataPower, Cloud Pak for Integration, Sterling File Gateway.
-- Understand each product's job in an integration estate.
+- Understand each product's job in an integration environment.
 - Complete runnable MQ labs on the free developer container plus design labs for the rest.
 
 ## The integration portfolio
@@ -17,7 +17,7 @@
 | Certified Cloud Pak for Integration v16.1.0 Solution Architect - Professional | Cert-C9009000 | CP4I (unified integration) |
 | Certified Sterling File Gateway v6.2 Administrator - Professional | Cert-C9006500 | Sterling (managed file transfer) |
 
-The estate: **MQ** moves messages reliably, **ACE** transforms and routes between systems, **API Connect** publishes and governs APIs, **DataPower** secures traffic at the edge, **Sterling File Gateway** does managed file transfer, and **Cloud Pak for Integration** packages them on OpenShift. MQ is the runnable anchor via its free developer container.
+The environment: **MQ** moves messages reliably, **ACE** transforms and routes between systems, **API Connect** publishes and governs APIs, **DataPower** secures traffic at the edge, **Sterling File Gateway** does managed file transfer, and **Cloud Pak for Integration** packages them on OpenShift. MQ is the runnable anchor via its free developer container.
 
 ## Hands-On Lab
 

@@ -69,7 +69,7 @@ D-AX-RH-A-00  -> APEX Cloud Platform for Red Hat OpenShift, achievement
 D-ISM-FN-01   -> Information Storage and Management, Foundations
 ```
 
-Lab base for the whole volume: the Volume XXVI R640/Proxmox estate
+Lab base for the whole volume: the Volume XXVI R640/Proxmox environment
 hosts the simulators and virtual editions used throughout — Dell's
 hands-on story is appliance-centric, so labs emphasize the management
 planes (OME, iDRAC) and virtual/community editions where they exist.

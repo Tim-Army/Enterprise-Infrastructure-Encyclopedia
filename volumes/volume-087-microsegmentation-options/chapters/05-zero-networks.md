@@ -40,7 +40,7 @@ hybrid.
 ## Design Considerations
 
 Zero Networks fits organizations that want **fast, low-touch** segmentation without an agent rollout,
-especially **Windows/AD-heavy** estates and mixed environments with **OT/IoT** that cannot take agents.
+especially **Windows/AD-heavy** environments and mixed environments with **OT/IoT** that cannot take agents.
 Give it a proper **learning window** and review the generated allowlist with human-on-the-loop before
 enforcing. Ensure the controller can **reach and program** host firewalls (network path, permissions).
 Use **multi-factor segmentation** to lock down administrative ports as a high-value early win.

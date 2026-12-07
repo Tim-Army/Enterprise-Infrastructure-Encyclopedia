@@ -179,7 +179,7 @@ should sit at all**. Most readers should take one or two, not five.
 | Run vSphere without VCF | **2V0-16.25** VVF Administrator | The narrowest product boundary and the closest match to ordinary vSphere administration |
 | Run vSphere and work a support queue | **2V0-18.25** VVF Support | Same product boundary, diagnostic emphasis |
 | Run or are moving to VCF | **2V0-17.25** VCF Administrator | Adds SDDC Manager, workload domains, and lifecycle across the stack |
-| Support a VCF estate | **2V0-15.25** VCF Support | Failure-domain reasoning across a much wider component set |
+| Support a VCF environment | **2V0-15.25** VCF Support | Failure-domain reasoning across a much wider component set |
 | Work primarily in NSX | **2V0-41.24** VCP-NV | Independent of the VVF/VCF split — a different product, not a different tier |
 
 Two structural points that are easy to miss. **The administrator and

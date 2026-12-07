@@ -95,7 +95,7 @@ This protects the PLC at the network layer regardless of the mesh, because the C
 
 **Expected result.** A clear understanding of the mesh boundary and why meshes are paired with network policy.
 
-**Negative test.** Argue the mesh alone is sufficient. It is not, for anything that cannot join the mesh — which in real estates includes OT, appliances, and legacy systems.
+**Negative test.** Argue the mesh alone is sufficient. It is not, for anything that cannot join the mesh — which in real environments includes OT, appliances, and legacy systems.
 
 **Rollback.** No NetworkPolicy applied here (the CNI beneath kind may not enforce it); the exercise is the deliverable.
 

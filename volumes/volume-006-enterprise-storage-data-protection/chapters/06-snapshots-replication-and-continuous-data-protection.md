@@ -137,7 +137,7 @@ corrupted or encrypted data, while a CDP journal can roll back to seconds
 before the corrupting event began. The cost is journal storage overhead and
 the compute/network cost of continuously shipping every write, which is
 why CDP is typically applied selectively to the highest-value tier-1
-workloads rather than uniformly across an entire estate.
+workloads rather than uniformly across an entire environment.
 
 ### Snapshot capacity planning
 
@@ -184,7 +184,7 @@ that failure mode as a negative test.
   partition event is a design failure, not an edge case.
 - **CDP is a targeted, not universal, control.** Apply it to the workloads
   whose RPO requirement or ransomware exposure genuinely justifies its
-  overhead; a blanket CDP policy across an entire estate is usually both
+  overhead; a blanket CDP policy across an entire environment is usually both
   more expensive and operationally noisier than the RPO improvement
   justifies for lower tiers.
 - **Snapshot retention is not backup retention.** Snapshots typically live

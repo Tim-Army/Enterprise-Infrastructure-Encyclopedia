@@ -10,7 +10,7 @@
 
 `gc-ot01` is a PLC — no OS to host an agent, like most industrial controllers. Guardicore's answer has two parts, and it is worth stating both honestly:
 
-1. **Enforce on the managed estate.** Every managed host that could reach the PLC is enforced with no rule permitting it, so the agents block that traffic. The one allowed path (HMI→PLC:502) is an explicit allow.
+1. **Enforce on the managed environment.** Every managed host that could reach the PLC is enforced with no rule permitting it, so the agents block that traffic. The one allowed path (HMI→PLC:502) is an explicit allow.
 2. **Enforce the path and watch it.** For traffic from *unmanaged* sources, host agents cannot help; enforcement must live on the path. In production that is a network integration; in this lab it is native rules on `gc-gw`, the single link every OT packet crosses. Guardicore's **detection and deception** then turns the OT segment's "one allowed flow" into a tripwire: anything else is, by definition, suspicious.
 
 ## Hands-On Lab
@@ -70,7 +70,7 @@ sudo nft add rule inet guardicore forward ip daddr 10.10.30.0/24 \
 sudo journalctl -kf | grep "GC-FWD-BLOCK ot:"
 ```
 
-From `gc-app01`, attempt the PLC: `nc -vz 10.10.30.50 502`. A `GC-FWD-BLOCK ot:` line appears — a precise, low-noise detection that something on the estate tried to reach the controller.
+From `gc-app01`, attempt the PLC: `nc -vz 10.10.30.50 502`. A `GC-FWD-BLOCK ot:` line appears — a precise, low-noise detection that something on the environment tried to reach the controller.
 
 **Expected result.** Every unauthorized approach to the PLC is both blocked and logged as a distinct event.
 
@@ -107,7 +107,7 @@ Both legitimate flows work; every lateral-movement path from Chapter 05 is denie
 
 **Negative test.** Revert `gc-db01` to alert-only and re-run the HMI→db probe; it reaches again. Detection alone protects nothing; enforcement does. Re-enforce.
 
-**Rollback.** Leave the enforced estate for Chapter 09.
+**Rollback.** Leave the enforced environment for Chapter 09.
 
 ## Summary and Completion Checklist
 

@@ -48,7 +48,7 @@ for partners.
 
 ## Recertification
 
-All Everpure certifications are **valid for three years** and must be renewed before expiry. Renewal
+All Everpure certifications are **valid for three years** and must be renewed before expiration. Renewal
 options:
 
 1. **Retake the updated exam** — always available.

@@ -59,7 +59,7 @@ any cluster where microsegmentation is used** — partial licensing of a cluster
 
 **Implementation time (estimate, not a vendor commitment).** DPU options are gated by procurement and
 change windows rather than software: **3–6 months** including hardware lead time, or a data-center
-refresh cycle if aligned to one. Nutanix Flow on an existing AHV estate is far quicker — **2–6 weeks**
+refresh cycle if aligned to one. Nutanix Flow on an existing AHV environment is far quicker — **2–6 weeks**
 to categorize workloads, run policies in monitor mode, and enforce.
 
 **FIPS 140-3.** Verify per platform and firmware in the
@@ -204,7 +204,7 @@ workloads neither model can. Coverage breadth is where platform-native options l
 
 DPU-accelerated enforcement moves policy into programmable silicon outside the host's trust domain,
 buying wire-rate east-west inspection and survivability against host compromise at the price of specific
-hardware; Nutanix Flow delivers hypervisor-native segmentation for AHV estates quickly, provided the
+hardware; Nutanix Flow delivers hypervisor-native segmentation for AHV environments quickly, provided the
 design accounts for per-node licensing and the Prism Central policy boundary.
 
 - [ ] I can explain why a DPU is a distinct trust boundary, not a faster agent.

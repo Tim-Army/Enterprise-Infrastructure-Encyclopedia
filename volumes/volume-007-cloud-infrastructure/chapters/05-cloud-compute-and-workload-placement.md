@@ -27,7 +27,7 @@
 ### The compute placement spectrum
 
 Cloud compute is not a single decision but a spectrum, and a mature cloud
-estate places different workloads at different points on it deliberately:
+environment places different workloads at different points on it deliberately:
 
 | Model | Unit of deployment | Provider manages | Customer manages | Typical fit |
 | --- | --- | --- | --- | --- |

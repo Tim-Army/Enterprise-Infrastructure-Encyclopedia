@@ -5,7 +5,7 @@
 > discovers every OT asset and baselines every conversation without touching the network, you group assets
 > into **virtual zones** and **derive a least-privilege policy from the sanctioned baseline**, and — because
 > Claroty is passive — the policy is **enforced through integration** with a firewall, NAC, or switch. The
-> lab builds a flat four-zone estate, passively discovers it, reproduces a lateral movement (and shows the
+> lab builds a flat four-zone environment, passively discovers it, reproduces a lateral movement (and shows the
 > trap that it pollutes a naively-learned baseline), **curates** the baseline, derives a zone-to-zone
 > policy, pushes it to an enforcer that denies everything unbaselined, and sees the lateral attempt raised
 > as a **deviation**. Because xDome is commercial SaaS, this volume is **two-track**: Track 1 describes the

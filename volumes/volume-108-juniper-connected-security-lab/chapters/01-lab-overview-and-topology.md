@@ -1,6 +1,6 @@
 # Chapter 01: Lab Overview and Topology
 
-![Lab topology: a vSRX firewall segmenting a four-zone estate — web (zone APP), db (zone DB, :5432), hmi (zone MGMT), plc (zone OT, :502). Security policies permit APP-to-DB:5432 and MGMT-to-OT:502; the SRX default inter-zone deny drops the MGMT-to-DB lateral flow. A dynamic address group can quarantine a host by membership.](../../../diagrams/volume-108-juniper-connected-security-lab/chapter-01-lab-topology.svg)
+![Lab topology: a vSRX firewall segmenting a four-zone environment — web (zone APP), db (zone DB, :5432), hmi (zone MGMT), plc (zone OT, :502). Security policies permit APP-to-DB:5432 and MGMT-to-OT:502; the SRX default inter-zone deny drops the MGMT-to-DB lateral flow. A dynamic address group can quarantine a host by membership.](../../../diagrams/volume-108-juniper-connected-security-lab/chapter-01-lab-topology.svg)
 
 *Figure 1-1. Juniper Connected Security segments with a stateful firewall: zones and policies permit only the two legitimate flows, the default inter-zone deny stops the operator's lateral path to the database, and a dynamic address group adds reactive containment.*
 

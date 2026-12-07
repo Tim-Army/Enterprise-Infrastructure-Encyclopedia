@@ -121,7 +121,7 @@ print("Recertify by: retaking Terraform Associate, OR passing Terraform Professi
 PY
 ```
 
-**Expected result:** an expiry two years out and the recertification options
+**Expected result:** an expiration two years out and the recertification options
 (same exam or a higher level) — HashiCorp's exam-based renewal.
 
 **Negative test:** expect continuing-education credits to renew it; HashiCorp has

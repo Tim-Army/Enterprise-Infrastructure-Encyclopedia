@@ -43,13 +43,13 @@ same grammar for object.
 
 XtremIO (OE/MN), VPLEX (OE/DY), metro node OE, Storage Resource
 Manager, and Disk Library for mainframe carry `-A-` codes: focused
-credentials for platforms that still run production estates. Know
-what each is; deep study only where your estate demands it.
+credentials for platforms that still run production environments. Know
+what each is; deep study only where your environment demands it.
 
 ## Design Considerations
 
 - SRDF/Metro versus VPLEX/metro node: array-native active-active
-  against fabric-level federation — choose by platform estate and
+  against fabric-level federation — choose by platform environment and
   failure-domain doctrine, and draw the witness/quorum before either
 - OneFS protection level is per-pool policy, not RAID: +2d:1n-class
   choices trade capacity against rebuild math at node scale
@@ -306,7 +306,7 @@ site continues.
 
 ### Lab 4.10 — Storage Resource Manager reporting (Storage Resource Manager)
 
-**Objective:** Read capacity/performance reporting across the estate.
+**Objective:** Read capacity/performance reporting across the environment.
 
 ```bash
 curl -sk -u admin:$PW "https://$SRM/rest/v1/report-templates" 2>/dev/null | jq -r '.[]?.name' | head

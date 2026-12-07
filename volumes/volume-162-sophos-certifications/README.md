@@ -59,7 +59,7 @@ Per-product (Firewall, Central Endpoint/Intercept X & Server, MDR, and more); in
 ## What you will be able to do
 
 - Read the role-plus-product program and match a tier to your role.
-- Manage the Sophos estate from Sophos Central, the unified cloud console.
+- Manage the Sophos environment from Sophos Central, the unified cloud console.
 - Apply Intercept X endpoint protection — Deep Learning detection, Exploit Prevention, and EDR.
 - Defend against ransomware with CryptoGuard (behavior detection and rollback), WipeGuard, and Adaptive Attack Protection.
 - Operate Sophos Firewall — TLS inspection, IPS, web/app control, and the Xstream architecture.

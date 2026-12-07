@@ -13,7 +13,7 @@ RCSA validates operating **Rubrik Security Cloud (RSC)**: onboarding workloads, 
 | Concept | What it is |
 |:---|:---|
 | **SLA Domain** | A reusable policy: how often to snapshot, how long to retain, where to archive/replicate, whether to make it immutable |
-| **Protection by assignment** | You *assign* a workload to an SLA Domain; RSC handles scheduling, retention, and expiry automatically |
+| **Protection by assignment** | You *assign* a workload to an SLA Domain; RSC handles scheduling, retention, and expiration automatically |
 | **Compliance state** | RSC continuously reports whether each object is meeting its SLA (protected/at-risk) |
 | **Workload coverage** | VMs, physical hosts, NAS, databases, cloud (AWS/Azure), SaaS (M365) |
 
@@ -42,7 +42,7 @@ EOF
 
 **Expected result:** Three tiers (Gold/Silver/Bronze) as reusable policies — the RCSA model. You don't build a backup job per server; you define SLA Domains once and **assign** workloads to them. This is the operational efficiency (and consistency) that policy-driven protection delivers, and the concept RCSA leads with.
 
-**Negative test:** Building a bespoke schedule per workload — that is the old backup-job world RSC replaces; it doesn't scale and drifts out of consistency. SLA Domains are the answer.
+**Negative test:** Building a custom schedule per workload — that is the old backup-job world RSC replaces; it doesn't scale and drifts out of consistency. SLA Domains are the answer.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

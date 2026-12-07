@@ -10,9 +10,9 @@
 
 ### Exercise 8.1 — Central management and the Security Fabric (design exercise)
 
-**Objective.** Understand how the hand-authored policy scales to an estate.
+**Objective.** Understand how the hand-authored policy scales to an environment.
 
-**Design walkthrough.** Editing one FortiGate does not scale. **FortiManager** centralizes policy across many FortiGates with policy packages and templates; the **Security Fabric** links FortiGates (and FortiSwitch/FortiAP) so segmentation and telemetry span the estate, and an upstream FortiGate can see and act on downstream segments. In a production ISFW deployment:
+**Design walkthrough.** Editing one FortiGate does not scale. **FortiManager** centralizes policy across many FortiGates with policy packages and templates; the **Security Fabric** links FortiGates (and FortiSwitch/FortiAP) so segmentation and telemetry span the environment, and an upstream FortiGate can see and act on downstream segments. In a production ISFW deployment:
 
 ```text
 FortiManager  --(policy package)-->  every ISFW FortiGate
@@ -20,7 +20,7 @@ Security Fabric  --(shared objects, topology, telemetry)-->  fabric members
 FortiAnalyzer  <--(logs)--  fabric members  (central visibility)
 ```
 
-**Expected result (on paper).** A design note: author zone/VDOM policy once in FortiManager, template it across sites, and use the Security Fabric for estate-wide visibility and coordinated enforcement — the same mechanics you built by hand, automated.
+**Expected result (on paper).** A design note: author zone/VDOM policy once in FortiManager, template it across sites, and use the Security Fabric for environment-wide visibility and coordinated enforcement — the same mechanics you built by hand, automated.
 
 **Negative test (reasoning).** Assume the Security Fabric segments by itself. It does not — the fabric shares objects and visibility; the *policies* (Chapter 05) and *VDOMs* (Chapter 07) are what enforce. The fabric scales and coordinates them.
 

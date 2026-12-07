@@ -45,7 +45,7 @@ for s in snapshots:
 EOF
 ```
 
-**Expected result:** The `Mon 12:00` snapshot is flagged — a 70× surge in modified files with near-random entropy (7.9), the signature of mass encryption. The backup stream detected the attack **from the data itself**, without any endpoint agent. Data Threat Analytics automates this across the whole estate; RCSA/cyber-recovery material tests recognizing this pattern.
+**Expected result:** The `Mon 12:00` snapshot is flagged — a 70× surge in modified files with near-random entropy (7.9), the signature of mass encryption. The backup stream detected the attack **from the data itself**, without any endpoint agent. Data Threat Analytics automates this across the whole environment; RCSA/cyber-recovery material tests recognizing this pattern.
 
 **Negative test:** Watching only production endpoints for ransomware — a stealthy strain may evade EDR, but it cannot hide the mass-encryption footprint in the backup deltas; the backup is an independent sensor.
 

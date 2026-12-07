@@ -8,7 +8,7 @@
 - Read an exam code — the `AZ`, `AI`, `DP`, `SC`, and new `AB` families —
   and know what each signals about subject area
 - Explain Microsoft's annual renewal model and how it differs from the
-  fixed multi-year expiry used by most vendors
+  fixed multi-year expiration used by most vendors
 - Identify which certifications are current, which are retiring on a
   published date, and which are already retired
 - Locate the authoritative source for any Azure exam's code and status,
@@ -92,7 +92,7 @@ Microsoft's renewal model is genuinely different from most of this
 encyclopedia's other vendors and is worth planning around. A role-based
 Azure certification is valid for **one year**, and it is renewed by
 passing a **free, online, unproctored renewal assessment** on Microsoft
-Learn, available in the six months before expiry. There is no fee and no
+Learn, available in the six months before expiration. There is no fee and no
 test center.
 
 Two consequences follow. First, the real cost of holding an Azure

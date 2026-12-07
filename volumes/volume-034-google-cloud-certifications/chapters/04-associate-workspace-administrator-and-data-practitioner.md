@@ -34,7 +34,7 @@ questions**, valid **three years**, with no prerequisites (verified
 
 This certification covers **Google Workspace** — Gmail, Drive, Calendar,
 Meet, and the admin console that governs them — rather than Google Cloud
-Platform. The subject is the collaboration estate: user and group
+Platform. The subject is the collaboration environment: user and group
 provisioning, organizational units, service configuration, mail routing
 and compliance, endpoint and data-security controls, and the admin
 console's audit and reporting surface.
@@ -422,7 +422,7 @@ Admin console → Reporting → Reports and Audit logs (Login, Drive, Admin);
 
 **Expected result:** audit log entries for the actions taken in the labs
 above, and an email-log-search result for a test message. The audit logs
-are where "who did this?" is answered for the collaboration estate.
+are where "who did this?" is answered for the collaboration environment.
 
 **Rollback:** None — read-only; this lab only inspects state and makes no changes, so there is nothing to revert.
 

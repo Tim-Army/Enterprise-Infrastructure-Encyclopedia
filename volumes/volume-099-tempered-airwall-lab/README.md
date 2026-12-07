@@ -21,7 +21,7 @@ Volume XCIX is a **hands-on lab volume**. Where
 compares vendors and
 [its Chapter 13](../volume-087-microsegmentation-options/chapters/13-identity-based-and-overlay-independents.md)
 summarizes Tempered Airwall, this volume is the **build**: 29 walkthrough labs that construct the
-estate, break it, and segment it.
+environment, break it, and segment it.
 
 Airwall does not filter the network you have; it builds a **new encrypted overlay** and moves your
 protected devices onto it, then goes **dark** on the underlay. The distinctive lesson is that
@@ -75,4 +75,4 @@ lifecycle, revocation, and scale — are marked **Design Exercise** with a model
 ## See also
 
 - [Volume LXXXVII — Microsegmentation Options](../volume-087-microsegmentation-options/README.md) — the vendor-neutral decision guide this lab pairs with.
-- [Volume XCIII — ColorTokens](../volume-093-colortokens-xshield-lab/README.md) through [Volume XCVIII — Elisity](../volume-098-elisity-lab/README.md) — the same estate contained with host-agent, agentless, and identity-network platforms.
+- [Volume XCIII — ColorTokens](../volume-093-colortokens-xshield-lab/README.md) through [Volume XCVIII — Elisity](../volume-098-elisity-lab/README.md) — the same environment contained with host-agent, agentless, and identity-network platforms.

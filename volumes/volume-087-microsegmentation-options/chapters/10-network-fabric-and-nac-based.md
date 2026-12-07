@@ -11,7 +11,7 @@
 ## Theory and Architecture
 
 Fabric-based microsegmentation moves enforcement off the workload and into the network the workload is
-already attached to. Nothing is installed on the host, which is the entire appeal for estates full of
+already attached to. Nothing is installed on the host, which is the entire appeal for environments full of
 appliances, medical devices, and machines nobody will let you touch.
 
 **Cisco TrustSec** is the reference implementation of the *group-tag* model. Identity Services Engine
@@ -34,7 +34,7 @@ silicon.
 **Apstra** intent-based fabric policy. **Fortinet** does internal segmentation with **VDOMs** and the
 internal segmentation firewall (ISFW) pattern, tying identity in through FortiNAC. **Check Point
 CloudGuard** provides east-west inspection for virtualized and cloud fabrics under the same policy
-console as the perimeter estate.
+console as the perimeter environment.
 
 ## Pros, Cons, Compatibility, and Requirements
 
@@ -43,7 +43,7 @@ console as the perimeter estate.
   the organization already owns and staffs.
 - **Cons:** coverage stops at the network — traffic that never crosses an enforcement point (same-host
   VM-to-VM, same-port devices) is invisible; policy granularity is coarser than a host agent's
-  per-process view; **hardware support is a hard gate**; multi-vendor estates fragment the model.
+  per-process view; **hardware support is a hard gate**; multi-vendor environments fragment the model.
 - **Compatibility:** Cisco inline tagging requires Catalyst 9200/9300/9400/9500 or Nexus 9000 — Catalyst
   3850, 4500, and most third-party switches **do not** support it, forcing SXP and its scale limits.
   Arista MSS requires EOS switches plus CloudVision. Aruba dynamic segmentation requires AOS-CX plus
@@ -57,16 +57,16 @@ concurrent active sessions — a 10,000-endpoint campus needs 10,000 Advantage l
 licensing is not publicly published (CloudVision subscription plus EOS features; quote required).
 Aruba, Juniper, Fortinet, and Check Point all quote per appliance or per subscription; none publish list
 pricing for the segmentation capability alone. Budget the *switch refresh* separately — for many
-estates it dominates the software cost.
+environments it dominates the software cost.
 
 **Scale limits worth knowing.** A standalone ISE 3595 supports a maximum of **20,000 SXP bindings**. In
-an estate where inline tagging is unavailable, that ceiling — not the license count — is what caps the
+an environment where inline tagging is unavailable, that ceiling — not the license count — is what caps the
 design.
 
 **Implementation time (estimate, not a vendor commitment).** Fabric segmentation is gated by device
 onboarding, not by software installation. A realistic campus rollout runs **3–9 months**: inventory and
 identity first, then monitor-only tagging, then enforcement ring by ring. Data-center fabric policy on
-an already-instrumented estate is faster, **6–12 weeks**.
+an already-instrumented environment is faster, **6–12 weeks**.
 
 **FIPS 140-3.** All of these vendors maintain CMVP validations, but validation is granted per platform
 and firmware version, not per feature. Never accept a datasheet claim — search the vendor and the exact
@@ -83,7 +83,7 @@ covers the management plane you intend to use.
 **Air-gap.** This tier is the strongest of any in this volume for disconnected sites. ISE, CloudVision,
 ClearPass, Apstra, and FortiManager all support fully on-premises deployment with offline licensing and
 manual signature/update import. Where a vendor's SaaS-only control plane is the sole option, the answer
-becomes no — which is exactly why CloudVision-on-premises matters for classified estates.
+becomes no — which is exactly why CloudVision-on-premises matters for classified environments.
 
 ## Design Considerations
 
@@ -153,7 +153,7 @@ print(f"inline-capable: {capable}/{total} switches ({capable/total:.0%})")
 print("SXP required for the remainder" if capable < total else "inline tagging end to end")
 ```
 
-**Expected result.** 52 of 76 (68%) — inline tagging is unavailable estate-wide, so SXP is mandatory.
+**Expected result.** 52 of 76 (68%) — inline tagging is unavailable environment-wide, so SXP is mandatory.
 
 **Negative test.** Assume the 3850s and third-party switches carry tags anyway. Policy silently fails
 open on 24 switches, because an untagged frame matches no SGACL. Verify per model, never per vendor.
@@ -210,6 +210,6 @@ devices that can never take an agent — but its granularity is coarser than a h
 viability is decided by the access-layer hardware rather than by the vendor shortlist.
 
 - [ ] I can explain SGT assignment, propagation, and SGACL enforcement.
-- [ ] I can test an estate against the inline-tagging hardware gate.
+- [ ] I can test an environment against the inline-tagging hardware gate.
 - [ ] I can state the cost model, air-gap posture, and where to verify FIPS and FedRAMP.
 - [ ] I completed Labs 10.1–10.4 including each negative test.

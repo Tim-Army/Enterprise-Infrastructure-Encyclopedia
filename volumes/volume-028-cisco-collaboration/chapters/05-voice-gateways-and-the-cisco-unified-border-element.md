@@ -19,7 +19,7 @@
 ### Why a border element exists
 
 Connecting CUCM directly to an ITSP would expose call control to the
-internet, weld the estate to one provider's SIP dialect, and leave
+internet, weld the environment to one provider's SIP dialect, and leave
 media paths unmanaged. **CUBE** is IOS XE's back-to-back user agent
 (B2BUA): every call becomes two legs — provider-side and CUCM-side —
 so the border can normalize headers, police what enters, anchor or
@@ -64,7 +64,7 @@ Chapter 04's "localize at egress" at the boundary the ITSP sees.
 
 PRI (`isdn switch-type`, `pri-group`, Q.931 debugging) and analog
 (FXS for faxes/elevators/paging, FXO for POTS failover) persist at
-the edges of modern estates, and DCIT-style troubleshooting still
+the edges of modern environments, and DCIT-style troubleshooting still
 reaches for `debug isdn q931` when the carrier and the gateway
 disagree about a disconnect cause. Literacy, not mastery, is the
 target: read a Q.931 cause code, wire an FXS port, and know fax
@@ -163,7 +163,7 @@ so the fix is named and reviewable.
   (`ip address trusted list`), call thresholds, and toll-fraud
   protections are on before the first provider packet.
 - TLS to the ITSP where offered; always between CUBE and CUCM in
-  secure estates; SRTP pass-through or interworking configured
+  secure environments; SRTP pass-through or interworking configured
   deliberately.
 - No SIP ALG anywhere in the path — the fixups fight the B2BUA;
   disable it on intervening firewalls and document that as design.

@@ -114,7 +114,7 @@ disruptive classes of network remediation.
   network — a transit gateway outage or misconfiguration can affect every
   spoke simultaneously.
 
-Choose peering-based hub-and-spoke for a smaller estate where spoke-to-spoke
+Choose peering-based hub-and-spoke for a smaller environment where spoke-to-spoke
 traffic is rare or intentionally restricted; choose a transit gateway once
 the number of spokes or the need for native spoke-to-spoke routing makes a
 peering mesh (even hub-mediated) operationally heavy.
@@ -191,7 +191,7 @@ free); the cost of undersizing is a disruptive future renumbering or a
 forced, awkward secondary CIDR block attachment with its own routing
 caveats.
 
-### Choosing the topology as the estate grows
+### Choosing the topology as the environment grows
 
 Start with peering-based hub-and-spoke for a small number of spokes; treat
 the migration point to a transit gateway as a planned, deliberate project

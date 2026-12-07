@@ -37,11 +37,11 @@ A condition with a 2% action rate is not an alert; it is a subscription to being
 
 ## Muting and maintenance
 
-Muting rules suppress notifications for a scope and duration. The discipline is identical to the silence discipline in [Volume CXXXIX](../../volume-139-grafana-observability/chapters/08-recording-rules-alerting-and-slos.md): **every mute has an expiry and a reason**, or six months later a critical condition is discovered to have been quietly muted since a forgotten maintenance window.
+Muting rules suppress notifications for a scope and duration. The discipline is identical to the silence discipline in [Volume CXXXIX](../../volume-139-grafana-observability/chapters/08-recording-rules-alerting-and-slos.md): **every mute has an expiration and a reason**, or six months later a critical condition is discovered to have been quietly muted since a forgotten maintenance window.
 
 ## Post-incident analysis
 
-REP's last Section 1 item — "incident post-mortem and root cause analysis" — closes the loop. The part teams skip is the **alert retrospective** inside the postmortem: for this incident, which conditions fired, which fired late, which should have fired and did not, and which fired and were ignored because they always fire? Each answer is a configuration change. An alerting estate that never absorbs post-incident findings converges on noise; one that does converges on signal.
+REP's last Section 1 item — "incident post-mortem and root cause analysis" — closes the loop. The part teams skip is the **alert retrospective** inside the postmortem: for this incident, which conditions fired, which fired late, which should have fired and did not, and which fired and were ignored because they always fire? Each answer is a configuration change. An alerting environment that never absorbs post-incident findings converges on noise; one that does converges on signal.
 
 ## Hands-On Lab
 
@@ -162,7 +162,7 @@ print("  3. synthetic journey failures -> tier-1 workflow, no longer muted (the 
 print("  4. host CPU condition -> Lab 7.2's audit queue (the noise)")
 print("\nEarliest available signal was the synthetic at t+3m; first signal a human")
 print("SAW was t+9m. Six minutes of revenue impact were spent on a routing choice.")
-print("An alert estate that absorbs one such retrospective per incident converges")
+print("An alert environment that absorbs one such retrospective per incident converges")
 print("on signal; one that never does converges on noise. The postmortem section")
 print("REP examines is this table, not the apology paragraph.")
 EOF
@@ -179,5 +179,5 @@ EOF
 - [ ] Conditions, policies, incidents, issues, and workflows built as separate, reviewable decisions.
 - [ ] Static versus baseline thresholds chosen per signal, with baseline limits understood.
 - [ ] Alert quality audited by action rate and night cost, quarterly.
-- [ ] Every mute given an expiry and a reason.
+- [ ] Every mute given an expiration and a reason.
 - [ ] Postmortems producing alert-configuration changes, not only service fixes.

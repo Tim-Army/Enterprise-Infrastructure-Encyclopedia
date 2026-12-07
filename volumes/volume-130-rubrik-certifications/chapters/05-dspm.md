@@ -12,7 +12,7 @@
 
 | DSPM step | What it produces |
 |:---|:---|
-| **Discovery** | Where sensitive data lives across the estate (often in surprising places) |
+| **Discovery** | Where sensitive data lives across the environment (often in surprising places) |
 | **Classification** | What kind of sensitive data (PII/PHI/PCI/secrets) and how much |
 | **Access analytics** | Who/what can reach it (over-permissioned access is the top risk) |
 | **Risk scoring** | Prioritize by sensitivity × exposure × access breadth |
@@ -48,7 +48,7 @@ EOF
 
 **Expected result:** Each source classified — the finance CSV holds PII+PCI, HR notes hold PHI, a devops `.env` leaks a secret, marketing is clean. DSPM's discovery+classification finds sensitive data **wherever it actually is** (including a secret in a config file nobody thought to protect). You cannot prioritize protection without this map.
 
-**Negative test:** Assuming sensitive data lives only in the "database" — the leaked AWS key in a config file and PHI in loose HR notes show it spreads everywhere; DSPM's estate-wide discovery is what catches the copies.
+**Negative test:** Assuming sensitive data lives only in the "database" — the leaked AWS key in a config file and PHI in loose HR notes show it spreads everywhere; DSPM's environment-wide discovery is what catches the copies.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

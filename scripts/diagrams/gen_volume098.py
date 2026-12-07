@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume XCVIII (Elisity Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the four-segment estate showing
+Chapter 1 (Lab Overview and Topology): the four-segment environment showing
 Elisity's identity-based, network-enforced, agentless model. el-gw is the
 four-legged router that stands in for the Elisity-managed access switch and
 is the single network enforcement point every cross-segment flow crosses.
@@ -23,7 +23,7 @@ def ch01():
     c = Canvas(960, 720,
         title="Chapter 1 Lab Topology: Elisity Identity-Based Segmentation Across Four Segments",
         subtitle="el-gw is the network enforcement point (Elisity access-switch stand-in) every cross-segment flow crosses; the database is isolated behind it; policy is written by identity, enforced with no endpoint agents",
-        svg_title="Chapter 1 lab topology: a five-VM estate segmented with Elisity, identity-based policy enforced on the network with the database isolated behind the enforcement point",
+        svg_title="Chapter 1 lab topology: a five-VM environment segmented with Elisity, identity-based policy enforced on the network with the database isolated behind the enforcement point",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts four virtual-network segments joined by one "
                  "four-legged Linux router, el-gw, which stands in for the Elisity-managed access switch and is the "
                  "single network enforcement point every cross-segment flow crosses. The IT/Corporate segment "

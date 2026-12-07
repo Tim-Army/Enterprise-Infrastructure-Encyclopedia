@@ -29,7 +29,7 @@ mgmt> mgmt_cli set access-rule name "hmi-to-plc" layer "Network" \
 
 ### Exercise 8.2 — Scale with one policy package across gateways
 
-**Objective.** Understand estate-wide enforcement from one management server.
+**Objective.** Understand environment-wide enforcement from one management server.
 
 **Track 1 — Walkthrough.** A single **policy package** installs to many gateways, and **shared layers** let a common segmentation layer be reused across packages. Add a second gateway and install the same package:
 

@@ -2,12 +2,12 @@
 
 ## Learning Objectives
 
-- Configure the four VMware virtual networks that give this estate its shape.
+- Configure the four VMware virtual networks that give this environment its shape.
 - Understand why the database and the OT device each sit on their own segment behind the enforcement point.
 - Keep out-of-band management paths that survive enforcement.
 - Verify each segment before building a single VM.
 
-This estate has **four** segments, one more than the other labs in the series: the database gets its own segment so that every access to it crosses the network enforcement point (`el-gw`).
+This environment has **four** segments, one more than the other labs in the series: the database gets its own segment so that every access to it crosses the network enforcement point (`el-gw`).
 
 ## Hands-On Lab
 

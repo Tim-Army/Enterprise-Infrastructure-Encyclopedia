@@ -33,9 +33,9 @@ human user, native to Kubernetes and namespaced. Since 1.24, Kubernetes no
 longer auto-mints a long-lived Secret-backed token for every
 ServiceAccount; instead, kubelet requests **bound, time-limited,
 audience-scoped tokens** through the `TokenRequest` API, injected into the
-pod's filesystem and automatically refreshed before expiry. A bound token
+pod's filesystem and automatically refreshed before expiration. A bound token
 is cryptographically tied to the specific pod, ServiceAccount, and (by
-default) a one-hour expiry window — a token exfiltrated from a compromised
+default) a one-hour expiration window — a token exfiltrated from a compromised
 pod is far less valuable than the old indefinitely valid Secret-mounted
 token, since it expires quickly and is invalidated immediately if the pod
 or ServiceAccount is deleted.

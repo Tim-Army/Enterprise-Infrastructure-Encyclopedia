@@ -17,7 +17,7 @@
 Volume CVII is a **hands-on lab volume** and the first of the fabric/firewall tier. Where
 [Volume LXXXVII (Microsegmentation Options)](../volume-087-microsegmentation-options/README.md)
 compares approaches, this volume is the **build** for the network-fabric approach: it stands up TrustSec
-end to end and segments a four-tier estate by group tag.
+end to end and segments a four-tier environment by group tag.
 
 Its distinguishing idea is **enforcement in the network, by group**. Unlike the host-agent products
 (Volumes XCIII–C) and the Kubernetes meshes (Volumes CI–CV), TrustSec puts the policy in the switches and

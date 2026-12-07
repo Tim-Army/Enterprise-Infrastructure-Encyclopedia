@@ -21,7 +21,7 @@ Server PAM provides **PEDM (Privilege Elevation and Delegation Management)** on 
 - Every privileged command is **attributable** to an individual and **logged**.
 - Least privilege on servers: exactly the commands needed, nothing more.
 
-Granular server privilege elevation is essential in Linux/Unix estates where root is otherwise all-or-nothing. The lab models PEDM.
+Granular server privilege elevation is essential in Linux/Unix environments where root is otherwise all-or-nothing. The lab models PEDM.
 
 ## Active Directory bridging
 

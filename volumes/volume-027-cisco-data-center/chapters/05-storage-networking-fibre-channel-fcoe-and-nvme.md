@@ -76,11 +76,11 @@ SCSI's command model predates flash; NVMe's queues-per-core design is
 built for it, and extending NVMe across the fabric removes the SCSI
 translation from the path. **FC-NVMe** runs on existing FC fabrics —
 same zoning discipline, PRLI advertising NVMe capability — making it
-the natural upgrade for MDS estates. **NVMe/TCP** trades some latency
+the natural upgrade for MDS environments. **NVMe/TCP** trades some latency
 for running on any IP network. **NVMe/RoCE** delivers the lowest
 latency and inherits the lossless-Ethernet requirements above. DCCOR's
 storage domain expects positioning fluency more than packet formats:
-know which transport fits which estate and why.
+know which transport fits which environment and why.
 
 ## Design Considerations
 
@@ -93,7 +93,7 @@ know which transport fits which estate and why.
   starvation, the SAN's congestion signature).
 - Zone from device aliases with smart zoning; retrofit-cleaning a
   fabric of ad-hoc WWPN zones is a project, not a task.
-- For new latency-sensitive estates, FC-NVMe on existing fabric
+- For new latency-sensitive environments, FC-NVMe on existing fabric
   discipline is the conservative modernization; NVMe/TCP where FC
   does not exist and the latency budget allows.
 
@@ -688,4 +688,4 @@ prerequisite reading for the AI fabrics of Chapter 07.
 - [ ] My lab's dual-fabric zoning followed alias + smart-zoning
       practice
 - [ ] I can explain PFC/ETS/DCBX and predict the mismatch symptom
-- [ ] I can position FC-NVMe, NVMe/TCP, and NVMe/RoCE by estate
+- [ ] I can position FC-NVMe, NVMe/TCP, and NVMe/RoCE by environment

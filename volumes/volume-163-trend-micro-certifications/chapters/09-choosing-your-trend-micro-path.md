@@ -112,7 +112,7 @@ EOF
 
 **Expected result:** Trend Micro mapped against endpoint peers (Sophos/SentinelOne/CrowdStrike), cloud/workload (Sysdig/Wiz), network (Fortinet/Palo Alto), and SOC/MDR (Rapid7/Splunk), across the protect/detect-respond/reduce-risk model. The career-positioning lesson closes the volume: defensive security is in acute demand, and Trend Micro's breadth and Vision One platform make its skills widely applicable — spanning protection, XDR detection-and-response, and proactive ASRM risk reduction, learned alongside the endpoint, cloud, network, and SOC peers.
 
-**Negative test:** Treating Trend Micro as just antivirus. It is a broad security platform (Vision One) spanning endpoint, server, cloud, email, and network with XDR and attack-surface risk management; the skills cover protection, detection-and-response, and proactive risk reduction across the whole estate.
+**Negative test:** Treating Trend Micro as just antivirus. It is a broad security platform (Vision One) spanning endpoint, server, cloud, email, and network with XDR and attack-surface risk management; the skills cover protection, detection-and-response, and proactive risk reduction across the whole environment.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

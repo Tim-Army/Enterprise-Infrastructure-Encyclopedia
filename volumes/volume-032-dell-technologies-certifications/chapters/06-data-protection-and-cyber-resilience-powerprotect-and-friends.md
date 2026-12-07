@@ -49,7 +49,7 @@ operational answer to "backups were encrypted too."
 - Design from restore requirements backward (Volume XII's RTO/RPO
   discipline); dedupe ratios are workload facts, not marketing
 - One policy engine: consolidate movers toward Data Manager unless an
-  installed base (Avamar/NetWorker estates) pays to stay
+  installed base (Avamar/NetWorker environments) pays to stay
 - The vault link is the design: schedule, direction, and lock policy
   drawn explicitly; a vault reachable at will is not a vault
 - RecoverPoint where seconds of RPO matter; backup policies where

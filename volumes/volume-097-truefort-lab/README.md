@@ -20,7 +20,7 @@ Volume XCVII is a **hands-on lab volume**. Where
 [Volume LXXXVII (Microsegmentation Options)](../volume-087-microsegmentation-options/README.md)
 compares vendors and
 [its Chapter 06](../volume-087-microsegmentation-options/chapters/06-truefort.md)
-summarizes TrueFort, this volume is the **build**: 31 walkthrough labs that construct the estate,
+summarizes TrueFort, this volume is the **build**: 31 walkthrough labs that construct the environment,
 break it, and segment it.
 
 TrueFort's distinguishing traits shape the product chapters. It is **application-centric** and
@@ -75,4 +75,4 @@ cross-fleet behavioral learning — are marked **Design Exercise** with a model 
 ## See also
 
 - [Volume LXXXVII — Microsegmentation Options](../volume-087-microsegmentation-options/README.md) — the vendor-neutral decision guide this lab pairs with.
-- [Volume XCIII — ColorTokens Xshield](../volume-093-colortokens-xshield-lab/README.md), [Volume XCIV — Illumio](../volume-094-illumio-lab/README.md), [Volume XCV — Akamai Guardicore](../volume-095-akamai-guardicore-lab/README.md), and [Volume XCVI — Zero Networks](../volume-096-zero-networks-lab/README.md) — the same estate contained with other platforms.
+- [Volume XCIII — ColorTokens Xshield](../volume-093-colortokens-xshield-lab/README.md), [Volume XCIV — Illumio](../volume-094-illumio-lab/README.md), [Volume XCV — Akamai Guardicore](../volume-095-akamai-guardicore-lab/README.md), and [Volume XCVI — Zero Networks](../volume-096-zero-networks-lab/README.md) — the same environment contained with other platforms.

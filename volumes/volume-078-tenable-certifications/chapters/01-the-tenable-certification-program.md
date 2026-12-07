@@ -60,7 +60,7 @@ Common pitfalls: preparing only for the **written** part and failing the **pract
 
 Learn the **current** certifications and platform on tenable.com, prepare for **both** exam parts,
 and practice on **authorized** targets only (Nessus Essentials + your own lab). Renew before the
-two-year expiry. Third-party dumps are neither authoritative nor permitted.
+two-year expiration. Third-party dumps are neither authoritative nor permitted.
 
 ## References and Knowledge Checks
 

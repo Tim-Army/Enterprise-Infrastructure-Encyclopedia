@@ -356,7 +356,7 @@ Get-SmbShare Data
 
 **Expected result:** a filesystem shared via NFS (Linux/Unix) or SMB (Windows) with access controls —
 network file services provide shared storage across hosts; NFS is the Unix-world standard and SMB the
-Windows standard, and cross-platform estates often serve both.
+Windows standard, and cross-platform environments often serve both.
 
 **Negative test:** export a share to everyone read-write with no host/user restriction; any client can
 alter the data — NFS export options and SMB permissions must scope access to intended clients/users.

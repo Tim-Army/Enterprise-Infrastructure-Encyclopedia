@@ -41,7 +41,7 @@ crowdstrike.com > CCFH exam guide:
   4 Event Search  5 Reports and References  6 Hunting Analytics  7 Hunting Methodology
 ```
 
-Common pitfalls: hunting without a **hypothesis**; and one-off hunts that are never
+Common pitfalls: hunting without a **hypothesis**; and one-time hunts that are never
 **operationalized** into custom detections.
 
 ## Security and Best Practices

@@ -44,7 +44,7 @@ OPSWAT's distinctive angle is the **file/media/data-transfer boundary** — the 
 ## Currency
 
 - **The free-first model can change.** Which courses are free and which are paid shifts; verify on opswatacademy.com before planning.
-- **Some certifications expire.** Associate badges have carried validity windows (Credly shows expiry); re-verify validity and renew/retake as required.
+- **Some certifications expire.** Associate badges have carried validity windows (Credly shows expiration); re-verify validity and renew/retake as required.
 - **Products evolve.** MetaDefender capabilities (engine count, CDR file-type coverage, new products) advance; the Professional exams follow. Track current platform capabilities, not a cached list. Verified 4 August 2026.
 
 ## Hands-On Lab
@@ -61,7 +61,7 @@ Associates (free, per role): OFSA / OECA / ONSA / OSSA -> ___
 Professionals (paid, where products are used): MetaDefender Core / ICAP / Kiosk / MFT
 Expert: OPSWAT OT Security Expert (OT-defender capstone)
 CPE: log ISC2 CPE credits for CISSP/SSCP/CCSP maintenance.
-Validity: check Credly expiry; re-verify free-vs-paid on opswatacademy.com.
+Validity: check Credly expiration; re-verify free-vs-paid on opswatacademy.com.
 EOF
 cat my-opswat-plan.md
 ```
@@ -80,7 +80,7 @@ cat my-opswat-plan.md
 cat <<'EOF'
 Before relying on this volume, re-check on opswatacademy.com:
   [ ] which certs are currently FREE vs paid (the model shifts)
-  [ ] validity/expiry of the Associate certs (Credly)
+  [ ] validity/expiration of the Associate certs (Credly)
   [ ] current MetaDefender products + Professional cert lineup
   [ ] OT Security Expert requirements
 EOF

@@ -1,5 +1,5 @@
 <svg viewBox="0 0 960 680" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
-  <title>Chapter 1 lab topology: a five-VM IT/OT estate segmented with Illumio, VENs on the servers and unmanaged-workload protection for the PLC</title>
+  <title>Chapter 1 lab topology: a five-VM IT/OT environment segmented with Illumio, VENs on the servers and unmanaged-workload protection for the PLC</title>
   <desc>
     A Windows 11 host running VMware Workstation Pro hosts three virtual-network segments joined by one three-legged Linux router, il-gw, which runs an Illumio VEN and is the managed enforcement point for the OT cell. The IT/Corporate segment (VMnet8 NAT, 192.168.170.0/24) carries the host itself, which doubles as the attacker 'IT laptop', and the VMware NAT gateway. The Data Center segment (VMnet2 host-only, 10.10.20.0/24) holds three VEN-enforced workloads: il-app01 (nginx), il-db01 (PostgreSQL, the crown jewels), and il-win01 (Windows Server SCADA/HMI, enforced through the Windows Filtering Platform). The OT cell (VMnet3 host-only, 10.10.30.0/24) is isolated with no host adapter and holds il-ot01, a Modbus PLC that can run no agent; it is modeled as an unmanaged workload and protected by policy on its managed neighbors and on il-gw. Two flows are legitimate and allowed: il-app01 to il-db01 on TCP 5432, and il-win01 (the HMI) to il-ot01 on Modbus TCP 502. The lateral-movement flow from the compromised il-win01 to il-db01 on 5432 is denied by the enforced policy, and the PLC is reachable only by routing through il-gw.
   </desc>
@@ -9,7 +9,7 @@
     <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
   </defs>
   <rect x="0" y="0" width="960" height="680" fill="#ffffff"/>
-  <text x="480.0" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">Chapter 1 Lab Topology: Illumio Segmentation Across an IT/OT Estate</text>
+  <text x="480.0" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">Chapter 1 Lab Topology: Illumio Segmentation Across an IT/OT Environment</text>
   <text x="480.0" y="50" text-anchor="middle" font-size="13" fill="#4b5563">VENs on the router and servers, unmanaged-workload protection for the PLC — il-gw is the one routing choke point between three segments</text>
   <rect x="300" y="68" width="360" height="54" rx="8" fill="#eaf2ff" stroke="#1d4ed8" stroke-width="2"/>
   <text x="480.0" y="90.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Windows 11 Host · Workstation Pro 26H1 U1</text>

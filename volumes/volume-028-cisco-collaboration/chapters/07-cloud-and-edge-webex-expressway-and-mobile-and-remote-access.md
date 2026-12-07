@@ -9,7 +9,7 @@
 - Describe business-to-business calling through the edge, and the
   DNS and TLS plumbing it rides
 - Integrate Webex hybrid services and position Webex Calling,
-  Meetings, and Devices in a hybrid estate
+  Meetings, and Devices in a hybrid environment
 - Validate edge flows and troubleshoot the MRA and traversal
   classics
 
@@ -66,7 +66,7 @@ management plane is **Control Hub** — org settings, users
 service assignments. Positioning literacy CLCOR v2.0 expects at 25%:
 Webex Calling with a **Local Gateway** (a CUBE — Chapter 05 skills
 verbatim) for PSTN, versus on-premises CUCM with hybrid services,
-versus full-cloud estates, and the migration seams between them.
+versus full-cloud environments, and the migration seams between them.
 
 ## Design Considerations
 
@@ -82,7 +82,7 @@ versus full-cloud estates, and the migration seams between them.
   and priorities — the edge's dial plan deserves Chapter 04's
   paper-matrix treatment.
 - **Hybrid before rip-and-replace**: calendar and directory hybrids
-  deliver cloud value to on-premises estates immediately;
+  deliver cloud value to on-premises environments immediately;
   migrations sequence by population, not by forklift.
 
 ## Implementation and Automation
@@ -151,7 +151,7 @@ and Control Hub's per-user service status narrate their own faults.
 - Control Hub admin roles least-privileged with SSO enforced;
   Directory Connector/SCIM as the only user-creation path.
 - Log retention on both Expressways sized for investigations; edge
-  logs are the estate's border camera footage.
+  logs are the environment's border camera footage.
 
 ## References and Knowledge Checks
 
@@ -880,7 +880,7 @@ xstatus Calls              ! shows protocol/interworking per call
 
 **Expected result:** calls interworked between SIP and H.323 and between IPv4 and
 IPv6 — Expressway interworks legacy H.323 endpoints with SIP and bridges dual-stack
-networks, so mixed estates and B2B partners interoperate.
+networks, so mixed environments and B2B partners interoperate.
 
 **Negative test:** a call between an IPv6-only endpoint and an IPv4-only peer with
 interworking disabled fails — Expressway's interworking is what bridges them.

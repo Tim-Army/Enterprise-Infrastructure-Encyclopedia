@@ -1,8 +1,8 @@
 # Chapter 01: Lab Overview and Topology
 
-![Lab topology: the same web/db/hmi three-tier estate built on AWS, Azure, and GCP, each segmented with its native primitive — AWS security groups plus a stateless NACL, Azure NSG rules by Application Security Group, and GCP firewall rules by service account. In every cloud web-to-db:5432 is allowed and the hmi-to-db lateral flow is denied by identity.](../../../diagrams/volume-106-cloud-native-segmentation-lab/chapter-01-lab-topology.svg)
+![Lab topology: the same web/db/hmi three-tier environment built on AWS, Azure, and GCP, each segmented with its native primitive — AWS security groups plus a stateless NACL, Azure NSG rules by Application Security Group, and GCP firewall rules by service account. In every cloud web-to-db:5432 is allowed and the hmi-to-db lateral flow is denied by identity.](../../../diagrams/volume-106-cloud-native-segmentation-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. One three-tier estate, three native segmentation models. The legitimate web to database flow on 5432 stays open while the operator's lateral path to the database is denied by identity on each cloud.*
+*Figure 1-1. One three-tier environment, three native segmentation models. The legitimate web to database flow on 5432 stays open while the operator's lateral path to the database is denied by identity on each cloud.*
 
 **Host setup — creating these VMs on your hypervisor.** The per-hypervisor steps to create each VM (install from an ISO or boot a cloud image), size it, and map its NICs to the segments in this lab are the same for every hypervisor and are collected once in the Master Appendices: [Deploying Lab Appliance Images on Each Hypervisor](../../volume-997-master-appendices/chapters/73-appendix-deploying-lab-appliance-images-on-each-hypervisor.md) — Proxmox, KVM, ESXi/vSphere, Workstation/Fusion, VirtualBox, Hyper-V, EVE-NG, GNS3, containerlab, Nutanix AHV, and Xen.
 
@@ -17,7 +17,7 @@
 
 ### What this lab is
 
-This is a self-contained, build-it-yourself microsegmentation lab that uses **only the cloud providers' own native network controls** — no host agent, no Kubernetes CNI, no service mesh. Every major cloud already ships a microsegmentation primitive as part of the subscription; the skill is knowing each one's model and its sharp edges. This volume builds the **same three-tier estate on all three clouds** so you can segment it natively on whichever you use, and compare the models directly. The clouds are real accounts, so this volume is **single-track** — but it costs real (small) money, so **cost and teardown discipline is part of the lab, not an afterthought**.
+This is a self-contained, build-it-yourself microsegmentation lab that uses **only the cloud providers' own native network controls** — no host agent, no Kubernetes CNI, no service mesh. Every major cloud already ships a microsegmentation primitive as part of the subscription; the skill is knowing each one's model and its sharp edges. This volume builds the **same three-tier environment on all three clouds** so you can segment it natively on whichever you use, and compare the models directly. The clouds are real accounts, so this volume is **single-track** — but it costs real (small) money, so **cost and teardown discipline is part of the lab, not an afterthought**.
 
 You will build a web tier, a database, and an operator workstation in each cloud, prove that a permissive default network lets the operator reach the database (lateral movement), and then contain it with the cloud's native controls.
 

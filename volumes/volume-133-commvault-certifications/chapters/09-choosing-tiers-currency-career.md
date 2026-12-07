@@ -28,7 +28,7 @@ Commvault is an **ISC2 CPE Authorized Submitter**, so Readiverse coursework earn
 
 Data protection is a crowded, well-covered category here, and the volumes complement rather than repeat each other:
 
-- [**Veeam LXXXV**](../../volume-085-veeam-certifications/README.md) — the VMware-rooted backup specialist, strong in virtualization estates.
+- [**Veeam LXXXV**](../../volume-085-veeam-certifications/README.md) — the VMware-rooted backup specialist, strong in virtualization environments.
 - [**Rubrik CXXX**](../../volume-130-rubrik-certifications/README.md) — cyber-resilience-first, deliberately focused on one active certification (RCSA).
 - [**NetApp LXXXIV**](../../volume-084-netapp-certifications/README.md) — storage-led data management, with protection as a storage capability.
 - **Commvault (this volume)** — the broadest **workload coverage** and the most explicit **four-tier learning ladder**, spanning SaaS, software, and hybrid.
@@ -68,7 +68,7 @@ EOF
 cat my-commvault-plan.md
 ```
 
-**Expected result:** A plan that starts at Practitioner with a workload chosen to match the estate, records the ISC2 CPE benefit, and — importantly — puts *verify the current requirements* before the study effort. For a program restructured this recently, that verification step is not boilerplate.
+**Expected result:** A plan that starts at Practitioner with a workload chosen to match the environment, records the ISC2 CPE benefit, and — importantly — puts *verify the current requirements* before the study effort. For a program restructured this recently, that verification step is not boilerplate.
 
 **Negative test:** Buying a third-party "Commvault certification" course without checking it against Readiverse — much of the third-party market still teaches the pre-June-2026 scheme.
 
@@ -110,7 +110,7 @@ EOF
 
 ## Summary and Completion Checklist
 
-- [ ] A tier chosen, starting at Practitioner with a workload matching your estate.
+- [ ] A tier chosen, starting at Practitioner with a workload matching your environment.
 - [ ] The ISC2 CPE benefit recorded and submissions planned.
 - [ ] Commvault placed against Veeam, Rubrik, and NetApp.
 - [ ] Currency habits installed for a program restructured in June 2026, with third-party sources treated skeptically.

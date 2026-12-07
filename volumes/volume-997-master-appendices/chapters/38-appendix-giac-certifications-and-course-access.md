@@ -59,7 +59,7 @@ Verified against giac.org on 28 July 2026 (representative codes; ~62 certificati
 - **CyberLive.** Many GIAC exams are hands-on practical — practice real tasks on authorized lab VMs,
   not just multiple choice.
 - **Course optional.** The **exam** is the credential; SANS courses are recommended but not required.
-- **Four-year validity.** Renew via CPE or re-exam before expiry.
+- **Four-year validity.** Renew via CPE or re-exam before expiration.
 - **Defensive scope.** Offensive Operations and offensive-AI content is taught as **authorized,
   educational methodology** — scope, rules of engagement, and safe local practice only.
 - **Related practice** in the encyclopedia: OffSec in **Volume XLIII**, ISC2 in **Volume XL**, ISACA

@@ -4,7 +4,7 @@
 
 - Explain identity orchestration and the problem it solves.
 - Understand no-code flows and connectors.
-- Place orchestration as the glue across a multi-vendor identity estate.
+- Place orchestration as the glue across a multi-vendor identity environment.
 - Recognize how orchestration balances security and user experience.
 
 *Cert relevance: PingOne DaVinci is the **orchestration** certification (68% passing score) — flows, connectors, and identity journeys.*
@@ -20,7 +20,7 @@ A real identity experience is rarely one step. A single login journey might: che
 Two concepts:
 
 - A **flow** is the visual journey — a graph of steps and decision branches describing how a user moves from arrival to authenticated (or rejected). Flows can branch on risk, user type, or any signal, so one flow handles many cases.
-- **Connectors** are the integrations a flow calls — to PingFederate, PingOne MFA, a directory, a fraud service, an email provider, a CRM, or *third-party* systems. Connectors are what let a flow orchestrate across the **whole identity estate**, not just Ping products.
+- **Connectors** are the integrations a flow calls — to PingFederate, PingOne MFA, a directory, a fraud service, an email provider, a CRM, or *third-party* systems. Connectors are what let a flow orchestrate across the **whole identity environment**, not just Ping products.
 
 This is orchestration's real power: identity environments are **multi-vendor** (a Ping federation server, a Microsoft directory, a third-party fraud tool, a homegrown app), and DaVinci **glues them into one coherent journey** via connectors. The lab models a branching flow.
 
@@ -80,14 +80,14 @@ print("  new customer -> routed through a registration sub-flow first")
 print("  takeover attempt (high risk, fails MFA) -> DENIED at the MFA gate")
 print("\nEach external step is a CONNECTOR (PingOne Protect for risk, PingID for MFA,")
 print("PingFederate for the token) — and connectors can call THIRD-PARTY systems too,")
-print("so one flow orchestrates a multi-vendor identity estate. And it's NO-CODE: the")
+print("so one flow orchestrates a multi-vendor identity environment. And it's NO-CODE: the")
 print("security/UX teams edit this flow directly — move the MFA branch, add a fraud")
 print("check, change the risk threshold — WITHOUT a development cycle. That's what")
 print("DaVinci is: identity policy as an editable flow, not hard-coded logic.")
 EOF
 ```
 
-**Expected result:** One flow branching by user type and risk — low-risk returning users gliding through, high-risk stepped up to MFA, new users routed to registration, and a failed-MFA takeover denied — with each external step a connector. The orchestration lesson is that DaVinci expresses identity journeys as no-code, branching flows glued across a multi-vendor estate by connectors, editable directly by security and UX teams without a development cycle.
+**Expected result:** One flow branching by user type and risk — low-risk returning users gliding through, high-risk stepped up to MFA, new users routed to registration, and a failed-MFA takeover denied — with each external step a connector. The orchestration lesson is that DaVinci expresses identity journeys as no-code, branching flows glued across a multi-vendor environment by connectors, editable directly by security and UX teams without a development cycle.
 
 **Negative test:** Hard-coding the identity journey in custom application code. Every policy change (move the MFA step, add a fraud check) becomes a development cycle, and the logic is invisible and brittle — a no-code flow makes the journey editable and visible.
 
@@ -97,5 +97,5 @@ EOF
 
 - [ ] Identity orchestration understood as designing multi-step identity journeys without custom code.
 - [ ] Flows (visual branching journeys) and connectors (integrations, including third-party) understood.
-- [ ] Orchestration recognized as the glue across a multi-vendor identity estate.
+- [ ] Orchestration recognized as the glue across a multi-vendor identity environment.
 - [ ] The security-versus-experience balance seen as implemented in editable, branching flows.

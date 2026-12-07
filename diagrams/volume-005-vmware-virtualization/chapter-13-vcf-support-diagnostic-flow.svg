@@ -16,7 +16,7 @@
   <text x="170.0" y="183.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">all layers healthy</text>
   <rect x="60" y="260" width="250" height="120" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
   <text x="185.0" y="297.2" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">Fault 1: Identity</text>
-  <text x="185.0" y="315.2" text-anchor="middle" font-size="10.5" font-weight="400" fill="#7f1d1d">cert expiry / LDAPS bind cred</text>
+  <text x="185.0" y="315.2" text-anchor="middle" font-size="10.5" font-weight="400" fill="#7f1d1d">cert expiration / LDAPS bind cred</text>
   <text x="185.0" y="333.2" text-anchor="middle" font-size="10" font-weight="400" fill="#374151">vecs-cli, test-connection</text>
   <text x="185.0" y="351.2" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">target: 15 min</text>
   <rect x="355" y="260" width="250" height="120" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>

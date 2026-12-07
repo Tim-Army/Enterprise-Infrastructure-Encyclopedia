@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - State what this lab builds and the two tracks it is written on (a real Cisco Secure Workload deployment, or the native equivalent).
-- Read the topology, address plan, and resource budget for the five-VM estate.
+- Read the topology, address plan, and resource budget for the five-VM environment.
 - Explain how Secure Workload's telemetry-driven, auto-discovered policy differs from hand-written rules.
 - Explain why the OT segment deliberately has no host adapter.
 
@@ -19,7 +19,7 @@ Secure Workload is a host-agent platform with a distinctive workflow: it collect
 - **ADM and auto-generated policy.** Secure Workload clusters workloads into tiers from their flow patterns and proposes a least-privilege policy per cluster — the automation that makes segmentation tractable at scale.
 - **Scopes and policy analysis.** Workloads live in a hierarchical **scope** tree, and a candidate policy can be **analyzed against historical flows** — a "what-if" that shows exactly what it would allow and deny — *before* it is enforced on the host firewall.
 
-The estate you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
+The environment you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
 
 ### An honest scope note — please read this before you start
 
@@ -85,7 +85,7 @@ Three isolated Layer 2 segments, joined by a single multi-homed Linux router tha
 
 ![Lab topology: the Windows 11 host, three VMware virtual networks (VMnet8 NAT "IT/Corporate", VMnet2 host-only "Data Center", VMnet3 host-only "OT Cell"), the five virtual machines, and the legitimate versus lateral-movement flows. cw-gw is the sole path between segments and the enforcement point protecting the agentless PLC.](../../../diagrams/volume-100-cisco-secure-workload-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM IT/OT estate this lab builds: Secure Workload agents on the router and the Data Center servers collect telemetry and enforce on their host firewalls, the agentless PLC is protected by policy on its managed neighbor (cw-gw), the two legitimate east-west flows are allowed, and the compromised-HMI-to-database lateral movement is denied.*
+*Figure 1-1. The five-VM IT/OT environment this lab builds: Secure Workload agents on the router and the Data Center servers collect telemetry and enforce on their host firewalls, the agentless PLC is protected by policy on its managed neighbor (cw-gw), the two legitimate east-west flows are allowed, and the compromised-HMI-to-database lateral movement is denied.*
 
 A text-only rendering of the same topology follows for reference:
 

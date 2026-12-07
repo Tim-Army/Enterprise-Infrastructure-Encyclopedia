@@ -392,7 +392,7 @@ state idempotently — configuration management (Ansible/Puppet/DSC) enforces a 
 platforms from version-controlled code, so servers are consistent and drift is corrected rather than
 hand-fixed.
 
-**Negative test:** configure servers by hand or with one-off scripts; they drift apart and no source
+**Negative test:** configure servers by hand or with one-time scripts; they drift apart and no source
 of truth exists — declarative config management keeps the fleet convergent to a defined state.
 
 **Rollback:** revert lab-only state.

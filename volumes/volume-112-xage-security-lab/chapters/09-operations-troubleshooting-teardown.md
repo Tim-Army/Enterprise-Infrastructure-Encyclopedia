@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Run the day-two checks for an identity-brokered estate.
+- Run the day-two checks for an identity-brokered environment.
 - Work a troubleshooting playbook from symptom to cause.
 - Tear down the Track 2 lab cleanly.
 
@@ -72,7 +72,7 @@ echo "teardown complete"
 - **Broker by identity; never grant by IP.** Identity is the unit of policy and survives host changes.
 - **Isolation and brokering are one control.** A bypass path defeats the broker; remove every alternate route.
 - **Rotate credentials freely — the policy is separate.** Aggressive rotation without re-authoring segmentation.
-- **Decentralize.** No central store whose breach unlocks the estate; nodes enforce locally.
+- **Decentralize.** No central store whose breach unlocks the environment; nodes enforce locally.
 - **Broker + inspect + monitor.** Pair identity brokering with an OT-protocol IPS and OT monitoring for full coverage.
 - **Native + broker.** For anything the broker cannot sit in front of, pair with host or network controls (Volumes XCIII–CXI).
 

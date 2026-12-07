@@ -11,7 +11,7 @@
 
 ## From administering to architecting
 
-The [role tiers (Ch 1)](01-the-sophos-program.md) rise from **operating** Sophos (Administrator/Engineer) to **designing and deploying** it (Architect). This chapter covers the operational and design skills those tiers validate — the practical work of running a Sophos estate well. Where earlier chapters covered *what* the products do, this covers *how you operate them*: designing policies, deploying the infrastructure, and scaling across an organization. The Architect certification (e.g., the Central Endpoint **AT15**) validates the deepest of these decisions. The lab models the operational span.
+The [role tiers (Ch 1)](01-the-sophos-program.md) rise from **operating** Sophos (Administrator/Engineer) to **designing and deploying** it (Architect). This chapter covers the operational and design skills those tiers validate — the practical work of running a Sophos environment well. Where earlier chapters covered *what* the products do, this covers *how you operate them*: designing policies, deploying the infrastructure, and scaling across an organization. The Architect certification (e.g., the Central Endpoint **AT15**) validates the deepest of these decisions. The lab models the operational span.
 
 ## Policy design and management
 

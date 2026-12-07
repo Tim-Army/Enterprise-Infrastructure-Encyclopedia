@@ -8,7 +8,7 @@
 - Position the contact center against the call-queuing features of
   Chapter 04 — when a feature suffices and when a platform is
   needed
-- Automate the collaboration estate with its APIs: AXL, the Webex
+- Automate the collaboration environment with its APIs: AXL, the Webex
   APIs, and endpoint/xAPI programmability
 - Operate deliberately: upgrades, backups, monitoring, and the
   change discipline collaboration outages punish
@@ -47,11 +47,11 @@ multichannel, real-time and historical analytics, and workforce
 optimization. The exam and the design review both test the boundary:
 reaching for UCCX/Webex CC where a hunt group suffices wastes money;
 stretching hunt groups to fake a contact center wastes goodwill.
-(UCCX/UCCE remain in many estates; the track's certification lens is
+(UCCX/UCCE remain in many environments; the track's certification lens is
 now the cloud platform, and this chapter follows it while naming the
 on-premises heritage.)
 
-### Automation across the estate
+### Automation across the environment
 
 Collaboration is deeply programmable, and the retired CLAUTO exam's
 domains map the surfaces:
@@ -92,9 +92,9 @@ otherwise your monitoring, and they are not gentle.
   channel mix, with PSTN via CCP or Local Gateway chosen on carrier
   and compliance constraints.
 - **Automation as the provisioning path**, not a side project: if
-  agents/users are added by hand, the estate drifts and the audit
+  agents/users are added by hand, the environment drifts and the audit
   suffers — pipe AXL/Webex API from the source of truth.
-- **Upgrade cadence as risk management**: the estate that fears
+- **Upgrade cadence as risk management**: the environment that fears
   upgrades accumulates security and support debt (the volume's
   recurring theme); a rehearsed pipeline makes currency routine.
 - **Observability designed in**: CDR/CMR retention, dashboards, and
@@ -544,7 +544,7 @@ added before pushing.
 
 ### Lab 9.20 — Describe API styles: REST, RPC, SOAP (CLAUTO Objective 1.2)
 
-**Objective:** Call the same estate three ways.
+**Objective:** Call the same environment three ways.
 
 ```bash
 # REST (Webex): resource-oriented
@@ -1054,9 +1054,9 @@ unverified.
 
 ## Summary and Completion Checklist
 
-The contact center is the estate's most demanding tenant — routing,
+The contact center is the environment's most demanding tenant — routing,
 tenancy, digital channels, and AI — built on every skill the volume
-taught; automation through AXL and the Webex APIs makes the estate
+taught; automation through AXL and the Webex APIs makes the environment
 provisionable and auditable; and operations rehearsed turns upgrades
 and recovery from feared events into routine ones. With core and
 five concentrations verified, mapped, and practiced, the CCNP

@@ -49,7 +49,7 @@ def ch02():
         svg_title="Chapter 2 lab flow: a just-in-time privileged elevation workflow that expires automatically and rejects policy-violating requests",
         svg_desc="request_elevation grants alice@corp.example the db-admin role for 60 minutes with a ticket "
                   "justification; the grant shows active=True immediately, and active=False once 61 minutes have "
-                  "elapsed, confirming automatic expiry with no manual revocation step. As a negative test, a "
+                  "elapsed, confirming automatic expiration with no manual revocation step. As a negative test, a "
                   "request with no justification raises 'Elevation requests require a justification (ticket "
                   "reference)', and a separate request for a 600-minute duration raises 'Elevation duration "
                   "exceeds policy maximum of 8 hours' — both failures occur before any credential is ever issued.")
@@ -74,7 +74,7 @@ def ch02():
         Line("both policy-violating requests are rejected by the policy engine before any credential is ever issued —", 11.5, 400, "#374151"),
         Line("the elevation never reaches an active state for a request that never should have been granted.", 11.5, 400, "#374151"),
     ])
-    c.legend(60, 470, [("mgmt", "Compliant grant"), ("alt", "Auto-expiry"), ("warn", "Rejected before issuance")])
+    c.legend(60, 470, [("mgmt", "Compliant grant"), ("alt", "Auto-expiration"), ("warn", "Rejected before issuance")])
     c.save(f"{OUT}/chapter-02-jit-elevation-policy-guard-flow.svg")
 
 

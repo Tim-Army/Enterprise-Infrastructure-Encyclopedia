@@ -32,7 +32,7 @@ This volume's tables cite 137 distinct UEM-S SRG requirements, which are all rul
 | 2.3 | 5 | Requirement lab: The console path: HTTPS, allowed hosts, the host firewall, and TLS versions |
 | 2.4 | 3 | Requirement lab: Server certificates from the lab CA |
 | 2.5 | 6 | Requirement lab: Administrators and roles: who may change what |
-| 2.6 | 7 | Requirement lab: Logon protections: session expiry, inactive accounts, password age, lockout, and the banner |
+| 2.6 | 7 | Requirement lab: Logon protections: session expiration, inactive accounts, password age, lockout, and the banner |
 | 2.7 | 2 | Requirement lab: Directory accounts: Active Directory, 389 Directory Server, and RADIUS |
 | 2.8 | 3 | Requirement lab: Multifactor logon: SAML single sign-on with the FortiGate as identity provider |
 | 2.9 | 2 | Requirement lab: Trusted connections: Fabric devices and the endpoint control channel |
@@ -325,16 +325,16 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Return to baseline.** Restore the `baseline-204` snapshot of `ems-204` (Lab 999.18).
 
-### Lab 2.6 — Logon protections: session expiry, inactive accounts, password age, lockout, and the banner
+### Lab 2.6 — Logon protections: session expiration, inactive accounts, password age, lockout, and the banner
 
 **Goal.** Show that an idle session ends after 15 minutes, that unused accounts are disabled and passwords expire, that three failed logons lock an account, and that the banner comes before the logon.
 
 | SRG ID | CAT | Requirement | Features in Chapter 01 |
 | --- | --- | --- | --- |
-| `SRG-APP-000295-UEM-000169` | II | The UEM server must automatically terminate a user session after an organization-defined period of user inactivity. | Session expiry, disabling of inactive administrator accounts, and password age |
-| `SRG-APP-000003-UEM-000003` | II | The UEM server must initiate a session lock after a 15-minute period of inactivity. | Session expiry, disabling of inactive administrator accounts, and password age |
-| `SRG-APP-000025-UEM-000014` | II | The UEM server must automatically disable accounts after a 35-day period of account inactivity. | Session expiry, disabling of inactive administrator accounts, and password age |
-| `SRG-APP-000174-UEM-000104` | II | The UEM server must enforce a 180-day maximum password lifetime restriction. | Session expiry, disabling of inactive administrator accounts, and password age |
+| `SRG-APP-000295-UEM-000169` | II | The UEM server must automatically terminate a user session after an organization-defined period of user inactivity. | Session expiration, disabling of inactive administrator accounts, and password age |
+| `SRG-APP-000003-UEM-000003` | II | The UEM server must initiate a session lock after a 15-minute period of inactivity. | Session expiration, disabling of inactive administrator accounts, and password age |
+| `SRG-APP-000025-UEM-000014` | II | The UEM server must automatically disable accounts after a 35-day period of account inactivity. | Session expiration, disabling of inactive administrator accounts, and password age |
+| `SRG-APP-000174-UEM-000104` | II | The UEM server must enforce a 180-day maximum password lifetime restriction. | Session expiration, disabling of inactive administrator accounts, and password age |
 | `SRG-APP-000065-UEM-000036` | II | The UEM server must enforce the limit of three consecutive invalid logon attempts by a user during a 15-minute time period. | Administrator lockout after failed logons |
 | `SRG-APP-000068-UEM-000037` | II | The UEM server must display the Standard Mandatory DoW Notice and Consent Banner before granting access to the application. | Login banner before EMS logon |
 | `SRG-APP-000069-UEM-000038` | III | The UEM server must retain the access banner until the user acknowledges acceptance of the access conditions. | Login banner before EMS logon |
@@ -1075,7 +1075,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Configure.**
 
-1. Confirm that no such setting exists. Read *Administration > Admin User Settings* and *System Settings > EMS Settings*, and keep screenshots. The EMS 8.0.0 Administration Guide lists three options in *Admin User Settings*: the session expiry, the inactive days, and the password age.
+1. Confirm that no such setting exists. Read *Administration > Admin User Settings* and *System Settings > EMS Settings*, and keep screenshots. The EMS 8.0.0 Administration Guide lists three options in *Admin User Settings*: the session expiration, the inactive days, and the password age.
 2. Log on as the test administrator in four browser sessions at the same time, and record how many EMS accepts.
 3. Look for a lock entry in the menu beside the user name. The guide lists a password change, the logout, and the legal notices there.
 4. Apply the compensating controls: set *Expire login session after x minutes* to 15 (Lab 2.6), which ends the session instead of locking it, restrict each administrator to trusted hosts (Lab 2.3), and rely on the session lock of the workstation, which the STIG of its operating system requires.
@@ -1083,7 +1083,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Positive test.** The panes show no limit of sessions and no lock, and EMS accepts the fourth session. With the controls, an idle session ends after 15 minutes and needs a new logon, and the locked workstation hides the console behind the image of its lock screen.
 
-**Negative test.** The fourth session is the gap for `SRG-APP-000001-UEM-000001`. A user cannot lock the console and keep the session, which is the gap for the three session lock rows: the expiry ends the session. The time for which EMS accepts the disabled directory account is the gap for the cached authenticator, if it is longer than the organization allows.
+**Negative test.** The fourth session is the gap for `SRG-APP-000001-UEM-000001`. A user cannot lock the console and keep the session, which is the gap for the three session lock rows: the expiration ends the session. The time for which EMS accepts the disabled directory account is the gap for the cached authenticator, if it is longer than the organization allows.
 
 **Evidence.** The screenshots of the two panes and of the user menu, the four sessions, the expired session, the lock screen of `admin-201`, the times of step 5, and the dispositions: open findings with the compensating controls. The check text of `SRG-APP-000400-UEM-000271` says that it is not applicable when EMS uses the DoD central directory service for the logon of its administrators (Lab 2.8). Record that disposition where it holds. The result of this lab then describes the local accounts that remain, such as the built-in admin. The check text of `SRG-APP-000001-UEM-000001` allows three sessions for a privileged account, so the fourth session is the one that counts. The discussion of the three session lock rows says that a session lock is typically done at the operating system level, and that the rows bind the application when its design makes the application the place of the lock. EMS has no lock of its own, so give the assessor the lock of the workstation with that sentence, and let the assessor decide whether the three rows stay open.
 
@@ -1108,7 +1108,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 1. Confirm that an account has no end date. Open the dialog for a new user under *Administration > Admin Users*, and keep a screenshot. The guide lists the user name, the role, the domain access, the trusted hosts, and a comment.
 2. Confirm that EMS has no alert for an account event. Read the list under *System Settings > EMS Alerts*, as Lab 2.20 does for the creation of an account.
-3. Apply the compensating control for temporary accounts: create them in `dc-204` with an expiry of 72 hours, and log them on through the directory (Lab 2.7).
+3. Apply the compensating control for temporary accounts: create them in `dc-204` with an expiration of 72 hours, and log them on through the directory (Lab 2.7).
 4. Apply the compensating control for the shared account: keep the built-in admin as the account of last resort (Lab 2.5), store its password where its use is recorded with the name of the person, and give each administrator an account of their own.
 5. Apply the compensating control for the notices: send the EMS system logs to `faz-202` (Lab 2.12), and alert there on the records of account events that Lab 2.26 found.
 

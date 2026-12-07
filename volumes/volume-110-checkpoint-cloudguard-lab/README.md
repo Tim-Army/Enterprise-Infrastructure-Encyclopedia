@@ -3,7 +3,7 @@
 > A build-it-yourself microsegmentation lab on **Check Point CloudGuard**, built around Check Point's
 > **management/gateway split**: you define objects and a single ordered **access rulebase** on a
 > management server (SmartConsole / the `mgmt_cli` API) and **install policy** to a **Security Gateway**
-> that enforces it east-west. The lab segments a four-tier estate (web/db/hmi/plc), proves an any-any
+> that enforces it east-west. The lab segments a four-tier environment (web/db/hmi/plc), proves an any-any
 > accept lets the operator reach the database, then contains it with least-privilege rules above an
 > explicit **Cleanup rule** drop — and then converts the policy to **CloudGuard tag-based dynamic /
 > data-center objects** so it *follows the workloads*: re-tagging a host changes its access with no rule
@@ -22,7 +22,7 @@ model in the series.
 Its distinguishing ideas are the **management/gateway separation with an explicit install step** — nothing
 enforces until you install policy, and the classic mistake is publishing without installing — and
 **CloudGuard data-center/dynamic objects**, whose membership is imported from cloud/vCenter/Kubernetes
-**tags** so a rule written against `role=db` tracks the estate automatically. The lab builds a static
+**tags** so a rule written against `role=db` tracks the environment automatically. The lab builds a static
 rulebase, converts it to tag-based objects, proves policy follows a re-tagged workload, and reaches the
 honest boundary: a gateway only sees what transits it, so intra-segment and bypassed traffic still need
 segment design or host controls.

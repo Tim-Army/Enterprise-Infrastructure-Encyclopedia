@@ -30,7 +30,7 @@ Advanced Power User):
 - **Observability:** Core → **O11y Metrics User** (with OpenTelemetry skills).
 - **Service intelligence:** **ITSI Admin**.
 
-Track which credentials are near expiry and renew by re-exam or by advancing.
+Track which credentials are near expiration and renew by re-exam or by advancing.
 
 ## Implementation and Automation
 
@@ -114,7 +114,7 @@ print("Renew by: retaking the current exam OR earning a higher cert on the track
 PY
 ```
 
-**Expected result:** a ~three-year expiry and the renewal options (re-exam or
+**Expected result:** a ~three-year expiration and the renewal options (re-exam or
 advance) — Splunk's exam-based currency model.
 
 **Negative test:** expect CE credits to renew it; Splunk renews **by exam** —

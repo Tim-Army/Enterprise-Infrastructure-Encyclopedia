@@ -17,7 +17,7 @@ declares base system config (VLANs, self-IPs, HA); and **TS** (Telemetry Streami
 metrics/logs. Below them, **iControl REST** and the **pyaoscx-style** Python SDKs (f5-sdk,
 bigrest) drive imperative automation, and **Ansible** (`f5networks.f5_modules`) configures BIG-IP
 declaratively. On the program side, F5 certifications carry a **validity period** (renew before
-expiry), and the program evolves — the **2025 Administrator restructure** into five F5CAB exams is
+expiration), and the program evolves — the **2025 Administrator restructure** into five F5CAB exams is
 the current example, alongside F5's expansion into **NGINX** and **F5 Distributed Cloud (XC)**.
 Confirm current exams and recert terms on my.f5.com / education.f5.com.
 
@@ -26,7 +26,7 @@ Confirm current exams and recert terms on my.f5.com / education.f5.com.
 Treat BIG-IP config as **code**: declare applications with **AS3** and onboarding with **DO** from
 a Git source of truth, deploy through CI/CD, and stream telemetry with **TS**. Plan certification
 by **role** — LTM for delivery, DNS for GSLB, Advanced WAF for app security, APM for access — and
-recertify before expiry.
+recertify before expiration.
 
 ## Implementation and Automation
 
@@ -39,10 +39,10 @@ Confirm the automation and currency facts:
 ```text
 Automation Toolchain: AS3 (apps) + DO (onboarding) + TS (telemetry), via iControl REST (JSON).
 Also: f5-sdk/bigrest (Python), Ansible f5networks.f5_modules.
-Program: renew before expiry; 2025 Administrator = 5 F5CAB exams; NGINX + Distributed Cloud (XC) expanding.
+Program: renew before expiration; 2025 Administrator = 5 F5CAB exams; NGINX + Distributed Cloud (XC) expanding.
 ```
 
-Common pitfalls: imperative one-off CLI instead of **declarative AS3/DO**; and studying a
+Common pitfalls: imperative one-time CLI instead of **declarative AS3/DO**; and studying a
 **retired** exam path.
 
 ## Security and Best Practices
@@ -128,7 +128,7 @@ verify on education.f5.com.
 ## Summary and Completion Checklist
 
 Modern BIG-IP is declaratively automatable with the Automation Toolchain (AS3, DO, TS) over
-iControl REST, plus Python SDKs and Ansible. F5 certifications renew before expiry, and the
+iControl REST, plus Python SDKs and Ansible. F5 certifications renew before expiration, and the
 program evolves — the 2025 Administrator restructure and the NGINX/Distributed Cloud expansion are
 current. Automate config as code, plan by role, and verify the current program on the official
 site.

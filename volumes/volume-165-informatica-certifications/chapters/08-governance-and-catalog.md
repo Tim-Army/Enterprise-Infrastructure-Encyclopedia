@@ -11,7 +11,7 @@
 
 ## Knowing what data you have
 
-A large enterprise has **thousands** of tables, files, and reports spread across databases, warehouses, and lakes. Ask "**where is customer data, and can I trust it?**" and most organizations cannot answer. **Cloud Data Governance & Catalog (CDGC)** is the IDMC module that answers it: it **scans** your data estate, **catalogs** every asset, records **where data comes from and goes** (lineage), and applies **governance** — a business glossary, ownership, and policy — so data is **discoverable, understood, and controlled**.
+A large enterprise has **thousands** of tables, files, and reports spread across databases, warehouses, and lakes. Ask "**where is customer data, and can I trust it?**" and most organizations cannot answer. **Cloud Data Governance & Catalog (CDGC)** is the IDMC module that answers it: it **scans** your data environment, **catalogs** every asset, records **where data comes from and goes** (lineage), and applies **governance** — a business glossary, ownership, and policy — so data is **discoverable, understood, and controlled**.
 
 If integration ([Ch 3](03-cloud-data-integration.md)) moves data and quality ([Ch 6](06-data-quality.md)) makes it trustworthy, governance and catalog make it **known and governed**. This is the module where the **metadata fabric** ([Ch 2](02-idmc-platform.md)) and **CLAIRE** are most visible, because governance **is** the discipline of managing metadata. The **Cloud Data Governance & Catalog, Professional** certification validates it. The lab builds a catalog with lineage and governance.
 
@@ -23,7 +23,7 @@ A **catalog** is a **searchable inventory of data assets**. CDGC **scans** conne
 - **Business metadata** — a plain-language description, the **glossary terms** it relates to (this column is a "Customer Email"), and tags.
 - **Operational metadata** — when it was last loaded, by which job, and its **quality score** ([Ch 6](06-data-quality.md)).
 
-The result is a place where a data analyst can **search "customer revenue"** and find the **right, trusted** table — with its description, owner, freshness, and quality — instead of guessing among a dozen similarly named tables. The catalog turns a sprawling data estate into something **discoverable**. The lab builds and searches a catalog.
+The result is a place where a data analyst can **search "customer revenue"** and find the **right, trusted** table — with its description, owner, freshness, and quality — instead of guessing among a dozen similarly named tables. The catalog turns a sprawling data environment into something **discoverable**. The lab builds and searches a catalog.
 
 ## Data lineage
 
@@ -114,7 +114,7 @@ print("\n4) GLOSSARY (business term -> technical asset):")
 for term, asset in GLOSSARY.items():
     print(f"      '{term}' -> {asset}")
 print()
-print("The CATALOG makes the estate discoverable; LINEAGE traces columns source->report")
+print("The CATALOG makes the environment discoverable; LINEAGE traces columns source->report")
 print("for impact and root-cause; CLAIRE AUTO-CLASSIFIES PII across thousands of columns no")
 print("human could hand-label; the GLOSSARY links business language to technical assets.")
 print("Knowing WHAT data you have, WHERE it flows, WHAT it means, and HOW it must be handled")
@@ -124,7 +124,7 @@ EOF
 
 **Expected result:** A catalog of three assets with quality scores, a column-lineage trace from the report back to source, a CLAIRE-style auto-classifier tagging email/SSN/name columns as PII across all assets, and a business glossary linking terms to technical assets. The lesson is CDGC's scope — catalog (discoverable), lineage (traceable), classification (AI-assisted governance), and glossary (shared language) — with CLAIRE doing the classification pass at a scale no human could, the substance of the CDGC Professional certification.
 
-**Negative test:** Governing a large estate by hand — analysts manually documenting and classifying thousands of columns. It never finishes and drifts immediately; CLAIRE's automated scanning, lineage capture, and auto-classification is what makes enterprise governance feasible, with humans reviewing rather than labeling from scratch.
+**Negative test:** Governing a large environment by hand — analysts manually documenting and classifying thousands of columns. It never finishes and drifts immediately; CLAIRE's automated scanning, lineage capture, and auto-classification is what makes enterprise governance feasible, with humans reviewing rather than labeling from scratch.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

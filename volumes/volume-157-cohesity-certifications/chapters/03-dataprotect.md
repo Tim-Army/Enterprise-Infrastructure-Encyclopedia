@@ -28,7 +28,7 @@ Together they place copies across media and locations — the "2" and "1" of 3-2
 
 ## Recovery: the point of it all
 
-A backup you cannot **recover** is worthless — recovery is the entire point, and it is where backup products prove themselves. DataProtect emphasizes **fast, flexible recovery**: restore a single file, an entire VM, a database, or thousands of VMs at once, to the original or an alternate location. Cohesity's architecture supports **instant mass restore** — bringing many workloads back rapidly, which is exactly what a ransomware recovery demands (you may need to restore your whole estate at once, quickly). The measure of a backup platform is not how it backs up but **how fast and reliably it recovers**, especially at scale under pressure. The lab models recovery.
+A backup you cannot **recover** is worthless — recovery is the entire point, and it is where backup products prove themselves. DataProtect emphasizes **fast, flexible recovery**: restore a single file, an entire VM, a database, or thousands of VMs at once, to the original or an alternate location. Cohesity's architecture supports **instant mass restore** — bringing many workloads back rapidly, which is exactly what a ransomware recovery demands (you may need to restore your whole environment at once, quickly). The measure of a backup platform is not how it backs up but **how fast and reliably it recovers**, especially at scale under pressure. The lab models recovery.
 
 ## Deduplication and consolidation
 
@@ -61,7 +61,7 @@ copies = ["local (site-A)", f"replicated ({POLICY['replicate_to']})", "archived 
 print(f"   3-2-1 realized: {len(copies)} copies across media/sites -> {copies}\n")
 
 # ransomware hits -> mass restore all workloads at once
-print("Ransomware strikes -> recover the WHOLE estate:")
+print("Ransomware strikes -> recover the WHOLE environment:")
 import time
 restored = len(WORKLOADS)
 print(f"   instant mass restore: {restored}/{len(WORKLOADS)} workloads recovered together")
@@ -74,7 +74,7 @@ print("restore a ransomware recovery demands. Global dedup makes storing it all 
 EOF
 ```
 
-**Expected result:** One "gold" policy governing many workloads (frequency, retention, replication, archival) realizing 3-2-1 across three copies, then an instant mass restore of the whole estate. The DataProtect lesson is that policy-based protection makes protecting thousands of workloads manageable, replication and archival place copies across sites and media, and fast flexible recovery — especially mass restore under ransomware — is the whole point, with global deduplication making it affordable at scale.
+**Expected result:** One "gold" policy governing many workloads (frequency, retention, replication, archival) realizing 3-2-1 across three copies, then an instant mass restore of the whole environment. The DataProtect lesson is that policy-based protection makes protecting thousands of workloads manageable, replication and archival place copies across sites and media, and fast flexible recovery — especially mass restore under ransomware — is the whole point, with global deduplication making it affordable at scale.
 
 **Negative test:** Scripting backups per workload and measuring success by backup completion. Per-job sprawl is fragile and unauditable, and a backup that completes but cannot be recovered quickly at scale fails the only test that matters — recovery.
 

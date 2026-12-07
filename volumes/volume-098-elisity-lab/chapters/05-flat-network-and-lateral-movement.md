@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Establish and record the estate's baseline reachability with a repeatable script.
+- Establish and record the environment's baseline reachability with a repeatable script.
 - Prove that an unsegmented (fully forwarding) network permits lateral movement across the enforcement point.
 - Frame the legitimate flows and the identities behind them, so identity-based policy has a specification.
 

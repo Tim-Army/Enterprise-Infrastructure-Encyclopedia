@@ -8,7 +8,7 @@ See the [master glossary](../../GLOSSARY.md) for cross-volume terms.
 - **Connected Security** — Juniper's model in which central management and threat intelligence drive enforcement, including reactive containment of infected hosts via dynamic address groups.
 - **Dynamic address group** — an address group whose membership is fed dynamically (by a feed, Policy Enforcer, or an operator); a standing policy that denies the group contains any member without a rule edit.
 - **host-inbound-traffic** — the zone setting that permits traffic *to the SRX itself* (e.g. ping, ssh); zones deny even this by default, illustrating the default-deny posture.
-- **Policy Enforcer** — the Junos component that connects Security Director to threat feeds (ATP Cloud, SecIntel) and pushes dynamic containment updates to the SRX estate.
+- **Policy Enforcer** — the Junos component that connects Security Director to threat feeds (ATP Cloud, SecIntel) and pushes dynamic containment updates to the SRX environment.
 - **Security Director** — Juniper's central manager for authoring and templating SRX security policy across many devices.
 - **Security policy** — an ordered rule within a from-zone/to-zone context matching source/destination address and application, with a permit or deny action; first match wins, default is deny.
 - **Security zone** — a named grouping of interfaces/segments; the SRX denies inter-zone traffic unless a policy permits it, and will not forward through an interface not in a zone.

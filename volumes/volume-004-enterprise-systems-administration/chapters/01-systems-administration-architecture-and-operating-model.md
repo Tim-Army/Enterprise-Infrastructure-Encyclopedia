@@ -14,7 +14,7 @@
 - Map ITIL-aligned service management processes (incident, problem, change,
   request) to the day-to-day work of a systems administrator.
 - Explain the role of a management plane — jump hosts, out-of-band access,
-  configuration management, and monitoring — in a cross-platform estate.
+  configuration management, and monitoring — in a cross-platform environment.
 - Identify the tooling categories every enterprise administration function
   depends on and how they interact.
 - Design a tiered support and escalation model with defined service levels.
@@ -154,7 +154,7 @@ change-approval tooling that governs the rest of IT.
   environments (PCI DSS, SOX). Build this into the change-management
   workflow rather than relying on informal review.
 - **Tooling sprawl.** Every additional point tool (a second ticketing
-  system, a one-off monitoring agent) adds an integration and an audit
+  system, a one-time monitoring agent) adds an integration and an audit
   surface. Favor platforms that integrate with the existing identity and
   observability stack over best-of-breed tools that do not.
 - **On-call sustainability.** A tiered support model (below) only works if
@@ -369,10 +369,10 @@ Get-ComputerInfo -Property CsName,OsName,OsVersion,OsArchitecture
 
 **Expected result:** each host reports its name, OS, and version — an accurate inventory (OS,
 version, role, owner) is the foundation of administration: you cannot patch, secure, or troubleshoot
-what you have not inventoried, and cross-platform estates need consistent facts from both Linux and
+what you have not inventoried, and cross-platform environments need consistent facts from both Linux and
 Windows.
 
-**Negative test:** manage an estate with no inventory; you miss unpatched or unknown hosts — an
+**Negative test:** manage an environment with no inventory; you miss unpatched or unknown hosts — an
 authoritative inventory (ideally automated) is the prerequisite for every other discipline.
 
 **Rollback:** none (read-only).

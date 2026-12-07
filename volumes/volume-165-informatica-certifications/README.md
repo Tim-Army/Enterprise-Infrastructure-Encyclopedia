@@ -14,7 +14,7 @@
 
 ## Overview
 
-**Informatica** is the plumbing and governance of the enterprise data estate — the vendor whose tools **move**,
+**Informatica** is the plumbing and governance of the enterprise data environment — the vendor whose tools **move**,
 **cleanse**, **master**, **govern**, and **catalog** data for large organizations. If integration moves data
 and analytics consume it, Informatica is the layer that makes the data **integrated, trustworthy, governed, and
 discoverable** in between. Its cloud platform, **IDMC (the Intelligent Data Management Cloud)**, is a single
@@ -87,7 +87,7 @@ Two tiers across the IDMC modules and PowerCenter:
 ## See also
 
 - [Volume XLIX — Snowflake](../volume-049-snowflake-certifications/README.md) — a cloud data platform Informatica loads and governs.
-- [Volume XLVIII — Databricks](../volume-048-databricks-certifications/README.md) — a lakehouse in the same data estate.
+- [Volume XLVIII — Databricks](../volume-048-databricks-certifications/README.md) — a lakehouse in the same data environment.
 - [Volume CLVIII — Cloudera](../volume-158-cloudera-certifications/README.md) — a hybrid data platform Informatica integrates.
 - [Volume CLXI — Qlik](../volume-161-qlik-certifications/README.md) and [Volume CLIV — Tableau](../volume-154-tableau-certifications/README.md) — analytics that depend on trustworthy data.
 - [Volume CLX — MuleSoft](../volume-160-mulesoft-certifications/README.md) — an API/application-integration peer.

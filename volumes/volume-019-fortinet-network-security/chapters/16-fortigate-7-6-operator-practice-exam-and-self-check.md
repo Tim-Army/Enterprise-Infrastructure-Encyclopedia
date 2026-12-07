@@ -2014,7 +2014,7 @@ cleaner answer-hidden experience.
 - C. The number of configured local users and groups
 - D. The number of days until licenses expire
 
-**Answer:** A, B — Active VPN tunnels and SSL sessions reflect real-time processing load and are useful performance indicators. Local-user counts and license expiry are inventory or lifecycle facts, not live performance measurements.
+**Answer:** A, B — Active VPN tunnels and SSL sessions reflect real-time processing load and are useful performance indicators. Local-user counts and license expiration are inventory or lifecycle facts, not live performance measurements.
 
 **208.** What advantage comes from creating individual administrator accounts on a FortiGate instead of sharing one?
 

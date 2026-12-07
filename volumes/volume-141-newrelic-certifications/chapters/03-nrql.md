@@ -110,7 +110,7 @@ EOF
 
 ```bash
 python3 - <<'EOF'
-EVENTS_PER_DAY   = 40_000_000      # Transaction events, busy estate
+EVENTS_PER_DAY   = 40_000_000      # Transaction events, busy environment
 METRIC_POINTS_PER_DAY = 1440       # one aggregate per minute per series
 SCAN_COST_PER_M  = 1.0             # arbitrary units per million records scanned
 
@@ -130,7 +130,7 @@ for q, freq, days, repeated in QUESTIONS:
     elif repeated:
         verdict = f"METRIC — {ev_total/max(mt_total,1e-9):,.0f}x cheaper at {runs} runs/day"
     else:
-        verdict = "either; events fine for a one-off"
+        verdict = "either; events fine for a one-time case"
     print(f"{q:58}{ev_total:>13,.1f}{mt_total:>13,.4f}   {verdict}")
 
 print("\nThe rule: EXPLORE on events, STANDARDIZE on metrics.")

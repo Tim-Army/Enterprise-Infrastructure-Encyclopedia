@@ -35,7 +35,7 @@ administrator will encounter, often in combination:
 1. **Interactive Anaconda installation.** The graphical or text-mode
    installer (`anaconda`) walks through language, storage, network, and
    software selection, and writes the result to disk directly. This
-   remains the standard method for one-off systems, lab builds, and
+   remains the standard method for one-time systems, lab builds, and
    initial image creation.
 2. **Kickstart-driven automated installation.** Anaconda can consume a
    Kickstart file (`ks.cfg`) that declares every installation decision
@@ -183,7 +183,7 @@ plane.
   blueprints are frequently stored in source control or baked into
   images; embedding a username and password for registration in those
   artifacts is a credential-leak risk. Activation keys scoped to a
-  specific set of repositories and an expiry policy are the safer
+  specific set of repositories and an expiration policy are the safer
   automation primitive.
 
 ## Implementation and Automation

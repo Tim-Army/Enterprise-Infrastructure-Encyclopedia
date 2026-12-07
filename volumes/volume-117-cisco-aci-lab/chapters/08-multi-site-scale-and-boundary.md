@@ -34,7 +34,7 @@
 
 **Track 1 & 2 — Walkthrough.** ACI's segmentation has boundaries:
 
-- **It governs traffic on the fabric.** Endpoints not attached to the ACI fabric are outside its enforcement; hybrid estates need consistent policy across ACI and non-ACI (Cisco Cloud ACI/other controllers or host controls).
+- **It governs traffic on the fabric.** Endpoints not attached to the ACI fabric are outside its enforcement; hybrid environments need consistent policy across ACI and non-ACI (Cisco Cloud ACI/other controllers or host controls).
 - **Contracts are L3/L4 plus service graphs.** Deep application/protocol control needs an inserted service device or a host/OT-aware control.
 - **Model complexity.** The tenant/AP/EPG/BD/VRF/contract model is powerful but easy to misconfigure; disciplined naming and templates matter.
 

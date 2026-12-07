@@ -11,7 +11,7 @@ network-design certification, comprising a qualifying Written exam
 design and business alignment. Introduced in Chapter 01.
 
 **Constraint** — A limit on the solution space — budget, existing
-estate, team skills, timeline, regulation — that eliminates design
+environment, team skills, timeline, regulation — that eliminates design
 options; surfaced early because it narrows choices fastest. Introduced
 in Chapter 01.
 

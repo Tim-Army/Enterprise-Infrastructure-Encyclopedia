@@ -30,7 +30,7 @@ A workable sequence for most people:
 
 1. **Start with a Qualification (HQT) credential** in your area — Associate for foundational knowledge, Professional for role-based competency (e.g. VSP 360 Storage Administration, HQT-6742). These are **accessible** (some open-book), medium-stakes, and prove you know the platform.
 2. **Deepen with a Certification (HCE) credential** — Specialist or Expert — the **high-stakes, proctored, hands-on** proof of real-world skill, when you are ready to demonstrate depth.
-3. **Broaden across tracks** if useful — a storage admin who adds Data Protection and Ops Center is far more capable across the estate.
+3. **Broaden across tracks** if useful — a storage admin who adds Data Protection and Ops Center is far more capable across the environment.
 4. **Recertify** — credentials are valid **2–3 years**, so plan to renew as the platform evolves.
 
 Because HQT exams are the accessible entry and HCE the rigorous depth, the natural climb is **HQT → HCE** within your track. The lab sequences a plan.
@@ -101,7 +101,7 @@ log = []
 log.append("STORAGE (VSP 360): provisioned 500GB thin LDEV -> db-server (flash tier, RAID-6)")
 # 2) PROTECT: local snapshot + remote async replication for DR
 log.append("PROTECT: Thin Image snapshot (local) + Universal Replicator to site B (async DR, small RPO)")
-# 3) OPS CENTER: automate + analyze the estate
+# 3) OPS CENTER: automate + analyze the environment
 log.append("OPS CENTER: Automator provisioned to a gold template; Analyzer forecasts pool full in 30 days")
 # 4) OBJECT + CLOUD: archive cold data, tier to cloud
 log.append("OBJECT (Content Platform): archived backups with WORM retention; cold objects tiered to cloud (S3)")
@@ -112,7 +112,7 @@ print("CAPSTONE — Hitachi Vantara data infrastructure end to end:\n")
 for step in log: print(f"   {step}")
 print()
 print("STORAGE (VSP) holds the data on redundant enterprise arrays; PROTECT (snapshots + replication)")
-print("keeps it safe for DR; OPS CENTER automates + analyzes the estate; OBJECT storage archives it")
+print("keeps it safe for DR; OPS CENTER automates + analyzes the environment; OBJECT storage archives it")
 print("(WORM, cloud-tiered); and PENTAHO integrates + analyzes it. Hold -> protect -> manage -> archive")
 print("-> analyze — enterprise DATA INFRASTRUCTURE, and what this volume's certifications prepare you to run.")
 EOF

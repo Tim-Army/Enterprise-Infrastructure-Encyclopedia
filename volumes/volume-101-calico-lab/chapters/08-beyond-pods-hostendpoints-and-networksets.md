@@ -8,7 +8,7 @@
 
 ## The problem restated
 
-Every other lab in this series ends with the agentless PLC — a device that runs no agent. In Kubernetes the analog is an endpoint Calico does **not** run a CNI on: something **outside the cluster**. A pod cannot be the only kind of thing you segment; real estates have external databases, SaaS endpoints, and OT devices on the wire. Calico governs those with **NetworkSets** (named groups of external IPs/CIDRs) and enforces policy for the node itself with **HostEndpoints**.
+Every other lab in this series ends with the agentless PLC — a device that runs no agent. In Kubernetes the analog is an endpoint Calico does **not** run a CNI on: something **outside the cluster**. A pod cannot be the only kind of thing you segment; real environments have external databases, SaaS endpoints, and OT devices on the wire. Calico governs those with **NetworkSets** (named groups of external IPs/CIDRs) and enforces policy for the node itself with **HostEndpoints**.
 
 ## Hands-On Lab
 

@@ -9,7 +9,7 @@
 
 ## Why Connect exists
 
-Most Kafka data comes from, or goes to, systems that are not Kafka: databases, object stores, search indexes, warehouses, SaaS APIs. Writing a bespoke producer or consumer for each integration means re-implementing the same concerns every time — offset tracking, restarts, scaling, retries, schema handling, error routing.
+Most Kafka data comes from, or goes to, systems that are not Kafka: databases, object stores, search indexes, warehouses, SaaS APIs. Writing a custom producer or consumer for each integration means re-implementing the same concerns every time — offset tracking, restarts, scaling, retries, schema handling, error routing.
 
 **Kafka Connect** is the framework that solves those once. You configure a connector declaratively (JSON) instead of writing integration code, and Connect handles the plumbing.
 

@@ -83,7 +83,7 @@ Both legitimate flows work; lateral movement is denied at source, destination, a
 
 **Negative test.** Revert `tf-db01` to the observing (permissive) posture and re-run the HMI misuse; it reaches again. Observation detects; only enforcement blocks. Re-enforce.
 
-**Rollback.** Leave the enforced estate for Chapter 09.
+**Rollback.** Leave the enforced environment for Chapter 09.
 
 ## Summary and Completion Checklist
 

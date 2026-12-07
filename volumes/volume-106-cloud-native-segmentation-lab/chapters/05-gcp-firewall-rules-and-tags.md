@@ -191,4 +191,4 @@ Now even `web` is blocked, because the deny (700) beats the allow (790). Restore
 - [ ] Lateral `hmi → db` demonstrated across a broad `allow-internal`.
 - [ ] Database segmented by **network tags**, then by the stronger **service-account** target.
 - [ ] GCP's network-wide, priority-ordered model understood.
-- [ ] Estate left running for Chapter 06.
+- [ ] Environment left running for Chapter 06.

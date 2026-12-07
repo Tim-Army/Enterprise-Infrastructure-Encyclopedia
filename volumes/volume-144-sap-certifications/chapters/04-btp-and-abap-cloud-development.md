@@ -129,7 +129,7 @@ EOF
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
-### Lab 4.3 — Integration is where the estate's risk lives
+### Lab 4.3 — Integration is where the environment's risk lives
 
 **Objective:** Map the integration surface of a real SAP landscape.
 
@@ -144,7 +144,7 @@ FLOWS = [
   ("S/4HANA core", "bank/tax gateway", "payments, filings", "critical"),
   ("S/4HANA core", "data lake", "analytics extracts", "important"),
 ]
-print(f"{len(SYSTEMS)} systems, {len(FLOWS)} integration flows — the CONNECTIVE tissue of the estate:\n")
+print(f"{len(SYSTEMS)} systems, {len(FLOWS)} integration flows — the CONNECTIVE tissue of the environment:\n")
 crit = 0
 for a, b, what, sev in FLOWS:
     if sev == "critical": crit += 1
@@ -158,12 +158,12 @@ print("    'error' is in neither SuccessFactors nor S/4HANA, it is BETWEEN them"
 print("  - integration monitoring/error-handling is its own discipline (dead-letter")
 print("    queues, retries, idempotency — the Confluent lessons, Vol CXXXV)")
 print("\nThis is why Integration Developer is a distinct certification: in a")
-print("multi-system SAP estate, the person who owns the flows between systems owns")
+print("multi-system SAP environment, the person who owns the flows between systems owns")
 print("the failure modes nobody else can see — the seams, not the boxes.")
 EOF
 ```
 
-**Expected result:** A seven-system estate with six integration flows, most business-critical, owned by the Integration Developer. The seams-not-boxes framing is the lesson — each system is fine alone, the failures live between them, and integration monitoring is its own discipline (the same dead-letter/retry/idempotency concerns from the Confluent volume).
+**Expected result:** A seven-system environment with six integration flows, most business-critical, owned by the Integration Developer. The seams-not-boxes framing is the lesson — each system is fine alone, the failures live between them, and integration monitoring is its own discipline (the same dead-letter/retry/idempotency concerns from the Confluent volume).
 
 **Negative test:** Staffing an SAP landscape with module consultants and no integration owner. The systems each work; the employee-master sync fails silently at month-end, and nobody owns the space between the boxes.
 
@@ -174,4 +174,4 @@ EOF
 - [ ] BTP understood as the side-by-side extension platform serving the clean-core principle.
 - [ ] ABAP Cloud's released-APIs-only restriction understood as the upgrade-durability guarantee.
 - [ ] RAP and Joule-assisted development placed, with the developer owning clean-core judgment.
-- [ ] The BTP certifications mapped to three jobs, with integration recognized as where estate risk lives.
+- [ ] The BTP certifications mapped to three jobs, with integration recognized as where environment risk lives.

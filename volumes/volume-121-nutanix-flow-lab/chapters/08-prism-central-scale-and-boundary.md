@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Understand the management model: Prism Central scope, per-node licensing, and the DR replication constraint.
-- Show how categories carry scale: policy size is constant as the estate grows.
+- Show how categories carry scale: policy size is constant as the environment grows.
 - State the honest boundary of hypervisor-tier enforcement.
 
 ## Hands-On Lab
@@ -49,7 +49,7 @@ echo "rules before=$RULES_BEFORE after=$RULES_AFTER"
 rules before=7 after=7
 ```
 
-Four more "web servers" joined the policy; the ruleset did not grow by one line. Address-based firewalls grow linearly with the estate — category-based policy does not.
+Four more "web servers" joined the policy; the ruleset did not grow by one line. Address-based firewalls grow linearly with the environment — category-based policy does not.
 
 **Negative test.** List the set (`sudo nft list set bridge flow apptier_web`) — membership grew from two to six; the *sets* absorb the scale so the *rules* never do.
 

@@ -59,7 +59,7 @@ The Associate is genuinely free (code `acemulticloud`, includes the exam) and ne
 
 ```bash
 cat > my-multicloud-design.md <<'EOF'
-Estate: ___ VPCs across AWS/Azure/GCP/OCI; ___ regions
+Environment: ___ VPCs across AWS/Azure/GCP/OCI; ___ regions
 Transit:   full-mesh peered transits? single backbone? (Ch04)
 HA:        active-active pairs everywhere (Ch04)
 Segment:   network domains: prod/dev/shared; DCF policy for east-west (Ch04, Ch06)

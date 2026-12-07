@@ -15,7 +15,7 @@
 
 ## Theory and Architecture
 
-### Media resources: the estate's signal-processing pool
+### Media resources: the environment's signal-processing pool
 
 Some call features need media manipulation beyond two endpoints
 exchanging RTP: **conference bridges** mix audio (hardware DSP on
@@ -164,7 +164,7 @@ concealment seconds quantify what "sounded bad" means.
   queue.
 - SRTP through media resources deliberately: secure conferences
   need secure-capable bridges (CMS or secure DSP profiles) — an
-  estate-wide SRTP posture includes its media resources.
+  environment-wide SRTP posture includes its media resources.
 - MOH sources licensed and controlled — the copyright dimension of
   hold music is a real compliance item this encyclopedia's scope
   rules would remind you to respect.

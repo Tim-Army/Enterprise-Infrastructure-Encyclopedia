@@ -5,7 +5,7 @@
 - Describe the Cisco collaboration stack — call control, applications,
   edge, endpoints, and cloud — and how the pieces interlock
 - Compare deployment models: on-premises, cloud (Webex), and the
-  hybrid estate most enterprises actually run
+  hybrid environment most enterprises actually run
 - Explain the infrastructure collaboration depends on: DNS, DHCP,
   NTP, TLS certificates, and the network services that break calls
   when they break
@@ -18,7 +18,7 @@
 
 ### The stack, from wire to meeting
 
-A collaboration estate is a layered system, and every layer appears
+A collaboration environment is a layered system, and every layer appears
 somewhere in this volume:
 
 | Layer | On-premises | Cloud |
@@ -37,7 +37,7 @@ feature logic. Around it: **IM and Presence** federates messaging,
 **Unity Connection** answers what CUCM routes to voicemail,
 **Expressway** publishes services through the DMZ without VPN, and
 gateways/**CUBE** connect to the PSTN and ITSPs. The **Webex** cloud
-delivers the same functions as a service, and the *hybrid* estate —
+delivers the same functions as a service, and the *hybrid* environment —
 cloud meetings and messaging with on-premises calling, joined by
 hybrid services and the edge — is both the common reality and the
 reason CLCOR v2.0 weights Cloud and Hybrid Services at 25%.
@@ -56,8 +56,8 @@ Infrastructure and Design domain tests exactly these dependencies:
 - **NTP** — clusters replicate and certificates validate on
   synchronized time; CUCM installation refuses un-synced clocks.
 - **TLS/PKI** — every modern flow is TLS: tomcat and CallManager
-  certificates, trust stores, and the expiry calendar that has taken
-  down more estates than any bug. Certificate discipline is a
+  certificates, trust stores, and the expiration calendar that has taken
+  down more environments than any bug. Certificate discipline is a
   first-class operational duty here.
 
 ### Availability as design
@@ -84,9 +84,9 @@ the README's alignment tables map each to this volume's chapters.
 
 ## Design Considerations
 
-- **Follow the users, not the fashion**: estates with heavy PSTN,
+- **Follow the users, not the fashion**: environments with heavy PSTN,
   compliance recording, or analog dependencies keep on-premises call
-  control longer; greenfield knowledge-worker estates start in Webex
+  control longer; greenfield knowledge-worker environments start in Webex
   Calling. Most enterprises are hybrid for years — design the hybrid
   deliberately rather than accreting it.
 - **Cluster placement**: centralized call processing with SRST
@@ -95,13 +95,13 @@ the README's alignment tables map each to this volume's chapters.
   keypress.
 - **Size the certificate operation**: multi-server SAN certificates,
   a renewal calendar with owners, and automation where the platform
-  allows (Chapter 09) — decided at design time, not at first expiry.
+  allows (Chapter 09) — decided at design time, not at first expiration.
 - **DNS and DHCP are part of the collaboration design**, owned in the
   design document, not assumed from the network team.
 
 ## Implementation and Automation
 
-The volume's lab estate begins here: CUCM publisher and one
+The volume's lab environment begins here: CUCM publisher and one
 subscriber, IM&P, and Unity Connection as VMs (DevNet's collaboration
 sandbox provides the same set hosted). Foundation checks before any
 call flows:
@@ -171,14 +171,14 @@ Knowledge checks:
    chain in order and name the check at each step.
 2. Which SRV records serve on-premises discovery and MRA discovery
    respectively, and what consumes each?
-3. Why does certificate expiry cause outages disproportionate to its
-   apparent severity in collaboration estates?
+3. Why does certificate expiration cause outages disproportionate to its
+   apparent severity in collaboration environments?
 4. Name what still works — and what does not — at an SRST branch
    during a WAN outage.
 
 ## Hands-On Lab
 
-Stand up the volume's estate: CUCM publisher + subscriber, IM&P, and
+Stand up the volume's environment: CUCM publisher + subscriber, IM&P, and
 Unity Connection (local VMs or the DevNet sandbox), with the IOS XE
 DHCP scope carrying Option 150 and lab DNS carrying `_cisco-uds`.
 Verify: NTP status, replication runtimestate 2 on all nodes, SRV
@@ -190,7 +190,7 @@ the SRV query and the UDS request.
 
 ## Lab Verification
 
-Verification means the estate is replicated and time-synced, service
+Verification means the environment is replicated and time-synced, service
 discovery registered the client with no manual configuration, and the
 trace shows the SRV-to-UDS sequence. Until then, the lab is
 unverified.
@@ -200,7 +200,7 @@ unverified.
 
 ## Summary and Completion Checklist
 
-Collaboration is a layered estate — call control, applications, edge,
+Collaboration is a layered environment — call control, applications, edge,
 cloud — standing on infrastructure that tolerates no sloppiness: DNS,
 DHCP, NTP, and PKI are the first mile of every call and the first
 stop of every investigation. Availability is designed in clusters,
@@ -211,5 +211,5 @@ volume.
 - [ ] I can diagram the stack and its hybrid seams
 - [ ] I can name each infrastructure dependency and its failure
       symptom
-- [ ] My lab estate is replicated, synced, and discovery-registered
+- [ ] My lab environment is replicated, synced, and discovery-registered
 - [ ] I know which concentration matches my role

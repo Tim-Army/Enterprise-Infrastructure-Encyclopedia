@@ -1109,7 +1109,7 @@ forwards everything. Part F is the remedy.
 
 ### Lab 4.6 — Baseline snapshot set and boot order
 
-**Objective.** Establish a known-good restore point for the whole estate
+**Objective.** Establish a known-good restore point for the whole environment
 and a repeatable start sequence.
 
 **Walkthrough**
@@ -1135,9 +1135,9 @@ that look like guest problems:
 3. `ct-win01` — last, it is the heaviest
 
 **Step 3.** Optional but recommended: create a Workstation folder to
-keep the estate together. In the library, right-click **My Computer →
+keep the environment together. In the library, right-click **My Computer →
 New Folder**, name it `ColorTokens-Lab`, and drag all five VMs into it.
-You can then power the whole estate on or off from the folder’s context
+You can then power the whole environment on or off from the folder’s context
 menu.
 
 **Step 4.** Run a full reachability matrix from `ct-gw`, which can see

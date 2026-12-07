@@ -34,7 +34,7 @@ awk '$5!="cve=none"{print "PRIORITIZE segmentation around " $1 " (" $5 ")"}' /et
 
 **Design walkthrough.** Collectors are placed per site/cell (often at each Purdue level boundary) and feed one xDome tenant; zones map naturally to Purdue levels (L0–L1 devices, L2 supervisory, L3 site operations), and the derived policies enforce the **Purdue segmentation** every OT reference architecture calls for. Adding a site is adding a collector and enforcer integration, not re-architecting.
 
-**Expected result (on paper).** A design note: collectors per cell, zones per Purdue level, policy pushed to the firewalls/NAC at each boundary, one tenant for estate-wide visibility.
+**Expected result (on paper).** A design note: collectors per cell, zones per Purdue level, policy pushed to the firewalls/NAC at each boundary, one tenant for environment-wide visibility.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

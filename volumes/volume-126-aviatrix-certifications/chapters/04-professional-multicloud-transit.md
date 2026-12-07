@@ -48,7 +48,7 @@ sudo ip netns exec tgwA ip route | grep 10.30
 
 **Expected result:** Two transit gateways peered, each carrying a route to the other's spoke CIDR — the multicloud backbone. In Aviatrix the Controller does this propagation automatically (with route filtering); here you see the routes it would program.
 
-**Negative test:** Propagate without filtering and include an overlapping CIDR — ambiguous routing; Aviatrix transit uses route filtering and NAT to keep overlapping estates deterministic, a Professional topic.
+**Negative test:** Propagate without filtering and include an overlapping CIDR — ambiguous routing; Aviatrix transit uses route filtering and NAT to keep overlapping environments deterministic, a Professional topic.
 
 **Rollback:** Keep for the next lab.
 

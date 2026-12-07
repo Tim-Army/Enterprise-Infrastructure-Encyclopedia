@@ -63,7 +63,7 @@ An error occurred (InvalidSubnet.Conflict) ... overlaps with another subnet
 
 Overlap is rejected — the VPC enforces non-overlapping subnets.
 
-**Rollback.** Deferred to Chapter 09 (the estate must persist across this chapter).
+**Rollback.** Deferred to Chapter 09 (the environment must persist across this chapter).
 
 ### Exercise 3.2 — Launch three instances behind one permissive SG
 
@@ -284,4 +284,4 @@ BLOCKED
 - [ ] Lateral `hmi → db` demonstrated on the flat SG.
 - [ ] Database segmented by a **web-SG-referencing** rule (identity, not IP).
 - [ ] NACL added as stateless subnet defense; the return-traffic trap reproduced and fixed.
-- [ ] Estate left running for Chapter 06; teardown scheduled for Chapter 09.
+- [ ] Environment left running for Chapter 06; teardown scheduled for Chapter 09.

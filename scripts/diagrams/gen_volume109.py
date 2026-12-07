@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume CIX (Fortinet ISFW + VDOM Build-It-Yourself Lab) topology.
 
-Chapter 1: a FortiGate placed internally (ISFW) segments a four-zone estate.
+Chapter 1: a FortiGate placed internally (ISFW) segments a four-zone environment.
 web (zone APP), db (zone DB, :5432), hmi (zone MGMT), plc (zone OT, :502).
 Firewall policies permit APP->DB PGSQL and MGMT->OT MODBUS and rely on the
 implicit deny; the MGMT->DB (hmi->db) lateral flow is denied. The OT tier is
@@ -22,7 +22,7 @@ def ch01():
         subtitle="A FortiGate ISFW enforces zone policies (permit APP->DB, MGMT->OT; implicit deny), and the OT tier is isolated in its own VDOM crossed only by a scoped inter-VDOM link",
         svg_title="Chapter 1 lab topology: a FortiGate internal segmentation firewall enforcing zone policies with the OT tier in its own VDOM",
         svg_desc="A FortiGate placed inside the network as an Internal Segmentation Firewall segments a four-zone "
-                 "estate. web is in zone APP, db is in zone DB listening on 5432, hmi is in zone MGMT, and plc is in "
+                 "environment. web is in zone APP, db is in zone DB listening on 5432, hmi is in zone MGMT, and plc is in "
                  "zone OT listening on 502. Firewall policies permit APP to DB with the PGSQL service and MGMT to OT "
                  "with the MODBUS service, and the FortiGate implicit deny drops everything else, including the MGMT "
                  "to DB lateral flow from hmi to db. The OT tier is moved into its own VDOM, so IT to OT traffic "

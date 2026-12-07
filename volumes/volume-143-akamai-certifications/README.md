@@ -18,7 +18,7 @@
 Akamai runs one of the internet's largest edge platforms and sells three businesses on it — delivery &
 performance, security, and cloud computing. The immediate contrast is with
 [Cloudflare (CXLII)](../volume-142-cloudflare-certifications/README.md): where Cloudflare is one
-configuration model on one network with a self-serve free tier, Akamai is an enterprise estate — richer
+configuration model on one network with a self-serve free tier, Akamai is an enterprise environment — richer
 per-product, configured per product, learned per course, priced per conversation — and the credential
 program mirrors that exactly.
 
@@ -63,7 +63,7 @@ and drifted configs are the same failure at four layers.
 - Compute byte-weighted offload and run the RUM steering loop.
 - Operate the WAF/bot/API-security stack defensively, on the evaluate-then-enforce ladder.
 - Design label-based segmentation policy and quantify blast-radius containment.
-- Place Akamai Cloud by data gravity and manage the estate as code.
+- Place Akamai Cloud by data gravity and manage the environment as code.
 
 ## Prerequisites
 

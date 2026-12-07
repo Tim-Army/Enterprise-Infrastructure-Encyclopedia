@@ -116,7 +116,7 @@ PY
 ladder plan.
 
 **Negative test:** let a cert lapse past **two years**; it's no longer current — **re-examine** ahead
-of expiry.
+of expiration.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

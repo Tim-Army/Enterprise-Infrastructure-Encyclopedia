@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - State what this lab builds and the two tracks it is written on (a real Illumio PCE and VEN, or the native enforcement equivalent).
-- Read the topology, address plan, and resource budget for the five-VM estate.
+- Read the topology, address plan, and resource budget for the five-VM environment.
 - Assemble the bill of materials before starting.
 - Explain why the OT segment deliberately has no host adapter, and why Illumio protects the device on it without an agent.
 
@@ -13,7 +13,7 @@
 
 This is a self-contained, build-it-yourself microsegmentation lab. You will construct a five–virtual-machine enterprise in miniature on a single Windows 11 host, deliberately break it to prove that a flat network lets an attacker move sideways, and then apply **Illumio** segmentation to contain that movement.
 
-The estate you build is intentionally heterogeneous, because that heterogeneity is the whole reason a platform like Illumio exists. You will end up with modern Linux servers, a Windows server, and an unpatchable "programmable logic controller" that cannot accept a security agent — the exact mix that forces an architect to enforce policy in more than one place: with an agent on the hosts that can take one, and from a managed neighbor for the host that cannot.
+The environment you build is intentionally heterogeneous, because that heterogeneity is the whole reason a platform like Illumio exists. You will end up with modern Linux servers, a Windows server, and an unpatchable "programmable logic controller" that cannot accept a security agent — the exact mix that forces an architect to enforce policy in more than one place: with an agent on the hosts that can take one, and from a managed neighbor for the host that cannot.
 
 Illumio's model is worth stating on page one, because it shapes every later chapter:
 
@@ -86,7 +86,7 @@ Three isolated Layer 2 segments, joined by a single multi-homed Linux router tha
 
 ![Lab topology: the Windows 11 host, three VMware virtual networks (VMnet8 NAT "IT/Corporate", VMnet2 host-only "Data Center", VMnet3 host-only "OT Cell"), the five virtual machines, and the legitimate versus lateral-movement flows. il-gw is the sole path between segments and the managed enforcement point protecting the agentless PLC.](../../../diagrams/volume-094-illumio-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM IT/OT estate this lab builds: VENs on the Data Center servers and the router, the agentless PLC protected by an enforcement boundary on its managed neighbor (il-gw), the two legitimate east-west flows allowed, and the compromised-HMI-to-database lateral movement denied.*
+*Figure 1-1. The five-VM IT/OT environment this lab builds: VENs on the Data Center servers and the router, the agentless PLC protected by an enforcement boundary on its managed neighbor (il-gw), the two legitimate east-west flows allowed, and the compromised-HMI-to-database lateral movement denied.*
 
 A text-only rendering of the same topology follows for reference:
 

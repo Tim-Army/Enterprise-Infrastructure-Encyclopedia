@@ -72,7 +72,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## V
 
-- **validity (Associate no-expiry vs 3-year)** — Ch. 01, 09
+- **validity (Associate no-expiration vs 3-year)** — Ch. 01, 09
 - **VPP (Volume Purchase Program)** — Ch. 05
 
 ## Z

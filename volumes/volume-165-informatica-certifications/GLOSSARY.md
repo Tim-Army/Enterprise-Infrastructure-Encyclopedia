@@ -4,7 +4,7 @@
 |:---|:---|
 | **CLAIRE** | Informatica's AI/ML metadata-intelligence engine — the "Intelligent" in IDMC. It reasons over the metadata fabric to recommend and automate data-management work: suggesting mappings, discovering and classifying sensitive data, recommending quality rules, matching records, and auto-curating the catalog. |
 | **Cloud Application Integration (CAI)** | The IDMC module for real-time application/API integration — processes that orchestrate service connectors in response to API calls or events, the request/response counterpart to CDI's batch mappings. |
-| **Cloud Data Governance & Catalog (CDGC)** | The IDMC module that scans, catalogs, and governs the data estate — catalog (searchable inventory), lineage (source-to-report paths), business glossary, ownership/stewardship, and policy/classification. |
+| **Cloud Data Governance & Catalog (CDGC)** | The IDMC module that scans, catalogs, and governs the data environment — catalog (searchable inventory), lineage (source-to-report paths), business glossary, ownership/stewardship, and policy/classification. |
 | **Cloud Data Integration (CDI)** | The core IDMC module for batch/bulk ETL/ELT — the cloud successor to PowerCenter. Data flows from a source through transformations to a target in a visual mapping. |
 | **Cloud Data Quality** | The IDMC module that makes data trustworthy — profiling to discover the actual state, cleansing and standardization to fix it, and validation/scorecards/monitoring to prove and track it. |
 | **Cloud Mapping Designer** | The browser canvas in CDI where you build a mapping — dragging a source, adding transformation objects, wiring them, and ending at a target. |

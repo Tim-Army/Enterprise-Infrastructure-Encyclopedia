@@ -117,7 +117,7 @@ print("Note: the lifetime OSCP earned alongside it does NOT expire.")
 PY
 ```
 
-**Expected result:** a three-year expiry and the renewal options, plus the note
+**Expected result:** a three-year expiration and the renewal options, plus the note
 that the paired lifetime OSCP does not expire — the "+" model in practice.
 
 **Negative test:** assume every OffSec credential is lifetime; **OSCP+/OSCC/OSTH/

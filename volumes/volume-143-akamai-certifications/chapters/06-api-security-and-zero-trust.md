@@ -23,7 +23,7 @@ The discovery stage is the same lesson as [Cloudflare's API Shield chapter](../.
 
 ### API Security is not the WAF
 
-A common enterprise confusion the Architect credential exists to clear: **App & API Protector (Chapter 04) and API Security are different layers.** AAP applies request-level protections (injection, bots, rate limits) to traffic. API Security provides the *inventory, posture, and behavioral* layer — it knows your API estate as a set of specifications and normal behaviors, and catches the business-logic and posture problems that look like valid requests one at a time. You run both; they answer different questions.
+A common enterprise confusion the Architect credential exists to clear: **App & API Protector (Chapter 04) and API Security are different layers.** AAP applies request-level protections (injection, bots, rate limits) to traffic. API Security provides the *inventory, posture, and behavioral* layer — it knows your API environment as a set of specifications and normal behaviors, and catches the business-logic and posture problems that look like valid requests one at a time. You run both; they answer different questions.
 
 ## The Zero Trust portfolio
 
@@ -35,7 +35,7 @@ Akamai's north-south zero trust (user-to-application) is a portfolio, not a sing
 | **Secure Internet Access (SIA)** | SWG — egress filtering, formerly Enterprise Threat Protector | Cloudflare Gateway, Zscaler ZIA |
 | **Akamai MFA** | Phishing-resistant multifactor | — |
 
-The models map cleanly onto [Volume CXLII](../../volume-142-cloudflare-certifications/chapters/05-zero-trust-access.md) and [Volume XXXV (Zscaler)](../../volume-035-zscaler-zero-trust-exchange/README.md): EAA is per-application access replacing VPN, SIA is filtered egress, and the blast-radius arithmetic from those volumes transfers unchanged. What Akamai adds to the comparison is that this same vendor *also* sells the east-west half — Guardicore segmentation (Chapter 07) — so an Akamai estate can run both halves of zero trust under one roof, which is the volume's Chapter 07 hand-off.
+The models map cleanly onto [Volume CXLII](../../volume-142-cloudflare-certifications/chapters/05-zero-trust-access.md) and [Volume XXXV (Zscaler)](../../volume-035-zscaler-zero-trust-exchange/README.md): EAA is per-application access replacing VPN, SIA is filtered egress, and the blast-radius arithmetic from those volumes transfers unchanged. What Akamai adds to the comparison is that this same vendor *also* sells the east-west half — Guardicore segmentation (Chapter 07) — so an Akamai environment can run both halves of zero trust under one roof, which is the volume's Chapter 07 hand-off.
 
 ## Hands-On Lab
 
@@ -124,7 +124,7 @@ EOF
 
 ### Lab 6.3 — North-south and east-west under one vendor
 
-**Objective:** Map the full zero-trust picture an Akamai estate can assemble.
+**Objective:** Map the full zero-trust picture an Akamai environment can assemble.
 
 ```bash
 python3 - <<'EOF'
@@ -138,7 +138,7 @@ LAYERS = {
     ("Guardicore", "microsegmentation — contains lateral movement (Chapter 07)"),
   ],
 }
-print("An Akamai estate can run BOTH halves of zero trust:\n")
+print("An Akamai environment can run BOTH halves of zero trust:\n")
 for direction, prods in LAYERS.items():
     print(f"  {direction}:")
     for p, role in prods: print(f"     {p:12} {role}")
@@ -150,14 +150,14 @@ print("  move laterally to the database. EAA bounded the front door; Guardicore"
 print("  bounds the hallway. Neither substitutes for the other.")
 print("\nMost vendors sell one half. Cloudflare/Zscaler (Vols CXLII/XXXV) are")
 print("north-south-strong; the microseg vendors (Vol LXXXVII) are east-west.")
-print("Akamai selling both is the estate-consolidation pitch — and the reason this")
+print("Akamai selling both is the environment-consolidation pitch — and the reason this")
 print("volume's Chapter 07 is a Guardicore deep-dive rather than a footnote.")
 EOF
 ```
 
 **Expected result:** Akamai's north-south portfolio (EAA/SIA/MFA) and east-west product (Guardicore) mapped as complementary halves, with a scenario showing each bounding a different stage of an intrusion. The consolidation framing sets up Chapter 07 — this is the rare vendor selling both directions, so the segmentation half earns its own deep treatment.
 
-**Negative test:** Calling an estate "zero trust" with EAA alone. The front door is bounded; a compromised app still has the run of the hallway until east-west segmentation exists.
+**Negative test:** Calling an environment "zero trust" with EAA alone. The front door is bounded; a compromised app still has the run of the hallway until east-west segmentation exists.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

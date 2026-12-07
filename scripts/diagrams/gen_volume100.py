@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume C (Cisco Secure Workload Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the segmented IT/OT estate showing
+Chapter 1 (Lab Overview and Topology): the segmented IT/OT environment showing
 where Cisco Secure Workload enforcement lands -- an agent on the router and
 the three servers -- and the agentless PLC protected by policy on its managed
 neighbor cw-gw, with cw-gw as the single routing choke point between the three
@@ -19,9 +19,9 @@ OUT = "../../diagrams/volume-100-cisco-secure-workload-lab"
 
 def ch01():
     c = Canvas(960, 680,
-        title="Chapter 1 Lab Topology: Cisco Secure Workload Across an IT/OT Estate",
+        title="Chapter 1 Lab Topology: Cisco Secure Workload Across an IT/OT Environment",
         subtitle="Agents collect telemetry and enforce on each host firewall; ADM discovers the policy; cw-gw is the one routing choke point between three segments",
-        svg_title="Chapter 1 lab topology: a five-VM IT/OT estate segmented with Cisco Secure Workload, agents on the servers and neighbor-enforced protection for the PLC",
+        svg_title="Chapter 1 lab topology: a five-VM IT/OT environment segmented with Cisco Secure Workload, agents on the servers and neighbor-enforced protection for the PLC",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts three virtual-network segments joined by "
                  "one three-legged Linux router, cw-gw, which runs a Secure Workload agent and is the enforcement "
                  "point for the OT cell. The IT/Corporate segment (VMnet8 NAT, 192.168.170.0/24) carries the host, "

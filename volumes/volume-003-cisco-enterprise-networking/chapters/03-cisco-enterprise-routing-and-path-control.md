@@ -39,7 +39,7 @@ Diffusing Update Algorithm (DUAL) to guarantee loop-free paths and
 extremely fast convergence via pre-computed feasible successors. EIGRP has
 no strict area hierarchy; instead it relies on route summarization at
 manually chosen boundaries. EIGRP remains a valid, often simpler-to-operate
-choice in single-vendor Cisco estates, particularly where its faster
+choice in single-vendor Cisco environments, particularly where its faster
 default convergence and simpler configuration outweigh OSPF's
 vendor-neutral portability.
 
@@ -126,7 +126,7 @@ overlay's virtual network (VN) construct.
 
 - **OSPF vs. EIGRP** — default to OSPF in mixed-vendor environments, when
   future vendor diversity is plausible, or when standards-based
-  documentation/tooling matters; default to EIGRP in Cisco-only estates
+  documentation/tooling matters; default to EIGRP in Cisco-only environments
   where its simpler summarization model and faster native convergence are
   valuable and vendor lock-in is an accepted trade-off.
 - **Area/AS boundary placement** — align OSPF area boundaries (or EIGRP

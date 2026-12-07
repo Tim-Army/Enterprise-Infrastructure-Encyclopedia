@@ -4,7 +4,7 @@
 
 - Distinguish the four MELT telemetry types and choose the right one per question.
 - Place APM agents, the infrastructure agent, and integrations in the collection picture.
-- Organize an estate with entities, tags, and workloads.
+- Organize an environment with entities, tags, and workloads.
 - Add custom attributes so telemetry answers business questions, not just technical ones.
 
 *Exam relevance: NVF Section 1 (Observability Fundamentals — "core telemetry data types and monitoring agents"), Section 3 (Configuring Data — "instrumentation concepts… custom data and attributes, manage data through entities, tags, and workloads"), and APA Section 2 (Managing Agent Data — "instrumenting applications using APM agents, setting up application names, configuration settings, and tagging").*
@@ -115,7 +115,7 @@ WORKLOADS = {
 def slice_by(key, val):
     return [e[0] for e in ENTITIES if e[2].get(key)==val]
 
-print("TAGS slice the estate:")
+print("TAGS slice the environment:")
 print(f"   env:prod        -> {len(slice_by('env','prod'))} entities")
 print(f"   team:payments   -> {', '.join(slice_by('team','payments'))}")
 print(f"   tier:1          -> {len(slice_by('tier','1'))} entities")

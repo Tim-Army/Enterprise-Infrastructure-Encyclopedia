@@ -5,7 +5,7 @@
 | **Air gap** | Isolation of a backup copy from the production environment — physical (offline media) or logical (separate account/tenant, independent credentials, narrow replication window). |
 | **Application-consistent** | A backup taken with the application quiesced and its logs flushed, producing a recoverable state; required for anything transactional. |
 | **Auxiliary copy** | A duplicate of a backup to another location or medium; how the 3-2-1 rule is implemented. |
-| **Cleanroom Recovery** | Commvault's isolated, on-demand recovery environment built from known-good images — used both for real incident recovery away from a compromised estate and for non-disruptive recovery rehearsal. |
+| **Cleanroom Recovery** | Commvault's isolated, on-demand recovery environment built from known-good images — used both for real incident recovery away from a compromised environment and for non-disruptive recovery rehearsal. |
 | **Cloud Rewind** | Commvault's capability for rebuilding cloud applications and their dependencies in dependency order, not merely restoring individual resources. |
 | **CommCell** | One managed Commvault environment: CommServe, MediaAgents, agents, and storage libraries. |
 | **CommServe** | The control plane holding configuration, schedules, job history, and the index; losing it means losing the catalog that makes backup data findable. |

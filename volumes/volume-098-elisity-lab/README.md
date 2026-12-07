@@ -18,7 +18,7 @@ Volume XCVIII is a **hands-on lab volume**. Where
 [Volume LXXXVII (Microsegmentation Options)](../volume-087-microsegmentation-options/README.md)
 compares vendors and
 [its Chapter 13](../volume-087-microsegmentation-options/chapters/13-identity-based-and-overlay-independents.md)
-summarizes Elisity, this volume is the **build**: 30 walkthrough labs that construct the estate,
+summarizes Elisity, this volume is the **build**: 30 walkthrough labs that construct the environment,
 break it, and segment it.
 
 Elisity is the first **identity-based, network-enforced, agentless** platform in this lab series, and
@@ -73,4 +73,4 @@ Edge, and switch programming at scale — are marked **Design Exercise** with a 
 ## See also
 
 - [Volume LXXXVII — Microsegmentation Options](../volume-087-microsegmentation-options/README.md) — the vendor-neutral decision guide this lab pairs with.
-- [Volume XCIII — ColorTokens](../volume-093-colortokens-xshield-lab/README.md) through [Volume XCVII — TrueFort](../volume-097-truefort-lab/README.md) — the same estate contained with host-agent and agentless platforms.
+- [Volume XCIII — ColorTokens](../volume-093-colortokens-xshield-lab/README.md) through [Volume XCVII — TrueFort](../volume-097-truefort-lab/README.md) — the same environment contained with host-agent and agentless platforms.

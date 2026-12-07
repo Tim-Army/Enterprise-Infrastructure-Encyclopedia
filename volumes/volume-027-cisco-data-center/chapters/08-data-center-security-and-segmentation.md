@@ -9,7 +9,7 @@
 - Protect the control plane with CoPP and the first-hop toolkit
 - Secure the storage and compute planes — zoning as access control,
   KVM/CIMC discipline, firmware trust
-- Audit the estate: logging, time, and configuration integrity as
+- Audit the environment: logging, time, and configuration integrity as
   security controls
 
 ## Theory and Architecture

@@ -39,7 +39,7 @@ CloudGuard trials).
 - **Prerequisites:** CCSA precedes CCSE; CCSE precedes the ISA path to CCSM; CCTE recommends CCSA/CCSE
   experience.
 - **Validity and renewal:** **CCSM is valid two years**; ISAs carry validity periods; exams renumber
-  with releases — recertify on the current release before expiry.
+  with releases — recertify on the current release before expiration.
 
 ## The certification map
 

@@ -17,7 +17,7 @@
 
 **Account Lifecycle Manager** brings **governance** to service accounts across their lifecycle:
 
-- **Discovery** — find the service accounts that exist across the estate (including the forgotten ones), so you know what you actually have.
+- **Discovery** — find the service accounts that exist across the environment (including the forgotten ones), so you know what you actually have.
 - **Onboarding** — bring discovered accounts under management: into the vault, with ownership assigned, dependencies mapped, and rotation enabled.
 - **Governance** — enforce ownership, approval workflows for new accounts, periodic review, and controlled decommissioning.
 
@@ -48,7 +48,7 @@ Python models service-account governance. **Cost:** none.
 
 ```bash
 python3 - <<'EOF'
-# discovered service accounts across the estate, most ungoverned
+# discovered service accounts across the environment, most ungoverned
 discovered = [
     {"name": "svc-sql-prod",   "managed": False, "last_rotated_days": 1400, "used_by": ["billing-app"]},
     {"name": "svc-backup",     "managed": False, "last_rotated_days": 900,  "used_by": ["backup-job"]},

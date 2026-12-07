@@ -4,7 +4,7 @@
 > Series firewall** is the enforcement point, traffic is organized into **security zones**, and **security
 > policies** (from-zone/to-zone, address set, application) decide who may talk to whom, with **dynamic
 > address groups** adding reactive containment driven by threat intelligence. The lab puts a four-tier
-> estate (web/db/hmi/plc) into four zones, proves a permit-any lets the operator reach the database, then
+> environment (web/db/hmi/plc) into four zones, proves a permit-any lets the operator reach the database, then
 > contains it with least-privilege policies that permit only APP→DB:5432 and MGMT→OT:502 and rely on the
 > SRX default inter-zone deny — then quarantines a "compromised" host by group membership without editing
 > a rule. Because SRX/Junos is commercial, this volume is **two-track**: Track 1 on a real **vSRX 3.0**

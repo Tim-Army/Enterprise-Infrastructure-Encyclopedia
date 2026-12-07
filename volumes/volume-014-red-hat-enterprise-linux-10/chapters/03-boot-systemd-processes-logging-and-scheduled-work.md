@@ -585,7 +585,7 @@ journal after a reboot; they are gone — persistence (`/var/log/journal`) must 
 
 ### Lab 3.5 — Scheduled tasks: cron, at, and timers (Topic: Scheduled work)
 
-**Objective:** Schedule recurring and one-off jobs.
+**Objective:** Schedule recurring and one-time jobs.
 
 ```bash
 echo '*/5 * * * * /usr/bin/logger "cron test"' | sudo tee /etc/cron.d/labtest
@@ -596,7 +596,7 @@ systemctl list-timers --no-pager | head
 
 **Expected result:** a cron job runs every 5 minutes (visible via `journalctl -t cron test`
 or `logger` output), an `at` job is queued for one minute out, and `list-timers` shows
-systemd timers — RHCSA covers `cron` (recurring), `at` (one-off), and systemd timers as
+systemd timers — RHCSA covers `cron` (recurring), `at` (one-time), and systemd timers as
 scheduling mechanisms.
 
 **Negative test:** add a cron entry but leave `crond` disabled; nothing runs — the scheduler

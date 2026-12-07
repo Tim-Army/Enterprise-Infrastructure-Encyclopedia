@@ -136,7 +136,7 @@ than only out of it.
   recommended specification — 64 GB RAM, 8 processor cores, and 830 GB of
   disk — so that it runs out of the box with every plugin installed. That
   shipped default is a ceiling, not a floor: size down against the tables
-  in *Appliance sizing baseline* below if the estate is smaller. Sizing
+  in *Appliance sizing baseline* below if the environment is smaller. Sizing
   tables are revised between releases as feature scope changes, so
   re-check them when upgrading rather than assuming a 4.7.x figure carries
   forward.
@@ -348,7 +348,7 @@ in-product help for your build.
 Once the wizard's mandatory steps are complete, remaining application
 settings — including NTP, time zone, and proxy — are also exposed through
 the REST API, which makes repeatable, scripted appliance bring-up
-practical for multi-appliance estates. Authentication is session-token
+practical for multi-appliance environments. Authentication is session-token
 based: a `POST` to `SessionService/Sessions` returns an `X-Auth-Token`
 header that must accompany every subsequent request until the session
 expires or is explicitly deleted.

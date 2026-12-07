@@ -33,7 +33,7 @@ Istio and Linkerd secured Kubernetes pods. Consul secures **services**, wherever
 
 The **same** `web → db allow` intention from Chapter 07 now authorizes the Kubernetes `web` pod to reach the VM-hosted `db` — because the intention names the *service* `db`, not a pod or an IP. State why this is impossible with a Kubernetes-only mesh, and what an organization gains from expressing one policy over both platforms.
 
-**Model answer.** A Kubernetes-only mesh (Istio, Linkerd) cannot enroll a VM service, so a hybrid estate needs two policy systems and a gateway between them, with the seam as a weak point. Consul expresses one intention set over pods and VMs alike, so `web → db` means the same thing regardless of where `db` runs — the migration-friendly, heterogeneous-estate advantage.
+**Model answer.** A Kubernetes-only mesh (Istio, Linkerd) cannot enroll a VM service, so a hybrid environment needs two policy systems and a gateway between them, with the seam as a weak point. Consul expresses one intention set over pods and VMs alike, so `web → db` means the same thing regardless of where `db` runs — the migration-friendly, heterogeneous-environment advantage.
 
 **Expected result.** A written (and scripted) understanding of the VM-join and why intentions are portable.
 

@@ -23,7 +23,7 @@ But — the recurring theme — **a raw CVE list is noise until the graph contex
 
 ## Compliance as a view of posture
 
-Compliance frameworks (CIS, PCI DSS, SOC 2, HIPAA) are, to a CNAPP, **views of the same posture data**: each control maps to one or more configuration checks, and your "compliance score" is the fraction of controls passing across the estate. Because the checks are continuous, compliance becomes a **live posture** (like the CIS work in the [Jamf volume (CXLVI)](../../volume-146-jamf-certifications/chapters/08-jamf-school-and-compliance.md)) rather than an annual audit scramble — the same "compliance is a number you hold, not a report you run" discipline, applied to cloud.
+Compliance frameworks (CIS, PCI DSS, SOC 2, HIPAA) are, to a CNAPP, **views of the same posture data**: each control maps to one or more configuration checks, and your "compliance score" is the fraction of controls passing across the environment. Because the checks are continuous, compliance becomes a **live posture** (like the CIS work in the [Jamf volume (CXLVI)](../../volume-146-jamf-certifications/chapters/08-jamf-school-and-compliance.md)) rather than an annual audit scramble — the same "compliance is a number you hold, not a report you run" discipline, applied to cloud.
 
 ## Hands-On Lab
 
@@ -63,7 +63,7 @@ for res, mis, _, _ in off_path:
     print(f"   fix in due course  {res:16} {mis}")
 print("\nTwo lenses on ONE dataset:")
 print("  COMPLIANCE view — every failing control matters for the AUDIT (fix them all")
-print("     eventually); it's a live % across the estate, not a yearly scramble.")
+print("     eventually); it's a live % across the environment, not a yearly scramble.")
 print("  RISK view — bucket-public + sg-open-ssh are on an ACTIVE attack path")
 print("     (exposure + reachable data), so they jump ahead of root-MFA and")
 print("     flow-logs, which are real audit gaps but not part of a breach path today.")

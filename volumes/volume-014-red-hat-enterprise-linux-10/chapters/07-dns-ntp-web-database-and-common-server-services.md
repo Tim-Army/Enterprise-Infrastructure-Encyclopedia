@@ -137,7 +137,7 @@ misconfigured application.
   certificates are issued and renewed manually, via an internal CA, or
   via an automated protocol (ACME/Let's Encrypt-style); manual
   certificate management does not scale past a handful of sites and is
-  a common source of expiry-driven outages.
+  a common source of expiration-driven outages.
 - **Database version pinning via module streams.** Treat the chosen
   MariaDB or PostgreSQL module stream the same way [Chapter 01](01-installation-subscriptions-repositories-and-cockpit.md) treats
   any module stream — a deliberate, fleet-wide decision, because
@@ -373,7 +373,7 @@ firewall-cmd --reload
   resolvers, and sign any authoritative zone a site is directly
   responsible for once the domain's parent zone supports it.
 - Terminate TLS on every public-facing web virtual host, redirect
-  plaintext HTTP to HTTPS, and track certificate expiry with
+  plaintext HTTP to HTTPS, and track certificate expiration with
   automated alerting rather than a calendar reminder.
 - Run `mysql_secure_installation` (MariaDB) and lock down
   `pg_hba.conf` (PostgreSQL) immediately after initialization — both

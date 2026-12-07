@@ -84,7 +84,7 @@ Both legitimate flows work; lateral movement is denied at source, destination, a
 
 **Negative test.** Revert `zn-db01` to the monitoring (permissive) posture and re-run the HMI→db probe; it reaches again. Monitoring observes; only enforcement blocks. Re-enforce.
 
-**Rollback.** Leave the enforced estate for Chapter 09.
+**Rollback.** Leave the enforced environment for Chapter 09.
 
 ## Summary and Completion Checklist
 

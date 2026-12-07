@@ -20,7 +20,7 @@ Volume C is a **hands-on lab volume**. Where
 compares vendors and
 [its Chapter 04](../volume-087-microsegmentation-options/chapters/04-workload-agent-based-platforms.md)
 summarizes host-agent platforms including Cisco Secure Workload, this volume is the **build**: 30
-walkthrough labs that construct the estate, break it, and segment it.
+walkthrough labs that construct the environment, break it, and segment it.
 
 Secure Workload's distinguishing workflow shapes the product chapters: you do not hand-write policy,
 you **discover** it. Comprehensive telemetry feeds **Application Dependency Mapping**, which clusters
@@ -75,4 +75,4 @@ forensics, and vulnerability correlation — are marked **Design Exercise** with
 
 - [Volume LXXXVII — Microsegmentation Options](../volume-087-microsegmentation-options/README.md) — the vendor-neutral decision guide this lab pairs with.
 - [Volume XXV — Cisco Security](../volume-025-cisco-security/README.md) for the broader Cisco security context.
-- [Volume XCIII — ColorTokens](../volume-093-colortokens-xshield-lab/README.md) through [Volume XCIX — Tempered Airwall](../volume-099-tempered-airwall-lab/README.md) — the same estate contained with other platforms.
+- [Volume XCIII — ColorTokens](../volume-093-colortokens-xshield-lab/README.md) through [Volume XCIX — Tempered Airwall](../volume-099-tempered-airwall-lab/README.md) — the same environment contained with other platforms.

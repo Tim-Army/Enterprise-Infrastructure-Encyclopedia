@@ -183,7 +183,7 @@ Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction, LogBl
 
 **Objective.** Apply Illumio's four-dimensional label model so that later policy is written against roles and applications, not addresses.
 
-**Background.** Illumio labels have four dimensions: **Role**, **Application**, **Environment**, and **Location**. Policy references label sets, so a rule like "Web may reach Database on 5432 within ILLab" keeps working when you add a second web server or re-address the estate.
+**Background.** Illumio labels have four dimensions: **Role**, **Application**, **Environment**, and **Location**. Policy references label sets, so a rule like "Web may reach Database on 5432 within ILLab" keeps working when you add a second web server or re-address the environment.
 
 **Track 1 — Real Illumio.**
 

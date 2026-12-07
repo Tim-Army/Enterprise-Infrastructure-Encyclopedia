@@ -63,7 +63,7 @@ loss and jitter; SRTP encrypts with keys exchanged in SDP
 (SDES-sRTP) or via DTLS. Voice quality arithmetic that Chapter 08
 budgets: one-way delay target ≤150 ms, jitter absorbed by buffers at
 the cost of delay, loss above ~1% audible with modern codecs. Codec
-choices in Cisco estates: G.711 (64 kbps, the PSTN's lingua franca),
+choices in Cisco environments: G.711 (64 kbps, the PSTN's lingua franca),
 G.729 (8 kbps legacy WAN), **Opus** (adaptive, the modern default
 toward soft clients and Webex), G.722 wideband on-campus.
 
@@ -251,7 +251,7 @@ admin:show cert list trust
 ```
 
 **Expected result:** the CTL file (mixed-mode) and the cluster's own/trust
-certificates with expiry — expired or missing certs break TLS SIP, secure
+certificates with expiration — expired or missing certs break TLS SIP, secure
 registration, and phone config download; the CTL governs mixed-mode trust.
 
 **Negative test:** an expired CallManager cert leaves TLS phones unregistered

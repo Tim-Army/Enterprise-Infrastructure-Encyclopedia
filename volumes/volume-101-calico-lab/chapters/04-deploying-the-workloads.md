@@ -6,7 +6,7 @@
 - Expose the database and the PLC as services.
 - Confirm every workload is running before you test connectivity.
 
-The estate is four pods across two namespaces, each carrying an `app` label that policy will select on: `web` and `db` in namespace `dc`, `hmi` and `plc` in namespace `ot`.
+The environment is four pods across two namespaces, each carrying an `app` label that policy will select on: `web` and `db` in namespace `dc`, `hmi` and `plc` in namespace `ot`.
 
 ## Hands-On Lab
 

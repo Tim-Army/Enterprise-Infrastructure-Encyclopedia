@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: a Xage Fabric with enforcement nodes in front of assets.
-- Stand up the Track 2 estate: endpoints, an isolated OT segment, and a broker host.
+- Understand the Track 1 environment: a Xage Fabric with enforcement nodes in front of assets.
+- Stand up the Track 2 environment: endpoints, an isolated OT segment, and a broker host.
 - Confirm the legacy PLC is initially reachable directly — the problem to fix.
 
 ## What you need
@@ -17,7 +17,7 @@
 
 ## Hands-On Lab
 
-### Exercise 2.1 — Track 1: the Xage Fabric estate (design)
+### Exercise 2.1 — Track 1: the Xage Fabric environment (design)
 
 **Objective.** Understand what the real deployment looks like.
 

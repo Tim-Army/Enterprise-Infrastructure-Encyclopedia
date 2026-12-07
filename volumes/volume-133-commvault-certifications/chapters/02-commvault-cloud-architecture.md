@@ -27,7 +27,7 @@ The critical architectural property is the **control plane / data plane split**.
 |:---|:---|:---|
 | **SaaS** (Commvault Cloud) | Commvault | Speed to deploy; no infrastructure to maintain; SaaS workloads |
 | **Software (self-managed)** | You | Data sovereignty, existing investment, air-gapped or regulated environments |
-| **Hybrid** | Both | On-premises estate plus cloud/SaaS workloads under one strategy |
+| **Hybrid** | Both | On-premises environment plus cloud/SaaS workloads under one strategy |
 
 The certifications span all three — the Readiverse workload courses are explicitly labeled "Commvault Cloud SaaS," while the Cloud Administrator and Cloud Engineer material covers the platform generally.
 
@@ -85,7 +85,7 @@ def choose(data_sovereignty, has_infra_team, workloads, speed_priority):
     if workloads == "saas-only" and speed_priority:
         return "SaaS (Commvault Cloud) — fastest to protect M365/Salesforce-type workloads"
     if workloads == "mixed":
-        return "HYBRID — SaaS for cloud/SaaS workloads, self-managed for the on-prem estate"
+        return "HYBRID — SaaS for cloud/SaaS workloads, self-managed for the on-prem environment"
     return "SaaS — least operational burden"
 
 cases = [
@@ -98,7 +98,7 @@ for name, *args in cases:
 EOF
 ```
 
-**Expected result:** Sovereignty pushes toward self-managed software, SaaS-only estates toward Commvault Cloud SaaS, and mixed estates toward hybrid. The decision is driven by **where the data must live and who operates the control plane**, not by feature lists — the protection capabilities are broadly common across models.
+**Expected result:** Sovereignty pushes toward self-managed software, SaaS-only environments toward Commvault Cloud SaaS, and mixed environments toward hybrid. The decision is driven by **where the data must live and who operates the control plane**, not by feature lists — the protection capabilities are broadly common across models.
 
 **Negative test:** Choosing SaaS for a workload whose data cannot legally leave a jurisdiction — a compliance failure that no amount of encryption configuration retroactively fixes.
 

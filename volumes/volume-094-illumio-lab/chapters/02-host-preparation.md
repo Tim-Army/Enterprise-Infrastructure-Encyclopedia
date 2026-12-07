@@ -79,7 +79,7 @@ Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -NoRes
 
 **Expected result.** After reboot, `systeminfo` again shows the four firmware virtualization lines (no "hypervisor detected" banner), and Workstation powers on guests with the native monitor.
 
-**Negative test.** Skip this lab on a machine with VBS on and build the estate anyway. It works, but nested guests run visibly slower and the Windows Server install in Chapter 04 can take twice as long. That is the ULM tax; you now know its cause.
+**Negative test.** Skip this lab on a machine with VBS on and build the environment anyway. It works, but nested guests run visibly slower and the Windows Server install in Chapter 04 can take twice as long. That is the ULM tax; you now know its cause.
 
 **Rollback.** If this is a shared or corporate machine and you disabled VBS, re-enable Memory Integrity when you finish the lab (`bcdedit /set hypervisorlaunchtype auto` and turn Core isolation back on).
 

@@ -128,11 +128,11 @@ New-NetFirewallRule -DisplayName "TF mgmt RDP in" -Direction Inbound `
 **Model answer.**
 
 1. Behavior tolerates legitimate change (a patched binary, a new replica, a re-addressed host) while still flagging the abnormal (a service account used from a new process, a server suddenly scanning peers). A fixed 5-tuple rule either breaks on legitimate change or is written so broadly it misses the abnormal. Behavior is the moving target policy that static rules cannot express.
-2. At scale you cannot hand-write owner matches per host. EDR telemetry supplies process lineage and identity mapping fleet-wide, so TrueFort can say "this service account is used by exactly these processes on exactly these hosts" and alert the instant it appears anywhere else — the same idea as the UID match, computed continuously across the estate.
+2. At scale you cannot hand-write owner matches per host. EDR telemetry supplies process lineage and identity mapping fleet-wide, so TrueFort can say "this service account is used by exactly these processes on exactly these hosts" and alert the instant it appears anywhere else — the same idea as the UID match, computed continuously across the environment.
 
 **Expected result.** A written justification for behavioral, identity-anchored policy.
 
-**Negative test.** Argue static rules are sufficient because "the app never changes." Real estates change constantly; the rule that never adapts is the rule that is either broken or bypassed.
+**Negative test.** Argue static rules are sufficient because "the app never changes." Real environments change constantly; the rule that never adapts is the rule that is either broken or bypassed.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

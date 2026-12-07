@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Stand up the Track 1 estate: a FortiGate-VM and four endpoint VMs across four segments.
-- Stand up the Track 2 estate: a Linux host modeling four zones with nftables.
+- Stand up the Track 1 environment: a FortiGate-VM and four endpoint VMs across four segments.
+- Stand up the Track 2 environment: a Linux host modeling four zones with nftables.
 - Confirm baseline reachability before any policy exists.
 - Scope cross-subnet management with a specific static route, leaving the default route free.
 

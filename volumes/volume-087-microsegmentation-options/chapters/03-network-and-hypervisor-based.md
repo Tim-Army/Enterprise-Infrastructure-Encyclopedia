@@ -31,7 +31,7 @@ agents — but each is bound to its platform (NSX to vSphere/NSX, ACI to the Cis
   requires NSX licensing and design maturity; subject to Broadcom/VMware licensing changes.
 - **Compatibility:** vSphere VMs under NSX; containers/bare-metal via additional NSX components;
   multi-hypervisor limited.
-- **Requirements:** NSX (Manager, control/data plane) on a supported vSphere estate; NSX licensing;
+- **Requirements:** NSX (Manager, control/data plane) on a supported vSphere environment; NSX licensing;
   distributed switch.
 
 **Cisco ACI**
@@ -45,7 +45,7 @@ agents — but each is bound to its platform (NSX to vSphere/NSX, ACI to the Cis
 
 ## Design Considerations
 
-Use **NSX DFW** when your estate is VMware-heavy and you want agentless per-VM policy that follows
+Use **NSX DFW** when your environment is VMware-heavy and you want agentless per-VM policy that follows
 workloads. Use **ACI contracts** when segmentation should live in the data-center fabric and you already
 run ACI. Neither covers cloud-native, endpoints, or OT well on its own — pair with another model
 (Chapters 05–08) for full coverage. Model groups by **tag/EPG**, not IP, so policy survives change.
@@ -141,7 +141,7 @@ separate tiers into distinct EPGs.
 ```python
 python3 - <<'PY'
 compare = {
-  "NSX DFW": {"where":"hypervisor kernel","agent":"none (for VMs)","best":"VMware-heavy VM estates"},
+  "NSX DFW": {"where":"hypervisor kernel","agent":"none (for VMs)","best":"VMware-heavy VM environments"},
   "Cisco ACI":{"where":"network fabric","agent":"none","best":"Cisco DC fabric east-west"},
 }
 for tool, a in compare.items():
@@ -152,7 +152,7 @@ PY
 
 **Expected result:** the two off-host options contrasted, with the shared gap (cloud/endpoint/OT).
 
-**Negative test:** rely on NSX or ACI alone for a hybrid estate with cloud and OT; add a complementary
+**Negative test:** rely on NSX or ACI alone for a hybrid environment with cloud and OT; add a complementary
 model for those assets.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

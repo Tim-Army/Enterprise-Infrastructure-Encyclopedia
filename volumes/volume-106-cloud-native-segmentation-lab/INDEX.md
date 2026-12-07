@@ -23,5 +23,5 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Single-track (real clouds)** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Stateful vs stateless** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 03](chapters/03-aws-security-groups-and-nacls.md), [Chapter 06](chapters/06-cross-cloud-comparison.md)
 - **Teardown (cost-first)** — [Chapter 09](chapters/09-operations-cost-control-and-teardown.md)
-- **Topology (three-tier estate)** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
+- **Topology (three-tier environment)** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **VPC / VNet build** — [Chapter 03](chapters/03-aws-security-groups-and-nacls.md), [Chapter 04](chapters/04-azure-nsgs-and-asgs.md), [Chapter 05](chapters/05-gcp-firewall-rules-and-tags.md)

@@ -84,7 +84,7 @@ Both legitimate identity-to-identity flows work; every other approach to the pro
 
 **Negative test.** Flip the forward chain back to `policy accept` with no deny rules (Chapter 05 state) and re-run the HMI→db probe; it reaches again. The enforcement point enforces only what you compile onto it. Re-enforce.
 
-**Rollback.** Leave the enforced estate for Chapter 09.
+**Rollback.** Leave the enforced environment for Chapter 09.
 
 ## Summary and Completion Checklist
 

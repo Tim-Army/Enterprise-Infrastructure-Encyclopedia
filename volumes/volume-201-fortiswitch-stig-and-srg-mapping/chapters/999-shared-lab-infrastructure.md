@@ -624,7 +624,7 @@ address in the host table.
    admit the plain SNTP queries of timesyncd. The build scripts write that
    file on every client machine and restart the service (`ntp_servers` in
    the manifest), so on a machine they built only the check remains. Check
-   the running configuration, not a one-off query: on `admin-201`,
+   the running configuration, not a one-time query: on `admin-201`,
    `timedatectl timesync-status` names `10.200.0.47` or `10.200.0.48` as the
    server, with a stratum and a packet count above zero, and
    `timedatectl show -p NTPSynchronized` prints `NTPSynchronized=yes`.

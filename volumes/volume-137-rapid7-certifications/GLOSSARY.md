@@ -6,7 +6,7 @@
 | **Authenticated scan** | A credentialed scan enumerating installed software and patch state directly; typically reveals an order of magnitude more than an unauthenticated scan, at the cost of managing privileged scan accounts. |
 | **Collector** | The InsightIDR component receiving and forwarding log data; sized below peak event rate it drops data silently, which presents as quiet rather than as an error. |
 | **Deception technology** | Decoys — honeypots, honey users, honey credentials, honey files — whose defining property is that legitimate users have no reason to touch them, making interaction suspicious by construction. |
-| **Exception** | A recorded decision not to remediate, requiring a named owner, a reason, any compensating control, and an **expiry date**; without an expiry it is permanent silent risk acceptance. |
+| **Exception** | A recorded decision not to remediate, requiring a named owner, a reason, any compensating control, and an **expiration date**; without an expiration it is permanent silent risk acceptance. |
 | **Insight Agent** | The endpoint agent reporting continuously to the Insight platform, covering assets wherever they are — including the roaming population that scheduled scanning misses. |
 | **InsightAppSec** | Rapid7's dynamic application security testing (DAST) product, exercising a running web application. |
 | **InsightConnect** | Rapid7's SOAR product, executing playbooks of trigger, enrichment, decision, and action. |

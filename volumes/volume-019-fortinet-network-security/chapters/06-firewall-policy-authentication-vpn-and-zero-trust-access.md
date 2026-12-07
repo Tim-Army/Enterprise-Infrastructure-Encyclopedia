@@ -134,7 +134,7 @@ broad network segments:
   potential latency for general internet use. Choose deliberately per risk
   tolerance rather than defaulting either way without review.
 - **ZTNA rollout strategy.** ZTNA with FortiClient EMS device posture
-  requires managed endpoints running the FortiClient agent; a mixed estate
+  requires managed endpoints running the FortiClient agent; a mixed environment
   with unmanaged or BYOD devices needs a defined fallback (a more
   constrained web-mode SSL VPN portal, for example) rather than assuming
   agent-based ZTNA covers every access scenario on day one.

@@ -35,7 +35,7 @@ for the control-plane/worker topology, [Chapter 04](04-virtualization-storage-an
 Service Delivery, and Traffic Policy) for the CNI and ingress design, and
 [Chapter 08](08-observability-operations-and-major-incident-lab.md) (Internal Developer Platforms and Platform Products) for framing
 the registry and ingress as the beginning of a platform surface rather than
-one-off deployments. Placing a worker node in `CLOUD1` and workers in `HQ`
+one-time deployments. Placing a worker node in `CLOUD1` and workers in `HQ`
 under one control plane is the concrete expression of [Volume VII](../../volume-007-cloud-infrastructure/README.md), Chapter
 07 (Hybrid and Multicloud Architecture): one workload-scheduling domain
 spanning two infrastructure locations, connected by the link [Chapter 03](03-campus-wan-wireless-and-network-services-lab.md)
@@ -298,7 +298,7 @@ echo "self-service golden path -> compliant service integrated with the whole en
 
 **Expected result:** a self-service golden path provisions services pre-integrated with the
 environment's CI/CD, identity, DNS, and observability — platform services (Volume VIII) make the fast
-path also the compliant, integrated path, so consumers get correctly-wired services without bespoke
+path also the compliant, integrated path, so consumers get correctly-wired services without custom
 setup.
 
 **Negative test:** hand teams raw cloud/cluster access with no golden path; each wires services

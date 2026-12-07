@@ -1977,7 +1977,7 @@ var MemoPage = (function () {
   // in either region, and a message of another card comes behind it, so that each of them is announced.
   function speak(text, atOnce, from) {
     var id = atOnce ? 'sayNow' : 'say', other = atOnce ? 'say' : 'sayNow', r = $(id), others = function (x) { return x.from !== from; };
-    // A message of this card that waits in the other region is not on the page any more. When nothing else waits
+    // A message of this card that waits in the other region is not on the page anymore. When nothing else waits
     // there, that region has nothing to announce.
     if (!WAITING[other].every(others)) {
       WAITING[other] = WAITING[other].filter(others);

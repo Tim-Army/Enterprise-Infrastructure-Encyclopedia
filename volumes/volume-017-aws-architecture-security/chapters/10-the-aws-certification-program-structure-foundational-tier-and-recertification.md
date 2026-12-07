@@ -199,7 +199,7 @@ curl -s https://aws.amazon.com/certification/certified-solutions-architect-assoc
 ### Checking your own certification validity window
 
 ```bash
-# Certifications are valid three years. Record the expiry for each
+# Certifications are valid three years. Record the expiration for each
 # credential you hold so recertification is planned, not discovered.
 # (Values come from your AWS Certification Account; this is a local
 # tracker, not an API call.)
@@ -227,7 +227,7 @@ TRACKER
   professional one, the pacing plan is wrong even if the knowledge is
   right. Confirm duration and question count from the exam page.
 - **Recertification assumptions age badly.** Before relying on a higher
-  certification to carry a lower one's expiry, re-read AWS's current
+  certification to carry a lower one's expiration, re-read AWS's current
   recertification policy; this is a rule that has changed and will likely
   change again.
 

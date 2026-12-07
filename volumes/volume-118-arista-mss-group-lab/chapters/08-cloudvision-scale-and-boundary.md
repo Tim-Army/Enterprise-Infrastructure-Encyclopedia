@@ -34,7 +34,7 @@
 
 **Track 1 & 2 — Walkthrough.** Arista MSS boundaries:
 
-- **It enforces on the fabric.** Endpoints not behind an EOS switch are outside its policy; hybrid estates need consistent policy across fabric and non-fabric.
+- **It enforces on the fabric.** Endpoints not behind an EOS switch are outside its policy; hybrid environments need consistent policy across fabric and non-fabric.
 - **Micro policy is L3/L4.** Deep inspection needs the macro firewall redirect or a host control.
 - **Group resolution must be correct.** An endpoint in the wrong group gets the wrong policy; membership criteria and integrations must be accurate.
 

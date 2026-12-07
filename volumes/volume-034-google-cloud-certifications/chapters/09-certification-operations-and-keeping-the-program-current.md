@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Operate a Google Cloud certification portfolio: expiry dates,
+- Operate a Google Cloud certification portfolio: expiration dates,
   recertification cost, and the two-versus-three-year split
 - Run a four-step, primary-source currency check across the whole program
 - Explain why the absence of exam codes makes drift harder to detect here
@@ -270,7 +270,7 @@ portfolio economics.
    does not mention — the only way this program's drift becomes visible.
 
 5. **Audit your portfolio economics (10 minutes).** For each certification
-   you hold or plan, record expiry and annualized cost.
+   you hold or plan, record expiration and annualized cost.
 
    **Expected result:** an explicit figure, and a decision about which to
    let lapse.
@@ -295,7 +295,7 @@ diffed, and a drift log produced. Until then, the lab is unverified.
 
 ## Summary and Completion Checklist
 
-Google Cloud certifications are a recurring cost, not a one-off:
+Google Cloud certifications are a recurring cost, not a one-time cost:
 recertification is a **full paid retake**, and a professional credential at
 $200 every two years costs roughly **$100 a year** to hold against an
 associate's $42 — so hold what you use and let the rest lapse. Detecting

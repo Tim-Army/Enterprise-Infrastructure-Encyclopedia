@@ -67,7 +67,7 @@ EOF
 
 **Expected result:** Seven component monitors spanning experience down to hardware, with the user-facing checks marked critical and the resource checks supporting. The layering is deliberate — the **critical** checks answer "can users work?", while the supporting checks explain *why* when the answer is no.
 
-**Negative test:** Building bespoke monitors per server — every host checks slightly different things, coverage gaps are invisible, and improving a check means editing dozens of nodes.
+**Negative test:** Building custom monitors per server — every host checks slightly different things, coverage gaps are invisible, and improving a check means editing dozens of nodes.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Operate the Security Operations product estate: FortiAnalyzer
+- Operate the Security Operations product environment: FortiAnalyzer
   (analytics), FortiSIEM (correlation), FortiSOAR (orchestration),
   FortiEDR (endpoint), FortiNDR (network detection), FortiSandbox,
   FortiDeceptor, FortiRecon
@@ -24,7 +24,7 @@ playbook-driven orchestration, and the detection sensors —
 **FortiEDR** (endpoint), **FortiNDR** (network/AI), **FortiSandbox**
 (detonation), **FortiDeceptor** (deception), **FortiRecon** (external
 attack surface). The ladder runs FortiAnalyzer Analyst / FortiSandbox
-at **NSE 5**, the sensor-and-orchestration estate at **NSE 6**, and
+at **NSE 5**, the sensor-and-orchestration environment at **NSE 6**, and
 **Security Operations Analyst** and **Security Operations Architect**
 at **NSE 7** (verified 22 July 2026).
 
@@ -161,7 +161,7 @@ rule raises an incident when the pattern (many denies from one source) is met �
 raw multi-source events into prioritized incidents with context.
 
 **Negative test:** rely on a single log source for correlation; cross-source rules (auth +
-traffic + endpoint) cannot fire — SIEM's value is correlating across the whole estate.
+traffic + endpoint) cannot fire — SIEM's value is correlating across the whole environment.
 
 **Rollback:** none (read-only analytics).
 

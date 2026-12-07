@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume XCVI (Zero Networks Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the segmented IT/OT estate showing
+Chapter 1 (Lab Overview and Topology): the segmented IT/OT environment showing
 how Zero Networks enforces agentlessly by remotely programming each host's
 native firewall, with the agentless PLC protected by policy on its managed
 neighbor zn-gw, zn-gw as the single routing choke point between the three
@@ -20,9 +20,9 @@ OUT = "../../diagrams/volume-096-zero-networks-lab"
 
 def ch01():
     c = Canvas(960, 680,
-        title="Chapter 1 Lab Topology: Zero Networks Across an IT/OT Estate",
+        title="Chapter 1 Lab Topology: Zero Networks Across an IT/OT Environment",
         subtitle="Agentless — Zero Networks remotely programs each host's native firewall; zn-gw is the one routing choke point, privileged ports are just-in-time MFA only",
-        svg_title="Chapter 1 lab topology: a five-VM IT/OT estate segmented agentlessly with Zero Networks, native firewalls on the servers and neighbor-enforced protection for the PLC",
+        svg_title="Chapter 1 lab topology: a five-VM IT/OT environment segmented agentlessly with Zero Networks, native firewalls on the servers and neighbor-enforced protection for the PLC",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts three virtual-network segments joined by "
                  "one three-legged Linux router, zn-gw, whose native firewall Zero Networks programs remotely and "
                  "which is the enforcement point for the OT cell. The IT/Corporate segment (VMnet8 NAT, "

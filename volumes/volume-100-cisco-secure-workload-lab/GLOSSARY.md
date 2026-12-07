@@ -13,7 +13,7 @@ See the [master glossary](../../GLOSSARY.md) for cross-volume terms.
 - **ipset** — a Linux facility for efficient address groups referenced by `iptables`; the native stand-in for the agent's grouped enforcement, so membership changes without rewriting rules.
 - **Policy analysis (what-if)** — replaying real (live and historical) flows against a candidate policy to see exactly what it would allow and deny, before enforcing it.
 - **PLC (Programmable Logic Controller)** — an industrial controller that runs no agent; protected from its managed neighbor rather than directly.
-- **Scope** — a hierarchical grouping of workloads used to organize the estate and delegate policy authoring per team or tier.
+- **Scope** — a hierarchical grouping of workloads used to organize the environment and delegate policy authoring per team or tier.
 - **Telemetry** — the comprehensive flow and process data agents report, from which ADM discovers the application and policy analysis evaluates candidate rules.
 - **Track 1 / Track 2** — this volume's dual paths: Track 1 uses a real Secure Workload cluster and agents; Track 2 reproduces telemetry, ADM, analysis, and enforcement natively.
 - **VBS (Virtualization-Based Security)** — Windows security features, including Memory Integrity (HVCI), that run the Microsoft hypervisor beneath Windows and contend with VMware Workstation for VT-x.

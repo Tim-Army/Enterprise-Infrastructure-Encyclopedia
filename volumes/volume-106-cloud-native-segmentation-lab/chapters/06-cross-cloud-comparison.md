@@ -8,7 +8,7 @@
 
 ## The one-page comparison
 
-You built the same estate three times. Here is what actually differs.
+You built the same environment three times. Here is what actually differs.
 
 | Attribute | AWS Security Group | Azure NSG + ASG | GCP VPC firewall |
 |:---|:---|:---|:---|

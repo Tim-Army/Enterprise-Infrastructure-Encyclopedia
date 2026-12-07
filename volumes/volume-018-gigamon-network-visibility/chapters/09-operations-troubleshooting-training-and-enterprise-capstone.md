@@ -87,7 +87,7 @@ patterns recur across a fabric's operational life:
   node or through the GigaVUE-FM UI diverges from the version-controlled
   source of truth established in [Chapter 08](08-hybrid-cloud-visibility-automation-apis-and-integrations.md) — caught by scheduled
   reconciliation, not by symptomatic troubleshooting.
-- **Licensing expiry**, where a GigaSMART application or advanced-feature
+- **Licensing expiration**, where a GigaSMART application or advanced-feature
   license lapses and a previously functioning capability (deduplication,
   application metadata generation) silently stops, which can present
   identically to a configuration fault if licensing status is not the

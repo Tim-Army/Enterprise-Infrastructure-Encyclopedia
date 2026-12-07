@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Broker the database with the `svc-web` identity, completing the estate.
+- Broker the database with the `svc-web` identity, completing the environment.
 - Understand why the decentralized fabric has no single point of compromise.
 - See that policy travels with the enforcement node, so it holds even if the manager is offline.
 

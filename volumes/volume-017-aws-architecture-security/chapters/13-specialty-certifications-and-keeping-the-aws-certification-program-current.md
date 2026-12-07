@@ -127,7 +127,7 @@ cadence, against primary sources.
 - **A held credential outlives its exam.** If you already hold Advanced
   Networking, it stays valid for its full three years. Do not rush a
   recertification on the assumption that retirement invalidates it; confirm
-  your expiry date in your AWS Certification Account.
+  your expiration date in your AWS Certification Account.
 - **Prefer role-based exams for durable investment.** Given AWS's
   demonstrated direction, a role-based associate or professional
   certification is a safer multi-year bet than a specialty.

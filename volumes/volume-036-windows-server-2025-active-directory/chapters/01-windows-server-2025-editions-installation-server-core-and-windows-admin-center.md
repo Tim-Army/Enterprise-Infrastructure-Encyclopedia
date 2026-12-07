@@ -44,7 +44,7 @@ Architecturally, everything an administrator does resolves to one of three
 management planes: **local** (rare, and impossible headless), **remote MMC
 and PowerShell** (Server Manager, RSAT, `Enter-PSSession`), and
 **browser-based** (Windows Admin Center, and for Azure-connected servers,
-the Azure portal). A modern estate leans on the second and third and
+the Azure portal). A modern environment leans on the second and third and
 treats the console as a break-glass path.
 
 ## Design Considerations
@@ -255,7 +255,7 @@ Windows Server 2025 is chosen along two axes — edition (Standard versus
 Datacenter, a cost-and-virtualization-rights decision) and installation
 option (Server Core by default, Desktop Experience by exception, Azure
 Edition for hotpatching and Azure integration). Every first-boot and
-role-management task is scriptable in PowerShell, and a modern estate is
+role-management task is scriptable in PowerShell, and a modern environment is
 managed remotely through RSAT and Windows Admin Center rather than at the
 console.
 

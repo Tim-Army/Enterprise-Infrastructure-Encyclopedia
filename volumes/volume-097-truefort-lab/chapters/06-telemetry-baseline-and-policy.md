@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Explain how TrueFort obtains telemetry — from an existing EDR or its own agent — and what that telemetry contains.
-- Bring the estate under observation, or stand up the equivalent native telemetry and enforcement.
+- Bring the environment under observation, or stand up the equivalent native telemetry and enforcement.
 - Build an application behavior baseline from process, network, and identity data.
 - Ring-fence a two-tier application from the baseline.
 
@@ -42,7 +42,7 @@ Either way the enforcement lands on the **native host firewall**. In this lab yo
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
-### Lab 6.2 — Bring the estate under observation
+### Lab 6.2 — Bring the environment under observation
 
 **Objective.** Establish observation and a native enforcement layer.
 
@@ -135,6 +135,6 @@ Reproduce the misuse from `tf-win01` and confirm a `TF-WOULD-DENY db:` line appe
 ## Summary and Completion Checklist
 
 - [ ] Telemetry sources (EDR/agent vs native) understood, including why process context matters.
-- [ ] Estate under observation (or native telemetry + logging firewall).
+- [ ] Environment under observation (or native telemetry + logging firewall).
 - [ ] An identity-aware application baseline built and reviewed.
 - [ ] The application ring-fenced and validated in a non-blocking posture.

@@ -31,7 +31,7 @@ closing chapter teaches AI defensively and turns the volume into a durable caree
 Apply ML where it beats rules (high-volume, fuzzy detection) and keep it **explainable** and
 **evaluated** (GMLE). Secure the **AI supply chain** — models, data, and pipelines — and defend
 against **prompt injection** (GAIPS). Automate with guardrails (GASAE). Renew credentials **before**
-the four-year expiry; re-verify the catalog as GIAC adds certifications. Match certs to your
+the four-year expiration; re-verify the catalog as GIAC adds certifications. Match certs to your
 **career** direction.
 
 ## Implementation and Automation
@@ -53,7 +53,7 @@ Common pitfalls: deploying an **unevaluated** ML model (false positives at scale
 ## Security and Best Practices
 
 Use ML where it helps, keep it **evaluated and explainable**, secure the **AI supply chain**, and
-defend LLM apps against injection. Renew credentials before expiry and re-check the catalog. All AI
+defend LLM apps against injection. Renew credentials before expiration and re-check the catalog. All AI
 work here is defensive or authorized.
 
 ## Hands-On Lab
@@ -112,7 +112,7 @@ injection** becomes command execution — segment and validate.
 
 ```python
 python3 - <<'PY'
-routine={"Validity":"GIAC certs valid 4 years — renew via CPE or re-exam before expiry",
+routine={"Validity":"GIAC certs valid 4 years — renew via CPE or re-exam before expiration",
          "Catalog":"re-verify codes/new certs on giac.org (AI area grows fast)",
          "CyberLive":"keep hands-on skills sharp on authorized labs",
          "Career":"stack a focus area (e.g., GSEC->GCIH->GCFA for DFIR) toward your role"}
@@ -124,7 +124,7 @@ PY
 a focus-area stack.
 
 **Negative test:** let a cert lapse past **four years**; it's no longer current — renew via **CPE or
-re-exam** ahead of expiry.
+re-exam** ahead of expiration.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -11,7 +11,7 @@
 
 ## Runtime vulnerability analytics
 
-A conventional scanner reads a dependency manifest and reports every known CVE in it. That list is correct and, at scale, nearly useless — a large estate produces thousands of findings, most of them irrelevant, and the team learns to ignore the report.
+A conventional scanner reads a dependency manifest and reports every known CVE in it. That list is correct and, at scale, nearly useless — a large environment produces thousands of findings, most of them irrelevant, and the team learns to ignore the report.
 
 Dynatrace's contribution is that OneAgent is already inside the running process, so it knows things a manifest cannot express:
 
@@ -24,7 +24,7 @@ Dynatrace's contribution is that OneAgent is already inside the running process,
 | Does it touch **sensitive data**? | No | Yes |
 | Is there a **public exploit**? | Via feed | Yes |
 
-The reprioritization this produces is severe and it inverts orderings. A CVSS 9.8 in a library that is present but never loaded, on an internal batch host, is a lower operational risk than a CVSS 6.5 in a code path that is reachable from the internet on a service handling cardholder data. **CVSS scores severity in the abstract; runtime context scores risk in your estate.** This is the same argument [Volume CXXXVII](../../volume-137-rapid7-certifications/README.md) makes for context-aware risk over raw CVSS, reached from a different direction — the agent is in the process rather than scanning it from outside.
+The reprioritization this produces is severe and it inverts orderings. A CVSS 9.8 in a library that is present but never loaded, on an internal batch host, is a lower operational risk than a CVSS 6.5 in a code path that is reachable from the internet on a service handling cardholder data. **CVSS scores severity in the abstract; runtime context scores risk in your environment.** This is the same argument [Volume CXXXVII](../../volume-137-rapid7-certifications/README.md) makes for context-aware risk over raw CVSS, reached from a different direction — the agent is in the process rather than scanning it from outside.
 
 ## Third-party versus code-level
 
@@ -45,7 +45,7 @@ Blocking deserves a caution stated plainly rather than buried:
 
 > **Blocking is an application-availability decision, not only a security one.** A false positive does not produce a noisy alert; it produces a rejected legitimate request. That is an outage for the affected user.
 
-The defensible sequence is: **detect first, measure precision, then block.** Run in detection mode long enough to know your false-positive rate on real traffic, review what would have been blocked, and enable blocking where the evidence supports it — narrowly at first. Enabling blocking on day one, estate-wide, converts a security control into an availability risk.
+The defensible sequence is: **detect first, measure precision, then block.** Run in detection mode long enough to know your false-positive rate on real traffic, review what would have been blocked, and enable blocking where the evidence supports it — narrowly at first. Enabling blocking on day one, environment-wide, converts a security control into an availability risk.
 
 ## Threat hunting
 
@@ -94,7 +94,7 @@ top_cvss = max(FINDINGS, key=lambda x: x[1])[0]
 top_risk = scored[0][2][0]
 print(f"\nCVSS says fix {top_cvss} first (10.0). Runtime says fix {top_risk} first (CVSS 6.5).")
 print(f"{top_cvss} is in an image layer that never loads into a running process —")
-print("real, reportable, and not currently exploitable in this estate.")
+print("real, reportable, and not currently exploitable in this environment.")
 ignorable = [f[0] for f in FINDINGS if not f[2]]
 print(f"\n{len(ignorable)} of {len(FINDINGS)} findings ({', '.join(ignorable)}) are NOT LOADED.")
 print("They are not 'fixed' — they still belong in the backlog and in any report to")
@@ -151,7 +151,7 @@ EOF
 
 **Expected result:** Aggressive rules with blocking on reject 8,000 legitimate requests daily while catching 99% of attacks. The comparison across modes is the argument: an identical false-positive rate is an analyst's annoyance in detection mode and a customer-facing outage in blocking mode, which is why precision must be measured on real traffic before blocking is enabled.
 
-**Negative test:** Enabling blocking estate-wide on default rules at go-live. The first false positive lands on a paying customer, and the control gets disabled entirely rather than tuned.
+**Negative test:** Enabling blocking environment-wide on default rules at go-live. The first false positive lands on a paying customer, and the control gets disabled entirely rather than tuned.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

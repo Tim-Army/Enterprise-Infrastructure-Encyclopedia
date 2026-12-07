@@ -39,7 +39,7 @@ Thin provisioning "savings" are real in the sense that you did not need the spac
 | Encrypted data | **Essentially none** |
 | Pre-deduplicated backups | Little left to remove |
 
-The practical consequence: **a ratio observed on one workload does not transfer to another.** A 5:1 ratio from a virtual-desktop estate says nothing useful about the array you are sizing for encrypted archives.
+The practical consequence: **a ratio observed on one workload does not transfer to another.** A 5:1 ratio from a virtual-desktop environment says nothing useful about the array you are sizing for encrypted archives.
 
 ## Hands-On Lab
 
@@ -71,7 +71,7 @@ EOF
 
 **Expected result:** Identical logical capacity lands between 7.8 TB and 100 TB physical depending entirely on workload. The warning is the practical one: reduction ratios are workload properties, not array properties, so quoting a ratio without naming the data it came from is meaningless.
 
-**Negative test:** Sizing a new array using the ratio observed on an existing one with different data — a VDI-derived 12:1 applied to a database estate under-provisions by roughly a factor of four.
+**Negative test:** Sizing a new array using the ratio observed on an existing one with different data — a VDI-derived 12:1 applied to a database environment under-provisions by roughly a factor of four.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
@@ -98,7 +98,7 @@ print("\nThe 12.5:1 headline is largely thin provisioning — space nobody has w
 print("If those volumes fill up, the thin saving evaporates and only the 3:1 reduction remains.")
 print("\nCapacity planning question: if the 500 TB provisioned were fully written at 3:1,")
 print(f"you would need {provisioned_tb/data_reduction:.0f} TB physical — not {physical_tb} TB.")
-print("Plan for the written case, or a growing estate quietly walks into a full array.")
+print("Plan for the written case, or a growing environment quietly walks into a full array.")
 EOF
 ```
 

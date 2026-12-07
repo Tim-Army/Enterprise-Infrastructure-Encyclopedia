@@ -15,7 +15,7 @@
 | Remote-access / security engineer | CCA-AppDS (Gateway option) | CCP-AppDS |
 | Full-stack Citrix engineer | CCA-V + CCA-AppDS-Gateway | CCP-V, CCP-AppDS |
 
-The two CCA-AppDS options certify the same credential — choose by exposure: Gateway if you front CVAD with remote access, Traffic Management if you run the ADC estate. The Gateway exam's CVAD-integration module makes it the natural second certification for virtualization people.
+The two CCA-AppDS options certify the same credential — choose by exposure: Gateway if you front CVAD with remote access, Traffic Management if you run the ADC environment. The Gateway exam's CVAD-integration module makes it the natural second certification for virtualization people.
 
 ## Study plans
 

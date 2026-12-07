@@ -19,7 +19,7 @@ isolated analysis environment to produce a verdict on unknown/zero-day malware, 
 verdict (via **DXL**) so endpoints and the network can block it everywhere. Together they provide
 **network-based** detection that complements endpoint (ENS/EDR): IPS stops known and anomalous
 traffic inline; ATD verdicts unknown files; and the platform **shares intelligence** so a detection
-in one place protects the whole estate. All **defensive**.
+in one place protects the whole environment. All **defensive**.
 
 ## Design Considerations
 
@@ -113,7 +113,7 @@ PY
 ```
 
 **Expected result:** an unknown file **detonated**, ruled **malicious** by behavior, and its verdict
-**shared** to block estate-wide — zero-day defense.
+**shared** to block environment-wide — zero-day defense.
 
 **Negative test:** trust a file because it's **statically** clean; **dynamic sandboxing** catches
 behavior static analysis misses — detonate it.
@@ -126,7 +126,7 @@ behavior static analysis misses — detonate it.
 
 ```text
 # A network/ATD detection publishes an indicator on DXL -> ENS blocks the hash, EDR hunts for it,
-#   ePO tags exposed systems. One detection -> estate-wide protection.
+#   ePO tags exposed systems. One detection -> environment-wide protection.
 "share: network/ATD verdict -> DXL -> endpoint + network block + hunt (defense in depth)"
 ```
 

@@ -12,7 +12,7 @@
 
 Three specialties extend the core platform. **Okta Workflows** is a **no-code automation** engine —
 event-driven flows (triggers, logic, and connector cards) that automate identity tasks without
-custom code (e.g., "when a user joins the Contractors group, set an expiry date and notify their
+custom code (e.g., "when a user joins the Contractors group, set an expiration date and notify their
 manager"). **Access Gateway (OAG)** extends Okta SSO and policy to **on-prem, header-based, and
 legacy web applications** that can't use modern federation, acting as a reverse proxy that injects
 identity. **Okta Identity Governance (OIG)** adds **governance**: **access requests** (self-service
@@ -66,15 +66,15 @@ def workflow(event):
         return {"set_attribute":{"accountExpires":"+90d"},"notify":event["manager"]}
     return {}
 print(workflow({"group":"Contractors","manager":"ben@ex.com"}))
-print("Workflows: event -> logic -> actions (set expiry + notify), no custom code")
+print("Workflows: event -> logic -> actions (set expiration + notify), no custom code")
 PY
 ```
 
-**Expected result:** the flow sets a **90-day expiry** and notifies the manager — Workflows
+**Expected result:** the flow sets a **90-day expiration** and notifies the manager — Workflows
 automation.
 
-**Negative test:** onboard contractors with no expiry; accounts linger forever — automate an
-**expiry** with Workflows.
+**Negative test:** onboard contractors with no expiration; accounts linger forever — automate an
+**expiration** with Workflows.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -86,7 +86,7 @@ operations this volume has covered directly via RACADM/Redfish, expressed
 instead as declarative Ansible tasks. This is the natural next step for
 an environment that has validated the underlying operations manually (as
 this volume's labs have done) and now wants them expressed as reusable,
-version-controlled playbooks rather than one-off scripts.
+version-controlled playbooks rather than one-time scripts.
 
 ### Where iDRAC automation ends and OME orchestration begins
 
@@ -113,7 +113,7 @@ per-server orchestration logic at scale.
   (Ansible, Terraform providers, generic Redfish client libraries) that
   extend beyond Dell-specific hardware.
 - **Decide script vs. Ansible collection vs. OME template based on reuse
-  scope and team tooling investment, not habit.** A one-off diagnostic
+  scope and team tooling investment, not habit.** A one-time diagnostic
   script is fine as raw Python; a repeatable per-server provisioning step
   used across many bring-up events is a strong candidate for an Ansible
   role using `dellemc.openmanage`; a setting that should be enforced
@@ -358,7 +358,7 @@ collection has added coverage for newer iDRAC features.
    OpenManage Enterprise, given that OME calls resolve to the same
    underlying iDRAC operations?
 4. What is the practical difference between storing a setting in a
-   one-off script, an Ansible role, and an OME configuration template,
+   one-time script, an Ansible role, and an OME configuration template,
    and what should drive the choice among them?
 5. Why can the same automation script behave differently against two
    servers of the same model, and what should you check first?
@@ -441,7 +441,7 @@ automation.
 
 **Rollback:** revert any lab-only changes the playbook made.
 
-### Lab 9.4 — Capstone Design Exercise: iDRAC across a server estate (Topic: Synthesis)
+### Lab 9.4 — Capstone Design Exercise: iDRAC across a server environment (Topic: Synthesis)
 
 **Objective:** Produce a defensible iDRAC operations design — the deliverable, not a command list.
 
@@ -471,7 +471,7 @@ toward.
 
 **Negative test:** manage 1,000 iDRACs by logging into each GUI with local accounts, ad-hoc
 firmware, and no SCPs, automation, or fleet console; it does not scale, drifts, and is insecure —
-the automation (RACADM/Redfish/OME) and the security baseline are what make the estate operable.
+the automation (RACADM/Redfish/OME) and the security baseline are what make the environment operable.
 
 **Rollback:** none (design artifact).
 

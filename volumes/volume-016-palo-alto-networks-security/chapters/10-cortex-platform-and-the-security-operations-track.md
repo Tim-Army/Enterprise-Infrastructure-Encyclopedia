@@ -59,7 +59,7 @@ other vendor volumes teach.
 - **Analyst or Engineer first?** SOC operators take the Analyst path
   (XDR or XSIAM Analyst) and add SecOps Professional for breadth;
   detection/automation engineers take the Engineer path
-- **XDR or XSIAM?** XDR for endpoint-centric estates and the installed
+- **XDR or XSIAM?** XDR for endpoint-centric environments and the installed
   base; XSIAM where the SOC is consolidating SIEM + SOAR + XDR onto
   one platform — the strategic direction, so weight new study toward
   XSIAM

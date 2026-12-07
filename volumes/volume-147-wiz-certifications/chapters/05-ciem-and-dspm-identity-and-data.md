@@ -17,7 +17,7 @@ Wiz computes **effective permissions** by resolving the whole chain in the graph
 
 ## DSPM: where the sensitive data is
 
-**Data Security Posture Management (DSPM)** answers "where is my sensitive data, and is it exposed?" You cannot protect data you do not know you have — and cloud sprawl means sensitive data ends up in forgotten buckets, dev copies of production, and mislabeled stores. DSPM **discovers and classifies** data across the estate (PII, PHI, PCI, secrets), then assesses its **exposure**: is this sensitive store public? reachable by an over-privileged identity? unencrypted?
+**Data Security Posture Management (DSPM)** answers "where is my sensitive data, and is it exposed?" You cannot protect data you do not know you have — and cloud sprawl means sensitive data ends up in forgotten buckets, dev copies of production, and mislabeled stores. DSPM **discovers and classifies** data across the environment (PII, PHI, PCI, secrets), then assesses its **exposure**: is this sensitive store public? reachable by an over-privileged identity? unencrypted?
 
 DSPM is the **crown-jewel** end of the attack path — it is *what the attacker is after*. Together, CIEM (privilege) and DSPM (data) turn a generic "exposed vulnerable workload" into a specific "exposed vulnerable workload **whose role can read a bucket of customer PII**" — which is the difference between a finding and an emergency. The lab models data discovery and exposure.
 
@@ -96,7 +96,7 @@ EOF
 
 ```bash
 python3 - <<'EOF'
-# data stores discovered across the estate; DSPM classifies + assesses exposure
+# data stores discovered across the environment; DSPM classifies + assesses exposure
 STORES = [
   # name,            classification,   public, encrypted, reachable_by_exposed_role
   ("prod-customers",  "PII",           False,  True,   True),   # role-reachable from exposed wl
@@ -133,7 +133,7 @@ EOF
 
 **Expected result:** A public, unencrypted dev copy of production PII surfacing as the top data-exposure risk — found because DSPM classifies data wherever it lives, not only where expected — while a public but non-sensitive log store is correctly deprioritized. The DSPM lesson is that you cannot protect data you do not know you have, and public-plus-sensitive (not public alone) is the crown-jewel end of the attack path.
 
-**Negative test:** Protecting only the known production data store. The locked-down prod store is fine; the risk is the forgotten public dev copy of the same PII — DSPM finds it precisely because it discovers and classifies data across the whole estate, not just the expected locations.
+**Negative test:** Protecting only the known production data store. The locked-down prod store is fine; the risk is the forgotten public dev copy of the same PII — DSPM finds it precisely because it discovers and classifies data across the whole environment, not just the expected locations.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

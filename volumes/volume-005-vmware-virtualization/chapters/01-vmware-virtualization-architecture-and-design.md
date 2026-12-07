@@ -361,7 +361,7 @@ is a licensing reference.
 ## Implementation and Automation
 
 Architecture and design decisions become durable only when they are
-expressed as automatable, auditable configuration rather than one-off
+expressed as automatable, auditable configuration rather than one-time
 UI clicks. This section demonstrates the automation surfaces introduced
 above — PowerCLI, the REST/Automation API, and govmomi — applied to
 inventory structure, the first thing an architecture is expressed

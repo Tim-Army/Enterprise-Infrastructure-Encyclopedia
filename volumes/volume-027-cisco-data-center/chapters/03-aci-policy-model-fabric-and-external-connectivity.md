@@ -149,7 +149,7 @@ wrong.
 - Snapshots before changes, config-export to off-fabric storage on a
   schedule, and an upgrade cadence that follows Cisco's recommended
   releases — fabric-wide upgrades are routine in ACI, and fear of them
-  is how estates end up years behind.
+  is how environments end up years behind.
 
 ## References and Knowledge Checks
 

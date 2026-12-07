@@ -63,7 +63,7 @@ sudo ip netns exec web nft flush ruleset 2>/dev/null
 sudo ip netns exec web bash -c 'nc -z -w2 10.140.0.40 502 && echo "web->plc OPEN (BROKEN)" || echo "web->plc STILL BLOCKED"'
 ```
 
-**Expected result.** `web->plc STILL BLOCKED` — even after the workload flushes its own rules again, the DPU policy denies the lateral flow. The property from Chapter 05 is not a one-off.
+**Expected result.** `web->plc STILL BLOCKED` — even after the workload flushes its own rules again, the DPU policy denies the lateral flow. The property from Chapter 05 is not a one-time case.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

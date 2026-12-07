@@ -46,7 +46,7 @@ The distinction that matters operationally: **polling** asks on a schedule (so y
 | You operate | Polling engines, database, web tier, upgrades | Nothing — SolarWinds runs the platform |
 | Data lives | In your data center | In SolarWinds' cloud |
 | Reaches | Anything on your network | Cloud/API sources directly; on-prem via collectors |
-| Fits | Data-sovereignty needs, air-gapped and federal environments, large existing deployments | Cloud-native estates, teams without infrastructure to spare |
+| Fits | Data-sovereignty needs, air-gapped and federal environments, large existing deployments | Cloud-native environments, teams without infrastructure to spare |
 
 The certification catalog mirrors this split, with a **Fundamentals** exam on each side, so choose based on what you actually run.
 

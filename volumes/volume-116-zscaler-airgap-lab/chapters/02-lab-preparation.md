@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: an Airgap enforcement point controlling ARP/DHCP on a VLAN.
-- Stand up the Track 2 estate: five devices on one flat VLAN plus an enforcement point.
+- Understand the Track 1 environment: an Airgap enforcement point controlling ARP/DHCP on a VLAN.
+- Stand up the Track 2 environment: five devices on one flat VLAN plus an enforcement point.
 - Confirm the flat VLAN before any isolation exists.
 
 ## What you need

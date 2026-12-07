@@ -189,4 +189,4 @@ This still blocks `hmi` because the source ASG is specific, but it teaches the r
 - [ ] Lateral `hmi → db` demonstrated across `AllowVnetInBound`.
 - [ ] Database segmented by **ASG-to-ASG** NSG rules (identity, not IP).
 - [ ] NSG priority ordering and default rules understood.
-- [ ] Estate left running for Chapter 06.
+- [ ] Environment left running for Chapter 06.

@@ -25,7 +25,7 @@ renewal, and career plan.
 ## Design Considerations
 
 Study for **both** exam parts — don't neglect the practical. Get **hands-on** time in a real instance.
-Know the **API docs** you may reference. Schedule **renewal** before the two-year expiry. Follow the
+Know the **API docs** you may reference. Schedule **renewal** before the two-year expiration. Follow the
 platform's move to **exposure management**. Match certifications to your **career** direction (VM →
 Security Center → OT → exposure lead).
 
@@ -48,7 +48,7 @@ past two years.
 ## Security and Best Practices
 
 Prepare for **both** exam parts with **hands-on** practice, know the **API docs**, renew before
-expiry, and track the platform's exposure-management direction. Practice on **authorized** targets.
+expiration, and track the platform's exposure-management direction. Practice on **authorized** targets.
 All work is defensive.
 
 ## Hands-On Lab
@@ -114,7 +114,7 @@ PY
 **Expected result:** a currency-and-career routine — renewal, platform tracking, practice, and a path.
 
 **Negative test:** let a cert lapse past **two years**; it's no longer current — recertify ahead of
-expiry.
+expiration.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

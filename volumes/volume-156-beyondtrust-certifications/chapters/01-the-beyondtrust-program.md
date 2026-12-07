@@ -134,7 +134,7 @@ EOF
 
 **Expected result:** The two-attempt outcome path (pass on attempt 1 or 2, or buy new training) and the two-year renew-by-retraining timeline. The lesson is that the ILT prerequisite, attempt limit, and paid-retraining renewal deliberately tie the credential to current, taught product skill, and the open-book format mirrors the job (administrators apply documentation rather than memorizing it).
 
-**Negative test:** Treating the 2-year expiry as a fee-only renewal. BeyondTrust requires purchasing new training and passing the current exam again — the renewal re-teaches the current product version, keeping the credential genuinely current.
+**Negative test:** Treating the 2-year expiration as a fee-only renewal. BeyondTrust requires purchasing new training and passing the current exam again — the renewal re-teaches the current product version, keeping the credential genuinely current.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -4,7 +4,7 @@
 
 - Work a structured troubleshooting playbook for the overlay failures this lab produces.
 - Rehearse a break-glass rollback before you need it.
-- Tear the estate down cleanly and restore the host.
+- Tear the environment down cleanly and restore the host.
 
 ## Hands-On Lab
 

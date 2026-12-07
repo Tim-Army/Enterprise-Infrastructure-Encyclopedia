@@ -18,7 +18,7 @@ booked through your Microsoft Learn profile.
 
 The distinctive part is **renewal**: role-based certifications are valid
 for **one year** and are renewed by a **free, online, unproctored
-assessment** available in the six months before expiry. Fundamentals
+assessment** available in the six months before expiration. Fundamentals
 certifications **do not expire at all**.
 
 > **Currency.** This program reorganizes faster than any other in this
@@ -26,7 +26,7 @@ certifications **do not expire at all**.
 > (AI-900 retired 30 June 2026); **AI-102 and DP-100 retired**;
 > **AZ-204 retires 31 July 2026 and AZ-500 retires 31 August 2026** —
 > including their renewal assessments, so held credentials cannot be
-> renewed past expiry; **three AI-centric associates arrived**, one on a
+> renewed past expiration; **three AI-centric associates arrived**, one on a
 > brand-new `AB` code family; **DP-750** was added; **three specialties
 > retired**; and **AZ-305 and AZ-400 were both updated**. Confirm any code
 > and status on its Microsoft Learn page before registering. Volume
@@ -138,7 +138,7 @@ a rule: AI-103 and AI-200 are both associate.
 
 - **Fundamentals do not expire.** Role-based certifications (associate,
   expert, and specialty) are valid one year and renew free.
-- **Renewal lapses silently.** The window is the six months before expiry;
+- **Renewal lapses silently.** The window is the six months before expiration;
   a missed window means re-earning by full exam.
 - **Exam pricing** is shown at registration in your Microsoft Learn
   profile and varies by country; confirm it there rather than from any

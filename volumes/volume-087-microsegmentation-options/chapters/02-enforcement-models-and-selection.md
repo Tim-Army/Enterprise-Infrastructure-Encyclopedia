@@ -136,7 +136,7 @@ Rubric weights (sum = 1.00):
 
 **Expected result:** a normalized weighting reflecting priorities (coverage weighted highest here).
 
-**Negative test:** weight only license price; you may pick a tool that misses half your estate — weight
+**Negative test:** weight only license price; you may pick a tool that misses half your environment — weight
 **coverage** and **operability**.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

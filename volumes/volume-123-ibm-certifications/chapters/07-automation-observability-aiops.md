@@ -19,7 +19,7 @@
 | *Retiring soon:* Certified Developer - Datacap V9.1.8 | Cert-27004103 | Datacap (capture) |
 | *Retiring soon:* Certified Administrator - Cloud Pak for Business Automation v21.0.3 | Cert-C9004400 | CP4BA (prior version) |
 
-Two arcs: **automation** (workflow, content, capture, resource optimization) and **observability/AIOps** (seeing the estate and acting on it automatically).
+Two arcs: **automation** (workflow, content, capture, resource optimization) and **observability/AIOps** (seeing the environment and acting on it automatically).
 
 ## Hands-On Lab
 

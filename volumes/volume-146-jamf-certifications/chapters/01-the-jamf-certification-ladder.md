@@ -78,13 +78,13 @@ The labs in this volume model Apple management concepts in Python at no cost —
 python3 - <<'EOF'
 CERTS = [
   # course, track,    level,       format,                          validity
-  ("100",  "Pro",     "Associate", "multiple choice",               "no expiry"),
+  ("100",  "Pro",     "Associate", "multiple choice",               "no expiration"),
   ("200",  "Pro",     "Tech",      "MC + practical tasks",          "3 years"),
   ("300",  "Pro",     "Admin",     "graded scenarios + practical",  "3 years"),
   ("400",  "Pro",     "Expert",    "scenario-based",                "3 years"),
-  ("140",  "School",  "Associate", "multiple choice",               "no expiry"),
+  ("140",  "School",  "Associate", "multiple choice",               "no expiration"),
   ("240",  "School",  "Tech",      "MC + practical tasks",          "3 years"),
-  ("170",  "Protect", "Associate", "multiple choice",               "no expiry"),
+  ("170",  "Protect", "Associate", "multiple choice",               "no expiration"),
   ("270",  "Protect", "Tech",      "MC + practical tasks",          "3 years"),
   ("370",  "Protect", "Admin",     "graded scenarios + practical",  "3 years"),
 ]
@@ -158,4 +158,4 @@ EOF
 - [ ] The numbered-course ladder read by leading digit (level) and middle digit (track).
 - [ ] The three tracks (Pro, School, Protect) matched to three distinct jobs.
 - [ ] The escalating exam format understood as the honest signal of what each level validates.
-- [ ] The 100-level specifics ($100, 50 MC, no expiry) known; 200–400 mechanics identified as portal-gated.
+- [ ] The 100-level specifics ($100, 50 MC, no expiration) known; 200–400 mechanics identified as portal-gated.

@@ -48,7 +48,7 @@ Confirm the courses on offsec.com:
 ```text
 offsec.com/courses:
   - WEB-200 -> OSWA (black-box: injection, XSS, auth) 
-  - WEB-300 -> OSWE (white-box source review, chaining to RCE) — no expiry, part of OSCE3
+  - WEB-300 -> OSWE (white-box source review, chaining to RCE) — no expiration, part of OSCE3
 ```
 
 Common pitfalls: relying on **automated scanners** alone (they miss logic and
@@ -252,7 +252,7 @@ loader; use a **safe format** and validate — native deserialization is dangero
 OSWA (WEB-200) and OSWE (WEB-300) cover web security from black-box assessment to
 white-box code review: OSWA finds injection, XSS, and auth flaws from the outside;
 OSWE reads source to find and **chain** deep vulnerabilities to RCE (an OSCE³
-credential, no expiry). Every class here is paired with its root-cause fix and
+credential, no expiration). Every class here is paired with its root-cause fix and
 practiced only against your own or authorized apps.
 
 - [ ] I can distinguish OSWA (black-box) from OSWE (white-box).

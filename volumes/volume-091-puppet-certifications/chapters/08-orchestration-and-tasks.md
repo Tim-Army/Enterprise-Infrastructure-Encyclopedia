@@ -24,7 +24,7 @@ enforcement does not. This chapter teaches orchestration and tasks with hands-on
 
 ## Design Considerations
 
-Use **Puppet** (declarative) for continuous desired state and **Bolt/tasks** (imperative) for one-off or
+Use **Puppet** (declarative) for continuous desired state and **Bolt/tasks** (imperative) for one-time or
 ordered actions (deploys, reboots, break-glass). Package repeatable actions as **tasks** (parameterized,
 in a module) rather than ad-hoc scripts. Compose multi-step operations as **plans** with error handling.
 Use **Bolt** where nodes have no agent; use the **Orchestrator** to run at scale in PE. Keep tasks
@@ -48,7 +48,7 @@ Puppet (declarative continuous) vs Bolt/tasks (imperative on-demand)
 ```
 
 Common pitfalls: scripting a multi-step deploy ad-hoc instead of a repeatable **plan**; and requiring the
-agent for a one-off action on an agentless node — use **Bolt**.
+agent for a one-time action on an agentless node — use **Bolt**.
 
 ## Security and Best Practices
 
@@ -100,7 +100,7 @@ Successful on 1 target
 
 **Expected result:** the packaged task restarting a service with a parameter — a repeatable action.
 
-**Negative test:** paste a one-off restart script each time; package it as a **task** with parameters.
+**Negative test:** paste a one-time restart script each time; package it as a **task** with parameters.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

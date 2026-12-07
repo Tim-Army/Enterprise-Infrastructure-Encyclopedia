@@ -3,7 +3,7 @@
 > A build-it-yourself microsegmentation lab on **Fortinet FortiGate**, using the **Internal Segmentation
 > Firewall (ISFW)** — a FortiGate placed *inside* the network so east-west traffic must pass a full
 > policy — and **Virtual Domains (VDOMs)**, which split one FortiGate into independent virtual firewalls
-> for hard multi-tenant separation. The lab puts a four-tier estate (web/db/hmi/plc) behind an ISFW,
+> for hard multi-tenant separation. The lab puts a four-tier environment (web/db/hmi/plc) behind an ISFW,
 > proves a permit-all lets the operator reach the database, contains it with least-privilege policies
 > (permit only APP→DB PGSQL and MGMT→OT MODBUS, rely on the implicit deny), then hardens the OT tier into
 > its own **VDOM** so IT↔OT crosses only a tightly scoped inter-VDOM link. Because FortiOS is commercial,

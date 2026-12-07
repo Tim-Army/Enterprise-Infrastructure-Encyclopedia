@@ -244,7 +244,7 @@ lab turns every `REACHABLE` above — except the two legitimate flows from
 D2 — into `blocked`, and you will rerun exactly these commands to prove
 it.
 
-**Rollback.** None. Leave the estate flat; Part E segments it.
+**Rollback.** None. Leave the environment flat; Part E segments it.
 
 ## Summary and Completion Checklist
 

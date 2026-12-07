@@ -249,7 +249,7 @@ Get-MgEntitlementManagementAccessPackage -Top 5 | Select-Object DisplayName
 SC-300 automates.
 
 **Negative test:** grant standing access instead of time-bound; governance
-favors access reviews and expiry.
+favors access reviews and expiration.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

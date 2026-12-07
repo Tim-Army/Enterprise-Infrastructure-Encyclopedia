@@ -543,7 +543,7 @@ curl -sk -H "Authorization: Bearer $token" "https://sddc-manager.lab/v1/vrslcm" 
 justified deviation — VVS gives a proven baseline; deviations must be
 argued, not accidental.
 
-**Negative test:** a bespoke architecture that ignores the relevant
+**Negative test:** a custom architecture that ignores the relevant
 Validated Solution carries risk the VVS already retired.
 
 **Rollback:** none (read-only).

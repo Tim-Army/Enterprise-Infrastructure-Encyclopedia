@@ -29,7 +29,7 @@ This combines least privilege with allow-listing: not only is the user not an ad
 
 ## EPM across Windows, Mac, and Linux
 
-EPM spans the estate — and BeyondTrust certifies each platform separately (**EPM for Windows**, **EPM for Mac**, **EPM for Linux**) because the mechanisms differ: Windows (UAC, tokens, installers), macOS (the Apple security model — complementary to the management [Jamf (CXLVI)](../../volume-146-jamf-certifications/README.md) provides), and Linux/Unix (**sudo** replacement — fine-grained, logged privilege elevation instead of broad sudo rights). The principle is uniform; the implementation is platform-specific, which is why there are three credentials. The lab covers the shared model.
+EPM spans the environment — and BeyondTrust certifies each platform separately (**EPM for Windows**, **EPM for Mac**, **EPM for Linux**) because the mechanisms differ: Windows (UAC, tokens, installers), macOS (the Apple security model — complementary to the management [Jamf (CXLVI)](../../volume-146-jamf-certifications/README.md) provides), and Linux/Unix (**sudo** replacement — fine-grained, logged privilege elevation instead of broad sudo rights). The principle is uniform; the implementation is platform-specific, which is why there are three credentials. The lab covers the shared model.
 
 ## Hands-On Lab
 

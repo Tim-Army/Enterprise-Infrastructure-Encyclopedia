@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Establish and record the estate's baseline reachability with a repeatable script.
+- Establish and record the environment's baseline reachability with a repeatable script.
 - Prove that a flat network permits lateral movement — including reuse of a stolen **service-account** credential.
 - Frame the legitimate flows and the service-account boundary so later policy has a specification.
 

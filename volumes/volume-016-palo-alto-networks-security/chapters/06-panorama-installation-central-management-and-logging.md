@@ -133,8 +133,8 @@ that is the Collector Group's responsibility, covered below.
 - **Template stack layering.** Keep a small number of reusable templates
   (a common base template covering NTP/DNS/logging settings, plus one
   template per site archetype — branch, data center, cloud) combined into
-  stacks per firewall role, rather than one bespoke template per firewall.
-  Bespoke templates reintroduce the same per-device drift problem
+  stacks per firewall role, rather than one custom template per firewall.
+  Custom templates reintroduce the same per-device drift problem
   Panorama is meant to solve.
 - **Management Only vs. combined Panorama mode.** Choose Management Only
   Panorama with separate Dedicated Log Collectors once log volume or

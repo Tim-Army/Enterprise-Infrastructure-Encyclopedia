@@ -78,7 +78,7 @@ rollback and confirmed-commit.
 ## Design Considerations
 
 - **OpenConfig where multi-vendor, native where feature-deep**: choose
-  the model flavor for the estate; mixing is fine if deliberate.
+  the model flavor for the environment; mixing is fine if deliberate.
 - **Telemetry pipeline as core infrastructure**: collectors, a time-
   series store, dashboards, and alerting designed in — an assurance
   SLA with no telemetry is a promise with no instrument.
@@ -92,7 +92,7 @@ rollback and confirmed-commit.
 ## Implementation and Automation
 
 gNMI telemetry subscription and a NETCONF change on the volume's XR
-estate:
+environment:
 
 ```text
 ! Model-driven telemetry: stream BGP + interface state via gRPC dial-out

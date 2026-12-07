@@ -10,7 +10,7 @@
 
 ### Exercise 3.1 — The flat reachability matrix
 
-**Objective.** Prove the pre-policy estate is wide open.
+**Objective.** Prove the pre-policy environment is wide open.
 
 **Track 2 — Walkthrough.**
 
@@ -38,7 +38,7 @@ sudo ip netns exec hmi bash -c 'echo "SELECT * FROM payroll;" | nc -w2 10.150.0.
 exfil path exists
 ```
 
-**Expected result.** The "query" reaches the db listener. On the flat estate, compromising any VM yields the whole subnet.
+**Expected result.** The "query" reaches the db listener. On the flat environment, compromising any VM yields the whole subnet.
 
 **Negative test.** None — this is the problem statement the rest of the volume fixes.
 

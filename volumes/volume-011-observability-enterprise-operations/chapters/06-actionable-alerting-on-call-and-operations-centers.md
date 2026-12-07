@@ -66,7 +66,7 @@ Tier 0/1 services; cause-based alerts are retained as supporting,
 lower-urgency signals (tickets, not pages) that help diagnose *why* once
 a symptom-based alert has already fired, and as early-warning signals
 for known failure precursors specific to a given system (disk
-approaching full, a certificate approaching expiry) where waiting for
+approaching full, a certificate approaching expiration) where waiting for
 user-visible symptom is genuinely too late to act.
 
 ### Alertmanager: routing, grouping, inhibition, silencing

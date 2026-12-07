@@ -189,7 +189,7 @@ Get-VMHost -Name "esxi01.corp.example" | Select-Object Name, ConnectionState
 
 ```bash
 # From the vCenter Server appliance shell: list certificate store entries
-# and expiry — a directly transferable skill for Identity Broker
+# and expiration — a directly transferable skill for Identity Broker
 # federation-trust troubleshooting, which follows the same
 # certificate-validity-first diagnostic pattern
 /usr/lib/vmware-vmafd/bin/vecs-cli entry list --store MACHINE_SSL_CERT --text
@@ -359,7 +359,7 @@ displayed as current, the trap a collector-state check catches.
 
 ### Lab 13.4 — Troubleshoot license management (Objective 5.5)
 
-**Objective:** Find a fleet license nearing capacity or expiry.
+**Objective:** Find a fleet license nearing capacity or expiration.
 
 ```powershell
 Get-View LicenseManager | Select -ExpandProperty Licenses |

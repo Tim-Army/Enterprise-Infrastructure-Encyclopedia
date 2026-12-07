@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - State what this lab builds and the two tracks it is written on (a real Airwall deployment, or a native encrypted overlay).
-- Read the topology, address plan, and resource budget for the five-VM estate and its overlay.
+- Read the topology, address plan, and resource budget for the five-VM environment and its overlay.
 - Explain the Host Identity Protocol (HIP) overlay model — cryptographic identity, encryption, cloaking, default-deny — and how WireGuard reproduces it.
 - Explain why the OT segment deliberately has no host adapter.
 
@@ -19,7 +19,7 @@ Airwall (from Tempered Networks, acquired by **Johnson Controls** in June 2022) 
 - **Encryption and cloaking.** All overlay traffic is encrypted end to end, and protected devices are **cloaked**: they do not respond to anything on the underlay network, so they are invisible and unaddressable except through the overlay. The default is *dark* — nothing connects until you say so.
 - **Trust policy in the Conductor.** The **Airwall Conductor** is the console where you define **overlay networks**: which identities may communicate. Microsegmentation is expressed as overlay membership, not as firewall rules.
 
-The estate you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
+The environment you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
 
 ### An honest scope note — please read this before you start
 
@@ -82,7 +82,7 @@ Three underlay segments joined by a single multi-homed Linux router that plays t
 
 ![Lab topology: the Windows 11 host, three VMware underlay segments (VMnet8 NAT "IT/Corporate", VMnet2 host-only "Data Center", VMnet3 host-only "OT Cell"), the five virtual machines, and the encrypted overlay that carries all protected traffic. aw-gw is the overlay hub and the Airwall Gateway that cloaks the agentless PLC.](../../../diagrams/volume-099-tempered-airwall-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM estate this lab builds: the servers and HMI run an overlay agent (WireGuard); the agentless PLC is carried onto the overlay by the aw-gw gateway. After cloaking, protected devices are dark on the underlay and reach each other only through the encrypted overlay, where trust policy on aw-gw permits app→db and hmi→plc and denies the rest.*
+*Figure 1-1. The five-VM environment this lab builds: the servers and HMI run an overlay agent (WireGuard); the agentless PLC is carried onto the overlay by the aw-gw gateway. After cloaking, protected devices are dark on the underlay and reach each other only through the encrypted overlay, where trust policy on aw-gw permits app→db and hmi→plc and denies the rest.*
 
 A text-only rendering of the same topology follows for reference:
 

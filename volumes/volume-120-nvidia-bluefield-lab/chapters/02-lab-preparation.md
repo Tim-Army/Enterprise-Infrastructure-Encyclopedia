@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: BlueField DPUs on each server, managed via DOCA.
-- Stand up the Track 2 estate: workloads whose only path to the network is a separate **DPU namespace** they cannot access.
+- Understand the Track 1 environment: BlueField DPUs on each server, managed via DOCA.
+- Stand up the Track 2 environment: workloads whose only path to the network is a separate **DPU namespace** they cannot access.
 - Confirm baseline reachability before any policy exists.
 
 ## What you need

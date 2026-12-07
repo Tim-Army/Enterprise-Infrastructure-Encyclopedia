@@ -4,7 +4,7 @@
 
 - Choose and sequence GitLab certifications for your role.
 - Use the free learning paths before paying for an exam.
-- Track GitLab product versions rather than an expiry date.
+- Track GitLab product versions rather than an expiration date.
 - Place GitLab among the encyclopedia's other DevOps and platform volumes.
 
 ## Choosing a certification
@@ -66,7 +66,7 @@ Then exam 2:      CI/CD  /  Agile Portfolio Mgmt  /  Security  /  Duo Agent Plat
 Buy when ready:   the 14-DAY window starts AT PURCHASE and auto-expires
 Attempts:         2 per window; fail both -> wait out the window, repurchase at FULL price
 During the exam:  no phone, no notes, no other people — and NO AI/automated tools (Code of Conduct)
-Expiry:           NONE — version-based. Track GitLab MAJOR RELEASES instead of a renewal date.
+Expiration:       NONE — version-based. Track GitLab MAJOR RELEASES instead of a renewal date.
 Practice:         model pipelines, rules, scanners, agent permissions free in Python
 EOF
 cat my-gitlab-plan.md

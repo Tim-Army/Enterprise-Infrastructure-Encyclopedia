@@ -12,7 +12,7 @@
 
 **ePolicy Orchestrator (ePO)** is the central nervous system of a Trellix endpoint deployment — a
 single console to **deploy** agents and products, **configure policies**, **schedule tasks**,
-**collect events**, and **report** on the whole estate. Its core structures are: the **System
+**collect events**, and **report** on the whole environment. Its core structures are: the **System
 Tree** (a hierarchy of managed systems, organized by group — geography, function, or synced from
 Active Directory); **tags** (labels applied by criteria to group systems dynamically, e.g., "sales
 laptops"); **policies** (per-product configuration assigned to groups/systems, with inheritance);
@@ -116,7 +116,7 @@ inheritance** — set once, inherit widely.
 ```bash
 curl -sk -u "$EPO_CRED" "https://<epo>:8443/remote/system.find?searchText=&:output=json" 2>/dev/null \
   | python3 -c "import sys,json;print('managed systems returned' if sys.stdin.read().strip() else 'query ePO via /remote/<command> web API')" 2>/dev/null \
-  || echo "ePO web API: /remote/system.find, /remote/policy... return managed-estate data as JSON"
+  || echo "ePO web API: /remote/system.find, /remote/policy... return managed-environment data as JSON"
 ```
 
 **Expected result:** the managed systems from the **ePO web API** — programmatic administration and

@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: a CX 10000 ToR with an embedded DPU, managed by PSM.
-- Stand up the Track 2 estate: four endpoints routed through a host acting as the stateful ToR.
+- Understand the Track 1 environment: a CX 10000 ToR with an embedded DPU, managed by PSM.
+- Stand up the Track 2 environment: four endpoints routed through a host acting as the stateful ToR.
 - Confirm baseline reachability before any policy exists.
 
 ## What you need

@@ -100,7 +100,7 @@ print("published malicious-hash indicator to DXL -> subscribers block it")
 ```
 
 **Expected result:** a malicious indicator **published** on DXL — every subscriber can now block it
-(estate-wide protection).
+(environment-wide protection).
 
 **Negative test:** email the hash to each product owner to block manually; **publish on DXL** for
 instant, automated propagation.

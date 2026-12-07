@@ -62,7 +62,7 @@ sudo ip netns exec hmi bash -c 'nc -z -w2 10.150.0.40 502 || echo "hmi->plc DENI
 hmi->plc DENIED (quarantined)
 ```
 
-**Negative test.** The rest of the estate is untouched:
+**Negative test.** The rest of the environment is untouched:
 
 ```bash
 sudo ip netns exec web bash -c 'nc -z -w2 10.150.0.20 5432 && echo "web->db still OPEN"'

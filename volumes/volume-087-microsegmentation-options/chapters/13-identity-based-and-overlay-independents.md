@@ -96,7 +96,7 @@ deployment requires explicit confirmation from the vendor — do not assume it.
 
 ## Design Considerations
 
-Elisity earns a place on the shortlist when the estate is switch-rich, agent-hostile, and needs results
+Elisity earns a place on the shortlist when the environment is switch-rich, agent-hostile, and needs results
 quickly — particularly healthcare and manufacturing campuses. Airwall earns one when assets must be made
 invisible rather than merely filtered, or when protected traffic crosses networks you do not control.
 

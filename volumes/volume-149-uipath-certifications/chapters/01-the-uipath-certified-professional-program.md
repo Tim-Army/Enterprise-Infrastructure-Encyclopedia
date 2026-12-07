@@ -90,7 +90,7 @@ EOF
 
 ### Lab 1.2 — Currency and the legacy migration
 
-**Objective:** Plan around the three-year validity and the October 2026 legacy expiry.
+**Objective:** Plan around the three-year validity and the October 2026 legacy expiration.
 
 ```bash
 python3 - <<'EOF'
@@ -111,7 +111,7 @@ for cert, status, action in CREDS:
     print(f"   {cert:34} [{status}]")
     print(f"   {'':34}  -> {action}")
 print(f"\nTWO currency facts:")
-print(f"  1. LEGACY EXPIRY: UiRPA + UiARD (retired 2023) EXPIRE 15 Oct 2026 — {days_left} days")
+print(f"  1. LEGACY EXPIRATION: UiRPA + UiARD (retired 2023) EXPIRE 15 Oct 2026 — {days_left} days")
 print("     away. Holders must pass a CURRENT exam to stay in the program. The natural")
 print("     migration: UiRPA -> Automation Developer Associate, UiARD -> Developer Pro.")
 print("  2. 3-YEAR VALIDITY: current credentials (issued since Feb 2026) last 3 years,")
@@ -134,4 +134,4 @@ EOF
 - [ ] The UiPath program understood as role-based, across Associate and Professional levels, not a single ladder.
 - [ ] The certification roles (developer, analyst, architect, AI, testing, agentic) matched to automation-team seats.
 - [ ] The RPA-to-agentic shift recognized as the context for the AI-forward program and the legacy retirements.
-- [ ] Currency understood — three-year validity since Feb 2026, and the UiRPA/UiARD expiry (15 Oct 2026) with its migration path, prepped free via UiPath Academy.
+- [ ] Currency understood — three-year validity since Feb 2026, and the UiRPA/UiARD expiration (15 Oct 2026) with its migration path, prepped free via UiPath Academy.

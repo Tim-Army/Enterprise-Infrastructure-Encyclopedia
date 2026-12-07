@@ -629,7 +629,7 @@ fixes:
   kept Ubuntu's default time server, `ntp.ubuntu.com`, which it can neither
   resolve nor reach, so it never synchronized. `admin-201` showed
   `Server: n/a (ntp.ubuntu.com)`, `Packet count: 0`, and
-  `NTPSynchronized=no` after a reboot. The step's check, a one-off query of
+  `NTPSynchronized=no` after a reboot. The step's check, a one-time query of
   the two servers, had hidden it, because it did not test the running
   configuration. The step now points the client machines at the two lab
   servers through a `systemd-timesyncd` drop-in, which the build scripts
@@ -2310,7 +2310,7 @@ The self-test got four checks and has 485. One for each memo holds that the
 heading TOE Documentation follows the table of the platforms at once, so that
 nothing stands under that table, whatever its key and its shape, and that no
 block of the memo is a paragraph of sources. No memo of the page shows that way
-of the page any more, so the fourth check holds it on a memo made for the
+of the page anymore, so the fourth check holds it on a memo made for the
 purpose: the paragraph stands under its table, on the page and in the Word
 file, where it has small italic letters. On the page it keeps the path of its
 key, so that a click on it opens its field, and its text is shown like any

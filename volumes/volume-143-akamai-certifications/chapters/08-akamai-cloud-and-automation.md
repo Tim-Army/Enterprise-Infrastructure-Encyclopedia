@@ -5,7 +5,7 @@
 - Explain Akamai Cloud (the Linode lineage) and its edge-adjacent positioning.
 - Read the Cloud Computing Foundations Certification's scope.
 - Automate Akamai configuration with the API, CLI, Terraform, and Pipeline.
-- Apply config-as-code discipline to an estate where config is enforcement.
+- Apply config-as-code discipline to an environment where config is enforcement.
 
 *Cert/course relevance: **Akamai Cloud Computing Foundations Certification** (Foundational, Paid) and the **Akamai Automation and DevOps** course (Akamai API, CLI, Pipeline, workflow automation).*
 
@@ -118,7 +118,7 @@ EOF
 
 ### Lab 8.3 — Config-as-code because config is enforcement
 
-**Objective:** Diff intended against live on an Akamai estate.
+**Objective:** Diff intended against live on an Akamai environment.
 
 ```bash
 python3 - <<'EOF'
@@ -165,7 +165,7 @@ EOF
 
 **Expected result:** Four findings including a WAF silently in evaluate mode and an unmanaged legacy property with no protection at all. The evaluate-mode case is the sharpest — configured-looking but enforcing nothing — and it is invisible to everything except a diff against declared intent, which is why config-as-code matters most on a platform where config *is* the security boundary.
 
-**Negative test:** Auditing the Akamai estate by clicking through the UI quarterly. The evaluate-mode WAF looks fully configured; only the diff reveals it stopped enforcing.
+**Negative test:** Auditing the Akamai environment by clicking through the UI quarterly. The evaluate-mode WAF looks fully configured; only the diff reveals it stopped enforcing.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -9,7 +9,7 @@
 
 ## Objects first, then a policy you install
 
-Check Point separates *defining* policy (on management) from *enforcing* it (on the gateway). Nothing takes effect until you **install policy**. This chapter creates the objects and installs a minimal policy — a single Cleanup rule that drops everything — so the estate starts default-deny, the opposite end from the flat network you will briefly create in Chapter 04.
+Check Point separates *defining* policy (on management) from *enforcing* it (on the gateway). Nothing takes effect until you **install policy**. This chapter creates the objects and installs a minimal policy — a single Cleanup rule that drops everything — so the environment starts default-deny, the opposite end from the flat network you will briefly create in Chapter 04.
 
 ## Hands-On Lab
 

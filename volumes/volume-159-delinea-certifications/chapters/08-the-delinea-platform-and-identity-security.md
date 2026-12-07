@@ -11,7 +11,7 @@
 
 ## The unified Delinea Platform
 
-The **Delinea Platform** is the **cloud-native SaaS control plane** that unifies the portfolio — [Secret Server](03-secret-server.md), [Privilege Manager](04-privilege-manager.md), [Server PAM](05-server-pam.md), [DevOps Secrets Vault](06-devops-secrets-and-machine-identity.md), and [ALM](07-account-lifecycle-manager.md) — under one place for policy, vaulting, sessions, analytics, and identity security. Instead of separate consoles and installs, the platform provides **one integrated experience**: consistent policy across products, shared identity and authorization, and a single pane for privileged access across the estate. This is the modern direction — PAM delivered **as a service**, integrated rather than assembled. The lab models the unifying value.
+The **Delinea Platform** is the **cloud-native SaaS control plane** that unifies the portfolio — [Secret Server](03-secret-server.md), [Privilege Manager](04-privilege-manager.md), [Server PAM](05-server-pam.md), [DevOps Secrets Vault](06-devops-secrets-and-machine-identity.md), and [ALM](07-account-lifecycle-manager.md) — under one place for policy, vaulting, sessions, analytics, and identity security. Instead of separate consoles and installs, the platform provides **one integrated experience**: consistent policy across products, shared identity and authorization, and a single pane for privileged access across the environment. This is the modern direction — PAM delivered **as a service**, integrated rather than assembled. The lab models the unifying value.
 
 ## Privileged Behavior Analytics
 

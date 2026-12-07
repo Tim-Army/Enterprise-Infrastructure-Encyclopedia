@@ -119,7 +119,7 @@ the static IP SLA–tracked PBR built in [Chapter 3](03-cisco-enterprise-routing
   requirements mandate provider-guaranteed transport and cost is
   secondary; choose DMVPN when encrypted overlay connectivity over
   commodity internet is sufficient and a controller-based operating model
-  isn't justified by the estate's size or churn; choose Catalyst SD-WAN
+  isn't justified by the environment's size or churn; choose Catalyst SD-WAN
   when the organization has enough sites, enough transport diversity per
   site, or enough application-SLA sensitivity that centralized, adaptive
   policy pays for the added architecture and licensing.

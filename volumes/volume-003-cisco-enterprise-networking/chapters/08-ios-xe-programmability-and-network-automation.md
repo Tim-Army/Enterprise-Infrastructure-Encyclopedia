@@ -46,7 +46,7 @@ YANG models:
   multi-vendor working group, covering common configuration areas
   (interfaces, BGP, ACLs) with the same schema across supporting vendors,
   trading some platform-specific depth for portability across a
-  multi-vendor estate.
+  multi-vendor environment.
 - **IETF models** — standards-track models (for example,
   `ietf-interfaces`) with the broadest cross-vendor support but the
   narrowest feature coverage.
@@ -150,7 +150,7 @@ automatically — the foundation Catalyst Center's onboarding workflow
   automation platform is already gNMI-native.
 - **Native vs. OpenConfig model choice** — default to OpenConfig/IETF
   models for anything that must remain portable to non-Cisco platforms in
-  a multi-vendor estate; accept the Cisco-specific native models where a
+  a multi-vendor environment; accept the Cisco-specific native models where a
   feature (StackWise Virtual, TrustSec, wireless tags from [Chapter 5](05-catalyst-wireless-architecture-and-operations.md)) has
   no OpenConfig equivalent.
 - **Telemetry delivery model** — prefer dial-out telemetry for

@@ -98,7 +98,7 @@ Push models are easier to reason about and audit (the controller log is
 authoritative) but require network reachability and credentials to every
 target. Pull models scale better to large, dynamic, or intermittently
 connected fleets but require a trusted agent and a secure enrollment
-process. Most enterprise estates use a mix: push-based Ansible for
+process. Most enterprise environments use a mix: push-based Ansible for
 configuration, pull-based agents for autoscaling fleets, and event-driven
 automation for reactive operations.
 
@@ -343,7 +343,7 @@ differences.
   indicates missing state locking ([Chapter 02](02-infrastructure-as-code-state-providers-and-modules.md)) or missing branch
   protection. Enable required reviews and required status checks on `main`.
 - **Symptom: automation debt accumulates invisibly.** Track a toil ledger:
-  every manual runbook step or one-off script gets a ticket tagged
+  every manual runbook step or one-time script gets a ticket tagged
   `toil`, reviewed quarterly. A rising toil count with no automation backlog
   movement is a leading indicator of an operating-model failure, not a
   tooling failure.

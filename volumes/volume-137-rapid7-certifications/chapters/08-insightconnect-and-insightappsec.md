@@ -166,7 +166,7 @@ print("a session that expires mid-scan silently reverts you to the 5% result.")
 EOF
 ```
 
-**Expected result:** An unauthenticated scan covers 8 of 170 endpoints — under 5% of the application. The warning about session expiry is the practical trap: a scan configured with credentials that logs out partway through produces a report that *looks* authenticated while covering almost nothing, and nothing in the output announces it.
+**Expected result:** An unauthenticated scan covers 8 of 170 endpoints — under 5% of the application. The warning about session expiration is the practical trap: a scan configured with credentials that logs out partway through produces a report that *looks* authenticated while covering almost nothing, and nothing in the output announces it.
 
 **Negative test:** Accepting a clean DAST report without checking authenticated coverage — the low finding count reflects the scanner never getting past the login page.
 

@@ -149,7 +149,7 @@ provides for every workload — CNPA Domain 2.
 ```bash
 python3 - <<'PY'
 print("Platform provides CD as a capability: GitOps (Argo/Flux) reconciles app + infra from Git.")
-print("Developers push to Git; the platform delivers — no bespoke per-team pipelines.")
+print("Developers push to Git; the platform delivers — no custom per-team pipelines.")
 PY
 ```
 

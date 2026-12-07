@@ -108,7 +108,7 @@ not.
 - **Role-appropriate access from day one.** Do not provision every new
   administrator with `super_admin` "to keep things simple" — decide the
   operator/administrator boundary before the device goes into production,
-  since retrofitting least-privilege access onto an estate of
+  since retrofitting least-privilege access onto an environment of
   already-provisioned super-admin accounts is organizationally harder than
   starting correctly.
 - **Console vs. SSH vs. GUI access trade-offs.** Console (serial) access

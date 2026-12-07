@@ -81,7 +81,7 @@ print("  - then follow your ROLE: security -> SSE/Zero Trust/Advanced Security; 
 print("    -> Deployment & Mgmt; leader -> Business Impact & Strategy.")
 print("  - it's all FREE + self-paced, so just TAKE the relevant courses. The CPE credits")
 print("    help maintain other security certs (ISC2, etc.) — a bonus.")
-print("  - CURRENCY: no expiry fee, but SASE + the platform evolve fast (AI, new threat")
+print("  - CURRENCY: no expiration fee, but SASE + the platform evolve fast (AI, new threat")
 print("    prevention) — re-engage as new courses drop.")
 EOF
 ```

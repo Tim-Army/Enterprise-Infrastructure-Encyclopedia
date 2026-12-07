@@ -68,7 +68,7 @@ standards through RBAC alone consistently fail.
 Both mechanisms flow down the hierarchy — management group → subscription
 → resource group → resource. Assign at the highest scope that is correct,
 because assignments made at resource level multiply into an unmanageable
-estate. This is the same instinct AWS's organizational units reward
+environment. This is the same instinct AWS's organizational units reward
 (Volume XVII, Chapter 02), expressed in Microsoft's hierarchy.
 
 ## Design Considerations

@@ -66,7 +66,7 @@ No Professional or Expert certification tier exists.
 - Bound blast radius with per-application Access policies, posture signals, and scoped service tokens.
 - Close inbound ports with Tunnel, filter egress with Gateway, and govern TLS-inspection exceptions.
 - Place compute next to its data, and choose edge storage per datum's consistency needs.
-- Manage the whole estate as code with scheduled drift detection and monitored log pipelines.
+- Manage the whole environment as code with scheduled drift detection and monitored log pipelines.
 
 ## Prerequisites
 

@@ -129,7 +129,7 @@ prevents the overlap.
 
 ## Summary and Completion Checklist
 
-DCIM models the physical estate: Region → Site → Location → Rack, with Devices
+DCIM models the physical environment: Region → Site → Location → Rack, with Devices
 instantiated from reusable Device Types and classified by Role, mounted at rack
 positions. This chapter built the hierarchy through the REST API.
 

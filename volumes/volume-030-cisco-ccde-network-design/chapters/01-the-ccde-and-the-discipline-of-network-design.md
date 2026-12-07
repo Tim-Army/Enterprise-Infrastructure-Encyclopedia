@@ -65,7 +65,7 @@ worth internalizing now because Chapters 02–09 apply it repeatedly:
    *implicit* (unstated but necessary: a merger implies overlapping
    address space; a compliance mention implies segmentation).
 2. **Constraints** — what limits the solution: budget, existing
-   estate and contracts, team skills, timelines, facilities,
+   environment and contracts, team skills, timelines, facilities,
    regulatory boundaries, installed vendor base.
 3. **Trade-offs** — because requirements and constraints conflict,
    design is choosing which to favor and being explicit about the

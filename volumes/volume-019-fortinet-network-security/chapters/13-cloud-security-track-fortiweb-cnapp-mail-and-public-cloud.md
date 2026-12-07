@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Operate the Cloud Security product estate: FortiWeb (WAF), FortiADC
+- Operate the Cloud Security product environment: FortiWeb (WAF), FortiADC
   (delivery), FortiAppSec, FortiMail, FortiDDoS, and FortiCNAPP
 - Deploy FortiGate-based security in AWS, Azure, and GCP (the public
   cloud administrator exams)
@@ -17,7 +17,7 @@
 Cloud Security certifies protecting applications and workloads in and
 in front of the cloud: **NSE 5** covers application-delivery and web
 protection (FortiWeb, FortiADC, FortiAppSec Administrators); **NSE 6**
-the cloud-workload and messaging estate (AWS/Azure/GCP Cloud Security
+the cloud-workload and messaging environment (AWS/Azure/GCP Cloud Security
 Administrators, FortiMail, FortiMail Workspace, FortiDDoS, and
 FortiCNAPP Analyst); **NSE 7** is the Public Cloud Security Architect
 (verified 22 July 2026). NSE 4 (FortiGate/FortiOS, Chapter 09) remains
@@ -54,7 +54,7 @@ Volume VII landing-zone doctrine expressed in Fortinet products.
   and the failure domain of the security VPC (Volume VII rules)
 - FortiCNAPP posture is only as good as account coverage — onboard
   every account before trusting a single finding
-- Choose AWS vs. Azure vs. GCP exam by the estate; the architecture
+- Choose AWS vs. Azure vs. GCP exam by the environment; the architecture
   patterns rhyme, the native services differ
 
 ## Implementation and Automation

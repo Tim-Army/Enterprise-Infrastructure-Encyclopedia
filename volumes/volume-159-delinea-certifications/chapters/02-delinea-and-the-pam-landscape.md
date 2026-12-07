@@ -28,7 +28,7 @@ Post-merger, Delinea unified the portfolio under the **Delinea Platform** — a 
 
 ## From PAM to identity security
 
-Delinea, like its peers, is **extending from PAM into broader identity security** — because privileged access is one part of a larger identity attack surface. This includes **Identity Threat Detection and Response (ITDR)** (detecting identity-based attacks), **Identity Security Posture Management (ISPM)** (finding and reducing identity risk), and **Privileged Behavior Analytics** (spotting anomalous privileged activity), covered in [Chapter 8](08-the-delinea-platform-and-identity-security.md). The thesis: securing privilege is necessary but not sufficient; you must also **detect** identity threats and **reduce** identity attack surface across the estate. This places Delinea in the wider identity-security landscape alongside [SailPoint (CXXXII)](../../volume-132-sailpoint-certifications/README.md) governance and [Ping (CL)](../../volume-150-ping-identity-certifications/README.md)/[Okta (LXXVI)](../../volume-076-okta-certifications/README.md) access management. The lab situates Delinea.
+Delinea, like its peers, is **extending from PAM into broader identity security** — because privileged access is one part of a larger identity attack surface. This includes **Identity Threat Detection and Response (ITDR)** (detecting identity-based attacks), **Identity Security Posture Management (ISPM)** (finding and reducing identity risk), and **Privileged Behavior Analytics** (spotting anomalous privileged activity), covered in [Chapter 8](08-the-delinea-platform-and-identity-security.md). The thesis: securing privilege is necessary but not sufficient; you must also **detect** identity threats and **reduce** identity attack surface across the environment. This places Delinea in the wider identity-security landscape alongside [SailPoint (CXXXII)](../../volume-132-sailpoint-certifications/README.md) governance and [Ping (CL)](../../volume-150-ping-identity-certifications/README.md)/[Okta (LXXVI)](../../volume-076-okta-certifications/README.md) access management. The lab situates Delinea.
 
 ## Hands-On Lab
 
@@ -61,7 +61,7 @@ print("Together they cover privileged access END TO END — secrets, endpoints, 
 print("now unified under the DELINEA PLATFORM (one SaaS control plane), and extended into")
 print("IDENTITY SECURITY (ITDR/ISPM/analytics). That breadth is why the certification spans")
 print("multiple products + both heritages. PAM is necessary but not sufficient — you also")
-print("DETECT identity threats and REDUCE identity attack surface across the estate.")
+print("DETECT identity threats and REDUCE identity attack surface across the environment.")
 EOF
 ```
 

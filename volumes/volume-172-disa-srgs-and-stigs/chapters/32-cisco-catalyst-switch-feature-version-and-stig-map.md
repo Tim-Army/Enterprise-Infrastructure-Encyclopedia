@@ -147,7 +147,7 @@ The STIG rules have IDs of the form `CISC-ND-nnnnnn`, `CISC-L2-nnnnnn`,
 and `CISC-RT-nnnnnn`, and the map cites them by that rule version, as the
 XCCDF gives it. The NDM rule numbers are shared with the other Cisco NDM
 STIGs (Chapter 31), so one set of management procedures can serve a mixed
-Cisco estate. The Requirement reference table adds each rule's
+Cisco environment. The Requirement reference table adds each rule's
 severity (high = CAT I, medium = CAT II, low = CAT III) and the SRG
 requirement it implements (the XCCDF group title), so C-NDM
 `CISC-ND-000150` shows that it implements NDM SRG requirement

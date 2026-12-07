@@ -28,9 +28,9 @@ Remediation **SLAs** set the time allowed per risk tier, and the exam-relevant d
 
 ## Exceptions and risk acceptance
 
-Some findings will not be fixed: a vendor appliance nobody may patch, a legacy application, a compensating control that makes the fix unnecessary. That is legitimate, and it needs to be **explicit**: a recorded exception, with a named accepting owner, a stated reason, a compensating control if any, and an **expiry date**.
+Some findings will not be fixed: a vendor appliance nobody may patch, a legacy application, a compensating control that makes the fix unnecessary. That is legitimate, and it needs to be **explicit**: a recorded exception, with a named accepting owner, a stated reason, a compensating control if any, and an **expiration date**.
 
-An exception without an expiry is a permanent silent acceptance, which is how estates accumulate risk that nobody ever revisits.
+An exception without an expiration is a permanent silent acceptance, which is how environments accumulate risk that nobody ever revisits.
 
 ## Verify, do not trust
 
@@ -75,11 +75,11 @@ for m in months:
     print(f"{m['month']}: {m['open']} open, average age {m['avg_age']}d")
 print("\nThe COUNT looks stable (~418) and a count-only dashboard reports 'holding steady'.")
 print("Average age is climbing 22 -> 44 days: easy findings close, hard ones accumulate.")
-print("The estate is getting worse while the headline number says it is not.")
+print("The environment is getting worse while the headline number says it is not.")
 EOF
 ```
 
-**Expected result:** Three SLA breaches, and a three-month trend where a flat open count conceals average age doubling. That concealment is the reporting failure this lab exists to expose — the count is the number executives ask for, and on its own it is capable of showing improvement while the estate degrades.
+**Expected result:** Three SLA breaches, and a three-month trend where a flat open count conceals average age doubling. That concealment is the reporting failure this lab exists to expose — the count is the number executives ask for, and on its own it is capable of showing improvement while the environment degrades.
 
 **Negative test:** Reporting only open-finding counts month over month — the metric is stable by construction (new findings roughly replace closed ones) and tells you nothing about whether the hard problems are being solved.
 
@@ -128,7 +128,7 @@ EOF
 
 ### Lab 5.3 — Verify remediation and manage exceptions
 
-**Objective:** Confirm fixes and give exceptions an expiry.
+**Objective:** Confirm fixes and give exceptions an expiration.
 
 ```bash
 python3 - <<'EOF'
@@ -156,7 +156,7 @@ exceptions = [
 print("\n=== exceptions ===")
 for e in exceptions:
     if e["expires"] is None:
-        print(f"{e['id']}: INVALID — no expiry and owner '{e['owner']}'. A permanent, unowned")
+        print(f"{e['id']}: INVALID — no expiration and owner '{e['owner']}'. A permanent, unowned")
         print( "      exception is silent risk acceptance nobody will ever revisit.")
     elif e["expires"] < today:
         print(f"{e['id']}: EXPIRED {(today-e['expires']).days}d ago — must be re-reviewed or the finding reopens")
@@ -165,7 +165,7 @@ for e in exceptions:
 EOF
 ```
 
-**Expected result:** Two of three "closed" tickets are still open on rescan — a pending reboot and a fix applied to the wrong host, both extremely common — and one exception is invalid for having neither owner nor expiry while another has quietly lapsed. Together these are the two ways a vulnerability program's numbers drift from reality: unverified closures and immortal exceptions.
+**Expected result:** Two of three "closed" tickets are still open on rescan — a pending reboot and a fix applied to the wrong host, both extremely common — and one exception is invalid for having neither owner nor expiration while another has quietly lapsed. Together these are the two ways a vulnerability program's numbers drift from reality: unverified closures and immortal exceptions.
 
 **Negative test:** Closing findings on ticket status alone — your metrics improve, the vulnerabilities remain, and the discrepancy surfaces during an incident or an audit rather than during remediation.
 
@@ -176,4 +176,4 @@ EOF
 - [ ] SLAs set per risk tier, with aging tracked alongside counts.
 - [ ] Findings routed into owned remediation projects with concrete actions.
 - [ ] Remediation verified by rescan rather than by ticket status.
-- [ ] Exceptions recorded with owner, compensating control, and a mandatory expiry.
+- [ ] Exceptions recorded with owner, compensating control, and a mandatory expiration.

@@ -28,7 +28,7 @@ Because everything is **free and self-paced**, the sensible strategy is simply t
 
 A certificate of completion does not "expire" the way a proctored cert does — but the **knowledge does**, and fast. Application security moves quickly: new vulnerability classes (the whole [AI-security wave, Chapter 7](07-ai-and-secure-development.md) is barely two years old), new OWASP revisions, new language and framework risks. The currency discipline here is not "renew a badge" but "**keep walking the paths**" — Snyk Learn adds content continuously, and the free model means staying current costs only time.
 
-This is the flip side of the [badges-only nature (Chapter 1)](01-the-snyk-learn-program.md): there is no renewal fee and no expiry pressure, but also no external forcing function — *you* have to keep learning, because a two-year-old understanding of AppSec (pre-agentic-AI) is genuinely out of date. Treat each major OWASP update and AI-security release as the drumbeat.
+This is the flip side of the [badges-only nature (Chapter 1)](01-the-snyk-learn-program.md): there is no renewal fee and no expiration pressure, but also no external forcing function — *you* have to keep learning, because a two-year-old understanding of AppSec (pre-agentic-AI) is genuinely out of date. Treat each major OWASP update and AI-security release as the drumbeat.
 
 ## The AppSec / DevSecOps career
 
@@ -84,12 +84,12 @@ print("  - then walk product training (the 4 engines) and/or the language paths.
 print("  - let the AI-SECURITY paths be your differentiator — fastest-moving, most")
 print("    in-demand, and barely two years old.")
 print("  - it's all FREE and self-paced: just WALK the paths, earn the certificates.")
-print("  - 'currency' = keep walking (no expiry fee, but no forcing function either —")
+print("  - 'currency' = keep walking (no expiration fee, but no forcing function either —")
 print("    a pre-agentic-AI understanding of AppSec is already out of date).")
 EOF
 ```
 
-**Expected result:** A role-specific sequence of free Snyk Learn paths anchored on Security for Developers, with AI-security paths as the differentiator, each earning a certificate of completion. The build-your-path lesson is that everything is free and self-paced, so the strategy is simply to walk the paths — and currency means continuing to walk them, since there is no expiry fee but no forcing function either.
+**Expected result:** A role-specific sequence of free Snyk Learn paths anchored on Security for Developers, with AI-security paths as the differentiator, each earning a certificate of completion. The build-your-path lesson is that everything is free and self-paced, so the strategy is simply to walk the paths — and currency means continuing to walk them, since there is no expiration fee but no forcing function either.
 
 **Negative test:** Treating a Snyk certificate of completion as a done-forever credential. AppSec moves fast (the AI-security classes are barely two years old); a stale understanding is genuinely out of date, so currency here means continuing to learn, not holding a badge.
 
@@ -140,6 +140,6 @@ EOF
 ## Summary and Completion Checklist
 
 - [ ] A Snyk Learn path sequenced by role, anchored on Security for Developers with AI-security as the differentiator.
-- [ ] Currency understood for a certificate-of-completion program — no expiry fee, but keep-walking is the discipline as AppSec moves fast.
+- [ ] Currency understood for a certificate-of-completion program — no expiration fee, but keep-walking is the discipline as AppSec moves fast.
 - [ ] Snyk positioned in the AppSec / DevSecOps career alongside cloud (Wiz), pipeline, container, and AI skills.
 - [ ] The volume assembled into a personal study and career plan — code, dependencies, container, IaC, cloud, AI.

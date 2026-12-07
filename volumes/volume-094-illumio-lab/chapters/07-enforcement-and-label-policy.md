@@ -150,7 +150,7 @@ Test-NetConnection -ComputerName 10.10.20.12 -Port 5432  # expect False (blocked
 
 **Design Exercise.**
 
-1. **Provisioning.** Illumio keeps policy in a **draft** state until you **provision** it; the PCE then compiles it and pushes rules to VENs. Explain why a change-control boundary between authoring and enforcing matters in a 5,000-workload estate, and what the native Track 2 loses by applying `nft -f` immediately.
+1. **Provisioning.** Illumio keeps policy in a **draft** state until you **provision** it; the PCE then compiles it and pushes rules to VENs. Explain why a change-control boundary between authoring and enforcing matters in a 5,000-workload environment, and what the native Track 2 loses by applying `nft -f` immediately.
 2. **Selective Enforcement.** An **enforcement boundary** lets you enforce a *specific* service (say, block RDP everywhere) while leaving every other flow in visibility. Contrast this with Full Enforcement (default-deny everything). When would you phase a rollout with selective enforcement rather than moving straight to Full?
 
 **Model answer.**

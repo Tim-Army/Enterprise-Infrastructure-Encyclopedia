@@ -41,7 +41,7 @@ Confirm troubleshooting and progression:
 ```text
 Code: puppet parser validate (syntax) | puppet apply --noop (preview) | --debug/--trace (detail)
       puppet lookup (data) ; watch for dependency cycles + missing relationships
-Platform: puppet agent -t (run) | Puppet Server logs (compile) | certs (sign/expiry) | PuppetDB | facter
+Platform: puppet agent -t (run) | Puppet Server logs (compile) | certs (sign/expiration) | PuppetDB | facter
 Exam: 8 domains; practice on open-source Puppet 8; $200 Questionmark exam
 Career: config management -> DevOps / platform engineering / SRE
 ```

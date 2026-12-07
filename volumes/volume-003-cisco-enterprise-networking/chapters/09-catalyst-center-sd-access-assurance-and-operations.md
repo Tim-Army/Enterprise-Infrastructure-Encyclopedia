@@ -7,7 +7,7 @@
 ## Learning Objectives
 
 - Explain Cisco Catalyst Center's role as the single management,
-  automation, and assurance plane for the Catalyst estate built across
+  automation, and assurance plane for the Catalyst environment built across
   this volume.
 - Describe SD-Access fabric architecture — control plane, border, edge,
   and fabric WLC roles — and how LISP and VXLAN implement it.
@@ -19,7 +19,7 @@
 - Use Catalyst Center Assurance to validate fabric and client health, and
   interpret common fabric failure signatures at the CLI.
 - Apply operational and security best practices for a Catalyst
-  Center–managed estate.
+  Center–managed environment.
 
 ## Theory and Architecture
 
@@ -27,11 +27,11 @@
 
 **Cisco Catalyst Center** (the current name for the platform previously
 shipped as Cisco DNA Center) is the centralized management,
-automation, and assurance controller for the Catalyst 9000 estate this
+automation, and assurance controller for the Catalyst 9000 environment this
 volume has built chapter by chapter. Where Chapters 1–8 configured
 switches, routers, and controllers directly through the CLI or
 device-level programmability, Catalyst Center operates one layer above
-that: it discovers and inventories the estate, automates day-0/day-1
+that: it discovers and inventories the environment, automates day-0/day-1
 provisioning (including the SD-Access fabric overlay), and continuously
 correlates telemetry from every managed device into Assurance health
 scores — without requiring an operator to touch individual device CLI for
@@ -109,7 +109,7 @@ per-device manual configuration.
 ### Catalyst Center automation workflow
 
 Catalyst Center builds and operates a fabric (or a traditional,
-non-fabric managed estate) through a sequential workflow:
+non-fabric managed environment) through a sequential workflow:
 
 1. **Discovery** — Catalyst Center probes a defined IP range or seed
    device using SNMP/SSH credentials to find devices and add them to
@@ -317,13 +317,13 @@ DIST-01# show wireless fabric summary
   control scoped to job function (read-only monitoring vs. full
   provisioning), the same least-privilege principle applied to device CLI
   access in [Chapter 7](07-cisco-identity-access-control-and-segmentation.md); a Catalyst Center administrator account
-  effectively has provisioning authority over the entire managed estate.
+  effectively has provisioning authority over the entire managed environment.
 - Store discovery and device credentials in Catalyst Center's credential
   store, never as ad hoc entries duplicated outside it, and rotate them
   on the same schedule as the TACACS+/RADIUS credentials from [Chapter 7](07-cisco-identity-access-control-and-segmentation.md).
 - Back up the Catalyst Center appliance/cluster on a defined schedule and
   test restoration; because Catalyst Center becomes the automation and
-  policy source of truth for the estate, losing it without a tested
+  policy source of truth for the environment, losing it without a tested
   backup is a materially larger operational risk than losing a single
   device's configuration.
 - Keep Catalyst Center's software version within Cisco's published
@@ -982,7 +982,7 @@ Chapters 3 and 7 consistently across an entire fabric site. Assurance
 then turns the telemetry surfaces from [Chapter 8](08-ios-xe-programmability-and-network-automation.md) into continuously
 correlated health scores and path-level policy visibility, moving
 day-2 operations from reactive CLI troubleshooting toward proactive,
-estate-wide observability.
+environment-wide observability.
 
 - [ ] Can explain Catalyst Center's role relative to direct device
       configuration covered in Chapters 1–8.

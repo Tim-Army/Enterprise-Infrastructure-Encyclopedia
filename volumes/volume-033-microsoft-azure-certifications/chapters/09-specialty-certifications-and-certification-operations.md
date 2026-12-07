@@ -56,7 +56,7 @@ engineers:
 - **Windows Server hybrid administration** — AZ-800, AZ-801, and AZ-802,
   covering Windows Server as a workload across on-premises and hybrid
   environments. Despite the `AZ` prefix, the subject is Windows Server in
-  a hybrid estate rather than Azure platform administration.
+  a hybrid environment rather than Azure platform administration.
 
 ### Why this program needs a recurring check
 

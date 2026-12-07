@@ -18,7 +18,7 @@ production. Configuration and automation run on **Salt** — SUSE Manager acts a
 administrators can apply **states** (declarative configuration) and run commands across thousands of
 minions from one place. Systems are organized into **groups** for scoped actions and reporting. The
 value is **consistency and control at scale**: instead of patching servers one by one, you manage the
-whole estate — validated patches, enforced configuration, and audit. This chapter teaches each with a
+whole environment — validated patches, enforced configuration, and audit. This chapter teaches each with a
 hands-on walkthrough (content lifecycle reasoning, Salt state logic, and fleet organization).
 
 ## Design Considerations
@@ -152,7 +152,7 @@ it.
 
 SUSE Manager manages Linux fleets at scale — Content Lifecycle Management to promote validated patches,
 Salt states for declarative configuration, system groups for scoped actions, and compliance reporting —
-consistency and control across the estate.
+consistency and control across the environment.
 
 - [ ] I can reason about content lifecycle.
 - [ ] I can write a Salt state.

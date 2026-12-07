@@ -64,7 +64,7 @@ REQUIREMENTS = [
   ("custom pricing engine (our moat)",         False, True,  40),
   ("custom approval routing (habit, not need)",False, False, 15),
   ("standard bank reconciliation",             True,  False, 0),
-  ("bespoke report 'like our old system'",     False, False, 8),
+  ("custom report 'like our old system'",     False, False, 8),
 ]
 QUARTERLY_RETEST_DAYS = 0.5   # per customization, per quarter, forever
 YEARS = 5

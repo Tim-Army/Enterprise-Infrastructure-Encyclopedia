@@ -100,7 +100,7 @@ Compliance decays unless the process enforces it:
 
 A few metrics show whether the program works:
 
-- Open CAT I findings across the estate (the target is zero, or zero not under
+- Open CAT I findings across the environment (the target is zero, or zero not under
   an approved POA&M).
 - Compliance percentage by severity and by system.
 - Mean time to remediate new findings, by severity.

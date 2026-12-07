@@ -128,7 +128,7 @@ a QoS design's discovery phase, before any policy is enforced.
 - **Class model size** — use a small, standardized set of QoS classes
   (commonly voice/EF, video/AF41, call-signaling/CS3, business-critical
   data/AF31, and a best-effort default) applied consistently campus-wide
-  and WAN-wide, rather than a bespoke policy per site, so behavior stays
+  and WAN-wide, rather than a custom policy per site, so behavior stays
   predictable and troubleshootable.
 - **LLQ sizing** — size the priority (LLQ) queue bandwidth to the actual
   measured voice/video bandwidth requirement, not a round number; an
@@ -327,7 +327,7 @@ ACCESS-01# show ip igmp snooping groups
 - Restrict NTP to authenticated, known-good time sources (`ntp
   authenticate` with keys) at the WAN/internet edge, since an unauthenticated
   time source can be used to disrupt certificate validation and log
-  correlation across the estate.
+  correlation across the environment.
 - Apply Control Plane Policing (CoPP, [Chapter 1](01-cisco-enterprise-architecture-and-ios-xe-foundations.md)) alongside data-plane QoS;
   QoS protects application traffic from other application traffic, while
   CoPP protects the device's own control plane (including PIM, IGMP, and

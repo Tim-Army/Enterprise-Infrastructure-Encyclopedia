@@ -21,7 +21,7 @@ This is a build-it-yourself microsegmentation lab on **Check Point CloudGuard**,
 - A **Security Gateway** placed between the segments that enforces the installed rulebase on east-west traffic.
 - **CloudGuard data-center / dynamic objects** — objects whose membership is imported from a cloud or virtualization platform by **tag**, so a rule written against a tag automatically follows workloads as they are created, moved, or re-addressed.
 
-The lab segments a four-tier estate (web/db/hmi/plc) first with static network objects, then converts the policy to **tag-based dynamic objects** so it follows the workloads. Check Point is commercial, so this volume is **two-track**:
+The lab segments a four-tier environment (web/db/hmi/plc) first with static network objects, then converts the policy to **tag-based dynamic objects** so it follows the workloads. Check Point is commercial, so this volume is **two-track**:
 
 - **Track 1 — the real thing.** A Check Point **Management** server and **Security Gateway** (15-day evaluation), driven through SmartConsole and the `mgmt_cli` management API.
 - **Track 2 — the native model.** One Linux host with **nftables** whose objects, ordered rules, and a tag-updated set reproduce the rulebase and dynamic-object behavior with no Check Point software.
@@ -39,7 +39,7 @@ The lab segments a four-tier estate (web/db/hmi/plc) first with static network o
 Two ideas carry the volume:
 
 - **Ordered rulebase with an explicit cleanup drop.** Rules are evaluated top to bottom; the last rule is an explicit *Cleanup rule* that drops everything unmatched — default-deny you can see and log.
-- **Objects follow workloads by tag.** A dynamic object written against a tag updates automatically, so `WEB → DB` keeps meaning the right thing as the estate changes — the series' lesson in Check Point's object model.
+- **Objects follow workloads by tag.** A dynamic object written against a tag updates automatically, so `WEB → DB` keeps meaning the right thing as the environment changes — the series' lesson in Check Point's object model.
 
 ### Topology
 

@@ -1,6 +1,6 @@
 # Chapter 02: Enterprise Identity, Zero Trust, and Privileged Access
 
-![Lab flow for this chapter: request_elevation grants a 60-minute db-admin role with a ticket justification; the grant shows active=True immediately and active=False once 61 minutes have elapsed, confirming automatic expiry with no manual revocation step. As a negative test, a request with no justification raises a ValueError requiring a ticket reference, and a separate request for a 600-minute duration raises a ValueError for exceeding the 8-hour policy maximum — both failures occur before any credential is ever issued.](../../../diagrams/volume-010-enterprise-cybersecurity/chapter-02-jit-elevation-policy-guard-flow.svg)
+![Lab flow for this chapter: request_elevation grants a 60-minute db-admin role with a ticket justification; the grant shows active=True immediately and active=False once 61 minutes have elapsed, confirming automatic expiration with no manual revocation step. As a negative test, a request with no justification raises a ValueError requiring a ticket reference, and a separate request for a 600-minute duration raises a ValueError for exceeding the 8-hour policy maximum — both failures occur before any credential is ever issued.](../../../diagrams/volume-010-enterprise-cybersecurity/chapter-02-jit-elevation-policy-guard-flow.svg)
 
 *Figure 2-1. Flow used throughout this chapter's Hands-On Lab: a just-in-time privileged elevation workflow that expires automatically and rejects policy-violating requests before issuance.*
 
@@ -211,12 +211,12 @@ pam-cli session start --request-id JIT-88213
 # session, and begins recording without exposing the credential value.
 ```
 
-A minimal Python illustration of the JIT approval-and-expiry logic a PAM
+A minimal Python illustration of the JIT approval-and-expiration logic a PAM
 broker enforces:
 
 ```python
 #!/usr/bin/env python3
-"""jit_elevation.py — illustrates JIT privilege grant/expiry logic."""
+"""jit_elevation.py — illustrates JIT privilege grant/expiration logic."""
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
@@ -476,7 +476,7 @@ distinct lifecycle needs of workforce, privileged, and machine identities,
 phishing-resistant MFA and federation, and the just-in-time privileged
 access pattern that replaces standing administrative rights. The hands-on
 lab exercised a working elevation-request workflow, including automatic
-expiry and policy-enforced rejection of non-compliant requests — the same
+expiration and policy-enforced rejection of non-compliant requests — the same
 validation logic a production PAM platform performs before ever issuing a
 privileged credential.
 

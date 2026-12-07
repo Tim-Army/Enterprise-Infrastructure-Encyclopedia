@@ -36,7 +36,7 @@ purposes:
 
 | Network | Carries | Notes |
 | --- | --- | --- |
-| External management | ESXi management, vCenter, VxRail Manager | Routable; reaches the rest of the estate |
+| External management | ESXi management, vCenter, VxRail Manager | Routable; reaches the rest of the environment |
 | Internal management (discovery) | Node discovery between VxRail Manager and unconfigured nodes | Non-routable, IPv6 multicast, VLAN 3939 by default |
 | vSAN | Distributed storage traffic between nodes | Non-routable within a standard cluster; highest bandwidth demand |
 | vMotion | Live migration | Non-routable within a standard cluster |
@@ -148,7 +148,7 @@ the nodes carry compute but not storage capacity, and storage arrives
 from an external array or from another vSAN cluster. It buys back
 independent scaling at the cost of reintroducing the external storage
 layer HCI set out to remove. That is a legitimate trade for
-compute-heavy estates that already own array capacity, and a poor one for
+compute-heavy environments that already own array capacity, and a poor one for
 a greenfield site that chose HCI to be rid of the array.
 
 ## Design Considerations

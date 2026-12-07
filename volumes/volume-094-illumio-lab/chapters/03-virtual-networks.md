@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Configure the three VMware virtual networks that give the estate its shape.
+- Configure the three VMware virtual networks that give the environment its shape.
 - Understand why the OT cell has no host adapter and no DHCP.
 - Add a host route so you retain an out-of-band management path into the Data Center segment.
 - Verify each segment's reachability before you build a single VM.

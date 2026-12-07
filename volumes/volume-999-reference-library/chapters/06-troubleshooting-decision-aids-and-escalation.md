@@ -212,7 +212,7 @@ health check failing).
 
 | Trigger | Escalate To | When |
 | --- | --- | --- |
-| Sev 1/2 unresolved after time-box (organization-defined, commonly 15–30 minutes) | Secondary on-call / incident commander | Immediately at time-box expiry, not "just a bit longer" |
+| Sev 1/2 unresolved after time-box (organization-defined, commonly 15–30 minutes) | Secondary on-call / incident commander | Immediately at time-box expiration, not "just a bit longer" |
 | Diagnosis requires access/privilege the responder does not hold | Platform/system owner with required access | As soon as the access gap is identified |
 | Suspected security incident at any point in the tree above | Security/incident response team ([Chapter 07](07-security-hardening-incident-response-and-risk-reference.md)) | Immediately; do not continue routine troubleshooting on a system suspected to be compromised without IR involvement |
 | Root cause points to a vendor-controlled component (hardware, SaaS, cloud provider) | Vendor TAC / cloud provider support, with case number logged | Once internal diagnosis rules out the customer-controlled path |

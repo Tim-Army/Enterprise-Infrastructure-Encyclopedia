@@ -120,7 +120,7 @@ EOF
 
 **Expected result:** The problem/solution framing the Associate builds toward — native networking works per-cloud but fragments across clouds; the Aviatrix overlay restores consistency. [Chapter 03](03-associate-aviatrix-architecture.md) covers how.
 
-**Negative test:** Assuming native peering handles overlapping CIDRs — it refuses them; the overlay's NAT is what makes merged/overlapping estates work.
+**Negative test:** Assuming native peering handles overlapping CIDRs — it refuses them; the overlay's NAT is what makes merged/overlapping environments work.
 
 **Rollback:** `for ns in public private igw vpc-rtr; do sudo ip netns del $ns 2>/dev/null; done; sudo ip link del vpc-br`.
 

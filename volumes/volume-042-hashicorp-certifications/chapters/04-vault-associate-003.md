@@ -152,7 +152,7 @@ vault lease list sys/leases/lookup 2>/dev/null | head || \
 ```
 
 **Expected result:** the leasing concept — dynamic secrets carry a **lease**
-(TTL) and Vault revokes them automatically at expiry (Objective 4).
+(TTL) and Vault revokes them automatically at expiration (Objective 4).
 
 **Negative test:** issue credentials that never expire; **leases** ensure secrets
 are short-lived and revocable — rely on them.

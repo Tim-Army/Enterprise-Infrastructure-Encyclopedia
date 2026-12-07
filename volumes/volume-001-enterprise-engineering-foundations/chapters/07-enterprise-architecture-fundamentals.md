@@ -451,7 +451,7 @@ aligned to what the business actually needs.
 # Apply and justify for a design:
 #   - Modularity + loose coupling: components with clear interfaces, independently changeable
 #   - Separation of concerns: each component one responsibility
-#   - Standardization: reuse patterns/platforms over bespoke one-offs
+#   - Standardization: reuse patterns/platforms over custom one-time builds
 #   - Design for failure: assume components fail; contain the blast radius
 # For each, state what it costs (e.g. modularity adds interface/integration overhead).
 ```

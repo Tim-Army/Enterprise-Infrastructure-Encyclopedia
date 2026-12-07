@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume CVI (Cloud-Native Segmentation Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the same three-tier estate (web, db,
+Chapter 1 (Lab Overview and Topology): the same three-tier environment (web, db,
 hmi) built on AWS, Azure, and GCP, segmented with each cloud's native
 primitive. AWS uses security groups that reference each other plus a stateless
 NACL; Azure uses NSG rules written by Application Security Group; GCP uses
@@ -44,10 +44,10 @@ def column(c, x, header_style, header, web_id, db_id, hmi_id, primitive):
 def ch01():
     c = Canvas(980, 470,
         title="Chapter 1 Lab Topology: Cloud-Native Microsegmentation on AWS, Azure, and GCP",
-        subtitle="The same three-tier estate on each cloud, segmented with the cloud's own native primitive; web->db:5432 allowed, hmi->db denied by identity",
-        svg_title="Chapter 1 lab topology: the same web/db/hmi estate built and segmented natively on AWS, Azure, and GCP",
+        subtitle="The same three-tier environment on each cloud, segmented with the cloud's own native primitive; web->db:5432 allowed, hmi->db denied by identity",
+        svg_title="Chapter 1 lab topology: the same web/db/hmi environment built and segmented natively on AWS, Azure, and GCP",
         svg_desc="Your workstation runs the aws, az, and gcloud CLIs with a budget alert set. The same three-tier "
-                 "estate is built on all three clouds: a web app tier, a db PostgreSQL database on 5432, and an hmi "
+                 "environment is built on all three clouds: a web app tier, a db PostgreSQL database on 5432, and an hmi "
                  "operator workstation. On AWS the segmentation primitive is a security group that references the web "
                  "security group as the source of 5432, plus a stateless network ACL on the db subnet. On Azure it is "
                  "an NSG rule written by Application Security Group, allowing the web ASG to reach the db ASG on 5432 "

@@ -395,7 +395,7 @@ NX-OS STIG rule of its own, but each changes how the rules are applied:
 ## Design Considerations
 
 - **Use the NX-OS rules as the checklist, but record against the SRG.** In
-  a mixed estate the NX-OS rules give one list of what to check on every
+  a mixed environment the NX-OS rules give one list of what to check on every
   switch. For a FortiSwitch, the finding goes on the SRG-based checklist
   under the SRG ID in the table, with the alignment category and the
   FortiSwitch evidence.
@@ -724,7 +724,7 @@ FortiGate: `config switch-controller custom-command; edit <CMD_NAME>; set comman
 
 ### Collecting evidence
 
-In a mixed estate, keep one checklist row per NX-OS rule for each switch,
+In a mixed environment, keep one checklist row per NX-OS rule for each switch,
 with the SRG ID and alignment category from the table, and attach each
 platform's evidence:
 

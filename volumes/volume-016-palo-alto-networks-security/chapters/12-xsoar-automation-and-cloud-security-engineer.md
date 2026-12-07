@@ -109,7 +109,7 @@ def enrich_and_gate(indicator):
 - Analyst-gated tasks for any irreversible action; the human rung is a
   feature, not a limitation
 - Cloud onboarding uses least-privilege roles; the security platform
-  does not need broad write access to the estate it watches
+  does not need broad write access to the environment it watches
 
 ## References and Knowledge Checks
 

@@ -43,7 +43,7 @@ is consistently *design*, not configuration:
 
 - **Identity, governance, and monitoring** — Entra ID architecture,
   management-group and subscription structure, governance through Policy
-  and RBAC at scale, and the monitoring strategy for an estate.
+  and RBAC at scale, and the monitoring strategy for an environment.
 - **Data storage solutions** — relational and non-relational choices,
   data lifecycle, and integration and analytics patterns.
 - **Business continuity** — backup, recovery, and high availability driven
@@ -109,7 +109,7 @@ work.
 
 ## Implementation and Automation
 
-### Reading an estate's governance shape — the AZ-305 starting point
+### Reading an environment's governance shape — the AZ-305 starting point
 
 ```bash
 # Management group hierarchy is where architect-level governance lives
@@ -117,7 +117,7 @@ az account management-group list --query '[].{name:displayName, id:name}' -o tab
 ```
 
 ```bash
-# Policy assignments in force across the estate, with their scope
+# Policy assignments in force across the environment, with their scope
 az policy assignment list --disable-scope-strict-match \
   --query '[].{policy:displayName, scope:scope, enforcement:enforcementMode}' -o table
 ```
@@ -167,13 +167,13 @@ az deployment group what-if --resource-group rg-az305-lab \
 
 - Architect-level access is broad. Use Privileged Identity Management for
   just-in-time elevation rather than standing Owner assignments, and
-  design that pattern into the estates you propose.
+  design that pattern into the environments you propose.
 - Secrets belong in Key Vault with managed identities, never in pipeline
   variables or repository files. This is examinable in AZ-400 and is the
   most common real-world failure it addresses.
 - Design least-privilege service connections for pipelines: a deployment
   identity scoped to a subscription it does not need is how a compromised
-  pipeline becomes an estate-wide incident.
+  pipeline becomes an environment-wide incident.
 - Governance is a security control, not an administrative one. Policy that
   denies non-compliant resources prevents misconfiguration that RBAC alone
   cannot.

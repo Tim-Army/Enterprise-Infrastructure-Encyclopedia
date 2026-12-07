@@ -26,7 +26,7 @@ vendor wireless certifications (Aruba, Cisco, MikroTik) — the theory here appl
 Plan the **expert path** early — CWNE/CWISE require multiple professional certs, experience, and
 endorsements, so map them out. Keep skills current with **Wi-Fi 6E/7**. Pair CWNP's vendor-neutral
 theory with a **vendor certification** (Aruba/Cisco/MikroTik) for both breadth and depth.
-Recertify before the three-year expiry.
+Recertify before the three-year expiration.
 
 ## Implementation and Automation
 

@@ -6,7 +6,7 @@
 - Expose the database, the HTTP API, and the PLC as services.
 - Confirm every workload is running before testing connectivity.
 
-The estate is five pods: `web`, `db`, and `api` in namespace `dc`; `hmi` and `plc` in namespace `ot`. The `api` (an HTTP service) exists so Chapter 08 can enforce Layer 7 policy.
+The environment is five pods: `web`, `db`, and `api` in namespace `dc`; `hmi` and `plc` in namespace `ot`. The `api` (an HTTP service) exists so Chapter 08 can enforce Layer 7 policy.
 
 ## Hands-On Lab
 

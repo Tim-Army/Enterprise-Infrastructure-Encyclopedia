@@ -41,7 +41,7 @@ migration-first, where the sequencing *is* the design.
 Campus and branch: EX access with Virtual Chassis or ESI-LAG, Mist
 operations, SRX at the branch edge. Data center: QFX ERB fabrics,
 Apstra intent. WAN and core: MX with MPLS/SR, or SD-WAN via the Mist
-WAN edge for the branch estate. Security: SRX zones everywhere
+WAN edge for the branch environment. Security: SRX zones everywhere
 traffic changes trust. The JNCIA-Design tests recognizing which
 problem class is in front of you.
 

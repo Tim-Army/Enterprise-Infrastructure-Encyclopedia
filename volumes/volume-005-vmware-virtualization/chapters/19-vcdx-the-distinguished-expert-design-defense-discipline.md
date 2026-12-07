@@ -70,7 +70,7 @@ appear explicitly in the document and in your spoken defense:
   design can be tested against them (a recovery-time objective, a
   compliance mandate, a capacity target).
 - **Constraints** — the boundaries you did not choose and cannot change (an
-  existing hardware estate, a regulatory jurisdiction, a fixed budget).
+  existing hardware environment, a regulatory jurisdiction, a fixed budget).
 - **Assumptions** — what you are taking as true without proof, each of
   which is a risk if wrong (an assumed network latency, an assumed growth
   rate).

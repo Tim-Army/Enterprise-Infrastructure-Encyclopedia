@@ -137,7 +137,7 @@ EOF
 
 ### Lab 8.3 — Fixtures as code, and drift detection
 
-**Objective:** Diff intended configuration against the live estate.
+**Objective:** Diff intended configuration against the live environment.
 
 ```bash
 python3 - <<'EOF'

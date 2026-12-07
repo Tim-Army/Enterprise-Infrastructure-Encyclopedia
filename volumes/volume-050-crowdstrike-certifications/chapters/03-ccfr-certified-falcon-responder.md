@@ -156,7 +156,7 @@ print("indicators returned:", len(res["body"]["resources"]))
 Tools domain (hash/domain/IP lookups).
 
 **Negative test:** grep raw logs for a hash; the **IOC/search tools** index
-indicators across the estate — use them.
+indicators across the environment — use them.
 
 **Rollback:** none (read-only).
 

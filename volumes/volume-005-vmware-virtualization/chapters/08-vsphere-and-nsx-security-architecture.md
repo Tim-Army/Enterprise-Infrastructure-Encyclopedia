@@ -754,7 +754,7 @@ workloads on the same network.
 **Expected result:** a layered security architecture (platform + network + workload) integrated with
 the enterprise program — vSphere/NSX security is defense in depth: hardened hosts, RBAC, distributed
 micro-segmentation, and workload protections together, feeding the same monitoring/IR (Volumes X, XI)
-as the rest of the estate.
+as the rest of the environment.
 
 **Negative test:** secure only one layer (e.g. the perimeter) and assume the platform is safe; a gap in
 host hardening or east-west segmentation is exploitable — layered controls across platform, network,

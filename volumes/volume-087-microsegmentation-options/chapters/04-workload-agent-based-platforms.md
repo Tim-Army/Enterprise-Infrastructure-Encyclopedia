@@ -143,7 +143,7 @@ PY
 **Expected result:** frequent dependencies vs rare flows surfaced — the map that drives a correct
 allowlist.
 
-**Negative test:** auto-enforce every observed flow including one-off noise; review **rare** flows
+**Negative test:** auto-enforce every observed flow including one-time noise; review **rare** flows
 before allowing them.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

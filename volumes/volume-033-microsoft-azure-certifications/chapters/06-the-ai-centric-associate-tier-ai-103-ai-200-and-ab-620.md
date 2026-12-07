@@ -82,7 +82,7 @@ Microsoft Learn's own training is the realistic source.
 
 - **AI-102 (Azure AI Engineer)** — retired. Its page states the
   certification and its renewal assessment are retired. Existing holders
-  keep the credential to expiry but cannot renew.
+  keep the credential to expiration but cannot renew.
 - **DP-100 (Azure Data Scientist)** — retired, on the same terms.
 
 The machine-learning-operations and data-science subject matter has not

@@ -91,7 +91,7 @@ print("    learning as the agentic wave keeps moving.")
 EOF
 ```
 
-**Expected result:** A role-specific sequence anchored on the Automation Developer Associate, climbing to Professional in your role, paired with the agentic certifications, on a three-year renewal cadence. The build-your-path lesson is to anchor on the developer entry point, follow your role, add the agentic differentiator, and — if holding legacy UiRPA/UiARD — migrate before the October 2026 expiry, all prepped free via UiPath Academy.
+**Expected result:** A role-specific sequence anchored on the Automation Developer Associate, climbing to Professional in your role, paired with the agentic certifications, on a three-year renewal cadence. The build-your-path lesson is to anchor on the developer entry point, follow your role, add the agentic differentiator, and — if holding legacy UiRPA/UiARD — migrate before the October 2026 expiration, all prepped free via UiPath Academy.
 
 **Negative test:** Collecting Professional certifications across every role at once. The program is role-based — depth in your role plus the agentic differentiator beats a scattershot of unrelated Professional certs.
 

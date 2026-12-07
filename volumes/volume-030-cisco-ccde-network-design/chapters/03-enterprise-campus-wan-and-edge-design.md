@@ -92,7 +92,7 @@ edge:
 - **Tier count per site size.** Do not impose three tiers everywhere;
   match hierarchy depth to each site's scale and availability need.
 - **Fabric where its policy pays off.** SD-Access earns its complexity
-  in estates that will use group-based segmentation and mobility;
+  in environments that will use group-based segmentation and mobility;
   imposing it as a "modern default" without that need buys complexity
   without payoff — the same judgment as ACI in Volume XXVII.
 - **SD-WAN as a cost-and-capability decision, staged.** It cuts WAN

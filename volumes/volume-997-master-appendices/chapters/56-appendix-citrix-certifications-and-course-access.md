@@ -68,7 +68,7 @@ Verified against the sources above on 3 August 2026.
 ## Notes
 
 - **The two CCA-AppDS exams grant the same credential**; either satisfies the CCP-AppDS prerequisite.
-  Choose Gateway if you front CVAD with remote access, Traffic Management if you run the ADC estate.
+  Choose Gateway if you front CVAD with remote access, Traffic Management if you run the ADC environment.
 - **Course renumbering:** NS-201 is the current name of the course formerly labeled CNS-225; older
   CNS-22x/CNS-320 course codes still appear on partner sites.
 - **The Expert tier is gone.** If the overhaul reintroduces one, expect it to build on the current

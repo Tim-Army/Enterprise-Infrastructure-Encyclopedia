@@ -8,7 +8,7 @@
 | **CRS (Cybersecurity Requirements Specification)** | The design deliverable listing the system requirements each zone must meet, traceable to its SL-Target and the underlying risk. |
 | **Expert (ISA/IEC 62443 Cybersecurity Expert)** | The designation conferred automatically on holders of all four certificates; no separate exam. |
 | **Foundational Requirement (FR1–FR7)** | The seven capability categories every zone is measured against: IAC, UC, SI, DC, RDF, TRE, RA. |
-| **IACS** | Industrial Automation and Control Systems — the OT estate (PLCs, SCADA, DCS, RTUs, HMIs) 62443 secures. |
+| **IACS** | Industrial Automation and Control Systems — the OT environment (PLCs, SCADA, DCS, RTUs, HMIs) 62443 secures. |
 | **IC32 / IC33 / IC34 / IC37** | The courses behind Certificates 1–4: Fundamentals, Risk Assessment, Design, Maintenance (each with V/E/M format variants). |
 | **IEC 62443** | The standard series: 1-x general/concepts, 2-x policies/procedures, 3-x system, 4-x component. |
 | **Priority inversion (OT)** | In IACS, availability and safety outrank confidentiality (A→I→C), reversing the IT C→I→A ordering — the driver of every 62443 control decision. |

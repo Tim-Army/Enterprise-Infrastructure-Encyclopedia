@@ -385,7 +385,7 @@ sudo realm list | grep -E "domain-name|configured"
 
 **Expected result:** the Linux host joins the AD domain and resolves domain users via SSSD — Linux
 integrates with AD (`realm`/`sssd`) so the same directory identity authenticates on both Windows and
-Linux, giving one identity source across a mixed estate.
+Linux, giving one identity source across a mixed environment.
 
 **Negative test:** maintain separate Linux (`/etc/passwd`) and Windows (AD) identities for the same
 people; you double the account management and lose single sign-on — directory integration unifies

@@ -34,7 +34,7 @@ retake soonest, at $200 each time.
 This exam is distinctive in using **published case studies**: fictional
 company scenarios, available in advance on the exam guide, that a portion
 of the questions reference. Each describes a business, its existing
-technical estate, its business and technical requirements, and statements
+technical environment, its business and technical requirements, and statements
 from executives.
 
 That has direct preparation consequences:

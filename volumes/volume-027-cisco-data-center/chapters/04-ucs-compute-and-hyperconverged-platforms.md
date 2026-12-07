@@ -56,7 +56,7 @@ SaaS successor: domains claimed to the cloud (or to a Private Virtual
 Appliance where data cannot leave), profiles and policies modeled
 centrally, firmware orchestrated fleet-wide, with proactive TAC
 integration. Cisco's direction is Intersight — new X-Series features
-land there — but estates run mixed for years, so DCCOR expects
+land there — but environments run mixed for years, so DCCOR expects
 literacy in both, and the design decision is Chapter's-end material:
 per-domain autonomy versus fleet consistency.
 
@@ -85,7 +85,7 @@ fabric's latency and MTU discipline.
 - **Firmware as policy**: host firmware packages pin versions per
   profile, which is how you stage upgrades server-by-server instead of
   big-bang.
-- **Choose Intersight for new estates** unless data-locality rules
+- **Choose Intersight for new environments** unless data-locality rules
   forbid SaaS; then the Private Virtual Appliance exists precisely for
   you.
 
@@ -163,7 +163,7 @@ Knowledge checks:
    returns if you flip to switching mode carelessly?
 3. An updating template's VLAN change triggers immediate reboots
    across a domain. Which policy was mis-set, and to what?
-4. Where does Intersight place data-locality-constrained estates?
+4. Where does Intersight place data-locality-constrained environments?
 
 ## Hands-On Lab
 
@@ -329,4 +329,4 @@ Chapter 02 together are half the core exam.
 - [ ] I can narrate blade replacement end to end via profiles
 - [ ] I know the composition order and why maintenance policy guards it
 - [ ] My lab proved identity persistence across hardware
-- [ ] I can query the same estate through the Intersight API
+- [ ] I can query the same environment through the Intersight API

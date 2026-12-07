@@ -151,14 +151,14 @@ def plan(holds_dsa, earns_higher):
     if holds_dsa and earns_higher:
         return "DSA renews AUTOMATICALLY — earning a higher cert maintains the foundation credential"
     if holds_dsa:
-        return "DSA must be retaken before expiry (or earn a higher cert and it renews itself)"
-    return "retake the updated exam before the expiry date"
+        return "DSA must be retaken before expiration (or earn a higher cert and it renews itself)"
+    return "retake the updated exam before the expiration date"
 
 for h, e in [(True, True), (True, False), (False, False)]:
     print(f"  holds DSA={str(h):5} earns higher cert={str(e):5} -> {plan(h, e)}")
 print("\nCEE (Continuing Everpure Education) credits are an additional path for SELECT FlashArray")
 print("exams — check the individual exam page rather than assuming it applies to yours.")
-print("\nRecord your expiry date at pass time: three years is long enough to forget.")
+print("\nRecord your expiration date at pass time: three years is long enough to forget.")
 EOF
 ```
 

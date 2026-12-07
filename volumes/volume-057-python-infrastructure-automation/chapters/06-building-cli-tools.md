@@ -10,7 +10,7 @@
 
 ## Theory and Architecture
 
-Automation is most useful as **reusable CLI tools**, not one-off scripts. The standard
+Automation is most useful as **reusable CLI tools**, not one-time scripts. The standard
 library **`argparse`** builds argument parsers (positional args, options, subcommands,
 help). **`click`** (third-party) offers a more ergonomic, decorator-based API with less
 boilerplate. Good tools add **logging** (via the `logging` module, not `print`, with

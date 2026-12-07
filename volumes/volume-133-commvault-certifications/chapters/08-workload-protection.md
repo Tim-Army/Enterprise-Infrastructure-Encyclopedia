@@ -48,7 +48,7 @@ Databases need their native integration (RMAN for Oracle), **archive/redo log** 
 
 ### File servers — the granularity problem
 
-Large file estates back up easily and restore awkwardly. The overwhelmingly common request is "restore this one file from last Tuesday," so index quality and search matter more than raw throughput.
+Large file environments back up easily and restore awkwardly. The overwhelmingly common request is "restore this one file from last Tuesday," so index quality and search matter more than raw throughput.
 
 ## Hands-On Lab
 
@@ -81,7 +81,7 @@ EOF
 
 **Expected result:** The Oracle-via-VM-snapshot row is flagged as a risk while the RMAN row is correct; the stateless and file workloads are fine crash-consistent. The distinction is not academic — a crash-consistent copy of a transactional database can restore into a state requiring recovery, or silently lose committed transactions.
 
-**Negative test:** Protecting every VM identically at the hypervisor layer for operational simplicity — efficient and uniform, and it quietly leaves every database in the estate on crash-consistent protection.
+**Negative test:** Protecting every VM identically at the hypervisor layer for operational simplicity — efficient and uniform, and it quietly leaves every database in the environment on crash-consistent protection.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

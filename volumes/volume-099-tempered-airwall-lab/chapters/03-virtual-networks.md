@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Configure the three VMware underlay networks that carry the estate and, later, the encrypted overlay.
+- Configure the three VMware underlay networks that carry the environment and, later, the encrypted overlay.
 - Understand why the OT cell has no host adapter and no DHCP.
 - Keep an out-of-band underlay management path that stays off the overlay.
 - Verify each segment before building a single VM.

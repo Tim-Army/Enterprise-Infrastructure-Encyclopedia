@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: an xDome collector on a SPAN and an integrated enforcer.
-- Stand up the Track 2 estate: four zones routed through a host that both observes and enforces.
+- Understand the Track 1 environment: an xDome collector on a SPAN and an integrated enforcer.
+- Stand up the Track 2 environment: four zones routed through a host that both observes and enforces.
 - Confirm baseline reachability before any policy exists.
 
 ## What you need

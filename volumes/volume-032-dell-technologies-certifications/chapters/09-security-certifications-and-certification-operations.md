@@ -25,7 +25,7 @@ verification) in Dell's portfolio language but portable doctrine —
 Volume X teaches the substance both exams test. Security Foundations
 is the on-ramp; AI Security (Chapter 08) extends the family to the
 new surface. The client-systems achievements certify the endpoint
-estate (deployment and support of Dell client fleets) — the
+environment (deployment and support of Dell client fleets) — the
 unglamorous edge every enterprise actually runs.
 
 ### Certification operations, Dell edition
@@ -112,7 +112,7 @@ Implementation (D-CLS-DY-A-00)** — plus certification operations, mapped in th
 README's coverage tables. Zero Trust Design is covered by a **Design Exercise**. Each
 lab ends **`**Lab verified by:** *pending*`** until a human runs it.
 
-**Shared prerequisites for Labs 9.1–9.7** — a Dell storage/server estate with security
+**Shared prerequisites for Labs 9.1–9.7** — a Dell storage/server environment with security
 settings, a Dell client (laptop/desktop) with `Dell Command | Configure`, and
 management access. **Cost:** none beyond lab resources.
 
@@ -162,7 +162,7 @@ functions, including Recover.
 
 ### Lab 9.3 — Zero Trust Design (Zero Trust Design) — Design Exercise
 
-**Objective:** Design a zero-trust architecture for the estate (reason from
+**Objective:** Design a zero-trust architecture for the environment (reason from
 requirements; no configuration lab).
 
 **Scenario.** Design zero-trust access for an enterprise running Dell infrastructure:

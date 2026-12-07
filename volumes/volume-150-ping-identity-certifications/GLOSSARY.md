@@ -14,7 +14,7 @@
 | **OAuth 2.0** | An authorization framework issuing scoped access tokens that let a client call an API on a user's behalf. Answers "what can this app do?" — not "who is the user?" |
 | **OIDC** | OpenID Connect — an authentication layer on top of OAuth 2.0 that adds an ID token stating who the user is. Answers "who logged in?" |
 | **PingFederate** | Ping's flagship federation server — SAML, OIDC, and OAuth SSO, bridging enterprise and modern standards. The most transferable Ping skill. |
-| **PingOne DaVinci** | Ping's no-code identity orchestration — designing identity journeys as visual, branching flows glued across a multi-vendor estate by connectors. |
+| **PingOne DaVinci** | Ping's no-code identity orchestration — designing identity journeys as visual, branching flows glued across a multi-vendor environment by connectors. |
 | **PingOne Protect** | Ping's threat/fraud protection — scoring each authentication for risk from device, location, velocity, and behavioral signals, feeding adaptive authentication. |
 | **Passwordless** | Authentication without a password, using FIDO2/WebAuthn keys or platform authenticators — more secure (phishing-resistant, nothing to steal) and more usable. |
 | **Privilege creep** | The accumulation of access as people change roles and keep old permissions, leaving users with far more access than they need — the standing risk access certification exists to catch. |

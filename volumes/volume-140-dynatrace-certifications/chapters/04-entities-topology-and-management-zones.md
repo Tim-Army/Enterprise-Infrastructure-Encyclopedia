@@ -11,7 +11,7 @@
 
 ## Entities and topology
 
-Dynatrace models a monitored estate as **entities** — hosts, processes, services, applications, containers, cloud resources — with typed relationships between them: *runs on*, *calls*, *depends on*. The live graph of those relationships is **Smartscape**.
+Dynatrace models a monitored environment as **entities** — hosts, processes, services, applications, containers, cloud resources — with typed relationships between them: *runs on*, *calls*, *depends on*. The live graph of those relationships is **Smartscape**.
 
 The graph is built automatically from observed behavior rather than declared in configuration, and that is the crucial property. A dependency appears because a call was seen, not because someone documented it. Consequently, Smartscape is usually more accurate than the architecture diagram, and it is accurate about **what happened recently**, which is a subtly different claim.
 
@@ -25,11 +25,11 @@ Tags attach meaning that the platform cannot infer. Dynatrace produces them thre
 
 | Source | How | Best for |
 |:---|:---|:---|
-| **Automatically applied** | From cloud metadata, Kubernetes labels, process detection | Cloud/K8s estates where the truth already exists |
+| **Automatically applied** | From cloud metadata, Kubernetes labels, process detection | Cloud/K8s environments where the truth already exists |
 | **Rule-based** | Rules matching entity properties | Consistent, self-maintaining classification |
 | **Manual** | Applied directly to an entity | Exceptions — and a maintenance liability |
 
-The strong preference is rule-based. A rule such as *"tag any host whose name starts with `pci-` as `zone:pci`"* applies itself to hosts created next year by people who never read the rule. A manual tag applies to exactly the entity it was placed on, and rots the moment the estate changes.
+The strong preference is rule-based. A rule such as *"tag any host whose name starts with `pci-` as `zone:pci`"* applies itself to hosts created next year by people who never read the rule. A manual tag applies to exactly the entity it was placed on, and rots the moment the environment changes.
 
 ## Management zones
 
@@ -42,7 +42,7 @@ Here is the distinction that matters and that gets people into trouble:
 | **Filtering** in the UI | Changes what *you* are currently looking at | **None** — you can remove the filter |
 | **Management zone permissions** | Constrains what a user is *allowed* to see | **Yes** — this is access control |
 
-Treating a UI filter as a boundary is the error. If a user can clear the filter, it was never a control. Only permissions bound to management zones restrict access — and this matters most in exactly the environments where it is most tempting to hand-wave: regulated scopes, multi-tenant platforms, and estates shared with contractors.
+Treating a UI filter as a boundary is the error. If a user can clear the filter, it was never a control. Only permissions bound to management zones restrict access — and this matters most in exactly the environments where it is most tempting to hand-wave: regulated scopes, multi-tenant platforms, and environments shared with contractors.
 
 ## Hands-On Lab
 
@@ -100,13 +100,13 @@ EOF
 
 **Expected result:** With the full graph the root cause is `vendor-gateway`; with the uninstrumented gateway missing, the analysis confidently blames `payments-api`. The insight is about the *shape* of the failure — causal analysis degrades into a confident wrong answer rather than an admission of uncertainty, so an incomplete topology is more dangerous than no topology at all.
 
-**Negative test:** Trusting root-cause attribution in an estate you have not reconciled. The answer will look authoritative either way.
+**Negative test:** Trusting root-cause attribution in an environment you have not reconciled. The answer will look authoritative either way.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
 ### Lab 4.2 — Rule-based tags versus manual tags
 
-**Objective:** Model how each behaves as the estate grows.
+**Objective:** Model how each behaves as the environment grows.
 
 ```bash
 python3 - <<'EOF'
@@ -137,7 +137,7 @@ m_cov = sum(1 for h in hosts if manual.get(h['name'])) / len(hosts) * 100
 print(f"   rule-based coverage : {r_cov:5.1f}%")
 print(f"   manual coverage     : {m_cov:5.1f}%")
 
-new = gen(60, start=40)                     # the estate grows; nobody revisits the manual tags
+new = gen(60, start=40)                     # the environment grows; nobody revisits the manual tags
 hosts += new
 print(f"\nday 90: {len(hosts)} hosts ({len(new)} new, tagged by nobody)")
 r_cov = sum(1 for h in hosts if rule_tags(h)) / len(hosts) * 100
@@ -151,11 +151,11 @@ print("If the PCI management zone were built on manual tags, those hosts would s
 print("OUTSIDE the compliance scope — invisible to the zone, and invisible in the")
 print("audit that asks 'is everything in scope covered?'. The zone would look complete.")
 print("\nRule-based tagging is not tidiness. It is the difference between a control")
-print("that holds as the estate changes and one that silently stops holding.")
+print("that holds as the environment changes and one that silently stops holding.")
 EOF
 ```
 
-**Expected result:** Rule coverage holds as the estate grows from 40 to 100 hosts while manual coverage decays sharply, stranding new PCI hosts outside the zone. The compliance framing is the real lesson — a manually-tagged scope does not report itself as incomplete, so the audit sees a zone that looks fully populated.
+**Expected result:** Rule coverage holds as the environment grows from 40 to 100 hosts while manual coverage decays sharply, stranding new PCI hosts outside the zone. The compliance framing is the real lesson — a manually-tagged scope does not report itself as incomplete, so the audit sees a zone that looks fully populated.
 
 **Negative test:** Bootstrapping a management zone with manual tags "just to get started." The zone will be wrong within a quarter, and nothing will announce it.
 

@@ -23,7 +23,7 @@ and the peer trusts and forwards the tag. Because virtual IOS-XE images and this
 
 **Expected result (on paper).** A design note stating: inline CMD for links between capable hardware; SXP to reach devices (or virtual/lab environments) that cannot read inline tags; both feed the same egress matrix. Enforcement logic is identical; only propagation differs.
 
-**Negative test (reasoning).** Assume you can enable inline tagging everywhere in a mixed estate. You cannot — a non-capable hop strips the CMD field, so the tag is lost downstream. This is exactly why SXP exists and why real deployments are hybrid.
+**Negative test (reasoning).** Assume you can enable inline tagging everywhere in a mixed environment. You cannot — a non-capable hop strips the CMD field, so the tag is lost downstream. This is exactly why SXP exists and why real deployments are hybrid.
 
 **Rollback.** None (design).
 

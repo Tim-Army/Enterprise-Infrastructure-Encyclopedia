@@ -21,7 +21,7 @@ That friction is the feature. A control an attacker can disable with the credent
 
 | Control | Stops |
 |:---|:---|
-| **Snapshot retention lock** | Deletion or early expiry of protection copies |
+| **Snapshot retention lock** | Deletion or early expiration of protection copies |
 | **Out-of-band policy change** | An attacker with array admin turning immutability off |
 | **Separate credentials for storage** | Production domain compromise extending to the array |
 | **MFA on the array console** | Credential reuse |
@@ -163,6 +163,6 @@ EOF
 ## Summary and Completion Checklist
 
 - [ ] Storage-enforced immutability understood as protection against a compromised administrator.
-- [ ] Retention locks tested against deletion and early expiry, with the out-of-band unlock noted.
+- [ ] Retention locks tested against deletion and early expiration, with the out-of-band unlock noted.
 - [ ] Retention sized to exceed plausible attacker dwell time.
 - [ ] Clean recovery rehearsed, with runbooks kept off the systems they protect.

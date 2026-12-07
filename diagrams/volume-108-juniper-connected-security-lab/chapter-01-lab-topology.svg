@@ -1,7 +1,7 @@
 <svg viewBox="0 0 960 516" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
-  <title>Chapter 1 lab topology: a vSRX firewall enforcing zone policies over a four-zone estate</title>
+  <title>Chapter 1 lab topology: a vSRX firewall enforcing zone policies over a four-zone environment</title>
   <desc>
-    A vSRX firewall, optionally managed by Security Director, segments a four-zone estate. The web endpoint is in zone APP, db is in zone DB listening on 5432, hmi is in zone MGMT, and plc is in zone OT listening on 502. Security policies permit APP to DB on 5432 and MGMT to OT on 502, and the SRX default inter-zone deny drops everything else, including the MGMT to DB lateral flow from hmi to db. Connected Security adds reactive containment: a dynamic address group can quarantine a compromised host by membership, with a standing deny policy, without editing a rule. The volume is two-track: Track 1 uses a real vSRX, Track 2 reproduces zones and policies with Linux nftables.
+    A vSRX firewall, optionally managed by Security Director, segments a four-zone environment. The web endpoint is in zone APP, db is in zone DB listening on 5432, hmi is in zone MGMT, and plc is in zone OT listening on 502. Security policies permit APP to DB on 5432 and MGMT to OT on 502, and the SRX default inter-zone deny drops everything else, including the MGMT to DB lateral flow from hmi to db. Connected Security adds reactive containment: a dynamic address group can quarantine a compromised host by membership, with a standing deny policy, without editing a rule. The volume is two-track: Track 1 uses a real vSRX, Track 2 reproduces zones and policies with Linux nftables.
   </desc>
   <defs>
     <marker id="arrow-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#166534"/></marker>

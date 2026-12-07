@@ -44,7 +44,7 @@ Automation systems sit on both sides of an API relationship:
   `repository_dispatch` endpoint, a webhook receiver that kicks off a
   playbook run, or a status API that reports the last successful apply.
 
-Most enterprise automation estates are both simultaneously: a pipeline
+Most enterprise automation environments are both simultaneously: a pipeline
 consumes a cloud provider's API to provision infrastructure, then produces
 a webhook call to notify a change management system that the work
 completed.

@@ -51,7 +51,7 @@ identity instead of a stored private key. Introduced in Chapter 08.
 
 **Dynamic secret** — A credential a secrets engine (such as Vault's
 database secrets engine) generates on demand for a specific request and
-automatically revokes at expiry, rather than handing out a shared static
+automatically revokes at expiration, rather than handing out a shared static
 value. Introduced in Chapter 06.
 
 **Drift frequency** — A reliability indicator measuring how often a

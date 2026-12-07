@@ -38,7 +38,7 @@ eAPI (JSON-RPC) + pyeapi (Python). Ansible arista.eos (declarative). Jinja + Git
 CloudVision (deploy/telemetry). AVD: data model -> generated + validated EVPN/VXLAN fabric.
 ```
 
-Common pitfalls: imperative one-off scripts instead of **AVD/Ansible**; and config drift
+Common pitfalls: imperative one-time scripts instead of **AVD/Ansible**; and config drift
 without a **Git** source of truth.
 
 ## Security and Best Practices

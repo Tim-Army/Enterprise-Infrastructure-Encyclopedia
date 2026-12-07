@@ -23,7 +23,7 @@ Python models an immutable store. **Cost:** none.
 
 ### Lab 3.1 — An append-only immutable backup store
 
-**Objective:** Build a store where snapshots can be added but never altered or deleted before expiry.
+**Objective:** Build a store where snapshots can be added but never altered or deleted before expiration.
 
 ```bash
 python3 - <<'EOF'

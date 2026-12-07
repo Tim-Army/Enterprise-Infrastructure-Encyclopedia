@@ -34,7 +34,7 @@ the requirements:
   SD-WAN overlays, data-center fabrics (Volume XXVII), and anywhere
   policy or massive scale is needed.
 
-The CCDE weighs team familiarity, existing estate, scale horizon,
+The CCDE weighs team familiarity, existing environment, scale horizon,
 multi-vendor needs, and future direction (SR) — and defends the choice.
 
 ### IGP architecture
@@ -82,7 +82,7 @@ apps justify BFD + TI-LFA everywhere; a best-effort branch does not.
 
 ### Redistribution and policy risk
 
-Wherever two routing domains meet (merger, multi-protocol estate,
+Wherever two routing domains meet (merger, multi-protocol environment,
 PE-CE), **redistribution** is a design hazard: routing loops,
 suboptimal paths, and feedback are all born here. The CCDE designs
 redistribution defensively — tagging and filtering to prevent
@@ -92,7 +92,7 @@ local-preference, tags) is the tool; the design keeps it comprehensible.
 
 ## Design Considerations
 
-- **Choose the IGP for the estate and the future, then commit.**
+- **Choose the IGP for the environment and the future, then commit.**
   Running two IGPs long-term (outside migration) is a redistribution
   liability; pick one for the core and mean it.
 - **Summarize to hide churn, not just shrink tables.** Place
@@ -121,7 +121,7 @@ Constraints: overlapping 10/8 space; EIGRP skills weak; brownfield
   (cannot renumber overnight).
 Design decisions:
   - Target a single OSPF core (team fluency + convergence design
-    maturity), migrating the EIGRP estate into it over a phased plan
+    maturity), migrating the EIGRP environment into it over a phased plan
     rather than running both indefinitely.
   - During migration, redistribute at a MINIMAL, controlled set of
     boundaries with route tagging + filtering to prevent loops
@@ -207,7 +207,7 @@ framework using communities for maintainable traffic engineering — BGP design 
 control plane and expressing policy cleanly, and RR redundancy/placement determines path diversity.
 
 **Common mistake:** scaling iBGP with a partial mesh of static peerings, or encoding policy as
-per-neighbor one-offs; both become unmaintainable — RR/confederation plus community-based policy is
+per-neighbor one-time cases; both become unmaintainable — RR/confederation plus community-based policy is
 the scalable, reviewable approach.
 
 ### Design Exercise 4.3 — Redistribution and route control (Topic: Route control)

@@ -78,7 +78,7 @@ def ch01():
     ])
 
     c.raw('<text x="40" y="312" font-size="9.5" font-weight="700" fill="#166534">'
-          'Ransomware resilience = IMMUTABILITY (a clean copy EXISTS) + ANOMALY DETECTION (know WHICH copy is clean) + RAPID MASS RESTORE (bring the estate back) -> ransomware becomes a RECOVERABLE event, not "pay or lose everything".</text>')
+          'Ransomware resilience = IMMUTABILITY (a clean copy EXISTS) + ANOMALY DETECTION (know WHICH copy is clean) + RAPID MASS RESTORE (bring the environment back) -> ransomware becomes a RECOVERABLE event, not "pay or lose everything".</text>')
     c.raw('<text x="40" y="331" font-size="9.5" font-weight="400" fill="#b91c1c">'
           'Attackers delete mutable backups FIRST; immutable + air-gapped (FortKnox) copies survive even total compromise. Backup is a SECURITY function. Defensive throughout — data resilience.</text>')
     c.raw('<text x="40" y="350" font-size="9.5" font-weight="400" fill="#374151">'

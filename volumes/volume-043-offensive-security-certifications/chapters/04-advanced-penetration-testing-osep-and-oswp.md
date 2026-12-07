@@ -50,7 +50,7 @@ Confirm the courses on offsec.com:
 
 ```text
 offsec.com/courses:
-  - PEN-300 -> OSEP (evasion, breaching defenses, advanced AD/Kerberos) — no expiry, part of OSCE3
+  - PEN-300 -> OSEP (evasion, breaching defenses, advanced AD/Kerberos) — no expiration, part of OSCE3
   - PEN-210 -> OSWP (wireless: WPA/WPA2, WPA Enterprise) — your own APs only
 ```
 
@@ -222,7 +222,7 @@ practice uses **your own** access points only.
 
 OSEP (PEN-300) and OSWP (PEN-210) add advanced offensive depth: OSEP in evasion,
 breaching defenses, and advanced Active Directory/Kerberos (one of the three
-OSCE³ credentials, no expiry), and OSWP in wireless security. This chapter treats
+OSCE³ credentials, no expiration), and OSWP in wireless security. This chapter treats
 both **detection-first** — every technique paired with the telemetry and controls
 that counter it — and restricts all practice to authorized labs and your own
 hardware.

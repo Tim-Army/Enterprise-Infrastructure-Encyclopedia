@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Run a day-2 operational routine for a VxRail estate on daily, weekly,
+- Run a day-2 operational routine for a VxRail environment on daily, weekly,
   and quarterly cadences.
 - Apply a structured troubleshooting method that localizes a fault to the
   correct layer before investigating it.
@@ -36,7 +36,7 @@ attention does not.
 - Drift detection output from
   [Chapter 08](08-vxrail-api-automation-and-ecosystem-integrations.md)
 - Capacity trend, appended to the series and re-projected
-- Storage policy compliance across the estate
+- Storage policy compliance across the environment
 - Resync activity that has not resolved
 
 **Quarterly** — deliberate exercises:
@@ -154,7 +154,7 @@ the improvised version is what produces the second problem.
 - **Record support case outcomes into your own documentation.** The
   resolution of an incident is knowledge that otherwise lives only in
   Dell's case system.
-- **Track warranty and entitlement expiry as a calendar item.** The
+- **Track warranty and entitlement expiration as a calendar item.** The
   support model is the platform's main operational benefit and it stops
   at the entitlement date.
 
@@ -393,7 +393,7 @@ are where hardware/storage degradation appears.
 # VxRail plugin: generate a VxRail log bundle / diagnostics collection (spans VxRail Manager,
 #   ESXi hosts, vCenter, and hardware). Review the LCM/deployment logs for a failed operation.
 # Common issues to reason through: failed node discovery (network/VLAN), LCM precheck failure
-#   (vSAN health/slack), certificate/password expiry, DNS/NTP drift.
+#   (vSAN health/slack), certificate/password expiration, DNS/NTP drift.
 ```
 
 **Expected result:** a consolidated VxRail log bundle and a path to the relevant logs — VxRail
@@ -429,7 +429,7 @@ than reactive.
 
 **Rollback:** none (keep support connected).
 
-### Lab 9.4 — Capstone Design Exercise: a VxRail estate (Topic: Synthesis)
+### Lab 9.4 — Capstone Design Exercise: a VxRail environment (Topic: Synthesis)
 
 **Objective:** Produce a defensible VxRail deploy-and-operate design — the deliverable, not a
 click-path.
@@ -453,7 +453,7 @@ Work through and **write down**:
 6. **Operate** — health monitoring across VxRail/vSAN/CloudIQ, a troubleshooting/log-bundle runbook,
    and capacity/expansion planning (Ch05, Ch09).
 
-**Expected result:** a written design where a two-site VxRail estate is deployed on validated
+**Expected result:** a written design where a two-site VxRail environment is deployed on validated
 networks, resilient via vSAN policy + stretched cluster + backup, kept current through LCM, and
 operated with automation, monitoring, and proactive support — the deploy-and-operate deliverable the
 VxRail exams build toward.

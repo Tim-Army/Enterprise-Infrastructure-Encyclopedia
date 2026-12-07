@@ -26,7 +26,7 @@ authenticates *at the IdP* (passwords never touch the collaboration
 apps — the point); the IdP returns a signed **assertion**; the SP
 validates signature and conditions and grants a session. The moving
 parts that break: metadata exchange (SP and IdP each import the
-other's), certificate expiry on either side (the recurring outage),
+other's), certificate expiration on either side (the recurring outage),
 clock skew (assertions carry validity windows — NTP again), and
 NameID/attribute mapping to the LDAP-synchronized identity from
 Chapter 03. Cluster-wide SSO mode in CUCM covers the UC apps;
@@ -75,7 +75,7 @@ hybrid services in practice.
 
 ## Design Considerations
 
-- **One IdP for the estate**, assertions mapped to the same LDAP
+- **One IdP for the environment**, assertions mapped to the same LDAP
   identity everywhere; per-app local logins survive only as
   break-glass, documented and monitored.
 - **Presence domain planning**: the presence domain should match

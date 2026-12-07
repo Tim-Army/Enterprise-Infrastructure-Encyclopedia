@@ -50,7 +50,7 @@ Hitachi's **signature capability** is **storage virtualization** — the ability
 - **Extend the life** of existing arrays by placing them behind a VSP.
 - **Apply VSP data services** (replication, tiering, thin provisioning) **across** virtualized storage.
 
-This is where the "**Virtual**" in Virtual Storage Platform comes from, and it is a differentiator Hitachi emphasizes. Understanding that a VSP can be a **virtualization controller** for a whole storage estate, not just its own drives, is important platform knowledge. The lab models virtualizing an external array. *(This consolidation-under-one-control idea parallels how other platforms unify heterogeneous resources.)*
+This is where the "**Virtual**" in Virtual Storage Platform comes from, and it is a differentiator Hitachi emphasizes. Understanding that a VSP can be a **virtualization controller** for a whole storage environment, not just its own drives, is important platform knowledge. The lab models virtualizing an external array. *(This consolidation-under-one-control idea parallels how other platforms unify heterogeneous resources.)*
 
 ## Hands-On Lab
 
@@ -92,7 +92,7 @@ print()
 print("The VSP family (5000/Midrange/One Block/360) is enterprise BLOCK storage: DUAL controllers,")
 print("mirrored CACHE, and RAID mean a controller or drive can fail with NO data loss or downtime.")
 print("Block (LUN) for databases/VMs, FILE for shares, OBJECT for archive. And VSP can VIRTUALIZE")
-print("other arrays behind it — consolidating a storage estate under one control. This is the cert foundation.")
+print("other arrays behind it — consolidating a storage environment under one control. This is the cert foundation.")
 EOF
 ```
 

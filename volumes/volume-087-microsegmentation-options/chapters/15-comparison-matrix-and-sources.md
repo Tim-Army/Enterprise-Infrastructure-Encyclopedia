@@ -71,7 +71,7 @@ volume; the two discontinued entries have none.
 
 ## Table 2 — Cost, effort, and system requirements
 
-Implementation times are **estimates derived from the deployment model**, assuming an estate with a
+Implementation times are **estimates derived from the deployment model**, assuming an environment with a
 usable asset inventory. They are not vendor commitments.
 
 | Option | Cost model | Impl. time (est.) | Key system requirements |

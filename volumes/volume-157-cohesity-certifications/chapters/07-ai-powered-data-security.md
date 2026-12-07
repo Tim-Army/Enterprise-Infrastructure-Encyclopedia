@@ -18,7 +18,7 @@ Cohesity's positioning as **"AI-powered data security and management"** is not j
 DataHawk's AI serves several security functions:
 
 - **Threat detection** — ML models spot **ransomware behavior** in backup data ([the anomaly patterns of Chapter 4](04-ransomware-resilience.md)) — mass changes, encryption entropy, unusual access — and can scan for known **threat indicators (IOCs)** and malware in backups, so you don't restore infected data.
-- **Data classification** — AI **scans and classifies** the data across the estate, identifying **sensitive data** (PII, PHI, financial, secrets) so you know what you hold and can govern it — critical for compliance (GDPR, HIPAA) and for understanding blast radius after a breach.
+- **Data classification** — AI **scans and classifies** the data across the environment, identifying **sensitive data** (PII, PHI, financial, secrets) so you know what you hold and can govern it — critical for compliance (GDPR, HIPAA) and for understanding blast radius after a breach.
 - **Clean-recovery identification** — combining detection across snapshots to pinpoint the **last clean copy** before an attack, so recovery restores uninfected data.
 
 AI makes the backup platform actively *intelligent* about threats and sensitive data, not just a passive store. The lab models classification and detection.
@@ -62,7 +62,7 @@ for s in snapshots:
     if not bad: clean = s["day"]
     print(f"     day {s['day']}: {'THREAT (anomaly/IOC)' if bad else 'clean'}")
 print(f"   -> last CLEAN recovery point: day {clean} (restore this, not the infected copy)\n")
-print("2) DATA CLASSIFICATION — AI scans + labels sensitive data across the estate:")
+print("2) DATA CLASSIFICATION — AI scans + labels sensitive data across the environment:")
 sensitive = 0
 for f in files:
     flag = "  <-- SENSITIVE (govern/protect)" if f["class"]!="non-sensitive" else ""

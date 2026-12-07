@@ -177,7 +177,7 @@ media.
 - **Source licensed images through official, authenticated channels.**
   Unofficial mirrors of RHEL, CML, or Windows are a supply-chain risk and,
   for CML, a licensing violation.
-- **Keep evaluation images' expiry in mind.** Windows evaluation ISOs are
+- **Keep evaluation images' expiration in mind.** Windows evaluation ISOs are
   time-limited; a VM built from one will eventually expire, which is a lab
   consideration to plan around, not a fault.
 - **Restrict who can add images to the repository.** The ISO library is the

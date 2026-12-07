@@ -9,7 +9,7 @@
 - Distinguish configuration management, pipeline automation, and workflow
   orchestration, and place each correctly in an automation architecture.
 - Explain the event-driven automation loop (event source, rule engine,
-  action) and where Event-Driven Ansible fits in an Ansible-based estate.
+  action) and where Event-Driven Ansible fits in an Ansible-based environment.
 - Write and run an Event-Driven Ansible rulebook that reacts to a webhook
   event by triggering a playbook.
 - Design multi-step orchestration with human approval gates and
@@ -68,7 +68,7 @@ metric threshold)                                        open a ticket)
   this playbook on every single event," which does not scale past a
   handful of trivial cases.
 - **Action.** What actually runs when a rule matches — most often, in an
-  Ansible-centric estate, a playbook run against a specific host pattern
+  Ansible-centric environment, a playbook run against a specific host pattern
   with variables drawn from the event payload.
 
 ### Event-Driven Ansible

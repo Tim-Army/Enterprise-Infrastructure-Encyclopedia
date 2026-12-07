@@ -33,7 +33,7 @@ topics.
 - **Management-plane doctrine (OOB, AAA, RBAC)** — [Chapter 08](chapters/08-data-center-security-and-segmentation.md); introduced [Chapter 01](chapters/01-data-center-architecture-and-the-ccnp-data-center-track.md)
 - **Model-driven programmability (YANG, NETCONF, RESTCONF, telemetry)** — [Chapter 06](chapters/06-data-center-automation-nx-api-models-and-tooling.md)
 - **Multi-Site (EVPN border gateways; ACI)** — [Chapter 02](chapters/02-nexus-switching-vpc-and-vxlan-evpn-fabrics.md); [Chapter 03](chapters/03-aci-policy-model-fabric-and-external-connectivity.md)
-- **NDFC (fabric controller for NX-OS estates)** — [Chapter 06](chapters/06-data-center-automation-nx-api-models-and-tooling.md)
+- **NDFC (fabric controller for NX-OS environments)** — [Chapter 06](chapters/06-data-center-automation-nx-api-models-and-tooling.md)
 - **NPV and NPIV** — [Chapter 05](chapters/05-storage-networking-fibre-channel-fcoe-and-nvme.md)
 - **NVMe over Fabrics (FC-NVMe, NVMe/TCP, NVMe/RoCE)** — [Chapter 05](chapters/05-storage-networking-fibre-channel-fcoe-and-nvme.md)
 - **NX-API (CLI and REST styles)** — [Chapter 06](chapters/06-data-center-automation-nx-api-models-and-tooling.md); enabled [Chapter 01](chapters/01-data-center-architecture-and-the-ccnp-data-center-track.md)

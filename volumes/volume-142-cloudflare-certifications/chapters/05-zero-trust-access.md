@@ -131,12 +131,12 @@ print("  BOUNDED  — even the admin's worst case is the apps published to admin
 print("             not 'everything routable'. The database was never on the menu.")
 print("\nThe honest caveats: Access covers what you PUBLISH through it. The legacy")
 print("ERP still reached over VPN is the perimeter you have not retired — hybrid")
-print("estates hold both risk profiles at once, and the migration order should be")
+print("environments hold both risk profiles at once, and the migration order should be")
 print("highest-consequence apps first, not easiest first.")
 EOF
 ```
 
-**Expected result:** A sales credential reaches 12 systems under VPN and one under Access, with even the admin's worst case bounded to five published applications. The two-claims framing is the analytical content — least privilege shrinks reach per identity, while publication as the only path bounds reach for *every* identity — and the caveat names the real-world condition: hybrid estates carry both models' risk until migration completes.
+**Expected result:** A sales credential reaches 12 systems under VPN and one under Access, with even the admin's worst case bounded to five published applications. The two-claims framing is the analytical content — least privilege shrinks reach per identity, while publication as the only path bounds reach for *every* identity — and the caveat names the real-world condition: hybrid environments carry both models' risk until migration completes.
 
 **Negative test:** Declaring zero trust achieved because Access fronts six apps while the VPN still routes to everything. The attacker reads the same architecture diagram you do and takes the old road.
 
@@ -189,5 +189,5 @@ EOF
 
 - [ ] Access understood as per-application, per-request decisions over layered signals.
 - [ ] Policies granular in proportion to application sensitivity, with exceptions owned.
-- [ ] Blast radius bounded by publication, with hybrid-estate caveats stated.
+- [ ] Blast radius bounded by publication, with hybrid-environment caveats stated.
 - [ ] Service tokens scoped, owned, rotated — and never replaced by allowlist holes.

@@ -40,7 +40,7 @@ The XE line's exam pair exists because accelerated servers break
 general-server assumptions: GPU topology and NVLink domains, power
 budgets per rack position, airflow/liquid cooling, and
 firmware/driver stacks validated as one unit. XE Install certifies
-racking-to-first-boot; XE Operate certifies the running estate —
+racking-to-first-boot; XE Operate certifies the running environment —
 both feed Chapter 08's AI certifications.
 
 ## Design Considerations

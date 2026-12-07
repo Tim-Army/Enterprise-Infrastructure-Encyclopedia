@@ -54,7 +54,7 @@ API is the right tool for:
   inventory and compliance data on its own schedule rather than consuming
   the platform's native reporting ([Chapter 4](04-host-management-administration-inventory-and-reporting.md)) directly.
 - **Custom integrations** the eyeExtend catalog ([Chapter 5](05-advanced-policy-integrations-and-business-outcomes.md)) does not
-  natively cover — building a bespoke connector to an internal or
+  natively cover — building a custom connector to an internal or
   less-common third-party system.
 
 ### Authentication and API governance
@@ -73,7 +73,7 @@ that reach:
 - **Rate limiting**, protecting appliance and EM capacity ([Chapter 6](06-advanced-troubleshooting-performance-and-resilience.md))
   from a runaway or misbehaving automated caller the same way it protects
   against organic load growth.
-- **Token rotation and expiry**, treating long-lived, non-expiring API
+- **Token rotation and expiration**, treating long-lived, non-expiring API
   credentials as a standing risk in the same category as a shared local
   administrator account.
 - **API-specific audit logging**, recording which identity made which

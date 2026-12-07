@@ -41,7 +41,7 @@ The final bare `counter` rule counts everything that falls through to the defaul
 
 ### Exercise 5.2 — Verify: sanctioned lives, lateral dies
 
-**Objective.** Prove apply mode changed the estate.
+**Objective.** Prove apply mode changed the environment.
 
 **Track 2 — Walkthrough.**
 
@@ -70,7 +70,7 @@ counter packets 4 bytes 240
 
 **Negative test.** Ping between guests now also dies (`sudo ip netns exec web ping -c1 -W2 10.150.0.30` reports `0 received`) — ICMP is not in any permit, and default-deny means *default*.
 
-**Rollback.** None — the applied policy is the estate's steady state.
+**Rollback.** None — the applied policy is the environment's steady state.
 
 ## Summary and Completion Checklist
 

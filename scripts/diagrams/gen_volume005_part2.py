@@ -492,7 +492,7 @@ def ch13():
     ])
     c.node_box(60, 260, 250, 120, "warn", [
         Line("Fault 1: Identity", 12, 700, "#7f1d1d"),
-        Line("cert expiry / LDAPS bind cred", 10.5, 400, "#7f1d1d"),
+        Line("cert expiration / LDAPS bind cred", 10.5, 400, "#7f1d1d"),
         Line("vecs-cli, test-connection", 10, 400, "#374151"),
         Line("target: 15 min", 10, 700, "#1d4ed8"),
     ])

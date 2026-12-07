@@ -9,7 +9,7 @@
 
 ## Beyond one VPC
 
-The per-cloud chapters segmented a single network. Real estates have many accounts, subscriptions, or projects, and central security teams that must enforce a floor no application team can undercut. Each cloud has a native answer.
+The per-cloud chapters segmented a single network. Real environments have many accounts, subscriptions, or projects, and central security teams that must enforce a floor no application team can undercut. Each cloud has a native answer.
 
 ## Hands-On Lab
 

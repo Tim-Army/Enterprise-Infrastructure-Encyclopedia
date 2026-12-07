@@ -14,7 +14,7 @@ CLI output is **text**, but automation needs **structured data** (dicts/lists) t
 decisions. Parsers bridge the gap: **TextFSM** (template-based state machines) with the
 community **ntc-templates** library covers hundreds of `show` commands; **Genie** parsers
 (from pyATS) return rich structured data for Cisco platforms; **TTP** (Template Text
-Parser) offers a Jinja-like reverse-template syntax; and plain **regex** handles one-offs.
+Parser) offers a Jinja-like reverse-template syntax; and plain **regex** handles one-time cases.
 `send_command(..., use_textfsm=True)` in Netmiko returns parsed data directly.
 
 ## Design Considerations
@@ -33,7 +33,7 @@ Confirm the tools:
 
 ```text
 TextFSM + ntc-templates: parse show output to list-of-dicts (Netmiko use_textfsm=True).
-Genie: device.parse("show ...") -> structured dict. TTP: reverse-template parsing. regex: one-offs.
+Genie: device.parse("show ...") -> structured dict. TTP: reverse-template parsing. regex: one-time cases.
 ```
 
 Common pitfalls: brittle **regex** where a parser exists; and assuming parser output
@@ -108,7 +108,7 @@ layouts — use it there.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
-### Lab 3.4 — Regex for a one-off
+### Lab 3.4 — Regex for a one-time case
 
 **Objective:** Extract a value with a regex.
 
@@ -122,7 +122,7 @@ print(m.group(1))   # 17.09.04a
 **Expected result:** **`17.09.04a`** — a simple regex extraction.
 
 **Negative test:** build a full parser for a single value; a **regex** suffices for
-one-offs — don't over-engineer.
+one-time cases — don't over-engineer.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
@@ -134,11 +134,11 @@ one-offs — don't over-engineer.
 ## Summary and Completion Checklist
 
 Parsing turns CLI text into structured data: TextFSM/ntc-templates and Genie for
-maintained coverage, TTP for custom formats, and regex for one-offs — with Netmiko's
+maintained coverage, TTP for custom formats, and regex for one-time cases — with Netmiko's
 `use_textfsm=True` doing it inline. This chapter parsed with each approach.
 
 - [ ] I can parse with TextFSM/ntc-templates.
 - [ ] I can get parsed data from Netmiko directly.
 - [ ] I can write a TTP template for custom output.
-- [ ] I can use regex for a one-off extraction.
+- [ ] I can use regex for a one-time extraction.
 - [ ] I completed Labs 3.1–3.4 including each negative test.

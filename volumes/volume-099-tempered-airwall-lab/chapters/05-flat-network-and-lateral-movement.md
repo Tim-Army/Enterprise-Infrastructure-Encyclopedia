@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Establish and record the estate's baseline reachability on the underlay.
+- Establish and record the environment's baseline reachability on the underlay.
 - Prove that a flat underlay permits lateral movement, and that every device is discoverable.
 - Frame the legitimate flows so the overlay trust policy has a specification.
 

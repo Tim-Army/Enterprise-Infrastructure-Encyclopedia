@@ -77,7 +77,7 @@ Reboot.
 
 **Expected result.** After reboot, no "hypervisor detected" banner; Workstation uses the native monitor.
 
-**Negative test.** Build the estate with VBS on and nested guests run visibly slower — the ULM tax.
+**Negative test.** Build the environment with VBS on and nested guests run visibly slower — the ULM tax.
 
 **Rollback.** Re-enable Memory Integrity when finished if this is a shared machine.
 

@@ -178,7 +178,7 @@ for the capacity-monitoring practices in [Chapter 9](09-storage-automation-obser
   workload needs the same backup frequency; align backup job frequency and
   retention to the tier (Platinum/Gold/Bronze) a workload was provisioned
   against, and treat a request for a tighter RPO than the workload's tier
-  provides as a service-catalog change, not a one-off exception.
+  provides as a service-catalog change, not a one-time exception.
 - **Retention policy design (GFS).** The Grandfather-Father-Son model
   retains daily backups for a short window, weekly backups for a longer
   window, and monthly (or yearly) backups for the longest window, giving
@@ -191,7 +191,7 @@ for the capacity-monitoring practices in [Chapter 9](09-storage-automation-obser
   application awareness (transaction log truncation, item-level restore)
   at the cost of software to deploy, patch, and license per host.
   Agentless/snapshot-integrated backup scales more easily across large
-  virtualized estates but depends on the underlying snapshot mechanism
+  virtualized environments but depends on the underlying snapshot mechanism
   ([Chapter 6](06-snapshots-replication-and-continuous-data-protection.md)) and its own consistency guarantees.
 - **Bandwidth and window sizing must use worst-case change rate**, not
   average change rate — a backup design sized to the average day fails on

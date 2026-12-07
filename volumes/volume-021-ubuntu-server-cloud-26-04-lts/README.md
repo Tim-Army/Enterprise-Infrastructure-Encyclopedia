@@ -154,7 +154,7 @@ it is the one exam this volume does not serve.
 | --- | --- | --- | --- |
 | 1 | Navigating Files and Filesystems (34%) | 02 | Terminal navigation, file manipulation, regular expressions, pipes and redirection |
 | 2 | Managing System Resources (33%) | 03, 05 | Log locations and rotation, `fdisk`/`fsck`/`parted`, crontab format, reading logs while troubleshooting |
-| 3 | Securing Filesystem Access (33%) | 04, 06 | SSH keys, password complexity and expiry, sudo policy, user and group management, ownership and permissions |
+| 3 | Securing Filesystem Access (33%) | 04, 06 | SSH keys, password complexity and expiration, sudo policy, user and group management, ownership and permissions |
 
 The three domains are near-equal, so split time evenly. Take this exam
 before starting Block 2 — it is the cheapest of the four to pass and

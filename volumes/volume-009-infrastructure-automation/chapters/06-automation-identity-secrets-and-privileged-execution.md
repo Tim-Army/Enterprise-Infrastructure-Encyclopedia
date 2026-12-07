@@ -95,7 +95,7 @@ Ansible variable files with inconsistent access control across each.
 Vault's further refinement is the **dynamic secret**: rather than storing
 and handing out a static database password, Vault's database secrets
 engine creates a brand-new, time-limited database user on demand for each
-request, and Vault (or the database) automatically revokes it at expiry.
+request, and Vault (or the database) automatically revokes it at expiration.
 No password is ever "the" credential to rotate — every consumer gets its
 own, and a leaked one expires on its own schedule.
 
@@ -112,8 +112,8 @@ This is appropriate for small teams, air-gapped environments without a
 running secrets manager, or values that genuinely belong versioned
 alongside the playbook (an encrypted TLS private key used only in a lab).
 It does not solve dynamic issuance, per-consumer scoping, or automatic
-expiry — the vault-encryption key itself becomes a new static secret that
-must be distributed and rotated. For any estate already running Vault or a
+expiration — the vault-encryption key itself becomes a new static secret that
+must be distributed and rotated. For any environment already running Vault or a
 cloud secrets manager, prefer an external lookup at run time over
 `ansible-vault`-encrypted static content, reserving `ansible-vault` for the
 smaller footprint use cases above.

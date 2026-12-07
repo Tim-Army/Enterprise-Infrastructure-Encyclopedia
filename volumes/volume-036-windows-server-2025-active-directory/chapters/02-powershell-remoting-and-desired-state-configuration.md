@@ -46,7 +46,7 @@ configuration-as-code on Windows.
 
 ## Design Considerations
 
-Decide early whether a task is a one-off or a standard. One-offs are fine
+Decide early whether a task is a one-time case or a standard. One-time cases are fine
 as ad-hoc cmdlets; standards — "every web server has IIS, the firewall
 rule, and this app pool" — belong in DSC or an idempotent script so the
 result is reproducible and drift is detectable. Prefer idempotent building

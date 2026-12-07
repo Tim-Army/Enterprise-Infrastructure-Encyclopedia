@@ -102,7 +102,7 @@ Mist automatable with the Chapter 06 toolchain minus NETCONF.
 - API tokens scoped and rotated like any credential; webhook secrets
   verified at the receiver
 - WPA3-Enterprise/802.1X as the target state; PPSK as the managed
-  exception with expiry
+  exception with expiration
 - Rogue/honeypot AP detection enabled and alarmed; wired 802.1X with
   Access Assurance where the port is reachable by the public
 - Firmware auto-upgrade windows per site; the cloud orchestrates,

@@ -74,7 +74,7 @@ traffic loss. Introduced in Chapter 09.
 
 **Intersight** — Cisco's SaaS management plane for UCS and adjacent
 infrastructure; API-first, with a Private Virtual Appliance for
-data-locality-constrained estates. Introduced in Chapter 04.
+data-locality-constrained environments. Introduced in Chapter 04.
 
 **L3Out** — ACI's external routed connectivity object: border-leaf
 peering plus an external EPG whose contracts admit outside traffic.

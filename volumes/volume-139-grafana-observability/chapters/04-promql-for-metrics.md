@@ -131,7 +131,7 @@ print("\n'without' is the more maintainable default: it survives labels you did 
 EOF
 ```
 
-**Expected result:** `by (service)` collapses to two series, `by (service, code)` separates the error rate, and `without` retains everything except the instance-level labels. The closing observation is the practical one — when a new label appears later, `by` silently discards it while `without` keeps it, so `without` degrades more gracefully as an estate evolves.
+**Expected result:** `by (service)` collapses to two series, `by (service, code)` separates the error rate, and `without` retains everything except the instance-level labels. The closing observation is the practical one — when a new label appears later, `by` silently discards it while `without` keeps it, so `without` degrades more gracefully as an environment evolves.
 
 **Negative test:** Aggregating with `by (service)` on a dashboard meant to show errors — the 500s are summed into the total and the error signal disappears entirely.
 

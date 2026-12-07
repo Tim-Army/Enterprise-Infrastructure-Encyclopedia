@@ -77,7 +77,7 @@ EOF
 
 **Expected result:** At an identical 62% CPU, the fixed threshold says nothing about either server, while the baseline threshold flags **web-01** — which has tripled against its own normal — and correctly ignores batch-01, where 62% is simply a quiet moment. The same absolute number is unremarkable on one server and a genuine anomaly on the other, which is precisely why round-number thresholds both miss incidents and generate noise.
 
-**Negative test:** Applying one global CPU threshold across a mixed estate — you will tune it upward to silence the batch servers, and in doing so guarantee it never fires for the web tier.
+**Negative test:** Applying one global CPU threshold across a mixed environment — you will tune it upward to silence the batch servers, and in doing so guarantee it never fires for the web tier.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -154,7 +154,7 @@ step.
   services/ports explicitly, rather than starting from `trusted` and
   trying to remove access later — it is much easier to audit "what is
   allowed" than to audit "what was never removed."
-- **Rich rules vs. zones for exceptions.** A one-off, source-scoped
+- **Rich rules vs. zones for exceptions.** A one-time, source-scoped
   exception (a single monitoring host allowed to reach a management
   port) is a good fit for a firewalld rich rule; a broad category of
   hosts needing a different overall policy is better modeled as a

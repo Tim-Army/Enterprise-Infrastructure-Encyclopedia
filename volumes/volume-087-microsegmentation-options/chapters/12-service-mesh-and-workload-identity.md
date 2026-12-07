@@ -25,7 +25,7 @@ every workload and more recently offering an *ambient* mode that removes the per
 a per-node component, reducing overhead. **Linkerd** takes the opposite design stance: a purpose-built
 lightweight Rust proxy, far fewer knobs, mTLS on by default. **HashiCorp Consul** provides a service
 mesh whose *intentions* are explicitly service-to-service authorization rules, and — unlike the other
-two — it spans virtual machines as well as containers, which matters for estates mid-migration.
+two — it spans virtual machines as well as containers, which matters for environments mid-migration.
 
 The critical property is that identity is issued and rotated automatically and is verified
 cryptographically on every connection. An attacker who steals an IP address, spoofs a MAC, or lands on
@@ -37,7 +37,7 @@ the right subnet gains nothing, because none of those are the credential.
   L3/L4 cannot; mTLS gives encryption in transit as a side effect; certificates rotate automatically;
   all three options are **open source with no license cost**.
 - **Cons:** covers only workloads *in the mesh* — the unmanaged printer, the PLC, and the legacy VM are
-  outside it entirely, so a mesh is never a whole-estate answer; sidecars add latency and resource
+  outside it entirely, so a mesh is never a whole-environment answer; sidecars add latency and resource
   overhead (ambient and Linkerd mitigate, not eliminate); it is a substantial operational commitment,
   and a mesh adopted solely for segmentation is usually the wrong tool.
 - **Compatibility:** Istio and Linkerd target Kubernetes; Consul spans Kubernetes and VMs. All integrate
@@ -78,7 +78,7 @@ Adopt a mesh when you already need what a mesh provides — traffic management, 
 mTLS — and take segmentation as a benefit. Adopt SPIFFE/SPIRE when workload identity is needed across
 platforms that no single mesh covers.
 
-Do not present a mesh as estate-wide microsegmentation. Pair it with an L3/L4 layer beneath (Chapter 08)
+Do not present a mesh as environment-wide microsegmentation. Pair it with an L3/L4 layer beneath (Chapter 08)
 and a mechanism for everything outside the cluster (Chapters 10, 11, or 14). The mesh is the innermost
 ring of a layered design.
 
@@ -125,7 +125,7 @@ address was never a credential.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
-### Lab 12.2 — Measure mesh coverage against the estate
+### Lab 12.2 — Measure mesh coverage against the environment
 
 **Objective.** Quantify what a mesh cannot protect.
 
@@ -141,7 +141,7 @@ print(f"requires another mechanism: {total - covered} assets")
 
 **Expected result.** 240 of 447 (54%) — 207 assets need a different mechanism.
 
-**Negative test.** Claim the mesh is the segmentation strategy. Nearly half the estate, including every
+**Negative test.** Claim the mesh is the segmentation strategy. Nearly half the environment, including every
 OT device, is entirely unprotected by it. A mesh is a layer, never the plan.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
@@ -162,7 +162,7 @@ for s, injected in services.items():
 
 **Expected result.** `legacy-batch` breaks the moment strict mode is enabled.
 
-**Negative test.** Enable strict mode estate-wide without checking injection coverage — exactly the
+**Negative test.** Enable strict mode environment-wide without checking injection coverage — exactly the
 outage above. Permissive mode exists to find the `legacy-batch` cases first.
 
 **Rollback.** Return to permissive until every workload is enrolled.
@@ -182,7 +182,7 @@ print(f"weighted score: {sum(weights[k] * mesh[k] for k in weights):.2f} / 5.00"
 coverage.
 
 **Negative test.** Re-weight `granularity` to 0.60 and the mesh wins outright — which is correct for a
-container-only estate and wrong for a mixed one. Score the estate you have.
+container-only environment and wrong for a mixed one. Score the environment you have.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
@@ -198,6 +198,6 @@ this volume, free of license cost and fully air-gap capable — but it protects 
 mesh, which makes it the innermost layer of a design rather than the design itself.
 
 - [ ] I can explain SPIFFE identity and why it beats address-based policy.
-- [ ] I can quantify the estate a mesh cannot cover.
+- [ ] I can quantify the environment a mesh cannot cover.
 - [ ] I can sequence a permissive-to-strict mTLS rollout without an outage.
 - [ ] I completed Labs 12.1–12.4 including each negative test.

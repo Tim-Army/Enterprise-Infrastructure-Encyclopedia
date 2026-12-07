@@ -38,9 +38,9 @@ sudo ip netns exec db nft get element inet vnic g_web '{ 10.50.1.11 }'
 
 ### Exercise 8.2 — Scale and context (design)
 
-**Objective.** Understand DFW at estate scale and its richer match criteria.
+**Objective.** Understand DFW at environment scale and its richer match criteria.
 
-**Design walkthrough.** The same policy is enforced on **every prepared host**, so a VM keeps its rules when it vMotions to another host — enforcement travels with the workload. Beyond tags, NSX groups can match VM name, OS, or **Identity Firewall** (AD user/group), and **context profiles** add Layer 7 App-ID and FQDN matching, so a rule can say "Web may reach Database, PostgreSQL protocol only" at L7. Central management (NSX policy, or vRealize/Aria automation) authors once and enforces estate-wide.
+**Design walkthrough.** The same policy is enforced on **every prepared host**, so a VM keeps its rules when it vMotions to another host — enforcement travels with the workload. Beyond tags, NSX groups can match VM name, OS, or **Identity Firewall** (AD user/group), and **context profiles** add Layer 7 App-ID and FQDN matching, so a rule can say "Web may reach Database, PostgreSQL protocol only" at L7. Central management (NSX policy, or vRealize/Aria automation) authors once and enforces environment-wide.
 
 **Expected result (on paper).** A design note: tags for what, Identity Firewall for who, context profiles for L7 — all enforced distributed at every vNIC and following the VM across hosts.
 

@@ -21,7 +21,7 @@ Akamai runs one of the internet's oldest and largest edge platforms — the deli
 | **Security** | App & API Protector, Bot Manager, Account/Content Protector, API Security, Client-Side Protection, Zero Trust, **Guardicore segmentation** | 04–07 |
 | **Cloud computing** | Akamai Cloud — the Linode acquisition grown into an edge-adjacent cloud | 08 |
 
-The immediate contrast with [Volume CXLII (Cloudflare)](../../volume-142-cloudflare-certifications/README.md) is worth setting up front, because the two edges sell into the same meetings: Cloudflare's platform runs one configuration model on one network with a self-serve free tier; Akamai's is an enterprise estate — richer in per-product depth, configured per product, learned per course, and priced per conversation. The credential programs mirror that exactly.
+The immediate contrast with [Volume CXLII (Cloudflare)](../../volume-142-cloudflare-certifications/README.md) is worth setting up front, because the two edges sell into the same meetings: Cloudflare's platform runs one configuration model on one network with a self-serve free tier; Akamai's is an enterprise environment — richer in per-product depth, configured per product, learned per course, and priced per conversation. The credential programs mirror that exactly.
 
 ## The credential landscape
 
@@ -57,7 +57,7 @@ The Guardicore family is the deepest ladder Akamai runs — administrator and en
 
 ### 4. Career entry
 
-The **Akamai Technical Academy** partners with Coursera on two professional certificate programs — Network Engineering and Customer Consulting & Support — aimed at people entering the field rather than people running Akamai estates.
+The **Akamai Technical Academy** partners with Coursera on two professional certificate programs — Network Engineering and Customer Consulting & Support — aimed at people entering the field rather than people running Akamai environments.
 
 ## What is and is not published
 

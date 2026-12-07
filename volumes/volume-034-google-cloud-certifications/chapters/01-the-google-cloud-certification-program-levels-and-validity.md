@@ -112,7 +112,7 @@ than an outright wrong answer.
   engineers, exactly as AZ-104 is on Azure.
 - **Weigh the two-year professional clock before committing.** A
   professional certification is roughly twice the fee of an associate and
-  expires a year sooner. That is a real ongoing cost, not a one-off.
+  expires a year sooner. That is a real ongoing cost, not a one-time cost.
 - **Read the exam guide before choosing study material.** Because there
   are no codes, the guide's section list is the only reliable statement of
   scope, and it is what the Next '26 refresh updates.
@@ -147,10 +147,10 @@ curl -sL -A "Mozilla/5.0" https://cloud.google.com/certification/cloud-architect
   | head -5
 ```
 
-### A portfolio tracker built around expiry
+### A portfolio tracker built around expiration
 
 ```text
-# Google Cloud has no free renewal path, so expiry is a budget event.
+# Google Cloud has no free renewal path, so expiration is a budget event.
 # Professional certifications expire a year sooner than the rest.
 
 Certification              | Level        | Earned | Expires | Fee to renew

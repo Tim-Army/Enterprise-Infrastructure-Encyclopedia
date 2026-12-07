@@ -263,7 +263,7 @@ sudo systemctl restart systemd-journald
 - Keep `/tmp`, `/var/tmp`, and any world-writable directory mounted with
   `nosuid,nodev` (and `noexec` where the application allows it).
 - Apply CIS Benchmark or DISA STIG hardening baselines consistently
-  through configuration management, not manual one-off hardening
+  through configuration management, not manual one-time hardening
   ([Chapter 08](08-systems-security-automation-and-compliance.md)).
 
 ## References and Knowledge Checks
@@ -353,7 +353,7 @@ tree --version ; (rpm -q tree 2>/dev/null || dpkg -l tree 2>/dev/null | tail -1)
 ```
 
 **Expected result:** `tree` installs via whichever package manager the distro uses (`dnf`/`apt`/
-`zypper`) — enterprise Linux estates are multi-distro, so administrators must handle the RPM
+`zypper`) — enterprise Linux environments are multi-distro, so administrators must handle the RPM
 (`dnf`/`zypper`/`rpm`) and DEB (`apt`/`dpkg`) worlds, and configuration management (Chapter 06)
 abstracts this.
 

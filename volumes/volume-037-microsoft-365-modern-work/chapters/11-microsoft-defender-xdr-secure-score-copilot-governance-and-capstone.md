@@ -11,7 +11,7 @@
 ## Theory and Architecture
 
 **Microsoft Defender XDR** is the extended detection and response suite that
-correlates signals across the estate into unified **incidents**. Its
+correlates signals across the environment into unified **incidents**. Its
 workloads are **Defender for Identity** (on-premises AD and Entra signals —
 Kerberoasting, lateral movement), **Defender for Endpoint** (endpoint EDR,
 vulnerability management, attack-surface reduction), **Defender for Office

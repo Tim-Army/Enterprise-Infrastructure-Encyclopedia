@@ -59,7 +59,7 @@ decision:
 - **Standardized zone naming and topology metadata.** Adopt a consistent
   site/zone naming convention across the whole topology from the first
   multi-site deployment, since retrofitting naming consistency across a
-  large sensor estate later is disproportionately expensive compared to
+  large sensor environment later is disproportionately expensive compared to
   establishing it up front.
 
 ### Asset curation

@@ -85,10 +85,10 @@ low-friction, but every module or collection pulled from them is code an
 organization did not write, executing with the pipeline's credentials.
 Define a deliberate trust boundary:
 
-- **Small teams, low-risk estates.** Public registries are acceptable with
+- **Small teams, low-risk environments.** Public registries are acceptable with
   disciplined pinning (exact or narrowly pessimistic version constraints)
   and routine scanning.
-- **Regulated or high-value estates.** Mirror or vendor approved providers,
+- **Regulated or high-value environments.** Mirror or vendor approved providers,
   modules, and collections into a private registry (Terraform Cloud's
   private registry, JFrog Artifactory, a private Automation Hub), so
   nothing reaches a pipeline without passing through an organization-
@@ -332,7 +332,7 @@ control simultaneously true instead of trading one for the other.
   execution environments) with `cosign`, and make signature verification a
   required step before any pipeline consumes them — an unsigned or
   unverifiable artifact should fail closed, not warn and proceed.
-- Route dependency resolution through a private mirror for any estate with
+- Route dependency resolution through a private mirror for any environment with
   regulatory or high-value production exposure, and document the fallback
   behavior (fail closed versus fall through to the public registry)
   explicitly.
@@ -499,7 +499,7 @@ resolved-plan-level findings; SBOMs make dependency exposure answerable in
 minutes instead of a manual audit; and keyless `cosign` signing extends the
 federated-identity principle from [Chapter 06](06-automation-identity-secrets-and-privileged-execution.md) to artifact provenance itself.
 None of these controls are effective as one-time setup — lockfiles,
-scanners, SBOMs, and signature verification only protect an estate that
+scanners, SBOMs, and signature verification only protect an environment that
 keeps running them on every change.
 
 - [ ] Can name the five stages of an automation supply chain and a control

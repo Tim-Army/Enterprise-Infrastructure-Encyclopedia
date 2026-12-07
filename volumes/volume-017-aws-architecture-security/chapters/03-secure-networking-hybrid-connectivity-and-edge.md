@@ -159,7 +159,7 @@ failover path, since VPN requires no physical lead time.
   non-HTTP or mixed-protocol workloads by anycasting two static IP
   addresses across the AWS global network edge and routing to the closest
   healthy endpoint, with faster failover than DNS-based routing changes
-  because it does not depend on client-side DNS cache expiry.
+  because it does not depend on client-side DNS cache expiration.
 - **AWS WAF** is a Layer 7 web application firewall attached to CloudFront,
   an Application Load Balancer, or API Gateway, evaluating requests against
   managed and custom rule groups (SQL injection, rate-based rules, IP

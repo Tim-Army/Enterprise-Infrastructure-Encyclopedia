@@ -30,7 +30,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 ## L
 
 - **least privilege (robots)** — Ch. 08
-- **legacy (UiRPA / UiARD expiry)** — Ch. 01, 09
+- **legacy (UiRPA / UiARD expiration)** — Ch. 01, 09
 
 ## O
 

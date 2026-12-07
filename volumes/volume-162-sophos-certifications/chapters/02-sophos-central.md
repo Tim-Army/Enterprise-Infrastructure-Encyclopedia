@@ -11,7 +11,7 @@
 
 ## What Sophos Central is
 
-**Sophos Central** is the **single cloud console** that manages **every Sophos product** — [Intercept X endpoint (Ch 3)](03-intercept-x.md), [Sophos Firewall (Ch 5)](05-sophos-firewall.md), [MDR (Ch 7)](07-sophos-mdr-and-xdr.md), email, wireless, ZTNA, and encryption — from **one place**. Rather than a separate management server or console per product, Central is a **cloud-hosted, unified** platform: you log in once and manage your entire Sophos estate, set policies, view alerts, run reports, and respond to threats across all products. Central is what makes Sophos a **platform** rather than a collection of point products, and it is the operational hub every certification assumes. The lab models Central.
+**Sophos Central** is the **single cloud console** that manages **every Sophos product** — [Intercept X endpoint (Ch 3)](03-intercept-x.md), [Sophos Firewall (Ch 5)](05-sophos-firewall.md), [MDR (Ch 7)](07-sophos-mdr-and-xdr.md), email, wireless, ZTNA, and encryption — from **one place**. Rather than a separate management server or console per product, Central is a **cloud-hosted, unified** platform: you log in once and manage your entire Sophos environment, set policies, view alerts, run reports, and respond to threats across all products. Central is what makes Sophos a **platform** rather than a collection of point products, and it is the operational hub every certification assumes. The lab models Central.
 
 ## Unified management across products
 
@@ -21,7 +21,7 @@ The core value of Central is **unified management** — one console, one identit
 - **One place to see** — alerts and detections from every product in a single view.
 - **One place to respond** — take action (isolate a device, block, investigate) across products.
 
-This unification is not just convenient; it is what enables [Synchronized Security (Ch 6)](06-synchronized-security.md) — because the products are managed and connected through Central, they can **share intelligence and respond together**. A single console over the whole security estate is Sophos's platform foundation. The lab models unified management.
+This unification is not just convenient; it is what enables [Synchronized Security (Ch 6)](06-synchronized-security.md) — because the products are managed and connected through Central, they can **share intelligence and respond together**. A single console over the whole security environment is Sophos's platform foundation. The lab models unified management.
 
 ## Policies, alerts, and reporting
 
@@ -29,13 +29,13 @@ Through Central, administrators work with:
 
 - **Policies** — the rules governing each product (what the endpoint blocks, how the firewall inspects, who gets what protection), applied to devices/users/groups consistently.
 - **Alerts and detections** — a unified stream of security events from all products, prioritized so analysts focus on what matters.
-- **Reporting** — dashboards and reports on the security posture across the estate, for operations and compliance.
+- **Reporting** — dashboards and reports on the security posture across the environment, for operations and compliance.
 
 Managing policies, triaging alerts, and running reports from **one console** is the day-to-day work the [Administrator tier (Ch 1)](01-the-sophos-program.md) validates. The lab models policy and alert management.
 
 ## The operational advantage
 
-The operational advantage of one console is real: separate consoles per product mean separate logins, separate policies, separate alert streams, and **gaps at the seams** where products don't talk. Central removes those seams — unified visibility, consistent policy, coordinated response — reducing both **operational overhead** and **security gaps**. For a security team, managing the whole Sophos estate from one cloud console is faster and safer than juggling point products, and it is the premise the certifications build on. The lab synthesizes.
+The operational advantage of one console is real: separate consoles per product mean separate logins, separate policies, separate alert streams, and **gaps at the seams** where products don't talk. Central removes those seams — unified visibility, consistent policy, coordinated response — reducing both **operational overhead** and **security gaps**. For a security team, managing the whole Sophos environment from one cloud console is faster and safer than juggling point products, and it is the premise the certifications build on. The lab synthesizes.
 
 ## Hands-On Lab
 
@@ -67,7 +67,7 @@ print("firewall, MDR, email, wireless, ZTNA, encryption). One login, one policy 
 print("prioritized alert stream, one place to respond. This removes the SEAMS between point")
 print("products (separate consoles = gaps + overhead) AND enables SYNCHRONIZED SECURITY — because")
 print("products are connected THROUGH Central, they can share intelligence + respond together.")
-print("A single console over the whole estate is Sophos's platform foundation — the Admin's home.")
+print("A single console over the whole environment is Sophos's platform foundation — the Admin's home.")
 EOF
 ```
 

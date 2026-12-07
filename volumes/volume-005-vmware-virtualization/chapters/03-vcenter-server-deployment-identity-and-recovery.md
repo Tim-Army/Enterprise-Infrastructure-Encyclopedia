@@ -352,7 +352,7 @@ vcsa-deploy restore --accept-eula --no-ssl-certificate-verification \
   every vCenter Server API/UI interaction simultaneously.
 
   ```bash
-  # From the appliance shell: list vCenter's certificate store entries and expiry
+  # From the appliance shell: list vCenter's certificate store entries and expiration
   /usr/lib/vmware-vmafd/bin/vecs-cli entry list --store MACHINE_SSL_CERT --text
   ```
 

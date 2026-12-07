@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Explain Illumio's answer to a device that cannot host a VEN: represent it as an unmanaged workload and enforce its protection on the managed workloads around it.
-- Enforce outbound policy on the managed estate so only the HMI may reach the PLC, and only on Modbus.
+- Enforce outbound policy on the managed environment so only the HMI may reach the PLC, and only on Modbus.
 - Understand, honestly, where the host VEN stops and where a Network Enforcement Node or switch ACL takes over — and implement that path-based control natively on the router.
 
 ## The problem restated
@@ -103,7 +103,7 @@ Both legitimate flows work; every lateral-movement path proven in Chapter 05 is 
 
 **Negative test.** Revert `il-db01` to Visibility Only (Track 1) or flip its segmentation policy back to `accept` (Track 2) and re-run the HMI→db probe; it reaches again. Enforcement, not visibility, is what blocks — a reminder that a map alone protects nothing. Re-enforce.
 
-**Rollback.** Leave the enforced estate for Chapter 09, which operates and then tears it down.
+**Rollback.** Leave the enforced environment for Chapter 09, which operates and then tears it down.
 
 ## Summary and Completion Checklist
 

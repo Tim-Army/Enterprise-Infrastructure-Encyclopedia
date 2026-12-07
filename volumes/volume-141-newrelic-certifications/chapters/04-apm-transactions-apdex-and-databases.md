@@ -37,7 +37,7 @@ Apdex is on the APA syllabus and worth understanding precisely *because* it comp
 
 ## Databases from the application's side
 
-APM's database view attributes query time to the transactions that spent it, which enables the ranking that matters operationally: **total time = calls × average time**. The slowest query in the estate is usually not the biggest problem; the biggest problem is usually a fast query called absurdly often. This is the same wait-time-times-frequency argument as [SolarWinds DPA](../../volume-134-solarwinds-certifications/README.md) makes from the database's side — meeting it from the application's side here is what PEP Section 2 means by "database performance."
+APM's database view attributes query time to the transactions that spent it, which enables the ranking that matters operationally: **total time = calls × average time**. The slowest query in the environment is usually not the biggest problem; the biggest problem is usually a fast query called absurdly often. This is the same wait-time-times-frequency argument as [SolarWinds DPA](../../volume-134-solarwinds-certifications/README.md) makes from the database's side — meeting it from the application's side here is what PEP Section 2 means by "database performance."
 
 ## Hands-On Lab
 

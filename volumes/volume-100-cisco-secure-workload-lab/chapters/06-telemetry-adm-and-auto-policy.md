@@ -43,7 +43,7 @@ This is the core of the lab. Each exercise carries both tracks. Secure Workload'
 
 **Track 1 — Real Secure Workload.** Install the enforcement agent on each host; confirm the cluster shows each workload reporting flows and process inventory. Leave enforcement off while telemetry accrues.
 
-**Track 2 — Native equivalent.** Collect every flow that crosses the estate into a log ADM can read. On `cw-gw` (which sees all cross-segment traffic) and on the endpoints:
+**Track 2 — Native equivalent.** Collect every flow that crosses the environment into a log ADM can read. On `cw-gw` (which sees all cross-segment traffic) and on the endpoints:
 
 ```bash
 sudo apt -y install conntrack

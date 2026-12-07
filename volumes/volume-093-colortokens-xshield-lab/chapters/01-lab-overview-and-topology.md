@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - State what this lab builds and the two tracks it is written on (real Xshield tenant, native equivalent).
-- Read the topology, address plan, and resource budget for the five-VM estate.
+- Read the topology, address plan, and resource budget for the five-VM environment.
 - Assemble the bill of materials before starting.
 - Explain why the OT segment deliberately has no host adapter.
 
@@ -17,7 +17,7 @@ single Windows 11 Education laptop or desktop, deliberately break it to
 prove that a flat network lets an attacker move sideways, and then apply
 ColorTokens Xshield microsegmentation concepts to contain that movement.
 
-The estate you build is intentionally heterogeneous, because that
+The environment you build is intentionally heterogeneous, because that
 heterogeneity is the whole reason Xshield exists as a product. You will
 end up with modern Linux servers, a Windows server, and an unpatchable
 “programmable logic controller” that cannot accept a security agent —
@@ -187,7 +187,7 @@ router that doubles as the Gatekeeper-equivalent for the OT cell.
 
 ![Lab topology: the Windows 11 host, three VMware virtual networks (VMnet8 NAT “IT/Corporate”, VMnet2 host-only “Data Center”, VMnet3 host-only “OT Cell”), the five virtual machines, and the legitimate versus lateral-movement flows. ct-gw is the sole path between segments and the enforcement choke point for the OT cell.](../../../diagrams/volume-093-colortokens-xshield-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM IT/OT estate this lab builds: host agents on the Data Center servers, the agentless Gatekeeper (ct-gw) fronting the isolated Modbus PLC, the two legitimate east-west flows allowed, and the compromised-HMI-to-database lateral movement denied.*
+*Figure 1-1. The five-VM IT/OT environment this lab builds: host agents on the Data Center servers, the agentless Gatekeeper (ct-gw) fronting the isolated Modbus PLC, the two legitimate east-west flows allowed, and the compromised-HMI-to-database lateral movement denied.*
 
 A text-only rendering of the same topology follows for reference:
 

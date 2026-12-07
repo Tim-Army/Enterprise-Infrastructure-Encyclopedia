@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume XCIV (Illumio Segmentation Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the segmented IT/OT estate showing
+Chapter 1 (Lab Overview and Topology): the segmented IT/OT environment showing
 where Illumio enforcement lands -- a VEN on the router and the three servers,
 and the agentless PLC represented as an unmanaged workload protected by its
 managed neighbor il-gw -- with il-gw as the single routing choke point between
@@ -20,9 +20,9 @@ OUT = "../../diagrams/volume-094-illumio-lab"
 
 def ch01():
     c = Canvas(960, 680,
-        title="Chapter 1 Lab Topology: Illumio Segmentation Across an IT/OT Estate",
+        title="Chapter 1 Lab Topology: Illumio Segmentation Across an IT/OT Environment",
         subtitle="VENs on the router and servers, unmanaged-workload protection for the PLC — il-gw is the one routing choke point between three segments",
-        svg_title="Chapter 1 lab topology: a five-VM IT/OT estate segmented with Illumio, VENs on the servers and unmanaged-workload protection for the PLC",
+        svg_title="Chapter 1 lab topology: a five-VM IT/OT environment segmented with Illumio, VENs on the servers and unmanaged-workload protection for the PLC",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts three virtual-network segments joined by "
                  "one three-legged Linux router, il-gw, which runs an Illumio VEN and is the managed enforcement "
                  "point for the OT cell. The IT/Corporate segment (VMnet8 NAT, 192.168.170.0/24) carries the host "

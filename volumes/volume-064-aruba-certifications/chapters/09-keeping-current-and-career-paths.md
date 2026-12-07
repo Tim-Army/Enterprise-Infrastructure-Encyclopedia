@@ -23,7 +23,7 @@ certification-learning.hpe.com before you study or renew.
 Plan by **role**: campus, switching, security, wireless, or data center — start at **Associate**,
 climb to **Professional**, then **Expert**, and add the **Network Architect** design credential
 or **Advanced Product Certifications** (ClearPass, Central) as your role needs. Recertify before
-expiry by taking a current exam.
+expiration by taking a current exam.
 
 ## Implementation and Automation
 

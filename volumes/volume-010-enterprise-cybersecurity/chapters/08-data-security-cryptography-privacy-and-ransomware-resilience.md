@@ -435,7 +435,7 @@ storage-cli object lock-status --bucket backup-prod-immutable --key nightly-2026
   risk.
 - Maintain a current, continuously reconciled data-flow inventory
   specifically to support timely, accurate Data Subject Request
-  fulfillment — do not treat DSR response as a one-off manual
+  fulfillment — do not treat DSR response as a one-time manual
   investigation each time a request arrives.
 
 ## References and Knowledge Checks
@@ -543,7 +543,7 @@ confidentiality and authenticity in transit; certificate validation (trusted iss
 name, in-date, not revoked) is what proves you are talking to the real server, not a
 man-in-the-middle.
 
-**Negative test:** ignore a certificate name mismatch or expiry warning and connect anyway; that
+**Negative test:** ignore a certificate name mismatch or expiration warning and connect anyway; that
 is the exact condition a MITM presents — certificate validation is the check that catches it, so
 warnings must never be clicked through.
 

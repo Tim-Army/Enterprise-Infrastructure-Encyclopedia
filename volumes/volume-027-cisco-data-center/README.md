@@ -384,7 +384,7 @@ once.
 lab environments Chapter 01 and the Practicing section describe — Nexus
 9000v in Cisco Modeling Labs, the ACI Simulator or DevNet sandboxes for
 ACI, and the UCS Platform Emulator for compute — a complete build end to
-end, then the same estate broken for you to repair. Pair each chapter's
+end, then the same environment broken for you to repair. Pair each chapter's
 Hands-On Lab with a timed rebuild, drill the Design module using the
 method in [Volume XXX](../volume-030-cisco-ccde-network-design/README.md),
 and use Cisco's official CCIE Data Center practice labs before exam day.

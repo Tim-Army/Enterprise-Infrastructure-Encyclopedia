@@ -20,7 +20,7 @@
 
 ### Exercise 8.2 — Scale across VLANs and sites (design)
 
-**Objective.** Understand estate-scale deployment.
+**Objective.** Understand environment-scale deployment.
 
 **Design walkthrough.** An enforcement point is deployed per VLAN/site; policy and the kill switch are managed centrally, so isolation is uniform and an incident anywhere can be contained instantly. Because the approach is agentless and preserves addressing, rolling it out to a new VLAN is inserting an enforcement point, not re-architecting the network — the property that makes it deployable in brownfield OT and IT alike.
 

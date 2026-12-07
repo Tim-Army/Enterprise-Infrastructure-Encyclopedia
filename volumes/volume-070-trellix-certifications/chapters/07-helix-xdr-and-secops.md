@@ -11,7 +11,7 @@
 ## Theory and Architecture
 
 **Trellix Helix** (from FireEye) is the **SecOps / SIEM** platform, and the hub of the Trellix
-**XDR** story. It **ingests** telemetry and alerts from across the estate — endpoint (ENS/EDR),
+**XDR** story. It **ingests** telemetry and alerts from across the environment — endpoint (ENS/EDR),
 network (IPS/ATD), email, cloud, and third-party sources — **normalizes** it, applies **correlation
 rules** and analytics to reduce alerts into prioritized **incidents**, and enriches with **threat
 intelligence**. Analysts **search** the data (Helix has its own search/query language), triage

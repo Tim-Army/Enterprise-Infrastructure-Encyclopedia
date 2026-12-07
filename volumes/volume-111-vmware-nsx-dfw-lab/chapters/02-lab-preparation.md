@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Stand up the Track 1 estate: NSX Manager, an ESXi transport node, and four VMs on one segment.
-- Stand up the Track 2 estate: four namespaces on one subnet, each ready to enforce its own ruleset.
+- Stand up the Track 1 environment: NSX Manager, an ESXi transport node, and four VMs on one segment.
+- Stand up the Track 2 environment: four namespaces on one subnet, each ready to enforce its own ruleset.
 - Confirm baseline reachability before any policy exists.
 
 ## What you need

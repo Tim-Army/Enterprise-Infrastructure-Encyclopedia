@@ -249,7 +249,7 @@ faults localizable and changes bounded — CCDE explicitly values *operational* 
 technically elegant network that the team cannot operate safely has failed a real requirement.
 
 **Common mistake:** optimizing purely for technical elegance or minimal device count while producing
-a bespoke, hard-to-troubleshoot network; operability (consistency, observability, bounded change) is
+a custom, hard-to-troubleshoot network; operability (consistency, observability, bounded change) is
 a graded requirement, not a nicety.
 
 ## Lab Verification

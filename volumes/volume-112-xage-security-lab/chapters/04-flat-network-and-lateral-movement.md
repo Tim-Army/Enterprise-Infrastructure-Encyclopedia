@@ -8,7 +8,7 @@
 
 ## The brownfield problem, made concrete
 
-Before any broker, the estate is a flat routed network: the database answers anyone who can reach 5432, and — worse — the **legacy PLC answers anyone who can reach 502**, with no authentication of its own. This chapter proves the exposure and captures the two flows that are actually legitimate, so the broker in Chapter 05 can permit exactly those and nothing else.
+Before any broker, the environment is a flat routed network: the database answers anyone who can reach 5432, and — worse — the **legacy PLC answers anyone who can reach 502**, with no authentication of its own. This chapter proves the exposure and captures the two flows that are actually legitimate, so the broker in Chapter 05 can permit exactly those and nothing else.
 
 ## Hands-On Lab
 

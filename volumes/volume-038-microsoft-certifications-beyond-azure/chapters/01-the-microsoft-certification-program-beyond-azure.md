@@ -44,7 +44,7 @@ proctored with **OnVUE**, and most role-based exams are multiple-choice with
 case studies and, historically, interactive labs. Passing earns a **Credly**
 digital badge and a certificate. Crucially, Microsoft role-based
 certifications are valid for **one year** and renew through a **free online
-assessment** on Microsoft Learn in the six months before expiry — no re-exam,
+assessment** on Microsoft Learn in the six months before expiration — no re-exam,
 no fee — which makes a Microsoft credential unusually cheap to *hold* compared
 with the paid-retake model of AWS, Google Cloud, or Zscaler.
 
@@ -101,7 +101,7 @@ been renumbered (verify on Learn — for example AI-900 became AI-901 for Azure
 AI Fundamentals, and SC-400 became SC-401); assuming a credential still needs
 a **prerequisite** that Microsoft has since removed; letting a credential
 **lapse** because the free renewal window was missed (it opens six months
-before expiry); and confusing a **certification** with a single **exam** (some
+before expiration); and confusing a **certification** with a single **exam** (some
 credentials, historically, needed two exams). The Catalog API's
 `certification_type` and title (which flags `(legacy)`/`(beta)`) are the fast
 way to see what is current.

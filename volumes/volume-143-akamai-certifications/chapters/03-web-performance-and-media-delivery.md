@@ -22,7 +22,7 @@ The Akamai University course naming carries the operating philosophy: Foundation
 
 ## Offload thinking
 
-[Volume CXLII's caching lab](../../volume-142-cloudflare-certifications/chapters/02-the-edge-network-dns-and-caching.md) established hit-ratio arithmetic; this chapter's version adds the enterprise-estate angle the Akamai courses teach: **offload is a portfolio number.** HTML, APIs, static assets, images, and video have different cacheability, different hit ratios, and wildly different byte weights — and the offload a CFO sees is the byte-weighted sum. Optimizing the asset class that dominates *bytes* (almost always media) moves the number; optimizing the class that dominates *requests* may not.
+[Volume CXLII's caching lab](../../volume-142-cloudflare-certifications/chapters/02-the-edge-network-dns-and-caching.md) established hit-ratio arithmetic; this chapter's version adds the enterprise-environment angle the Akamai courses teach: **offload is a portfolio number.** HTML, APIs, static assets, images, and video have different cacheability, different hit ratios, and wildly different byte weights — and the offload a CFO sees is the byte-weighted sum. Optimizing the asset class that dominates *bytes* (almost always media) moves the number; optimizing the class that dominates *requests* may not.
 
 ## RUM steering
 

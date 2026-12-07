@@ -16,7 +16,7 @@ Because Check Point tracks the **current software release**, credentials and exa
 (R82 today; R81.20 CCSA/CCSE and CCTE 156-587 retire in 2026), so **currency** matters: exams
 renumber with releases, and ISAs carry **validity periods** (CCSM is valid two years). An evergreen
 routine — verify the current exam codes on checkpoint.com, follow the **CheckMates** community and
-Check Point TechDocs, practice on the **current R82** platform in a lab, and recertify before expiry
+Check Point TechDocs, practice on the **current R82** platform in a lab, and recertify before expiration
 — keeps skills and credentials aligned. This closing chapter turns the volume into a durable plan:
 which credentials, in what order, and how to keep them valid as the platform evolves.
 
@@ -45,7 +45,7 @@ schedule renewals.
 ## Security and Best Practices
 
 Verify current exams on checkpoint.com before studying, practice on the **current R82** platform,
-renew **CCSM/ISAs** before expiry, and keep learning through official docs and CheckMates. All
+renew **CCSM/ISAs** before expiration, and keep learning through official docs and CheckMates. All
 practice is authorized and defensive.
 
 ## Hands-On Lab
@@ -80,7 +80,7 @@ python3 - <<'PY'
 routine={"Exam codes":"verify on checkpoint.com (R82 current; watch retirements)",
          "Community":"CheckMates + Check Point TechDocs for release changes",
          "Lab":"practice on the current release (R82) in an authorized lab",
-         "Renewal":"CCSM valid 2 years; renew ISAs before expiry"}
+         "Renewal":"CCSM valid 2 years; renew ISAs before expiration"}
 for k,v in routine.items(): print(f"- {k}: {v}")
 PY
 ```

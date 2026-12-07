@@ -868,7 +868,7 @@ WLC# show wireless summary
 **Expected result:** client/AP/WLAN counts and stats — the data Prime
 Infrastructure / Catalyst Center reports aggregate.
 
-**Negative test:** reading a single WLC misses a multi-controller estate;
+**Negative test:** reading a single WLC misses a multi-controller environment;
 Prime/Catalyst Center aggregate across controllers.
 
 **Rollback:** none (read-only).

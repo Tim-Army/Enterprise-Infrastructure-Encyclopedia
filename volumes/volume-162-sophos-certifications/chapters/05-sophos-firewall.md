@@ -5,7 +5,7 @@
 - Explain Sophos Firewall as a next-generation firewall (NGFW).
 - Describe TLS inspection, IPS, and web/application control.
 - Understand the Xstream architecture and sandboxing.
-- Recognize the firewall's role in the security estate.
+- Recognize the firewall's role in the security environment.
 
 *Cert relevance: Sophos Firewall is a core product with its own Engineer and Architect certifications.*
 
@@ -28,9 +28,9 @@ Together these let the firewall enforce security on the *content and intent* of 
 
 Sophos Firewall's **Xstream architecture** is designed for **high-performance deep inspection** — especially **TLS inspection at scale**, which is computationally expensive and often a bottleneck on firewalls. Xstream's streaming packet-processing and acceleration aim to inspect encrypted traffic without crippling throughput. The firewall also integrates **sandboxing** (**Sophos Sandstorm** / threat intelligence): suspicious files are detonated in an **isolated cloud sandbox** to see if they're malicious before delivery, catching **unknown** threats that static inspection misses. Performance plus sandboxing lets the firewall inspect thoroughly at network speed. The lab models these.
 
-## The firewall in the security estate
+## The firewall in the security environment
 
-The firewall is one pillar of the Sophos estate, complementing the [endpoint (Intercept X, Ch 3)](03-intercept-x.md): the firewall protects the **network** (perimeter, segments, traffic), the endpoint protects the **device**. Their real power emerges when they **work together** via [Synchronized Security (Ch 6)](06-synchronized-security.md) — the firewall and endpoint sharing intelligence so a threat seen by one triggers a response by the other. Understanding the firewall's role, and how it fits the broader estate, is core to the Firewall certifications. The lab synthesizes.
+The firewall is one pillar of the Sophos environment, complementing the [endpoint (Intercept X, Ch 3)](03-intercept-x.md): the firewall protects the **network** (perimeter, segments, traffic), the endpoint protects the **device**. Their real power emerges when they **work together** via [Synchronized Security (Ch 6)](06-synchronized-security.md) — the firewall and endpoint sharing intelligence so a threat seen by one triggers a response by the other. Understanding the firewall's role, and how it fits the broader environment, is core to the Firewall certifications. The lab synthesizes.
 
 ## Hands-On Lab
 
@@ -83,4 +83,4 @@ EOF
 - [ ] Sophos Firewall understood as a next-generation firewall (XGS hardware or virtual/cloud).
 - [ ] TLS inspection, IPS, and web/application control understood — inspecting content and intent.
 - [ ] The Xstream architecture and sandboxing understood — high-performance inspection and detonating unknowns.
-- [ ] The firewall's role in the estate recognized — protecting the network, pairing with endpoint via Synchronized Security.
+- [ ] The firewall's role in the environment recognized — protecting the network, pairing with endpoint via Synchronized Security.

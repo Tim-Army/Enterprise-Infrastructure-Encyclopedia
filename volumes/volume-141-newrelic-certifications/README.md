@@ -61,7 +61,7 @@ There is no Expert tier; PEP and REP are siblings, not a sequence.
 
 ## What you will be able to do
 
-- Route questions to the right MELT telemetry type, and organize an estate with tags and workloads.
+- Route questions to the right MELT telemetry type, and organize an environment with tags and workloads.
 - Write NRQL that is cheap as well as correct, and recognize the shared-clause risk.
 - Triage a slow service summary → transaction → trace, and rank database work by total time.
 - Read Core Web Vitals at p75 and script journey synthetics for the paths that make money.

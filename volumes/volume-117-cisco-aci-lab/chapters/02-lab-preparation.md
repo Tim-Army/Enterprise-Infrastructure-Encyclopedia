@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: an APIC (or ACI Simulator) driving a Nexus fabric.
-- Stand up the Track 2 estate: four endpoints in four subnets routed through a host that acts as the fabric.
+- Understand the Track 1 environment: an APIC (or ACI Simulator) driving a Nexus fabric.
+- Stand up the Track 2 environment: four endpoints in four subnets routed through a host that acts as the fabric.
 - Confirm baseline reachability before any contracts exist.
 
 ## What you need

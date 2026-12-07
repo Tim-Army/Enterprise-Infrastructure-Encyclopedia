@@ -8,7 +8,7 @@
 
 ## Starting open to see the control work
 
-Chapter 03 left the estate default-deny. To reproduce the flat network the series begins from, add a temporary **any-any accept** rule above the Cleanup rule, install, prove the lateral movement, then replace it in Chapter 05 with least privilege.
+Chapter 03 left the environment default-deny. To reproduce the flat network the series begins from, add a temporary **any-any accept** rule above the Cleanup rule, install, prove the lateral movement, then replace it in Chapter 05 with least privilege.
 
 ## Hands-On Lab
 

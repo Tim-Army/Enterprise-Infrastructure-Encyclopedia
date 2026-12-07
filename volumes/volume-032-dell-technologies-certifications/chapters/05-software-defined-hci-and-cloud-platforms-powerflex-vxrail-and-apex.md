@@ -42,7 +42,7 @@ Design sizes nodes and topologies against Volume V's workload math.
 The APEX cloud-platform exams certify Dell-engineered stacks that
 run hyperscaler control planes on-premises: **Azure** (and Azure
 Local on AX nodes), **Red Hat OpenShift** — plus the Azure Stack Hub
-integrated system credential for the established estate. The pattern
+integrated system credential for the established environment. The pattern
 to learn once: Dell owns the hardware/lifecycle layer; the cloud
 vendor owns the control plane; the exams live at the integration
 seam (networking prerequisites, identity, lifecycle coordination).

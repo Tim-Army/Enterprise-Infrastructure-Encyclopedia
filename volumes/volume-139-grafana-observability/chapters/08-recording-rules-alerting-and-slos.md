@@ -41,7 +41,7 @@ Alert states run **Normal → Pending → Alerting → Resolved**, where **Pendi
 
 Routing is a tree matched on labels: an alert enters the tree, matches the most specific branch, and inherits that branch's contact point, grouping, and timing.
 
-**Grouping** is the feature that prevents a hundred simultaneous alerts becoming a hundred notifications — alerts sharing group labels are batched into one message. **Silences** suppress notifications during known work; the discipline is that a silence must have an **expiry and a reason**, or you will discover months later that a critical alert has been quietly muted since a maintenance window in March.
+**Grouping** is the feature that prevents a hundred simultaneous alerts becoming a hundred notifications — alerts sharing group labels are batched into one message. **Silences** suppress notifications during known work; the discipline is that a silence must have an **expiration and a reason**, or you will discover months later that a critical alert has been quietly muted since a maintenance window in March.
 
 ## SLOs and burn-rate alerting
 

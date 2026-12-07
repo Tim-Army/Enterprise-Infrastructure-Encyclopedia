@@ -132,7 +132,7 @@ EOF
 
 **Expected result:** Chained variables narrow from environment to region to pod, and the interpolation comparison shows exact-match failing where regex alternation succeeds. The silent nature of the interpolation bug is the important part — the panel does not error, it simply under-reports, which is the hardest class of dashboard defect to notice.
 
-**Negative test:** Building unchained variables on a large estate — the `pod` dropdown lists thousands of entries across every environment, and viewers pick the wrong one.
+**Negative test:** Building unchained variables on a large environment — the `pod` dropdown lists thousands of entries across every environment, and viewers pick the wrong one.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
@@ -167,7 +167,7 @@ print("and will eventually hit a query limit — the backend was built to do exa
 EOF
 ```
 
-**Expected result:** Large aggregations route to the backend, cross-source and cosmetic work to Grafana, small operations either way. The closing rule — aggregate at the source, reshape in Grafana — is the one that keeps dashboards fast as an estate grows, and the failure it prevents is a panel that works fine in staging and times out in production.
+**Expected result:** Large aggregations route to the backend, cross-source and cosmetic work to Grafana, small operations either way. The closing rule — aggregate at the source, reshape in Grafana — is the one that keeps dashboards fast as an environment grows, and the failure it prevents is a panel that works fine in staging and times out in production.
 
 **Negative test:** Pulling raw series into Grafana and using Reduce to aggregate — it works at small scale and fails exactly when the system gets big enough to need the dashboard.
 

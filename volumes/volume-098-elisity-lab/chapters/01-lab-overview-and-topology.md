@@ -18,7 +18,7 @@ Elisity is different from the host-agent platforms in this series in two importa
 - It is **identity-based and network-enforced**. Elisity classifies every user, device, and workload in an **IdentityGraph** built by ingesting from identity and context sources you already run — Active Directory, Entra ID (Azure AD), vCenter, ServiceNow, Infoblox, EDR, and CMDBs — and it writes policy against those **identities and attributes**, never against IP addresses.
 - It **uses the network you already have**. Elisity enforces on the **existing access switches** through a cloud control plane (**Elisity Cloud**) and a lightweight connector (**Virtual Edge**) — **no agents on endpoints and no new hardware**. The switch, which already sees the traffic, becomes the enforcement point.
 
-The estate you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
+The environment you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
 
 ### An honest scope note — please read this before you start
 
@@ -83,7 +83,7 @@ Four segments, joined by a single multi-homed Linux router that stands in for th
 
 ![Lab topology: the Windows 11 host, four VMware virtual networks (VMnet8 NAT "IT/Corporate", VMnet2 host-only "Data Center", VMnet4 host-only "Database", VMnet3 host-only "OT Cell"), the five virtual machines, and the legitimate versus lateral-movement flows. el-gw is the sole path between segments and the network enforcement point standing in for the Elisity-managed access switch.](../../../diagrams/volume-098-elisity-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM estate this lab builds: el-gw is the network enforcement point (the access-switch stand-in) that all cross-segment traffic crosses. The database sits on its own segment behind el-gw, the agentless PLC on the isolated OT segment. The two legitimate east-west flows are allowed; the compromised-HMI-to-database lateral movement is denied by identity-based policy.*
+*Figure 1-1. The five-VM environment this lab builds: el-gw is the network enforcement point (the access-switch stand-in) that all cross-segment traffic crosses. The database sits on its own segment behind el-gw, the agentless PLC on the isolated OT segment. The two legitimate east-west flows are allowed; the compromised-HMI-to-database lateral movement is denied by identity-based policy.*
 
 A text-only rendering of the same topology follows for reference:
 

@@ -72,7 +72,7 @@ Mechanics (uniform): **ILT prerequisite**, **40 questions**, **75% to pass**, tw
 - Broker VPN-less privileged access with credential injection (Privileged Remote Access), especially for vendors.
 - Deliver secure, consent-based, recorded remote support (Remote Support).
 - Extend Active Directory identity and policy to Linux/Unix/Mac (AD Bridge).
-- Grant cloud/SaaS access just-in-time with self-service requests and auto-expiry (Entitle).
+- Grant cloud/SaaS access just-in-time with self-service requests and auto-expiration (Entitle).
 
 ## Prerequisites
 

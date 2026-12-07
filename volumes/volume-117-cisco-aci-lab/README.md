@@ -3,7 +3,7 @@
 > A build-it-yourself microsegmentation lab modeled on **Cisco ACI (Application Centric Infrastructure)** —
 > the Nexus 9000 spine-leaf fabric run by the **APIC**, whose model is **application-centric and whitelist
 > by default**: endpoints live in **Endpoint Groups (EPGs)**, and traffic between two EPGs is **denied
-> unless a contract permits it**. The lab places a four-tier estate in EPGs, applies **contracts** (with
+> unless a contract permits it**. The lab places a four-tier environment in EPGs, applies **contracts** (with
 > port filters, provided and consumed) so only `Web→DB:5432` and `Mgmt→OT:502` pass, then adds two finer
 > controls ACI is known for: **uSeg micro-EPGs** that reclassify a compromised endpoint into a deny-all
 > quarantine by *attribute*, and **intra-EPG isolation** that denies traffic even between members of the

@@ -285,7 +285,7 @@ Get-MgDeviceManagementManagedDevice -Top 5 | Select-Object DeviceName, Operating
 ```
 
 **Expected result:** enrolled devices with OS and compliance state — the managed
-estate.
+environment.
 
 **Negative test:** expect a device to appear instantly after enrollment; sync
 latency delays inventory.

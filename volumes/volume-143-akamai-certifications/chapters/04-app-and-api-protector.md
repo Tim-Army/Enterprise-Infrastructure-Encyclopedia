@@ -5,13 +5,13 @@
 - Place App & API Protector in the Kona Site Defender lineage the course badges still reflect.
 - Understand the Adaptive Security Engine's self-tuning claim and what it does not remove.
 - Operate protections in the evaluate-then-enforce rhythm.
-- Handle the WAF-behind-WAF and origin-exposure interactions specific to enterprise estates.
+- Handle the WAF-behind-WAF and origin-exposure interactions specific to enterprise environments.
 
 *Course relevance: **Akamai Web Application and API Protection** — "configuring and maintaining App & API Protector with Advanced Security Management using the new Adaptive Security Engine" — plus the legacy **Kona Site Defender Config & Maintain / Advanced** badges still in the catalog. **Defensive** throughout.*
 
 ## The lineage, because the badges show it
 
-Akamai's WAF has generations, and the badge catalog preserves them: **Kona Site Defender (KSD)** badges sit beside the current **App & API Protector (AAP)** course. This matters practically — enterprise estates run mixed generations, documentation and muscle memory span both, and a "Kona rule" reference in a runbook is not an error but an era. The current course's scope line names the pieces: AAP with **Advanced Security Management**, the **Adaptive Security Engine (ASE)**, and **Bot Visibility & Mitigation**.
+Akamai's WAF has generations, and the badge catalog preserves them: **Kona Site Defender (KSD)** badges sit beside the current **App & API Protector (AAP)** course. This matters practically — enterprise environments run mixed generations, documentation and muscle memory span both, and a "Kona rule" reference in a runbook is not an error but an era. The current course's scope line names the pieces: AAP with **Advanced Security Management**, the **Adaptive Security Engine (ASE)**, and **Bot Visibility & Mitigation**.
 
 ## The Adaptive Security Engine
 
@@ -23,7 +23,7 @@ ASE's pitch is self-tuning: rules that adjust sensitivity per traffic profile, r
 
 ## Enterprise interactions
 
-Two estate-scale problems the course's "maintain" verb covers:
+Two environment-scale problems the course's "maintain" verb covers:
 
 1. **Origin exposure, again.** The [gray-cloud audit](../../volume-142-cloudflare-certifications/chapters/02-the-edge-network-dns-and-caching.md) has an Akamai twin: the origin must accept traffic only from Akamai's edge (Site Shield / firewall by published ranges), or the WAF is a suggestion for anyone holding the origin's address. Same failure, same fix, different vendor vocabulary.
 2. **Layered WAFs.** Enterprises often run AAP at the edge *and* a cloud provider's WAF at the origin. Two rule sets, two false-positive surfaces, two teams — and requests rejected by the inner layer look like origin errors to the outer one. The lab models the diagnosis pattern, because "the WAF blocked it — which WAF?" is a real Tuesday.
@@ -99,7 +99,7 @@ print("(Vol CXLII ch08's pipeline-health lesson applies to each independently)."
 EOF
 ```
 
-**Expected result:** Five symptoms resolved to five different culprits — edge WAF, origin WAF, the application itself, a rate policy, and origin capacity — by the same three-lookup order. The stalemate framing is the operational truth: layered estates turn every 403 into an inter-team ticket unless the diagnosis order is agreed and the logs from both layers actually arrive.
+**Expected result:** Five symptoms resolved to five different culprits — edge WAF, origin WAF, the application itself, a rate policy, and origin capacity — by the same three-lookup order. The stalemate framing is the operational truth: layered environments turn every 403 into an inter-team ticket unless the diagnosis order is agreed and the logs from both layers actually arrive.
 
 **Negative test:** Concluding "the WAF is fine" after checking one layer. Three of the five cases require the second or third lookup to attribute correctly.
 
@@ -146,7 +146,7 @@ EOF
 
 ## Summary and Completion Checklist
 
-- [ ] The KSD → AAP lineage read correctly in badges, runbooks, and estates.
+- [ ] The KSD → AAP lineage read correctly in badges, runbooks, and environments.
 - [ ] Adaptive Security Engine adaptations reviewed as decisions, with learning-exempt windows for tests.
 - [ ] Layered-WAF rejections diagnosed in the three-lookup order.
 - [ ] Origin lockdown audited in both directions on a schedule.

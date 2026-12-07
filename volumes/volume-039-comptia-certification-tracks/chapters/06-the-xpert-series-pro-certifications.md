@@ -132,7 +132,7 @@ on comptia.org (26 July 2026), these offerings include:
 
 Choose a **Pro** credential when a role needs **demonstrated hands-on ability**
 rather than knowledge validation. A hiring manager who wants proof that a
-candidate can actually defend a network, run a hybrid server estate, or design
+candidate can actually defend a network, run a hybrid server environment, or design
 secure cloud connectivity may value **CyberDefense Pro**, **Hybrid Server
 Pro**, or **CloudNetX** over — or in addition to — the classic exam. The
 classic "plus" certifications remain the broad, widely recognized baseline; the

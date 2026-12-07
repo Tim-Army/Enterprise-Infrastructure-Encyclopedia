@@ -26,7 +26,7 @@ diagnosing failures).
 
 Prefer **OIDC** for new apps, **SAML** for enterprise apps that require it, and **SWA** only when
 neither is available. Map the **minimum attributes** the app needs. Match **entity ID/audience** and
-**ACS/redirect URIs** exactly. Rotate signing **certificates** before expiry. Use the **System Log**
+**ACS/redirect URIs** exactly. Rotate signing **certificates** before expiration. Use the **System Log**
 for diagnosis.
 
 ## Implementation and Automation

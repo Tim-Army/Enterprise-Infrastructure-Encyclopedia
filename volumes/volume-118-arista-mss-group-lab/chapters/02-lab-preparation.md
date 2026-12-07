@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: an EOS fabric managed by CloudVision, with a firewall for MSS macro.
-- Stand up the Track 2 estate: four endpoints in four groups routed through a fabric host, plus a firewall namespace.
+- Understand the Track 1 environment: an EOS fabric managed by CloudVision, with a firewall for MSS macro.
+- Stand up the Track 2 environment: four endpoints in four groups routed through a fabric host, plus a firewall namespace.
 - Confirm baseline reachability before any policy exists.
 
 ## What you need

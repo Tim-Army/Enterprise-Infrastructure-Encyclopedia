@@ -51,7 +51,7 @@ class User:
     def __init__(self): self.local = "pw-v1"; self.cloud = "pw-v1"
 
 def cloud_rotation(users, sync):
-    """org forces a cloud password change (policy/expiry); does the local follow?"""
+    """org forces a cloud password change (policy/expiration); does the local follow?"""
     confused = 0
     for u in users:
         u.cloud = "pw-v2"              # user changes cloud password (forced rotation)
@@ -63,7 +63,7 @@ def cloud_rotation(users, sync):
             confused += 1
     return confused
 
-print(f"{USERS} users. Org enforces a cloud password rotation (expiry/policy).\n")
+print(f"{USERS} users. Org enforces a cloud password rotation (expiration/policy).\n")
 without = cloud_rotation([User() for _ in range(USERS)], sync=False)
 print("WITHOUT Jamf Connect (local account separate from cloud):")
 print(f"   {without} users now have local != cloud password -> DRIFT")

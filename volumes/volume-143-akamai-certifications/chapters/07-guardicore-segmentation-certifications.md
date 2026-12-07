@@ -40,7 +40,7 @@ The flow map is the product's center of gravity, and its discipline is the one e
 
 Guardicore's defining technique — and the reason it earns a certification ladder rather than a course badge — is **policy by label, not by address.** Workloads carry labels (environment, application, role, tier, compliance scope), applied by rule from orchestrator metadata, naming conventions, or integrations. Policy is written between *labels* ("Production Database may receive from Production App on 5432, nothing else"), and it applies automatically to every workload that carries those labels, including ones created next year.
 
-The payoff is exactly the rule-based-versus-manual-tag lesson from [Volume CXL's tagging chapter](../../volume-140-dynatrace-certifications/chapters/04-entities-topology-and-management-zones.md), now load-bearing for enforcement: address-based policy rots the moment an IP changes; label-based policy holds as the estate churns. The GCSA Advanced credential's named skills — **labeling schema, policy creation, segmentation project planning** — are this discipline, examined.
+The payoff is exactly the rule-based-versus-manual-tag lesson from [Volume CXL's tagging chapter](../../volume-140-dynatrace-certifications/chapters/04-entities-topology-and-management-zones.md), now load-bearing for enforcement: address-based policy rots the moment an IP changes; label-based policy holds as the environment churns. The GCSA Advanced credential's named skills — **labeling schema, policy creation, segmentation project planning** — are this discipline, examined.
 
 ## This chapter has a lab volume
 

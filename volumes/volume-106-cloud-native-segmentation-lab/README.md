@@ -1,7 +1,7 @@
 # Volume CVI — Cloud-Native Segmentation Build-It-Yourself Lab
 
 > A build-it-yourself microsegmentation lab that uses **only the cloud providers' own native network
-> controls** — no host agent, no CNI, no service mesh. It builds the same three-tier estate (web, database,
+> controls** — no host agent, no CNI, no service mesh. It builds the same three-tier environment (web, database,
 > operator) on **AWS, Azure, and GCP**, proves a permissive default lets the operator reach the database
 > (lateral movement), then contains it natively: AWS **security groups that reference each other** plus a
 > stateless **Network ACL**; Azure **NSG rules written by Application Security Group**; GCP **firewall
@@ -15,7 +15,7 @@
 
 Volume CVI is a **hands-on lab volume** and the first of the cloud-native tier. Where
 [Volume LXXXVII (Microsegmentation Options)](../volume-087-microsegmentation-options/README.md)
-compares vendors and approaches, this volume is the **build**: it stands up a real estate on each major
+compares vendors and approaches, this volume is the **build**: it stands up a real environment on each major
 cloud and segments it with the primitive that cloud ships for free.
 
 Its distinguishing idea is that **every cloud already has a microsegmentation engine** — you are paying
@@ -46,7 +46,7 @@ a budget alert before creating anything and run a complete teardown at the end.
 
 ## What you will be able to do
 
-- Build a three-tier estate and segment it natively on AWS, Azure, and GCP.
+- Build a three-tier environment and segment it natively on AWS, Azure, and GCP.
 - Write identity-based rules — SG references, ASGs, service accounts — instead of brittle CIDRs.
 - Survive the AWS NACL stateless return-traffic trap and Azure/GCP priority ordering.
 - Enforce guardrails with prefix lists, hierarchical policies, and Azure Policy.
@@ -57,7 +57,7 @@ a budget alert before creating anything and run a complete teardown at the end.
 
 - A free-tier account on at least one of AWS, Azure, or GCP (you do not need all three).
 - The corresponding CLI installed and authenticated (Chapter 02 walks through each).
-- Willingness to set a budget alert and run the teardown — the estate costs a small amount while it runs.
+- Willingness to set a budget alert and run the teardown — the environment costs a small amount while it runs.
 
 ## See also
 

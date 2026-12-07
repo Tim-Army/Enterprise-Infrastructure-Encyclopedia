@@ -2,7 +2,7 @@
 
 ![Topology diagram of the Chapter 7 microsegmentation lab: a Windows 11 Workstation host with three virtual-network segments joined by the ct-gw router, which also serves as the agentless ColorTokens Xshield Gatekeeper for the OT cell. Host agents enforce policy on the three Data Center servers, while the isolated Modbus PLC is protected only by the Gatekeeper in front of it. The app-to-database flow on TCP 5432 and the HMI-to-PLC flow on Modbus TCP 502 are allowed, and the compromised-HMI-to-database lateral movement on 5432 is denied.](../../../diagrams/volume-087-microsegmentation-options/chapter-07-colortokens-xshield-topology.svg)
 
-*Figure 7-1. The five-VM IT/OT estate segmented with ColorTokens Xshield: host agents on the Data Center servers, the agentless Gatekeeper (ct-gw) fronting the isolated Modbus PLC, the two legitimate east-west flows allowed, and the lateral movement to the database denied.*
+*Figure 7-1. The five-VM IT/OT environment segmented with ColorTokens Xshield: host agents on the Data Center servers, the agentless Gatekeeper (ct-gw) fronting the isolated Modbus PLC, the two legitimate east-west flows allowed, and the lateral movement to the database denied.*
 
 ## Learning Objectives
 
@@ -39,7 +39,7 @@ authorization in January 2025, and targets **IT/OT convergence**.
 
 ## Design Considerations
 
-Xshield fits organizations with **heterogeneous estates** — modern servers, cloud, containers, and
+Xshield fits organizations with **heterogeneous environments** — modern servers, cloud, containers, and
 **OT/IoT/legacy** — that want a single platform spanning all of them. Choose the **enforcement mode per
 asset**: host agent for servers you control, **EDR** where those agents already run, cloud-native for
 cloud VMs, and the **Gatekeeper** for devices that cannot take an agent. Use **Progressive Segmentation**
@@ -47,7 +47,7 @@ cloud VMs, and the **Gatekeeper** for devices that cannot take an agent. Use **P
 
 ## Implementation and Automation
 
-The labs assign enforcement modes across a mixed estate, model Gatekeeper protection of an agentless OT
+The labs assign enforcement modes across a mixed environment, model Gatekeeper protection of an agentless OT
 device, and score Xshield — the ColorTokens option in the rubric.
 
 ## Validation and Troubleshooting
@@ -74,7 +74,7 @@ progressively. All work is authorized administration of your own environment.
 
 Xshield walkthroughs. **Shared prerequisites** — `python3`. **Cost:** none.
 
-### Lab 7.1 — Assign enforcement modes across a mixed estate
+### Lab 7.1 — Assign enforcement modes across a mixed environment
 
 **Objective:** Pick the right mode per asset.
 
@@ -192,7 +192,7 @@ Xshield's Gatekeeper leads.
 ColorTokens Xshield combines the widest set of enforcement modes — a lightweight host agent, EDR-based
 enforcement (CrowdStrike/SentinelOne/Microsoft Defender), cloud-native controls, Kubernetes, and an
 agentless Gatekeeper appliance for OT/IoT/legacy — under one FedRAMP-Moderate console, making it a strong
-fit for heterogeneous IT/OT estates, at the cost of choosing an enforcement mode per asset and operating
+fit for heterogeneous IT/OT environments, at the cost of choosing an enforcement mode per asset and operating
 the Gatekeeper.
 
 - [ ] I can explain Xshield's hybrid enforcement modes.

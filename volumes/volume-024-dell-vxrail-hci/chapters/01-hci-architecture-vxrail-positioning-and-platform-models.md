@@ -166,7 +166,7 @@ the customer.
 
 - **Decide the vCenter topology before deployment, not after.**
   Converting between VxRail-managed and customer-managed vCenter is
-  disruptive. A single cluster with no existing vSphere estate is well
+  disruptive. A single cluster with no existing vSphere environment is well
   served by VxRail-managed vCenter; an organization with an established
   vCenter and version policy usually is not.
 - **Size for the axis you will exhaust first, then check the other.**
@@ -223,7 +223,7 @@ the point of the model.
 
 ### 2. Recording a sizing baseline before a design conversation
 
-Before selecting node models, capture what the existing estate actually
+Before selecting node models, capture what the existing environment actually
 consumes. Where the workloads already run on vSphere, PowerCLI gives a
 defensible baseline rather than an estimate:
 

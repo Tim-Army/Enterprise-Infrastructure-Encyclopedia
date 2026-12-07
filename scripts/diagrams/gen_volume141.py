@@ -43,7 +43,7 @@ def ch01():
                  "beneath is the single-store model: agents send metrics, events, logs, and traces, the "
                  "MELT four, into NRDB, and one language, NRQL, queries all of it — dashboards, alert "
                  "conditions, and service levels are all NRQL. Entities, tags, and workloads organize the "
-                 "estate, and NerdGraph plus the Terraform provider manage observability as code.")
+                 "environment, and NerdGraph plus the Terraform provider manage observability as code.")
 
     c.node_box(150, 42, 660, 44, "mgmt", [
         Line("NEW RELIC — single store (NRDB), one language (NRQL) everywhere", 10.5, 700, "#111827"),

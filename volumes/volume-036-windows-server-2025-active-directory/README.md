@@ -2,14 +2,14 @@
 
 > Installing, administering, securing, and automating Windows Server 2025
 > and Active Directory Domain Services — from a single domain controller
-> to a hybrid, clustered, PowerShell-driven estate joined to Microsoft
+> to a hybrid, clustered, PowerShell-driven environment joined to Microsoft
 > Entra ID and Azure Arc.
 
 ## Overview
 
 Volume XXXVI covers **Windows Server 2025** as an enterprise infrastructure
 platform and **Active Directory Domain Services (AD DS)** as the identity
-foundation most Windows estates are still built on. It is the Windows
+foundation most Windows environments are still built on. It is the Windows
 counterpart to the Linux platform volumes —
 [Volume XIV — Red Hat Enterprise Linux 10](../volume-014-red-hat-enterprise-linux-10/README.md)
 and
@@ -37,7 +37,7 @@ Chapters build cumulatively:
   domain controllers and replication; the object model and delegation;
   and Group Policy.
 - **Chapters 06–07** cover the network and storage services a server
-  estate exists to provide: DNS, DHCP, and IPAM; and Storage Spaces,
+  environment exists to provide: DNS, DHCP, and IPAM; and Storage Spaces,
   ReFS, deduplication, SMB, and DFS.
 - **Chapters 08–09** move to virtualization and availability: Hyper-V and
   Windows containers, then Failover Clustering, Hyper-V Replica, and
@@ -45,7 +45,7 @@ Chapters build cumulatively:
 - **Chapters 10–11** close with security and hybrid operations:
   certificate services, gMSA, LAPS, Credential Guard, and Defender; then
   Azure Arc, Entra Connect, Azure File Sync, Storage Migration Service,
-  Azure Update Manager, and a capstone that ties the estate together.
+  Azure Update Manager, and a capstone that ties the environment together.
 
 Every chapter follows the standard structure — learning objectives,
 theory and architecture, design considerations, implementation and

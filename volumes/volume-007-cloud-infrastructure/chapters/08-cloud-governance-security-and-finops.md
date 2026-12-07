@@ -150,7 +150,7 @@ to an accountable owner.
 
 Adopt an established benchmark (a CIS Benchmark for the relevant provider,
 or a framework-specific control set) as the starting point rather than
-building a bespoke rule set from nothing, and layer organization-specific
+building a custom rule set from nothing, and layer organization-specific
 rules (from the landing zone guardrails in [Chapter 02](02-landing-zones-resource-organization-and-guardrails.md)) on top for
 requirements the generic benchmark does not cover. Avoid enabling every
 available benchmark rule indiscriminately at full enforcement from day

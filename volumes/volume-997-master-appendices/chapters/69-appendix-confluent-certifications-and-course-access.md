@@ -75,7 +75,7 @@ Verified against confluent.io/certification on 4 August 2026.
   exactly the foundations the paid exams assume — and they tell you at no cost whether you are ready.
 - **Plan the Honorlock system check days ahead.** A failed connection or browser setup on exam day can
   forfeit the attempt, and inside the five-day window you cannot reschedule.
-- **Record the two-year expiry the day you pass** — the same discipline as
+- **Record the two-year expiration the day you pass** — the same discipline as
   [SailPoint CXXXII](../../volume-132-sailpoint-certifications/README.md)'s recertification cycle.
 - **Position in the encyclopedia:** Confluent is the **data-in-motion** program, complementing
   [Snowflake XLIX](../../volume-049-snowflake-certifications/README.md) and

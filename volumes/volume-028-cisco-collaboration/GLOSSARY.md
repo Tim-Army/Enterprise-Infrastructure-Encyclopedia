@@ -109,5 +109,5 @@ in Chapter 09.
 
 **Webex hybrid services** — Integrations (Calendar, Directory,
 Message, Calling via Local Gateway) stitching the Webex cloud to an
-on-premises collaboration estate, managed through Control Hub.
+on-premises collaboration environment, managed through Control Hub.
 Introduced in Chapter 07.

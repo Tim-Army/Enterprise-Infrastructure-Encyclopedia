@@ -60,7 +60,7 @@ conflating **WIC** (workforce) with **CIC/Auth0** (customer) — they are distin
 ## Security and Best Practices
 
 Learn the **current** ladder and platform on okta.com, respect **prerequisites**, and renew before
-the two-year expiry. Practice on a **free developer org**, never a production tenant. All work is
+the two-year expiration. Practice on a **free developer org**, never a production tenant. All work is
 defensive identity administration.
 
 ## References and Knowledge Checks

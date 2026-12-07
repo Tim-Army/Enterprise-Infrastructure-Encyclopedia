@@ -67,7 +67,7 @@ and that split between underlay and overlay organizes Chapters 02 and
 
 ### Three operational models, one building
 
-The exam track and real estates both mix three ways of running this
+The exam track and real environments both mix three ways of running this
 gear. **Device-centric NX-OS** — each switch configured directly, with
 automation layered on top; maximum control and the model Chapter 02
 teaches first. **Controller-based ACI** — the APIC holds intent as
@@ -89,7 +89,7 @@ which one to go deepest in.
   connectivity concentrates at border leaves; making every leaf a
   border spreads complexity everywhere.
 - **Pick the operational model per fabric, deliberately.** ACI rewards
-  estates that will actually use its policy model and integrations;
+  environments that will actually use its policy model and integrations;
   NX-OS with NDFC suits teams who want EVPN semantics they can read.
   Running ACI as a "fancy VLAN fabric" buys its complexity without its
   payoff.

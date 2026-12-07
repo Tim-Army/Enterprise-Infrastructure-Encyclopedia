@@ -36,10 +36,10 @@ choices span layers:
   domains extends failure domains.
 - **Group-based segmentation** — SD-Access's scalable group tags
   (SGTs) decouple policy from topology and addressing — powerful for
-  large, mobile, policy-rich estates, complex for simple ones.
+  large, mobile, policy-rich environments, complex for simple ones.
 
 The design matches the segmentation mechanism to the requirement's
-granularity and the estate's scale and operability — the same "does
+granularity and the environment's scale and operability — the same "does
 the payoff justify the complexity" judgment as fabric adoption.
 
 ### QoS as architecture
@@ -86,7 +86,7 @@ Assurance is designed alongside the service, not after.
 
 - **Segmentation mechanism to requirement granularity.** VRF/L3VPN for
   routed isolation; group-based (SGT) for policy-rich, mobile, large
-  estates; do not impose SGT complexity where a handful of VRFs
+  environments; do not impose SGT complexity where a handful of VRFs
   suffice.
 - **QoS is end-to-end or it is nothing.** A consistent class model and
   trust boundaries across every hop; an inconsistent model is worse

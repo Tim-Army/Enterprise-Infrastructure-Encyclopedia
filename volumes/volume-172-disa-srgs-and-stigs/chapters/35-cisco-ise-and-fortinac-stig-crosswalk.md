@@ -336,7 +336,7 @@ not fully meet it, the row says so and its setting cell notes that Chapter
 
 ## Design Considerations
 
-- **Record FortiNAC findings against SRG requirements.** In a mixed estate
+- **Record FortiNAC findings against SRG requirements.** In a mixed environment
   the ISE rules give one list of what to check on every NAC system. For
   FortiNAC, record each finding against the SRG ID in the table (an NDM ID,
   or the `SRG-NET-...-NAC-...` ID of the ISE NAC rule), on an SRG-based
@@ -599,7 +599,7 @@ feature Chapter 25 maps. The main differences:
 
 ### Collecting evidence
 
-In a mixed estate, keep one checklist row per ISE rule for each NAC system,
+In a mixed environment, keep one checklist row per ISE rule for each NAC system,
 with the SRG ID and the alignment category from the table, and attach each
 platform's evidence:
 

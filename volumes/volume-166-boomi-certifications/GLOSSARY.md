@@ -2,7 +2,7 @@
 
 | Term | Definition |
 |:---|:---|
-| **API Control Plane** | Boomi's federated API governance across gateways and teams — discovering, managing, and securing the whole API estate to fight API sprawl and retire "zombie APIs" (undocumented, unused endpoints). |
+| **API Control Plane** | Boomi's federated API governance across gateways and teams — discovering, managing, and securing the whole API environment to fight API sprawl and retire "zombie APIs" (undocumented, unused endpoints). |
 | **API Management (APIM)** | The Boomi service for publishing integration processes as governed APIs behind a gateway that enforces authentication, rate limiting, and observability. Certified as Professional API Design and Professional API Management. |
 | **Atom** | Boomi's signature lightweight runtime engine that executes integration processes. Designed centrally in the cloud and deployed wherever the data lives (data center, cloud VPC, edge) — design centrally, execute locally. |
 | **Atom Cloud** | A Boomi-hosted, multi-tenant runtime — Boomi runs and maintains it; you just deploy processes. Ideal for cloud-to-cloud integration with no infrastructure to manage. |

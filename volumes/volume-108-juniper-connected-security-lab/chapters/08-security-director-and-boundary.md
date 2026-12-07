@@ -10,7 +10,7 @@
 
 ### Exercise 8.1 — Central management with Security Director (design exercise)
 
-**Objective.** Understand how the hand-authored policy scales to an estate.
+**Objective.** Understand how the hand-authored policy scales to an environment.
 
 **Design walkthrough.** Editing zones and policies device by device does not scale. **Junos Security Director** centralizes policy authoring across many SRX; **Policy Enforcer** connects Security Director to threat intelligence (Juniper ATP Cloud, SecIntel feeds, third-party) and to the enforcement points — pushing the quarantine group membership of Chapter 06 automatically when a host is judged infected. In a production Connected Security deployment:
 
@@ -21,7 +21,7 @@ Security Director  --(push dynamic-address update)-->  every SRX
 SRX  --(standing deny-quarantine policy)-->  contains the host
 ```
 
-**Expected result (on paper).** A design note: author zones/policies once in Security Director, template them across sites, and let Policy Enforcer drive dynamic containment from feeds — the same enforcement mechanics you built by hand, automated and estate-wide.
+**Expected result (on paper).** A design note: author zones/policies once in Security Director, template them across sites, and let Policy Enforcer drive dynamic containment from feeds — the same enforcement mechanics you built by hand, automated and environment-wide.
 
 **Negative test (reasoning).** Assume threat feeds alone segment the network. They do not — feeds drive *reaction*; the *static* least-privilege policy (Chapter 05) is what stops lateral movement in the absence of any alert. You need both.
 

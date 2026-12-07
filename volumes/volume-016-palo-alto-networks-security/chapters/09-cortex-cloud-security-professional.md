@@ -64,7 +64,7 @@ Cortex Cloud offers two complementary approaches to workload visibility:
   read-only, cross-account IAM role) and snapshots workload disks and
   configuration without installing any software inside the workload
   itself. This provides near-immediate, low-friction coverage across an
-  entire cloud estate — including workloads a security team does not
+  entire cloud environment — including workloads a security team does not
   directly manage — at the cost of not detecting genuinely runtime-only
   behavior (a process spawned transiently and gone before the next
   snapshot cycle).
@@ -78,7 +78,7 @@ Cortex Cloud offers two complementary approaches to workload visibility:
   workload.
 
 Most mature deployments run both: agentless scanning for broad,
-low-friction estate-wide coverage, and agents on the workload tiers where
+low-friction environment-wide coverage, and agents on the workload tiers where
 runtime detection materially matters (Internet-facing application tiers,
 regulated-data workloads, and container/Kubernetes runtime environments
 where in-memory or ephemeral-process threats are a realistic concern).

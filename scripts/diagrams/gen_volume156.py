@@ -84,7 +84,7 @@ def ch01():
     c.raw('<text x="40" y="350" font-size="9.5" font-weight="400" fill="#374151">'
           'Modeled free in Python: per-product credential model + exam rule set · privilege attack chain · least privilege / JIT · vault+rotate+inject · session isolation/recording · per-app elevation ·</text>')
     c.raw('<text x="40" y="367" font-size="9.5" font-weight="400" fill="#374151">'
-          'brokered VPN-less access · consent-based support · AD-centralized identity · cloud JIT auto-expiry. Identity cluster: CyberArk (LXXVII) peer PAM, SailPoint (CXXXII) IGA, Ping (CL)/Okta (LXXVI) access mgmt, CIEM (Sysdig CLV/Wiz CXLVII).</text>')
+          'brokered VPN-less access · consent-based support · AD-centralized identity · cloud JIT auto-expiration. Identity cluster: CyberArk (LXXVII) peer PAM, SailPoint (CXXXII) IGA, Ping (CL)/Okta (LXXVI) access mgmt, CIEM (Sysdig CLV/Wiz CXLVII).</text>')
 
     c.legend(40, 398, [
         ("data", "Core PAM"),

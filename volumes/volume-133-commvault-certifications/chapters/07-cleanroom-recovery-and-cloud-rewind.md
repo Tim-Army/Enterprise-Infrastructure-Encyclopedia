@@ -17,7 +17,7 @@ A **cleanroom** is an isolated, on-demand recovery environment — typically sto
 
 | Property | Why it matters |
 |:---|:---|
-| **Isolated** | No network path to the compromised production estate |
+| **Isolated** | No network path to the compromised production environment |
 | **Clean** | Built fresh from known-good images, not from the infected environment |
 | **On-demand** | Provisioned when needed; you do not pay for a standing duplicate data center |
 | **Complete** | Includes the identity, network, and dependencies the application needs to actually run |

@@ -103,7 +103,7 @@ sudo journalctl -k | grep "XSHIELD-ENFORCE-DROP db" | tail -2
 
 ```
 
-**Step 5 — the whole-estate proof.** Re-run the reachability matrix from
+**Step 5 — the whole-environment proof.** Re-run the reachability matrix from
 `ct-app01`:
 
 ```text
@@ -415,13 +415,13 @@ why Xshield ships both.
 it → host agent; else EDR present → EDR-mediated; … else cannot take
 an agent → Gatekeeper.* Here the “EDR present” branch wins for the
 three servers because Falcon is already there, and the PLC falls all
-the way through to Gatekeeper. One estate, two enforcement modes —
+the way through to Gatekeeper. One environment, two enforcement modes —
 which is the entire Xshield value proposition: breadth of
 enforcement under one console and one policy model.
 
 ```
 
-**Expected result.** A defensible enforcement design for a mixed estate
+**Expected result.** A defensible enforcement design for a mixed environment
 that uses EDR mode where an EDR exists and Gatekeeper where no agent is
 possible — and the ability to explain the trade-offs to a skeptical
 endpoint team.

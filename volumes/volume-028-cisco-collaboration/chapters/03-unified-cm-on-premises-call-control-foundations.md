@@ -8,7 +8,7 @@
   authentication boundaries
 - Provision devices: phones, soft clients, and device pools with
   their cascading defaults
-- Configure regions, locations, and codec policy as the estate's
+- Configure regions, locations, and codec policy as the environment's
   bandwidth governance
 - Build SIP trunks between systems and validate registration and
   intra-cluster calling
@@ -52,8 +52,8 @@ phone security profile, and lines (DNs with their own partitions —
 Chapter 04). The design skill is the cascade: set behavior at the
 **device pool** and **common device configuration** level so that
 site-wide intent lives in a handful of objects, and per-device
-overrides are exceptions with reasons. Estates that configure phones
-individually are estates that cannot change anything safely.
+overrides are exceptions with reasons. Environments that configure phones
+individually are environments that cannot change anything safely.
 
 ### Regions and locations: codec and bandwidth governance
 
@@ -87,7 +87,7 @@ is out of rotation before a user finds it.
   QoS voice queue actually provisioned (Chapter 08) — CAC lying about
   the network is worse than no CAC.
 - **Trunk topology**: hub clusters and SME designs exist for
-  multi-cluster estates; for this volume's scale, direct trunks with
+  multi-cluster environments; for this volume's scale, direct trunks with
   OPTIONS ping and clear routing responsibilities suffice.
 
 ## Implementation and Automation
@@ -353,7 +353,7 @@ registered without UI touches. Until then, the lab is unverified.
 CUCM is a replicated system whose defaults cascade: clusters and
 groups give availability, LDAP gives identity, device pools give
 manageable sites, regions and locations govern codecs and bandwidth,
-and trunks federate the estate. Build the foundations so Chapter 04
+and trunks federate the environment. Build the foundations so Chapter 04
 can spend its entire budget on the dial plan — the craft at the
 center of the track.
 

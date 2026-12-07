@@ -8,7 +8,7 @@
 - Automate the three planes of this volume — NX-OS fabrics, the APIC,
   and UCS/Intersight — with Ansible and Terraform
 - Describe NDFC's role as fabric controller and API surface for NX-OS
-  estates
+  environments
 - Build idempotent, testable automation and validate what it changed
 
 ## Theory and Architecture
@@ -50,7 +50,7 @@ native tongue, and everything the UI does maps to objects under
 **NDFC** (on Nexus Dashboard) is the controller for NX-OS fabrics:
 underlay/overlay provisioning from templates, configuration compliance
 (it diffs actual against intended and can enforce), imaging, and a
-REST API that makes "fabric as data" real for non-ACI estates. The
+REST API that makes "fabric as data" real for non-ACI environments. The
 DCNAUTO split — controller-level versus device-level programmability —
 is exactly this section versus the previous one.
 
@@ -822,7 +822,7 @@ unverified.
 ## Summary and Completion Checklist
 
 The data center automates or it drifts. NX-API and YANG models make
-switches addressable, the APIC, Intersight, and NDFC make estates
+switches addressable, the APIC, Intersight, and NDFC make environments
 addressable, and Ansible and Terraform turn patterns into rendered,
 diffable, assertable state. The DCNAUTO exam splits along the same
 lines this chapter does — foundation, infrastructure as code, element

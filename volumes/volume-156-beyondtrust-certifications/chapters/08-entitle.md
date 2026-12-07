@@ -19,7 +19,7 @@ Entitle's mechanism is **self-service access requests** with **automated approva
 
 ## JIT grants that auto-expire
 
-The security payoff is **auto-expiry**: an Entitle grant is **time-bounded** and **revoked automatically** when it expires. Access that is only needed for a task lives only for that task; nothing lingers. This directly attacks **standing cloud privilege** — the over-provisioned roles and never-revoked permissions that dominate cloud risk (and that [cloud CIEM — Sysdig CLV, Wiz CXLVII](../../volume-155-sysdig-certifications/chapters/07-posture-permissions-and-compliance.md) *detect*). Entitle *prevents* the accumulation in the first place by making access ephemeral by default. It also produces a clean **audit trail** — every grant tied to a request, an approval, and an expiry — which is exactly what access reviews and compliance need. The lab models auto-expiry.
+The security payoff is **auto-expiration**: an Entitle grant is **time-bounded** and **revoked automatically** when it expires. Access that is only needed for a task lives only for that task; nothing lingers. This directly attacks **standing cloud privilege** — the over-provisioned roles and never-revoked permissions that dominate cloud risk (and that [cloud CIEM — Sysdig CLV, Wiz CXLVII](../../volume-155-sysdig-certifications/chapters/07-posture-permissions-and-compliance.md) *detect*). Entitle *prevents* the accumulation in the first place by making access ephemeral by default. It also produces a clean **audit trail** — every grant tied to a request, an approval, and an expiration — which is exactly what access reviews and compliance need. The lab models auto-expiration.
 
 ## Entitle as modern PAM
 
@@ -29,7 +29,7 @@ Entitle represents **PAM's evolution to the cloud.** Classic PAM secured privile
 
 Python models cloud JIT access. **Cost:** none.
 
-### Lab 8.1 — Self-service JIT access with auto-expiry
+### Lab 8.1 — Self-service JIT access with auto-expiration
 
 **Objective:** See a request-approve-grant-expire cycle for cloud access.
 
@@ -60,20 +60,20 @@ print("  ", e.request("dev-anna", "aws-prod-admin", hours=2, approver_ok=True))
 print("  ", e.request("dev-bob",  "aws-prod-admin", hours=2, approver_ok=False))
 print()
 print("   anna at 13:00 (within window):", e.access_check("dev-anna","aws-prod-admin", noon+datetime.timedelta(hours=1)))
-print("   anna at 15:00 (after expiry): ", e.access_check("dev-anna","aws-prod-admin", noon+datetime.timedelta(hours=3)))
+print("   anna at 15:00 (after expiration): ", e.access_check("dev-anna","aws-prod-admin", noon+datetime.timedelta(hours=3)))
 print("   anna next week (no grant):    ", e.access_check("dev-anna","aws-prod-admin", noon+datetime.timedelta(days=7)))
 print("\nEntitle brings PAM to CLOUD/SaaS: default = NO standing access. Need it? SELF-SERVICE")
 print("request -> automated POLICY approval -> immediate, TIME-BOUNDED grant -> AUTO-EXPIRE.")
 print("This makes least privilege PRACTICAL: orgs over-grant standing access because JIT is")
 print("otherwise slow; Entitle removes the friction so the secure path is the EASY path. It")
 print("PREVENTS the standing-cloud-privilege accumulation that CIEM (Sysdig CLV/Wiz CXLVII)")
-print("only DETECTS — and every grant carries a request+approval+expiry audit trail.")
+print("only DETECTS — and every grant carries a request+approval+expiration audit trail.")
 EOF
 ```
 
-**Expected result:** Anna's two-hour grant to `aws-prod-admin` is approved and auto-expires, Bob's is denied by policy, and Anna's access is active within the window but auto-revoked after expiry and absent the following week. The Entitle lesson is that cloud/SaaS access defaults to none and is granted just-in-time through self-service requests and automated approval, then auto-expires — making least privilege practical and preventing the standing-cloud-privilege accumulation that CIEM only detects.
+**Expected result:** Anna's two-hour grant to `aws-prod-admin` is approved and auto-expires, Bob's is denied by policy, and Anna's access is active within the window but auto-revoked after expiration and absent the following week. The Entitle lesson is that cloud/SaaS access defaults to none and is granted just-in-time through self-service requests and automated approval, then auto-expires — making least privilege practical and preventing the standing-cloud-privilege accumulation that CIEM only detects.
 
-**Negative test:** Granting standing cloud/SaaS admin roles because requesting access each time is slow. Standing cloud privilege is the dominant cloud risk; Entitle removes the friction with self-service JIT and auto-expiry, so access exists only for the task.
+**Negative test:** Granting standing cloud/SaaS admin roles because requesting access each time is slow. Standing cloud privilege is the dominant cloud risk; Entitle removes the friction with self-service JIT and auto-expiration, so access exists only for the task.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

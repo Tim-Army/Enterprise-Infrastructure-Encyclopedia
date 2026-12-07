@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - State what this lab builds and the two tracks it is written on (a real TrueFort Platform deployment, or the native equivalent).
-- Read the topology, address plan, and resource budget for the five-VM estate.
+- Read the topology, address plan, and resource budget for the five-VM environment.
 - Explain how TrueFort's application-centric, EDR-leveraged model differs from a per-host firewall agent.
 - Explain why the OT segment deliberately has no host adapter.
 
@@ -19,7 +19,7 @@ TrueFort is an application-centric segmentation and workload-protection platform
 - It is **application-centric**. It groups workloads by the application they serve and **baselines each application's normal behavior** — which processes talk to which, over which ports, run by which accounts.
 - It watches **service accounts**. TrueFort's signature is detecting and stopping **service-account misuse** — a stolen service credential used from a host or process that has never legitimately used it — which is one of the most common lateral-movement techniques and one an address-and-port ACL cannot see.
 
-The estate you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
+The environment you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
 
 ### An honest scope note — please read this before you start
 
@@ -84,7 +84,7 @@ Three isolated Layer 2 segments, joined by a single multi-homed Linux router tha
 
 ![Lab topology: the Windows 11 host, three VMware virtual networks (VMnet8 NAT "IT/Corporate", VMnet2 host-only "Data Center", VMnet3 host-only "OT Cell"), the five virtual machines, and the legitimate versus lateral-movement flows. tf-gw is the sole path between segments and the enforcement point protecting the agentless PLC.](../../../diagrams/volume-097-truefort-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM IT/OT estate this lab builds: TrueFort reasons over process and identity telemetry on the router and the Data Center servers and enforces on their native firewalls, the agentless PLC is protected by policy on its managed neighbor (tf-gw), the two legitimate east-west flows are allowed, and the compromised-HMI-to-database lateral movement — including stolen-service-account use — is denied.*
+*Figure 1-1. The five-VM IT/OT environment this lab builds: TrueFort reasons over process and identity telemetry on the router and the Data Center servers and enforces on their native firewalls, the agentless PLC is protected by policy on its managed neighbor (tf-gw), the two legitimate east-west flows are allowed, and the compromised-HMI-to-database lateral movement — including stolen-service-account use — is denied.*
 
 A text-only rendering of the same topology follows for reference:
 

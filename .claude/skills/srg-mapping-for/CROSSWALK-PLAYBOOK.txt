@@ -92,7 +92,7 @@ WHAT TO BUILD
    managed modes).
 4. Standard sections as in Volume CCI Chapter 02 (was Volume CLXXII Chapter 33), including "Why this is a crosswalk",
    "How the rules are aligned", "Where the version columns come from", and
-   "Collecting evidence" for a mixed estate. No labs. Link Chapters 03, 07,
+   "Collecting evidence" for a mixed environment. No labs. Link Chapters 03, 07,
    the reference vendor's overview chapter, both products' map chapters (where
    they exist), and Volume CCI Chapter 02 (was Volume CLXXII Chapter 33).
 

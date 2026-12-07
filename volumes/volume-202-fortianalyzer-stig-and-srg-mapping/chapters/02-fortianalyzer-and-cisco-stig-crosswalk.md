@@ -547,7 +547,7 @@ side, and 33 have no Cisco STIG counterpart. SNA rules appear in
 
 ### Collecting evidence
 
-In a mixed estate, keep one checklist row per FortiAnalyzer requirement,
+In a mixed environment, keep one checklist row per FortiAnalyzer requirement,
 with the SRG ID and the alignment category from the table, and attach each
 platform's evidence:
 

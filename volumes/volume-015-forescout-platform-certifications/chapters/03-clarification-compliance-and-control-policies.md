@@ -195,7 +195,7 @@ licensed 8.5.x build.
           action: notify security-ops distribution list
    ```
 
-3. **Add a remediation action** invoked at grace-period expiry if the
+3. **Add a remediation action** invoked at grace-period expiration if the
    property has not self-corrected — for example, an eyeExtend action
    that calls the EDR/UEM platform's API to restart the agent or push a
    remediation task.

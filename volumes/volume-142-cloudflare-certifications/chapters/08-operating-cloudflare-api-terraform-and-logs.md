@@ -13,7 +13,7 @@
 
 Everything the dashboard does, the **API** does, and the official **Terraform provider** wraps: DNS records, WAF custom rules, rate limits, Access applications and policies, tunnels, Workers routes. The argument was made in [Volume CXLI's fixtures chapter](../../volume-141-newrelic-certifications/chapters/08-service-levels-and-automation.md) and transfers whole — click-built configuration drifts, cannot be reviewed, and cannot be reproduced.
 
-It lands harder here for one reason: **this configuration is security enforcement.** A drifted dashboard is a wrong chart; a drifted WAF rule, Access policy, or DNS record is an open door. The v1.2.155-class incident for a Cloudflare estate is someone "temporarily" loosening a rule mid-incident and the loosening becoming permanent because nothing diffed it.
+It lands harder here for one reason: **this configuration is security enforcement.** A drifted dashboard is a wrong chart; a drifted WAF rule, Access policy, or DNS record is an open door. The v1.2.155-class incident for a Cloudflare environment is someone "temporarily" loosening a rule mid-incident and the loosening becoming permanent because nothing diffed it.
 
 Two practices carry the weight:
 
@@ -34,10 +34,10 @@ Chapter 06 traded open inbound ports for tunnel daemons, and the trade included 
 |:---|:---|:---|
 | **Tunnel (`cloudflared`)** | The app behind it is *down* — cleanly, totally | Tunnel health/heartbeat; run replicas |
 | **WARP client fleet** | Users lose posture signals → lose posture-gated apps | Enrollment coverage, client version health |
-| **Service tokens** | Expiry = automation suddenly 403s | Expiry dates, on a calendar |
-| **Certificates (universal/origin)** | Renewal failure = TLS errors edge-wide | Expiry and renewal status |
+| **Service tokens** | Expiration = automation suddenly 403s | Expiration dates, on a calendar |
+| **Certificates (universal/origin)** | Renewal failure = TLS errors edge-wide | Expiration and renewal status |
 
-The tunnel row is the one that pages you: a single-replica tunnel is a single point of failure for everything published through it, which is why `cloudflared` runs with replicas and why its heartbeat belongs in the same alerting estate as the applications it fronts.
+The tunnel row is the one that pages you: a single-replica tunnel is a single point of failure for everything published through it, which is why `cloudflared` runs with replicas and why its heartbeat belongs in the same alerting environment as the applications it fronts.
 
 ## Hands-On Lab
 
@@ -127,7 +127,7 @@ for job, dest, last, interval in JOBS:
 print("\naccess_requests has delivered nothing for 26 hours. Two very different")
 print("explanations, indistinguishable from the dashboard:")
 print("   1. nobody used any Access app for 26 hours (possible on a holiday)")
-print("   2. the logpush job broke (credential expiry, destination full, config)")
+print("   2. the logpush job broke (credential expiration, destination full, config)")
 print("\nThe monitoring rule from Vol CXLI's collection chapter, verbatim:")
 print("SILENCE FROM A TELEMETRY PIPELINE IS INDISTINGUISHABLE FROM A QUIET SYSTEM.")
 print("Alert on delivery-job health (last success age), not only on log contents —")

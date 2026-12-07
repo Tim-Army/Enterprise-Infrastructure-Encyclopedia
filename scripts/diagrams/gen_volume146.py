@@ -4,7 +4,7 @@
 Chapter 1: the three product tracks (Jamf Pro 100/200/300/400, Jamf School
 140/240, Jamf Protect 170/270/370), the escalating exam format (MC -> practical
 -> scenario), and the Apple-management platform beneath. The Jamf 100 specifics
-($100, 50 MC, no expiry) are public; 200-400 mechanics are portal-gated.
+($100, 50 MC, no expiration) are public; 200-400 mechanics are portal-gated.
 
 Run from scripts/diagrams:  python3 gen_volume146.py
 """

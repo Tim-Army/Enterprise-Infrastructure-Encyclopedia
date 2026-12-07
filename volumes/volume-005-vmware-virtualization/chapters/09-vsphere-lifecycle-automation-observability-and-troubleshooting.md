@@ -104,7 +104,7 @@ superiority. A common, defensible pattern is Terraform (or a
 Terraform-adjacent pipeline) for initial provisioning of durable objects
 (clusters, resource pools, VMs as code) paired with PowerCLI or Ansible
 for imperative day-2 operational tasks (patch remediation triggers,
-one-off reporting, break-fix scripting) that do not fit a declarative
+one-time reporting, break-fix scripting) that do not fit a declarative
 state model cleanly.
 
 ```hcl

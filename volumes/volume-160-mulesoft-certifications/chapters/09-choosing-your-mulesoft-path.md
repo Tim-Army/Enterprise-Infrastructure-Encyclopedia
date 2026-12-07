@@ -118,7 +118,7 @@ EOF
 
 **Expected result:** MuleSoft mapped against Salesforce (owner), Confluent (streaming), UiPath (RPA), and data platforms, across the connect/transform/stream/automate/govern model. The career-positioning lesson closes the volume: every enterprise must connect its systems, so MuleSoft's API-led integration specialty (building the application network) is durable and in-demand, learned alongside the Salesforce ecosystem, event streaming, RPA, and the data platforms it connects.
 
-**Negative test:** Treating integration as a niche or one-off skill. Connecting systems is a permanent, growing enterprise need; MuleSoft's API-led connectivity, DataWeave, and platform skills build a reusable application network — a durable career from developer to architect.
+**Negative test:** Treating integration as a niche or one-time skill. Connecting systems is a permanent, growing enterprise need; MuleSoft's API-led connectivity, DataWeave, and platform skills build a reusable application network — a durable career from developer to architect.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

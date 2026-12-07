@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Stand up the Track 1 estate: a vSRX firewall and four endpoint VMs across four zones.
-- Stand up the Track 2 estate: a Linux host modeling four zones with nftables.
+- Stand up the Track 1 environment: a vSRX firewall and four endpoint VMs across four zones.
+- Stand up the Track 2 environment: a Linux host modeling four zones with nftables.
 - Confirm baseline reachability before any policy exists.
 
 ## What you need

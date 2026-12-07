@@ -4,7 +4,7 @@
 
 - Deploy FortiSASE and SD-WAN as an integrated secure-access edge (the
   NSE 5 SASE Core exam)
-- Operate the SASE product estate: FortiClient EMS, FortiDLP,
+- Operate the SASE product environment: FortiClient EMS, FortiDLP,
   FortiEDR, and SD-WAN at NSE 6
 - Design enterprise SASE and SD-WAN fabrics at NSE 7 (FortiSASE and
   FortiSASE Enterprise Administrator)
@@ -20,7 +20,7 @@ security at the edge: **FortiSASE** (cloud-delivered SWG, ZTNA, CASB,
 FWaaS) meeting **Secure SD-WAN** (application-aware WAN over any
 transport) so branch and remote users reach applications securely
 without backhauling. The ladder runs **FortiSASE and SD-WAN Core
-Administrator** at **NSE 5**; the endpoint-and-edge estate
+Administrator** at **NSE 5**; the endpoint-and-edge environment
 (FortiClient EMS, FortiDLP, FortiEDR, SD-WAN Architect, SD-WAN
 Enterprise Administrator) at **NSE 6**; and **FortiSASE
 Administrator** and **FortiSASE Enterprise Administrator** at **NSE 7**

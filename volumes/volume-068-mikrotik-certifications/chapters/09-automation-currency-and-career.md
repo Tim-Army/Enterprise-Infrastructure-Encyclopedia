@@ -25,7 +25,7 @@ Confirm the current certificates and RouterOS version on mikrotik.com.
 Prefer the **REST API** (v7) and **Ansible `community.routeros`** for repeatable configuration from
 a Git source of truth; use **RouterOS scripting** for on-box automation and scheduling. Test on
 **CHR** before hardware. Plan certificates by role from **MTCNA** up, and recertify before the
-three-year expiry.
+three-year expiration.
 
 ## Implementation and Automation
 

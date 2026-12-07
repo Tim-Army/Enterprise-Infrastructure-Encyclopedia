@@ -4,10 +4,10 @@
 
 - Deploy FortiSwitch and Secure Wireless LAN under FortiGate control
   (FortiLink), the NSE 5 Secure Networking exams
-- Operate the Secure Networking NSE 6 product estate: FortiManager,
+- Operate the Secure Networking NSE 6 product environment: FortiManager,
   FortiAnalyzer, FortiAuthenticator, FortiNAC, FortiClient EMS,
   FortiVoice
-- Design and troubleshoot enterprise firewall estates at NSE 7
+- Design and troubleshoot enterprise firewall environments at NSE 7
   (Enterprise Firewall Administrator) and the LAN Edge / OT / SD-WAN
   architect exams
 - Map the Secure Networking NSE 5–7 ladder atop the NSE 1–4 foundation
@@ -35,7 +35,7 @@ at the edge. The NSE 5 exams live in this integration: FortiLink
 provisioning, VLAN and port policy, wireless SSIDs and security, and
 the troubleshooting that follows when the fabric link misbehaves.
 
-### Management scales the estate
+### Management scales the environment
 
 At NSE 6, **FortiManager** centralizes configuration (ADOMs, policy
 packages, provisioning) and **FortiAnalyzer** centralizes logging and
@@ -55,7 +55,7 @@ with the automation and troubleshooting depth an enterprise demands.
   retrofitting central management onto drifted firewalls is the
   classic pain the NSE 7 exam probes
 - SD-WAN appears in both Secure Networking and SASE tracks — choose the
-  track by the estate's center of gravity (branch WAN vs. cloud edge)
+  track by the environment's center of gravity (branch WAN vs. cloud edge)
 
 ## Implementation and Automation
 
@@ -274,7 +274,7 @@ diagnose ip route list
 
 **Expected result:** an OSPF neighbor in `Full` state and OSPF-learned routes in the
 table — the NSE 7 Enterprise Firewall exam expects dynamic routing, ADVPN, and deep
-troubleshooting across a multi-FortiGate estate.
+troubleshooting across a multi-FortiGate environment.
 
 **Negative test:** mismatch the OSPF area or network statement between neighbors; the
 adjacency stalls in `ExStart/Exchange` — area and network agreement is required to peer.

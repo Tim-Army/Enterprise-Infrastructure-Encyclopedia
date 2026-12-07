@@ -20,9 +20,9 @@ Volume XCV is a **hands-on lab volume**. Where
 compares vendors and
 [its Chapter 04](../volume-087-microsegmentation-options/chapters/04-workload-agent-based-platforms.md)
 summarizes host-agent platforms including Akamai Guardicore, this volume is the **build**: 32
-walkthrough labs that construct the estate, break it, and segment it.
+walkthrough labs that construct the environment, break it, and segment it.
 
-The estate is deliberately heterogeneous — Linux servers, a Windows server, and an unpatchable PLC —
+The environment is deliberately heterogeneous — Linux servers, a Windows server, and an unpatchable PLC —
 because that mix is the reason a platform like Guardicore exists. Guardicore's distinguishing traits
 shape the product chapters: flow telemetry that carries **process and user context** (so a rule can
 name the software, not just the host), and an **alert-then-enforce** lifecycle that lets you validate
@@ -77,4 +77,4 @@ answer.
 ## See also
 
 - [Volume LXXXVII — Microsegmentation Options](../volume-087-microsegmentation-options/README.md) — the vendor-neutral decision guide this lab pairs with.
-- [Volume XCIII — ColorTokens Xshield](../volume-093-colortokens-xshield-lab/README.md) and [Volume XCIV — Illumio](../volume-094-illumio-lab/README.md) — the same estate contained with other host-agent platforms.
+- [Volume XCIII — ColorTokens Xshield](../volume-093-colortokens-xshield-lab/README.md) and [Volume XCIV — Illumio](../volume-094-illumio-lab/README.md) — the same environment contained with other host-agent platforms.

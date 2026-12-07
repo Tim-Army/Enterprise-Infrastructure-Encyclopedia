@@ -16,7 +16,7 @@ work. A core Consultant skill is **API Access Management** — Okta as an **OAut
 server** protecting APIs. Here Okta issues **access tokens** to clients (apps/services), scoped by
 **OAuth scopes** (fine-grained permissions like `read:orders`) and shaped by **claims** and
 **access policies** on a **custom authorization server**. APIs validate the token's **signature,
-issuer, audience, expiry, and scopes** before serving a request. Consultants also handle
+issuer, audience, expiration, and scopes** before serving a request. Consultants also handle
 **tenant-to-tenant migrations**, **coexistence** with legacy IdPs, and **automation** of
 configuration. The theme is **designing identity for scale and edge cases** while keeping tokens
 least-privilege and short-lived. This chapter teaches each with a hands-on defensive walkthrough

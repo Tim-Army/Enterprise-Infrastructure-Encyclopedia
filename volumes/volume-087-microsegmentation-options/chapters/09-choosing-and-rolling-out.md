@@ -12,7 +12,7 @@
 
 Choosing a microsegmentation approach is a **fit** decision, not a "best product" decision. Bring the
 options through the same **weighted rubric** from Chapter 02 (coverage, visibility, automation,
-granularity, scale, failure mode, compliance, TCO), scored for **your** estate, and let the numbers plus
+granularity, scale, failure mode, compliance, TCO), scored for **your** environment, and let the numbers plus
 judgment pick a shortlist — often a **primary** platform plus a **complement** for assets it does not
 cover (for example, an agent platform for servers plus an appliance for OT). Validate the shortlist with
 a **PoC** that has explicit exit criteria (coverage %, mapping accuracy, policy-automation quality,
@@ -38,14 +38,14 @@ the volume's comparison into an actionable plan.
 Confirm the decision-and-rollout process:
 
 ```text
-Decide: score every option on the SAME weighted rubric for YOUR estate -> primary + complement
+Decide: score every option on the SAME weighted rubric for YOUR environment -> primary + complement
 PoC: explicit exit criteria (coverage %, mapping accuracy, automation, performance, operability)
 Rollout: discover/map -> ring-fence flat zones -> MONITOR mode -> review -> ENFORCE default-deny (crown jewels first)
 Day-2: change control, drift detection, onboarding, break-glass; per-asset failure mode
 ```
 
 Common pitfalls: **enforcing before monitoring** (outages); picking one tool that **misses** an asset
-class; and no **day-2** process so policy rots as the estate changes.
+class; and no **day-2** process so policy rots as the environment changes.
 
 ## Security and Best Practices
 
@@ -65,7 +65,7 @@ Decision-and-rollout walkthroughs. **Shared prerequisites** — `python3`. **Cos
 python3 - <<'PY'
 weights = {"coverage":0.25,"visibility":0.15,"automation":0.15,"granularity":0.10,
            "scale":0.10,"failure_mode":0.05,"compliance":0.10,"tco":0.10}
-# illustrative scores for one hybrid IT/OT estate (score to YOUR environment)
+# illustrative scores for one hybrid IT/OT environment (score to YOUR own)
 options = {
   "NSX DFW":        {"coverage":3,"visibility":4,"automation":4,"granularity":4,"scale":4,"failure_mode":4,"compliance":3,"tco":3},
   "Illumio":        {"coverage":4,"visibility":5,"automation":4,"granularity":5,"scale":4,"failure_mode":3,"compliance":4,"tco":3},
@@ -76,15 +76,15 @@ options = {
 ranked = sorted(options.items(), key=lambda kv: -sum(weights[k]*kv[1][k] for k in weights))
 for name, s in ranked:
     print(f"{name:14}: {sum(weights[k]*s[k] for k in weights):.2f}")
-print("Read as fit-for-THIS-estate, not absolute; top 1-2 go to PoC (+ complement for gaps)")
+print("Read as fit-for-THIS-environment, not absolute; top 1-2 go to PoC (+ complement for gaps)")
 PY
 ```
 
-**Expected result:** a ranked shortlist for the modeled estate — evidence for the PoC choice (re-score
+**Expected result:** a ranked shortlist for the modeled environment — evidence for the PoC choice (re-score
 for your own environment).
 
 **Negative test:** pick the "market leader" without scoring your **own** coverage needs; score every
-option on the same rubric for your estate.
+option on the same rubric for your environment.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
@@ -135,7 +135,7 @@ PY
 **Expected result:** the discover→ring-fence→monitor→enforce→operate sequence — a safe path to
 default-deny.
 
-**Negative test:** jump straight to enforce on the whole estate; unmapped flows break — monitor first,
+**Negative test:** jump straight to enforce on the whole environment; unmapped flows break — monitor first,
 enforce by risk.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
@@ -147,12 +147,12 @@ enforce by risk.
 
 ## Summary and Completion Checklist
 
-Choosing microsegmentation is a fit decision: score every option on one weighted rubric for your estate
+Choosing microsegmentation is a fit decision: score every option on one weighted rubric for your environment
 (usually landing on a primary platform plus a complement for uncovered assets), validate with a PoC that
 has measurable exit criteria, and roll out in phases — discover and map, ring-fence, monitor, then enforce
 default-deny from the crown jewels outward — with a real day-2 operations process.
 
-- [ ] I can score the options into a decision for my estate.
+- [ ] I can score the options into a decision for my environment.
 - [ ] I can define measurable PoC exit criteria.
 - [ ] I can plan a phased, monitor-first rollout.
 - [ ] I can name the common failure modes and avoid them.

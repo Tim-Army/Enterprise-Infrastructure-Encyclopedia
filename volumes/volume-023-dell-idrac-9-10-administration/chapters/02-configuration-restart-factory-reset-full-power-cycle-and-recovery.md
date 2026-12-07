@@ -130,7 +130,7 @@ when badly misconfigured, with several fallback layers:
   testing PSU redundancy specifically, versus pulling both for a genuine
   full cycle) matches your actual intent.
 - **Decide your SCP storage strategy before you need it in an emergency.**
-  A local export saved to a technician's laptop is fine for a one-off
+  A local export saved to a technician's laptop is fine for a one-time
   change; a fleet of servers needs SCPs retained centrally (a Git
   repository, an artifact store, or OME's template library, [Volume XXII](../../volume-022-dell-openmanage-enterprise/README.md)
   [Chapter 8](08-firmware-idrac-bios-lifecycle-controller-and-platform-updates.md)) with a clear naming and retention convention, so recovery

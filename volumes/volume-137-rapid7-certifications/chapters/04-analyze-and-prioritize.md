@@ -9,7 +9,7 @@
 
 ## The problem: too many findings
 
-A mid-sized estate produces tens of thousands of findings. Nobody fixes tens of thousands of anything, so the entire value of the **Analyze** stage is turning a list into an **order** — and the order determines whether the program reduces risk or merely produces reports.
+A mid-sized environment produces tens of thousands of findings. Nobody fixes tens of thousands of anything, so the entire value of the **Analyze** stage is turning a list into an **order** — and the order determines whether the program reduces risk or merely produces reports.
 
 ## Why raw CVSS misleads
 

@@ -18,7 +18,7 @@ A **plan** (the modern Command Center construct; historically a **storage policy
 | **RPO / schedule** | How often do we protect it? |
 | **Options** | Deduplication, encryption, throttling |
 
-The design discipline is to build **a small number of plans that express real service levels** (gold/silver/bronze, or per-regulation), rather than a bespoke plan per application. Plan sprawl is the data-protection equivalent of the role explosion in identity: inconsistent, impossible to review, and impossible to audit.
+The design discipline is to build **a small number of plans that express real service levels** (gold/silver/bronze, or per-regulation), rather than a custom plan per application. Plan sprawl is the data-protection equivalent of the role explosion in identity: inconsistent, impossible to review, and impossible to audit.
 
 ## Retention
 
@@ -67,7 +67,7 @@ print("\nThree plans express three service levels; per-application plans would b
 EOF
 ```
 
-**Expected result:** Three plans, each with a copy chain from fast local disk through cool cloud to long-term archive, with retention lengthening as the storage gets cheaper and slower. Gold's 2,555-day archive copy is seven years — a common regulatory retention. Building service levels rather than per-app snowflakes is what keeps the estate auditable.
+**Expected result:** Three plans, each with a copy chain from fast local disk through cool cloud to long-term archive, with retention lengthening as the storage gets cheaper and slower. Gold's 2,555-day archive copy is seven years — a common regulatory retention. Building service levels rather than per-app snowflakes is what keeps the environment auditable.
 
 **Negative test:** Giving every application its own plan — hundreds of plans with slightly different retention, no two alike, and no way to answer "what is our retention policy?" in an audit.
 

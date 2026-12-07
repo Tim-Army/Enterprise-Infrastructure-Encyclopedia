@@ -19,9 +19,9 @@ Volume XCIII is a **hands-on lab volume**. Where
 compares vendors and
 [its Chapter 07](../volume-087-microsegmentation-options/chapters/07-colortokens-xshield.md)
 summarizes ColorTokens Xshield, this volume is the **build**: 30 walkthrough labs that construct the
-estate, break it, and segment it.
+environment, break it, and segment it.
 
-The estate is deliberately heterogeneous, because that heterogeneity is the reason a platform like
+The environment is deliberately heterogeneous, because that heterogeneity is the reason a platform like
 Xshield exists. You finish with modern Linux servers, a Windows server, and an unpatchable
 "programmable logic controller" that cannot accept a security agent — the exact mix that forces an
 architect to choose a **different enforcement mode per asset**.
@@ -92,7 +92,7 @@ rather than a suggestion.
 
 ## Scope and ethics
 
-The lateral-movement exercise in Chapter 05 exists to **measure blast radius on your own lab estate**
+The lateral-movement exercise in Chapter 05 exists to **measure blast radius on your own lab environment**
 so the remaining chapters can eliminate it. It uses ordinary reachability checks and the lab's own
 documented throwaway database credential — no exploit code and no attack tooling. Everything in this
 volume is authorized administration of infrastructure you built yourself, and the sole purpose is

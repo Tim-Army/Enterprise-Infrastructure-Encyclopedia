@@ -48,7 +48,7 @@ They compose: use per-server DPUs for tamper-resistant, host-adjacent enforcemen
 echo "BlueField enforces at DPU-equipped NICs; non-DPU servers and deep process identity need complementary controls."
 ```
 
-**Expected result.** A boundary note: deploy DPUs across the estate, secure the management plane, and pair with host context and fabric controls (Volumes XCIII–CXIX) where needed.
+**Expected result.** A boundary note: deploy DPUs across the environment, secure the management plane, and pair with host context and fabric controls (Volumes XCIII–CXIX) where needed.
 
 **Negative test.** Assume a BlueField secures a server with no DPU. It does not — enforcement is where the DPU is; a non-DPU host needs another control.
 

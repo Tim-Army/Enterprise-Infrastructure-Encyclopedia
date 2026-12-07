@@ -51,7 +51,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **MELT (metrics, events, logs, traces)** — Ch. 01, 02
 - **MTTR (network correlation)** — Ch. 06
-- **muting rules (expiry + reason)** — Ch. 07
+- **muting rules (expiration + reason)** — Ch. 07
 
 ## N
 

@@ -134,7 +134,7 @@ az account list-locations \
 - **Code check before purchase.** For AI fundamentals the only acceptable
   code is **AI-901**. Seeing AI-900 on a resource is disqualifying, not a
   minor version lag.
-- **Confirm the non-expiry claim for your specific certification.**
+- **Confirm the non-expiration claim for your specific certification.**
   Fundamentals do not expire; role-based certifications renew annually.
   Check your Microsoft Learn profile rather than assuming which category a
   credential falls into.

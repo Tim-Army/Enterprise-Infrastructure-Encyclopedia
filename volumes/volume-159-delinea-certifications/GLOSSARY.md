@@ -2,7 +2,7 @@
 
 | Term | Definition |
 |:---|:---|
-| **Account Lifecycle Manager (ALM)** | Delinea's service-account governance product — discovers service accounts across the estate, maps their dependencies, onboards them into the vault with owners and rotation, and manages them through decommissioning; closes the service-account-sprawl gap. |
+| **Account Lifecycle Manager (ALM)** | Delinea's service-account governance product — discovers service accounts across the environment, maps their dependencies, onboards them into the vault with owners and rotation, and manages them through decommissioning; closes the service-account-sprawl gap. |
 | **Active Directory bridging** | Extending Active Directory authentication and policy to Linux and Unix servers (via Kerberos), part of Server PAM, so servers authenticate against one governed AD identity per user instead of scattered local accounts. |
 | **Associate** | The entry Delinea Security Academy tier — self-paced, online-only, e-learning coursework plus an online certification exam, building technical understanding toward the Engineer tier. |
 | **Consultant** | The advanced Delinea tier (by invitation, for partners) — customizations, integrations, and extensibility, validated through coursework, an online exam, and hands-on technical labs. |

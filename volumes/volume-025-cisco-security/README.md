@@ -305,7 +305,7 @@ only by full-scale timed labs.
 **How to prepare.** Build a complete security topology in a lab
 (Secure Firewall/FMC, ISE, and the VPN and secure-access components of
 Chapters 02–08 together), and rehearse it against the clock: a full
-build end to end, then the same estate broken for you to fix. Pair each
+build end to end, then the same environment broken for you to fix. Pair each
 chapter's Hands-On Lab with a timed rebuild, drill the Design module
 using the method in [Volume XXX](../volume-030-cisco-ccde-network-design/README.md),
 and use Cisco's official CCIE Security practice labs and

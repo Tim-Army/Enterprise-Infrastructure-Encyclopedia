@@ -37,7 +37,7 @@ tenant.
 - **Retakes:** a **48-hour** wait after a failed attempt; passed exams cannot be
   retaken (except version changes).
 - **Validity and renewal:** all certifications are valid **three years** and renewed
-  by **passing the current version of the exam** on expiry — no continuing-education
+  by **passing the current version of the exam** on expiration — no continuing-education
   model.
 
 ## The certification map

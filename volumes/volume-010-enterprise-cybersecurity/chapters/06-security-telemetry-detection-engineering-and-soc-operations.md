@@ -445,7 +445,7 @@ minutes," and the shell applies that logic to flag offending IPs — detection e
 portable, reviewable detections (Sigma → any SIEM) as code, versioned and tested like software
 rather than clicked into a console.
 
-**Negative test:** hand-tune one-off searches in a SIEM UI with no saved, version-controlled
+**Negative test:** hand-tune one-time searches in a SIEM UI with no saved, version-controlled
 rule; the detection is not reviewable, portable, or testable — detection-as-code (Sigma) is what
 makes coverage durable and auditable.
 

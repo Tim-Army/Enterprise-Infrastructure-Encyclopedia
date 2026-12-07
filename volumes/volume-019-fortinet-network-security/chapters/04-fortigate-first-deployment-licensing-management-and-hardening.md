@@ -580,7 +580,7 @@ diagnose autoupdate versions
 
 **Expected result:** the license and serial confirmed. On a **contracted** unit,
 `execute update-now` pulls current signatures and `diagnose autoupdate versions` shows
-contracts with future expiry — FortiGuard licensing is what feeds antivirus, IPS,
+contracts with future expiration — FortiGuard licensing is what feeds antivirus, IPS,
 web-filter, and application-control signatures. On a **free evaluation** there is no
 FortiGuard subscription: every entry reads `Contract Expiry Date: n/a`, `execute
 update-now` returns `Result: Connectivity failure` even when the box has working
@@ -689,7 +689,7 @@ end
 ```
 
 **Expected result:** a password login (GUI, or SSH with a password) now prompts for an
-emailed six-digit code; entering it within the expiry window completes the login.
+emailed six-digit code; entering it within the expiration window completes the login.
 `execute log display` on the event log shows `Two-factor authentication code sent`
 followed by `Admin login successful`.
 
@@ -744,7 +744,7 @@ leave email OTP off (the teardown above) and rely on `trusthost` plus SSH keys u
 carries a full license.
 
 **Stronger second factors when you have the infrastructure (RSA SecurID, passkeys/FIDO2).**
-Email OTP is the lab-friendly native factor, but a production estate usually wants a
+Email OTP is the lab-friendly native factor, but a production environment usually wants a
 phishing-resistant token, or one it has already deployed. Two common requests — an **RSA
 SecurID** token generator, or Apple/platform **passkeys** — are both supported, but neither
 is a token type you configure *on* the FortiGate. Each is brokered by an external system

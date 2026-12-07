@@ -35,7 +35,7 @@ This matters because most OT is **brownfield**: devices that cannot be patched, 
 Two ideas carry the volume:
 
 - **Access is by identity, brokered per connection.** Nothing reaches the asset directly; every session is authenticated, authorized, and recorded — even to a device that has no security of its own.
-- **The fabric is decentralized.** Policy and identity are distributed and tamper-resistant, so there is no central controller whose compromise unlocks the estate.
+- **The fabric is decentralized.** Policy and identity are distributed and tamper-resistant, so there is no central controller whose compromise unlocks the environment.
 
 ### Topology
 

@@ -23,7 +23,7 @@ so confirm the current exams and recert terms on nokia.com. Plan a path by role 
 
 Prefer the **MD-CLI** and the **model** for new work so CLI and automation align. Drive config from
 **Git** via **pySROS/NETCONF**, and stream **telemetry** with gNMI instead of screen-scraping. Plan
-certification by role — **NRS I → NRS II → SRA** — and recertify before expiry.
+certification by role — **NRS I → NRS II → SRA** — and recertify before expiration.
 
 ## Implementation and Automation
 
@@ -36,7 +36,7 @@ Confirm the automation and currency facts:
 ```text
 Model-driven: MD-CLI + YANG model exposed via NETCONF + gRPC/gNMI; pySROS (Python) for scripting.
 Manage as code: declare intent -> push via pySROS/NETCONF from Git -> telemetry via gNMI.
-Program: SRC evolves (SR/SRv6/EVPN); renew before expiry. Path: NRS I -> NRS II -> SRA.
+Program: SRC evolves (SR/SRv6/EVPN); renew before expiration. Path: NRS I -> NRS II -> SRA.
 ```
 
 Common pitfalls: screen-scraping the CLI instead of using the **model/pySROS**; and studying a
@@ -126,7 +126,7 @@ nokia.com.
 ## Summary and Completion Checklist
 
 Modern SR OS is model-driven: the MD-CLI and YANG model are exposed via NETCONF, gRPC/gNMI, and
-pySROS, making networks manageable as code. Nokia SRC certifications renew before expiry and evolve
+pySROS, making networks manageable as code. Nokia SRC certifications renew before expiration and evolve
 with SR/SRv6/EVPN. Automate against the model, plan by role from NRS I upward, and verify the
 current program on nokia.com.
 

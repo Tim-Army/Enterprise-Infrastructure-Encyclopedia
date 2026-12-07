@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - Explain how an agentless platform enforces policy without installing anything on the protected host.
-- Bring the estate under management, or prepare the identical native firewalls.
+- Bring the environment under management, or prepare the identical native firewalls.
 - Run the monitoring/learning phase and derive least-privilege allow rules from observed traffic.
 - Review the learned rules before enforcing anything.
 
@@ -43,7 +43,7 @@ Zero Networks' method is **monitor, learn, least-privilege, then enforce** — a
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 
-### Lab 6.2 — Bring the estate under management (or prepare the native firewalls)
+### Lab 6.2 — Bring the environment under management (or prepare the native firewalls)
 
 **Objective.** Establish the management relationship — real, or by preparing the same native firewalls in a monitoring posture.
 
@@ -100,7 +100,7 @@ Set-NetFirewallProfile -Profile Domain,Private,Public `
 
 **Step 1.** Generate the legitimate traffic: run `~/checkdb.sh` a few times on `zn-app01`, poll the PLC from `zn-win01`. (Do **not** run the attack yet — you are learning the *legitimate* baseline.)
 
-**Step 2.** On `zn-gw`, harvest the flows that crossed the estate into a candidate allow-list:
+**Step 2.** On `zn-gw`, harvest the flows that crossed the environment into a candidate allow-list:
 
 ```bash
 sudo conntrack -L 2>/dev/null \
@@ -115,7 +115,7 @@ allow 10.10.20.11 -> 10.10.20.12 :5432    (app -> db)
 allow 10.10.20.21 -> 10.10.30.50 :502     (hmi -> plc)
 ```
 
-Note what is **absent**: no rule for HMI→db, and no standing rule for 22 or 3389. Least-privilege is defined by what the estate actually did, not by what someone guessed.
+Note what is **absent**: no rule for HMI→db, and no standing rule for 22 or 3389. Least-privilege is defined by what the environment actually did, not by what someone guessed.
 
 **Negative test.** Run the Lab 5.3 attack *during* the learning window and harvest again; the malicious HMI→db flow now appears in the candidate list. Learning faithfully records whatever happens — so the learning window must observe *clean* traffic, or you will bless an attack path. This is why review (Lab 6.4) is mandatory.
 

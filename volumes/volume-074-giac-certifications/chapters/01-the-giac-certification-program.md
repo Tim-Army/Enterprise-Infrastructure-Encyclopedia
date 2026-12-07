@@ -62,7 +62,7 @@ and thinking a SANS course is mandatory (the **exam** is the credential).
 
 Learn the **current** focus areas and codes on giac.org, prefer **CyberLive** certs for real skills,
 practice on authorized lab systems, and treat offensive material as **authorized methodology** only.
-Renew before the four-year expiry. Third-party dumps are neither authoritative nor permitted.
+Renew before the four-year expiration. Third-party dumps are neither authoritative nor permitted.
 
 ## References and Knowledge Checks
 

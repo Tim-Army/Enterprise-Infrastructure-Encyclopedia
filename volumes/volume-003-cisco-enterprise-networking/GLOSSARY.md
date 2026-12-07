@@ -41,7 +41,7 @@ lightweight access point and its wireless controller in Cisco's
 split-MAC architecture. Introduced in Chapter 05.
 
 **Catalyst Center** — Cisco's centralized management, automation, and
-Assurance controller for the Catalyst estate, providing device discovery
+Assurance controller for the Catalyst environment, providing device discovery
 and inventory, underlay/fabric automation, and continuous telemetry
 correlation. Introduced in Chapter 09.
 
@@ -170,7 +170,7 @@ mode. Introduced in Chapter 07.
 
 **OpenConfig** — A set of vendor-neutral YANG data models developed by a
 multi-vendor working group, trading some platform-specific depth for
-portability across a multi-vendor estate. Introduced in Chapter 08.
+portability across a multi-vendor environment. Introduced in Chapter 08.
 
 **OSPFv2** — A vendor-neutral, link-state interior gateway protocol (RFC
 2328) that floods link-state advertisements within an area and computes

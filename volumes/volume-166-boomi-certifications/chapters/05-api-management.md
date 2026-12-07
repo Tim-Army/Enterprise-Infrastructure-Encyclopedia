@@ -38,22 +38,22 @@ Policies are **configured, not coded**, and applied at the gateway so they prote
 
 ## The API Control Plane and certifications
 
-Boomi's **API Control Plane** addresses **API sprawl** — the problem of **too many APIs** across gateways and teams, including **"zombie APIs"** (undocumented, unmanaged, forgotten endpoints that are a security and maintenance risk). The Control Plane provides **federated** management and **governance** across all your APIs and gateways, so the whole estate is **discoverable, governed, and secure** — not a scattered mess.
+Boomi's **API Control Plane** addresses **API sprawl** — the problem of **too many APIs** across gateways and teams, including **"zombie APIs"** (undocumented, unmanaged, forgotten endpoints that are a security and maintenance risk). The Control Plane provides **federated** management and **governance** across all your APIs and gateways, so the whole environment is **discoverable, governed, and secure** — not a scattered mess.
 
 The certifications reflect the two sides:
 
 - **Professional API Design** — designing good APIs (endpoints, contracts, versioning, usability).
 - **Professional API Management** — securing, governing, and operating APIs at scale (policies, gateways, the Control Plane).
 
-Both are open-book/open-platform. The lab models the Control Plane governing an API estate. *(This is the same problem space as [MuleSoft's API-led approach and Anypoint (Vol CLX)](../../volume-160-mulesoft-certifications/README.md) — reusable, governed APIs as building blocks.)*
+Both are open-book/open-platform. The lab models the Control Plane governing an API environment. *(This is the same problem space as [MuleSoft's API-led approach and Anypoint (Vol CLX)](../../volume-160-mulesoft-certifications/README.md) — reusable, governed APIs as building blocks.)*
 
 ## Hands-On Lab
 
-Python publishes a process as an API, applies policies, and governs the estate. **Cost:** none.
+Python publishes a process as an API, applies policies, and governs the environment. **Cost:** none.
 
 ### Lab 5.1 — Publish and govern an API
 
-**Objective:** Route an endpoint to a process, enforce auth + rate limit, and inventory the estate.
+**Objective:** Route an endpoint to a process, enforce auth + rate limit, and inventory the environment.
 
 ```bash
 python3 - <<'EOF'
@@ -91,25 +91,25 @@ for i, (m, p, key) in enumerate([
     ("GET","/customers/{id}","key-bad")], 1):                              # bad key -> 401
     print(f"      call {i}: {m:4} {p:18} key={key:9} -> {gateway(m,p,key)}")
 
-# --- API CONTROL PLANE: govern the estate, find zombie APIs ---
-ESTATE = [
+# --- API CONTROL PLANE: govern the environment, find zombie APIs ---
+ENVIRONMENT = [
   {"api": "customers", "documented": True,  "last_call_days": 2},
   {"api": "orders",    "documented": True,  "last_call_days": 1},
   {"api": "legacy-v0", "documented": False, "last_call_days": 400},   # zombie
 ]
-print("\n   API CONTROL PLANE — govern the estate:")
-for a in ESTATE:
+print("\n   API CONTROL PLANE — govern the environment:")
+for a in ENVIRONMENT:
     zombie = (not a["documented"]) or a["last_call_days"] > 365
     print(f"      {a['api']:12} documented={a['documented']!s:5} -> {'ZOMBIE (retire/govern)' if zombie else 'healthy'}")
 print()
 print("APIM publishes a PROCESS as a managed API behind a GATEWAY that enforces POLICIES")
 print("(auth rejects the bad key -> 401; rate-limit caps calls -> 429) uniformly for every")
-print("consumer. The API CONTROL PLANE governs the whole estate and flags ZOMBIE APIs")
+print("consumer. The API CONTROL PLANE governs the whole environment and flags ZOMBIE APIs")
 print("(undocumented/unused) to fight API sprawl. Design + management = the two APIM certs.")
 EOF
 ```
 
-**Expected result:** An API that maps endpoints to backing processes, a gateway that rejects a bad key (401) and throttles a consumer over its limit (429) while routing valid calls, and an API Control Plane that flags an undocumented, long-unused API as a zombie. The lesson is what API Management adds over raw integration — publishing processes as governed APIs behind a policy-enforcing gateway, with the Control Plane governing the estate against sprawl — the substance of the Professional API Design and API Management certifications.
+**Expected result:** An API that maps endpoints to backing processes, a gateway that rejects a bad key (401) and throttles a consumer over its limit (429) while routing valid calls, and an API Control Plane that flags an undocumented, long-unused API as a zombie. The lesson is what API Management adds over raw integration — publishing processes as governed APIs behind a policy-enforcing gateway, with the Control Plane governing the environment against sprawl — the substance of the Professional API Design and API Management certifications.
 
 **Negative test:** Exposing back-end processes directly with no gateway. There is no authentication, no rate limiting, and no inventory, so any caller can hammer the back-end and undocumented endpoints accumulate as zombie APIs; the gateway and Control Plane are what make APIs safe and governed.
 

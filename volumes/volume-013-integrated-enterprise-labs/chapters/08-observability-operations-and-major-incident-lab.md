@@ -322,7 +322,7 @@ echo "postmortem -> action items -> implemented as code + detections -> environm
 
 **Expected result:** postmortem action items become code changes, new detections, and tuned alerts —
 continual improvement (Volume XI) closes the loop: each incident makes the integrated environment more
-reliable and observable, implemented through the IaC and detection pipelines rather than as one-off
+reliable and observable, implemented through the IaC and detection pipelines rather than as one-time
 fixes.
 
 **Negative test:** close incidents with no action items or with items that are never implemented; the

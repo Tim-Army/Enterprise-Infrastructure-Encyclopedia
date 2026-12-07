@@ -109,7 +109,7 @@ EOF
 
 **Expected result:** A mapping that extracts five orders, filters to paid orders, derives a taxed amount, aggregates spend per customer, and enriches the region name — landing three customer rows in the target — then wraps the mapping in a schedulable mapping task. The lesson is the CDI model: a mapping is a source→transformations→target data-flow built in the Cloud Mapping Designer, and a task makes it runnable and schedulable — the core skill of the Developer Professional exam.
 
-**Negative test:** Hand-coding each nightly load as a bespoke script. It works once but has no shared connections, no visual lineage, no reusable transformations, and no orchestration; CDI's mapping/task/taskflow model makes the flow declarative, parameterized, schedulable, and maintainable.
+**Negative test:** Hand-coding each nightly load as a custom script. It works once but has no shared connections, no visual lineage, no reusable transformations, and no orchestration; CDI's mapping/task/taskflow model makes the flow declarative, parameterized, schedulable, and maintainable.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

@@ -94,7 +94,7 @@ sudo /usr/local/bin/build-identitygraph.sh
 
 **Expected result.** A written justification for cloud-compiled, continuously-ingested identity policy.
 
-**Negative test.** Argue manual classification is "fine for a stable estate." Estates are not stable; the manual model fails exactly when it matters — during change, which is when attackers move.
+**Negative test.** Argue manual classification is "fine for a stable environment." Environments are not stable; the manual model fails exactly when it matters — during change, which is when attackers move.
 
 **Rollback.** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

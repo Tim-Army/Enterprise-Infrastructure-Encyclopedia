@@ -38,7 +38,7 @@ This makes Deep Security / Cloud Security a **CNAPP-adjacent** offering: workloa
 
 ## Protection across physical, virtual, and cloud
 
-The unifying strength is **consistent protection across every environment** — the same modules and policy protect a physical data-center server, a virtualized VM, a cloud instance, and a container. Organizations run **hybrid** estates (some on-prem, some cloud, some containerized), and Deep Security covers them **uniformly** from one platform, rather than needing different tools per environment. Consistent, comprehensive workload protection across the hybrid estate is what Deep Security delivers, and it is what the Certified Professional exam validates. The lab synthesizes.
+The unifying strength is **consistent protection across every environment** — the same modules and policy protect a physical data-center server, a virtualized VM, a cloud instance, and a container. Organizations run **hybrid** environments (some on-prem, some cloud, some containerized), and Deep Security covers them **uniformly** from one platform, rather than needing different tools per environment. Consistent, comprehensive workload protection across the hybrid environment is what Deep Security delivers, and it is what the Certified Professional exam validates. The lab synthesizes.
 
 ## Hands-On Lab
 
@@ -64,7 +64,7 @@ print("Deep Security — ONE agent, MANY modules, ANY environment:\n")
 print("   modules (all in one agent):")
 for m, w in MODULES.items():
     print(f"      {m:24} {w}")
-print(f"\n   protects UNIFORMLY across the hybrid estate: {WORKLOADS}\n")
+print(f"\n   protects UNIFORMLY across the hybrid environment: {WORKLOADS}\n")
 # integrity monitoring catches an unauthorized change
 print("Integrity monitoring in action:")
 change = {"path": "/etc/cron.d/backdoor", "change": "NEW file created (not in baseline)"}
@@ -83,7 +83,7 @@ print("Consistent hybrid workload protection = the Certified Professional for De
 EOF
 ```
 
-**Expected result:** One Deep Security agent providing multiple modules (IPS/virtual patching, anti-malware, integrity monitoring, log inspection, application control, host firewall) uniformly across physical, virtual, cloud, and container workloads; integrity monitoring flagging an unexpected new cron file; and Conformity CSPM finding public-bucket and open-SSH misconfigurations. The Deep Security lesson is that it consolidates multi-module workload protection in one agent across the hybrid estate and adds cloud posture management — CNAPP-adjacent server/workload security, the Certified Professional core.
+**Expected result:** One Deep Security agent providing multiple modules (IPS/virtual patching, anti-malware, integrity monitoring, log inspection, application control, host firewall) uniformly across physical, virtual, cloud, and container workloads; integrity monitoring flagging an unexpected new cron file; and Conformity CSPM finding public-bucket and open-SSH misconfigurations. The Deep Security lesson is that it consolidates multi-module workload protection in one agent across the hybrid environment and adds cloud posture management — CNAPP-adjacent server/workload security, the Certified Professional core.
 
 **Negative test:** Protecting servers with a single antivirus and ignoring configuration posture. You miss integrity changes, exploit attempts before patching, and cloud misconfigurations; Deep Security's multiple modules plus CSPM protect the workload comprehensively and reduce attack surface across every environment.
 
@@ -94,4 +94,4 @@ EOF
 - [ ] Deep Security understood as server and workload protection (physical, virtual, cloud, container).
 - [ ] The protection modules understood — IPS/virtual patching, anti-malware, integrity monitoring, and more in one agent.
 - [ ] Cloud, container, and posture (Conformity CSPM) security understood — CNAPP-adjacent protection.
-- [ ] Consistent protection across the hybrid estate recognized as Deep Security's strength.
+- [ ] Consistent protection across the hybrid environment recognized as Deep Security's strength.

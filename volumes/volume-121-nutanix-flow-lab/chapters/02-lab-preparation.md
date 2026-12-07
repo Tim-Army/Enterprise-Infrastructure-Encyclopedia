@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: an AHV cluster with Prism Central and Flow Network Security enabled.
-- Stand up the Track 2 estate: four namespaces on one bridge, with the host ready to enforce at the "virtual switch".
+- Understand the Track 1 environment: an AHV cluster with Prism Central and Flow Network Security enabled.
+- Stand up the Track 2 environment: four namespaces on one bridge, with the host ready to enforce at the "virtual switch".
 - Confirm baseline reachability before any policy exists.
 
 ## What you need

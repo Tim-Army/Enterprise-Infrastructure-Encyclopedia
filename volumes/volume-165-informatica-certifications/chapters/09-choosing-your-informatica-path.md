@@ -51,7 +51,7 @@ Informatica is the **data-management layer** that makes other platforms trustwor
 - **Analytics and BI** — [Qlik (CLXI)](../../volume-161-qlik-certifications/README.md) and [Tableau (CLIV)](../../volume-154-tableau-certifications/README.md): dashboards are only as trustworthy as the integrated, quality-checked, mastered data beneath them.
 - **Integration peers** — [MuleSoft (CLX)](../../volume-160-mulesoft-certifications/README.md) and Boomi (CLXVI): overlapping application/API integration, where Informatica's edge is doing it **inside** a full data-management platform.
 
-Learning Informatica is learning the **plumbing and governance** of the enterprise data estate — the layer that turns scattered source data into integrated, trustworthy, governed, discoverable data for everything downstream. The capstone builds that end-to-end flow.
+Learning Informatica is learning the **plumbing and governance** of the enterprise data environment — the layer that turns scattered source data into integrated, trustworthy, governed, discoverable data for everything downstream. The capstone builds that end-to-end flow.
 
 ## Hands-On Lab
 

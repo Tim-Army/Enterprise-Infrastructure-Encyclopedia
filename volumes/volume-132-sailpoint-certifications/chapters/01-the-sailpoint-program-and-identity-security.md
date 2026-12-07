@@ -41,7 +41,7 @@ The organizing insight of SailPoint's program is that it offers **two genuinely 
 | Delivery | Online, immediate, no scheduling | Proctored, scheduled |
 | Cost | **Free** for your first attempts | **$300–$400** |
 | Attempts | 2–3 free | **2 included** with enrollment |
-| Expiry | Badge **never expires** | **Recertify every 2 years** |
+| Expiration | Badge **never expires** | **Recertify every 2 years** |
 
 Knowledge Credentials serve as the "final exam" for a training path; Professional Certifications are the rigorous, proctored credential for seasoned practitioners. Badges issue through Identity University and **Credly**.
 

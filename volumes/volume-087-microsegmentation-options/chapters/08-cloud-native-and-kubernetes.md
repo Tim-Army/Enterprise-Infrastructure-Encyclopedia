@@ -38,7 +38,7 @@ commands.
   **eBPF** performance and **L3–L7** policy + Hubble visibility; Calico adds cluster-wide policy and
   encryption.
 - **Cons:** **CNI-dependent** (NetworkPolicy is inert without a policy-capable CNI); cluster-scoped (not
-  a whole-estate control); a learning curve for L7/eBPF.
+  a whole-environment control); a learning curve for L7/eBPF.
 - **Compatibility:** any conformant Kubernetes with a policy-capable **CNI** (Calico, Cilium, and
   others); not for non-container assets.
 - **Requirements:** a Kubernetes cluster with a **NetworkPolicy-enforcing CNI**; `kubectl`; for Calico/
@@ -69,7 +69,7 @@ Requirement: cloud IAM (cloud) / a policy-capable CNI (K8s)
 ```
 
 Common pitfalls: writing a Kubernetes NetworkPolicy on a CNI that does **not enforce** it (no effect);
-and treating cloud security groups as a **whole-estate** control (they are per-cloud only).
+and treating cloud security groups as a **whole-environment** control (they are per-cloud only).
 
 ## Security and Best Practices
 

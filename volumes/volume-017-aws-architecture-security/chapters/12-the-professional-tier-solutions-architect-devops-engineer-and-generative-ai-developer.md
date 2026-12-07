@@ -635,7 +635,7 @@ aws rds describe-db-instances \
   --query 'DBInstances[].{Id:DBInstanceIdentifier,Engine:Engine,MultiAZ:MultiAZ}' --output table 2>&1 | head
 ```
 
-**Expected result:** the RDS estate and its Multi-AZ status. **Decision to
+**Expected result:** the RDS environment and its Multi-AZ status. **Decision to
 record:** modernize a single-AZ, self-tuned database to Aurora (managed
 failover, autoscaling storage); record the operational burden removed.
 
@@ -1188,7 +1188,7 @@ aws bedrock-runtime converse --region us-east-1 \
 **Expected result:** `ready` — a normalized request/response that works
 across providers, simplifying integration. **Cost:** a few tokens.
 
-**Negative test:** a per-provider bespoke payload breaks when the model is
+**Negative test:** a per-provider custom payload breaks when the model is
 swapped; Converse abstracts that difference.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.

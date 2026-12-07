@@ -20,9 +20,9 @@ Volume XCIV is a **hands-on lab volume**. Where
 compares vendors and
 [its Chapter 04](../volume-087-microsegmentation-options/chapters/04-workload-agent-based-platforms.md)
 summarizes host-agent platforms including Illumio, this volume is the **build**: 31 walkthrough labs
-that construct the estate, break it, and segment it with Illumio.
+that construct the environment, break it, and segment it with Illumio.
 
-The estate is deliberately heterogeneous, because that heterogeneity is the reason a platform like
+The environment is deliberately heterogeneous, because that heterogeneity is the reason a platform like
 Illumio exists. You finish with modern Linux servers, a Windows server, and an unpatchable
 "programmable logic controller" that cannot accept a security agent — the exact mix that forces an
 architect to enforce policy in more than one place: with an agent on the hosts that can take one, and
@@ -80,5 +80,5 @@ written analysis with a model answer, not pretend clicking.
 ## See also
 
 - [Volume LXXXVII — Microsegmentation Options](../volume-087-microsegmentation-options/README.md) — the vendor-neutral decision guide this lab pairs with.
-- [Volume XCIII — ColorTokens Xshield Build-It-Yourself Lab](../volume-093-colortokens-xshield-lab/README.md) — the same estate, contained with a multi-mode platform and an inline agentless Gatekeeper.
+- [Volume XCIII — ColorTokens Xshield Build-It-Yourself Lab](../volume-093-colortokens-xshield-lab/README.md) — the same environment, contained with a multi-mode platform and an inline agentless Gatekeeper.
 - [Volume X — Enterprise Cybersecurity](../volume-010-enterprise-cybersecurity/README.md) and [Volume XXXV — Zscaler Zero Trust Exchange](../volume-035-zscaler-zero-trust-exchange/README.md) for the zero-trust context.

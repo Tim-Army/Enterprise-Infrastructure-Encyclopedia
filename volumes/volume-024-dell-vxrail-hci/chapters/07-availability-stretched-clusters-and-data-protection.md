@@ -226,7 +226,7 @@ Get-VM | ForEach-Object {
 ```
 
 The last block answers the question that matters: not which policies
-exist, but how much of the estate is protected to what level.
+exist, but how much of the environment is protected to what level.
 
 ### 2. Verifying inter-site characteristics
 

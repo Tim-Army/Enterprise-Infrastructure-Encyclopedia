@@ -107,7 +107,7 @@ ip saddr @apptier_hmi ip daddr @apptier_plc tcp dport 502 counter packets 2 byte
 ip protocol tcp counter packets 2 bytes 120
 ```
 
-**Negative test.** Reset and confirm a quiet estate counts nothing: `sudo nft reset counters table bridge flow >/dev/null` then re-list — counters return to zero until traffic flows again.
+**Negative test.** Reset and confirm a quiet environment counts nothing: `sudo nft reset counters table bridge flow >/dev/null` then re-list — counters return to zero until traffic flows again.
 
 **Rollback.** None — the monitor chain stays until Chapter 05 applies the policy.
 

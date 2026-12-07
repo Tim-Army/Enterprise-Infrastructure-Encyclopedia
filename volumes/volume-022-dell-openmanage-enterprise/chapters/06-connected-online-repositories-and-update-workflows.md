@@ -105,7 +105,7 @@ specific baseline or update job.
   utilization where the appliance shares egress capacity with other
   production traffic, particularly for sites with constrained internet
   circuits.
-- **Multi-appliance consistency.** In a multi-appliance estate ([Chapter 1](01-architecture-requirements-deployment-and-first-configuration.md)'s
+- **Multi-appliance consistency.** In a multi-appliance environment ([Chapter 1](01-architecture-requirements-deployment-and-first-configuration.md)'s
   single-vs-multiple-appliance design point), decide whether each
   appliance refreshes independently against Dell's hosted source
   (simpler, no cross-appliance dependency) or whether one appliance's
@@ -326,7 +326,7 @@ def reevaluate_dependent_baselines(session, host, catalog_id):
    version?
 3. Why might a catalog metadata refresh succeed while a subsequent update
    job still fails to retrieve a specific package?
-4. In a multi-appliance estate, what tradeoff exists between each
+4. In a multi-appliance environment, what tradeoff exists between each
    appliance refreshing independently versus distributing one appliance's
    catalog to the others?
 5. Why should a scheduled catalog refresh's job history be monitored

@@ -44,7 +44,7 @@ must not).
 
 - VLT pairs are one failure domain with two boxes: draw them as one;
   EVPN multihoming supersedes VLT where fabric scale justifies it
-- SmartFabric for appliance estates (VxRail/MX rows), full CLI/EVPN
+- SmartFabric for appliance environments (VxRail/MX rows), full CLI/EVPN
   for general fabrics — mixing management models in one fabric is
   the classic operational trap
 - SONiC where fleet automation maturity exists (Volume IX gate);
@@ -106,7 +106,7 @@ Knowledge checks:
    what supersedes it at fabric scale?
 2. Why is config_db-as-JSON an automation advantage over CLI-derived
    config, per Volume IX doctrine?
-3. Name two estates where SmartFabric mode is correct and one where
+3. Name two environments where SmartFabric mode is correct and one where
    it is a mistake.
 
 ## Hands-On Lab

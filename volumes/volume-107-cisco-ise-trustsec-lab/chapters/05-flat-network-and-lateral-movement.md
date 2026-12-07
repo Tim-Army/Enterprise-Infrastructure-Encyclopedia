@@ -52,7 +52,7 @@ sudo ip netns exec hmi bash -c 'nc -z -w2 10.10.1.40 502  && echo "hmi->plc REAC
 
 **Objective.** Write down the flows the matrix must keep open, so tightening does not cause an outage.
 
-**Track 1 & 2 — Walkthrough.** The permit list for this estate:
+**Track 1 & 2 — Walkthrough.** The permit list for this environment:
 
 ```text
 WEB (10) -> DB  (20) : tcp 5432     application to database

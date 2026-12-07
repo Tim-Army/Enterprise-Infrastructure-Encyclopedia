@@ -67,12 +67,12 @@ print("  1. IMMUTABILITY — a clean copy EXISTS (attacker can't delete/alter it
 print("     ransomware, stolen admin creds (DataLock/WORM), or network compromise (air-gap)).")
 print("  2. ANOMALY DETECTION — Cohesity sees every backup, spots the mass-change/high-entropy")
 print("     signature, and identifies WHICH snapshot is clean (day 3, before day-4 encryption).")
-print("  3. RAPID MASS RESTORE — bring the whole estate back fast from that clean point.")
+print("  3. RAPID MASS RESTORE — bring the whole environment back fast from that clean point.")
 print("Result: ransomware becomes a RECOVERABLE event, not 'pay or lose everything.'")
 EOF
 ```
 
-**Expected result:** Daily immutable snapshots where days 4–5 trip the anomaly detector (mass change rate and high entropy), the attacker's delete attempt is blocked by immutability, and day 3 is identified as the last clean recovery point. The resilience lesson is that immutability guarantees a clean copy exists, anomaly detection identifies which copy is clean (and catches the attack early), and rapid mass restore brings the estate back — turning ransomware into a recoverable event.
+**Expected result:** Daily immutable snapshots where days 4–5 trip the anomaly detector (mass change rate and high entropy), the attacker's delete attempt is blocked by immutability, and day 3 is identified as the last clean recovery point. The resilience lesson is that immutability guarantees a clean copy exists, anomaly detection identifies which copy is clean (and catches the attack early), and rapid mass restore brings the environment back — turning ransomware into a recoverable event.
 
 **Negative test:** Keeping backups that an admin (or a stolen admin credential) can delete, with no anomaly detection. Attackers delete such backups first, and without detection you cannot tell which copy predates the encryption; immutability plus anomaly detection is what makes recovery reliable.
 

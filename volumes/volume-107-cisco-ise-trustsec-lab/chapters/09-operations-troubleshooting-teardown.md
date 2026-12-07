@@ -94,7 +94,7 @@ sudo nft list ruleset | grep -c cts
 - **Classify everywhere, enforce at the edge.** A binding without an enforcing access-layer device is a label with no teeth.
 - **Default-deny the matrix, permit by exception.** The default cell is the whole posture.
 - **Monitor mode first, always.** Preview drops before enforcing them.
-- **SXP for reach, inline CMD for fidelity.** Real estates are hybrid; both feed one matrix.
+- **SXP for reach, inline CMD for fidelity.** Real environments are hybrid; both feed one matrix.
 - **Log denies during rollout.** Silent drops are indistinguishable from bugs.
 - **Native + fabric.** Pair TrustSec with host controls (Volumes XCIII–CVI) for endpoints and segments the fabric cannot tag.
 

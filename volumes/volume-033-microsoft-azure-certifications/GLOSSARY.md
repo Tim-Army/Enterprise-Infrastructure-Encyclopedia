@@ -69,7 +69,7 @@ security principal permission to perform operations at a scope. It governs
 
 **Renewal assessment** — The free, online, unproctored assessment on
 Microsoft Learn that renews a role-based Azure certification for another
-year, available in the six months before expiry. Fundamentals
+year, available in the six months before expiration. Fundamentals
 certifications do not expire and need none. Introduced in Chapter 01.
 
 **Resource group** — A lifecycle container for Azure resources that are

@@ -75,7 +75,7 @@ operational pattern:
 
 | Method | Best fit | Key characteristic |
 | --- | --- | --- |
-| New VM wizard | One-off VMs, lab builds, troubleshooting | Full manual control over every hardware parameter |
+| New VM wizard | One-time VMs, lab builds, troubleshooting | Full manual control over every hardware parameter |
 | VM template | Standardized golden images within one vCenter | Template is a non-power-able master copy; deploy creates independent clones |
 | Content Library | Multi-site or multi-vCenter template distribution | Subscribed libraries sync templates, ISOs, and OVF items across sites |
 | Cloning (VM or template) | Rapid duplication of a known-good running VM | Can clone a live VM or convert a VM directly to a template |

@@ -242,7 +242,7 @@ environments (short-lived feature branches, per-developer sandboxes) but is
 a poor fit for environments that differ structurally (different instance
 sizes, different provider accounts, different approval requirements)
 because differences must be encoded as conditionals inside a single
-configuration. Most enterprise estates prefer separate directories
+configuration. Most enterprise environments prefer separate directories
 (`environments/dev`, `environments/prod`) with their own backend
 configuration and variables, reserving workspaces for genuinely disposable,
 structurally-identical instances of a configuration.
@@ -271,7 +271,7 @@ moved {
 
 Terraform 1.5+ supports declarative `import` blocks, planned and applied
 like any other configuration change instead of run as an imperative,
-one-off CLI command:
+one-time CLI command:
 
 ```hcl
 import {
@@ -293,7 +293,7 @@ before running `terraform apply`.
 
 `check` blocks assert conditions about infrastructure without failing the
 overall plan/apply, surfacing warnings for conditions worth watching (for
-example, a certificate approaching expiry):
+example, a certificate approaching expiration):
 
 ```hcl
 check "certificate_validity" {
@@ -575,7 +575,7 @@ remotely-stored state; providers translate declarative HCL into real API
 calls; and modules are the unit of reuse that make infrastructure code
 maintainable at scale. Terraform 1.9.x's `moved`, `import`, and `check`
 blocks, together with the native `terraform test` framework, move
-refactoring, adoption, and testing out of imperative one-off commands and
+refactoring, adoption, and testing out of imperative one-time commands and
 into reviewable, version-controlled configuration.
 
 - [ ] Can explain why state is required and what breaks when it is lost or

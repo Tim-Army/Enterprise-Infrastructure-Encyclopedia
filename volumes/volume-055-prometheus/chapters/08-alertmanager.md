@@ -46,7 +46,7 @@ never expire.
 ## Security and Best Practices
 
 **Group** related alerts, route by **labels**, use **inhibition** to suppress cascades,
-**silence** only with an expiry during maintenance, secure receiver credentials, and run
+**silence** only with an expiration during maintenance, secure receiver credentials, and run
 **HA**. Validate config with amtool before reload.
 
 ## Hands-On Lab
@@ -130,7 +130,7 @@ docker run --rm --network host prom/alertmanager:latest \
 **Expected result:** a **2-hour silence** matching the alert — suppression during planned
 work.
 
-**Negative test:** create a silence with no expiry; it mutes alerts **indefinitely** —
+**Negative test:** create a silence with no expiration; it mutes alerts **indefinitely** —
 always set a duration.
 
 **Rollback:** expire/remove the silence with `amtool silence expire`.

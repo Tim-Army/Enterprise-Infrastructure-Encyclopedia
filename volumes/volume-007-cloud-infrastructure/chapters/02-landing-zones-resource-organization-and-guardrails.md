@@ -163,7 +163,7 @@ not by walking the hierarchy by hand.
 
 A preventive control deployed at the wrong scope (for example, at the
 organization root instead of a specific environment grouping) can halt
-legitimate work across the entire estate simultaneously. Roll out new
+legitimate work across the entire environment simultaneously. Roll out new
 preventive controls in detective (report-only) mode first, review the
 findings against real traffic for a defined burn-in period, and only then
 flip to enforcing mode — the same progressive-rollout discipline applied to

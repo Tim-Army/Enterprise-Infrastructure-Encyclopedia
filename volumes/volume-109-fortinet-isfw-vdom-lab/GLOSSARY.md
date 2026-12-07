@@ -10,7 +10,7 @@ See the [master glossary](../../GLOSSARY.md) for cross-volume terms.
 - **Implicit deny** — the built-in final drop after the last policy; anything not explicitly permitted is denied, giving default-deny east-west once an ISFW is in the path.
 - **Inter-VDOM link** — an internal link pair connecting two VDOMs so that specifically permitted traffic can cross between otherwise-isolated virtual firewalls.
 - **ISFW (Internal Segmentation Firewall)** — the pattern of deploying a FortiGate inside the network to enforce east-west policy, not just at the perimeter.
-- **Security Fabric** — Fortinet's architecture linking FortiGates and other Fortinet devices for shared objects, topology, telemetry, and coordinated enforcement across an estate.
+- **Security Fabric** — Fortinet's architecture linking FortiGates and other Fortinet devices for shared objects, topology, telemetry, and coordinated enforcement across an environment.
 - **VDOM (Virtual Domain)** — an independent virtual firewall within one FortiGate, with its own interfaces, routing, and policies; VDOMs have no path between them except an explicit inter-VDOM link.
 - **Zone (system zone)** — a named group of interfaces (`config system zone`) so policies reference a role; an interface belongs to exactly one zone.
 - **Track 1 / Track 2** — the two lab paths: real FortiGate-VM/FortiOS (Track 1) and a native Linux/nftables zone-and-table model (Track 2).

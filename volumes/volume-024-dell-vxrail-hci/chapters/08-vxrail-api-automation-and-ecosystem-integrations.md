@@ -10,7 +10,7 @@
   repeatedly.
 - Evaluate the available automation surfaces — REST, Ansible, PowerCLI —
   and choose appropriately.
-- Identify the ecosystem integrations that apply to a VxRail estate and
+- Identify the ecosystem integrations that apply to a VxRail environment and
   what each is actually for.
 
 ## Theory and Architecture
@@ -30,7 +30,7 @@ ownership table exactly, which is not a coincidence: the APIs are drawn
 along the same line as the management responsibilities.
 
 The practical consequence is that most day-to-day automation on a VxRail
-estate is ordinary vSphere automation, and the VxRail API is reached for
+environment is ordinary vSphere automation, and the VxRail API is reached for
 less often but for higher-stakes operations. That ratio is worth
 internalizing before building tooling — a team that reaches for the
 VxRail API to do vSphere work will find it inconvenient, because it is
@@ -92,19 +92,19 @@ Three surfaces, with different strengths:
 | Surface | Strengths | Use for |
 | --- | --- | --- |
 | **REST directly** (curl, Python `requests`) | Complete access; nothing hidden | Anything the higher-level tools do not cover; exploration |
-| **Ansible** — Dell publishes a VxRail collection | Declarative, idempotent by construction, fits existing playbook estates | Repeatable operational tasks in an Ansible-based estate |
+| **Ansible** — Dell publishes a VxRail collection | Declarative, idempotent by construction, fits existing playbook environments | Repeatable operational tasks in an Ansible-based environment |
 | **PowerCLI** | Excellent for the vSphere side; familiar to VMware administrators | The majority of day-to-day work, which is vSphere work |
 
 Dell maintains an Ansible collection for VxRail alongside its
 `dellemc.openmanage` collection covered in
 [Volume XXIII, Chapter 09](../../volume-023-dell-idrac-9-10-administration/chapters/09-racadm-redfish-openmanage-automation-and-capstone-operations.md).
-Where an estate already runs Ansible, it is the natural surface. Where it
+Where an environment already runs Ansible, it is the natural surface. Where it
 does not, adopting Ansible solely for VxRail is rarely worth it — direct
 REST plus PowerCLI covers the ground.
 
 ### Ecosystem integrations
 
-Several integrations surround a VxRail estate. What each is actually for:
+Several integrations surround a VxRail environment. What each is actually for:
 
 - **Secure Connect Gateway / SupportAssist** — call-home telemetry and
   automated case creation for hardware faults. This is the same mechanism
@@ -538,7 +538,7 @@ negative test. Until then, the lab is unverified.
 
 VxRail exposes two APIs along the same line that divides management
 responsibility: vSphere for what runs on the platform, VxRail for the
-platform itself — and most automation on a VxRail estate is ordinary
+platform itself — and most automation on a VxRail environment is ordinary
 vSphere automation. VxRail's write operations are long-running and
 asynchronous, returning request identifiers rather than results, which
 makes polling, bounded timeouts, and idempotence structural requirements

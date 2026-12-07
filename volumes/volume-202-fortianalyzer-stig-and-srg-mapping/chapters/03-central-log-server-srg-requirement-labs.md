@@ -12,7 +12,7 @@
 
 ## Theory and Architecture
 
-The Central Log Server SRG covers a system that receives, stores, analyzes, and reports on the log records of other devices. FortiAnalyzer is that system for a Fortinet estate, and it has no STIG, so it is assessed against this SRG. The SRG has two kinds of requirement. About half are about the log server's own management plane: who may log on, how, and what the server records about itself. The rest are about its job: receiving records without loss or change, keeping them for the right time, sending them on, alerting when something stops, and letting authorized people search and report.
+The Central Log Server SRG covers a system that receives, stores, analyzes, and reports on the log records of other devices. FortiAnalyzer is that system for a Fortinet environment, and it has no STIG, so it is assessed against this SRG. The SRG has two kinds of requirement. About half are about the log server's own management plane: who may log on, how, and what the server records about itself. The rest are about its job: receiving records without loss or change, keeping them for the right time, sending them on, alerting when something stops, and letting authorized people search and report.
 
 The labs follow that order. Labs 3.1 to 3.7 secure the unit itself: access, logon behavior, passwords, certificates, its own audit records, cryptography, and time. Labs 3.8 to 3.11 follow a log record through the server: it arrives, it is stored and protected, it is kept for the retention period, and it is forwarded and backed up. Labs 3.12 and 3.13 use the records: alerts, correlation, search, and reports. Lab 3.14 covers the software release. Lab 3.15 documents the two requirements that the lab unit cannot meet.
 

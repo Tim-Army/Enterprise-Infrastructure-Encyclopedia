@@ -3,7 +3,7 @@
 ## Learning Objectives
 
 - State what this lab builds and the two tracks it is written on (a real Zero Networks Segment deployment, or the native enforcement equivalent).
-- Read the topology, address plan, and resource budget for the five-VM estate.
+- Read the topology, address plan, and resource budget for the five-VM environment.
 - Explain why Zero Networks is **agentless** and what that means for how policy actually lands on a host.
 - Explain why the OT segment deliberately has no host adapter.
 
@@ -19,7 +19,7 @@ Zero Networks is a segmentation platform with three traits that shape this lab, 
 - It **learns, then least-privileges**. For roughly **30 days** it watches traffic in a monitoring state, automatically proposes least-privilege allow rules from what it observed, and only then flips hosts to a default-deny posture.
 - It applies **just-in-time MFA to privileged ports**. Administrative protocols — RDP, SSH, WinRM, SMB — are closed by default and opened, per host and per session, only after the requester passes **multi-factor authentication**. This is the platform's signature: segmentation of privileged access, not just of application traffic.
 
-The estate you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
+The environment you build is intentionally heterogeneous — Linux servers, a Windows server, and an unpatchable "programmable logic controller" — because that mix is the reason segmentation platforms exist.
 
 ### An honest scope note — please read this before you start
 
@@ -84,7 +84,7 @@ Three isolated Layer 2 segments, joined by a single multi-homed Linux router tha
 
 ![Lab topology: the Windows 11 host, three VMware virtual networks (VMnet8 NAT "IT/Corporate", VMnet2 host-only "Data Center", VMnet3 host-only "OT Cell"), the five virtual machines, and the legitimate versus lateral-movement flows. zn-gw is the sole path between segments and the enforcement point protecting the agentless PLC.](../../../diagrams/volume-096-zero-networks-lab/chapter-01-lab-topology.svg)
 
-*Figure 1-1. The five-VM IT/OT estate this lab builds: Zero Networks remotely programs the native firewall on the router and the Data Center servers, the agentless PLC is protected by policy on its managed neighbor (zn-gw), the two legitimate east-west flows are allowed, and the compromised-HMI-to-database lateral movement is denied. Privileged ports (RDP/SSH) are closed until a just-in-time MFA grant opens them.*
+*Figure 1-1. The five-VM IT/OT environment this lab builds: Zero Networks remotely programs the native firewall on the router and the Data Center servers, the agentless PLC is protected by policy on its managed neighbor (zn-gw), the two legitimate east-west flows are allowed, and the compromised-HMI-to-database lateral movement is denied. Privileged ports (RDP/SSH) are closed until a just-in-time MFA grant opens them.*
 
 A text-only rendering of the same topology follows for reference:
 

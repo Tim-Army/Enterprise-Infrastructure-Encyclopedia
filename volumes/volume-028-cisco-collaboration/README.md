@@ -11,11 +11,11 @@ engineers learned decades ago and cloud services still require.
 
 ## Overview
 
-The volume follows a call's life and an estate's evolution. It opens
+The volume follows a call's life and an environment's evolution. It opens
 with architecture and deployment models, grounds SIP signaling and
 media negotiation, then builds on-premises call control: Unified CM
 foundations, then dial plans, features, and mobility. Gateways and the
-Cisco Unified Border Element connect the estate to the PSTN and ITSPs;
+Cisco Unified Border Element connect the environment to the PSTN and ITSPs;
 the applications chapter adds SSO, messaging and presence, and
 voicemail; cloud and edge brings Webex, Expressway, and Mobile and
 Remote Access; media resources and QoS keep quality measurable; and
@@ -313,8 +313,8 @@ Volume II networking foundation:
 | 10 | Full-blueprint review weighted to call control and cloud, timed practice | 09 |
 
 Then one concentration within a few months, three to five weeks each,
-by role: **CLACC** for dial-plan-heavy estates (Chapter 04 plus 02
-and 05 in depth), **CLHCT** for Webex and hybrid estates (Chapter 07),
+by role: **CLACC** for dial-plan-heavy environments (Chapter 04 plus 02
+and 05 in depth), **CLHCT** for Webex and hybrid environments (Chapter 07),
 **CLCCE** where Webex Contact Center is landing (Chapter 09). **CLICA**
 and **CLAUTO** were retired by Cisco in February 2026; their material
 (Chapters 06 and 09) still serves CLCOR's applications domain and
@@ -353,13 +353,13 @@ the lab tests **speed, integration, and troubleshooting under time** —
 standing up CUCM, IM&P, Unity Connection, CUBE, and Expressway so they
 interoperate (registration, dial plan, MRA, voicemail all working end to
 end), quickly, then diagnosing deliberately broken call flows across the
-whole estate.
+whole environment.
 
-**How to prepare.** Build the complete collaboration estate as virtual
+**How to prepare.** Build the complete collaboration environment as virtual
 appliances (the Practicing section's CUCM/IM&P/Unity/Expressway VMs, or
 DevNet's collaboration sandboxes) and rehearse it against the clock: a
 full build with a working call, MRA sign-in, and voicemail end to end,
-then the same estate broken for you to fix — reading SIP and diagnosing
+then the same environment broken for you to fix — reading SIP and diagnosing
 by Call-ID as Chapter 02 teaches, at pace. Pair each chapter's Hands-On
 Lab with a timed rebuild, drill the Design module using the method in
 [Volume XXX](../volume-030-cisco-ccde-network-design/README.md), and use
@@ -373,7 +373,7 @@ written exam topics and change independently.
 Cisco distributes Unified CM, IM and Presence, Unity Connection, and
 Expressway as virtual appliances; a lab host with 32–64 GB of RAM
 (the [Volume XXVI](../volume-026-proxmox-lab-poweredge-r640/README.md)
-Proxmox build is ample) runs a complete on-premises estate. Webex and
+Proxmox build is ample) runs a complete on-premises environment. Webex and
 Webex Contact Center practice uses free-tier and sandbox tenants —
 Cisco DevNet's collaboration sandboxes reserve full environments,
 including CUCM instances, without local hardware. Softphone endpoints

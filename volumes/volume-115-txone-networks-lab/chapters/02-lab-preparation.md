@@ -4,8 +4,8 @@
 
 ## Learning Objectives
 
-- Understand the Track 1 estate: EdgeIPS inline in front of a cell, StellarProtect on the host.
-- Stand up the Track 2 estate: an operator, an attacker, a vulnerable PLC behind an inline filter, and an engineering host.
+- Understand the Track 1 environment: EdgeIPS inline in front of a cell, StellarProtect on the host.
+- Stand up the Track 2 environment: an operator, an attacker, a vulnerable PLC behind an inline filter, and an engineering host.
 - Confirm the vulnerable PLC and the exploit before any protection exists.
 
 ## What you need
@@ -27,7 +27,7 @@
 
 **Rollback.** None (design).
 
-### Exercise 2.2 — Track 2: build the estate and a vulnerable PLC
+### Exercise 2.2 — Track 2: build the environment and a vulnerable PLC
 
 **Objective.** Create the operator, attacker, PLC, and engineering host, and put the PLC behind an inline filter.
 

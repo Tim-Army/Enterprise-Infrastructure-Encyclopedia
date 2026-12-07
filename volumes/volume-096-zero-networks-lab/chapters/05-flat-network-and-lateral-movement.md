@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Establish and record the estate's baseline reachability with a repeatable script.
+- Establish and record the environment's baseline reachability with a repeatable script.
 - Prove that a flat network permits lateral movement — including the wide-open administrative ports Zero Networks exists to close.
 - Frame the legitimate and unwanted flows so later policy has a specification.
 

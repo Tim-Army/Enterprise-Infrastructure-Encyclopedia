@@ -85,7 +85,7 @@ Both legitimate flows work; every lateral-movement path from Chapter 05 is denie
 
 **Negative test.** Flush the enforcement (`sudo iptables -F CW-SEG`) and re-run the HMI→db probe; it reaches again. Discovery and analysis inform; only enforcement blocks. Re-enforce.
 
-**Rollback.** Leave the enforced estate for Chapter 09.
+**Rollback.** Leave the enforced environment for Chapter 09.
 
 ## Summary and Completion Checklist
 

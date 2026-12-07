@@ -5,12 +5,12 @@
 - Project on-premises servers into Azure with Azure Arc for unified management.
 - Extend Active Directory identity to the cloud with Microsoft Entra Connect.
 - Tier and cache file data with Azure File Sync.
-- Patch a hybrid estate with Azure Update Manager and enable hotpatching.
+- Patch a hybrid environment with Azure Update Manager and enable hotpatching.
 - Migrate servers and workloads, and complete a provisioning-to-operations capstone.
 
 ## Theory and Architecture
 
-"Hybrid" is the normal state of a Windows estate: domain controllers and
+"Hybrid" is the normal state of a Windows environment: domain controllers and
 file servers on-premises, identity and management extending into Azure and
 Microsoft 365. Windows Server 2025 is built for it, and AZ-801's advanced
 services are largely about the seam between on-premises and cloud.
@@ -249,10 +249,10 @@ policy (Chapter 05).
 
 ## Summary and Completion Checklist
 
-Hybrid operations connect the on-premises estate to Azure: Arc projects
+Hybrid operations connect the on-premises environment to Azure: Arc projects
 servers into one control plane; Entra Connect extends identity to the cloud;
 Azure File Sync tiers file data; Azure Update Manager and hotpatching keep
-the estate current; and Storage Migration Service and Azure Migrate move
+the environment current; and Storage Migration Service and Azure Migrate move
 workloads forward. The capstone shows the whole volume — provisioning,
 identity, policy, storage, availability, security, and hybrid management —
 as one server's lifecycle.
@@ -260,5 +260,5 @@ as one server's lifecycle.
 - [ ] I can Arc-enable a server and explain what it unlocks.
 - [ ] I can verify Entra Connect identity synchronization.
 - [ ] I can deploy Azure File Sync with cloud tiering.
-- [ ] I can patch a hybrid estate and plan a migration.
+- [ ] I can patch a hybrid environment and plan a migration.
 - [ ] I completed Labs 11.1–11.4, including the capstone and each negative test.

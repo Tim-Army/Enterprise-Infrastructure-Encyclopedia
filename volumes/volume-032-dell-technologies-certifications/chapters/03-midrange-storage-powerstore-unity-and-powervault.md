@@ -44,7 +44,7 @@ the D-PST-DS-00 mindset this encyclopedia's Volume VI generalizes.
 
 ## Design Considerations
 
-- vVols-first for VMware estates; VMFS remains for edge cases —
+- vVols-first for VMware environments; VMFS remains for edge cases —
   decide per cluster, not per datastore
 - File and block on one appliance is a consolidation win and a
   failure-domain decision; draw it before enabling NAS

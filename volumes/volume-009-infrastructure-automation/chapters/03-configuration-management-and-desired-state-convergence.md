@@ -449,7 +449,7 @@ remote fleet. Each ends **`**Lab verified by:** *pending*`** until a human runs 
 
 ### Lab 3.1 — Inventory and ad-hoc commands (Topic: Inventory)
 
-**Objective:** Define hosts and run a one-off module.
+**Objective:** Define hosts and run a one-time module.
 
 ```bash
 cd ~/ans

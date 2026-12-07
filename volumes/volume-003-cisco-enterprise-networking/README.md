@@ -1,7 +1,7 @@
 # Volume III — Cisco Enterprise Networking
 
 > Designing, deploying, automating, securing, and operating a modern Cisco
-> enterprise campus, WAN, and wireless estate on Catalyst 9000 switching,
+> enterprise campus, WAN, and wireless environment on Catalyst 9000 switching,
 > Catalyst 9800 wireless, and IOS XE 17.x.
 
 ## Overview

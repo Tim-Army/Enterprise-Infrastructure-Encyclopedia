@@ -67,7 +67,7 @@ findings = {
   "old-vm-1": ["medium CVE"], "old-vm-2": ["low CVE"], "old-vm-3": ["low CVE"],
 }
 total = sum(len(v) for v in findings.values())
-print(f"THE LIST (legacy tool): {total} findings across the estate. Where do you start?")
+print(f"THE LIST (legacy tool): {total} findings across the environment. Where do you start?")
 for n, fs in findings.items():
     print(f"   {n:12} {fs}")
 
@@ -133,7 +133,7 @@ print("scanning reads the cloud provider's APIs and snapshots workloads out-of-b
 print("so EVERYTHING the account contains is in scope automatically. No deployment")
 print("project, no per-workload friction, no 'we thought that was covered.'")
 print("\n(Wiz Defend adds an OPTIONAL runtime sensor for real-time detection — Ch 7 —")
-print("but POSTURE is agentless, which is why Wiz sees the whole estate from day one.)")
+print("but POSTURE is agentless, which is why Wiz sees the whole environment from day one.)")
 EOF
 ```
 

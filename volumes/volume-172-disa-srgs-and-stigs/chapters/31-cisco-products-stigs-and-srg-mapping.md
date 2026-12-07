@@ -95,7 +95,7 @@ The NDM STIGs for IOS, IOS XE, IOS XR, and NX-OS share one numbering scheme
 (`CISC-ND-`). Across the six of them there are 51 rule IDs, and 21 appear in
 all six. The same ID means the same requirement on every platform, with small
 wording differences, so one set of procedures and evidence can serve a mixed
-Cisco estate.
+Cisco environment.
 
 ### What the NDM STIGs require
 

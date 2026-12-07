@@ -11,7 +11,7 @@
 
 An SGACL is an access list keyed on *(source SGT → destination SGT)*. The **egress policy matrix** is the grid of those cells: the row is the source group, the column is the destination group, and the cell holds the SGACL applied when a packet from the row-group is destined for the column-group. Fill only the cells you must permit and set the default cell to **Deny IP** — the fabric then fails closed, which is the posture microsegmentation exists to achieve.
 
-The target matrix for this estate:
+The target matrix for this environment:
 
 | src ↓ \ dst → | WEB (10) | DB (20) | HMI (30) | PLC (40) |
 |:---|:---|:---|:---|:---|

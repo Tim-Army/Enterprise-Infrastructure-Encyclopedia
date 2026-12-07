@@ -38,7 +38,7 @@ The right answer is usually **both**, and the reason is complementary blind spot
 - A **laptop that is rarely on the corporate network** is invisible to scheduled scanning and fully visible to an agent.
 - A **printer, switch, or appliance** cannot run an agent and is only visible to scanning.
 
-An estate covered by scanning alone systematically under-reports the roaming population — which, post-remote-work, is often the majority of endpoints.
+An environment covered by scanning alone systematically under-reports the roaming population — which, post-remote-work, is often the majority of endpoints.
 
 ## Placement and reachability
 
@@ -77,7 +77,7 @@ for name, _ in blind:
     print(f"   BLIND: {name} — no agent installed and off-network when scanning ran")
 print("\nAgents follow roaming assets; scanning reaches devices that cannot run software.")
 print("Scanning ALONE systematically under-reports laptops and cloud instances —")
-print("which is most of the estate once remote work is normal.")
+print("which is most of the environment once remote work is normal.")
 EOF
 ```
 

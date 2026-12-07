@@ -96,7 +96,7 @@ routine installation because it does not resolve dependencies the way
 
 ## Design Considerations
 
-- **Script location and packaging.** Ad hoc one-off scripts belong in
+- **Script location and packaging.** Ad hoc one-time scripts belong in
   an administrator's own tooling repository; anything that runs on a
   schedule or is invoked by another system belongs under
   `/usr/local/sbin` (root-only tools) with a version-controlled source,

@@ -19,7 +19,7 @@ The **Cloudera Data Engineer** builds the **data pipelines** that move and trans
 
 ## Airflow orchestration
 
-Real pipelines are **multi-step** and **scheduled** — ingest, then transform, then aggregate, then publish, on a schedule and with dependencies. **Apache Airflow** orchestrates this: the engineer defines a **DAG** (directed acyclic graph) of tasks with dependencies, and Airflow runs them in order, on schedule, with **retries** and **monitoring**. Orchestration turns individual Spark jobs into a reliable, repeatable, observable **pipeline** — the difference between a one-off script and a production data pipeline. The lab models a DAG.
+Real pipelines are **multi-step** and **scheduled** — ingest, then transform, then aggregate, then publish, on a schedule and with dependencies. **Apache Airflow** orchestrates this: the engineer defines a **DAG** (directed acyclic graph) of tasks with dependencies, and Airflow runs them in order, on schedule, with **retries** and **monitoring**. Orchestration turns individual Spark jobs into a reliable, repeatable, observable **pipeline** — the difference between a one-time script and a production data pipeline. The lab models a DAG.
 
 ## Iceberg, batch, and performance tuning
 
@@ -72,7 +72,7 @@ EOF
 
 **Expected result:** An Airflow DAG of Spark tasks executed in dependency order (ingest → clean → enrich → aggregate → publish to Iceberg), and a 2-billion-row join running ~10× faster after tuning. The data-engineer lesson is that pipelines are Spark transformations orchestrated by Airflow DAGs writing to Iceberg tables, and performance tuning (partitioning, file sizes, join strategy) is the core skill that makes them fast and cost-effective at scale — producing the trustworthy data everything downstream depends on.
 
-**Negative test:** Running one-off Spark scripts by hand with no orchestration or tuning. You lose scheduling, dependencies, retries, and observability, and untuned jobs are slow and expensive; Airflow DAGs plus performance tuning make pipelines production-grade.
+**Negative test:** Running one-time Spark scripts by hand with no orchestration or tuning. You lose scheduling, dependencies, retries, and observability, and untuned jobs are slow and expensive; Airflow DAGs plus performance tuning make pipelines production-grade.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

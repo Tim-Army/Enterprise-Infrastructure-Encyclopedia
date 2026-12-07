@@ -57,7 +57,7 @@ intended-state); and forgetting Redis/worker containers (background jobs stall).
 
 ## Security and Best Practices
 
-Protect the **API token** (least-privilege tokens, expiry), run behind TLS, back up
+Protect the **API token** (least-privilege tokens, expiration), run behind TLS, back up
 **PostgreSQL**, and keep the stack current. Model intended state and reconcile with
 automation rather than hand-editing devices.
 

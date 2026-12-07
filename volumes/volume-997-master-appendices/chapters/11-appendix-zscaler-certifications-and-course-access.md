@@ -198,7 +198,7 @@ which a coded program would surface as a version bump.
   **US$300 per attempt**, non-refundable and non-transferable; ZTCA's fee is not
   published — confirm it on the Cyber Academy.
 - **Validity is two years**; recertify by passing the current exam version
-  (eligible from 90 days before expiry, US$300 per attempt), the same
+  (eligible from 90 days before expiration, US$300 per attempt), the same
   fixed-validity, paid-retake model noted for Google Cloud (Chapter 10).
 - **The three professional exams (ZDTA, ZDTE, ZDXA) publish weighted blueprints
   openly**; only **ZTCA**'s preparation is course-only (its eLearning), which is

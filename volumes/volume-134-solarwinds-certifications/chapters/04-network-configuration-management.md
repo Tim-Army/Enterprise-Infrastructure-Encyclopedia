@@ -5,7 +5,7 @@
 - Back up device configurations and detect drift from an approved baseline.
 - Assess configurations against compliance policies and produce audit evidence.
 - Manage change through review, staged deployment, and rollback.
-- Track end-of-life and vulnerability exposure across the device estate.
+- Track end-of-life and vulnerability exposure across the device environment.
 
 ## Why configuration is monitored
 
@@ -158,7 +158,7 @@ EOF
 
 **Expected result:** The hardening change proceeds through every gate; the emergency ACL fix is blocked for skipping the pilot; the SNMP rotation is blocked for having **no backup**, on the reasoning that you cannot roll back what you never saved. The gate ordering encodes the lesson — backup first, because it is the only step that makes every later step reversible.
 
-**Negative test:** Pushing a VTY or ACL change to every device at once — a mistake in that change locks you out of the entire estate simultaneously, and the fix requires physical console access to hundreds of devices.
+**Negative test:** Pushing a VTY or ACL change to every device at once — a mistake in that change locks you out of the entire environment simultaneously, and the fix requires physical console access to hundreds of devices.
 
 **Rollback:** None — read-only; this lab changes no persistent state, so there is nothing to revert.
 

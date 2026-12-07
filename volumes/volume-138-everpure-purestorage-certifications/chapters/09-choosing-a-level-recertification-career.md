@@ -34,7 +34,7 @@ Certifications are valid for **three years** and are renewed by retaking the upd
 
 A practical sequence for someone staying in the ecosystem: Associate → a Professional matching your daily work → a Specialist as your role narrows or an Expert as it broadens. Each step up renews the Associate and refreshes your knowledge on the current platform, which is the point of a three-year cycle.
 
-Record your expiry when you pass. Three years is long enough to forget entirely.
+Record your expiration when you pass. Three years is long enough to forget entirely.
 
 ## Preparing
 
@@ -80,7 +80,7 @@ STEP 3:  Specialist (narrow) or Expert (broaden) $300 / $400
          Implementation = deploying   |   Support = diagnosing   (choose by your actual job)
 Exam day:   multiple choice, ONLINE PROCTORED with webcam, CLOSED BOOK
             training not required — exams test on-the-job experience
-Validity:   3 years.  EXPIRY DATE: ______________
+Validity:   3 years.  EXPIRATION DATE: ______________
 Renewal:    retake the updated exam  OR
             DSA: automatic when a higher cert is earned  OR
             CEE credits — SELECT FlashArray exams only (check the exam page)
@@ -91,7 +91,7 @@ EOF
 cat my-everpure-plan.md
 ```
 
-**Expected result:** A plan that takes the Associate first to exploit auto-renewal, then progresses by role, and records the expiry date at pass time. The Implementation-versus-Support note is deliberate: choosing by what you actually do produces a more credible credential than choosing by whichever exam is scheduled soonest.
+**Expected result:** A plan that takes the Associate first to exploit auto-renewal, then progresses by role, and records the expiration date at pass time. The Implementation-versus-Support note is deliberate: choosing by what you actually do produces a more credible credential than choosing by whichever exam is scheduled soonest.
 
 **Negative test:** Skipping the Associate to go straight to a Professional — you forgo a $200 credential that would then have maintained itself for free, and you take the higher exam without the foundation it assumes.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume XCVII (TrueFort Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the segmented IT/OT estate showing
+Chapter 1 (Lab Overview and Topology): the segmented IT/OT environment showing
 how TrueFort reasons over process/network/identity telemetry and enforces
 on each host's native firewall, with the agentless PLC protected by policy
 on its managed neighbor tf-gw, tf-gw as the single routing choke point, the
@@ -19,9 +19,9 @@ OUT = "../../diagrams/volume-097-truefort-lab"
 
 def ch01():
     c = Canvas(960, 680,
-        title="Chapter 1 Lab Topology: TrueFort Across an IT/OT Estate",
+        title="Chapter 1 Lab Topology: TrueFort Across an IT/OT Environment",
         subtitle="Application-centric, EDR-leveraged telemetry; enforcement on each host's native firewall; tf-gw is the one routing choke point; the stolen service account is bound to its sanctioned identity",
-        svg_title="Chapter 1 lab topology: a five-VM IT/OT estate segmented with TrueFort, native-firewall enforcement on the servers and neighbor-enforced protection for the PLC",
+        svg_title="Chapter 1 lab topology: a five-VM IT/OT environment segmented with TrueFort, native-firewall enforcement on the servers and neighbor-enforced protection for the PLC",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts three virtual-network segments joined by "
                  "one three-legged Linux router, tf-gw, over which TrueFort reasons about process, network, and "
                  "identity telemetry and which is the enforcement point for the OT cell. The IT/Corporate segment "

@@ -8,7 +8,7 @@
 
 ## One platform, many workloads
 
-RCSA and Rubrik University's workshops cover protecting a broad estate under one policy model: virtual machines, physical hosts, NAS, **databases**, **cloud-native** resources (AWS/Azure), and **SaaS** (Microsoft 365). The skill is choosing **workload-appropriate** protection — a database needs application-consistent, log-aware backups; a cloud object store needs native snapshots; M365 needs API-based protection.
+RCSA and Rubrik University's workshops cover protecting a broad environment under one policy model: virtual machines, physical hosts, NAS, **databases**, **cloud-native** resources (AWS/Azure), and **SaaS** (Microsoft 365). The skill is choosing **workload-appropriate** protection — a database needs application-consistent, log-aware backups; a cloud object store needs native snapshots; M365 needs API-based protection.
 
 | Workload | Protection approach |
 |:---|:---|

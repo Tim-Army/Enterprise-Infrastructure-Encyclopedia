@@ -448,7 +448,7 @@ templates, baselines), so every console action is automatable; the session token
 — automation tooling wraps the REST API so fleet operations live in version-controlled playbooks,
 integrating OME into the same IaC/GitOps workflow as the rest of the infrastructure.
 
-**Negative test:** script one-off `curl` calls with hard-coded tokens and no idempotence; they are
+**Negative test:** script one-time `curl` calls with hard-coded tokens and no idempotence; they are
 brittle and unauditable — a supported Ansible/PowerShell module gives idempotent, reviewable
 automation.
 

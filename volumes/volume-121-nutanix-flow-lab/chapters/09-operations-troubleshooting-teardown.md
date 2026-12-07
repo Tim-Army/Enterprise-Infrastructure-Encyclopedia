@@ -43,7 +43,7 @@ FIXED by categorization
 
 **Track 1 — Walkthrough.** Because categories and policies do not replicate between Prism Central instances, mature shops export policy as code (API/automation) and apply it to the DR Prism Central on a schedule — and drill the restore, not just the backup.
 
-**Track 2 — Walkthrough.** Destroy the policy, prove the estate went flat, restore from the Chapter 08 export:
+**Track 2 — Walkthrough.** Destroy the policy, prove the environment went flat, restore from the Chapter 08 export:
 
 ```bash
 sudo nft delete table bridge flow

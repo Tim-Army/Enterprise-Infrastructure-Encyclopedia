@@ -16,7 +16,7 @@ A RHEL-family VM (RHEL 10 / AlmaLinux 10 / Rocky 10) with a spare disk or loop d
 
 ### Lab 2.1 — Users, groups, permissions
 
-**Objective (task):** "Create a group and two users, one with a non-default shell and an expiry; set a shared directory the group can collaborate in."
+**Objective (task):** "Create a group and two users, one with a non-default shell and an expiration; set a shared directory the group can collaborate in."
 
 ```bash
 sudo groupadd engineering
@@ -26,7 +26,7 @@ sudo mkdir -p /srv/eng && sudo chgrp engineering /srv/eng && sudo chmod 2770 /sr
 id alice; ls -ld /srv/eng; sudo chage -l svcacct | grep -i expire
 ```
 
-**Expected result:** `alice` in `engineering`, `svcacct` non-login with a 2027 expiry, and `/srv/eng` mode `2770` (setgid so new files inherit the group) — users, group membership, account policies, and the **setgid collaborative directory** are RHCSA staples.
+**Expected result:** `alice` in `engineering`, `svcacct` non-login with a 2027 expiration, and `/srv/eng` mode `2770` (setgid so new files inherit the group) — users, group membership, account policies, and the **setgid collaborative directory** are RHCSA staples.
 
 **Negative test:** Drop the setgid bit (`chmod 0770`) and create a file as alice — it lands in alice's primary group, breaking collaboration; the `2` in `2770` is why the exam asks for it.
 

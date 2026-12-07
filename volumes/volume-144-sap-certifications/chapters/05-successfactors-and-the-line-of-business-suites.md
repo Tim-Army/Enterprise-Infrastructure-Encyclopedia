@@ -5,7 +5,7 @@
 - Explain SAP's line-of-business (LoB) cloud suites and how they relate to the ERP core.
 - Navigate the SuccessFactors (HXM) module structure and its certifications.
 - Understand the partner-only provisioning caveat that governs many LoB certifications.
-- Place Ariba, Concur, and the other LoB suites in the estate.
+- Place Ariba, Concur, and the other LoB suites in the environment.
 
 *Cert relevance: the **SuccessFactors** certifications (Employee Central `C_THR81`, Performance & Goals `C_THR82`, Succession `C_THR85`, Recruiting), **Ariba/Business Network** (`C_ARSCC`), **Concur** (`C_CR125`, `C_CT325`).*
 
@@ -21,7 +21,7 @@ SAP is not only the ERP core. Around it sit **cloud suites for specific business
 | **SAP Analytics Cloud / Datasphere** | Analytics and data | Native |
 | **Customer Experience (CX)** | CRM, commerce | Mixed |
 
-These are the enterprise's specialist systems, and the integration chapter (Chapter 04) is why they matter together: an employee hired in **SuccessFactors** becomes a cost object in **S/4HANA**, spends through **Concur**, and procures through **Ariba** — the LoB suites and the ERP core are one estate connected by BTP integration.
+These are the enterprise's specialist systems, and the integration chapter (Chapter 04) is why they matter together: an employee hired in **SuccessFactors** becomes a cost object in **S/4HANA**, spends through **Concur**, and procures through **Ariba** — the LoB suites and the ERP core are one environment connected by BTP integration.
 
 Each suite has its own certification sub-program, and **SuccessFactors is the largest** — worth treating as the representative case.
 
@@ -51,7 +51,7 @@ The practical consequence for planning a career: **for these certifications, who
 
 ## Hands-On Lab
 
-Python models the LoB estate. **Cost:** none.
+Python models the LoB environment. **Cost:** none.
 
 ### Lab 5.1 — The employee's journey crosses every system
 
@@ -70,7 +70,7 @@ JOURNEY = [
   ("SuccessFactors Onboarding",   "day-1 tasks, equipment, training"),
   ("SuccessFactors Learning",     "mandatory training assigned"),
 ]
-print(f"ONE event — '{EVENT}' — touches the whole estate:\n")
+print(f"ONE event — '{EVENT}' — touches the whole environment:\n")
 for system, action in JOURNEY:
     print(f"   {system:32} {action}")
 print("\nEight system touches for ONE hire. Employee Central is the SYSTEM OF RECORD")
@@ -78,13 +78,13 @@ print("— the person is created there and flows everywhere else. Get EC wrong a
 print("every downstream system inherits the error: wrong cost center in S/4HANA,")
 print("wrong approval chain in Concur, wrong org in Ariba.")
 print("\nThis is why EC is the foundational SF certification and why the INTEGRATION")
-print("(Chapter 04) is the estate's nervous system. No single module certification")
+print("(Chapter 04) is the environment's nervous system. No single module certification")
 print("covers this flow — it is the SUM of module expertise plus integration that")
-print("makes the estate work. Specialists in boxes; the value is in the connected whole.")
+print("makes the environment work. Specialists in boxes; the value is in the connected whole.")
 EOF
 ```
 
-**Expected result:** A single hire touching eight systems, with Employee Central as the system of record whose errors propagate everywhere. The foundational-module framing justifies starting an SF career with EC, and the estate-wide flow reinforces the integration chapter — module expertise and integration together, not either alone.
+**Expected result:** A single hire touching eight systems, with Employee Central as the system of record whose errors propagate everywhere. The foundational-module framing justifies starting an SF career with EC, and the environment-wide flow reinforces the integration chapter — module expertise and integration together, not either alone.
 
 **Negative test:** Treating SuccessFactors modules as independent. Employee Central errors surface as S/4HANA cost-center problems and Concur approval failures weeks later, far from their source.
 
@@ -163,7 +163,7 @@ EOF
 
 ## Summary and Completion Checklist
 
-- [ ] The LoB suites (SuccessFactors, Ariba, Concur) placed around the ERP core as one connected estate.
+- [ ] The LoB suites (SuccessFactors, Ariba, Concur) placed around the ERP core as one connected environment.
 - [ ] SuccessFactors navigated by module, with Employee Central as the foundational system of record.
 - [ ] The partner-only provisioning caveat understood as an employment gate on certain certifications.
 - [ ] A module lane chosen as EC-plus-specialty, mirroring the S/4HANA module structure.

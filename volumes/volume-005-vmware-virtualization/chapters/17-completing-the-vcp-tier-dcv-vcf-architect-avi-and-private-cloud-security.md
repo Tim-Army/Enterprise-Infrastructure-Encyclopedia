@@ -54,7 +54,7 @@ are revised independently of this repository's release cycle.
 
 - **VCP-VCF Architect (2V0-13.25).** The **design-role** VCP for VMware
   Cloud Foundation 9.0. Where VCP-VCF Administrator (Chapter 14) tests
-  building and operating a VCF estate, the Architect exam tests *designing*
+  building and operating a VCF environment, the Architect exam tests *designing*
   one: turning requirements, constraints, and assumptions into a defensible
   conceptual, logical, and physical design. It is the professional-tier
   entry point to the design discipline that continues through
@@ -1760,7 +1760,7 @@ curl -sk -H "$VH" "$VROPS/suite-api/api/resources?pageSize=1" | jq -r '.pageInfo
 
 **Expected result:** the total resource (object) count — Aria Operations sizing (node count and profile: small/medium/large) is driven by object and metric counts, which map to the published sizing guidelines.
 
-**Negative test:** sizing to today's count with no headroom means a re-scale as soon as the estate grows; sizing plans for growth and collection interval.
+**Negative test:** sizing to today's count with no headroom means a re-scale as soon as the environment grows; sizing plans for growth and collection interval.
 
 **Rollback:** none (read-only).
 
@@ -2113,7 +2113,7 @@ curl -sk -H "$LCH" "$VRSLCM/lcm/authzn/api/users" | jq -r '.[]? | "\(.username)\
 curl -sk -H "$VH" "$VROPS/suite-api/api/deployment/licenses" | jq -r '.solutionLicenses[] | "\(.licenseKey[0:7])…\t\(.edition // "n/a")"'
 ```
 
-**Expected result:** one or more license keys with editions — licensing groups assign specific objects to a license so mixed-edition estates are metered correctly.
+**Expected result:** one or more license keys with editions — licensing groups assign specific objects to a license so mixed-edition environments are metered correctly.
 
 **Negative test:** letting objects auto-consume the wrong-edition license under-provisions features; license groups bind objects to the intended entitlement.
 

@@ -479,7 +479,7 @@ are gone — persistence must be enabled before you need the history.
 
 ### Lab 3.5 — Scheduled tasks: cron and timers (Topic: Scheduled work)
 
-**Objective:** Schedule recurring and one-off jobs.
+**Objective:** Schedule recurring and one-time jobs.
 
 ```bash
 echo '*/5 * * * * root /usr/bin/logger "cron test"' | sudo tee /etc/cron.d/labtest
@@ -489,7 +489,7 @@ systemctl list-timers --no-pager | head
 ```
 
 **Expected result:** a cron job runs every 5 minutes, an `at` job queues for one minute out, and
-`list-timers` shows systemd timers — Ubuntu covers `cron` (recurring), `at` (one-off, via the
+`list-timers` shows systemd timers — Ubuntu covers `cron` (recurring), `at` (one-time, via the
 `at` package), and systemd timers as scheduling mechanisms.
 
 **Negative test:** add a cron entry but leave the `cron` service disabled; nothing runs — the

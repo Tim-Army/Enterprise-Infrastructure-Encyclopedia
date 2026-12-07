@@ -85,7 +85,7 @@ The CNI enforces this on the PLC's traffic directly, regardless of the mesh. Mes
 
 **Expected result.** A clear understanding that a mesh needs a CNI partner for non-mesh endpoints.
 
-**Negative test.** Argue the mesh alone suffices. It cannot protect anything that cannot join it — which in real estates includes OT and legacy systems.
+**Negative test.** Argue the mesh alone suffices. It cannot protect anything that cannot join it — which in real environments includes OT and legacy systems.
 
 **Rollback.** No NetworkPolicy applied (kind's default CNI may not enforce it); the exercise is the deliverable.
 

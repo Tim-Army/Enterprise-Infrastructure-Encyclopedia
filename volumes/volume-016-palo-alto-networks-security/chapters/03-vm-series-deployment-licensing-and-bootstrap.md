@@ -396,7 +396,7 @@ admin@pa-fw01> request license info
 ```
 
 **Expected result:** `request license info` lists active subscriptions
-(Threat Prevention, WildFire, URL Filtering) with expiry dates.
+(Threat Prevention, WildFire, URL Filtering) with expiration dates.
 
 **Negative test:** apply an auth code already bound to another serial; the
 fetch is rejected — auth codes are single-use per instance.

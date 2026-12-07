@@ -32,7 +32,7 @@ sudo ip netns exec hmi bash -c 'printf "op-hmi TOKEN-HMI-NEW01\n" | nc -w2 10.60
 
 **Objective.** Understand the fabric at multi-site scale.
 
-**Design walkthrough.** Enforcement nodes are deployed per site/cell and join one fabric; identities and policy replicate across them, so an operator authenticates once and is brokered to assets anywhere they are granted — including **secure remote access** to OT without a flat VPN into the plant. MFA, session recording, and just-in-time grants layer on top. The estate scales by adding nodes and identities, not by re-architecting the network.
+**Design walkthrough.** Enforcement nodes are deployed per site/cell and join one fabric; identities and policy replicate across them, so an operator authenticates once and is brokered to assets anywhere they are granted — including **secure remote access** to OT without a flat VPN into the plant. MFA, session recording, and just-in-time grants layer on top. The environment scales by adding nodes and identities, not by re-architecting the network.
 
 **Expected result (on paper).** A design note: nodes per cell, one fabric, identities and policy replicated, MFA and session recording for humans, JIT grants for vendors — brokered access everywhere, no flat remote path.
 

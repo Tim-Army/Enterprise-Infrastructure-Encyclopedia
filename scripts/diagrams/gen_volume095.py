@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volume XCV (Akamai Guardicore Segmentation Build-It-Yourself Lab) topology diagram.
 
-Chapter 1 (Lab Overview and Topology): the segmented IT/OT estate showing
+Chapter 1 (Lab Overview and Topology): the segmented IT/OT environment showing
 where Guardicore enforcement lands -- an agent on the router and the three
 servers, and the agentless PLC protected by policy on its managed neighbor
 gc-gw -- with gc-gw as the single routing choke point between the three
@@ -20,9 +20,9 @@ OUT = "../../diagrams/volume-095-akamai-guardicore-lab"
 
 def ch01():
     c = Canvas(960, 680,
-        title="Chapter 1 Lab Topology: Akamai Guardicore Across an IT/OT Estate",
+        title="Chapter 1 Lab Topology: Akamai Guardicore Across an IT/OT Environment",
         subtitle="Agents on the router and servers, agentless protection for the PLC — gc-gw is the one routing choke point between three segments",
-        svg_title="Chapter 1 lab topology: a five-VM IT/OT estate segmented with Akamai Guardicore, agents on the servers and agentless protection for the PLC",
+        svg_title="Chapter 1 lab topology: a five-VM IT/OT environment segmented with Akamai Guardicore, agents on the servers and agentless protection for the PLC",
         svg_desc="A Windows 11 host running VMware Workstation Pro hosts three virtual-network segments joined by "
                  "one three-legged Linux router, gc-gw, which runs a Guardicore agent and is the managed enforcement "
                  "point for the OT cell. The IT/Corporate segment (VMnet8 NAT, 192.168.170.0/24) carries the host "

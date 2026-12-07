@@ -15,7 +15,7 @@ itself. Three mechanisms drive change, and one mechanism keeps you covered.
 
 **Renewal.** Microsoft **role-based** certifications are valid for **one
 year** and renew through a **free, unproctored online assessment** on
-Microsoft Learn, available in the **six months before expiry**. Pass it and
+Microsoft Learn, available in the **six months before expiration**. Pass it and
 the credential extends another year — no re-exam, no fee. This is the single
 most important operational fact: a Microsoft credential is cheap to *earn*
 relative to its competitors and effectively free to *keep*, but only if you
@@ -42,7 +42,7 @@ the reliable source for a scripted currency check.
 
 ## Design Considerations
 
-Build a **renewal discipline**: track every held credential's expiry, and
+Build a **renewal discipline**: track every held credential's expiration, and
 calendar the renewal window (six months before). For teams, centralize this —
 a lapsed credential is wasted investment. Treat the **free renewal
 assessment** as lightweight but real; it reflects the current blueprint, so a
@@ -88,15 +88,15 @@ Confirm renewal availability and change status:
 
 ```text
 Microsoft Learn > your profile > Certifications:
-  each credential shows an expiry date and, in the last 6 months, a
+  each credential shows an expiration date and, in the last 6 months, a
   "Renew" button linking to the free assessment.
 Certification page: a banner announces a pending retirement or a superseding exam.
 ```
 
 Common pitfalls: **missing the renewal window** (it opens six months out and
-closes at expiry — a lapse means re-earning by exam); studying a **retired or
+closes at expiration — a lapse means re-earning by exam); studying a **retired or
 renumbered** exam because a blog or dump was stale; assuming **betas** score
-immediately (they do not); and treating the **Fundamentals** expiry policy as
+immediately (they do not); and treating the **Fundamentals** expiration policy as
 fixed (confirm on the page). The Catalog API and the credential's change log
 are the authoritative signals.
 
@@ -173,7 +173,7 @@ you may study a renumbered or retired exam — always verify on Learn.
 ## Summary and Completion Checklist
 
 Microsoft credentials renew for free every year through an online assessment
-in the six months before expiry — cheap to hold if you renew on time. The
+in the six months before expiration — cheap to hold if you renew on time. The
 program changes through betas, retirements, and renumbers, announced on
 Microsoft Learn and detectable via the Catalog API. Keeping a scripted,
 snapshotted certification map is the durable way to stay current, especially

@@ -11,7 +11,7 @@
 
 ## The unified management suite
 
-Managing a fleet of storage arrays by hand does not scale, so Hitachi provides **Hitachi Ops Center** — a **unified software suite** for **managing, automating, protecting, and analyzing** Hitachi storage from one place. Where the previous chapters covered administering a **single** array, Ops Center is how you operate **many** arrays as a governed, automated, observable **estate**. It turns storage from a set of boxes into a **managed service**.
+Managing a fleet of storage arrays by hand does not scale, so Hitachi provides **Hitachi Ops Center** — a **unified software suite** for **managing, automating, protecting, and analyzing** Hitachi storage from one place. Where the previous chapters covered administering a **single** array, Ops Center is how you operate **many** arrays as a governed, automated, observable **environment**. It turns storage from a set of boxes into a **managed service**.
 
 Ops Center is a distinct certification track because managing at scale — with automation and analytics — is a different competency from configuring one array. The suite is **modular**; you learn the modules relevant to your role. The lab models the suite.
 
@@ -22,7 +22,7 @@ Hitachi Ops Center has four core modules:
 - **Ops Center Administrator** — the **management** interface: provision, configure, and monitor storage across arrays from one console (the modern successor to element managers).
 - **Ops Center Automator** — **automation** of storage tasks via **templates and service catalogs**: define a "provision 500GB gold-tier volume" service once, and let it run consistently (and via self-service). This is **infrastructure-as-code** for storage.
 - **Ops Center Protector** — **data-protection orchestration**: manage snapshots and replication ([Ch 5](05-data-protection-and-replication.md)) through policies rather than manual commands, coordinating local and remote protection.
-- **Ops Center Analyzer** — **performance and capacity analytics**: monitor health, spot bottlenecks, forecast capacity, and troubleshoot across the estate with deep telemetry.
+- **Ops Center Analyzer** — **performance and capacity analytics**: monitor health, spot bottlenecks, forecast capacity, and troubleshoot across the environment with deep telemetry.
 
 Each module maps to an operational need — **manage** (Administrator), **automate** (Automator), **protect** (Protector), **analyze** (Analyzer) — and to certification content. The lab maps the modules to tasks.
 
@@ -75,14 +75,14 @@ print(f"\nANALYZER (forecast): pool {used}/{capacity}GB, +{growth_per_day}GB/day
 print("\nSELF-SERVICE (storage-as-a-service):")
 print("   user requests 'gold 500GB' from catalog -> approved -> Automator fulfills to standard -> ready in minutes")
 print()
-print("OPS CENTER manages a storage ESTATE, not one array: ADMINISTRATOR (manage), AUTOMATOR")
+print("OPS CENTER manages a storage ENVIRONMENT, not one array: ADMINISTRATOR (manage), AUTOMATOR")
 print("(templates/self-service = storage-as-code), PROTECTOR (policy-driven snapshots+replication),")
 print("ANALYZER (analytics + capacity FORECAST -> proactive). Automation + analytics move storage ops")
 print("from manual/reactive to automated/proactive — the cloud experience on-prem, governed. The Ops Center certs.")
 EOF
 ```
 
-**Expected result:** The four Ops Center modules mapped to their roles, an Automator service template provisioning a gold volume consistently, an Analyzer forecast of when a pool will fill, and a self-service catalog request fulfilled automatically. The lesson is Hitachi Ops Center: it manages a storage estate through Administrator (manage), Automator (automate/self-service), Protector (policy-driven protection), and Analyzer (analytics/forecasting) — moving storage operations from manual and reactive to automated and proactive.
+**Expected result:** The four Ops Center modules mapped to their roles, an Automator service template provisioning a gold volume consistently, an Analyzer forecast of when a pool will fill, and a self-service catalog request fulfilled automatically. The lesson is Hitachi Ops Center: it manages a storage environment through Administrator (manage), Automator (automate/self-service), Protector (policy-driven protection), and Analyzer (analytics/forecasting) — moving storage operations from manual and reactive to automated and proactive.
 
 **Negative test:** Provisioning every volume by hand and reacting to capacity problems only when a pool fills. Volumes drift from standard, provisioning is slow, and outages surprise you; Automator's templates/self-service and Analyzer's forecasting are what make storage operations consistent and proactive at scale.
 
@@ -90,7 +90,7 @@ EOF
 
 ## Summary and Completion Checklist
 
-- [ ] Ops Center understood — the unified suite for managing a storage estate at scale.
+- [ ] Ops Center understood — the unified suite for managing a storage environment at scale.
 - [ ] The modules understood — Administrator (manage), Automator (automate), Protector (protect), Analyzer (analyze).
 - [ ] Automation and analytics understood — templates/self-service and proactive performance/capacity insight.
 - [ ] Self-service/IaaS understood — a governed storage-as-a-service catalog, the cloud experience on-premises.

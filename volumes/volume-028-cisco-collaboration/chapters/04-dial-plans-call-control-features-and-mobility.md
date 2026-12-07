@@ -36,7 +36,7 @@ points at a **route list** (ordered strategy) of **route groups**
 (gateway/trunk pools). Digit manipulation lives at defined layers:
 called/calling transformations on the pattern, per-route-group digit
 discipline, and **transformation patterns** applied at egress. The
-design rule that keeps estates sane: **normalize early, localize
+design rule that keeps environments sane: **normalize early, localize
 late** — convert everything to a canonical form (+E.164) on ingress,
 route in canonical form, and reformat only at the egress trunk that
 requires a local format.
@@ -50,7 +50,7 @@ routing operates on `\+!` patterns; egress localizes per trunk. What
 it buys: one routing core for any number of sites, clean AAR/failover
 (reroute-over-PSTN uses the same canonical number), and directory
 integration that just works (directories store +E.164). Site-prefix
-schemes (8-XXX-YYYY) persist in older estates and the exam expects
+schemes (8-XXX-YYYY) persist in older environments and the exam expects
 you to read both.
 
 ### The feature set
@@ -87,7 +87,7 @@ calls, PSTN 911 egress) versus what may wait.
   otherwise — and then contained at that boundary with
   transformations.
 - **Feature sprawl is real**: park/pickup/hunt inventories need
-  owners and documentation, or the estate accumulates orphaned
+  owners and documentation, or the environment accumulates orphaned
   pilots nobody dares delete.
 - **SRST scope honesty**: emergency calling and site-internal
   dialing always; headline features rarely — publish what branch
@@ -256,7 +256,7 @@ fails — the ingress globalization transform is the fix.
 
 ### Lab 4.4 — Describe certificate management in Cisco UCM (CLACC Objective 4.1)
 
-**Objective:** Read the certificate trust model and expiry.
+**Objective:** Read the certificate trust model and expiration.
 
 ```text
 admin:show cert list own
@@ -266,7 +266,7 @@ admin:run sql select subjectname,timetolive from certificate
 
 **Expected result:** the own certs (CallManager, Tomcat, CAPF) and trust store
 with validity — UCM security rests on these: CallManager for secure SIP/SRTP,
-Tomcat for HTTPS/AXL, CAPF for LSC issuance to phones; expiry breaks the
+Tomcat for HTTPS/AXL, CAPF for LSC issuance to phones; expiration breaks the
 dependent service.
 
 **Negative test:** an expired CAPF cert blocks new LSC issuance so secure phones

@@ -37,7 +37,7 @@ renew **annually** ([Chapter 01](01-the-azure-certification-program-levels-codes
 withdrawing the renewal assessment means a held AZ-204 or AZ-500 will
 lapse at its next annual renewal date and cannot be renewed.
 
-A credential you hold today remains valid until its expiry. It simply has
+A credential you hold today remains valid until its expiration. It simply has
 no path forward after that.
 
 ### What this means for a study plan
@@ -136,7 +136,7 @@ done
 
 ```text
 # Microsoft Learn profile → Certifications shows each credential's
-# expiry date and its renewal window. For a retiring certification,
+# expiration date and its renewal window. For a retiring certification,
 # confirm whether a renewal assessment is still offered:
 #
 #   https://learn.microsoft.com/en-us/users/me/credentials
@@ -168,7 +168,7 @@ for c in d["certifications"]:
   are already retired (Chapter 06); AZ-204 and AZ-500 have future dates
   and remain earnable until then.
 - **Verify the no-renewal implication against your own credential.** If
-  you hold one of these, confirm the expiry and whether a renewal
+  you hold one of these, confirm the expiration and whether a renewal
   assessment is still offered in your Microsoft Learn profile — that is
   the authoritative record for your account.
 - **Do not infer a successor.** Microsoft's pages announce the retirement
@@ -490,7 +490,7 @@ Security Engineer Associate (**AZ-500**) retires **31 August 2026**. Both
 banners cover the certification, the exam, and the renewal assessments —
 and because Azure role-based certifications renew annually, withdrawing
 the renewal assessment means a held credential lapses at its next renewal
-and cannot be restored. A credential you hold stays valid to its expiry; it
+and cannot be restored. A credential you hold stays valid to its expiration; it
 simply has no path forward. For most readers the correct decision is not to
 start either, to keep studying the subject matter — which remains entirely
 current — and to redirect certification effort to the AI-centric developer

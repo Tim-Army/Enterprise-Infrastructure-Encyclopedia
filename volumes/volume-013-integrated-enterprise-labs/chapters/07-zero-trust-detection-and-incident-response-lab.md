@@ -169,7 +169,7 @@ action: alert
   open through any intervening ACL — the two are easy to conflate when
   troubleshooting under time pressure.
 - **Common failure: detection rule threshold too low for legitimate
-  activity.** If the rule fires during a routine password-expiry event
+  activity.** If the rule fires during a routine password-expiration event
   (many users re-authenticating in a short window), the baseline
   measurement in Design Considerations was taken during an unrepresentative
   period — re-baseline and adjust the threshold rather than disabling the

@@ -110,7 +110,7 @@ material.
 - **Eliminate service account keys.** Workload Identity Federation for
   external workloads, attached service accounts for internal ones.
 - **Treat Security Command Center as the posture source.** Scenarios about
-  "how would you know" usually resolve to it rather than to a bespoke
+  "how would you know" usually resolve to it rather than to a custom
   pipeline.
 
 ## Implementation and Automation

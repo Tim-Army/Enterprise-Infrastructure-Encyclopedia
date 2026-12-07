@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Establish and record the estate's baseline reachability with a repeatable script.
+- Establish and record the environment's baseline reachability with a repeatable script.
 - Prove that a flat network permits lateral movement.
 - Frame the legitimate flows so the discovered policy has a specification to check against.
 

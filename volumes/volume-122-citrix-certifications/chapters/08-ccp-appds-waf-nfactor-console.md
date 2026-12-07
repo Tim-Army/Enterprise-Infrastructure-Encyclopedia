@@ -116,7 +116,7 @@ console> Infrastructure > Events > rules      # event management with severity f
 console> Infrastructure > SSL Dashboard       # expiring certificates, weak ciphers
 ```
 
-**Expected result:** The lab instance inventoried; the unified security dashboard aggregates the WAF hits from Lab 8.2, the event rules classify instance events, and the SSL dashboard flags the lab cert's expiry — Console (formerly ADM) is the fleet's single pane, and modules 9–10 are its inventory/users/events/SSL surfaces.
+**Expected result:** The lab instance inventoried; the unified security dashboard aggregates the WAF hits from Lab 8.2, the event rules classify instance events, and the SSL dashboard flags the lab cert's expiration — Console (formerly ADM) is the fleet's single pane, and modules 9–10 are its inventory/users/events/SSL surfaces.
 
 **Negative test:** Add an instance with a wrong admin profile: discovery fails cleanly and the instance shows unreachable — credentials are per-profile, not global.
 

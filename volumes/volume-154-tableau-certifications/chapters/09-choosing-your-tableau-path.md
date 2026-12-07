@@ -26,7 +26,7 @@ The sensible path for most: **Desktop Specialist → Certified Data Analyst**, a
 
 ## Currency
 
-The entry **Desktop Specialist** historically has no fixed expiry, but the **Salesforce-branded** certifications (Data Analyst, Architect) follow **Salesforce's maintenance model** — periodic maintenance to keep the credential current as the product evolves. Tableau updates frequently (new features, and the AI capabilities of [Chapter 8](08-sharing-governance-and-the-server.md) are advancing fast), so maintenance keeps skills aligned with the current product.
+The entry **Desktop Specialist** historically has no fixed expiration, but the **Salesforce-branded** certifications (Data Analyst, Architect) follow **Salesforce's maintenance model** — periodic maintenance to keep the credential current as the product evolves. Tableau updates frequently (new features, and the AI capabilities of [Chapter 8](08-sharing-governance-and-the-server.md) are advancing fast), so maintenance keeps skills aligned with the current product.
 
 The discipline: treat each major Tableau release and each Salesforce maintenance cycle as the drumbeat, and — because analysis is a hands-on craft — keep *building*, not just holding the badge. A two-year-old Tableau skillset predates much of the current AI-analytics story.
 
@@ -74,7 +74,7 @@ print("  - the CERTIFIED DATA ANALYST is what most working analysts want: HANDS-
 print("    validate real competence, and it's the most recognized. PREPARE BY BUILDING")
 print("    (free Tableau Public + trial), not just reading.")
 print("  - the ARCHITECT is for moving into platform deploy + governance.")
-print("  - CURRENCY: Desktop Specialist historically no expiry; the Salesforce-branded")
+print("  - CURRENCY: Desktop Specialist historically no expiration; the Salesforce-branded")
 print("    certs follow Salesforce's MAINTENANCE model. Tableau + its AI features move")
 print("    fast — keep building.")
 EOF

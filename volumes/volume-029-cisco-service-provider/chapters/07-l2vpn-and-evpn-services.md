@@ -69,7 +69,7 @@ control plane for VPWS, multipoint, and integrated routing/bridging.
 
 - **EVPN for new services, recognize legacy**: deploy EVPN-VPWS and
   EVPN multipoint; keep the ability to read T-LDP pseudowires and
-  VPLS in brownfield estates.
+  VPLS in brownfield environments.
 - **Ethernet Segment identifiers (ESI) planned**: multihoming depends
   on consistent ESI configuration across the PEs a CE dual-homes to —
   a design artifact, not an afterthought.

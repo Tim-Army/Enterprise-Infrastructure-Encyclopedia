@@ -408,7 +408,7 @@ ignore them (alert fatigue) — policies scope which alerts matter and where the
 
 ```text
 # Console: Monitor > Reports > Create.
-#   Report: warranty expiry (or firmware version) by device group; select columns; run;
+#   Report: warranty expiration (or firmware version) by device group; select columns; run;
 #   schedule email delivery. Export to CSV.
 ```
 

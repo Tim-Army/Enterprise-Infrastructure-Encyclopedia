@@ -104,7 +104,7 @@ docker info --format '{{.RegistryConfig.Mirrors}}'
 **Expected result:** the daemon picking up the mirror and `local` log driver from `daemon.json` —
 reproducible configuration.
 
-**Negative test:** pass one-off flags to `dockerd` by editing the unit file ad hoc; use **`daemon.json`**
+**Negative test:** pass one-time flags to `dockerd` by editing the unit file ad hoc; use **`daemon.json`**
 for reproducible config.
 
 **Rollback:**

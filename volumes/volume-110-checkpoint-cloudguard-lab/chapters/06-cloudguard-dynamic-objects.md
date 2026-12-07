@@ -9,7 +9,7 @@
 
 ## Objects that follow the workload
 
-The rules of Chapter 05 name static host objects. The **CloudGuard** distinction is the **data-center object** (and its on-gateway cousin, the **dynamic object**): its membership is imported from a cloud, vCenter, or Kubernetes source by **tag**, and updates automatically. Write a rule against `role=db` and any workload carrying that tag is covered — new instances included, decommissioned ones removed — with no rule edit or re-install. This is how Check Point makes a static rulebase track a dynamic estate.
+The rules of Chapter 05 name static host objects. The **CloudGuard** distinction is the **data-center object** (and its on-gateway cousin, the **dynamic object**): its membership is imported from a cloud, vCenter, or Kubernetes source by **tag**, and updates automatically. Write a rule against `role=db` and any workload carrying that tag is covered — new instances included, decommissioned ones removed — with no rule edit or re-install. This is how Check Point makes a static rulebase track a dynamic environment.
 
 ## Hands-On Lab
 

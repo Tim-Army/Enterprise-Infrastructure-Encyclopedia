@@ -101,7 +101,7 @@ def ch01():
     c.raw('<text x="40" y="404" font-size="9.5" font-weight="700" fill="#166534">'
           'GUARDICORE is Akamai\'s ONE real exam ladder — and uniquely has a matching hands-on build already in this encyclopedia: Volume XCV (5-VM lab).</text>')
     c.raw('<text x="40" y="423" font-size="9.5" font-weight="400" fill="#374151">'
-          'Akamai sells BOTH halves of zero trust: EAA/SIA (north-south, user→app) and Guardicore (east-west, workload↔workload) — the estate-consolidation pitch.</text>')
+          'Akamai sells BOTH halves of zero trust: EAA/SIA (north-south, user→app) and Guardicore (east-west, workload↔workload) — the environment-consolidation pitch.</text>')
     c.raw('<text x="40" y="442" font-size="9.5" font-weight="400" fill="#374151">'
           'Modeled free in Python: catalog sort · DNS-mapping answers · GTM failover math · byte-weighted offload · RUM steering · adaptive-WAF review · which-WAF diagnosis ·</text>')
     c.raw('<text x="40" y="459" font-size="9.5" font-weight="400" fill="#374151">'

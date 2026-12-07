@@ -6,7 +6,7 @@
 > groups** and a policy states which group may reach which (with L4 rules), default-deny between groups,
 > with no hairpin. The lab shows both flavors: **MSS-Group** (micro-segmentation — group-to-group policy
 > directly in the fabric) and **MSS** (macro-segmentation — *redirecting* an inter-group flow through an
-> inserted **firewall** for inspection without re-cabling). It places a four-tier estate in groups, permits
+> inserted **firewall** for inspection without re-cabling). It places a four-tier environment in groups, permits
 > only `SG-Web→SG-DB:5432` and `SG-Mgmt→SG-OT:502`, redirects the web→db flow through a firewall that
 > blocks a malicious payload, and denies the operator's lateral path by default. Because MSS-Group's
 > enforcement is in hardware, this volume is **two-track**: Track 1 describes EOS/CloudVision; **Track 2 is

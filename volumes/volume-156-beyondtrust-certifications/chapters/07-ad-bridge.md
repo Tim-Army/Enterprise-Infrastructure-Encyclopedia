@@ -7,7 +7,7 @@
 - Understand the consolidation benefit — one identity, one policy.
 - Recognize AD Bridge's role in consistent access control.
 
-*Cert relevance: AD Bridge is a Certified Administrator product — extending AD authentication and policy across the estate.*
+*Cert relevance: AD Bridge is a Certified Administrator product — extending AD authentication and policy across the environment.*
 
 ## Extending Active Directory
 
@@ -21,7 +21,7 @@ With AD Bridge, a non-Windows host participates in AD much as a Windows host doe
 - **Single sign-on** — the same identity and session context carry across systems.
 - **Group Policy** — AD **Group Policy** can apply configuration and security settings to non-Windows hosts, extending centralized policy management beyond Windows.
 
-The result is that the whole estate — Windows *and* Linux/Unix/Mac — is governed by **one directory, one set of credentials, and one policy framework.** The lab models unified authentication.
+The result is that the whole environment — Windows *and* Linux/Unix/Mac — is governed by **one directory, one set of credentials, and one policy framework.** The lab models unified authentication.
 
 ## The consolidation benefit
 
@@ -29,13 +29,13 @@ The security value is **consolidation**. Scattered **local accounts** on Linux/U
 
 - **One identity** per person, centrally managed — disable the AD account and access ends *everywhere*, including the Linux fleet.
 - **Consistent policy** — the same password rules, group-based access, and controls apply across platforms.
-- **Central auditability** — authentication across the estate is visible in one place.
+- **Central auditability** — authentication across the environment is visible in one place.
 
 This is the identity-hygiene counterpart to PAM's credential control: fewer, centrally-governed identities are inherently more secure than sprawling local accounts. The lab models the deprovisioning benefit.
 
 ## Consistent access control
 
-AD Bridge underpins **consistent access control**: because access on non-Windows systems now derives from **AD group membership**, the same governance that applies to Windows — [identity governance from SailPoint (CXXXII)](../../volume-132-sailpoint-certifications/README.md), group-based least privilege — extends to the Linux/Unix/Mac estate. Identity becomes uniform across the organization rather than fragmented by platform. The lab synthesizes.
+AD Bridge underpins **consistent access control**: because access on non-Windows systems now derives from **AD group membership**, the same governance that applies to Windows — [identity governance from SailPoint (CXXXII)](../../volume-132-sailpoint-certifications/README.md), group-based least privilege — extends to the Linux/Unix/Mac environment. Identity becomes uniform across the organization rather than fragmented by platform. The lab synthesizes.
 
 ## Hands-On Lab
 
@@ -69,7 +69,7 @@ print("password policy, audit) apply everywhere. Fewer, governed identities = mo
 EOF
 ```
 
-**Expected result:** Without AD Bridge, offboarding requires finding and disabling a local account on every non-Windows host (easy to miss one, leaving an orphaned login); with AD Bridge, disabling one AD account ends access everywhere at once. The AD Bridge lesson is that scattered local accounts multiply and linger as independent, unreviewed credentials, while bridging to AD makes each person one governed identity across the whole estate, so central controls apply uniformly.
+**Expected result:** Without AD Bridge, offboarding requires finding and disabling a local account on every non-Windows host (easy to miss one, leaving an orphaned login); with AD Bridge, disabling one AD account ends access everywhere at once. The AD Bridge lesson is that scattered local accounts multiply and linger as independent, unreviewed credentials, while bridging to AD makes each person one governed identity across the whole environment, so central controls apply uniformly.
 
 **Negative test:** Managing Linux/Unix/Mac with independent local accounts alongside AD for Windows. Identities fragment by platform, offboarding misses hosts, and each local account is a separate credential to steal; AD Bridge consolidates to one directory and one revocation.
 
@@ -80,4 +80,4 @@ EOF
 - [ ] AD Bridge understood — extending Active Directory authentication and policy to Linux/Unix/Mac.
 - [ ] Unified authentication, SSO, and Group Policy for non-Windows systems understood.
 - [ ] The consolidation benefit understood — one identity, central deprovisioning, consistent policy.
-- [ ] AD Bridge's role in consistent, estate-wide access control recognized.
+- [ ] AD Bridge's role in consistent, environment-wide access control recognized.

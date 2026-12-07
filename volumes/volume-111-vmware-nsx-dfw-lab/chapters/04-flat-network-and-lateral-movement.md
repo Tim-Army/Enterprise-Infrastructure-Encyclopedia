@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Confirm the default DFW allows everything, so the estate starts flat.
+- Confirm the default DFW allows everything, so the environment starts flat.
 - Demonstrate the operator-to-database lateral movement across one subnet.
 - Name the legitimate flows the rulebase must preserve.
 

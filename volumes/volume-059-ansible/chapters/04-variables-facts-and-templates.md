@@ -20,7 +20,7 @@ variables/facts — the same intent-to-config pattern as elsewhere, applied by A
 ## Design Considerations
 
 Keep variables in **group_vars/host_vars** and pass overrides via **extra-vars** for
-one-offs. Use **facts** to make plays adapt to each host (OS, IP). **Register** results to
+one-time cases. Use **facts** to make plays adapt to each host (OS, IP). **Register** results to
 branch on them. Use **`template`** (not `copy` with inline content) for generated config.
 
 ## Implementation and Automation

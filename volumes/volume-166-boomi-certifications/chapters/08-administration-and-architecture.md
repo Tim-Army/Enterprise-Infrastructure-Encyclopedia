@@ -32,7 +32,7 @@ The split into Windows and Linux Operational Administrator credentials reflects 
 
 **Architects** design **how** integrations and runtimes are structured at scale — the decisions that make a Boomi implementation robust, performant, and governable. Boomi has two Associate Architect credentials:
 
-- **Associate Integration Architect** — validates designing **integration solutions**: patterns, reuse, error handling, and how many processes fit together into a coherent architecture rather than a sprawl of one-off flows.
+- **Associate Integration Architect** — validates designing **integration solutions**: patterns, reuse, error handling, and how many processes fit together into a coherent architecture rather than a sprawl of one-time flows.
 - **Associate Runtime Architect** — validates designing the **runtime topology** ([Ch 3](03-atoms-molecules-atom-clouds.md)): choosing Atom vs Molecule vs Atom Cloud, sizing and clustering for load and HA, and **placing runtimes** for data residency and connectivity.
 
 Architecture is where the earlier chapters come together: an architect decides the **process design patterns** (Integration Architect) and the **runtime deployment topology** (Runtime Architect) for the whole implementation. The lab makes an architecture decision.

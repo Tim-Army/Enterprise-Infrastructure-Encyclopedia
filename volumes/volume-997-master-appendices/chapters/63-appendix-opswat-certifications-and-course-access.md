@@ -15,7 +15,7 @@ each), plus a 3-day MetaDefender Platform Bootcamp and instructor-led options; t
 Expert** designation is the expert tier. Register on opswatacademy.com.
 
 > **Currency.** The **free-vs-paid split can shift**, and **some Associate certifications carry a
-> validity window** (Credly shows expiry) — re-verify which certs are free and their validity on
+> validity window** (Credly shows expiration) — re-verify which certs are free and their validity on
 > opswatacademy.com/Credly before planning. MetaDefender products and the Professional cert lineup
 > evolve; confirm the current catalog.
 
