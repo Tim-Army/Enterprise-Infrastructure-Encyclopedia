@@ -12701,8 +12701,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var sw = switchesOn(), others = SETS.filter(function (s) { return setOn(s.id) && s.prefix; }), hosts = v.hosts || [];
     // The Workstation build ships Get-Lab201State.ps1, which answers the start-up questions by reading the machines and the switches.
     var ws = p.exe === 'Deploy-Lab201-Workstation.ps1';
-    var swArgs = sw ? " -SwitchA '" + v.sw.name.a + '=' + v.swAddr.eff.a.oob + "' -SwitchB '" + v.sw.name.b + '=' + v.swAddr.eff.b.oob + "'" : '';
-    var stateStep = '2. Determine the state yourself. Do not ask the user what exists. Run this read-only script first, and show the user the command: `pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1' + swArgs + '`. It reports whether the machines exist, are running, have finished first boot, and have the `baseline-201` snapshot' + (sw ? ', and it pings and tests SSH on the two switches from this PC' : '') + '. Its last line, `NEXT=`, says what to do next, and follow that line. Building the machines or restoring the baseline changes them, so each needs the user\'s go-ahead first.' + (sw ? ' A switch that does not answer from this PC does not decide the switch labs by itself. When a switch answers, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab.' : '');
+    // The state check looks for the machines where the build script puts them. A folder that is typed goes to both,
+    // written as RUN.txt writes it. With no folder, each script works out the same default. In a build with no lab
+    // set on the switches, -NoSwitches keeps the state check from sending anything to a switch.
+    var vmRoot = state.params.vmroot, vmArg = ws && vmRoot ? ' -VmRoot ' + psQuote(homePath(vmRoot)) : '';
+    var swArgs = sw ? " -SwitchA '" + v.sw.name.a + '=' + v.swAddr.eff.a.oob + "' -SwitchB '" + v.sw.name.b + '=' + v.swAddr.eff.b.oob + "'" : ' -NoSwitches';
+    var stateStep = '2. Determine the state yourself. Do not ask the user what exists. Run this read-only script first, and show the user the command: `pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1' + vmArg + swArgs + '`. It reports whether the machines exist, are running, have finished first boot, and have the `baseline-201` snapshot' + (sw ? ', and it pings and tests SSH on the two switches from this PC' : '. With `-NoSwitches` it sends nothing to a switch, because this build has no lab set on the switches') + '. Its last line, `NEXT=`, says what to do next, and follow that line. Building the machines or restoring the baseline changes them, so each needs the user\'s go-ahead first.' + (sw ? ' A switch that does not answer from this PC does not decide the switch labs by itself. When a switch answers, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab.' : '');
     var setNames = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name + ' (Volume ' + s.roman + ')'; });
     var docsOf = function (s, shared) { return ALL_WALKTHROUGHS.filter(function (w) { return w.set === s.id && !!w.shared === shared; }).map(function (w) { return '`' + w.short + '`'; }); };
     // A lab to show as an example: the first requirement lab of the build, and the first one with a prefix.
@@ -14037,7 +14041,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
       C.addrSlots(b).forEach(function (sl) {
         var inp = tr.querySelector('[data-f=addr][data-slot="' + sl.key + '"]'), msg = tr.querySelector('[data-m=addr][data-slot="' + sl.key + '"]');
         var def = C.mapDef(sl.def, C.validIpv4Prefix(S.v4) ? S.v4 : C.OLD_V4, v.sub), parts = def.split('/');
-        inp.placeholder = def; inp.disabled = !inc || parts[1] !== '24';
+        // retagPage writes each placeholder again from data-ph at the end of refresh, so the default goes there too.
+        inp.placeholder = def; inp.setAttribute('data-ph', def); inp.disabled = !inc || parts[1] !== '24';
         var err = inc && v.addr.err[b.name] ? v.addr.err[b.name][sl.key] : '';
         inp.className = 'addr' + (err ? ' err' : (inc && r.addr[sl.key] && !err ? ' chg' : '')); msg.textContent = err || '';
       });
@@ -14067,7 +14072,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       var on = !!S.subnetOn[s], sin = document.querySelector('[data-sub="' + s + '"]'), smsg = document.querySelector('[data-m=submsg][data-seg="' + s + '"]'), serr = v.sub.err[s];
       var set = v.sub.typed.indexOf(s) >= 0;
       sub.textContent = v.sub.cidr[s]; sub.style.display = on ? 'none' : ''; sub.className = 'sub';
-      sin.style.display = on ? '' : 'none'; sin.placeholder = v.sub.def[s];
+      sin.style.display = on ? '' : 'none'; sin.placeholder = v.sub.def[s]; sin.setAttribute('data-ph', sin.placeholder);
       if (document.activeElement !== sin && sin.value !== (S.subnets[s] || '')) sin.value = S.subnets[s] || '';
       sin.className = 'addr subin' + (serr ? ' err' : set ? ' chg' : '');
       smsg.className = 'msg ' + (serr ? 'bad' : 'warn');
@@ -14872,6 +14877,33 @@ document.getElementById("eieBack").addEventListener("click", function () {
       swSvg.indexOf('>Mgmt port ' + sub4(0, 11) + '; SVI ' + sub4(M4, 11) + '<') > 0 && swSvg.indexOf('>Mgmt port ' + sub4(0, 6) + '; SVI ' + sub4(M4, 12) + '<') > 0 &&
       swSvg.indexOf(', ' + v.sw.name.a + ' .' + (num(sub4(0, 11)) % 256) + ', ' + v.sw.name.b + ' .' + (num(sub4(0, 6)) % 256)) > 0,
       'the state check and the picture also use an out-of-band address that you type for the aggregation switch');
+    // The state check gets the folder of the machines that RUN.txt gives the build script, written in the same way,
+    // and no folder when the field is empty. A build with no lab set on the switches gets -NoSwitches.
+    var stCall = '-File .\\Get-Lab201State.ps1', stArgs = function () { var t = C.claudeText(m, v, []), a = t.indexOf(stCall); return a < 0 ? 'no state check' : t.slice(a + stCall.length, t.indexOf('`', a)); };
+    var stSw = function () { return " -SwitchA '" + v.sw.name.a + '=' + sub4(0, 11) + "' -SwitchB '" + v.sw.name.b + '=' + sub4(0, 12) + "'"; };
+    swTry({}, null, 'workstation');
+    var stNone = stArgs() === stSw() && C.commandText(m).indexOf('-VmRoot') < 0;
+    S.params.vmroot = 'F:\\Virtual Machines';
+    var stQuoted = stArgs() === " -VmRoot 'F:\\Virtual Machines'" + stSw() && C.commandText(m).indexOf("  -VmRoot 'F:\\Virtual Machines'") > 0;
+    S.params.vmroot = 'E:\\VMs\\lab201';
+    var stPlain = stArgs() === ' -VmRoot E:\\VMs\\lab201' + stSw() && C.commandText(m).indexOf('  -VmRoot E:\\VMs\\lab201') > 0;
+    // A folder under ~ is written out with the folder of the Windows user, as in RUN.txt.
+    S.params.vmroot = '~\\VMs'; S.params.user = 'lab user';
+    var stHome = stArgs() === " -VmRoot 'C:\\Users\\lab user\\VMs'" + stSw() && C.commandText(m).indexOf("  -VmRoot 'C:\\Users\\lab user\\VMs'") > 0;
+    // Whatever RUN.txt writes for a folder, the state check gets the same text. These folders have an apostrophe, a
+    // character that RUN.txt leaves outside quotation marks, a backslash at the end, and blanks alone. The check
+    // holds that the two files agree, not how such a folder is quoted, apart from the apostrophe, which is doubled.
+    var stRun = function () { var r = /^  -VmRoot (.*?)(?: `)?$/m.exec(C.commandText(m)); return r ? r[1] : null; };
+    var stSame = function (f) { S.params.vmroot = f; var run = stRun(); return run !== null && stArgs() === ' -VmRoot ' + run + stSw(); };
+    var stOdd = ["E:\\it's here", 'E:\\VMs(old)', 'E:\\$lab\\VMs', 'E:\\VMs\\', 'E:\\a b\\', '  '].filter(function (f) { return !stSame(f); });
+    S.params.vmroot = "E:\\it's here";
+    ok(stNone && stQuoted && stPlain && stHome && stOdd.length === 0 && stArgs() === " -VmRoot 'E:\\it''s here'" + stSw(),
+      'the state check of a Workstation build gets the folder of the machines as RUN.txt gives it to the build script, and no folder when the field is empty');
+    swTry({}, function () { C.SETS.forEach(function (s) { if (s.switches) S.sets[s.id] = false; }); S.params.vmroot = 'F:\\Virtual Machines'; }, 'workstation');
+    var stOff = C.claudeText(m, v, []);
+    ok(!C.switchesOn() && stArgs() === " -VmRoot 'F:\\Virtual Machines' -NoSwitches" && stOff.indexOf('With `-NoSwitches` it sends nothing to a switch, because this build has no lab set on the switches. Its last line, `NEXT=`') > 0 &&
+      stOff.indexOf('-SwitchA') < 0 && stOff.indexOf('pings and tests SSH') < 0,
+      'in a Workstation build with no lab set on the switches, the state check gets -NoSwitches in place of the two switches');
     // The choices file keeps what you typed, also what the page refuses, so that the field shows it with its reason.
     swTry({ 'a.oob': sub4(0, 5), 'b.svi': 'ten' });
     var swFile = C.choicesText(), swJson = JSON.parse(swFile).switchAddresses;
@@ -15908,6 +15940,32 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(v64.range.cidr === '10.77.64.0/' + rng.len && seg40() === str(at7764[5]) + pl(5) && fwText().indexOf('set dst 10.77.64.0 ') > 0 && vlanOf(2) === '2' && vlanOf(8) === '8' &&
       $('vlanex').textContent === 'segment 2 (' + SEGNAMES[2] + ') is VLAN 2' && netRow(13).indexOf('13 (VNI 13)') > 0 && netRowIds()[0] === 0 && netRow(0).indexOf('10.77.64.0' + pl(0)) > 0 && body().indexOf('"ipv4": "' + str(at7764[2]) + pl(2) + '"') > 0,
       'a supernet that starts elsewhere moves the subnets of the lab, and the VLAN IDs stay the numbers of their segments');
+    // The placeholder of a machine address and of a Set subnet field is the default of the build, so it moves with
+    // the supernet. retagPage writes each placeholder again from data-ph, so both must hold the default.
+    var phSvc = C.BASE.vms.filter(function (b) { return b.role === 'services'; })[0], phSlot = C.addrSlots(phSvc)[0], phNet = C.bookNet(num(phSlot.def.split('/')[0])), phHost = num(phSlot.def.split('/')[0]) - book[phNet];
+    var phIs = function (sel, want) { var el = document.querySelector(sel); return !!el && el.placeholder === want && el.getAttribute('data-ph') === want; };
+    var phAddr = '[data-f=addr][data-vm="' + phSvc.name + '"][data-slot="' + phSlot.key + '"]', phSubs = function () { return SEGMENTS.every(function (s) { return phIs('[data-sub="' + s + '"]', document.querySelector('[data-m=subnet][data-seg="' + s + '"]').textContent); }); };
+    var phMoved = phNet >= 0 && phHost > 0 && str(at7764[phNet] + phHost) + pl(phNet) !== phSlot.def && phIs(phAddr, str(at7764[phNet] + phHost) + pl(phNet)) && phIs('[data-sub="5"]', str(at7764[5]) + pl(5)) && phSubs();
+    // The same holds for a machine that is left out and for a subnet that is typed. The machine goes out first, so
+    // its field has to follow a default that moves while the machine is out. A choices file draws the tables again
+    // before refresh() runs, so the placeholders are read once more after that.
+    var phOut = C.BASE.vms.filter(function (b) { return b.name !== phSvc.name && C.addrSlots(b).length === 1 && C.bookNet(num(C.addrSlots(b)[0].def.split('/')[0])) === phNet; })[0], phOutSlot = C.addrSlots(phOut)[0], phOutHost = num(phOutSlot.def.split('/')[0]) - book[phNet];
+    var phOutAddr = '[data-f=addr][data-vm="' + phOut.name + '"][data-slot="' + phOutSlot.key + '"]', phBox = function () { return document.querySelector('input[data-vm="' + phOut.name + '"][data-f="include"]'); }, phAt = at7764[phNet] + 64 * netSize(phNet);
+    var phTypedIs = function () { return phIs(phAddr, str(phAt + phHost) + pl(phNet)) && phIs(phOutAddr, str(phAt + phOutHost) + pl(phNet)) && phIs('[data-sub="' + phNet + '"]', str(phAt) + pl(phNet)) && phSubs(); };
+    var phWasIn = phBox().checked && phIs(phOutAddr, str(at7764[phNet] + phOutHost) + pl(phNet));
+    phBox().click(); document.querySelector('[data-subon="' + phNet + '"]').click(); type('input[data-sub="' + phNet + '"]', str(phAt) + pl(phNet));
+    var phTyped = phWasIn && !phBox().checked && !C.validateAll().sub.err[phNet] && C.validateAll().sub.cidr[phNet] === str(phAt) + pl(phNet) && phTypedIs();
+    renderMachines(); renderVlans(); refresh();
+    var phDrawn = phTypedIs();
+    // The typed subnet is taken out again with the focus in the table, where the rows stay as they are and the field
+    // is not drawn again. The emptied field then has to show the subnet of the page, and not the one that was typed.
+    var phSub = document.querySelector('input[data-sub="' + phNet + '"]'); phSub.focus();
+    type('input[data-sub="' + phNet + '"]', '');
+    var phEmptied = phIs('[data-sub="' + phNet + '"]', str(at7764[phNet]) + pl(phNet)) && phIs(phAddr, str(at7764[phNet] + phHost) + pl(phNet)) && phSubs();
+    phSub.blur(); $('vlans').dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    document.querySelector('[data-subon="' + phNet + '"]').click(); phBox().click();
+    ok(phMoved && phTyped && phDrawn && phEmptied && phBox().checked && !S.subnetOn[phNet] && phIs(phAddr, str(at7764[phNet] + phHost) + pl(phNet)) && phIs(phOutAddr, str(at7764[phNet] + phOutHost) + pl(phNet)) && phSubs(),
+      'the placeholders of a machine address and of the Set subnet fields show the defaults of a supernet that starts elsewhere');
     type('#rnet', '10.77.0.8');
     ok(/err/.test($('rnet').className) && $('rnetmsg').textContent.indexOf('cannot start at 10.77.0.8. Start at 10.77.0.0 or ') > 0, 'a first address that cannot hold the subnets of the lab is refused, with the nearest ones that can');
     type('#rnet', '8.8.8.0/24');
@@ -15918,9 +15976,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     type('#rnet', '10.77.64.0'); rbox('net').click();
     var bookNet = C.validateAll().range.cidr, netCleared = !rbox('net').checked && !C.supernetSet() && S.v4 === C.OLD_V4 && $('rnet').style.display === 'none' && $('rnetv').style.display === '' && $('rnetv').textContent === bookNet && bookNet.indexOf(C.OLD_V4 + '.0.0/') === 0 &&
       seg40() === cidr4(5) && vlanOf(2) === '2' && $('rnetnote').textContent.indexOf('The smallest block that holds') > 0;
+    var phBack = phIs(phAddr, phSlot.def) && phIs(phOutAddr, phOutSlot.def) && phIs('[data-sub="5"]', cidr4(5)) && phSubs();
     rbox('net').click();
     ok(netCleared && rbox('net').checked && C.supernetSet() && S.rangeOn.net && $('rnet').style.display === '' && $('rnet').value === bookNet && C.validateAll().range.cidr === bookNet && seg40() === cidr4(5),
       'clearing the Override box of the supernet takes the plan of Chapter 999 back, and ticking it starts from the supernet of the page');
+    ok(phBack, 'with the plan of Chapter 999 back, the placeholders of a machine address and of the Set subnet fields show its defaults again');
     type('#rnet', '10.77.0.0');
     ok(inetBox('svc-201a').checked && inetBox('svc-201b').checked && !inetBox('admin-201').checked && !inetBox('gw-201') && fwText().indexOf('set comment "svc-201a"') > 0 && fwText().indexOf('set comment "admin-201"') < 0, 'the hosts of the NTP servers have internet access from the start');
     inetBox('admin-201').click(); inetBox('svc-201a').click();

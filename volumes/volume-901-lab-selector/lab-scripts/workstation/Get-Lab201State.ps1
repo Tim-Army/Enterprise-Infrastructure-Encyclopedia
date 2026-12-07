@@ -1,18 +1,25 @@
 # Get-Lab201State.ps1
 # Read-only. Answers the start-up questions for the Lab 201 walkthrough by checking the
 # machines and the switches, so nobody has to be asked. It changes nothing: it only reads
-# the VMX files, runs vmrun list, readVariable and listSnapshots, and sends a ping and a
-# TCP connection test to the switches.
+# the manifest, looks for the VMX files, runs vmrun list, readVariable and listSnapshots,
+# and sends a ping and a TCP connection test to the switches. Without -VmRoot it also
+# reads the preferences file of Workstation, to find the folder that the build script
+# uses when it gets no -VmRoot. With -NoSwitches it sends nothing to a switch.
 #
 # Usage (from this folder):
 #   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1
-#   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1 -VmRoot 'F:\Virtual Machines'
+#   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1 -VmRoot 'E:\VMs\lab201'
 #   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1 -SwitchA 'sw-648f-1=10.200.0.11' -SwitchB 'sw-2048f-1=10.200.0.12'
+#   pwsh -ExecutionPolicy Bypass -File .\Get-Lab201State.ps1 -NoSwitches
 #
 # Output: one line per answer, then a NEXT line that says which step comes next.
 
 param(
-  [string] $VmRoot = 'F:\Virtual Machines',
+  # The folder that holds the machines, with one folder for each machine. Without it, the script looks where
+  # Deploy-Lab201-Workstation.ps1 builds them without -VmRoot: in a lab201 folder inside Workstation's default folder
+  # for virtual machines. The CLAUDE.md of a build passes the folder that was typed on the Lab Selector, if one was,
+  # which is the folder that RUN.txt gives the build script.
+  [string] $VmRoot = '',
   [string] $WorkstationDir = '',
   [string] $Manifest = (Join-Path $PSScriptRoot 'common\lab201-vms.json'),
   [string] $SnapshotName = 'baseline-201',
@@ -22,10 +29,26 @@ param(
   # Plain strings, because a table parameter cannot be passed with -File.
   [string] $SwitchA = 'sw-648f-1=10.200.0.11',
   [string] $SwitchB = 'sw-2048f-1=10.200.0.12',
+  # For a build with no lab set on the switches: nothing is sent to a switch, and -SwitchA and -SwitchB are not read.
+  # The CLAUDE.md of such a build passes it.
+  [switch] $NoSwitches,
   [int] $TcpTimeoutMs = 2000
 )
 
 $ErrorActionPreference = 'Stop'
+
+function Get-DefaultVmRoot {
+  # The default of Deploy-Lab201-Workstation.ps1, so that both scripts look in one folder: a lab201 folder inside
+  # Workstation's default folder for virtual machines, which is the one set in Preferences, or Documents\Virtual Machines.
+  $vmHome = $null
+  $prefs = Join-Path $env:APPDATA 'VMware\preferences.ini'
+  if (Test-Path $prefs) {
+    $line = Get-Content $prefs | Where-Object { $_ -match '^\s*prefvmx\.defaultVMPath\s*=\s*"(.+)"\s*$' } | Select-Object -First 1
+    if ($line) { $vmHome = $line -replace '^\s*prefvmx\.defaultVMPath\s*=\s*"(.+)"\s*$', '$1' }
+  }
+  if (-not $vmHome) { $vmHome = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Virtual Machines' }
+  return (Join-Path $vmHome 'lab201')
+}
 
 function Find-Vmrun {
   param([string] $Dir)
@@ -81,6 +104,9 @@ $total = $names.Count
 Write-Output "machines_in_manifest=$total"
 
 # 3. Machines present, running, built and baselined
+# Without -VmRoot the folder is a guess, as it is for the build script: the machines may be in another folder.
+$vmRootGiven = [bool] $VmRoot
+if (-not $VmRoot) { $VmRoot = Get-DefaultVmRoot }
 $running = @(& $vmrun -T ws list 2>$null)
 $present = @(); $missing = @(); $runningNames = @(); $baselined = @(); $noBaseline = @()
 $states = [ordered]@{}
@@ -115,7 +141,13 @@ $failed  = @($states.GetEnumerator() | Where-Object { $_.Value -eq 'failed' } | 
 # sign or a blank, as two values pasted into one do. The script does not check an address further.
 $switchList = @()
 $switchValuesBad = 0
-foreach ($pair in @($SwitchA, $SwitchB)) {
+$pairs = @($SwitchA, $SwitchB)
+if ($NoSwitches) {
+  # No lab of the build runs on the switches, so no value is read and nothing is sent.
+  $pairs = @()
+  Write-Output 'switches=not tested (-NoSwitches: this build has no lab set on the switches)'
+}
+foreach ($pair in $pairs) {
   $name, $addr = "$pair" -split '=', 2
   $name = "$name".Trim(); $addr = "$addr".Trim()
   $addrBad = $addr -match '[=\s]'
@@ -144,7 +176,10 @@ foreach ($sw in $switchList) {
 
 # 5. The next step, decided from the answers above
 if ($present.Count -eq 0) {
-  $next = 'Build the machines: RUN.txt step 1 (-WhatIf preview) first, then step 2 after the user gives the go-ahead. The build changes the machines.'
+  # Before a build, the reader should know which folder was looked in: the machines of a lab that was built into
+  # another folder are found with -VmRoot, and a second build would not find them either.
+  $where = if ($vmRootGiven) { 'the folder that -VmRoot names' } else { 'the default folder of the build script' }
+  $next = "No lab machine is in $VmRoot, $where. If the lab was built into another folder, run this script again with that folder as -VmRoot. If it was not built yet, build the machines: RUN.txt step 1 (-WhatIf preview) first, then step 2 after the user gives the go-ahead. The build changes the machines."
 } elseif ($missing.Count) {
   $next = "Some machines are missing ($($missing -join ', ')). Show the preview from RUN.txt step 1, then ask for the go-ahead before step 2."
 } elseif ($failed.Count) {

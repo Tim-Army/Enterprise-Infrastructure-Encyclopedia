@@ -91,9 +91,15 @@ Section 7 of the Lab Selector also takes the two management addresses of each
 switch: one on the out-of-band network and one in the Switch-Mgmt segment. The
 walkthroughs, the picture, and `LAB-VALUES.md` then name the addresses of your
 build. In a Workstation build with a lab set that runs on the switches,
-`CLAUDE.md` passes the host name and the out-of-band management address of
-each switch to `Get-Lab201State.ps1`, the read-only state check that Claude
-runs first, as `-SwitchA` and `-SwitchB`.
+`CLAUDE.md` passes the host name and the out-of-band management address of each
+switch to `Get-Lab201State.ps1`, the read-only state check that Claude runs
+first, as `-SwitchA` and `-SwitchB`. In a Workstation build with no lab set on
+the switches, it passes `-NoSwitches`, and the state check sends nothing to a
+switch. The state check looks for the machines where the build script puts
+them. When you typed a folder for the machines on the page, `CLAUDE.md` passes
+it as `-VmRoot`, as `RUN.txt` does for the build script. With no folder, both
+scripts take the `lab201` folder inside the folder that Workstation uses for
+virtual machines.
 
 Claude logs each step in `PROGRESS.md`, as a table with the columns Lab, Step,
 Result, Date, Note, and Evidence. When the tests of a lab are finished, it adds

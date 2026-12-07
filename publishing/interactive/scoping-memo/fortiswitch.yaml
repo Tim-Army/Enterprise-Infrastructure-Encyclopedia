@@ -124,12 +124,6 @@ scope_and_toe_description:
         capacity 720 Gbps duplex, 1071 Mpps, 64 k MAC addresses, 4 k VLANs, 8 MB
         packet buffers, 4 GB DDR4 memory. Advanced Features License SKU
         FS-SW-LIC-600.
-  hardware_platforms_sources: >-
-    Fortinet FortiSwitch Secure Campus datasheet (648F-FPOE and the 600 series
-    license); Fortinet FortiSwitch Campus Core and Data Center Series datasheet
-    and FS-2048F Quick Start Guide (2048F and the 2000 series license);
-    FortiSwitch Ordering Guide (power supplies). The role of each model in the
-    deployment is for the program to fill in.
   toe_documentation:
     description: "The documentation versions used are recorded here so the assessment can be repeated. Documentation outside this list is not relied on to configure or assess the switch."
     documents:

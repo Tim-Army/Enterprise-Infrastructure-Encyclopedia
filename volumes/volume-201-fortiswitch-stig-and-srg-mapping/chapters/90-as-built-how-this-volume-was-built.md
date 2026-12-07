@@ -757,12 +757,14 @@ follows the title of the memos. The name of a diagram was a question to the
 owner that got no answer, so the session that made the change chose the form:
 it puts a diagram beside the files of its memo in a list of files.
 
-The FortiSwitch memo still has the 159 blocks of the Word file of 2026-10-29,
-and nine of them were worded anew: the title, the status line, which is now
+The FortiSwitch memo has 157 of the 159 blocks of the Word file of 2026-10-29.
+On 2026-12-07 the paragraph of sources under the table of hardware platforms
+went out, with the empty paragraph after it, as the end of this section
+records. Nine blocks were worded anew: the title, the status line, which is now
 empty and is not printed, the header, the first row of the revision history,
 gate G3 (now G3 Initial), the caption of Figure 1, which names the files of the
 lab diagram, the milestone of gate G3 (now Initial submission), and the
-examples under Version Control and Review Cadence. The text of the other 150
+examples under Version Control and Review Cadence. The text of the other 148
 blocks is the text of that Word file.
 
 The page is one self-contained file. It holds a copy of each record and each
@@ -1073,49 +1075,55 @@ Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-07 it made 481 checks. One
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-07 it made 485 checks. One
   check compares the text that the page writes for the FortiSwitch memo with a
   fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
   template, that check leaves out the nine blocks that were worded anew and
-  covers the other 150. A second fingerprint holds the nine blocks: they have
-  the words that the rules of the owner gave them, and every other word in them
-  is a word of that Word file. A check of its own holds the caption of Figure 1
-  word for word, with the new name of the files of the diagram. Four checks for
-  each memo hold the rules of a template. One holds four fields: no status
-  word, no version number in the header, a date alone in the Date field, and
-  one row in the revision history. One holds that the letters of the word draft
-  stand nowhere in the memo, also not with a character between them that cannot
-  be seen, that `[Memo ID]` alone is the memo ID, and that the one row has the
-  version 0.1 and the date of the header. One holds that those letters stand
-  nowhere in the text of an SVG lab diagram either. One holds that the files
-  are named after the product alone. Two more hold the title: each memo has the
-  title Approved Scoping Memo with its product, and where a memo names another
-  memo by its title, that title is the title of a memo of the page, and no more
-  words belong to it. Such a title ends at a quotation mark, at a closing
-  parenthesis, at the words "and" and "or", and at a punctuation mark that a
-  blank, a quotation mark, or a line end follows. Two more hold the names of
-  the files: the name of the files of each memo is its title, with a hyphen in
-  the place of the colon and of each space, and every name of a Word file under
-  Version Control is the name that the page gives to a copy of the first
-  version for the versions folder, with the version of the revision row and the
-  date of the header. Five checks for each memo hold the names of the page and
-  of the lab diagram: the diagram is named after the files of the memo, in the
-  record and on the page; one block of the memo, the caption of Figure 1, names
-  its files, with each kind of file that the page hands out; a record that
-  names the diagram by its former name still gets the published diagram; the
-  Word file names the page as the program that wrote it; and the figure of the
-  Word file has the name of the diagram. Four more hold the name of the page in
-  its heading and in the title of its tab, the name of a diagram that its
-  record does not name, the name of one that its record names, and the rule
-  that a record of a product with no published memo gets no published diagram.
-  Two more for each memo hold its tables: the page knows every table of the
-  memo, and the table of the test devices has its set column widths and stays
-  on one page. One more holds the button of the memo, with the product, the
-  date, and the words As published. The record of the ninth commit, near the
-  end of this section, names the other checks that came on 2026-12-05, and the
-  record of the twelfth commit names those that came on 2026-12-07. A wait of
-  the self-test counts 200 looks of 20 milliseconds and does not ask the clock,
-  so it also ends when the clock of the computer stands still or jumps. A
+  covers the other 148. The memo no longer has two blocks of that Word file,
+  the paragraph of sources under the table of hardware platforms and the empty
+  paragraph after it, and the check that counts the blocks names them. A second
+  fingerprint holds the nine blocks: they have the words that the rules of the
+  owner gave them, and every other word in them is a word of that Word file. A
+  check of its own holds the caption of Figure 1 word for word, with the new
+  name of the files of the diagram. Four checks for each memo hold the rules of
+  a template. One holds four fields: no status word, no version number in the
+  header, a date alone in the Date field, and one row in the revision history.
+  One holds that the letters of the word draft stand nowhere in the memo, also
+  not with a character between them that cannot be seen, that `[Memo ID]` alone
+  is the memo ID, and that the one row has the version 0.1 and the date of the
+  header. One holds that those letters stand nowhere in the text of an SVG lab
+  diagram either. One holds that the files are named after the product alone.
+  Two more hold the title: each memo has the title Approved Scoping Memo with
+  its product, and where a memo names another memo by its title, that title is
+  the title of a memo of the page, and no more words belong to it. Such a title
+  ends at a quotation mark, at a closing parenthesis, at the words "and" and
+  "or", and at a punctuation mark that a blank, a quotation mark, or a line end
+  follows. Two more hold the names of the files: the name of the files of each
+  memo is its title, with a hyphen in the place of the colon and of each space,
+  and every name of a Word file under Version Control is the name that the page
+  gives to a copy of the first version for the versions folder, with the
+  version of the revision row and the date of the header. Five checks for each
+  memo hold the names of the page and of the lab diagram: the diagram is named
+  after the files of the memo, in the record and on the page; one block of the
+  memo, the caption of Figure 1, names its files, with each kind of file that
+  the page hands out; a record that names the diagram by its former name still
+  gets the published diagram; the Word file names the page as the program that
+  wrote it; and the figure of the Word file has the name of the diagram. Four
+  more hold the name of the page in its heading and in the title of its tab,
+  the name of a diagram that its record does not name, the name of one that its
+  record names, and the rule that a record of a product with no published memo
+  gets no published diagram. Two more for each memo hold its tables: the page
+  knows every table of the memo, and the table of the test devices has its set
+  column widths and stays on one page. One more holds the button of the memo,
+  with the product, the date, and the words As published. One more for each
+  memo holds that the heading TOE Documentation follows the table of the
+  platforms at once, and that the memo has no paragraph of sources. One holds,
+  on a memo made for the purpose, that the page still prints such a paragraph
+  for a memo that has one. The record of the ninth commit, near the end of this
+  section, names the other checks that came on 2026-12-05, and the record of
+  the twelfth commit names those that came with it on 2026-12-07. A wait of the
+  self-test counts 200 looks of 20 milliseconds and does not ask the clock, so
+  it also ends when the clock of the computer stands still or jumps. A
   self-test that stops at a fault of the page ends with a verdict too. Before
   it does, it takes its stand-ins for the storage, for the clock, and for the
   question of the browser out of the tab.
@@ -1125,7 +1133,8 @@ Three checks keep the page correct:
   same, and no pixel differs at 60 dots per inch. The comparison was made on
   2026-12-02 and again on 2026-12-03, after the corrections. Since 2026-12-04
   the file of the page differs from the one of 2026-10-29 in the nine blocks
-  that were worded anew, and it still has 18 pages.
+  that were worded anew. Since 2026-12-07 it also has no paragraph of sources
+  under the table of hardware platforms. It still has 18 pages.
 - **The copy check.** `scripts/python/sync_scoping_memo.py --check` runs in
   `scripts/bash/validate.sh`. It fails when a copy in the page differs from
   its record or its diagram. It needs only the Python standard library. It
@@ -2282,6 +2291,104 @@ published page passed its 481 checks in a Chromium browser, with no message in
 the console of the browser. The published page opened the FortiManager memo
 with the new sentences of its record. The check wrote no file with the buttons
 of the published page.
+
+On 2026-12-07 the owner answered the question about the line of sources, which
+the corrections of the eighth check had left open: the line goes out of the
+FortiSwitch memo too, so that the three memos agree. The record lost its key
+`hardware_platforms_sources`. The memo now has 157 blocks: the 159 of the Word
+file of 2026-10-29 without the paragraph of sources and the empty paragraph
+after it. The last sentence of that paragraph said that the role of each model
+in the deployment is for the program to fill in. The table still says so: the
+role of each model holds an open item in square brackets. No other word of the
+memo changed. The memo got no row in its revision history and no version
+number, because it is a template. The page still prints a paragraph of sources
+for a memo that has one, which is a key that ends in `_sources` and holds a
+text. The record of 2026-10-29 has that key, so the page still writes that memo
+with its paragraph.
+
+The self-test got four checks and has 485. One for each memo holds that the
+heading TOE Documentation follows the table of the platforms at once, so that
+nothing stands under that table, whatever its key and its shape, and that no
+block of the memo is a paragraph of sources. No memo of the page shows that way
+of the page any more, so the fourth check holds it on a memo made for the
+purpose: the paragraph stands under its table, on the page and in the Word
+file, where it has small italic letters. On the page it keeps the path of its
+key, so that a click on it opens its field, and its text is shown like any
+other text of a memo, with the name of a part in the place of its key. A list
+under such a key, and a text under a key that only ends in `sources`, are
+printed like any other key. The check that counts the blocks of the FortiSwitch
+memo now expects 157 and names the two blocks that went out. The fingerprint of
+the blocks that are not worded anew covers 148 blocks. It was computed from the
+page of this commit, after the comparison with the page of the twelfth commit
+that the next paragraph gives. The fingerprint of the nine blocks that are
+worded anew is the same as before.
+
+Before this commit, the blocks of the three memos were compared with those of
+the page of the twelfth commit. Blocks 28 and 29 of the FortiSwitch memo are
+gone, and every other block of the three memos is the same and in the same
+order. With the two blocks put back, the fingerprint of the twelfth commit
+holds. The self-test passed its 485 checks in the test tool that stands in for
+a browser and in a Chromium browser, with no message in the console of the
+browser. 19 copies of the page had one fault each. Ten faults were in the code
+that prints a paragraph of sources. Nine were in a record, among them the
+paragraph back in the FortiSwitch memo, a paragraph of sources in each of the
+two other memos, a list of sources and a note under the table of the platforms
+of the FortiAnalyzer memo, and a changed cell of the FortiSwitch memo. The
+self-test failed for each of the 19, with a verdict, in the check that was to
+find the fault. The browser wrote the files of each memo. The files of the
+FortiAnalyzer memo and of the FortiManager memo are the files from before, the
+Word file but for the time that it states. The YAML record of the FortiSwitch
+memo is the one from before without the six lines of the key, and its data
+equals the record of the repository. The text part of its Word file is the one
+from before without one stretch of 625 characters, which is the paragraph of
+sources and the empty paragraph after it. Its lab diagram is the same, byte for
+byte. The three Word files passed the schema validation again. LibreOffice
+rendered the Word file of the FortiSwitch memo again. It has 18 pages as
+before, and the 52 words of the paragraph are gone. The text of pages 4 to 13
+moved up, so heading rows of tables, which repeat at the top of a page, stand
+at other places. The test of the start outside the page passed its 25 checks.
+
+The change was reviewed on 2026-12-07, before its commit. One reviewer read the
+page, the record, and this chapter. A second then tried to refute each of its 3
+points and confirmed all of them. All three led to a correction. The check for
+each memo looked only for a block that the page prints as a paragraph of
+sources, and its message said that the memo has no such paragraph. A list of
+sources under the table of the platforms, or a text of sources under a key of
+another name, passed it in the FortiAnalyzer memo and in the FortiManager memo,
+whose blocks no check counts. The check now holds the place: the heading TOE
+Documentation follows the table at once. The check on the memo made for the
+purpose did not read the path that the paragraph keeps on the page, did not
+hold that only a key with `_sources` at its end makes such a paragraph, and did
+not hold that the text is shown like any other text. It now reads all three.
+The reviewer ran five faults that passed every check of the page as it was
+then, three in the code and two in a record. All five are among the 19 faults
+of the paragraph above, and the self-test now fails for each. The third point
+was a sentence of this chapter. It said that one of the faults changed one word
+of a cell, and that fault adds two words to the cell. The page of this commit
+differs from the page that the browser wrote the files from only inside its
+self-test, so the files were not written again. The self-test in the stand-in
+and in the browser, the 19 faults, and the test of the start outside the page
+ran on the page of this commit.
+
+A second reading of the corrected checks, on the same day, tried seven more
+faults in the stand-in, and each passed all 485 checks. The checks are left as
+they are. Four of the faults are in the code. The check of the paragraph holds
+for one phrase only that a key in its text is shown by the name of its part.
+The page replaces that phrase by a fixed rule, and the text of the check has no
+key that only the list of references names. No key of the check has `_sources`
+in its middle, so the check does not hold that the rule reads the end of the
+key. Its text has no open item in square brackets, so it does not hold that the
+page marks one there. No check reads the style of the paragraph on the page,
+where it has italic letters. Three of the faults are in a record, and they pass
+in the FortiAnalyzer memo and in the FortiManager memo, which no check of the
+self-test compares with a fixed text. Each puts a text of sources where it is
+no paragraph of its own: in a row at the foot of the table of the platforms, in
+a sentence at the end of the text under TOE Documentation, and under a key of
+another name further down. The check for each memo holds the place under the
+table and the kind of each block, and not the word `Sources:`. The reading also
+found that one of the nine faults in a record that are counted above puts the
+old words under a key that ends in `_sources`, so it is the first of the nine
+once more.
 
 ### The move from Volume CLXXII
 
