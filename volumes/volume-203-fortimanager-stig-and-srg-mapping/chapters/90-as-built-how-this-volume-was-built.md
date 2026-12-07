@@ -34,13 +34,13 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 
 | Part | Built | How | Later changes |
 | --- | --- | --- | --- |
-| [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), FortiManager feature, version, and SRG map | 2026-10-07 | One agent, as Chapter 13 of Volume CLXXII, from the five FortiManager New Features Guides (7.0 to 8.0), the FortiManager 8.0.1 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt` | CSV downloads for the SRG map tables (2026-10-08); FortiManager prerequisites table and column (2026-10-16); 3 prerequisite rows and 14 feature rows corrected after a check, with two notes on the limits (2026-12-05); 6 feature rows and three notes corrected after the tenth check (2026-12-06); 4 more feature rows corrected after a check of those corrections, on the same day |
+| [Chapter 01](01-fortimanager-feature-version-and-srg-map.md), FortiManager feature, version, and SRG map | 2026-10-07 | One agent, as Chapter 13 of Volume CLXXII, from the five FortiManager New Features Guides (7.0 to 8.0), the FortiManager 8.0.1 CLI Reference, and the October 2026 DISA library. The method was written down afterward as `PLAYBOOK.txt` | CSV downloads for the SRG map tables (2026-10-08); FortiManager prerequisites table and column (2026-10-16); 3 prerequisite rows and 14 feature rows corrected after a check, with two notes on the limits (2026-12-05); 6 feature rows and three notes corrected after the tenth check (2026-12-06); 4 more feature rows corrected after a check of those corrections, on the same day; prerequisite P16 and 4 feature rows corrected after the ninth check of the page (2026-12-07): the backup commands give the password for the content of the file, and the banner commands put the text in quotation marks |
 | CSV files | With the chapter | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCIII | 2026-11-20 | Chapter and `data/` files moved with `git mv` by the `/stig-volume-for` workflow; cross-references rewritten; pointer page left at Chapter 13 of Volume CLXXII | None |
-| [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). After the tenth check, on 2026-12-06, every lab but Labs 2.6 and 2.13 changed: a lab now makes the accounts, the profiles, the server entries, and the CA certificate that it needs. After a check of those corrections, on the same day, 14 labs changed, all but Labs 2.4, 2.13, and 2.15. After a second reading of that change, also on that day, Labs 2.2, 2.6, 2.7, 2.9, 2.10, and 2.16 changed again. The labs have not been run |
-| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. On 2026-12-05, after a check, Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one. Step 6 of Lab 999.1 now plans the two passwords of the SNMPv3 user and makes the manager ready for the traps. The chapter now names the three options of the labs that 8.0 added, the second syslog server and the SNMP manager among the hosts that take copies, and the FortiGate that Lab 2.14 deletes for its test. After the tenth check, on 2026-12-06, Lab 999.1 names the ports and the certificates of RADIUS and of syslog over TLS and the test administrators, Lab 999.3 sends the test message that its result names, and the chapter says that the baseline holds no profile of the labs and no test account. After a check of those corrections, on the same day, the chapter names the one test command that comes from the FortiAnalyzer reference, Lab 999.1 says where the server certificate of the unit is made, and its step 3 names Lab 2.9 beside Lab 2.5 for the authorization line of the TACACS+ entry. The lab has not been built |
+| [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). After the tenth check, on 2026-12-06, every lab but Labs 2.6 and 2.13 changed: a lab now makes the accounts, the profiles, the server entries, and the CA certificate that it needs. After a check of those corrections, on the same day, 14 labs changed, all but Labs 2.4, 2.13, and 2.15. After a second reading of that change, also on that day, Labs 2.2, 2.6, 2.7, 2.9, 2.10, and 2.16 changed again. On 2026-12-07, after the ninth check of the page, the backup commands of Labs 2.15 and 2.16 give the password for the content of the file, the banner text of Lab 2.3 has quotation marks, Lab 2.5 names the requirement that TACACS+ without TLS concerns, Lab 2.10 records whether an alert email uses STARTTLS, and the Evidence lines of Labs 2.4, 2.5, 2.10, 2.12, 2.13, 2.14, and 2.15 name `get` for a value that equals the default. The labs have not been run |
+| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. On 2026-12-05, after a check, Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one. Step 6 of Lab 999.1 now plans the two passwords of the SNMPv3 user and makes the manager ready for the traps. The chapter now names the three options of the labs that 8.0 added, the second syslog server and the SNMP manager among the hosts that take copies, and the FortiGate that Lab 2.14 deletes for its test. After the tenth check, on 2026-12-06, Lab 999.1 names the ports and the certificates of RADIUS and of syslog over TLS and the test administrators, Lab 999.3 sends the test message that its result names, and the chapter says that the baseline holds no profile of the labs and no test account. After a check of those corrections, on the same day, the chapter names the one test command that comes from the FortiAnalyzer reference, Lab 999.1 says where the server certificate of the unit is made, and its step 3 names Lab 2.9 beside Lab 2.5 for the authorization line of the TACACS+ entry. Since 2026-12-07 the backup command of Lab 999.4 gives the password for the content of the file. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. Corrected in ten cells on 2026-12-07, after the ninth check of the page. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -320,10 +320,13 @@ The memo has these limits:
   sets the first two. The second is not confirmed on 7.6.
   `SRG-APP-000516-NDM-000350` (CAT I) asks a boundary device for two central
   log servers.
-- Risks R15 to R17 are limits of release 7.6 that a check found on 2026-12-04.
-  The limit on the age of the event log arrives in 8.0.0 (R15). The CLI
-  Reference documents no command that says which event sends an email alert
-  or who receives it (R16). TACACS+ over TLS arrives in 8.0.1 (R17).
+- Risks R15 to R17 come from a check on 2026-12-04. Two are limits of release
+  7.6: the limit on the age of the event log arrives in 8.0.0 (R15), and
+  TACACS+ over TLS arrives in 8.0.1 (R17). The third is a function that the
+  CLI Reference does not document: it has no command that says which event
+  sends an email alert or who receives it (R16). Since 2026-12-07 risk R17
+  names the requirement that it concerns, `SRG-APP-000172-NDM-000259`
+  (CAT I).
 - Every SRG version and requirement ID must be confirmed against DISA's own
   files before the memo is signed.
 
@@ -388,8 +391,10 @@ the corrections add no row to its revision history. The main ones:
   the table of components. The excluded feature about remote access to a
   managed device now covers the CLI too (`term-access`), and FortiToken Cloud
   is a new excluded feature. The record now has 16 interface rows, 7
-  inheritance layers, 14 components, 10 excluded features, and 17 risks. It
-  still has 5 decisions.
+  inheritance layers, 14 components, 10 rows of excluded functionality, and
+  17 risks. Of the 10 rows, 8 name an excluded feature, one names features
+  that do not interfere, and one is a line for the program to fill. It still
+  has 5 decisions.
 - **Smaller points.** Risk R2 now names the unmapped requirement that also
   depends on a validated module, `SRG-APP-000224-NDM-000270`. Risk R9 names the
   secondary server of a TACACS+ entry. Four rows of the TOE summary
@@ -881,6 +886,100 @@ records on the build, beside the three that the list above lacked:
 The session that made these corrections also tested them. The labs check and
 the move check of the four product volumes, the two sync checks, and
 `scripts/bash/validate.sh` pass. Nobody else has read this last change.
+
+### The ninth check of the page, and the change of 2026-12-07
+
+The ninth check of the page ran on 2026-12-06, and Chapter 90 of Volume CCI
+describes it. Two of its reviewers read the FortiManager memo, one against the
+SRG file and this volume, and one against the FortiManager 8.0.1 CLI Reference.
+They read the state of the ninth commit to the page, from before the changes of
+2026-12-05 and 2026-12-06 to the map and the labs. They found 10 points: 2 of
+medium weight and 8 of low weight. Both points of medium weight are older
+faults of this volume. The changes of 2026-12-06 had already corrected 3 of the
+10 when the check ran: the SNMP agent that no lab turned on, which is one of
+the two points of medium weight, the number of rows that give `ai-mode`, and
+the profile of the administrator who makes a change. A change of 2026-12-07
+corrected the other 7. Two of the 7 name one fault, in the path of alert email,
+so they are 6 faults. The memo is a template, so the change adds no row to its
+revision history.
+
+- **The backup.** Labs 2.15, 2.16, and 999.4 ran `execute backup all-settings`
+  with the password of the account on `files-201` as its last argument. The
+  reference lists one more argument, a password that protects the content of
+  the file. The memo calls the backup file encrypted, and the labs of Volume
+  CCII give that password since 2026-12-05. That is the point of medium weight.
+  The three labs, prerequisite P16, and the rows *On-demand configuration
+  backup* and *Suggest backup before upgrade* of Chapter 01 now give
+  `<ENCRYPTION_PASSWORD>` as the last argument. Step 2 of Lab 2.15 names two
+  sources. The reference says for the scheduled backup that a password for the
+  backup file is mandatory, and the FortiManager 7.4 New Features Guide says
+  that from release 7.4.2 a backup with no password is not possible. The
+  negative test of Lab 2.15 now opens each of the two backup files without the
+  password, and a file whose content can be read is a finding. The memo now
+  says that the scheduled backup and the backup by procedure each name a
+  password for the content of the file.
+- **Alert email.** The memo sent alert email through the mail entry,
+  `config system mail`, with STARTTLS. The reference has settings of their own
+  for alert email, `config system alertemail`, with a server, a port, and an
+  account, and no option for TLS among them. The memo now says so in five
+  cells: the purpose of the mail interface, the prerequisite for mail, the mail
+  server among the components, and the risk and the response of R16. The
+  prerequisite has an open item for which of the two the assessed build uses
+  and for whether that email is protected. Lab 2.10 now reads from the log of
+  the SMTP server on `mail-202` whether the unit used STARTTLS for an alert
+  email, and its Evidence line names `get system alertemail`.
+- **A device that is not registered.** The memo said that an unregistered
+  device that connects gets no service until an administrator authorizes it in
+  Device Manager, and it named no option. The option is `unreg_dev_opt` under
+  `config system admin setting`, which Chapter 01 and Lab 2.14 set to
+  `add_no_service`. The paragraph about the settings of managed devices now
+  names the option and its value, and the paragraph about the defaults names
+  the option. The reviewer proposed `unreg-dev-option` under
+  `config fmupdate fds-setting`. That is another option, for the update
+  service, and this volume does not use it.
+- **Risk R17.** The risk named no requirement. `SRG-APP-000172-NDM-000259` is a
+  CAT I requirement. It asks that a password crosses the network only in
+  encrypted form, and on release 7.6 TACACS+ has the protection of the protocol
+  only. The risk and Lab 2.5 now name the requirement, and both say that the
+  assessor judges whether that protection meets it.
+- **Two statements of this chapter.** The list of limits called risks R15 to
+  R17 limits of release 7.6, and R16 is a function that the reference does not
+  document. The bullet about interfaces and services spoke of 10 excluded
+  features. The table has 10 rows: 8 name an excluded feature, one names
+  features that do not interfere, and one is a line for the program to fill.
+  Both places say so now.
+
+One more sentence of the memo changed on that day, after a point of the
+reviewer of the documents. The bullet under Clarification of Scope said that
+other documentation than the TOE Documentation is not relied on, while the
+sentence under TOE Documentation says since 2026-12-05 that the commands were
+taken from the 8.0.1 CLI Reference. The bullet now names that reference as the
+exception, for the commands of the memo until they are checked against the 7.6
+CLI Reference, and it points to risk R3. The session that made the correction
+worded the bullet, and the owner may word it otherwise.
+
+Two more changes have the form of two points that the same check found in the
+labs of Volume CCII. No reviewer named them here. The banner text has spaces,
+and the two commands of Lab 2.3 and the two rows of Chapter 01 that give them
+wrote the placeholder with no quotation marks. The CLI Reference says that a
+text with spaces needs them, and the four commands now put the placeholder in
+quotation marks. The reference also says that `show` lists only the values that
+differ from the default. So the Evidence lines of Labs 2.4, 2.5, 2.10, 2.12,
+2.13, 2.14, and 2.15 now name `get` for a value that the lab sets to its
+default, and Chapter 02 says what `show` leaves out.
+
+In all, the record of the memo changed in ten cells, and the script wrote the
+new copy into the page. The Word file that the page writes differs in ten
+paragraphs, and LibreOffice renders it on 24 pages, where it had 23. Five rows
+of Chapter 01 changed, and `python scripts/python/export_srg_tables.py` wrote
+the same five cells to the CSV files of the feature map and of the
+prerequisites. The data of the Lab Selector did not change:
+`python scripts/python/sync_lab_selector.py --check` passes. No lab was run, so
+every command still rests on the texts.
+
+The session that made this change also tested it. The labs check and the move
+check of the four product volumes, the two sync checks, and
+`scripts/bash/validate.sh` pass.
 
 ## Validation and Troubleshooting
 

@@ -178,7 +178,7 @@ scope_and_toe_description:
       - {direction: Outgoing, interface_protocol: "Event log to a FortiAnalyzer (optional)", peer: "A FortiAnalyzer, if the deployment has one", purpose: "A second copy of the event log in real time. [Protocol and encryption setting on the assessed build]"}
       - {direction: Outgoing, interface_protocol: NTP (authenticated), peer: Authoritative NTP servers, purpose: Time for the time stamps of the audit records.}
       - {direction: Outgoing, interface_protocol: SNMPv3 notifications, peer: SNMP manager, purpose: "Traps (notifications)."}
-      - {direction: Outgoing, interface_protocol: SMTP with STARTTLS, peer: Mail server, purpose: "Approval requests of the workflow, and alert email where the assessed build sends it (risk R16)."}
+      - {direction: Outgoing, interface_protocol: SMTP with STARTTLS, peer: Mail server, purpose: "Approval requests of the workflow. Alert email, where the assessed build sends it, has settings of its own, and the 8.0.1 CLI Reference names no TLS option among them (risk R16)."}
       - {direction: Outgoing, interface_protocol: SFTP, peer: Backup and file server, purpose: "Configuration backups and firmware images."}
       - {direction: Outgoing, interface_protocol: HTTPS, peer: "FortiCloud and FortiGuard", purpose: "Registration, license, and downloads. [Allowed, through a proxy, or an offline method]"}
       - {direction: Outgoing, interface_protocol: DNS, peer: "[DNS servers, or none: every peer is set by address]", purpose: "The names of the mail server, the NTP servers, and the Fortinet services, where they are set by name."}
@@ -270,7 +270,9 @@ scope_and_toe_description:
       for vulnerabilities that are not obvious.
     - >-
       The FortiManager must be installed, configured, and managed as described
-      in the TOE Documentation. Other documentation is not relied on.
+      in the TOE Documentation. Other documentation is not relied on, except the
+      8.0.1 CLI Reference for the commands of this memo until they are checked
+      against the 7.6 CLI Reference (risk R3).
     - >-
       The memo covers the FortiManager itself. Whether the configuration that
       it installs on a device meets the STIG of that device is assessed on the
@@ -309,7 +311,7 @@ scope_and_toe_description:
       - number: 6
         prerequisite: "Mail server with STARTTLS and an account"
         enables: "The approval requests of the workflow, and alert email where the assessed build sends it (risk R16)"
-        how: "config system mail, with secure-option starttls and auth enable"
+        how: "config system mail, with secure-option starttls and auth enable. Alert email has settings of its own in the 8.0.1 CLI Reference: config system alertemail, with a server, a port, and an account, and no option for TLS. [Which of the two the assessed build uses for an alert email, and whether that email is protected (risk R16).]"
       - number: 7
         prerequisite: SNMPv3 manager with matching user, authentication and privacy settings
         enables: SNMPv3 queries and notifications with SHA-2 authentication and AES privacy
@@ -561,11 +563,12 @@ toe_assessed_configuration_and_preparative_procedures:
     SSH ciphers include chacha20-poly1305; a new SNMPv3 user has no
     authentication and no privacy; the syslog setting sends from the level
     notification; mail goes on in plain text when STARTTLS fails; the log has
-    no quota; and an unregistered device is added and allowed service. Defaults
-    to turn off: FortiAI (ai-mode), the path to the FortiOS GUI of a managed
-    device (fgt-gui-proxy), and the FortiGuard services avips, geoip, and
-    fct-services. This paragraph gives the main differences, not all of them.
-    [Confirm each default on the assessed 7.6 build.]
+    no quota; and an unregistered device is added and allowed service
+    (unreg_dev_opt). Defaults to turn off: FortiAI (ai-mode), the path to the
+    FortiOS GUI of a managed device (fgt-gui-proxy), and the FortiGuard
+    services avips, geoip, and fct-services. This paragraph gives the main
+    differences, not all of them. [Confirm each default on the assessed 7.6
+    build.]
   managed_device_settings: >-
     TLS 1.2 for the FGFM tunnel. The tunnel uses its local and CA certificates
     exclusively, and not on a best-effort basis (fgfm-cert-exclusive). A device
@@ -574,11 +577,12 @@ toe_assessed_configuration_and_preparative_procedures:
     first. A virtual machine can use the tunnel only where fgfm-allow-vm is
     enable. The 8.0.1 CLI Reference gives disable as the default, the option
     exists from 7.6.3, and the lab FortiGate-VM needs enable. [Value in the
-    deployment.] (proposed) An unregistered device that connects gets no
-    service until an administrator authorizes it in Device Manager. Each
-    managed device belongs to one ADOM. Install verification stays on, so the
-    unit verifies each installation against the configuration of the device.
-    [Confirm each setting and its default on the assessed 7.6 build.]
+    deployment.] (proposed) A device that the unit lists as unregistered gets
+    no service (unreg_dev_opt add_no_service under config system admin
+    setting). Each managed device belongs to one ADOM. Install verification
+    stays on, so the unit verifies each installation against the configuration
+    of the device. [Confirm each setting and its default on the assessed 7.6
+    build.]
   change_control_settings: >-
     Profiles separate editing from installing: the profile of an editor reads
     or changes policy packages and has no right to install them
@@ -622,10 +626,11 @@ toe_assessed_configuration_and_preparative_procedures:
     screen until the administrator accepts it.
   configuration_backup: >-
     The configuration is backed up to an SFTP server on a schedule, and by
-    procedure after each change (execute backup all-settings), and the backup
-    file is encrypted. The documents that describe
-    the unit are kept with the backup files by procedure. [Schedule, server,
-    and who holds the encryption password.]
+    procedure after each change (execute backup all-settings). Each of the two
+    names a password for the content of the file, so the backup file is
+    encrypted. The documents that describe the unit are kept with the backup
+    files by procedure. [Schedule, server, and who holds the encryption
+    password.]
   software_updates: >-
     The release is one the vendor supports. Security updates are installed
     within 30 days, and a record of release and installation dates is kept.
@@ -673,7 +678,7 @@ assessment_method_evidence_and_test_configuration:
       - {component: FortiAnalyzer-VM (optional), role: Second copy of the event log, detail: "Lab host faz-202 of the FortiAnalyzer memo"}
       - {component: NTP servers (two), role: Authenticated time, detail: "[Product and version]"}
       - {component: SNMPv3 manager, role: SNMP queries and notifications, detail: "[Product and version]"}
-      - {component: Mail server, role: "Approval requests, and alert email where the build sends it, with STARTTLS", detail: "[Product and version]"}
+      - {component: Mail server, role: "Approval requests with STARTTLS, and alert email where the build sends it (risk R16)", detail: "[Product and version]"}
       - {component: SFTP server, role: Backups and firmware images, detail: "[Product and version]"}
       - {component: FortiCloud, role: "Registration and license activation, once", detail: "[Direct, through a proxy, or an offline license]"}
   test_managed_devices:
@@ -787,12 +792,12 @@ raid_management:
       effect: "On 7.6 only the quota limits the local event log (SRG-APP-000357-NDM-000293, CAT II), and a procedure that sets the age limit fails."
       response: "Set the quota on the unit, and keep the records for the required time on the central log servers."
     - id: R16
-      risk_or_limitation: "The 8.0.1 CLI Reference has settings for the mail server and for the sender of alert email. It documents no command that says which event sends an email alert or who receives it, for a full log disk or for a refused access to the audit records."
+      risk_or_limitation: "The 8.0.1 CLI Reference has settings for the mail server and for the sender of alert email. The settings for alert email (config system alertemail) name a server, a port, and an account of their own, and no option for TLS. The reference documents no command that says which event sends an email alert or who receives it, for a full log disk or for a refused access to the audit records."
       effect: "SRG-APP-000360-NDM-000295 and SRG-APP-000795-NDM-000130 (CAT II) are not shown as met by a setting of the unit."
-      response: "Record in the lab which alert settings the assessed build takes, and what it sends when access to the audit records is refused. The lab does not fill the log disk. Where the unit sends nothing, alert the SA and the ISSO from the SNMP manager or from the central log server."
+      response: "Record in the lab which alert settings the assessed build takes, what it sends when access to the audit records is refused, and whether an alert email leaves the unit with STARTTLS. The lab does not fill the log disk. Where the unit sends nothing, alert the SA and the ISSO from the SNMP manager or from the central log server."
     - id: R17
       risk_or_limitation: "TACACS+ over TLS arrives in 8.0.1."
-      effect: "On 7.6 the logons and the command text of TACACS+ cross the network with the protection of the protocol only."
+      effect: "On 7.6 the logons and the command text of TACACS+ cross the network with the protection of the protocol only. SRG-APP-000172-NDM-000259 (CAT I) asks that a password crosses the network only in encrypted form, and the assessor judges whether that protection meets it."
       response: "Keep the TACACS+ traffic on the management network. [Compensating control of the program.]"
   issue_management: >-
     Issues found during authoring are logged with the requirement ID, the status

@@ -171,7 +171,7 @@ The lab is at its baseline when these checks pass without an edit:
 2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator on each server, with a name of its own on each: an administrator account on the unit names one server, and Lab 4.1 makes one account for each. Add the test administrator of `radius-201a` to `radius-201b` too, with the same password: Lab 4.1 makes `radius-201b` the secondary server of the entry `radius-201a`, and tests that this administrator still logs on when `radius-201a` is stopped.
 3. On `tacacs-201`, which is optional in Volume CCI and needed here for Lab 4.1, add `10.200.0.54` as a client with a key, and add a test administrator with a third name.
 4. On `ntp-201a` and `ntp-201b`, note the key ID and the key that the unit will use.
-5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`.
+5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`. Note the common name of each certificate: the labs use the two names as `<SYSLOG_CN>` and `<SYSLOG_CN_B>`.
 6. On `nms-201`, plan the SNMPv3 user, with SHA-256 authentication and AES-256 privacy.
 7. On `files-201`, create an account and a directory for the backups of `faz-202`.
 8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, and issue a client certificate for `admin-201` and one for a test administrator.

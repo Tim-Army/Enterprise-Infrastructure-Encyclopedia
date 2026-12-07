@@ -865,7 +865,23 @@ anywhere. It works like this:
   longer word. The status is empty. The header field Memo ID / version holds
   `[Memo ID]` and nothing else, and the Date field holds one date in the form
   `YYYY-MM-DD`. The revision history has one row, with the version 0.1 and the
-  date of the header.
+  date of the header. Since 2026-12-07 the script refuses one more form that
+  PyYAML and the reader of the page take in different ways: three hyphens at
+  the start of a record with no space, tab, or line end after them, as in
+  `---note: text`. PyYAML takes them there for the first characters of a text,
+  and the page takes them for the start mark of a document, whatever follows.
+  The rules of a template are tighter since that day too. The letters of the
+  word draft are found with a character between them that cannot be seen, such
+  as a soft hyphen or a zero width space, and in the text of an SVG lab
+  diagram. The header has no key `status`, and its date is a date of the
+  calendar. Each key that the rules read stands in lower case, and no key
+  beside it differs from it only in letter case. The rules read the keys by
+  their names. So they do not find a status word under a key of another name,
+  or a second table of revisions under another name. They do not find a letter
+  of another alphabet that looks like one of the five either. In an SVG diagram
+  the script resolves the character references and leaves out a picture that
+  the file holds in base64. It does not find letters that stand in two elements
+  side by side, and it does not read a PNG diagram.
 - **Display rules.** The record names other parts of the memo by their keys,
   for example `interdependency_mapping`. The page writes the title of the part
   instead ("Interdependency Mapping"). It also writes the apostrophe inside a
@@ -985,11 +1001,20 @@ anywhere. It works like this:
   what the browser may still hold, because that would show again after a
   reload. When a published memo changes after the reader changed a copy of
   it, the page says so and keeps the reader's copy. Since 2026-12-05 a stored
-  memo with more than 50 levels counts as not stored. The start of the page
-  reads the storage inside a guard. When that read fails, or when the stored
-  memo cannot be shown, the page shows the first published memo and says that
-  the memo that this browser kept could not be shown. The stored copy stays in
-  the storage. When the read failed, the tab writes nothing to the storage, and
+  memo with more than 50 levels counts as not stored. Since 2026-12-07 the page
+  says so at its start, with the number of such memos, because its next write
+  to the storage holds them no more. The start itself writes nothing when the
+  page shows the memo that it showed last, so the stored copy is still there
+  while the reader reads the message. When the memo that the page showed last
+  is such a memo from a file, the page shows the first published memo and
+  writes at once which memo it shows now, so the file is gone from the storage
+  then. The page has no such message for a memo of that depth that another tab
+  writes while this tab is open. The start of the page reads the storage inside
+  a guard. When that read fails, the page shows a published memo, the one that
+  the address names or else the first. When the stored memo cannot be shown,
+  the page shows the first published memo. In both cases it says that the memo
+  that this browser kept could not be shown. The stored copy stays in the
+  storage. When the read failed, the tab writes nothing to the storage, and
   after a change the line under the product buttons says that the browser did
   not keep the version.
 - **Two tabs.** When the page is open in two tabs of one browser, each tab
@@ -1048,44 +1073,52 @@ Three checks keep the page correct:
 
 - **The self-test.** Open the page with `?selftest=1` at the end of its
   address. The page lists each check at its foot and sets its title to
-  `selftest PASSED` or `selftest FAILED`. On 2026-12-05 it made 469 checks. One
+  `selftest PASSED` or `selftest FAILED`. On 2026-12-07 it made 481 checks. One
   check compares the text that the page writes for the FortiSwitch memo with a
   fingerprint of the text of the Word file of 2026-10-29. Since the memo is a
   template, that check leaves out the nine blocks that were worded anew and
   covers the other 150. A second fingerprint holds the nine blocks: they have
   the words that the rules of the owner gave them, and every other word in them
   is a word of that Word file. A check of its own holds the caption of Figure 1
-  word for word, with the new name of the files of the diagram. Three checks
-  for each memo hold the rules of a template. One holds four fields: no status
+  word for word, with the new name of the files of the diagram. Four checks for
+  each memo hold the rules of a template. One holds four fields: no status
   word, no version number in the header, a date alone in the Date field, and
   one row in the revision history. One holds that the letters of the word draft
-  stand nowhere in the memo, that `[Memo ID]` alone is the memo ID, and that
-  the one row has the version 0.1 and the date of the header. One holds that
-  the files are named after the product alone. Two more hold the title: each
-  memo has the title Approved Scoping Memo with its product, and where a memo
-  names another memo by its title, that title is the title of a memo of the
-  page, and no more words belong to it. Two more hold the names of the files:
-  the name of the files of each memo is its title, with a hyphen in the place
-  of the colon and of each space, and the example of a file name under Version
-  Control is the name that the page gives to a copy of the first version for
-  the versions folder, with the version of the revision row and the date of the
-  header. Five checks for each memo hold the names of the page and of the lab
-  diagram: the diagram is named after the files of the memo, in the record and
-  on the page; one block of the memo, the caption of Figure 1, names its files,
-  with each kind of file that the page hands out; a record that names the
-  diagram by its former name still gets the published diagram; the Word file
-  names the page as the program that wrote it; and the figure of the Word file
-  has the name of the diagram. Four more hold the name of the page in its
-  heading and in the title of its tab, the name of a diagram that its record
-  does not name, the name of one that its record names, and the rule that a
-  record of a product with no published memo gets no published diagram. Two
-  more for each memo hold its tables: the page knows every table of the memo,
-  and the table of the test devices has its set column widths and stays on one
-  page. One more holds the button of the memo, with the product, the date, and
-  the words As published. The record of the ninth commit, near the end of this
-  section, names the other checks that came on 2026-12-05. A wait of the
-  self-test counts 200 looks of 20 milliseconds and does not ask the clock, so
-  it also ends when the clock of the computer stands still or jumps.
+  stand nowhere in the memo, also not with a character between them that cannot
+  be seen, that `[Memo ID]` alone is the memo ID, and that the one row has the
+  version 0.1 and the date of the header. One holds that those letters stand
+  nowhere in the text of an SVG lab diagram either. One holds that the files
+  are named after the product alone. Two more hold the title: each memo has the
+  title Approved Scoping Memo with its product, and where a memo names another
+  memo by its title, that title is the title of a memo of the page, and no more
+  words belong to it. Such a title ends at a quotation mark, at a closing
+  parenthesis, at the words "and" and "or", and at a punctuation mark that a
+  blank, a quotation mark, or a line end follows. Two more hold the names of
+  the files: the name of the files of each memo is its title, with a hyphen in
+  the place of the colon and of each space, and every name of a Word file under
+  Version Control is the name that the page gives to a copy of the first
+  version for the versions folder, with the version of the revision row and the
+  date of the header. Five checks for each memo hold the names of the page and
+  of the lab diagram: the diagram is named after the files of the memo, in the
+  record and on the page; one block of the memo, the caption of Figure 1, names
+  its files, with each kind of file that the page hands out; a record that
+  names the diagram by its former name still gets the published diagram; the
+  Word file names the page as the program that wrote it; and the figure of the
+  Word file has the name of the diagram. Four more hold the name of the page in
+  its heading and in the title of its tab, the name of a diagram that its
+  record does not name, the name of one that its record names, and the rule
+  that a record of a product with no published memo gets no published diagram.
+  Two more for each memo hold its tables: the page knows every table of the
+  memo, and the table of the test devices has its set column widths and stays
+  on one page. One more holds the button of the memo, with the product, the
+  date, and the words As published. The record of the ninth commit, near the
+  end of this section, names the other checks that came on 2026-12-05, and the
+  record of the twelfth commit names those that came on 2026-12-07. A wait of
+  the self-test counts 200 looks of 20 milliseconds and does not ask the clock,
+  so it also ends when the clock of the computer stands still or jumps. A
+  self-test that stops at a fault of the page ends with a verdict too. Before
+  it does, it takes its stand-ins for the storage, for the clock, and for the
+  question of the browser out of the tab.
 - **The comparison with the Word file of 2026-10-29.** LibreOffice rendered two
   Word files to PDF: the one of 2026-10-29, and the one that the page wrote in
   a browser from the record. Both have 18 pages, the text of every page is the
@@ -1800,23 +1833,24 @@ the deploy of the eighth commit, the published page, the three records, and the
 three diagrams were the files of that commit, byte for byte, and the self-test
 of the published page passed 425 checks in a Chromium browser.
 
-An eighth check on 2026-12-04 went over the eight commits of that day, with
-seven other reviewers, one after another: one for the script, one for the page
-up to the seventh commit, one for the corrections to the page in the eighth
-commit, one for the labs of Volume CCII, two for the FortiManager memo, and one
-for these documents. Of the two for the memo, one read it against the SRG file
-and Volume CCIII, and one against the CLI Reference. An eighth reviewer then
-tried to refute the 13 points of high and medium weight, and refuted none. The
-check found 71 points: 1 of high weight, 12 of medium weight, and 58 of low
-weight. The point of high weight is in the script, and it is older than the
-corrections that the check tested. Of the 12 points of medium weight, 1 is in
-the page, 1 in the lab text of Volume CCII, 9 in the FortiManager memo, and 1
-in these documents. Both reviewers of the memo found two of its points, so the
-9 are 7 things. The corrections of the seventh check had made two of the 12:
-the numbers in the bullet about the tests of the script, and the alert entry of
-Lab 3.12, which followed the entry of Lab 3.10. So by the rule above, the
-checks do not end with this one. Each point was confirmed first and then
-corrected, on 2026-12-05. The main ones:
+An eighth check on 2026-12-04 went over the second to the eighth commit of that
+day, with seven other reviewers, one after another: one for the script, one for
+the page up to the seventh commit, one for the corrections to the page in the
+eighth commit, one for the labs of Volume CCII, two for the FortiManager memo,
+and one for these documents. Of the two for the memo, one read it against the
+SRG file and Volume CCIII, and one against the CLI Reference. An eighth
+reviewer then tried to refute the 13 points of high and medium weight, and
+refuted none. The check found 71 points: 1 of high weight, 12 of medium weight,
+and 58 of low weight. The point of high weight is in the script, and it is
+older than the corrections that the check tested. Of the 12 points of medium
+weight, 1 is in the page, 1 in the lab text of Volume CCII, 9 in the
+FortiManager memo, and 1 in these documents. Both reviewers of the memo found
+two of its points, so the 9 are 7 things. The corrections of the seventh check
+had made two of the 12: the numbers in the bullet about the tests of the
+script, and the alert entry of Lab 3.12, which followed the entry of Lab 3.10.
+So by the rule above, the checks do not end with this one. Each point was
+confirmed first. All but those that the paragraph after this list names were
+corrected on 2026-12-05. The main ones:
 
 - **The script.** A record with a `%TAG` directive was published when the short
   name of the directive held a digit or an underscore, or when its long name
@@ -1865,19 +1899,22 @@ corrected, on 2026-12-05. The main ones:
   another form was called no date. The second tile and the button of a memo now
   name the forms when the page finds neither a version nor a date, as the
   bullet **File names** says.
-- **Too many levels.** A file of a few kilobytes with about 1,600 to 2,550
-  levels of lists or groups of keys, made for the purpose, passed the test of
-  Open a file. After that the tab wrote nothing more to the storage, while the
-  line under the product buttons said that the version was kept. In a second
-  tab, a message from the storage, Open a file, or the start of the page then
-  stopped with an error. The numbers are those of the test tool of the
-  reviewer, and each browser has its own. The page now opens no file with more
-  than 50 levels, and it counts them in a loop, so the limit does not depend on
-  the browser. A stored memo with more than 50 levels counts as not stored, and
-  the start of the page reads the storage inside a guard. A file that the page
-  reads and cannot show is not opened, and everything comes back as it was. A
-  write to the storage and a message from another tab got no guard of their
-  own: with the limit, no memo of that depth comes into the page.
+- **Too many levels.** A file of a few kilobytes with many levels of lists or
+  groups of keys, made for the purpose, passed the test of Open a file. With
+  about 1,740 to 2,550 levels, the tab then wrote nothing more to the storage,
+  while the line under the product buttons said that the version was kept. With
+  about 1,590 to 1,730 levels of groups of keys, the file was written to the
+  storage, and in a second tab a message from the storage or Open a file then
+  stopped with an error. With a stored memo within a few levels of the deepest
+  that a tab can write, the start of the page could stop too, which the
+  reviewer showed with a stand-in only. The numbers are those of the test tool
+  of the reviewer, and each browser has its own. The page now opens no file
+  with more than 50 levels, and it counts them in a loop, so the limit does not
+  depend on the browser. A stored memo with more than 50 levels counts as not
+  stored, and the start of the page reads the storage inside a guard. A file
+  that the page reads and cannot show is not opened, and everything comes back
+  as it was. A write to the storage and a message from another tab got no guard
+  of their own: with the limit, no memo of that depth comes into the page.
 - **The message about another tab.** The message turned only at a write or at a
   read of the storage. The line under the product buttons is drawn 220
   milliseconds after a keystroke, and the write comes 400 milliseconds after
@@ -1911,14 +1948,15 @@ corrected, on 2026-12-05. The main ones:
   backward, or stands still. It also passes in 12 settings with timers 4 to 120
   seconds late. On a faulty page whose Open a file never reads the file, with a
   clock that stands still, the self-test now ends and reports the failure. The
-  session put 69 trial faults into the page: 34 are those of the reviewer in
-  the form that the lines have today, 27 are in the lines of this commit, and 8
-  are in the records of the page. The self-test fails for 61 of them. Two more
-  are in the start of the page, which the self-test cannot reach because it
-  runs after the start, and a test of the start outside the page fails for
-  both. The last six change nothing that a reader gets. Ten trial faults of the
-  reviewer had passed all 425 checks and changed what a reader gets, and each
-  of them now fails a check.
+  session put 69 trial faults into the page: 32 are those of the reviewer in
+  the form that the lines have today, 2 more of the session are in the same
+  lines, 27 are in the lines of this commit, and 8 are in the records of the
+  page. One fault of the reviewer has no line left. The self-test fails for 61
+  of them. Two more are in the start of the page, which the self-test cannot
+  reach because it runs after the start, and a test of the start outside the
+  page fails for both. The last six change nothing that a reader gets. Ten
+  trial faults of the reviewer had passed all 425 checks and changed what a
+  reader gets, and each of them now fails a check.
 - **The records.** The FortiSwitch memo did not change. The FortiAnalyzer memo
   changed in two sentences, and the FortiManager memo in the points that
   Chapter 90 of Volume CCIII lists. Both got a new sentence under TOE
@@ -1973,7 +2011,7 @@ corrections: the script, the page with its self-test of 469 checks, the records
 and the lab diagrams of the FortiAnalyzer memo and the FortiManager memo, the
 lab chapters of Volume CCII, and these documents. The session that made the
 corrections of the eighth check also tested them, with the tests that the list
-names. A check of them by other reviewers is the next step.
+names. The ninth check, by other reviewers, then read them.
 
 Before the commit, a Chromium browser passed the 469 checks and wrote the files
 of each memo. The files of the FortiSwitch memo are the files from before the
@@ -1995,8 +2033,8 @@ portal linked the page, and the self-test of the published page passed 469
 checks in a Chromium browser.
 
 A ninth check, by other reviewers, started on 2026-12-05 for the ninth commit.
-Its first reviewer stopped at a usage limit before it gave a result. The check
-is still to be run.
+Its first reviewer stopped at a usage limit before it gave a result, and the
+check ran on 2026-12-06. The end of this section says what it found.
 
 A tenth commit, on the same day, corrects the older faults in the map and the
 labs of Volume CCIII, which Chapter 90 of that volume records. The record of
@@ -2051,6 +2089,190 @@ on the same day. It found nothing to correct in the memo or in the page, and
 Chapter 90 of Volume CCIII records what it found in the map, the labs, and the
 records. A second reading, of the change that followed that check, found
 nothing to correct in the memo or in the page either.
+
+The ninth check ran on 2026-12-06, with seven other reviewers, one after
+another: one for the script, one for the page, one for the self-test, two for
+the FortiManager memo, one for the labs of Volume CCII, and one for these
+documents. Of the two for the memo, one read it against the SRG file and Volume
+CCIII, and one against the CLI Reference. An eighth reviewer then tried to
+refute the 5 points of high and medium weight, and refuted none. The check read
+the state of the ninth commit. It found 34 points: 1 of high weight, 4 of
+medium weight, and 29 of low weight. The point of high weight is in the script,
+and it is older than the corrections that the check tested. Of the 4 points of
+medium weight, 2 are in the lab text of Volume CCII, and the corrections of the
+eighth check had made both. The alert texts of Labs 3.10 and 3.12 are phrases
+with spaces, and the commands wrote them without quotation marks. The Evidence
+lines took from `show` the values that a lab sets to their defaults, and `show`
+leaves those out. The other 2 are older faults of Volume CCIII: a backup
+command with no password for the content of the file, and an SNMP query to an
+agent that no lab had turned on. The commits of 2026-12-06 to Volume CCIII had
+already corrected 3 of the 34 points when the check ran, the SNMP agent among
+them. Each of the other 31 points was confirmed first. All but those that the
+paragraph after this list names were corrected on 2026-12-07. The main ones:
+
+- **The script.** A record whose first line of content has three hyphens right
+  before a key, as in `---note: text`, was published, and the page cannot open
+  such a file. PyYAML reads the hyphens there as the first characters of the
+  key, and the reader of the page reads them as the start mark of a document.
+  That is the point of high weight. A line end that is missing after the mark
+  makes such a record. The script now refuses it, names the line, and says to
+  put a line end after the three hyphens or to take them out. The rules of a
+  template had gaps. A record passed with the letters of the word draft and a
+  soft hyphen or a zero width space between them, which a reader sees as the
+  word. A record also passed with a key `Status` beside the key `status`, with
+  a key `status` in the header, with a second table of revisions under the key
+  `Revision_History`, with a second key `Version` in the one row of the
+  revision history, and with the date 2026-13-45. The script now refuses each
+  of these. The message for a record with so many levels that the YAML reader
+  itself gives up, from about 330 on, named no limit and gave no advice. It now
+  has the words of the rule about 50 levels. The bullet **Where the script is
+  stricter** of the list above names the new rules and what they do not find.
+- **The tests of the script.** 164 cases that were written by hand give the
+  expected result: the 97 of 2026-12-05, of which two have new words, and 67
+  more. The corrected script and the script before it then ran over the records
+  of the checks before. The rules of a template were switched off in both for
+  these runs, because those records are no templates, and the cases by hand
+  test the rules. Of the 856,107 records of the first run of 2026-12-05,
+  856,028 results are the same. 24 records with three hyphens right before
+  their first text were refused before with other words and get the new
+  message, and 55 records with too many levels for the YAML reader get the new
+  words. Of the 757,377 records of the second run, 757,356 results are the
+  same, and 21 records get the new words about levels. Of 5,625 records that
+  the reviewer of the script made for this check, 5,604 results are the same. 6
+  records with three hyphens right before a key were published before and are
+  refused now, and the page refuses each of the 6 files. 15 more were refused
+  before with other words. No other result changed in any run.
+- **A kept memo with too many levels.** Since the ninth commit a stored memo
+  with more than 50 levels counts as not stored. The page said nothing about
+  it, and the next write of the tab to the storage held that memo no more. Such
+  a memo can come only from the page as it was before the ninth commit, which
+  took files of up to about 2,000 levels, or from a tab of that page that is
+  still open. The page now says at its start how many kept memos it left out,
+  and that its next write holds them no more. The bullet **What the browser
+  keeps** says when that write comes. The reviewer proposed to keep such a memo
+  in the storage until the reader starts over. The page does not do that,
+  because no step of the page can copy or draw such a memo.
+- **The hint about the forms.** The reviewer of the page noted that the second
+  tile and the button of a memo name the forms of a version and a date only
+  when the page finds neither, and each template has a date. So a reader who
+  writes a version with no `v` gets no hint at those two places. That stays as
+  it is. The text under How the files are made and the label of the option for
+  the file names name both forms. A tile that says that it finds no version
+  would say so for every memo of the page as published, because a template has
+  no version number.
+- **The self-test.** It has 12 more checks, 481 in all, and 50 for each memo
+  where it had 49. The reviewer of the self-test had put trial faults into the
+  page and into its records. 16 of them passed all 469 checks, and each changes
+  what a reader gets or reads. A file that the page reads and cannot show is
+  now tried three times: after the reader typed an answer for an open item,
+  after the reader chose a lab diagram that is too large for the browser to
+  keep, and after another tab opened another file. The answer, the diagram, and
+  the message about the other tab must each be there afterward. The check for
+  the letters of the word draft takes out the characters that cannot be seen,
+  and a check of its own for each memo reads the text of an SVG lab diagram.
+  The check for a title that a memo names took a dot or a backslash for the end
+  of the title, and it now has the rule that the bullet about the self-test
+  gives. The check under Version Control read the first name of a Word file
+  only, and it now reads every one. One check counts the timers that the page
+  sets for one message: the timer that empties the region of an announcement is
+  set when the announcement is made, and it runs for 20 seconds. Two checks
+  hold the sentences of the help text about the limits of Open a file and about
+  the forms of a version and a date, with the label of the option. One check
+  holds the list of the kept memos that the page left out, and its sentence
+  about them. Two checks try two rules of the self-test themselves, the end of
+  a title and the letters of the word draft, on texts made for the purpose. A
+  self-test that stopped at a fault of the page left its stand-ins in the tab,
+  for the storage, for the clock, and for the question of the browser, and a
+  fault in a check outside a wait gave no verdict at all. Every way out of the
+  self-test now takes the stand-ins out of the tab and ends with a verdict. The
+  session put 19 trial faults into the page and into its records: 17 follow
+  those of the reviewer, and 2 are of the session. The self-test fails for each
+  of the 19, with a verdict, and the test of the start outside the page fails
+  for the one that concerns the start. Two more faults of the reviewer still
+  pass every check. After a file that cannot be shown, one drops the columns of
+  a table whose last row the reader removed, and one drops the note that the
+  tab still owes the reader a message about the version of another tab.
+- **The records.** The FortiSwitch memo did not change. The FortiAnalyzer memo
+  and the FortiManager memo said under Clarification of Scope that other
+  documentation than the TOE Documentation is not relied on. Since the ninth
+  commit the sentence under TOE Documentation of both says that the commands
+  were taken from the 8.0 CLI Reference, so the two sentences did not agree.
+  The bullet now names that reference as the exception, for the commands of the
+  memo until they are checked against the 7.6 CLI Reference, and it points to
+  risk R3. The session that made the corrections worded it, and the owner may
+  word it otherwise. The FortiSwitch memo has that sentence in the words of the
+  Word file of 2026-10-29, and it stays. The FortiManager memo changed in nine
+  more cells, about alert email, a device that is not registered, the backup,
+  and risk R17. Chapter 90 of Volume CCIII lists them. No memo got a row in its
+  revision history or a version number for these changes, because the memos are
+  templates.
+- **Labs of Volume CCII.** The alert entries of Labs 3.10 and 3.12 take a
+  phrase of a record as their text, and the commands wrote the placeholder with
+  no quotation marks. By the CLI Reference a text with spaces needs a pair of
+  quotation marks, or a backslash before each space. That is one point of
+  medium weight, and both commands now put the placeholder in quotation marks.
+  The banner text of Lab 3.2 has spaces too. No reviewer named it, and its
+  command got quotation marks as well. The other point of medium weight is in
+  the Evidence lines. `show` lists only the values that differ from the
+  default, so a line that takes the settings from `show` misses a value that a
+  lab sets to its default. Labs 3.6 and 3.8 set several such values, and Labs
+  3.2, 3.3, 3.5, 3.7, and 4.1 one each. Their Evidence lines now name `get` for
+  those values, and both chapters say why. Chapter 90 of Volume CCII records
+  these points and the smaller ones. The corrections rest on the CLI Reference:
+  no lab has been run.
+- **Volume CCIII.** The backup commands of Labs 2.15, 2.16, and 999.4 and of
+  three rows of Chapter 01 ended at the password of the account on the file
+  server. They now give the password for the content of the file as their last
+  argument, as the labs of Volume CCII do since the ninth commit. That is the
+  older point of medium weight that was still open. The banner text of Lab 2.3
+  and of two rows of Chapter 01 got quotation marks, and Evidence lines of the
+  labs name `get` for a value that equals the default. No reviewer named these
+  two, and they have the form of the two points in Volume CCII. Chapter 90 of
+  Volume CCIII records these and the smaller points.
+- **These documents.** Six points are in this chapter and in the two records.
+  The eighth check went over seven commits, the second to the eighth of that
+  day, where this chapter said eight. This chapter said that each of its points
+  was corrected, and the paragraph after its list names those that stayed open.
+  Of the 69 trial faults of 2026-12-05, 32 are those of the reviewer and 2 more
+  are of the session, where this chapter gave all 34 to the reviewer. The
+  bullet **Too many levels** joined two ranges of levels into one effect, and
+  it now gives each its own. The bullet **What the browser keeps** said that
+  the page shows the first published memo when the read of the storage fails.
+  The page then shows the memo that the address names, if it names one. The
+  sixth point is the sentence under Clarification of Scope of the two records.
+
+Four things stayed open after these corrections. Two points of the reviewer of
+the labs are in a paragraph of Chapter 90 of Volume CCII about the rows of
+Chapters 01 and 02 of that volume. They wait with that paragraph for the change
+to those two chapters, and Chapter 90 of Volume CCII names them. The hint about
+the forms stays as it is, as the list says. Two trial faults of the reviewer of
+the self-test still pass every check. A memo with more than 50 levels that
+another tab writes while a tab is open is left out with no message. No lab of
+Volumes CCII and CCIII has been run.
+
+A twelfth commit to the page and its memos, on 2026-12-07, holds these
+corrections: the script, the page with its self-test of 481 checks, the records
+of the FortiAnalyzer memo and the FortiManager memo, the lab chapters of
+Volumes CCII and CCIII, five rows of Chapter 01 of Volume CCIII with its CSV
+files, and these documents. The session that made the corrections also tested
+them, with the tests that the list names.
+
+Before the twelfth commit, the self-test passed its 481 checks in the test tool
+that stands in for a browser and in a Chromium browser, and the browser wrote
+the files of each memo. The files of the FortiSwitch memo are the files from
+before, the Word file but for the time that it states. The data of each YAML
+record that the browser wrote equals the record of the repository, and the lab
+diagrams of the three memos are the same, byte for byte. The Word file of the
+FortiAnalyzer memo differs in one paragraph, the bullet under Clarification of
+Scope, and the Word file of the FortiManager memo in ten. The three Word files
+passed the schema validation again. LibreOffice rendered the three Word files
+again. The FortiSwitch memo has 18 pages and the FortiAnalyzer memo 20, as
+before, and no word of the FortiSwitch memo changed. The FortiManager memo has
+24 pages where it had 23. A test of the start outside the page passed its 25
+checks, among them five cases with kept memos of 50 and 51 levels. In a
+Chromium browser, a page that started with a kept memo of 51 levels showed that
+memo as published and the new message, and it wrote nothing to the storage at
+its start.
 
 ### The move from Volume CLXXII
 

@@ -239,10 +239,10 @@ The lab is at its baseline when these checks pass without an edit:
 
 **Goal.** A saved state that every requirement lab starts from.
 
-1. Save the configuration of `fmg-203` off the unit.
+1. Save the configuration of `fmg-203` off the unit. The last argument is a password that protects the content of the file, `<ENCRYPTION_PASSWORD>` (CLI Reference, `backup`). Keep it with the lab's secrets: a restore asks for it.
 
    ```text
-   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD>
+   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION_PASSWORD>
    ```
 
 2. Snapshot `fmg-203`, and `fgt-202` in its managed state. Name each snapshot `baseline-203`. If `fgt-202` also serves Volume CCII, keep its `baseline-202` snapshot as well.

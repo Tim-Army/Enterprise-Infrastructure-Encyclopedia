@@ -81,6 +81,10 @@ the place of each of these:
 - more than one line with the end mark of a document (three dots), and line
   ends with two carriage returns, because the page does not read such a file
   as YAML does;
+- three hyphens at the start of a record with no space, tab, or line end after
+  them, as in ---title: text, because the page takes them there for the start
+  mark of a document, whatever follows, and YAML takes them for the first
+  characters of a text;
 - a record with no section, which the page does not take for a memo;
 - a record whose file name holds anything but letters, digits, dot, underscore,
   and hyphen, or whose name is custom, which the page uses for a memo that a
@@ -97,13 +101,31 @@ The memos of the page are templates, by the rules of their owner, and the
 script holds each record to these rules, which the page does not ask of a
 file that a reader opens:
 
-- the word draft stands nowhere, in no letter case, in a key or in a value;
-- the status is empty;
+- the letters draft stand nowhere, in no letter case, in a key or in a value,
+  also not inside a longer word, and also not with a character between them
+  that cannot be seen (a format character of Unicode, such as a soft hyphen
+  or a zero width space). A letter of another alphabet that looks the same
+  is not found;
+- the same letters stand nowhere in the text of an SVG lab diagram. The
+  script reads that file as text, with its character references resolved,
+  and it leaves out a picture that the file holds as a data address in
+  base64. Letters that stand in two elements side by side are not found,
+  and a PNG diagram is a picture, which the script does not read;
+- the status is empty, and the header has no key status;
 - the header holds [Memo ID] as the memo ID, with no version number, and one
-  date written as YYYY-MM-DD;
+  date of the calendar written as YYYY-MM-DD;
 - the revision history has one row, with the version 0.1 and the date of the
   header. A change to a template is not an update of a memo, so it adds no
-  row and no version number.
+  row and no version number;
+- each key that these rules read stands in lower case, and no key beside it
+  differs from it only in letter case: title, status, note, header, and
+  revision_history at the top, memo_id_version and date in the header, and
+  version and date in the row.
+
+These rules read the keys by their names. A status word under a key of
+another name, or a second table of revisions under another name, is not
+found: the page prints every key of a record, and the script does not know
+what a key means that it does not read.
 
 To add a product: put its YAML record and its diagram in the folder, add its
 name to ORDER below if it must have a fixed place, then run the script
@@ -116,11 +138,14 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import hashlib
+import html
 import json
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SOURCES = os.path.join(ROOT, "publishing", "interactive", "scoping-memo")
@@ -159,6 +184,10 @@ ODD_LINE_END_NAMES = {"\u0085": "next line", "\u2028": "line separator", "\u2029
 # away when it reads a file and the YAML reader of the page takes away one more, so the page reads a second mark at
 # the start as no character too, and PyYAML reads it as the first character of the first key.
 BYTE_ORDER_MARK = chr(0xFEFF)
+# Where a document starts, the reader of the page takes three hyphens for the start mark, whatever follows them.
+# YAML takes them for the mark only before a space, a tab, or a line end, and before anything else for the first
+# characters of a text.
+GLUED_MARK = re.compile(r"---[^ \t]")
 # Open a file of the page takes no file above this size (MAX_YAML_BYTES in the page). The largest record has about
 # 60,000 bytes.
 MAX_RECORD_BYTES = 2000000
@@ -167,12 +196,17 @@ MAX_RECORD_BYTES = 2000000
 MAX_LEVELS = 50
 # The rules of the owner for a template: see the docstring.
 DRAFT = re.compile("draft", re.I)
+# A picture inside an SVG file is one long text of letters and digits, in which the five letters can stand by chance.
+DATA_ADDRESS = re.compile(r"data:[a-z0-9.+/-]*;base64,[a-z0-9+/=\s]*", re.I)
 MEMO_ID = "[Memo ID]"
 FIRST_VERSION = "0.1"
 ONE_DATE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}\Z")
 YAML_TAG = "tag:yaml.org,2002:"
 # The top-level keys of a record that are not sections (META in the page).
 NOT_SECTIONS = ("title", "status", "note", "header", "revision_history")
+# The keys that the rules for a template read in the header and in the row of the revision history.
+HEADER_RULE_KEYS = ("memo_id_version", "date")
+ROW_RULE_KEYS = ("version", "date")
 BACKSLASH = chr(92)
 LINE_END = re.compile(r"\r\n|\r|\n")
 # In a text in quotation marks: an empty line after a backslash at a line end. PyYAML and the page read it in
@@ -225,6 +259,50 @@ def line_of(text: str, at: int) -> int:
     in an editor and in the page. The text has LF for each CR LF of the file, so a line end with two carriage
     returns, which a record must not have, counts once here, as PyYAML reads it. The page reads it as two."""
     return sum(1 for _ in LINE_END.finditer(text, 0, at)) + 1
+
+
+def glued_start(text: str) -> int | None:
+    """The place of three hyphens at the start of a record that have no space, tab, or line end after them, or None.
+    Before the first line of a record, PyYAML and the page pass over one byte order mark, empty lines, comment
+    lines, and directive lines alike, so the test looks at the first line after those. A line with a tab in it is
+    not counted as empty here: PyYAML cannot read it."""
+    at = 1 if text.startswith(BYTE_ORDER_MARK) else 0
+    while at < len(text):
+        end = LINE_END.search(text, at)
+        line = text[at : end.start() if end else len(text)]
+        rest = line.lstrip(" ")
+        if rest and not rest.startswith("#") and not line.startswith("%"):
+            return at if GLUED_MARK.match(line) else None
+        if end is None:
+            break
+        at = end.end()
+    return None
+
+
+def too_deep(name: str) -> str:
+    """The message for a record with too many levels. It is the same when the count finds them and when the YAML
+    reader runs out of room first, which it does from about 330 levels on."""
+    return (
+        f"{name}: the record has more than {MAX_LEVELS} levels of lists and mappings, one inside the other, "
+        "and Open a file of the page takes no such file. A memo record has far fewer levels."
+    )
+
+
+def seen_letters(text: str) -> str:
+    """The text without its format characters (the Unicode category Cf, such as a soft hyphen and a zero width
+    space), which a reader does not see between two letters."""
+    return "".join(c for c in text if unicodedata.category(c) != "Cf")
+
+
+def real_date(text) -> bool:
+    """Is this one date of the calendar, written as YYYY-MM-DD?"""
+    if not isinstance(text, str) or not ONE_DATE.match(text):
+        return False
+    try:
+        datetime.date(int(text[:4]), int(text[5:7]), int(text[8:]))
+    except ValueError:
+        return False
+    return True
 
 
 def shown(key) -> str:
@@ -582,49 +660,85 @@ def check_values(value, where: str, problems: list[str]) -> None:
 
 
 def template_rules(memo: dict, name: str, problems: list[str]) -> None:
-    """The rules of the owner for the memos of the page, which are templates: the word draft nowhere, no status word,
-    [Memo ID] and one date in the header, and one row in the revision history, with the version 0.1 and that date."""
+    """The rules of the owner for the memos of the page, which are templates: the letters draft nowhere, no status
+    word, [Memo ID] and one date in the header, one row in the revision history, with the version 0.1 and that date,
+    and each key that these rules read in lower case only."""
 
     def no_draft(value, where: str) -> None:
         if isinstance(value, dict):
             for key, item in value.items():
-                if isinstance(key, str) and DRAFT.search(key):
+                if isinstance(key, str) and DRAFT.search(seen_letters(key)):
                     problems.append(
-                        f"{where}: the key {shown(key)} holds the word draft. A memo of the page is a template, and it "
-                        "names no draft. Use another word."
+                        f"{where}: the key {shown(key)} holds the letters draft. A memo of the page is a template, and "
+                        "it names no draft, also not inside a longer word. Use another word."
                     )
                 no_draft(item, f"{where}.{shown(key)}")
         elif isinstance(value, list):
             for index, item in enumerate(value):
                 no_draft(item, f"{where}[{index + 1}]")
-        elif isinstance(value, str) and DRAFT.search(value):
+        elif isinstance(value, str) and DRAFT.search(seen_letters(value)):
             problems.append(
-                f"{where}: the text holds the word draft. A memo of the page is a template, and it names no draft. "
-                "Use another word."
+                f"{where}: the text holds the letters draft. A memo of the page is a template, and it names no draft, "
+                "also not inside a longer word. Use another word."
             )
 
+    def one_form(mapping: dict, where: str, names: tuple[str, ...]) -> None:
+        # The page prints a key in another letter case too, beside the key that the rules read.
+        for key in mapping:
+            form = key.lower() if isinstance(key, str) else None
+            if form in names and key != form:
+                problems.append(
+                    f"{where}: the key {shown(key)} differs from the key {form} only in its letter case. The rules for a "
+                    f"template read the key {form}, and a record has no other key of that name. Write it as {form}, or take it out."
+                )
+
     no_draft(memo, name)
+    one_form(memo, name, NOT_SECTIONS)
     status = memo.get("status")
     if status is not None and str(status).strip():
         problems.append(f'{name}.status: a memo of the page is a template, and it has no status word. Write status: "".')
     header = memo.get("header")
     if not isinstance(header, dict):
         return  # build() names a record with no header table
+    one_form(header, f"{name}.header", HEADER_RULE_KEYS)
+    for key in header:
+        if isinstance(key, str) and key.lower() == "status":
+            problems.append(
+                f"{name}.header: the header has the key {shown(key)}. A memo of the page is a template, and it has no "
+                "status word, in the header or anywhere else. Take the key out."
+            )
     if header.get("memo_id_version") != MEMO_ID:
         problems.append(
             f"{name}.header.memo_id_version: a memo of the page is a template. Its header holds {MEMO_ID} as the memo ID, "
             f'and no version number. Write memo_id_version: "{MEMO_ID}".'
         )
     date = header.get("date")
-    dated = isinstance(date, str) and ONE_DATE.match(date) is not None
+    dated = real_date(date)
     if not dated:
-        problems.append(f"{name}.header.date: the header of a template holds one date, written as YYYY-MM-DD, and nothing else.")
+        problems.append(
+            f"{name}.header.date: the header of a template holds one date of the calendar, written as YYYY-MM-DD, "
+            "and nothing else."
+        )
     history = memo.get("revision_history")
     row = history[0] if isinstance(history, list) and len(history) == 1 and isinstance(history[0], dict) else None
+    if row is not None:
+        one_form(row, f"{name}.revision_history[1]", ROW_RULE_KEYS)
     if row is None or row.get("version") != FIRST_VERSION or (dated and row.get("date") != date):
         problems.append(
             f"{name}.revision_history: a template has one row, with the version {FIRST_VERSION} and the date of the header. "
             "A change to a template is not an update of a memo, so it adds no row and no version number."
+        )
+
+
+def diagram_rules(diagram: dict | None, diagram_file: str | None, name: str, problems: list[str]) -> None:
+    """The rule for a template that holds for its lab diagram too: the letters draft stand nowhere in the text of an
+    SVG file. A picture inside the file, and a PNG file, are not read."""
+    if diagram is None or diagram["type"] != "svg":
+        return
+    if DRAFT.search(seen_letters(html.unescape(DATA_ADDRESS.sub("", diagram["data"])))):
+        problems.append(
+            f"{diagram_file}: the lab diagram of {name} holds the letters draft. A memo of the page is a template, and "
+            "it names no draft, also not in its lab diagram and not inside a longer word. Use another word."
         )
 
 
@@ -743,6 +857,18 @@ def build() -> tuple[dict, list[str], list[str]]:
                 "or search for the character U+FEFF and delete each one that the search finds."
             )
             continue
+        glued = glued_start(text)
+        if glued is not None:
+            # PyYAML reads ---title: text at the start of a record as the key ---title, and the page reads the mark
+            # and then the key title. The test stands before the YAML reader, so that the message is the same after
+            # a directive line, where PyYAML stops with words of its own.
+            problems.append(
+                f"{name}: the record starts with three hyphens that have no space and no line end after them "
+                f"(line {line_of(text, glued)}). YAML reads them there as the first characters of a text, and the page "
+                "reads them as the start mark of a document, so the two do not read the same record. Put a line end "
+                "after the three hyphens, or take them out."
+            )
+            continue
         reader = None
         try:
             # As yaml.load does it. The reader is kept, because it knows the place at which it stopped.
@@ -801,7 +927,8 @@ def build() -> tuple[dict, list[str], list[str]]:
             problems.append(f"{name}: the YAML reader cannot read the record ({type(error).__name__}). {hint}")
             continue
         except RecursionError:
-            problems.append(f"{name}: the record is nested too deeply")
+            # The YAML reader ran out of room, which takes several hundred levels.
+            problems.append(too_deep(name))
             continue
         tokens = list(yaml.scan(text, Loader=loader))
         directive = next((token for token in tokens if isinstance(token, yaml.DirectiveToken) and token.name == "TAG"), None)
@@ -824,10 +951,7 @@ def build() -> tuple[dict, list[str], list[str]]:
         if deeper(memo, MAX_LEVELS):
             # The page counts the levels of a file in the same way and refuses the file. Every step below this
             # line, and every copy of a memo in the page, needs a nested call for each level.
-            problems.append(
-                f"{name}: the record has more than {MAX_LEVELS} levels of lists and mappings, one inside the other, "
-                "and Open a file of the page takes no such file. A memo record has far fewer levels."
-            )
+            problems.append(too_deep(name))
             continue
         if not isinstance(memo, dict) or not isinstance(memo.get("title"), str):
             problems.append(f"{name}: the record has no title")
@@ -855,6 +979,7 @@ def build() -> tuple[dict, list[str], list[str]]:
         except UnicodeDecodeError:
             problems.append(f"{name}: the SVG file of the diagram is not UTF-8 text")
             continue
+        diagram_rules(diagram, diagram_file, name, problems)
         sources[name] = file_hash(name)
         if diagram_file:
             sources[diagram_file] = file_hash(diagram_file)

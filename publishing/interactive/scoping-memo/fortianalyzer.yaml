@@ -245,7 +245,9 @@ scope_and_toe_description:
       for vulnerabilities that are not obvious.
     - >-
       The FortiAnalyzer must be installed, configured, and managed as described
-      in the TOE Documentation. Other documentation is not relied on.
+      in the TOE Documentation. Other documentation is not relied on, except the
+      8.0.0 CLI Reference for the commands of this memo until they are checked
+      against the 7.6 CLI Reference (risk R3).
     - >-
       The memo covers what the TOE does with a log record after it arrives.
       Whether a log source records the right events is assessed on that source.

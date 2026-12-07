@@ -41,10 +41,10 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md), Cisco crosswalk | 2026-10-15 | One agent following the crosswalk method, as Chapter 38 of Volume CLXXII: every FortiAnalyzer requirement of Chapter 01 matched against every Cisco STIG | Prerequisites table and columns (2026-10-26); the trusted-client entry for strict client certificate mode (2026-12-03) |
 | CSV files | 2026-10-08 to 2026-10-26 | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
 | Move to Volume CCII | 2026-11-20 | Chapters and `data/` files moved with `git mv`; cross-references rewritten; pointer pages left at Chapters 12 and 38 of Volume CLXXII | None |
-| [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. On 2026-12-04, Labs 3.1, 3.15, and 4.1 took the port and the CA certificate of the RADIUS servers, Labs 3.10 and 3.12 the mail account, and Lab 4.2 the port and the certificate name of the second syslog server. Later on that day, Lab 4.1 took an administrator account for each authentication server, Lab 3.12 its alert entry, the alerts of Labs 3.10 and 3.12 a destination for the SA and one for the ISSO, Lab 3.15 a first step that looks at an account that the unit holds, and Lab 4.2 the commands for the second syslog server. On 2026-12-05, the alert entries of Labs 3.10 and 3.12 took a text criterion, Lab 4.1 a secondary RADIUS server and a negative test that starts the first server again, Lab 4.2 the level `information` for the unit's own log, Lab 3.11 the certificate name of the syslog server, the backup commands of Labs 3.14 and 4.2 the password that protects the content of the file, the Evidence lines `show`, and both chapters a list of their placeholders. The baseline holds neither the accounts nor the certificate. The labs have not been run |
-| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. Since 2026-12-04, step 2 of Lab 999.1 names RADIUS over TLS on TCP port 2083, and steps 2 and 3 ask for a test administrator with a name of its own on each authentication server. Since 2026-12-05, step 2 also puts the test administrator of `radius-201a` on `radius-201b`, and step 1 of Lab 999.4 gives the backup command the password that protects the content of the file. The lab has not been built |
+| [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. On 2026-12-04, Labs 3.1, 3.15, and 4.1 took the port and the CA certificate of the RADIUS servers, Labs 3.10 and 3.12 the mail account, and Lab 4.2 the port and the certificate name of the second syslog server. Later on that day, Lab 4.1 took an administrator account for each authentication server, Lab 3.12 its alert entry, the alerts of Labs 3.10 and 3.12 a destination for the SA and one for the ISSO, Lab 3.15 a first step that looks at an account that the unit holds, and Lab 4.2 the commands for the second syslog server. On 2026-12-05, the alert entries of Labs 3.10 and 3.12 took a text criterion, Lab 4.1 a secondary RADIUS server and a negative test that starts the first server again, Lab 4.2 the level `information` for the unit's own log, Lab 3.11 the certificate name of the syslog server, the backup commands of Labs 3.14 and 4.2 the password that protects the content of the file, the Evidence lines `show`, and both chapters a list of their placeholders. On the same day, Lab 3.1 took the SSH logon as a result to record, and Lab 3.15 the step after `abort`, a logon before the account is disabled, and the account enabled again at its end. On 2026-12-07, the alert texts of Labs 3.10 and 3.12 and the banner text of Lab 3.2 took quotation marks, the Evidence lines of Labs 3.2, 3.3, 3.5, 3.6, 3.7, 3.8, and 4.1 name `get` for a value that equals the default, the negative test of Lab 4.2 names the password that it means, the list of Chapter 03 took four placeholders, and step 5 of Lab 999.1 notes the common names of the two syslog certificates. The baseline holds neither the accounts nor the certificate. The labs have not been run |
+| [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. Since 2026-12-04, step 2 of Lab 999.1 names RADIUS over TLS on TCP port 2083, and steps 2 and 3 ask for a test administrator with a name of its own on each authentication server. Since 2026-12-05, step 2 also puts the test administrator of `radius-201a` on `radius-201b`, and step 1 of Lab 999.4 gives the backup command the password that protects the content of the file. Since 2026-12-07, step 5 of Lab 999.1 asks the reader to note the common names of the two syslog certificates. The lab has not been built |
 | The Lab column of Chapters 01 and 02 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the Approved Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number, and its title became Approved Scoping Memo: FortiAnalyzer, which the names of its files and of its lab diagram follow. Two sentences were corrected on 2026-12-05, after a check. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the Approved Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number, and its title became Approved Scoping Memo: FortiAnalyzer, which the names of its files and of its lab diagram follow. Two sentences were corrected on 2026-12-05, after a check, and one more on 2026-12-07, after the ninth check of the page. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Written directly from Volume CLXXII's Chapter 90, the two chapters, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -598,6 +598,61 @@ the account is kept as the account of last resort. In the lab diagram, one dash
 of the line for management and services was more than twice as long as the
 others, and it now has their length. The memo is a template, so these changes
 add no row to its revision history.
+
+The ninth check of the page, on 2026-12-06, found 7 points in the labs and in
+this chapter: 2 of medium weight and 5 of low weight. Chapter 90 of Volume CCI
+describes the check. The corrections of 2026-12-05 had made both points of
+medium weight and 4 of the other 5. Five of the 7 points were corrected on
+2026-12-07.
+
+The first point of medium weight is in the alert entries of Labs 3.10 and 3.12.
+Each takes a phrase of a record as its text, and the commands wrote the
+placeholder with no quotation marks, as in
+`set generic-text <DISK_ALERT_TEXT>`. The CLI Reference says that a text with
+spaces needs a pair of quotation marks, or a backslash before each space. Both
+commands now put the placeholder in quotation marks, and the list of
+placeholders of Chapter 03 says why. The banner text of Lab 3.2 has spaces too.
+No reviewer named it, and its command got quotation marks as well. The second
+point is in the Evidence lines. Since 2026-12-05 they name `show`, and the
+reference says that `show` lists only the values that differ from the default.
+Labs 3.6 and 3.8 set several values to their defaults, and Labs 3.2, 3.3, 3.5,
+3.7, and 4.1 one each, so a reader who followed those lines had no record of
+these settings. The Evidence lines of the seven labs now name `get` for them,
+and both chapters say what `show` leaves out.
+
+Three smaller points were corrected. The negative test of Lab 4.2 said to run
+the backup with a wrong password, and the command has two passwords since
+2026-12-05. The test now names the password for the account on `files-201`. The
+list of placeholders of Chapter 03 lacked `<USER>`, `<FILE>`, `<DIRECTORY>`,
+and `<IMAGE_PATH>`, and it has them now. The lists of placeholders of Chapters
+03 and 04 cite step 5 of Lab 999.1 for the common names of the two syslog
+certificates, and the step did not ask for them. It now asks the reader to note
+both names. The row of Chapters 03 and 04 in the table at the top of this
+chapter did not name the changes of 2026-12-05 to Labs 3.1 and 3.15, and it
+names them now.
+
+Two points were not corrected. Both are in the paragraph above about the rows
+of Chapters 01 and 02. It says that eight requirement rows of Chapter 02 carry
+the shorter commands, and by its own list they are ten: the rows
+`SRG-APP-000516-AU-000350` and `SRG-APP-000516-AU-000380` name
+`config system alert-event` with no option. It also leaves out one row of
+Chapter 01, *Backup strategy and configuration setup added to the FortiAnalyzer
+setup wizard*, which gives the scheduled backup with no account and no password
+for the file. Both points wait with that paragraph for the change to Chapters
+01 and 02 that it names. So do two rows, one in each of those chapters, that
+give the banner command with the placeholder and no quotation marks. All of
+this rests on the 8.0.0 reference: no lab has been run.
+
+On 2026-12-07 one more sentence of the memo was corrected, after the same
+check. The bullet under Clarification of Scope said that other documentation
+than the TOE Documentation is not relied on, while the sentence under TOE
+Documentation says since 2026-12-05 that the commands were taken from the 8.0.0
+CLI Reference. The bullet now names that reference as the exception, for the
+commands of the memo until they are checked against the 7.6 CLI Reference, and
+it points to risk R3. The session that made the correction worded the bullet,
+and the owner may word it otherwise. The memo is a template, so the change adds
+no row to its revision history. The Word file that the page writes differs in
+that one paragraph, and LibreOffice still renders it on 20 pages.
 
 To change the memo for every reader, edit the record, and then run the script
 that rewrites the copy in the page:

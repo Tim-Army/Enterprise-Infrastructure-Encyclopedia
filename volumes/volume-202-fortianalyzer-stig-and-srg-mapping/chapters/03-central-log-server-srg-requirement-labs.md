@@ -62,16 +62,17 @@ The placeholders are:
 - `<ADMIN>` for your own administrator account (Lab 999.2, step 6).
 - `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run.
 - `<ENCRYPTION_PASSWORD>` for the password that protects a configuration backup.
+- `<USER>` for the account on `files-201` that takes the backups (Lab 999.1, step 7), `<FILE>` for the name of a backup file, `<DIRECTORY>` for the folder on `files-201` that takes the logs, and `<IMAGE_PATH>` for the path of the image on `files-201`.
 - `<PORT>` for the management port of `faz-202`.
 - `<DEVICE>` for the name that `fgt-202` has in Device Manager.
 - `<MAIL_USER>`, `<MAIL_PASSWORD>`, and `<FAZ_EMAIL>` for the account that `faz-202` has on `mail-202` (Lab 999.3, step 4) and the address of that account.
 - `<SA_EMAIL>` and `<ISSO_EMAIL>` for the addresses of the two mailboxes that Lab 999.3, step 4 makes.
 - `<SYSLOG_CN>` for the common name in the certificate of `syslog-201a` (Lab 999.1, step 5).
-- `<DISK_ALERT_TEXT>` and `<NO_LOG_TEXT>` for a phrase of a record that the unit writes. Lab 3.10, step 3, and Lab 3.12, step 2, say where to read it.
+- `<DISK_ALERT_TEXT>` and `<NO_LOG_TEXT>` for a phrase of a record that the unit writes. Lab 3.10, step 3, and Lab 3.12, step 2, say where to read it. A phrase has spaces, so the two commands put it in quotation marks (CLI Reference, Entering spaces in strings).
 
 Addresses are those of Chapter 999. A step that names a GUI pane has no CLI command in Chapter 01.
 
-Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes. The **Evidence** lines take the settings from `show`. From the root prompt it lists the whole configuration, and inside a `config` shell it lists that shell, in both cases only what differs from the default (CLI Reference, `show`). Where a value that a lab leaves at its default matters, type `get` in the edit shell: it lists every variable with its value.
+Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes. The **Evidence** lines take the settings from `show`. From the root prompt it lists the whole configuration, and inside a `config` shell it lists that shell, in both cases only what differs from the default (CLI Reference, `show`). So `show` leaves out a value that equals the default, also one that a lab sets. Where such a value is evidence, the **Evidence** line names `get`: in an edit shell, or with a path such as `get system global`, it lists every variable with its value.
 
 ## Validation and Troubleshooting
 
@@ -227,12 +228,12 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-2. Show the DoD Notice and Consent Banner before logon. Use the approved text from your authorizing official.
+2. Show the DoD Notice and Consent Banner before logon. Use the approved text from your authorizing official. The text has spaces, so the command puts it in quotation marks (CLI Reference, Entering spaces in strings).
 
    ```text
    config system global
        set pre-login-banner enable
-       set pre-login-banner-message <DOD_BANNER>
+       set pre-login-banner-message "<DOD_BANNER>"
    end
    ```
 
@@ -248,7 +249,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** Fail three logons for the test account: the fourth attempt, even with the right password, is refused. Read the lockout in the event log. The account stays refused for the duration you set. Record that the unit releases it by time and not by an administrator's action, which is the difference from `SRG-APP-000345-AU-000400` that Chapter 01 documents.
 
-**Evidence.** The banner in the SSH client transcript and on the GUI logon page, the lockout lines of the event log with their times, the idle-timeout disconnect, and the written release procedure.
+**Evidence.** The settings of steps 1 to 3 from `show system global` and `show system admin setting`, and from `get system global` the lockout threshold, because 3 is its default, the banner in the SSH client transcript and on the GUI logon page, the lockout lines of the event log with their times, the idle-timeout disconnect, and the written release procedure.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
 
@@ -285,7 +286,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** Try a password of 14 characters, then one with no uppercase letter, then one that changes fewer than four characters of the old password: the unit refuses each. Then try one that changes four to seven characters: the unit accepts it, although the SRG asks for eight. Record that as the finding.
 
-**Evidence.** The policy from `show`, the refusal message for each bad password, the accepted password change that shows the finding, and the `expire 180` value. The lab cannot wait 180 days, so the lifetime is shown by the setting.
+**Evidence.** The policy from `show`, and its `status` from `get`, because `enable` is the default, the refusal message for each bad password, the accepted password change that shows the finding, and the `expire 180` value. The lab cannot wait 180 days, so the lifetime is shown by the setting.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
 
@@ -370,7 +371,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** Set the status of the local event log to `disable`, create a second test account, and confirm that no record is written. This shows that the records depend on the setting. Enable the log again.
 
-**Evidence.** The event log records for the account creation, the successful logon, the failed logon, and the logoff, and the setting from `show`.
+**Evidence.** The event log records for the account creation, the successful logon, the failed logon, and the logoff, and the setting from `show`, with its `status` from `get`, because `enable` is the default.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
 
@@ -417,7 +418,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** From `admin-201`, try TLS 1.0 and TLS 1.1 against port 443, and then a low-strength cipher, for example with `openssl s_client`: the unit refuses each handshake. Try step 3 over SSH instead of the console: the unit does not offer the option.
 
-**Evidence.** The settings from `show`, the transcripts of the accepted and the refused handshakes, and the status output that shows FIPS-CC mode.
+**Evidence.** The settings from `show`, and from `get system global` the values of `global-ssl-protocol`, `ssl-low-encryption`, and `enc-algorithm`, which step 1 sets to their defaults, the transcripts of the accepted and the refused handshakes, and the status output that shows FIPS-CC mode.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4). After FIPS-CC mode this is required, not optional.
 
@@ -458,7 +459,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** Change the key on `faz-202` to a wrong value: the unit no longer takes time from that server. Record how the unit shows it. Then stop NTP on `fgt-202` and set its clock several minutes off: the device time and the receipt time of its next record differ, which is why both must use the same source. Put both settings back.
 
-**Evidence.** The NTP settings from `show`, the two time comparisons, one record with its device time and its receipt time, and the key type the release offered.
+**Evidence.** The NTP settings from `show`, and the `status` from `get`, because `enable` is the default, the two time comparisons, one record with its device time and its receipt time, and the key type the release offered.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` and `fgt-202` (Lab 999.4).
 
@@ -525,7 +526,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** From `admin-201`, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, then with a certificate of another CA, and then with the certificate from step 4, which `ca-201` issued and which is valid, but which no trusted-client entry matches: the unit refuses all three. The third refusal is what separates `strict` mode from `basic` mode, the default, which the CLI Reference describes as verifying the client certificate by a trusted CA. Point a device that is not authorized at `faz-202`: it is listed as unauthorized, and none of its logs is stored.
 
-**Evidence.** The settings from `show`, with the CA certificate, the revocation list, and the trusted-client entry, the output of `diagnose dvm device list`, one stored record of each source with its source and fields, and the refused attempts with their times.
+**Evidence.** The settings from `show`, with the CA certificate, the revocation list, and the trusted-client entry, and from `get system global` and `get system log settings` the values that the lab sets to their defaults (`oftp-ssl-protocol`, `enc-algorithm`, `unencrypted-logging-tcp`, and `unencrypted-logging-udp`), the output of `diagnose dvm device list`, one stored record of each source with its source and fields, and the refused attempts with their times.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` and `fgt-202` (Lab 999.4). The snapshot does not cover the hosts of Volume CCI: on `ca-201`, revoke the certificate of step 4, and delete it with its key from `admin-201`. Delete from `admin-201` also the certificate of another CA that the negative test used.
 
@@ -651,7 +652,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    config system alert-event
        edit lab-disk-alert
            set enable-generic-text enable
-           set generic-text <DISK_ALERT_TEXT>
+           set generic-text "<DISK_ALERT_TEXT>"
            config alert-destination
                edit 1
                    set type mail
@@ -780,7 +781,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    config system alert-event
        edit lab-silent-alert
            set enable-generic-text enable
-           set generic-text <NO_LOG_TEXT>
+           set generic-text "<NO_LOG_TEXT>"
            config alert-destination
                edit 1
                    set type mail

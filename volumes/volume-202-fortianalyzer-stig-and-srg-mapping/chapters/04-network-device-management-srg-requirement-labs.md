@@ -49,7 +49,7 @@ The placeholders are:
 
 Addresses are those of Chapter 999.
 
-Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes. The **Evidence** lines take the settings from `show`. From the root prompt it lists the whole configuration, and inside a `config` shell it lists that shell, in both cases only what differs from the default (CLI Reference, `show`). Where a value that a lab leaves at its default matters, type `get` in the edit shell: it lists every variable with its value.
+Save the evidence for each lab in `evidence/<lab>/<date>/`, as Chapter 999 describes. The **Evidence** lines take the settings from `show`. From the root prompt it lists the whole configuration, and inside a `config` shell it lists that shell, in both cases only what differs from the default (CLI Reference, `show`). So `show` leaves out a value that equals the default, also one that a lab sets. Where such a value is evidence, the **Evidence** line names `get`: in an edit shell, or with a path such as `get system global`, it lists every variable with its value.
 
 ## Validation and Troubleshooting
 
@@ -181,7 +181,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** From `nms-201`, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start `radius-201a` again, and confirm that `<LAB_ADMIN>` logs on through it. A logon of `<LAB_ADMIN>` with a wrong password is refused. Then change `set secret` and `set secondary-secret` of the entry `radius-201a` on `faz-202` to wrong values: a unit that uses the secrets refuses the logon of `<LAB_ADMIN>`. The CLI Reference does not say whether the unit uses them when the protocol is `tls`, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).
 
-**Evidence.** The `snmp`, `ntp`, `radius`, and `tacacs` settings, the three administrator accounts, and the CA certificate from `show`, the answered and the unanswered SNMP queries, the lines of the logs of `radius-201a`, `radius-201b`, and `tacacs-201` that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, and what the unit did with the wrong secrets.
+**Evidence.** The `snmp`, `ntp`, `radius`, and `tacacs` settings, the three administrator accounts, and the CA certificate from `show`, and from `get` a value that equals the default, the answered and the unanswered SNMP queries, the lines of the logs of `radius-201a`, `radius-201b`, and `tacacs-201` that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, and what the unit did with the wrong secrets.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), and confirm that `radius-201a` runs.
 
@@ -250,7 +250,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Positive test.** Change a setting, for example add a test account, and run the backup: a dated, encrypted file appears on `files-201`. Log on and log off: the records appear on `syslog-201a`, and on `syslog-201b` if the release has the second setting, received over TLS on TCP, with `faz-202` as their source.
 
-**Negative test.** Run the backup with a wrong password: it fails, and the unit reports the failure. Give `syslog-201a` a certificate of another CA: a unit that checks the certificate of the server sends nothing, and a capture on `syslog-201a` shows no record from `faz-202` in clear text. The CLI Reference does not say how the unit checks that certificate, so record what your release does.
+**Negative test.** Run the backup with a wrong password for the account on `files-201`: it fails, and the unit reports the failure. Give `syslog-201a` a certificate of another CA: a unit that checks the certificate of the server sends nothing, and a capture on `syslog-201a` shows no record from `faz-202` in clear text. The CLI Reference does not say how the unit checks that certificate, so record what your release does.
 
 **Evidence.** The `backup`, `syslog`, and `locallog` settings and the CA certificate from `show`, the list of backup files on `files-201` with their dates, one record on `syslog-201a` with its time, and one on `syslog-201b` if the unit sends to it, the failed backup, and what the unit and the capture showed while `syslog-201a` had the certificate of another CA.
 
