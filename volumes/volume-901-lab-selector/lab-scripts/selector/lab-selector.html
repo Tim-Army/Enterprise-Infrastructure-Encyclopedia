@@ -12055,7 +12055,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   }
 
   /* ------------------------------------------------------------- commands */
-  function psQuote(v) { return /^[\w.:\\\/~<>@%$()-]+$/.test(v) ? v : "'" + v.replace(/'/g, "''") + "'"; }
+  function psQuote(v) { return /^[\w.:\\\/~<>@%-]+$/.test(v) ? v : "'" + v.replace(/'/g, "''") + "'"; }
   function shQuote(v) { return /^[\w.:\/~<>@%=,+-]+$/.test(v) ? v : "'" + v.replace(/'/g, "'\\''") + "'"; }
 
   function imageFlavorsNeedingFile(m) {
@@ -12175,7 +12175,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // A path of the Windows platforms with ~ at its start written out as the user's folder.
   function homePath(v) {
     v = String(v);
-    return /^~([\\\/]|$)/.test(v) && winUser() ? winHome() + v.slice(1).replace(/\//g, '\\') : v;
+    var r = /^~([\\\/]|$)/.test(v) && winUser() ? winHome() + v.slice(1).replace(/\//g, '\\') : v;
+    // A backslash at the end of a folder in quotation marks takes the rest of the line with it in Windows PowerShell 5.1.
+    return r.length > 3 ? r.replace(/[\\\/]+$/, '') : r;
   }
   function argPath(v) { return /^[~\w.:\\\/-]+$/.test(v) ? v : psQuote(v); }
   // The script of the platform in the zip extracted into Downloads, and the SSH key file of the commands.
@@ -12706,7 +12708,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // set on the switches, -NoSwitches keeps the state check from sending anything to a switch.
     var vmRoot = state.params.vmroot, vmArg = ws && vmRoot ? ' -VmRoot ' + psQuote(homePath(vmRoot)) : '';
     var swArgs = sw ? " -SwitchA '" + v.sw.name.a + '=' + v.swAddr.eff.a.oob + "' -SwitchB '" + v.sw.name.b + '=' + v.swAddr.eff.b.oob + "'" : ' -NoSwitches';
-    var stateStep = '2. Determine the state yourself. Do not ask the user what exists. Run this read-only script first, and show the user the command: `pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1' + vmArg + swArgs + '`. It reports whether the machines exist, are running, have finished first boot, and have the `baseline-201` snapshot' + (sw ? ', and it pings and tests SSH on the two switches from this PC' : '. With `-NoSwitches` it sends nothing to a switch, because this build has no lab set on the switches') + '. Its last line, `NEXT=`, says what to do next, and follow that line. Building the machines or restoring the baseline changes them, so each needs the user\'s go-ahead first.' + (sw ? ' A switch that does not answer from this PC does not decide the switch labs by itself. When a switch answers, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab.' : '');
+    var stTick = vmArg.indexOf('`') < 0 ? '`' : '``';
+    var stateStep = '2. Determine the state yourself. Do not ask the user what exists. Run this read-only script first, and show the user the command: ' + stTick + 'pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1' + vmArg + swArgs + stTick + '. It reports whether the machines exist, are running, have finished first boot, and have the `baseline-201` snapshot' + (sw ? ', and it pings and tests SSH on the two switches from this PC' : '. With `-NoSwitches` it sends nothing to a switch, because this build has no lab set on the switches') + '. Its last line, `NEXT=`, says what to do next, and follow that line. Building the machines or restoring the baseline changes them, so each needs the user\'s go-ahead first.' + (sw ? ' A switch that does not answer from this PC does not decide the switch labs by itself. When a switch answers, ask for its `get system status` and compare the model and the FortiSwitchOS release with `LAB-VALUES.md`. If they differ, say so before any lab.' : '');
     var setNames = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name + ' (Volume ' + s.roman + ')'; });
     var docsOf = function (s, shared) { return ALL_WALKTHROUGHS.filter(function (w) { return w.set === s.id && !!w.shared === shared; }).map(function (w) { return '`' + w.short + '`'; }); };
     // A lab to show as an example: the first requirement lab of the build, and the first one with a prefix.
@@ -14896,8 +14899,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var stRun = function () { var r = /^  -VmRoot (.*?)(?: `)?$/m.exec(C.commandText(m)); return r ? r[1] : null; };
     var stSame = function (f) { S.params.vmroot = f; var run = stRun(); return run !== null && stArgs() === ' -VmRoot ' + run + stSw(); };
     var stOdd = ["E:\\it's here", 'E:\\VMs(old)', 'E:\\$lab\\VMs', 'E:\\VMs\\', 'E:\\a b\\', '  '].filter(function (f) { return !stSame(f); });
+    var stIs = function (f, want) { S.params.vmroot = f; return stArgs() === ' -VmRoot ' + want + stSw(); };
+    var stSafe = stIs('E:\\VMs(old)', "'E:\\VMs(old)'") && stIs('E:\\$lab\\VMs', "'E:\\$lab\\VMs'") && stIs('E:\\a b\\', "'E:\\a b'") && stIs('E:\\', 'E:\\');
+    S.params.vmroot = 'E:\\a`b'; var stBack = C.claudeText(m, v, []).indexOf("``pwsh -ExecutionPolicy Bypass -File .\\Get-Lab201State.ps1 -VmRoot 'E:\\a`b'") > 0;
     S.params.vmroot = "E:\\it's here";
-    ok(stNone && stQuoted && stPlain && stHome && stOdd.length === 0 && stArgs() === " -VmRoot 'E:\\it''s here'" + stSw(),
+    ok(stSafe && stBack && stNone && stQuoted && stPlain && stHome && stOdd.length === 0 && stArgs() === " -VmRoot 'E:\\it''s here'" + stSw(),
       'the state check of a Workstation build gets the folder of the machines as RUN.txt gives it to the build script, and no folder when the field is empty');
     swTry({}, function () { C.SETS.forEach(function (s) { if (s.switches) S.sets[s.id] = false; }); S.params.vmroot = 'F:\\Virtual Machines'; }, 'workstation');
     var stOff = C.claudeText(m, v, []);
