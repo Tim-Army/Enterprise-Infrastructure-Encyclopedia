@@ -844,6 +844,25 @@ the Lab Selector page took the new title, and the README names the release.
 The memo's risk R3 and test procedures now say that the labs set these
 options.
 
+A review of the revised labs on the same day checked them against the
+FortiAnalyzer 7.6.9 CLI Reference and found thirteen problems, all
+corrected. The one of high severity: Lab 3.15 expected one `set ?` in
+`config system saml` to list all four signature options, but each appears
+only in its role, and the role only when SAML is on. The lab now enters the
+SAML settings of P5 first, and its tests expect the two options of the
+service provider. Its negative test adds an assertion signed with RSA-SHA1,
+because no option sets the algorithm that the unit accepts, and its Uses
+line names the identity provider of the program. Chapter 03 and the README
+say that Lab 3.15 documents one requirement the unit cannot meet, and the
+definition of a gap lab says so too. INDEX.md and Lab 999.2 name 7.6.8 or a
+later 7.6 patch. The NTP key is an ASCII key of at most 63 characters in the
+key file of chrony, and the placeholder list names `<ID>`. Lab 4.1 names the
+client certificate of the TACACS+ entry, and its evidence and the
+troubleshooting table cover TLS. Chapters 01 and 02 add TLS to the TACACS+
+command, and enter `status enable` and `role SP` before the SAML signature
+options. The memo's test procedures say that TACACS+ over TLS is set where
+the server takes it.
+
 ## Validation and Troubleshooting
 
 To check this volume:

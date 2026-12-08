@@ -1062,6 +1062,22 @@ that only the age limit of the event log needs 8.0. The CSV files were
 exported again, and the README names the release. The memo's risk R3 now
 says that the labs set these options.
 
+A review of the revised labs on the same day checked them against the
+FortiManager 7.6.9 CLI Reference and found seventeen problems, all
+corrected. The SAML command of Chapter 01 enters `status enable` and `role
+SP` before the signature options, which exist only in that role. The NTP key
+is an ASCII key of at most 63 characters in the key file of chrony, Lab 2.12
+sets `key-fmt ascii`, and Chapter 01 does too, where it set `hex`. Lab 2.9
+separates the CA certificate from the case without TLS. The troubleshooting
+table, the evidence of Labs 2.5 and 2.9, and the Uses line of Lab 2.5 cover
+TLS, and Lab 2.5 says where the client certificate comes from. Chapter 01
+no longer says that TLS for TACACS+ needs 8.0.1, and its legend defines the
+version entry of TACACS+ accounting. INDEX.md, the address plan, Lab 999.2,
+the summary, and the references of Chapter 999 name 7.6.8 or a later 7.6
+patch, and Lab 999.3 no longer allows a build before 7.6.3. Chapter 02 says
+that three labs also cite the 7.6.9 CLI Reference. The Lab Selector page
+took the new name of the unit.
+
 ## Validation and Troubleshooting
 
 To check this volume:

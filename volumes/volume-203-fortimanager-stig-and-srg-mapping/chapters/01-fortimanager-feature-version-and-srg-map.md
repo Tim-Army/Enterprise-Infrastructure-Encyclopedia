@@ -65,6 +65,7 @@ The table has two groups of rows:
 | `7.4.2 and later` | Introduced in 7.4.2; later release trains include it |
 | `7.2.10+; 7.4.7+; 7.6.3+` | Introduced in several release trains at different patch levels (often backported); the first release in each train is shown |
 | `Not in a New Features Guide` | Documented in the 8.0.1 CLI Reference, but no guide records the release that introduced it |
+| `7.6.5 and later (not in a New Features Guide; 7.6.9 CLI Reference)` | No guide records the feature; the What's New pages of the 7.6.9 CLI Reference give the 7.6 patch that added the command |
 
 Two cautions apply. First, a feature introduced in a patch release of an older
 train (for example 7.4.8) may reach a newer train only in that train's later
@@ -166,14 +167,16 @@ by procedure:
   from TACACS+ accounting (`cli-cmd-audit`), which needs a TACACS+ server.
 - **NTP and SNMP cryptography on older releases.** The New Features Guides
   introduce NTPv4 with SHA-256 (`key-type sha256`) in 8.0.0, and the 7.6.9 CLI
-  Reference has it from 7.6.7; they introduce SHA-224 to
+  Reference has it from 7.6.7. The guides introduce SHA-224 to
   SHA-512 authentication and AES-256 privacy for SNMPv3 in 7.6.0. On older
   releases, record the finding and plan the upgrade.
-- **Other settings that arrive in 8.0.** The 8.0.1 CLI Reference lists the
-  age limit of the event log (`log-max-days`) as added in 8.0.0, and TLS for
-  TACACS+ (`set protocol tls`) as added in 8.0.1. On an older release, keep
-  the records for the required time on the central log servers, and keep the
-  TACACS+ traffic on the management network.
+- **Other settings that arrive in later patches or in 8.0.** The 8.0.1 CLI
+  Reference lists the age limit of the event log (`log-max-days`) as added in
+  8.0.0, and 7.6 does not have it. It lists TLS for TACACS+ (`set protocol
+  tls`) as added in 8.0.1, and the 7.6.9 CLI Reference has it from 7.6.8.
+  Without the age limit, keep the records for the required time on the
+  central log servers. On a release without TLS for TACACS+, keep the TACACS+
+  traffic on the management network.
 - **Alerts on audit failure.** The 8.0.1 CLI Reference names two warnings for
   a full log disk: a logged event, and the SNMP trap `disk_low`. For email
   it has `config system mail` and `config system alertemail`, which give the
@@ -800,8 +803,8 @@ The last column lists the IDs from *FortiManager prerequisites*.
 | FortiAI | FortiAI enabled on FortiManager supports web proxy deployments | 8.0.1 and later | No direct requirement; if unused, disable (NDM `SRG-APP-000142-NDM-000245`) | If unused: `config system global; set ai-mode disable; end` | — | [Lab 2.2](02-network-device-management-srg-requirement-labs.md#lab-22--the-management-path-trusted-hosts-local-in-policy-services-and-sessions) |
 | System | Backup ADOM shared objects synchronization | 8.0.1 and later | NDM `SRG-APP-000231-NDM-000271`; NDM `SRG-APP-000038-NDM-000213` | `config system global; set bkup-mode-shared-objs disable; end` for multi-tenant backup ADOMs | P2 | [Lab 2.1](02-network-device-management-srg-requirement-labs.md#lab-21--roles-and-adoms-who-may-see-and-change-what), [Lab 2.2](02-network-device-management-srg-requirement-labs.md#lab-22--the-management-path-trusted-hosts-local-in-policy-services-and-sessions) |
 | System | Custom session labels in FortiManager event logs | 8.0.0 and later | NDM `SRG-APP-000100-NDM-000230`; NDM `SRG-APP-000080-NDM-000220` | `config system admin setting; set custom-session-label enable; set custom-session-label-mode unique-per-session; end` | — | [Lab 2.8](02-network-device-management-srg-requirement-labs.md#lab-28--audit-record-content-what-when-where-source-outcome-and-who), [Lab 2.9](02-network-device-management-srg-requirement-labs.md#lab-29--audit-of-changes-and-privileged-commands-event-log-filters-revisions-and-tacacs-accounting) |
-| System | SAML SSO supports SHA-256 and SHA-512 for both IdP and SP | 7.6.8+; 8.0.0+ | NDM `SRG-APP-000179-NDM-000265` | `config system saml; set want-assertions-signed enable; set auth-request-signed enable; set signature-algorithm rsa-sha256; set digest-method sha256; end` (the unit as service provider; `idp-signature-algorithm` and `idp-digest-method` apply when it is the identity provider) | P8 | [Lab 2.13](02-network-device-management-srg-requirement-labs.md#lab-213--cryptography-strong-ciphers-snmpv3-and-fips-cc-mode) |
-| System | FortiManager supports NTPv4 with SHA-256 encryption | 7.6.7+; 8.0.0+ | NDM `SRG-APP-000395-NDM-000347` | `config system ntp; config ntpserver; edit 1; set ntpv3 disable; set authentication enable; set key-type sha256; set key-fmt hex; set key-id <ID>; set key <KEY>; end; end` | P13 | [Lab 2.12](02-network-device-management-srg-requirement-labs.md#lab-212--time-authenticated-ntp-and-time-stamps) |
+| System | SAML SSO supports SHA-256 and SHA-512 for both IdP and SP | 7.6.8+; 8.0.0+ | NDM `SRG-APP-000179-NDM-000265` | `config system saml; set status enable; set role SP; set want-assertions-signed enable; set auth-request-signed enable; set signature-algorithm rsa-sha256; set digest-method sha256; end` (the unit as service provider, with the settings of the identity provider; `idp-signature-algorithm` and `idp-digest-method` apply when the role is `IDP`) | P8 | [Lab 2.13](02-network-device-management-srg-requirement-labs.md#lab-213--cryptography-strong-ciphers-snmpv3-and-fips-cc-mode) |
+| System | FortiManager supports NTPv4 with SHA-256 encryption | 7.6.7+; 8.0.0+ | NDM `SRG-APP-000395-NDM-000347` | `config system ntp; config ntpserver; edit 1; set ntpv3 disable; set authentication enable; set key-type sha256; set key-fmt ascii; set key-id <ID>; set key <KEY>; end; end` | P13 | [Lab 2.12](02-network-device-management-srg-requirement-labs.md#lab-212--time-authenticated-ntp-and-time-stamps) |
 | System | Time-base retention is configurable for the task monitor and event log | 8.0.0 and later | NDM `SRG-APP-000357-NDM-000293` | `config system locallog disk setting; set log-max-days <DAYS>; end` | — | [Lab 2.10](02-network-device-management-srg-requirement-labs.md#lab-210--protecting-and-storing-audit-records-access-capacity-and-alerts) |
 | System | Option to disable USB ports on FortiManager hardware | 8.0.1 and later | NDM `SRG-APP-000231-NDM-000271`; NDM `SRG-APP-000142-NDM-000245` | `config system global; set usb-port disable; end` | P20 | [Lab 2.1](02-network-device-management-srg-requirement-labs.md#lab-21--roles-and-adoms-who-may-see-and-change-what), [Lab 2.2](02-network-device-management-srg-requirement-labs.md#lab-22--the-management-path-trusted-hosts-local-in-policy-services-and-sessions) |
 | System | FortiManager firmware upgrade enhancements | 8.0.1 and later | NDM `SRG-APP-000457-NDM-000352`; NDM `SRG-APP-001035-NDM-000340` | GUI: Firmware Management (scheduled upgrades and vulnerability alerts) | P23 | [Lab 2.16](02-network-device-management-srg-requirement-labs.md#lab-216--software-supported-release-security-updates-and-signed-firmware) |

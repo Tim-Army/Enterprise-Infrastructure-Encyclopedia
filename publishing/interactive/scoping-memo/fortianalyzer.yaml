@@ -597,8 +597,8 @@ assessment_method_evidence_and_test_configuration:
     Seventeen lab procedures cover the 65 mapped requirements, each with a
     positive and a negative test (Enterprise Infrastructure Encyclopedia, Volume
     CCII, Chapters 03 and 04). They are written but have not been run. They
-    set SHA-256 NTP keys, SHA-2 SAML signatures, and TACACS+ over TLS on 7.6.8
-    or later. Chapter 999 builds no SAML identity provider, so the SAML logon
+    set SHA-256 NTP keys, SHA-2 SAML signatures, and, where the TACACS+ server
+    takes it, TACACS+ over TLS on 7.6.8 or later. Chapter 999 builds no SAML identity provider, so the SAML logon
     is tested only against one of the program (risk R3).
   test_configuration:
     description: "The FortiAnalyzer-VM is tested in the lab configuration in Figure 1 and the table below. The topology is proposed."

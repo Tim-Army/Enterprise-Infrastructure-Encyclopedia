@@ -44,9 +44,10 @@ The volume has six chapters:
 - **Chapter 03** holds the **Central Log Server SRG requirement labs**:
   fifteen labs for the 60 Central Log Server requirements of Chapter 01. A
   requirement FortiAnalyzer can meet gets a lab with a positive and a
-  negative test. Lab 3.15 is a gap lab for the two requirements the lab unit
-  cannot meet: it proves that the setting is absent, applies the nearest
-  compensating control, and records the disposition.
+  negative test. Lab 3.15 is a gap lab for the requirement the lab unit cannot
+  meet, account inactivity: it proves that the setting is absent, applies the
+  nearest compensating control, and records the disposition. It also sets the
+  SHA-2 signatures of SAML.
 - **Chapter 04** holds the **Network Device Management SRG requirement
   labs**: two labs for the five NDM requirements of Chapter 01.
 - **Chapter 90**, the as-built chapter, records how Chapters 01 and 02 were
