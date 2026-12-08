@@ -174,7 +174,7 @@ The lab is at its baseline when these checks pass without an edit:
 5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP port 6514, and that its certificate comes from `ca-201`. Note the common name in the certificate of each server: Lab 2.11 gives it to the unit.
 6. On `nms-201`, plan the SNMPv3 user and its two passwords, with SHA-256 authentication and AES-256 privacy, and make the manager ready to receive the traps of `10.200.0.58`.
 7. On `files-201`, create an account and a directory for the backups of `fmg-203`.
-8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, issue a client certificate for a test administrator, and plan the server certificate of `fmg-203`: Lab 2.6 makes the request on the unit, and `ca-201` signs it then. If a RADIUS or TACACS+ listener asks the client for a certificate (steps 2 and 3), `ca-201` also signs a client certificate request of `fmg-203` in Lab 2.5.
+8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, issue a client certificate for a test administrator, and plan the server certificate of `fmg-203`: Lab 2.6 makes the request on the unit, and `ca-201` signs it then. If a RADIUS or TACACS+ listener asks the client for a certificate (steps 2 and 3), `ca-201` also signs a client certificate request of `fmg-203` in Lab 2.1 or Lab 2.5.
 
 **Expected result.** Every reused server has an entry for `10.200.0.58`, and you hold the secrets, keys, and certificates the labs name.
 

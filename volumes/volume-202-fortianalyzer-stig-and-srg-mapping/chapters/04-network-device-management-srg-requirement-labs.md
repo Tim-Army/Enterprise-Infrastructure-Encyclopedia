@@ -42,7 +42,7 @@ The placeholders are:
 
 - `<SNMP_USER>` for the SNMPv3 user.
 - `<LAB_ADMIN>`, `<LAB_ADMIN_B>`, and `<LAB_ADMIN_T>` for the test administrators of `radius-201a`, `radius-201b`, and `tacacs-201` (Lab 999.1, steps 2 and 3).
-- `<SECRET>` for the RADIUS secrets of Lab 999.1, step 2, `<KEY>` for the TACACS+ key of Lab 999.1, step 3, and `<PASSWORD>` for a password you generate for the run.
+- `<SECRET>` for the RADIUS secrets of Lab 999.1, step 2, `<KEY>` for the TACACS+ key of Lab 999.1, step 3, and `<PASSWORD>` for a password you generate for the run, and, in the `sftp` backup commands, the password of the account `<USER>` on `files-201` (Lab 999.1, step 7).
 - `<USER>` for the account on `files-201` that takes the backups (Lab 999.1, step 7), and `<FILE>` for the name of the backup file.
 - `<ENCRYPTION_PASSWORD>` for the password that encrypts the backup.
 - `<SYSLOG_CN>` and `<SYSLOG_CN_B>` for the common names in the certificates of `syslog-201a` and `syslog-201b` (Lab 999.1, step 5).

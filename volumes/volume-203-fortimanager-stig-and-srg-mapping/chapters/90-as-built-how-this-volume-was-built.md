@@ -1097,6 +1097,15 @@ TACACS+ holds only where `tacacs-201` takes it. Chapter 01 dates the 7.6
 patches from the 7.6.9 CLI Reference, Chapter 02 cites that reference, and
 Lab 2.11 no longer says that no 7.6 text was at hand.
 
+A check of those corrections on the same day found three more problems in
+this volume, all corrected. Labs 2.1 and 2.5 make the client certificate by
+the request and installation steps of Lab 2.6 without the line that makes
+it the certificate of the GUI. Lab 999.1, step 8 names Lab 2.1 as well as
+Lab 2.5 for that certificate. The placeholder list says that `<PASSWORD>`
+in the `sftp` backup commands is the password of the account on
+`files-201`, and the security advice deletes only the passwords made for
+the run.
+
 ## Validation and Troubleshooting
 
 To check this volume:

@@ -886,6 +886,13 @@ certificate `cert`, the placeholder lists and the security advice say that
 Lab 3.1 makes the client certificate of the unit with client authentication
 among its key usages.
 
+A check of those corrections on the same day found five more problems, all
+corrected. Lab 3.15, step 4 now makes the signing certificate `<SP_CERT>`
+before P5 names it. The placeholder lists say that `<PASSWORD>` in the
+`sftp` backup commands is the password of the account on `files-201`, and
+the security advice deletes only the passwords made for the run. Labs 3.1
+and 3.9 say that they test no SAML setting and that Lab 3.15 tests SAML.
+
 ## Validation and Troubleshooting
 
 To check this volume:

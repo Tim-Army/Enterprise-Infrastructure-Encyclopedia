@@ -60,9 +60,9 @@ The placeholders are:
 
 - `<LAB_ADMIN>` for the test administrator of `radius-201a` (Lab 999.1, step 2).
 - `<ADMIN>` for your own administrator account (Lab 999.2, step 6).
-- `<SECRET>` for the RADIUS secret that `radius-201a` shares with the unit (Lab 999.1, step 2), and `<PASSWORD>` for a password you generate for the run.
+- `<SECRET>` for the RADIUS secret that `radius-201a` shares with the unit (Lab 999.1, step 2), and `<PASSWORD>` for a password you generate for the run, and, in the `sftp` backup commands, the password of the account `<USER>` on `files-201` (Lab 999.1, step 7).
 - `<ID>` and `<KEY>` in the NTP commands for the key ID and the SHA-256 key made on `ntp-201a` and `ntp-201b` (Lab 999.1, step 4).
-- `<IDP_ENTITY_ID>`, `<IDP_SSO_URL>`, and `<IDP_CERT>` for the settings of the SAML identity provider of the program (P5 of Chapter 01), `<FAZ_ADDRESS>` for the address of `faz-202` that the identity provider reaches, `<SP_CERT>` for the local certificate with which the unit signs its SAML requests, and `<SSO_ADMIN>` for the name that the identity provider gives the test administrator (Lab 3.15, step 4).
+- `<IDP_ENTITY_ID>`, `<IDP_SSO_URL>`, and `<IDP_CERT>` for the settings of the SAML identity provider of the program (P5 of Chapter 01), `<FAZ_ADDRESS>` for the address of `faz-202` that the identity provider reaches, `<SP_CERT>` for the local certificate with which the unit signs its SAML requests, made in Lab 3.15, step 4, and `<SSO_ADMIN>` for the name that the identity provider gives the test administrator (Lab 3.15, step 4).
 - `<ENCRYPTION_PASSWORD>` for the password that protects a configuration backup.
 - `<USER>` for the account on `files-201` that takes the backups (Lab 999.1, step 7), `<FILE>` for the name of a backup file, `<DIRECTORY>` for the folder on `files-201` that takes the logs, and `<IMAGE_PATH>` for the path of the image on `files-201`.
 - `<PORT>` for the management port of `faz-202`.
@@ -93,7 +93,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 ## Security and Best Practices
 
 - Run every test inside the lab network, and never point a negative test at a production FortiAnalyzer.
-- Generate fresh passwords for each run, and keep the secrets and keys that Lab 999.1 shared with the servers. Write every secret, key, and password as `<SECRET>` in the evidence, and delete the passwords in the cleanup.
+- Generate fresh passwords for each run, and keep the secrets and keys that Lab 999.1 shared with the servers. Write every secret, key, and password as `<SECRET>` in the evidence, and delete the passwords you generated in the cleanup.
 - Keep the console of `faz-202` open while you test lockout, trusted hosts, and FIPS-CC mode.
 - Record the release and the build of `faz-202` with every result, because behavior differs between releases.
 - Treat a negative test that fails to refuse as a finding, not as a lab error.
@@ -203,7 +203,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** From `nms-201`, HTTPS and SSH to `faz-202` are refused, because the address is outside the trusted host. From `admin-201`, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. `<LAB_ADMIN>` cannot change a system setting or see another ADOM.
 
-**Evidence.** The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from `show`, the refused connections from `nms-201`, the event log lines for the allowed and the refused logons, and the result of the logon of `<LAB_ADMIN>` over SSH.
+**Evidence.** The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from `show`, the refused connections from `nms-201`, the event log lines for the allowed and the refused logons, and the result of the logon of `<LAB_ADMIN>` over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
 
@@ -607,7 +607,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** `<LAB_READER>` cannot delete logs and cannot change a log setting. `<LAB_NOLOG>`, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete `fgt-202` from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.
 
-**Evidence.** The settings from `show`, the output of `execute log-integrity`, the refused actions of each profile, and the logs of `fgt-202` that remain after the device was deleted.
+**Evidence.** The settings from `show`, the output of `execute log-integrity`, the refused actions of each profile, and the logs of `fgt-202` that remain after the device was deleted. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` and `fgt-202` (Lab 999.4).
 
@@ -898,7 +898,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | `SRG-APP-000163-AU-002470` | II | Disable accounts after 35 days of inactivity. | No Cisco STIG counterpart | — |
 | `SRG-APP-000610-AU-000050` | I | Use SHA-2 or stronger for digital signatures. | No Cisco STIG counterpart | SAML SSO supports SHA-256 and SHA-512 for both IdP and SP |
 
-**Uses.** `faz-202`, `radius-201a`, `ca-201` for the second step, `admin-201`, and, for step 4 and the SAML tests, the SAML identity provider of the program (P5), if there is one.
+**Uses.** `faz-202`, `radius-201a`, `ca-201` for the second step and for `<SP_CERT>` in step 4, `admin-201`, and, for step 4 and the SAML tests, the SAML identity provider of the program (P5), if there is one.
 
 **Configure.**
 
@@ -928,7 +928,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    abort
    ```
 
-4. If the program has a SAML identity provider (P5 of Chapter 01), first enter the commands of P5. They set `status enable`, `role SP`, the address of the unit (`server-address`), from which the unit derives the ACS URL and the entity ID that the identity provider registers, the certificate with which the unit signs its requests (`cert`), and the settings of the identity provider. Make an account for the test administrator with the command of the Chapter 01 row *SAML SSO wildcard admin user to match all users on IdP server*: `config system admin user; edit <SSO_ADMIN>; set user_type sso; set wildcard disable; end`. Without the account, every SAML logon is refused, and the tests show nothing about signatures. Then add these settings, and type `set ?` again: it lists `signature-algorithm` and `digest-method`. The lab of this volume builds no identity provider (Chapter 999, P5).
+4. If the program has a SAML identity provider (P5 of Chapter 01), make `<SP_CERT>` first: generate a certificate request on the unit by the steps that Lab 3.1, step 2 names (CLI Reference, `certificate local`), have `ca-201` or the CA of the identity provider sign it, install it, and give the identity provider its certificate, so that it can check the signed requests. Then enter the commands of P5. They set `status enable`, `role SP`, the address of the unit (`server-address`), from which the unit derives the ACS URL and the entity ID that the identity provider registers, the certificate with which the unit signs its requests (`cert`), and the settings of the identity provider. Make an account for the test administrator with the command of the Chapter 01 row *SAML SSO wildcard admin user to match all users on IdP server*: `config system admin user; edit <SSO_ADMIN>; set user_type sso; set wildcard disable; end`. Without the account, every SAML logon is refused, and the tests show nothing about signatures. Then add these settings, and type `set ?` again: it lists `signature-algorithm` and `digest-method`. The lab of this volume builds no identity provider (Chapter 999, P5).
 
    ```text
    config system saml
