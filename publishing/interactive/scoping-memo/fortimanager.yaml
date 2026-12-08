@@ -759,9 +759,9 @@ raid_management:
       effect: The initial submission would be incomplete at gate G3.
       response: "Give each one a status before gate G3, CAT I first. Several concern sessions and logout, which may need no setting. One of them, SRG-APP-000224-NDM-000270 (session identifiers from an approved random number generator), depends on the validation of risk R1."
     - id: R3
-      risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.1 CLI Reference, have not been run."
+      risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.1 CLI Reference and revised for the 7.6.7 and 7.6.8 options on 2026-12-08, have not been run."
       effect: "A command or default may differ on the assessed build."
-      response: "Run the labs on the assessed build. Record each difference. The labs and Chapter 01 of Volume CCIII still treat TLS for TACACS+ (7.6.8), SHA-256 keys for NTP (7.6.7), and SHA-2 signatures for SAML (7.6.8) as 8.0 features: Labs 2.5 and 2.9 (the TACACS+ entry), Lab 2.12 (NTP), Lab 2.13 (the SAML row), Chapter 01 and its feature map CSV, the Design Considerations and Summary of Chapter 02, and Chapter 999 (its introduction and Lab 999.1, steps 3 and 4, which prepare tacacs-201 without TLS and the NTP servers without a SHA-256 key). On the assessed build, set protocol tls (with ca-cert) in each TACACS+ entry and key-type sha256 in each NTP server entry, as risks R17 and R10 say, and revise those labs and chapters before they are run."
+      response: "Run the labs on the assessed build. Record each difference. Labs 2.5 and 2.9 set TACACS+ over TLS where tacacs-201 takes it (Lab 999.1, step 3), and Lab 2.12 sets SHA-256 NTP keys, as risks R17 and R10 say. Chapter 01 dates both, and the SHA-2 signatures for SAML, to their 7.6 patches."
     - id: R4
       risk_or_limitation: "An administrator of the FortiManager can change every managed device."
       effect: "A weakness inside this scope reaches every managed device, whatever the STIG of the device requires."

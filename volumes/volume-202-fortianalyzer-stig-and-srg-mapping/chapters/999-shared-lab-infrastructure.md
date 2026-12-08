@@ -20,9 +20,9 @@ which already has the services a FortiAnalyzer depends on: two RADIUS servers, a
 
 ### The FortiAnalyzer under test
 
-The labs are written for a **FortiAnalyzer-VM on release 7.6**, named `faz-202`. Three facts about it shape the labs:
+The labs are written for a **FortiAnalyzer-VM on release 7.6.8 or a later 7.6 patch**, named `faz-202`. Three facts about it shape the labs:
 
-- **The commands come from release 8.0.0.** Chapter 01 checked every command against the FortiAnalyzer 8.0.0 CLI Reference. Its version column shows that two settings the labs use were introduced in 8.0.0: NTP authentication with SHA-256 and SHA-2 signatures for SAML. Lab 3.7 and Lab 3.15 say what to do on release 7.6. If the unit rejects any other option, type `set ?` in that context and record what the release offers.
+- **The commands come from release 8.0.0.** Chapter 01 checked every command against the FortiAnalyzer 8.0.0 CLI Reference. Three settings the labs use reach the 7.6 line in a patch, as the 7.6.9 CLI Reference shows: NTP authentication with SHA-256 in 7.6.7 (Lab 3.7), and SHA-2 signatures for SAML (Lab 3.15) and TACACS+ over TLS (Lab 4.1) in 7.6.8. That is why the unit needs 7.6.8 or later. If the unit rejects any other option, type `set ?` in that context and record what the release offers.
 - **The license sets the limits.** Chapter 01 records that the license of a FortiAnalyzer-VM sets its daily log storage and its number of ADOMs, and that the unit must be registered with FortiCloud from release 7.2.1. Check the License Information widget of your unit before you plan a lab that needs a second ADOM or a large disk.
 - **The console matters.** FIPS-CC mode can be enabled only from the console, which for a virtual machine is the console of the hypervisor.
 
@@ -72,7 +72,7 @@ Each prerequisite of [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.m
 | P2 | ADOMs | The ADOM `lab-202` on `faz-202` |
 | P3 | Log storage | The virtual disk of `faz-202`, sized in Lab 999.2 |
 | P4 | RADIUS, TACACS+, or LDAP servers | `radius-201a`, `radius-201b`, and `tacacs-201`. LDAP is not built |
-| P5 | SAML identity provider | Not built. The SAML settings the labs would test need release 8.0.0 (Lab 3.15) |
+| P5 | SAML identity provider | Not built. Lab 3.15 sets the SAML signatures, and tests them only with an identity provider of the program |
 | P6 | PKI | `ca-201` and its certificate revocation list |
 | P7 | FortiToken Cloud | Not built. It is a cloud subscription (Lab 3.4) |
 | P8 | SMTP server | `mail-202` |
@@ -169,8 +169,8 @@ The lab is at its baseline when these checks pass without an edit:
 
 1. Confirm that the lab of Volume CCI runs: from `admin-201`, ping `10.200.0.33` and each reused host of the address plan.
 2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator on each server, with a name of its own on each: an administrator account on the unit names one server, and Lab 4.1 makes one account for each. Add the test administrator of `radius-201a` to `radius-201b` too, with the same password: Lab 4.1 makes `radius-201b` the secondary server of the entry `radius-201a`, and tests that this administrator still logs on when `radius-201a` is stopped.
-3. On `tacacs-201`, which is optional in Volume CCI and needed here for Lab 4.1, add `10.200.0.54` as a client with a key, and add a test administrator with a third name.
-4. On `ntp-201a` and `ntp-201b`, note the key ID and the key that the unit will use.
+3. On `tacacs-201`, which is optional in Volume CCI and needed here for Lab 4.1, add `10.200.0.54` as a client with a key, and add a test administrator with a third name. If the server software takes TACACS+ over TLS, give it a TLS listener with a certificate from `ca-201`, and note its port and whether it asks the client for a certificate. If it does not, Lab 4.1 records the limit.
+4. On `ntp-201a` and `ntp-201b`, make a SHA-256 key for the unit, and note its key ID and the key. Labs 3.7 and 4.1 set the key type `sha256`.
 5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`. Note the common name of each certificate: the labs use the two names as `<SYSLOG_CN>` and `<SYSLOG_CN_B>`.
 6. On `nms-201`, plan the SNMPv3 user, with SHA-256 authentication and AES-256 privacy.
 7. On `files-201`, create an account and a directory for the backups of `faz-202`.

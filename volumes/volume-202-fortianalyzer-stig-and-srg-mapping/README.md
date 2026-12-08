@@ -53,7 +53,7 @@ The volume has six chapters:
   built, when, and from which sources, what changed after the first build,
   the move from Volume CLXXII, and how the labs were built.
 - **Chapter 999** is the **shared lab infrastructure**: a FortiAnalyzer-VM on
-  release 7.6, a FortiGate-VM that sends it logs, and a mail server, added to
+  release 7.6.8 or a later 7.6 patch, a FortiGate-VM that sends it logs, and a mail server, added to
   the lab network of Volume CCI, whose service hosts the labs reuse.
 
 The Cisco side of the crosswalk lives in Volume CLXXII: the
@@ -107,7 +107,9 @@ Know these limits before you use the memo:
   Chapter 01, five of them CAT I.
 - The commands and defaults of the memo were checked against the FortiAnalyzer
   7.6.9 CLI Reference on 2026-12-08. The labs of Chapters 03, 04, and 999 were
-  written from the 8.0.0 reference, and none has been run.
+  written from the 8.0.0 reference, and none has been run. They set the 7.6.7
+  and 7.6.8 options that the memo relies on: SHA-256 keys for NTP, SHA-2
+  signatures for SAML, and TACACS+ over TLS.
 
 The [Approved Scoping Memo Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=fortianalyzer)
 holds the memo. On that page you fill in the open items, change the text and
@@ -134,10 +136,10 @@ memo was written.
 
 1. [FortiAnalyzer Feature, Version, and SRG Map](chapters/01-fortianalyzer-feature-version-and-srg-map.md) — 349 FortiAnalyzer features (53 core platform features and every feature in the 7.0 to 8.0 New Features Guides) with the release that introduced each, the Central Log Server or NDM SRG requirement it maps to, and the command that meets it.
 2. [FortiAnalyzer and Cisco STIG Crosswalk](chapters/02-fortianalyzer-and-cisco-stig-crosswalk.md) — all 65 FortiAnalyzer requirements from Chapter 01 (60 Central Log Server, 5 NDM) aligned with the Cisco SNA STIG rule and the rules in every other Cisco STIG that implement the same or an equivalent requirement, plus the Cisco rules on the log-source side (5 same requirement, 18 equivalent, 9 log-source counterpart only, 33 with no Cisco counterpart, because no Cisco STIG implements the Central Log Server SRG), with verified SNA settings, corrected SNA fix text, and the 17 SNA rules no FortiAnalyzer requirement covers.
-3. [Central Log Server SRG Requirement Labs](chapters/03-central-log-server-srg-requirement-labs.md) — fifteen labs for the 60 Central Log Server requirements: administrator access, logon protections, password policy, certificates, the unit's own audit records, cryptography, time, receiving logs, protecting stored logs, retention and storage, off-loading and backup, alerting, analysis and reporting, and the software release, plus a gap lab for account inactivity and for SHA-2 signatures for SAML on release 7.6.
+3. [Central Log Server SRG Requirement Labs](chapters/03-central-log-server-srg-requirement-labs.md) — fifteen labs for the 60 Central Log Server requirements: administrator access, logon protections, password policy, certificates, the unit's own audit records, cryptography, time, receiving logs, protecting stored logs, retention and storage, off-loading and backup, alerting, analysis and reporting, and the software release, plus a gap lab for account inactivity that also sets the SHA-2 signatures for SAML.
 4. [Network Device Management SRG Requirement Labs](chapters/04-network-device-management-srg-requirement-labs.md) — two labs for the five NDM requirements: SNMPv3, authenticated NTP sources, and authentication servers, then the configuration backup and the unit's own logs to a central log server.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — how and when Chapters 01 and 02 were built, from which sources, and what changed after the first build, including the move from Volume CLXXII and the labs of Chapters 03, 04, and 999.
-999. [Shared Lab Infrastructure](chapters/999-shared-lab-infrastructure.md) — the lab for this volume's requirement labs: a FortiAnalyzer-VM on release 7.6, a FortiGate-VM log source, a mail server, and an optional second FortiAnalyzer on the lab network of Volume CCI, the host or service behind each of the 30 prerequisites, four build labs, and the `baseline-202` snapshots.
+999. [Shared Lab Infrastructure](chapters/999-shared-lab-infrastructure.md) — the lab for this volume's requirement labs: a FortiAnalyzer-VM on release 7.6.8 or a later 7.6 patch, a FortiGate-VM log source, a mail server, and an optional second FortiAnalyzer on the lab network of Volume CCI, the host or service behind each of the 30 prerequisites, four build labs, and the `baseline-202` snapshots.
 
 ## Volume resources
 
@@ -170,7 +172,8 @@ SRG ID to its lab.
 The labs have not been run. Each lab chapter carries a sign-off that stays
 pending until a person has run its labs, and the commands come from Chapter
 01, which checked them against the FortiAnalyzer 8.0.0 CLI Reference. The
-labs are written for release 7.6, and they say where that release differs.
+labs are written for release 7.6.8 or a later 7.6 patch, and they say where
+that release differs.
 
 ## Software and platform baseline
 
@@ -182,7 +185,8 @@ Version data in Chapter 01 comes
 from the FortiAnalyzer New Features Guides for release trains 7.0, 7.2, 7.4,
 7.6, and 8.0, which cover FortiAnalyzer 7.0.0 through 8.0.1. Commands were
 checked against the FortiAnalyzer 8.0.0 CLI Reference. The labs of Chapters
-03, 04, and 999 are written for a FortiAnalyzer-VM on release 7.6 and for the
+03, 04, and 999 are written for a FortiAnalyzer-VM on release 7.6.8 or a
+later 7.6 patch and for the
 lab network of Volume CCI. Confirm the current release of any STIG or SRG on
 the DoD Cyber Exchange before assessing against it.
 

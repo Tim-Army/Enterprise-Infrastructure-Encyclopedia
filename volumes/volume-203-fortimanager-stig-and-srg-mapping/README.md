@@ -43,7 +43,7 @@ The volume has four chapters:
   from which sources, what changed after the first build, the move from
   Volume CLXXII, and how the labs were built.
 - **Chapter 999** is the **shared lab infrastructure**: a FortiManager-VM on
-  release 7.6 on the lab network of Volume CCI, with the FortiGate-VM of
+  release 7.6.8 or a later 7.6 patch on the lab network of Volume CCI, with the FortiGate-VM of
   Volume CCII as its managed device. The labs reuse the service hosts of
   Volume CCI and the mail server of Volume CCII.
 
@@ -91,7 +91,9 @@ Know these limits before you use the memo:
   mapping yet in Chapter 01, two of them CAT I.
 - The commands and defaults of the memo were checked against the FortiManager
   7.6.9 CLI Reference on 2026-12-08. The labs of Chapters 02 and 999 were
-  written from the 8.0.1 reference, and none has been run.
+  written from the 8.0.1 reference, and none has been run. They set the 7.6.7
+  and 7.6.8 options that the memo relies on: SHA-256 keys for NTP and TACACS+
+  over TLS.
 - The lab has a CA of its own and a certificate file in place of a CAC. It does
   not show trust in the DoD PKI or the second factor that a CAC gives.
 
@@ -121,7 +123,7 @@ memo was written.
 1. [FortiManager Feature, Version, and SRG Map](chapters/01-fortimanager-feature-version-and-srg-map.md) — 487 FortiManager features (52 core platform features and every feature in the 7.0 to 8.0 New Features Guides) with the release that introduced each, the NDM SRG requirement it maps to, and the command that meets it.
 2. [Network Device Management SRG Requirement Labs](chapters/02-network-device-management-srg-requirement-labs.md) — seventeen labs for the 79 NDM requirements: roles and ADOMs, the management path, logon protections, password policy, authentication servers, certificates, audit events and their content, changes and privileged commands, protecting, storing, and off-loading the event log, time, cryptography, change control for managed devices, configuration backup, and the software release, plus a gap lab for the check of new passwords against a list of compromised passwords.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — how and when Chapter 01 was built, from which sources, and what changed after the first build, including the move from Volume CLXXII and the labs of Chapters 02 and 999.
-999. [Shared Lab Infrastructure](chapters/999-shared-lab-infrastructure.md) — the lab for this volume's requirement labs: a FortiManager-VM on release 7.6 on the lab network of Volume CCI, the FortiGate-VM of Volume CCII as its managed device, the reused mail server and service hosts, the host or service behind each of the 23 prerequisites, four build labs, and the `baseline-203` snapshots.
+999. [Shared Lab Infrastructure](chapters/999-shared-lab-infrastructure.md) — the lab for this volume's requirement labs: a FortiManager-VM on release 7.6.8 or a later 7.6 patch on the lab network of Volume CCI, the FortiGate-VM of Volume CCII as its managed device, the reused mail server and service hosts, the host or service behind each of the 23 prerequisites, four build labs, and the `baseline-203` snapshots.
 
 ## Volume resources
 
@@ -154,7 +156,8 @@ which checked them against the FortiManager 8.0.1 CLI Reference, and a test
 command or an option that a lab adds comes from that reference too. The one
 exception is `config system alert-event`, which Lab 2.10 only tries: the
 FortiAnalyzer 8.0.0 CLI Reference documents it for the sister product. The
-labs are written for release 7.6, and they say where that release differs.
+labs are written for release 7.6.8 or a later 7.6 patch, and they say where
+that release differs.
 
 ## Software and platform baseline
 
@@ -165,7 +168,7 @@ Version data in Chapter 01 comes from the FortiManager New Features Guides
 for release trains 7.0, 7.2, 7.4, 7.6, and 8.0, which cover FortiManager
 7.0.0 through 8.0.1. Commands were checked against the FortiManager 8.0.1 CLI
 Reference. The labs of Chapters 02 and 999 are written for a FortiManager-VM
-on release 7.6 and for the lab network of Volume CCI.
+on release 7.6.8 or a later 7.6 patch and for the lab network of Volume CCI.
 Confirm the current release of any STIG or SRG on the DoD Cyber Exchange
 before assessing against it.
 

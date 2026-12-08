@@ -31,7 +31,7 @@ Every requirement here has a FortiAnalyzer setting behind it, so this chapter ha
 
 - **These labs build on Chapter 03.** NTP authentication is configured in Lab 3.7 and RADIUS in Lab 3.1. The labs here prove the NDM wording of the requirement: every source authenticated, and more than one server.
 - **Two servers where the SRG says two.** The SRG asks for at least one authentication server and one central log server, and for two of each on a boundary device. The lab configures two, so that the failure of one can be tested.
-- **The lab unit runs FortiAnalyzer 7.6.** NTP authentication with SHA-256 needs 8.0.0, as Lab 3.7 records. If release 7.6 rejects any other option, type `set ?` in that context, use what the release offers, and record the difference as a finding.
+- **The lab unit runs FortiAnalyzer 7.6.8 or a later 7.6 patch.** NTP authentication with SHA-256 arrives in 7.6.7, as Lab 3.7 records, and TACACS+ over TLS in 7.6.8. If the release rejects any other option, type `set ?` in that context, use what the release offers, and record the difference as a finding.
 - **Prove the copy, not only the setting.** The evidence for a backup is the file on `files-201`, and for logging it is the record on `syslog-201a`.
 
 ## Implementation and Automation
@@ -79,7 +79,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 - [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md) and [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md) for the rows these labs prove.
 - [Chapter 999](999-shared-lab-infrastructure.md) for the lab network, hosts, and baseline.
 - DISA Network Device Management SRG V5R5, from the October 2026 STIG Library Compilation. Confirm the current release on the DoD Cyber Exchange.
-- Fortinet, *FortiAnalyzer 8.0.0 CLI Reference*, which Chapter 01 used.
+- Fortinet, *FortiAnalyzer 8.0.0 CLI Reference*, which Chapter 01 used, and the *FortiAnalyzer 7.6.9 CLI Reference*, whose What's New pages give the 7.6 patch of the NTP key type and of TACACS+ over TLS.
 - [Volume CLXXII, Chapter 03](../../volume-172-disa-srgs-and-stigs/chapters/03-the-srg-catalog-how-stigs-are-built-and-what-to-do-without-one.md) for assessing a product that has no STIG.
 
 **Knowledge checks:**
@@ -121,8 +121,8 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-2. Authenticate both NTP sources, `ntp-201a` and `ntp-201b`, as in Lab 3.7. The note there about the key type on release 7.6 applies here too.
-3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. `set protocol tls` needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1 (Chapter 03): `ca-201` issued the certificates of both servers, and the baseline holds no CA certificate of `ca-201`. The servers take RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port, and name the CA certificate with `set ca-cert`. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry `radius-201a` also names `radius-201b` as its secondary server, with `set secondary-server` and `set secondary-secret` (CLI Reference, `admin radius`). `set secondary-secret` takes the secret that `radius-201b` shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from `ca-201`, so the same values fit both.
+2. Authenticate both NTP sources, `ntp-201a` and `ntp-201b`, as in Lab 3.7, with the key type `sha256`.
+3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. `set protocol tls` needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1 (Chapter 03): `ca-201` issued the certificates of both servers, and the baseline holds no CA certificate of `ca-201`. The servers take RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port, and name the CA certificate with `set ca-cert`. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry `radius-201a` also names `radius-201b` as its secondary server, with `set secondary-server` and `set secondary-secret` (CLI Reference, `admin radius`). `set secondary-secret` takes the secret that `radius-201b` shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from `ca-201`, so the same values fit both. From 7.6.8 the TACACS+ entry takes `set protocol tls`, `set ca-cert`, and `set client-cert` (7.6.9 CLI Reference, What's New for 7.6.8). If `tacacs-201` takes TACACS+ over TLS with a certificate from `ca-201` (Lab 999.1, step 3), keep the last two lines of the entry below, add `set client-cert` if the server asks the client for a certificate, and set the port if its TLS listener does not use 49, the default of `set port`. If it does not, leave the two lines out: the TACACS+ traffic then goes over TCP with the protection of the protocol only. Keep it on the Lab-Services segment, and record the limit.
 
    ```text
    config system admin radius
@@ -150,6 +150,8 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set server 10.200.0.44
            set key <KEY>
            set authorization enable
+           set protocol tls
+           set ca-cert lab-ca-201
    end
    ```
 

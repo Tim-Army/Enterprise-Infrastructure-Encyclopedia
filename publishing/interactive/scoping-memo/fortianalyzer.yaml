@@ -596,11 +596,10 @@ assessment_method_evidence_and_test_configuration:
   test_procedures: >-
     Seventeen lab procedures cover the 65 mapped requirements, each with a
     positive and a negative test (Enterprise Infrastructure Encyclopedia, Volume
-    CCII, Chapters 03 and 04). They are written but have not been run. Labs
-    3.7, 3.15, and 4.1 still treat SHA-256 NTP keys and SHA-2 SAML signatures
-    as gaps until 8.0.0, Chapter 999 builds no SAML identity provider, and Lab
-    4.1 sets up TACACS+ without TLS. On 7.6.8 or later all three can be set,
-    and these labs must be revised before they are run (risk R3).
+    CCII, Chapters 03 and 04). They are written but have not been run. They
+    set SHA-256 NTP keys, SHA-2 SAML signatures, and TACACS+ over TLS on 7.6.8
+    or later. Chapter 999 builds no SAML identity provider, so the SAML logon
+    is tested only against one of the program (risk R3).
   test_configuration:
     description: "The FortiAnalyzer-VM is tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
     diagram: Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.png (also Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.svg)
@@ -670,9 +669,9 @@ raid_management:
       effect: The initial submission would be incomplete at gate G3.
       response: "Give each one a status before gate G3, CAT I first. Many concern the same settings as mapped requirements."
     - id: R3
-      risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.0 CLI Reference, have not been run."
+      risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.0 CLI Reference and revised for the 7.6.7 and 7.6.8 options on 2026-12-08, have not been run."
       effect: "A command or default may differ on the assessed build."
-      response: "Run the labs on the assessed build. Record each difference. Revise Labs 3.7, 3.15, and 4.1 and the SAML identity provider of Chapter 999 first: they treat SHA-256 NTP keys (SRG-APP-000395-NDM-000347, Lab 4.1, with the NTP steps of Lab 3.7) and SHA-2 SAML signatures (SRG-APP-000610-AU-000050, Lab 3.15) as gaps until 8.0.0, while this memo relies on both on 7.6.8. Lab 4.1 and Chapter 999 also set up TACACS+ without TLS: on the assessed build, set protocol tls and ca-cert in the TACACS+ entry and give tacacs-201 a TLS listener."
+      response: "Run the labs on the assessed build. Record each difference. Labs 3.7 and 4.1 set SHA-256 NTP keys, Lab 4.1 sets TACACS+ over TLS where tacacs-201 takes it, and Lab 3.15 sets the SHA-2 SAML signatures. Chapter 999 builds no SAML identity provider, so SRG-APP-000610-AU-000050 is tested only against an identity provider of the program."
     - id: R4
       risk_or_limitation: NDM SRG applicability is not settled.
       effect: Duplicate or missing management requirements.

@@ -1047,6 +1047,21 @@ adds reliable delivery to a FortiAnalyzer, the RADIUS and TACACS+ ports and
 protocols, and SAML signing, and the SFTP server serves the scheduled
 upload of the event log. The page passes its self-test of 536 checks.
 
+On 2026-12-08 the owner had the labs revised to match the memo. The lab unit
+now runs FortiManager 7.6.8 or a later 7.6 patch, where it ran 7.6. Lab 2.12
+sets the NTP key type `sha256`, which arrives in 7.6.7, where it left the
+line out and recorded that SHA-256 needs 8.0.0, and Lab 999.1 makes a
+SHA-256 key on the NTP servers. Labs 2.5 and 2.9 set TACACS+ over TLS, which
+arrives in 7.6.8, where `tacacs-201` takes it, and Lab 999.1 gives that
+server a TLS listener when its software has one. Lab 2.9 now names `ca-201`
+among the hosts it uses. Chapter 01 dates NTP with SHA-256 to `7.6.7+;
+8.0.0+`, SHA-2 signatures for SAML to `7.6.8+; 8.0.0+`, TLS for TACACS+ to
+7.6.8 and 8.0.1, and TACACS+ accounting to 7.6.5, and its SAML command sets
+the options of the unit as service provider. Chapter 02 and Chapter 999 say
+that only the age limit of the event log needs 8.0. The CSV files were
+exported again, and the README names the release. The memo's risk R3 now
+says that the labs set these options.
+
 ## Validation and Troubleshooting
 
 To check this volume:

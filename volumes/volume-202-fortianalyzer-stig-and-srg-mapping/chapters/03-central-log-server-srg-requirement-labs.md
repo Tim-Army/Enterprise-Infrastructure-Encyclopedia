@@ -38,13 +38,13 @@ This volume's tables cite 60 distinct Central Log Server SRG requirements. Each 
 | 3.12 | 4 | Requirement lab: Alerting: silent devices, attacks on several devices, event severity, and incidents |
 | 3.13 | 8 | Requirement lab: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports |
 | 3.14 | 3 | Requirement lab: Software: supported release, security updates, and signed firmware |
-| 3.15 | 2 | Gap lab: Gaps: account inactivity, and SHA-2 signatures for SAML on release 7.6 |
+| 3.15 | 2 | Gap lab: Gap: account inactivity, and SHA-2 signatures for SAML |
 
 A **requirement lab** configures the FortiAnalyzer setting, proves it with a positive test, and proves the control with a negative test. A **gap lab** covers requirements that FortiAnalyzer cannot meet: it proves that the setting is absent, applies the nearest compensating control, and records the disposition.
 
 ## Design Considerations
 
-- **The lab unit runs FortiAnalyzer 7.6.** Chapter 01 checked its commands against the FortiAnalyzer 8.0.0 CLI Reference. Two rows of this chapter need 8.0.0: NTP authentication with SHA-256 (Lab 3.7) and SHA-2 signatures for SAML (Lab 3.15). If release 7.6 rejects any other option, type `set ?` in that context, use what the release offers, and record the difference as a finding.
+- **The lab unit runs FortiAnalyzer 7.6.8 or a later 7.6 patch.** Chapter 01 checked its commands against the FortiAnalyzer 8.0.0 CLI Reference. The 7.6.9 CLI Reference shows that two settings of this chapter reach the 7.6 line before 8.0.0: SHA-256 keys for NTP in 7.6.7 (Lab 3.7) and SHA-2 signatures for SAML in 7.6.8 (Lab 3.15). If the release rejects any other option, type `set ?` in that context, use what the release offers, and record the difference as a finding.
 - **Use a throwaway account for lockout and password tests.** A lockout test can lock the account you are logged on with. Run it against a local test account, and keep the console of `faz-202` open.
 - **Prove the record, not only the setting.** For the audit, alert, and forwarding requirements the evidence is a record: the event log line, the alert email on `mail-202`, or the forwarded record on `syslog-201a`.
 - **Test with real log sources.** A receiving or alerting lab needs logs that arrive. `fgt-202` sends FortiGate logs, and `admin-201` sends syslog over TLS.
@@ -103,7 +103,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 - [Chapter 01](01-fortianalyzer-feature-version-and-srg-map.md) and [Chapter 02](02-fortianalyzer-and-cisco-stig-crosswalk.md) for the rows these labs prove.
 - [Chapter 999](999-shared-lab-infrastructure.md) for the lab network, hosts, and baseline.
 - DISA Central Log Server SRG V3R5, from the October 2026 STIG Library Compilation. Confirm the current release on the DoD Cyber Exchange.
-- Fortinet, *FortiAnalyzer 8.0.0 CLI Reference* and the *FortiAnalyzer New Features Guides* for 7.0 to 8.0, which Chapter 01 used, and the *FortiAnalyzer Administration Guide* of your release for the GUI steps.
+- Fortinet, *FortiAnalyzer 8.0.0 CLI Reference* and the *FortiAnalyzer New Features Guides* for 7.0 to 8.0, which Chapter 01 used, and the *FortiAnalyzer Administration Guide* of your release for the GUI steps. The *FortiAnalyzer 7.6.9 CLI Reference* gives the 7.6 patch of the NTP key type and of the SAML signature options.
 - [Volume CLXXII, Chapter 03](../../volume-172-disa-srgs-and-stigs/chapters/03-the-srg-catalog-how-stigs-are-built-and-what-to-do-without-one.md) for assessing a product that has no STIG.
 
 **Knowledge checks:**
@@ -437,7 +437,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Configure.**
 
-1. Use `ntp-201a` with authentication. `set key-type sha256` belongs to a feature that Chapter 01 lists as 8.0.0 and later. On release 7.6, type `set key-type ?`, use the strongest type the release offers, and record that SHA-256 needs 8.0.0.
+1. Use `ntp-201a` with authentication and a SHA-256 key. `set key-type` arrives in 7.6.7, and its default is `md5`, so set it (7.6.9 CLI Reference, `ntp`).
 
    ```text
    config system ntp
@@ -460,7 +460,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Negative test.** Change the key on `faz-202` to a wrong value: the unit no longer takes time from that server. Record how the unit shows it. Then stop NTP on `fgt-202` and set its clock several minutes off: the device time and the receipt time of its next record differ, which is why both must use the same source. Put both settings back.
 
-**Evidence.** The NTP settings from `show`, and the `status` from `get`, because `enable` is the default, the two time comparisons, one record with its device time and its receipt time, and the key type the release offered.
+**Evidence.** The NTP settings from `show`, and the `status` from `get`, because `enable` is the default, the two time comparisons, one record with its device time and its receipt time, and the key type `sha256`.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` and `fgt-202` (Lab 999.4).
 
@@ -887,9 +887,9 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), unless the upgrade is meant to stay. In that case take a new baseline.
 
-### Lab 3.15 — Gaps: account inactivity, and SHA-2 signatures for SAML on release 7.6
+### Lab 3.15 — Gap: account inactivity, and SHA-2 signatures for SAML
 
-**Goal.** Confirm that FortiAnalyzer 7.6 has no setting that disables an account after 35 days of inactivity and no SHA-2 choice for SAML signatures, apply the nearest compensating control for each, and record the disposition.
+**Goal.** Confirm that FortiAnalyzer has no setting that disables an account after 35 days of inactivity, apply the nearest compensating control, and record the disposition. Then set the SHA-2 signatures of SAML, which arrive in 7.6.8, and record how far the lab can test them.
 
 | SRG ID | CAT | Requirement | Alignment in Chapter 02 | Features in Chapter 01 |
 | --- | --- | --- | --- | --- |
@@ -916,7 +916,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    ```
 
 2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account. The baseline holds no CA certificate of `ca-201`, no profile `lab-readonly`, and no RADIUS entry. So install the CA certificate with the commands of Lab 3.4, step 1, make the profile with the commands of Lab 3.1, step 1, and then use the commands of Lab 3.1, step 2, which make the RADIUS entry and the account `<LAB_ADMIN>`. Keep one local account for emergencies, and review it by a documented procedure.
-3. Confirm that release 7.6 has no SHA-2 choice for SAML signatures. Chapter 01 lists the four options `digest-method`, `signature-algorithm`, `idp-digest-method`, and `idp-signature-algorithm` as 8.0.0 and later. Type `set ?` in the context and keep the output.
+3. Find the SAML signature options. From 7.6.8, `config system saml` has `signature-algorithm` and `digest-method` for the unit as service provider, and `idp-signature-algorithm` and `idp-digest-method` for the unit as identity provider. Their defaults are `rsa-sha256` and `sha256`. They act only on signed messages, and the unit as service provider neither asks for signed assertions nor signs its requests by default: `want-assertions-signed` and `auth-request-signed` are `disable` (7.6.9 CLI Reference, `saml`). Type `set ?` in the context and keep the output.
 
    ```text
    config system saml
@@ -924,13 +924,24 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-4. Apply the compensating control: do not configure SAML single sign-on on this release, and authenticate administrators with certificates (Lab 3.4) or RADIUS (Lab 3.1). The requirement is met when the unit runs 8.0.0 or later.
+4. If the program has a SAML identity provider (P5 of Chapter 01), add these settings to the SAML settings of P5, with the unit as service provider. The lab of this volume builds no identity provider (Chapter 999, P5).
 
-**Positive test.** The `set ?` output shows no inactivity option and none of the four SAML signature options. `<LAB_ADMIN>` logs on to the GUI. Disable that administrator on `radius-201a`: the next logon to `faz-202` is refused, which is how the inactivity rule is enforced.
+   ```text
+   config system saml
+       set want-assertions-signed enable
+       set auth-request-signed enable
+       set signature-algorithm rsa-sha256
+       set digest-method sha256
+   end
+   ```
 
-**Negative test.** The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. If one of the four SAML options does appear on your release, the gap is closed for it: configure the option as Chapter 01 gives it, and say so in the evidence.
+5. Without an identity provider, apply the compensating control: leave SAML single sign-on off, and authenticate administrators with certificates (Lab 3.4) or RADIUS (Lab 3.1). The unit then makes and checks no SAML signature.
 
-**Evidence.** The `set ?` output of the four contexts, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, and the two dispositions: an open finding with a compensating control for inactivity, and an open finding until release 8.0.0 for SAML signatures.
+**Positive test.** The `set ?` output of the first three contexts shows no inactivity option, and that of `config system saml` lists the four signature options. `<LAB_ADMIN>` logs on to the GUI. Disable that administrator on `radius-201a`: the next logon to `faz-202` is refused, which is how the inactivity rule is enforced. With an identity provider, an administrator logs on through SAML, and the identity provider records a signed request with a SHA-256 signature.
+
+**Negative test.** The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. With an identity provider, make it send an assertion without a signature: the unit refuses the logon. Without one, the lab has no negative test for SAML: record that.
+
+**Evidence.** The `set ?` output of the four contexts, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, the SAML settings from `show` if SAML is used, and the two dispositions: an open finding with a compensating control for inactivity, and, for SAML signatures, met by the settings of step 4 and the logon tests, or not applicable while SAML is off.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), and enable the test administrator on `radius-201a` again.
 
@@ -943,7 +954,7 @@ Complete this sign-off once Labs 3.1 to 3.15 have been run end to end, including
 
 ## Summary and Completion Checklist
 
-This chapter proves the 60 Central Log Server SRG requirements of FortiAnalyzer in fifteen labs, on a FortiAnalyzer-VM that runs release 7.6. Fourteen labs configure a setting and test it both ways. Lab 3.15 documents the two requirements the lab unit cannot meet: it has no setting that disables an inactive account, and release 7.6 has no SHA-2 choice for SAML signatures. The labs also record four requirements that the unit meets only in part: a lockout that ends by time, a password change of four characters, a log checksum that is MD5-based, and NTP authentication with SHA-256, which needs 8.0.0.
+This chapter proves the 60 Central Log Server SRG requirements of FortiAnalyzer in fifteen labs, on a FortiAnalyzer-VM that runs release 7.6.8 or a later 7.6 patch. Fourteen labs configure a setting and test it both ways. Lab 3.15 documents the requirement the lab unit cannot meet: it has no setting that disables an inactive account. It also sets the SHA-2 signatures of SAML, which arrive in 7.6.8, and which the lab can test only with a SAML identity provider. The labs also record three requirements that the unit meets only in part: a lockout that ends by time, a password change of four characters, and a log checksum that is MD5-based.
 
 - [ ] Has run each requirement lab and its negative test.
 - [ ] Has recorded the gap evidence and the compensating control for each gap lab.

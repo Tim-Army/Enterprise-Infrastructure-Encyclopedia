@@ -827,6 +827,23 @@ the client certificate depend on the server. A sentence of risk R11 reads
 again, and the TOE Documentation names the 7.6.8 Release Notes. The page
 passes its self-test of 536 checks.
 
+On 2026-12-08 the owner had the labs revised to match the memo. The lab unit
+now runs FortiAnalyzer 7.6.8 or a later 7.6 patch, where it ran 7.6. Labs 3.7
+and 4.1 set the NTP key type `sha256`, which arrives in 7.6.7, where they
+recorded that SHA-256 needs 8.0.0, and Lab 999.1 makes a SHA-256 key on the
+NTP servers. Lab 3.15 is now a gap lab for account inactivity alone. It
+sets the SHA-2 signatures of SAML, which arrive in 7.6.8, with signed
+assertions and signed requests, and tests them against an identity provider
+of the program, because the lab builds none. Its title lost "on release
+7.6", and the links to it changed with it. Lab 4.1 sets TACACS+ over TLS
+where `tacacs-201` takes it, and Lab 999.1 gives that server a TLS listener
+when its software has one. Chapters 01 and 02 date the two features to
+`7.6.7+; 8.0.0+` and `7.6.8+; 8.0.0+`, and the SAML command sets the
+options of the unit as service provider. The CSV files were exported again,
+the Lab Selector page took the new title, and the README names the release.
+The memo's risk R3 and test procedures now say that the labs set these
+options.
+
 ## Validation and Troubleshooting
 
 To check this volume:
