@@ -40,7 +40,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | The lab set of the Lab Selector | 2026-12-01 | One entry in `lab-catalog.json` of Volume CMI, read with the lab chapters by `scripts/python/sync_lab_selector.py` | Run the sync after a lab chapter changes |
 | The Lab column of Chapter 01 | 2026-12-01 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
 | CSV files | With the chapter | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
-| The scoping memo | 2026-12-08 | Written from Chapters 01 to 04 and 999 on the model of the FortiManager memo of Volume CCIII and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder, with its commands and defaults checked against the EMS 7.4 documents | None. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-08 | Written from Chapters 01 to 04 and 999 on the model of the FortiManager memo of Volume CCIII and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder, with its commands and defaults checked against the EMS 7.4 documents | Corrected on 2026-12-08, after a review. The memo lists its own open items and risks |
 | Move to Volume CCIV | 2026-12-01 | Chapter and `data/` files moved with `git mv` by the `/stig-volume-for` workflow; cross-references rewritten; pointer page left at Chapter 27 of Volume CLXXII | None |
 | 90, this chapter | 2026-12-01 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
@@ -419,7 +419,8 @@ The memo has these limits:
   (certificate 5493), and do not say which 7.4 builds use the second. Neither
   product is on Fortinet's Common Criteria page. This is risk R1 and the
   first of the memo's six decisions.
-- 119 of the 243 requirements have no feature in Chapter 01 (risk R2).
+- 119 of the 243 requirements are not cited in Chapter 01 (risk R2). Of the
+  124 that are, 9 are cited only as gaps in the text of the chapter.
 - The labs were written for EMS 8.0 and FortiClient 8.0, and none has been run
   (risk R3).
 - The 7.4.9 Administration Guide says that the allowed hosts of the
@@ -429,6 +430,23 @@ The memo has these limits:
 - Every SRG version and requirement ID must be confirmed against DISA's own
   files before the memo is signed, and every item in brackets is an open item
   for the program.
+
+A review on the same day checked the memo against the CSV files of Chapter
+01, against about 25 pages of the EMS 7.4 documents, and against the NIST
+certificates. Its counts, requirement IDs, lab hosts, and FIPS statements held,
+and its findings were corrected. The database backup and console commands of
+emscli are already in the 7.4.4 CLI Reference, so the memo no longer dates them
+to 7.4.5 and 7.4.6, and it now names `emscli config set stats`, which also
+arrives in 7.4.8, in the reason for that patch. The time check uses
+`emscli execute time` with no argument, because `synch` sets the clock. The
+backup names `--copy.service sftp`, because the default is SCP. The memo no
+longer counts the allowed hosts of the console as a protection of the
+management path, as risk R13 explains. It adds a ZTNA connection of
+FortiClient, the two ports of the Fabric connector, and the DHCP server of the
+lab, says how the requirement to fail to a secure state is assessed without
+HA, keeps Chromebook management for a program that covers Chromebooks, and
+counts 47 labs with a positive and a negative test beside the 11 gap labs.
+The self-test of the page passes its 536 checks after the corrections.
 
 ### The CSV files
 

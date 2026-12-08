@@ -1,6 +1,6 @@
 # Volume CCIV — FortiClient and EMS STIG and SRG Mapping
 
-**Plan a lab build:** [Lab Selector with the FortiClient and EMS labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems)
+**Plan a lab build:** [Lab Selector with the FortiClient and EMS labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems) · **Write the scoping memo:** [Approved Scoping Memo Builder with the FortiClient EMS memo](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=forticlient-ems)
 
 > A requirement-by-requirement map of **Fortinet FortiClient** and
 > **FortiClient EMS** (Endpoint Management Server) to the DISA Security
@@ -82,6 +82,53 @@ as its table.
 The files moved with the chapter, so the download addresses changed. The
 addresses under `data/volume-172-disa-srgs-and-stigs/` that began with `27-`
 no longer exist.
+
+## The scoping memo
+
+A STIG scoping memo records the agreed scope for the STIG of a product: which
+SRGs apply, what the STIG covers, and which requirements other layers meet. The
+authoring organization writes it, and it is meant to be countersigned by the
+DISA approver before the STIG is written. The memo for FortiClient EMS selects
+the UEM Server SRG, the UEM Agent SRG, and the client part of the VPN SRG, with
+FortiClient EMS 7.4.8 or later on a Linux host, and the FortiClient 7.4 agent
+that it manages, as the Target of Evaluation. That the agent is inside the
+Target of Evaluation is proposed, and is one of the memo's decisions. The
+gateway part of the VPN SRG is proposed for the FortiGate. Its title is
+Approved Scoping Memo: FortiClient EMS. It follows the memo for FortiManager of
+[Volume CCIII](../volume-203-fortimanager-stig-and-srg-mapping/README.md)
+section by section. It dates from 2026-12-08, and it is not a DISA-published
+form. It is a template for the memo of your program: its header has a place for
+your memo ID and no version number, and its revision history has one row, for
+the first version. Items in `[brackets]` need a decision or a fact from the
+program, and items marked "proposed" need confirmation from DISA.
+
+Know these limits before you use the memo:
+
+- No FIPS 140 validation of FortiClient EMS was found. The memo records this as
+  risk R1.
+- 66 of the 137 UEM Server requirements have no mapping yet in Chapter 01, four
+  of them CAT I.
+- The labs of Chapters 02 to 04 and 999 were written for EMS and FortiClient
+  8.0, and none has been run. The commands and defaults of the memo were
+  checked against the 7.4 documents, and the memo names the differences that
+  it found.
+
+The [Approved Scoping Memo Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=forticlient-ems)
+holds the memo. On that page you fill in the open items, change the text and
+the table rows, and download the memo as a Word file and as a YAML record, with
+its lab diagram. The files are named after the title:
+`Approved-Scoping-Memo-FortiClient-EMS.docx` and
+`Approved-Scoping-Memo-FortiClient-EMS.yaml`. The lab diagram has the same name
+with `-Lab-Diagram` at the end. Nothing that you type leaves your computer, and
+your browser keeps your work in its local storage, as
+[Volume CCIII](../volume-203-fortimanager-stig-and-srg-mapping/README.md)
+describes.
+
+The record and the diagram are in `publishing/interactive/scoping-memo/`, as
+`forticlient-ems.yaml` and
+`Approved-Scoping-Memo-FortiClient-EMS-Lab-Diagram.svg`.
+[Chapter 90](chapters/90-as-built-how-this-volume-was-built.md) records how the
+memo was written.
 
 ## Chapters
 

@@ -70,7 +70,7 @@ A STIG scoping memo records the agreed scope for the STIG of a product: which
 SRGs apply, what the STIG covers, and which requirements other layers meet. The
 authoring organization writes it, and it is meant to be countersigned by the
 DISA approver before the STIG is written. The memo for FortiManager selects one
-SRG, the Network Device Management SRG, with FortiManager 7.6.x on a
+SRG, the Network Device Management SRG, with FortiManager 7.6.8 or later on a
 FortiManager-VM as the Target of Evaluation. The managed devices are outside
 its scope: a FortiGate keeps its own STIGs. Its title is Approved Scoping Memo:
 FortiManager. The memo follows the memo for the FortiSwitch of [Volume
@@ -89,8 +89,9 @@ Know these limits before you use the memo:
   this as risk R1 and as the first of its five decisions.
 - 20 of the 99 requirements of the Network Device Management SRG have no
   mapping yet in Chapter 01, two of them CAT I.
-- The commands come from the FortiManager 8.0.1 CLI Reference, not from the 7.6
-  reference, and no lab of Chapters 02 and 999 has been run.
+- The commands and defaults of the memo were checked against the FortiManager
+  7.6.9 CLI Reference on 2026-12-08. The labs of Chapters 02 and 999 were
+  written from the 8.0.1 reference, and none has been run.
 - The lab has a CA of its own and a certificate file in place of a CAC. It does
   not show trust in the DoD PKI or the second factor that a CAC gives.
 

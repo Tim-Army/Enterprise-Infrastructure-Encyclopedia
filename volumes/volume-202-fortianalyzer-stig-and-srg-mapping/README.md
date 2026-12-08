@@ -88,7 +88,7 @@ SRGs apply, what the STIG covers, and which requirements other layers meet. The
 authoring organization writes it, and it is meant to be countersigned by the
 DISA approver before the STIG is written. The memo for FortiAnalyzer selects
 the Central Log Server SRG and, in part, the Network Device Management SRG,
-with FortiAnalyzer 7.6.x on a FortiAnalyzer-VM as the Target of Evaluation. Its
+with FortiAnalyzer 7.6.8 or later on a FortiAnalyzer-VM as the Target of Evaluation. Its
 title is Approved Scoping Memo: FortiAnalyzer. It follows the memo for the
 FortiSwitch of [Volume
 CCI](../volume-201-fortiswitch-stig-and-srg-mapping/README.md) section by
@@ -105,8 +105,9 @@ Know these limits before you use the memo:
   The memo records this as risk R1 and as the first of its four decisions.
 - 67 of the 127 Central Log Server requirements have no mapping yet in
   Chapter 01, five of them CAT I.
-- The commands come from the FortiAnalyzer 8.0.0 CLI Reference, not from the
-  7.6 reference, and no lab of Chapters 03, 04, and 999 has been run.
+- The commands and defaults of the memo were checked against the FortiAnalyzer
+  7.6.9 CLI Reference on 2026-12-08. The labs of Chapters 03, 04, and 999 were
+  written from the 8.0.0 reference, and none has been run.
 
 The [Approved Scoping Memo Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=fortianalyzer)
 holds the memo. On that page you fill in the open items, change the text and
