@@ -559,6 +559,17 @@ def timesyncd_conf(manifest):
             % " ".join(str(ipaddress.IPv4Address(a)) for a in manifest["ntp_servers"]))
 
 
+def install_retry(command, refresh):
+    """A runcmd line that runs a package install until it succeeds, ten tries 30 seconds apart.
+
+    The packages step of cloud-init runs once. A machine whose build NIC has no DNS server yet when that step runs,
+    as when a dozen machines start at once on the NAT network of Workstation, gets no package lists and none of its
+    packages. A try that fails refreshes the lists (refresh) before the next one. Installed packages pass at once.
+    """
+    return ("for i in 1 2 3 4 5 6 7 8 9 10; do %s && break; echo lab201: package install try $i of 10 failed; "
+            "sleep 30; %s; done" % (command, refresh))
+
+
 def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, licenses=None):
     flavor = flavor or FLAVOR_DATA["flavors"].get(FLAVOR_DATA["default"]) or {"family": "apt"}
     fam = family_of(flavor)
@@ -638,6 +649,9 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
         path, content, mode = entry[0], entry[1], (entry[2] if len(entry) > 2 else "0644")
         L += ["  - path: %s" % path, "    permissions: \"%s\"" % mode, "    content: %s" % q(content)]
     run = []
+    if fam.get("install") == "apt" and install:
+        run.append(install_retry("DEBIAN_FRONTEND=noninteractive apt-get install -y %s" % " ".join(install),
+                                 "apt-get update"))
     if not routes_in_netplan(flavor):
         for n, nic in enumerate(vm["nics"]):
             if nic.get("build") and uplink and uplink.get("address"):
@@ -656,7 +670,7 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
                 run.append("dnf -y config-manager --set-enabled crb || true")
             elif flavor.get("subscription"):
                 run.append("subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms || true")
-        run.append("dnf -y install %s" % " ".join(install))
+        run.append(install_retry("dnf -y install %s" % " ".join(install), "dnf -y makecache"))
         # Debian and Ubuntu start a package's service on install. The Red Hat family does not.
         for p in vm.get("packages", []):
             unit = fam.get("services", {}).get(p)
