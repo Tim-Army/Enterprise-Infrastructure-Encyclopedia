@@ -130,7 +130,7 @@ scope_and_toe_description:
       - "FortiAnalyzer 7.6.9 CLI Reference (https://docs.fortinet.com/document/fortianalyzer/7.6.9/cli-reference)"
       - "[FortiAnalyzer 7.6 Administration Guide, version]"
       - "[FortiAnalyzer-VM 7.6 installation guide for the hypervisor, version]"
-      - "[FortiAnalyzer 7.6 Release Notes, version]"
+      - "FortiAnalyzer 7.6.8 Release Notes (https://docs.fortinet.com/document/fortianalyzer/7.6.8/release-notes), and the Release Notes of the assessed patch if it is later"
   scope_definition:
     in_scope:
       - >-
@@ -275,7 +275,7 @@ scope_and_toe_description:
       - number: 4
         prerequisite: "Reachable RADIUS, TACACS+, or LDAP servers, each with a unique shared secret or bind account"
         enables: "Remote administrator authentication, and the password, inactivity, and lockout rules the FortiAnalyzer cannot enforce"
-        how: "config system admin radius or tacacs, with protocol tls, ca-cert, and client-cert (TACACS+ over TLS from 7.6.8); config system admin ldap, with secure ldaps and ca-cert; then config system admin user"
+        how: "config system admin radius or tacacs, with protocol tls, ca-cert, client-cert if the server asks for a client certificate, and the port of the server's TLS listener (the defaults stay 1812 and 49; TACACS+ over TLS from 7.6.8); config system admin ldap, with secure ldaps and ca-cert; then config system admin user"
       - number: 5
         prerequisite: "PKI: the DoW CA certificates and CRLs, and certificates for administrators and syslog senders"
         enables: "Certificate (CAC) logon, LDAPS validation, and client certificates for syslog over TLS"
@@ -530,11 +530,15 @@ toe_assessed_configuration_and_preparative_procedures:
     defaults must be changed: the minimum password length is 8, lockout lasts
     60 seconds and counts by IP address, an unregistered device is allowed
     service, FortiAI is on (ai-mode enable), NTP authentication is off and its
-    key type is MD5, SNMPv3 authentication is SHA-1 (auth-proto sha), mail falls
-    back to plain text, syslog over TLS listens on port 514, the client
-    certificate mode is basic on both ports, forwarding waits up to 5 minutes,
-    and RADIUS and TACACS+ do not use TLS (protocol udp and tcp). [Confirm each
-    default on the assessed build.]
+    key type is MD5, SNMPv3 users have no authentication and no privacy
+    (security-level no-auth-no-priv) and authenticate with SHA-1 (auth-proto
+    sha), mail falls back to plain text, syslog over TLS listens on port 514,
+    the client certificate mode is basic on both ports, forwarding waits up to
+    5 minutes, RADIUS and TACACS+ do not use TLS (protocol udp and tcp), LDAP
+    does not use TLS (secure disable), and SAML neither requires signed
+    assertions nor signs its requests (want-assertions-signed,
+    auth-request-signed). [Confirm each default on the assessed
+    build.]
   log_reception_settings: >-
     TLS 1.2 or later for OFTP. Syslog over TLS on TCP 6514
     (syslog-over-tls-port 6514; the default is 514) with client certificate
@@ -555,16 +559,17 @@ toe_assessed_configuration_and_preparative_procedures:
   cryptographic_settings: >-
     TLS 1.2 or later with the high cipher setting for management and log
     traffic. SNMPv3 uses SHA-2 authentication (auth-proto sha256 or stronger;
-    the default is SHA-1) and AES privacy. Private data
+    the default is SHA-1) and AES privacy, with security-level auth-priv. Private data
     encryption is on. [Cipher suites allowed; confirm FIPS-CC mode is enabled on
     a validated image.]
   administrator_authentication: >-
     Administrators sign in with a certificate or through the remote
-    authentication servers. SAML single sign-on, if used, signs with SHA-2
-    (signature-algorithm rsa-sha256 or rsa-sha512 and digest-method sha256 or
-    sha512 when the unit is the service provider, or idp-signature-algorithm
-    and idp-digest-method when it is the identity provider; the defaults are
-    rsa-sha256 and sha256; 7.6.8 or later). [Local account and
+    authentication servers. SAML single sign-on, if used, has the
+    FortiAnalyzer as the service provider (role SP), with want-assertions-signed
+    and auth-request-signed enable (both off by default) and SHA-2 signatures (signature-algorithm
+    rsa-sha256 or rsa-sha512 and digest-method sha256 or sha512; 7.6.8 or
+    later, where SHA-2 is the default). If the unit is the identity provider,
+    idp-signature-algorithm and idp-digest-method take the same values. [Local account and
     password policy, and break-glass account handling.]
   warning_banner: >-
     The DoW notice and consent banner is displayed before an administrator
@@ -592,9 +597,10 @@ assessment_method_evidence_and_test_configuration:
     Seventeen lab procedures cover the 65 mapped requirements, each with a
     positive and a negative test (Enterprise Infrastructure Encyclopedia, Volume
     CCII, Chapters 03 and 04). They are written but have not been run. Labs
-    3.7 and 3.15 still treat SHA-256 NTP keys and SHA-2 SAML signatures as gaps
-    until 8.0.0; on 7.6.8 or later both can be set, and the two labs must be
-    revised before they are run (risk R3).
+    3.7, 3.15, and 4.1 still treat SHA-256 NTP keys and SHA-2 SAML signatures
+    as gaps until 8.0.0, Chapter 999 builds no SAML identity provider, and Lab
+    4.1 sets up TACACS+ without TLS. On 7.6.8 or later all three can be set,
+    and these labs must be revised before they are run (risk R3).
   test_configuration:
     description: "The FortiAnalyzer-VM is tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
     diagram: Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.png (also Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.svg)
@@ -666,7 +672,7 @@ raid_management:
     - id: R3
       risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.0 CLI Reference, have not been run."
       effect: "A command or default may differ on the assessed build."
-      response: "Run the labs on the assessed build. Record each difference. Revise Labs 3.7 and 3.15 first: they treat SHA-256 NTP keys (SRG-APP-000395-NDM-000347) and SHA-2 SAML signatures (SRG-APP-000610-AU-000050) as gaps until 8.0.0, while this memo relies on both on 7.6.8."
+      response: "Run the labs on the assessed build. Record each difference. Revise Labs 3.7, 3.15, and 4.1 and the SAML identity provider of Chapter 999 first: they treat SHA-256 NTP keys (SRG-APP-000395-NDM-000347, Lab 4.1, with the NTP steps of Lab 3.7) and SHA-2 SAML signatures (SRG-APP-000610-AU-000050, Lab 3.15) as gaps until 8.0.0, while this memo relies on both on 7.6.8. Lab 4.1 and Chapter 999 also set up TACACS+ without TLS: on the assessed build, set protocol tls and ca-cert in the TACACS+ entry and give tacacs-201 a TLS listener."
     - id: R4
       risk_or_limitation: NDM SRG applicability is not settled.
       effect: Duplicate or missing management requirements.
@@ -678,7 +684,7 @@ raid_management:
     - id: R6
       risk_or_limitation: "SHA-2 signatures for SAML arrive in 7.6.8. An earlier patch has no SHA-2 choice."
       effect: SRG-APP-000610-AU-000050 (CAT I) is not met if SAML is used on a build before 7.6.8.
-      response: "Assess 7.6.8 or later, and keep the SAML signature and digest settings at SHA-2 (the default), or leave SAML off and use certificates or RADIUS."
+      response: "Assess 7.6.8 or later, set want-assertions-signed and auth-request-signed enable, and keep the SAML signature and digest settings at SHA-2 (the default), or leave SAML off and use certificates or RADIUS."
     - id: R7
       risk_or_limitation: "Lockout ends after a set time, not when an administrator releases the account."
       effect: SRG-APP-000345-AU-000400 (CAT II) is not fully met.
@@ -698,7 +704,7 @@ raid_management:
     - id: R11
       risk_or_limitation: "The log backup command (execute backup logs) has no schedule."
       effect: "SRG-APP-000125-AU-000300 (CAT III) depends on a person unless a scheduled upload is set."
-      response: "Schedule the upload of log files to the SFTP server (config system log settings, config rolling-regular: upload enable, server-type sftp, upload-trigger on-schedule) and of the unit's own event log (config system locallog disk setting: upload enable, server-type SFTP, uploadsched enable, upload-time); both default to upload off and to FTP, or run the backup weekly by procedure. Keep the dated files as evidence. [Confirm the scheduled upload on the assessed build.]"
+      response: "Schedule the upload of log files to the SFTP server (config system log settings, config rolling-regular: upload enable, server-type sftp, upload-trigger on-schedule) and of the unit's own event log (config system locallog disk setting: upload enable, server-type SFTP, uploadsched enable, upload-time), or run the backup weekly by procedure. Both uploads default to off and to FTP. Keep the dated files as evidence. [Confirm the scheduled upload on the assessed build.]"
     - id: R12
       risk_or_limitation: "Registration with FortiCloud is mandatory, and the network may have no internet access."
       effect: The unit cannot be used or licensed as planned.

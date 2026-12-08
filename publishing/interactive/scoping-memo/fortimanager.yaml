@@ -125,13 +125,13 @@ scope_and_toe_description:
       resources_and_ports: "One network port, for management and for the tunnels to the managed devices, in the lab. [vCPU, memory, disk size, and ports of the deployment]"
       other_details: "[Hypervisor and version; license size; image file name]"
   toe_documentation:
-    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands and defaults of this memo were checked against the 7.6.9 CLI Reference on 2026-12-08. Its What's New pages give the 7.6 patch that brings each newer option."
+    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands and defaults of this memo were checked against the 7.6.9 CLI Reference and the Special Notices of the 7.6.8 Release Notes on 2026-12-08. Its What's New pages give the 7.6 patch that brings each newer option."
     documents:
       - "FortiManager 7.6 New Features Guide"
       - "FortiManager 7.6.9 CLI Reference (https://docs.fortinet.com/document/fortimanager/7.6.9/cli-reference)"
       - "[FortiManager 7.6 Administration Guide, version]"
       - "[FortiManager-VM 7.6 installation guide for the hypervisor, version]"
-      - "[FortiManager 7.6 Release Notes, version]"
+      - "FortiManager 7.6.8 Release Notes, Special Notices (https://docs.fortinet.com/document/fortimanager/7.6.8/release-notes), and the Release Notes of the assessed patch if it is later"
   scope_definition:
     in_scope:
       - >-
@@ -175,14 +175,14 @@ scope_and_toe_description:
       - {direction: Incoming, interface_protocol: "FGFM tunnel over TLS", peer: "Managed FortiGates and other Fortinet devices", purpose: "A device opens the tunnel to register and to be managed. TLS 1.2, and only devices that an administrator added or authorized."}
       - {direction: Incoming, interface_protocol: SNMPv3, peer: SNMP manager, purpose: "Queries, with SHA-2 authentication and AES privacy. The port allows SNMP only if the manager queries the unit. [Queries used or not]"}
       - {direction: Outgoing, interface_protocol: "FGFM tunnel over TLS", peer: "Managed FortiGates and other Fortinet devices", purpose: "The FortiManager opens the connection when an administrator adds a device by its address or reclaims a tunnel. [Used or not in the deployment]"}
-      - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+ over TLS, LDAPS", peer: Authentication servers, purpose: Administrator authentication.}
+      - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+ over TLS, LDAPS or LDAP with STARTTLS", peer: Authentication servers, purpose: Administrator authentication.}
       - {direction: Outgoing, interface_protocol: TACACS+ accounting, peer: TACACS+ server, purpose: "The full text of CLI commands, configuration changes, and logons."}
       - {direction: Outgoing, interface_protocol: "Syslog (TCP with TLS), own event log", peer: "Central log servers (two for a boundary device)", purpose: The FortiManager's own audit records.}
       - {direction: Outgoing, interface_protocol: "Event log to a FortiAnalyzer (optional)", peer: "A FortiAnalyzer, if the deployment has one", purpose: "A second copy of the event log in real time, with reliable delivery and TLS (reliable and secure-connection)."}
       - {direction: Outgoing, interface_protocol: NTP (authenticated), peer: Authoritative NTP servers, purpose: Time for the time stamps of the audit records.}
       - {direction: Outgoing, interface_protocol: SNMPv3 notifications, peer: SNMP manager, purpose: "Traps (notifications)."}
       - {direction: Outgoing, interface_protocol: SMTP with STARTTLS, peer: Mail server, purpose: "Approval requests of the workflow. Alert email, where the assessed build sends it, has settings of its own, and the 7.6.9 CLI Reference names no TLS option among them (risk R16)."}
-      - {direction: Outgoing, interface_protocol: SFTP, peer: Backup and file server, purpose: "Configuration backups and firmware images."}
+      - {direction: Outgoing, interface_protocol: SFTP, peer: Backup and file server, purpose: "Configuration backups, firmware images, and the scheduled upload of the event log (risk R15)."}
       - {direction: Outgoing, interface_protocol: HTTPS, peer: "FortiCloud and FortiGuard", purpose: "Registration, license, and downloads. [Allowed, through a proxy, or an offline method]"}
       - {direction: Outgoing, interface_protocol: DNS, peer: "[DNS servers, or none: every peer is set by address]", purpose: "The names of the mail server, the NTP servers, and the Fortinet services, where they are set by name."}
   toe_logical_boundary:
@@ -305,7 +305,7 @@ scope_and_toe_description:
       - number: 4
         prerequisite: "Reachable RADIUS, TACACS+, or LDAP servers, each with a unique shared secret or bind account"
         enables: "Remote administrator authentication, TACACS+ accounting of commands, and the password rules the FortiManager cannot enforce"
-        how: "config system admin radius, tacacs, or ldap (for LDAP, secure ldaps or starttls and a ca-cert, which 7.6 requires); then config system admin user"
+        how: "config system admin radius (protocol tls, ca-cert, and the port of the server's TLS listener, usually 2083; the default stays 1812), tacacs (protocol tls and ca-cert; risk R17), or ldap (secure ldaps or starttls with a ca-cert; from 7.6.8 an LDAPS entry without a CA certificate is refused and is lost on upgrade); then config system admin user"
       - number: 5
         prerequisite: "PKI: the DoW CA certificates and CRLs, and certificates for administrators and for the HTTPS server"
         enables: "Certificate (CAC) logon, revocation checks, and a server certificate from an approved provider"
@@ -329,10 +329,10 @@ scope_and_toe_description:
       - number: 10
         prerequisite: "A FortiAnalyzer, if the deployment has one"
         enables: "A second copy of the event log in real time"
-        how: "config system locallog fortianalyzer setting, with status realtime, reliable enable, secure-connection enable, and peer-cert-cn (each is off or empty by default); authorize the FortiManager on the FortiAnalyzer"
+        how: "config system locallog fortianalyzer setting, with status realtime, reliable enable, and secure-connection enable (each is off by default; peer-cert-cn, the check of the certificate name, exists only for status upload); authorize the FortiManager on the FortiAnalyzer"
       - number: 11
         prerequisite: "An SFTP server and account"
-        enables: "Configuration backups, and loading firmware images"
+        enables: "Configuration backups, loading firmware images, and the scheduled upload of the event log, if used (risk R15)"
         how: "config system backup all-settings; execute backup all-settings; execute restore image"
       - number: 12
         prerequisite: "Console access through the hypervisor"
@@ -569,8 +569,11 @@ toe_assessed_configuration_and_preparative_procedures:
     server takes the message authenticator only as an option; the log has no
     quota; the NTP key type is MD5 (key-type); the scheduled upload of the
     event log uses FTP (server-type); the event log to a FortiAnalyzer has no
-    TLS (secure-connection); and an unregistered device is added and allowed
-    service (unreg_dev_opt). Defaults to turn off: FortiAI (ai-mode), SCP for
+    TLS and no reliable delivery (secure-connection, reliable); a RADIUS entry
+    uses UDP on port 1812 and a TACACS+ entry TCP on port 49, without TLS,
+    unless protocol and port are set; if SAML is used, assertions and requests
+    are not signed (want-assertions-signed, auth-request-signed); and an
+    unregistered device is added and allowed service (unreg_dev_opt). Defaults to turn off: FortiAI (ai-mode), SCP for
     administrators (admin-scp, under config system admin setting) unless the
     program documents a use, the path to the
     FortiOS GUI of a managed device (fgt-gui-proxy), the FortiGuard services
@@ -624,8 +627,10 @@ toe_assessed_configuration_and_preparative_procedures:
   administrator_authentication: >-
     Administrators sign in with a certificate or through the remote
     authentication servers. SAML single sign-on, if used, has the FortiManager
-    as the service provider (role SP), with want-assertions-signed enable (off
-    by default) and SHA-2 signatures (signature-algorithm rsa-sha256 or
+    as the service provider (role SP), with want-assertions-signed and
+    auth-request-signed enable (both off by default), logout-request-signed
+    and logout-response-signed enable if the IdP takes signed logout messages
+    (off by default), and SHA-2 signatures (signature-algorithm rsa-sha256 or
     rsa-sha512 and digest-method sha256 or sha512; 7.6.8 or later, where SHA-2
     is the default). The unit keeps one
     local account, the account of
@@ -756,7 +761,7 @@ raid_management:
     - id: R3
       risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.1 CLI Reference, have not been run."
       effect: "A command or default may differ on the assessed build."
-      response: "Run the labs on the assessed build. Record each difference. Labs 2.5 and 2.12 still treat TLS for TACACS+ and SHA-256 keys for NTP as missing on 7.6: on the assessed build, set protocol tls (with ca-cert) in each TACACS+ entry and key-type sha256 in each NTP server entry, as risks R17 and R10 say, and revise the two labs before they are run."
+      response: "Run the labs on the assessed build. Record each difference. The labs and Chapter 01 of Volume CCIII still treat TLS for TACACS+ (7.6.8), SHA-256 keys for NTP (7.6.7), and SHA-2 signatures for SAML (7.6.8) as 8.0 features: Labs 2.5 and 2.9 (the TACACS+ entry), Lab 2.12 (NTP), Lab 2.13 (the SAML row), Chapter 01 and its feature map CSV, the Design Considerations and Summary of Chapter 02, and Chapter 999 (its introduction and Lab 999.1, steps 3 and 4, which prepare tacacs-201 without TLS and the NTP servers without a SHA-256 key). On the assessed build, set protocol tls (with ca-cert) in each TACACS+ entry and key-type sha256 in each NTP server entry, as risks R17 and R10 say, and revise those labs and chapters before they are run."
     - id: R4
       risk_or_limitation: "An administrator of the FortiManager can change every managed device."
       effect: "A weakness inside this scope reaches every managed device, whatever the STIG of the device requires."
@@ -804,7 +809,7 @@ raid_management:
     - id: R15
       risk_or_limitation: "The 7.6.9 CLI Reference has no limit on the age of the event log (log-max-days arrives in 8.0.0)."
       effect: "On 7.6 only the quota limits the local event log (SRG-APP-000357-NDM-000293, CAT II), and a procedure that sets the age limit fails."
-      response: "Set the quota on the unit, and keep the records for the required time on the central log servers. A scheduled upload of the event log keeps a further copy off the unit: config system locallog disk setting, with upload and uploadsched enable and server-type sftp (the default is FTP, which sends the records and the account password in plain text)."
+      response: "Set the quota on the unit, and keep the records for the required time on the central log servers. A scheduled upload of the event log keeps a further copy off the unit: config system locallog disk setting, with upload and uploadsched enable and server-type SFTP (the default is FTP, which sends the records and the account password in plain text)."
     - id: R16
       risk_or_limitation: "The 7.6.9 CLI Reference has settings for the mail server and for the sender of alert email. The settings for alert email (config system alertemail) name a server, a port, and an account of their own, and no option for TLS. The reference documents no command that says which event sends an email alert or who receives it, for a full log disk or for a refused access to the audit records."
       effect: "SRG-APP-000360-NDM-000295 and SRG-APP-000795-NDM-000130 (CAT II) are not shown as met by a setting of the unit."
