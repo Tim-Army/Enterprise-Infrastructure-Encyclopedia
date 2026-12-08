@@ -46,8 +46,8 @@ A **requirement lab** configures the FortiManager setting, proves it with a posi
 
 ## Design Considerations
 
-- **The lab unit runs FortiManager 7.6.8 or a later 7.6 patch.** Chapter 01 checked its commands against the FortiManager 8.0.1 CLI Reference. That reference lists three options of the labs as added after 7.6.0: NTP authentication with SHA-256 (8.0.0, Lab 2.12), the age limit of the event log (8.0.0, Lab 2.10), and TLS for TACACS+ (8.0.1, Lab 2.5). The 7.6.9 CLI Reference shows that two of them reach the 7.6 line in a patch: SHA-256 keys for NTP in 7.6.7 and TLS for TACACS+ in 7.6.8, and Labs 2.12 and 2.5 set them. The age limit of the event log is not in 7.6, and Lab 2.10 says what to do. If the release rejects any other option, type `set ?` in that context, use what the release offers, and record the difference as a finding.
-- **The texts do not settle everything.** No lab of this chapter has been run on a unit, and every command rests on the CLI Reference of 8.0.1 and on the New Features Guides. Where those texts do not say what a 7.6 build does, a step asks you to record what your build does. That record is part of the evidence.
+- **The lab unit runs FortiManager 7.6.8 or a later 7.6 patch.** Chapter 01 checked its commands against the FortiManager 8.0.1 CLI Reference. That reference lists three options of the labs as added after 7.6.0: NTP authentication with SHA-256 (8.0.0, Lab 2.12), the age limit of the event log (8.0.0, Lab 2.10), and TLS for TACACS+ (8.0.1, Lab 2.5). The 7.6.9 CLI Reference shows that two of them reach the 7.6 line in a patch: SHA-256 keys for NTP in 7.6.7 and TLS for TACACS+ in 7.6.8. Lab 2.12 sets the first, and Labs 2.5 and 2.9 set the second where `tacacs-201` takes TLS. The age limit of the event log is not in 7.6, and Lab 2.10 says what to do. If the release rejects any other option, type `set ?` in that context, use what the release offers, and record the difference as a finding.
+- **The texts do not settle everything.** No lab of this chapter has been run on a unit, and every command rests on the CLI Reference of 8.0.1, or of 7.6.9 where a lab says so, and on the New Features Guides. Where those texts do not say what a 7.6 build does, a step asks you to record what your build does. That record is part of the evidence.
 - **The baseline holds no test account.** Chapter 999 builds the unit with your own administrator account and nothing more: no test account, no profile of the labs, no authentication server entry, and no CA certificate of `ca-201`. A lab that needs one of them makes it, and the restore at its end removes it again.
 - **Use a throwaway account for lockout and password tests.** A lockout test can lock the account you are logged on with. Run it against a local test account, and keep the console of `fmg-203` open.
 - **Test with a managed device.** The change control labs need a device to change. `fgt-202`, the FortiGate-VM of Volume CCII, is managed by `fmg-203` in this lab. Lab 2.14 also needs a FortiGate that no administrator added. It uses `fgt-202` for that too, after its deletion from Device Manager, so the lab needs no second FortiGate.
@@ -66,7 +66,7 @@ The placeholders are:
 - `<LAB_ADMIN>` for the test administrator of the RADIUS servers, and `<LAB_ADMIN_T>` for the test administrator of `tacacs-201` (Lab 999.1, steps 2 and 3).
 - `<LAB_LOCAL>`, `<LAB_READER>`, `<LAB_AUDITOR>`, `<LAB_EDITOR>`, and `<APPROVER>` for local test accounts. The lab that uses one makes it.
 - `<EMERGENCY_ADMIN>` for the local account of last resort (Lab 2.5).
-- `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run.
+- `<SECRET>` for the RADIUS secret of Lab 999.1, step 2, and `<KEY>` for the TACACS+ key of Lab 999.1, step 3 (Labs 2.5 and 2.9) or the NTP key of Lab 999.1, step 4 (Lab 2.12, at most 63 characters). `<PASSWORD>` for a password you generate for the run.
 - `<PORT>` for the management port of `fmg-203`.
 - `<DOD_BANNER>` for the approved banner text. The text has spaces, so the two commands put it in quotation marks (CLI Reference, Entering spaces in strings).
 - `<MAIL_USER>`, `<MAIL_PASSWORD>`, and `<FMG_EMAIL>` for the account that `fmg-203` has on `mail-202` and the address of that account, and `<APPROVER_EMAIL>` and `<ISSO_EMAIL>` for the addresses of the two mailboxes there (Lab 999.3, step 6).
@@ -99,7 +99,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 ## Security and Best Practices
 
 - Run every test inside the lab network, and never point a negative test at a production FortiManager or at a production device it manages.
-- Generate fresh secrets, keys, and passwords for each run, write them as `<SECRET>` in the evidence, and delete them in the cleanup.
+- Generate fresh passwords for each run, and keep the secrets and keys that Lab 999.1 shared with the servers. Write every secret, key, and password as `<SECRET>` in the evidence, and delete the passwords in the cleanup.
 - Keep the console of `fmg-203` open while you test lockout, trusted hosts, the local-in policy, and FIPS-CC mode.
 - Install to `fgt-202` only. A lab that pushes configuration must not have a second, real device in its ADOM.
 - Treat a negative test that fails to refuse as a finding, not as a lab error.
@@ -111,7 +111,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 - [Chapter 01](01-fortimanager-feature-version-and-srg-map.md) for the rows these labs prove.
 - [Chapter 999](999-shared-lab-infrastructure.md) for the lab network, hosts, and baseline.
 - DISA Network Device Management SRG V5R5, from the October 2026 STIG Library Compilation. Confirm the current release on the DoD Cyber Exchange.
-- Fortinet, *FortiManager 8.0.1 CLI Reference* and the *FortiManager New Features Guides* for 7.0 to 8.0, which Chapter 01 used, and the *FortiManager Administration Guide* of your release for the GUI steps.
+- Fortinet, *FortiManager 8.0.1 CLI Reference* and the *FortiManager New Features Guides* for 7.0 to 8.0, which Chapter 01 used, the *FortiManager 7.6.9 CLI Reference* for the options added in 7.6 patches, and the *FortiManager Administration Guide* of your release for the GUI steps.
 - [Volume CLXXII, Chapter 03](../../volume-172-disa-srgs-and-stigs/chapters/03-the-srg-catalog-how-stigs-are-built-and-what-to-do-without-one.md) for assessing a product that has no STIG.
 
 **Knowledge checks:**
@@ -163,7 +163,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-3. Point the unit at the RADIUS server, and give each person an account of their own with a profile and an ADOM. `set protocol tls` needs RADIUS over TLS on `radius-201a` (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the `config system certificate ca` command of Lab 2.6, step 1: `ca-201` issued the certificate of `radius-201a`, and the baseline holds no CA certificate of `ca-201`. The server takes RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port. `set ca-cert` names the CA certificate. The CLI Reference has both under `admin radius`, and `set client-cert` too: if the listener asks the client for a certificate, give the unit one from `ca-201` by the steps that the CLI Reference gives under `certificate local`, and name it with `set client-cert`. An administrator who logs on through RADIUS is an account under `config system admin user` that names its server entry (CLI Reference, `admin user`). `<LAB_ADMIN>` is the test administrator of Lab 999.1, step 2.
+3. Point the unit at the RADIUS server, and give each person an account of their own with a profile and an ADOM. `set protocol tls` needs RADIUS over TLS on `radius-201a` (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the `config system certificate ca` command of Lab 2.6, step 1: `ca-201` issued the certificate of `radius-201a`, and the baseline holds no CA certificate of `ca-201`. The server takes RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port. `set ca-cert` names the CA certificate. The CLI Reference has both under `admin radius`, and `set client-cert` too: if the listener asks the client for a certificate, give the unit one: make a request on the unit and install the certificate that `ca-201` signs, as Lab 2.6, steps 3 and 4 do, with a name of its own and with client authentication among its key usages, and name it with `set client-cert`. An administrator who logs on through RADIUS is an account under `config system admin user` that names its server entry (CLI Reference, `admin user`). `<LAB_ADMIN>` is the test administrator of Lab 999.1, step 2.
 
    ```text
    config system admin radius
@@ -400,7 +400,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Configure.**
 
-1. Use the two RADIUS servers over TLS, which also makes the logon replay-resistant. `set protocol tls` needs RADIUS over TLS on the servers (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the `config system certificate ca` command of Lab 2.6, step 1: `ca-201` issued the certificates of both servers, and the baseline holds no CA certificate of `ca-201`. The servers take RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port, and name the CA certificate with `set ca-cert`. The CLI Reference has both under `admin radius`, and `set client-cert` too: if a listener asks the client for a certificate, give the unit one from `ca-201` by the steps that the CLI Reference gives under `certificate local`, and name it with `set client-cert`. `set secondary-secret` takes the secret that `radius-201b` shares with the unit. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from `ca-201`, so the same values fit both.
+1. Use the two RADIUS servers over TLS, which also makes the logon replay-resistant. `set protocol tls` needs RADIUS over TLS on the servers (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the `config system certificate ca` command of Lab 2.6, step 1: `ca-201` issued the certificates of both servers, and the baseline holds no CA certificate of `ca-201`. The servers take RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port, and name the CA certificate with `set ca-cert`. The CLI Reference has both under `admin radius`, and `set client-cert` too: if a listener asks the client for a certificate, give the unit one: make a request on the unit and install the certificate that `ca-201` signs, as Lab 2.6, steps 3 and 4 do, with a name of its own and with client authentication among its key usages, and name it with `set client-cert`. `set secondary-secret` takes the secret that `radius-201b` shares with the unit. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from `ca-201`, so the same values fit both.
 
    ```text
    config system admin radius
@@ -459,11 +459,11 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-**Positive test.** `<LAB_ADMIN>` logs on to the GUI, and the log of `radius-201a` shows the request. `<LAB_ADMIN_T>` logs on through `tacacs-201`. Stop `radius-201a`: `<LAB_ADMIN>` still logs on, and the log of `radius-201b` shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too. Stop both RADIUS servers and the TACACS+ server: `<EMERGENCY_ADMIN>` logs on from the console.
+**Positive test.** `<LAB_ADMIN>` logs on to the GUI, and the log of `radius-201a` shows the request. `<LAB_ADMIN_T>` logs on through `tacacs-201`, and the log of `tacacs-201` shows the request. Stop `radius-201a`: `<LAB_ADMIN>` still logs on, and the log of `radius-201b` shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too. Stop both RADIUS servers and the TACACS+ server: `<EMERGENCY_ADMIN>` logs on from the console.
 
 **Negative test.** Start the servers again. A logon of `<LAB_ADMIN>` with a wrong password is refused. Then change `set secret` and `set secondary-secret` of the entry `radius-201` to wrong values: a unit that uses the secrets refuses the logon of `<LAB_ADMIN>`. The CLI Reference does not say whether the unit uses them when the protocol is `tls`, so record what your release does. List the administrators: a local account other than `<EMERGENCY_ADMIN>` is a finding in a deployment, and in the lab the list may also hold your working account `<ADMIN>`. A capture of a RADIUS logon on `radius-201a` shows TLS and no password in clear text. A capture of the logon of `<LAB_ADMIN_T>` on `tacacs-201` shows TLS. If the server does not take TLS, it shows the TACACS+ protocol over TCP: that is the limit of step 2, not a fault of the lab.
 
-**Evidence.** The CA certificate and the `radius`, `tacacs`, and administrator settings from `show`, and from `get` in the edit shell of each account its profile, because `Restricted_User` is the default, the lines of the logs of `radius-201a`, `radius-201b`, and `tacacs-201` that show the request of each logon, the event log lines of the unit for each allowed and each refused logon, what the unit did with the wrong secrets, the list of local accounts with the review record, a note of where the name and the password of the account of last resort are kept, and the two captures, with a note whether `tacacs-201` took TLS or the record of the limit of step 2.
+**Evidence.** The CA certificate and the `radius`, `tacacs`, and administrator settings from `show`, and from `get` in the edit shell of each account its profile, because `Restricted_User` is the default, the lines of the logs of `radius-201a`, `radius-201b`, and `tacacs-201` that show the request of each logon, the event log lines of the unit for each allowed and each refused logon, what the unit did with the wrong secrets, the list of local accounts with the review record, a note of where the name and the password of the account of last resort are kept, and the two captures, with a note whether `tacacs-201` took TLS or the record of the limit of step 2. The lab has no SAML identity provider (Chapter 999, P8) and tests no SAML setting: record the Chapter 01 row *SAML assertions and SAML requests can be now signed to better support third-party IdPs* as not tested in the lab, to be tested on the assessed deployment with an SSO administrator account.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4), and confirm that the servers you stopped run again.
 
@@ -673,7 +673,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-3. Send the full text of CLI commands, the configuration changes, and the logons to the TACACS+ server. The accounting setting names an entry of `config system admin tacacs` (CLI Reference, `locallog tacacs+accounting setting`), and the baseline holds none, so make the entry first, as Lab 2.5, step 2 does. If `tacacs-201` takes TLS, the entry needs the CA certificate of `ca-201`, which the baseline does not hold: install it first with the commands of Lab 2.5, step 1. If the server does not take TLS, leave out the last two lines of the entry, as Lab 2.5, step 2 says. Chapter 01 documents that the event log records configuration changes, and that the full command text comes from TACACS+ accounting.
+3. Send the full text of CLI commands, the configuration changes, and the logons to the TACACS+ server. The accounting setting names an entry of `config system admin tacacs` (CLI Reference, `locallog tacacs+accounting setting`), and the baseline holds none, so make the entry first, as Lab 2.5, step 2 does. If `tacacs-201` takes TLS, the entry needs the CA certificate of `ca-201`, which the baseline does not hold: install it first with the `config system certificate ca` command of Lab 2.6, step 1. If the TACACS+ listener asks for a client certificate, make one as Lab 2.5, step 1 says, and add `set client-cert`. Set the port as Lab 2.5, step 2 says. If the server does not take TLS, leave out the last two lines of the entry, as Lab 2.5, step 2 says. Chapter 01 documents that the event log records configuration changes, and that the full command text comes from TACACS+ accounting.
 
    ```text
    config system admin tacacs
@@ -845,7 +845,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    end
    ```
 
-2. Send it to `syslog-201b` as well, with port 6514 and with the common name of its own certificate, `<SYSLOG_CN_B>`. Use the second of the three settings that the CLI Reference names: `syslogd`, `syslogd2`, and `syslogd3`. The reference does not list them as new in 8.0, and no 7.6 text was at hand, so confirm that your build takes `syslogd2`. If it does not, record that the unit sends its own log to one syslog server, and use `faz-202` as the second destination (step 3).
+2. Send it to `syslog-201b` as well, with port 6514 and with the common name of its own certificate, `<SYSLOG_CN_B>`. Use the second of the three settings that the CLI Reference names: `syslogd`, `syslogd2`, and `syslogd3`. The 7.6.9 CLI Reference has all three in every 7.6 patch (memo risk R11), but no lab has run them, so confirm that your build takes `syslogd2`. If it does not, record that the unit sends its own log to one syslog server, and use `faz-202` as the second destination (step 3).
 
    ```text
    config system syslog
@@ -899,7 +899,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Configure.**
 
-1. Use `ntp-201a` with authentication and a SHA-256 key. `<ID>` and `<KEY>` are the key ID and the key that Lab 999.1, step 4 noted. The 7.6.9 CLI Reference lists the option `key-type` as added in 7.6.7, with `md5` as its default, so set it. The option `key-fmt`, from the same patch, says whether `<KEY>` is ASCII or hexadecimal. Its default is `ascii`, which matches the key of Lab 999.1, step 4, and the key has at most 63 characters. Set it, so the evidence shows it. Confirm with `get` in the server entry that it shows `sha256`. `minpoll` and `maxpoll` say how often the unit asks the server. Each is a power of 2 in seconds, and the defaults are 6 and 10, which is every 64 to 1,024 seconds. Keep the defaults, as the block does, or set the two values that give the frequency your organization defines.
+1. Use `ntp-201a` with authentication and a SHA-256 key. `<ID>` and `<KEY>` are the key ID and the key that Lab 999.1, step 4 noted. The 7.6.9 CLI Reference lists the option `key-type` as added in 7.6.7, with `md5` as its default, so set it. The option `key-fmt`, from the same patch, says whether `<KEY>` is ASCII or hexadecimal. Its default is `ascii`, which matches the key of Lab 999.1, step 4, and the key has at most 63 characters. Set it all the same. `show` leaves it out because it is the default, so confirm with `get` in the server entry that it shows `sha256` and `ascii`. `minpoll` and `maxpoll` say how often the unit asks the server. Each is a power of 2 in seconds, and the defaults are 6 and 10, which is every 64 to 1,024 seconds. Keep the defaults, as the block does, or set the two values that give the frequency your organization defines.
 
    ```text
    config system ntp
@@ -909,6 +909,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
                set server 10.200.0.47
                set authentication enable
                set key-type sha256
+               set key-fmt ascii
                set key-id <ID>
                set key <KEY>
                set minpoll 6
@@ -923,7 +924,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Negative test.** Change the key on `fmg-203` to a wrong value: the unit no longer takes time from that server. Record how the unit shows it. Stop `ntp-201a`: the unit keeps time from `ntp-201b`.
 
-**Evidence.** The NTP settings from `show`, the `status` from `get system ntp`, because `enable` is the default, the output of `get` in each server entry with the two poll intervals, the time comparisons, one event log record with its time, and the key type `sha256`.
+**Evidence.** The NTP settings from `show`, the `status` from `get system ntp`, because `enable` is the default, the output of `get` in each server entry with the two poll intervals, the time comparisons, one event log record with its time, and the key type `sha256` and the key format `ascii` from `get` in each server entry.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4), and start `ntp-201a` again.
 
@@ -989,7 +990,7 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
 
 **Negative test.** From `admin-201`, try TLS 1.0 and TLS 1.1 against port 443, a low-strength cipher, and an SSH client limited to an old cipher, for example with `openssl s_client` and the options of your SSH client: the unit refuses each. A capture of a logon shows no password in clear text. From `nms-201`, a query with an SNMPv2c community, and one with a wrong authentication key, get no answer.
 
-**Evidence.** The settings from `show`, and from `get system global` the values of `global-ssl-protocol`, `ssl-low-encryption`, and `enc-algorithm`, which step 1 sets to their defaults, the transcripts of the accepted and the refused handshakes, the SNMP queries, the capture, and the status output that shows FIPS-CC mode.
+**Evidence.** The settings from `show`, and from `get system global` the values of `global-ssl-protocol`, `ssl-low-encryption`, and `enc-algorithm`, which step 1 sets to their defaults, the transcripts of the accepted and the refused handshakes, the SNMP queries, the capture, and the status output that shows FIPS-CC mode. The lab has no SAML identity provider (Chapter 999, P8) and tests no SAML setting: record the Chapter 01 row *SAML SSO supports SHA-256 and SHA-512 for both IdP and SP* as not tested in the lab, to be tested on the assessed deployment with an SSO administrator account.
 
 **Return to baseline.** Restore the `baseline-203` snapshot of `fmg-203` (Lab 999.4). After FIPS-CC mode this is required, not optional.
 
@@ -1226,7 +1227,7 @@ Complete this sign-off once Labs 2.1 to 2.17 have been run end to end, including
 
 ## Summary and Completion Checklist
 
-This chapter proves the 79 Network Device Management SRG requirements of FortiManager in seventeen labs, on a FortiManager-VM that runs release 7.6.8 or a later 7.6 patch. Sixteen labs configure a setting and test it both ways. Lab 2.17 documents the one requirement the unit cannot meet: it has no check of new passwords against a list of compromised passwords. The labs also record the requirements that the unit meets only in part or by procedure: a password change of four characters, a revocation list that is imported by hand, the full text of commands only through TACACS+ accounting, one local account kept by review, and a warning for a full log disk that the CLI Reference documents as a trap and a logged event, with no documented setting that sends an email. One setting needs release 8.0: the age limit of the event log. NTP authentication with SHA-256 (from 7.6.7) and TLS for TACACS+ (from 7.6.8) are set on the lab unit.
+This chapter proves the 79 Network Device Management SRG requirements of FortiManager in seventeen labs, on a FortiManager-VM that runs release 7.6.8 or a later 7.6 patch. Sixteen labs configure a setting and test it both ways. Lab 2.17 documents the one requirement the unit cannot meet: it has no check of new passwords against a list of compromised passwords. The labs also record the requirements that the unit meets only in part or by procedure: a password change of four characters, a revocation list that is imported by hand, the full text of commands only through TACACS+ accounting, one local account kept by review, and a warning for a full log disk that the CLI Reference documents as a trap and a logged event, with no documented setting that sends an email. One setting needs release 8.0: the age limit of the event log. NTP authentication with SHA-256 (from 7.6.7) is set on the lab unit, and TLS for TACACS+ (from 7.6.8) where `tacacs-201` takes it; otherwise Lab 2.5 records the limit.
 
 - [ ] Has run each requirement lab and its negative test.
 - [ ] Has recorded the gap evidence and the compensating control for each gap lab.

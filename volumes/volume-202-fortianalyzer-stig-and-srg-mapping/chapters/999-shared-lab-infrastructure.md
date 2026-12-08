@@ -45,7 +45,7 @@ The addresses follow the plan of Volume CCI: the IPv6 address of a host ends in 
 
 | Host | Role | From | IPv4 | IPv6 |
 | --- | --- | --- | --- | --- |
-| faz-202 | FortiAnalyzer-VM 7.6 under test | This volume | `10.200.0.54` | `fd00:db8:201::216` |
+| faz-202 | FortiAnalyzer-VM 7.6.8 or later under test | This volume | `10.200.0.54` | `fd00:db8:201::216` |
 | faz-202b | Second FortiAnalyzer-VM, a collector for the aggregation step of Lab 3.11 (optional) | This volume | `10.200.0.55` | `fd00:db8:201::217` |
 | fgt-202 | FortiGate-VM that sends its logs to `faz-202` | This volume | `10.200.0.56` | `fd00:db8:201::218` |
 | mail-202 | SMTP server with STARTTLS and an account, for alert email | This volume | `10.200.0.57` | `fd00:db8:201::219` |
@@ -170,11 +170,11 @@ The lab is at its baseline when these checks pass without an edit:
 1. Confirm that the lab of Volume CCI runs: from `admin-201`, ping `10.200.0.33` and each reused host of the address plan.
 2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator on each server, with a name of its own on each: an administrator account on the unit names one server, and Lab 4.1 makes one account for each. Add the test administrator of `radius-201a` to `radius-201b` too, with the same password: Lab 4.1 makes `radius-201b` the secondary server of the entry `radius-201a`, and tests that this administrator still logs on when `radius-201a` is stopped.
 3. On `tacacs-201`, which is optional in Volume CCI and needed here for Lab 4.1, add `10.200.0.54` as a client with a key, and add a test administrator with a third name. If the server software takes TACACS+ over TLS, give it a TLS listener with a certificate from `ca-201`, and note its port and whether it asks the client for a certificate. If it does not, Lab 4.1 records the limit.
-4. On `ntp-201a` and `ntp-201b`, add a SHA-256 key for the unit to the key file of chrony as an ASCII key of at most 63 characters, for example `<ID> SHA256 <KEY>`, restart chrony, and note the key ID and the key. Labs 3.7 and 4.1 set the key type `sha256`, and the key format stays `ascii`, the default.
+4. On `ntp-201a` and `ntp-201b`, add a SHA-256 key for the unit to the key file of chrony, `/etc/chrony/chrony.keys`, as a new line `<ID> SHA256 <KEY>`. Take a key ID that the file does not hold yet: Volume CCI uses 1 for its SHA-1 key, so take 2, for example. Make the key an ASCII key of at most 63 letters and digits. Restart chrony, and note the key ID and the key. Labs 3.7 and 4.1 set the key type `sha256`, and the key format stays `ascii`, the default.
 5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`. Note the common name of each certificate: the labs use the two names as `<SYSLOG_CN>` and `<SYSLOG_CN_B>`.
 6. On `nms-201`, plan the SNMPv3 user, with SHA-256 authentication and AES-256 privacy.
 7. On `files-201`, create an account and a directory for the backups of `faz-202`.
-8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, and issue a client certificate for `admin-201` and one for a test administrator.
+8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, and issue a client certificate for `admin-201` and one for a test administrator. If a RADIUS or TACACS+ listener asks the client for a certificate (steps 2 and 3), `ca-201` also signs the certificate request of `faz-202` in Lab 3.1 or Lab 4.1.
 
 **Expected result.** Every reused server has an entry for `10.200.0.54`, and you hold the secrets, keys, and certificates the labs name.
 

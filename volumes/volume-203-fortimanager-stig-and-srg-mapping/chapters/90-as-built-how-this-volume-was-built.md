@@ -1078,6 +1078,25 @@ patch, and Lab 999.3 no longer allows a build before 7.6.3. Chapter 02 says
 that three labs also cite the 7.6.9 CLI Reference. The Lab Selector page
 took the new name of the unit.
 
+A second review of the labs on the same day found fourteen more problems,
+none of high severity, all corrected. Lab 2.9 named the RADIUS commands of
+Lab 2.5 for the CA certificate; it now names the `config system certificate
+ca` command of Lab 2.6, step 1, and says how to add a client certificate and
+the port. Lab 2.12 did not set `key-fmt ascii` as its step said; the block
+now sets it, and the evidence takes the key type and format from `get`,
+because `show` leaves out a default. Lab 999.1 takes an NTP key ID other
+than 1, the ID of the SHA-1 key of Volume CCI. The placeholder list and the
+security advice say that `<SECRET>` and `<KEY>` are the values Lab 999.1
+shared with the servers. The SAML rows of Chapter 01 and the memo set the
+signing certificate `cert`, and P8 sets `server-address`. Labs 2.5 and 2.13
+record that the lab tests no SAML setting. Lab 2.5 makes the client
+certificate of the unit as Lab 2.6 does, with client authentication among
+its key usages, and its positive test reads the log of `tacacs-201`. The
+README, Chapters 02 and 999, and the memo's risk R17 state that TLS for
+TACACS+ holds only where `tacacs-201` takes it. Chapter 01 dates the 7.6
+patches from the 7.6.9 CLI Reference, Chapter 02 cites that reference, and
+Lab 2.11 no longer says that no 7.6 text was at hand.
+
 ## Validation and Troubleshooting
 
 To check this volume:

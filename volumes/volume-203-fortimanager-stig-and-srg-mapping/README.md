@@ -92,8 +92,8 @@ Know these limits before you use the memo:
 - The commands and defaults of the memo were checked against the FortiManager
   7.6.9 CLI Reference on 2026-12-08. The labs of Chapters 02 and 999 were
   written from the 8.0.1 reference, and none has been run. They set the 7.6.7
-  and 7.6.8 options that the memo relies on: SHA-256 keys for NTP and TACACS+
-  over TLS.
+  and 7.6.8 options that the memo relies on: SHA-256 keys for NTP, and TACACS+
+  over TLS where the TACACS+ server takes it.
 - The lab has a CA of its own and a certificate file in place of a CAC. It does
   not show trust in the DoD PKI or the second factor that a CAC gives.
 

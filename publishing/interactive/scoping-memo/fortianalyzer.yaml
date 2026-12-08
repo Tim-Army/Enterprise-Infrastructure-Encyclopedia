@@ -565,8 +565,10 @@ toe_assessed_configuration_and_preparative_procedures:
   administrator_authentication: >-
     Administrators sign in with a certificate or through the remote
     authentication servers. SAML single sign-on, if used, has the
-    FortiAnalyzer as the service provider (role SP), with want-assertions-signed
-    and auth-request-signed enable (both off by default) and SHA-2 signatures (signature-algorithm
+    FortiAnalyzer as the service provider (role SP), with its address
+    (server-address) and a certificate of its own to sign requests (cert),
+    want-assertions-signed and auth-request-signed enable (both off by
+    default), and SHA-2 signatures (signature-algorithm
     rsa-sha256 or rsa-sha512 and digest-method sha256 or sha512; 7.6.8 or
     later, where SHA-2 is the default). If the unit is the identity provider,
     idp-signature-algorithm and idp-digest-method take the same values. [Local account and
@@ -671,7 +673,7 @@ raid_management:
     - id: R3
       risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.0 CLI Reference and revised for the 7.6.7 and 7.6.8 options on 2026-12-08, have not been run."
       effect: "A command or default may differ on the assessed build."
-      response: "Run the labs on the assessed build. Record each difference. Labs 3.7 and 4.1 set SHA-256 NTP keys, Lab 4.1 sets TACACS+ over TLS where tacacs-201 takes it, and Lab 3.15 sets the SHA-2 SAML signatures. Chapter 999 builds no SAML identity provider, so SRG-APP-000610-AU-000050 is tested only against an identity provider of the program."
+      response: "Run the labs on the assessed build. Record each difference. Labs 3.7 and 4.1 set SHA-256 NTP keys, Lab 4.1 sets TACACS+ over TLS where tacacs-201 takes it, and Lab 3.15 sets the SHA-2 SAML signatures. Chapter 999 builds no SAML identity provider, so SRG-APP-000610-AU-000050 is tested only against an identity provider of the program, including whether the unit refuses an assertion signed with SHA-1."
     - id: R4
       risk_or_limitation: NDM SRG applicability is not settled.
       effect: Duplicate or missing management requirements.
@@ -683,7 +685,7 @@ raid_management:
     - id: R6
       risk_or_limitation: "SHA-2 signatures for SAML arrive in 7.6.8. An earlier patch has no SHA-2 choice."
       effect: SRG-APP-000610-AU-000050 (CAT I) is not met if SAML is used on a build before 7.6.8.
-      response: "Assess 7.6.8 or later, set want-assertions-signed and auth-request-signed enable, and keep the SAML signature and digest settings at SHA-2 (the default), or leave SAML off and use certificates or RADIUS."
+      response: "Assess 7.6.8 or later, set want-assertions-signed and auth-request-signed enable, and keep the SAML signature and digest settings at SHA-2 (the default), or leave SAML off and use certificates or RADIUS. The settings govern the unit's own requests. No option sets the algorithm the unit accepts on an assertion, so Lab 3.15 tests an assertion signed with RSA-SHA1; if the unit accepts it, verification stays an open finding."
     - id: R7
       risk_or_limitation: "Lockout ends after a set time, not when an administrator releases the account."
       effect: SRG-APP-000345-AU-000400 (CAT II) is not fully met.

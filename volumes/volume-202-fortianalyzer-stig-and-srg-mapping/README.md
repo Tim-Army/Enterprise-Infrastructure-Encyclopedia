@@ -110,7 +110,8 @@ Know these limits before you use the memo:
   7.6.9 CLI Reference on 2026-12-08. The labs of Chapters 03, 04, and 999 were
   written from the 8.0.0 reference, and none has been run. They set the 7.6.7
   and 7.6.8 options that the memo relies on: SHA-256 keys for NTP, SHA-2
-  signatures for SAML, and TACACS+ over TLS.
+  signatures for SAML where the program has an identity provider, and TACACS+
+  over TLS where the TACACS+ server takes it.
 
 The [Approved Scoping Memo Builder](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/interactive/approved-scoping-memo.html?preset=fortianalyzer)
 holds the memo. On that page you fill in the open items, change the text and

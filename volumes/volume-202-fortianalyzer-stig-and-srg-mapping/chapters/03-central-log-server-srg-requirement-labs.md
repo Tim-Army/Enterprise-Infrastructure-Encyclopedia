@@ -60,8 +60,9 @@ The placeholders are:
 
 - `<LAB_ADMIN>` for the test administrator of `radius-201a` (Lab 999.1, step 2).
 - `<ADMIN>` for your own administrator account (Lab 999.2, step 6).
-- `<SECRET>`, `<KEY>`, and `<PASSWORD>` for values you generate for the run.
+- `<SECRET>` for the RADIUS secret that `radius-201a` shares with the unit (Lab 999.1, step 2), and `<PASSWORD>` for a password you generate for the run.
 - `<ID>` and `<KEY>` in the NTP commands for the key ID and the SHA-256 key made on `ntp-201a` and `ntp-201b` (Lab 999.1, step 4).
+- `<IDP_ENTITY_ID>`, `<IDP_SSO_URL>`, and `<IDP_CERT>` for the settings of the SAML identity provider of the program (P5 of Chapter 01), `<FAZ_ADDRESS>` for the address of `faz-202` that the identity provider reaches, `<SP_CERT>` for the local certificate with which the unit signs its SAML requests, and `<SSO_ADMIN>` for the name that the identity provider gives the test administrator (Lab 3.15, step 4).
 - `<ENCRYPTION_PASSWORD>` for the password that protects a configuration backup.
 - `<USER>` for the account on `files-201` that takes the backups (Lab 999.1, step 7), `<FILE>` for the name of a backup file, `<DIRECTORY>` for the folder on `files-201` that takes the logs, and `<IMAGE_PATH>` for the path of the image on `files-201`.
 - `<PORT>` for the management port of `faz-202`.
@@ -92,7 +93,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 ## Security and Best Practices
 
 - Run every test inside the lab network, and never point a negative test at a production FortiAnalyzer.
-- Generate fresh secrets, keys, and passwords for each run, write them as `<SECRET>` in the evidence, and delete them in the cleanup.
+- Generate fresh passwords for each run, and keep the secrets and keys that Lab 999.1 shared with the servers. Write every secret, key, and password as `<SECRET>` in the evidence, and delete the passwords in the cleanup.
 - Keep the console of `faz-202` open while you test lockout, trusted hosts, and FIPS-CC mode.
 - Record the release and the build of `faz-202` with every result, because behavior differs between releases.
 - Treat a negative test that fails to refuse as a finding, not as a lab error.
@@ -149,7 +150,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-2. Point the unit at the RADIUS server, and give each person an account of their own with a profile and an ADOM. `set protocol tls` needs RADIUS over TLS on `radius-201a` (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1: `ca-201` issued the certificate of `radius-201a`, and the baseline holds no CA certificate of `ca-201`. The server takes RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port. `set ca-cert` names the CA certificate. The CLI Reference has both under `admin radius`, and `set client-cert` too: if the listener asks the client for a certificate, give the unit one from `ca-201` by the steps that the CLI Reference gives under `certificate local`, and name it with `set client-cert`.
+2. Point the unit at the RADIUS server, and give each person an account of their own with a profile and an ADOM. `set protocol tls` needs RADIUS over TLS on `radius-201a` (Lab 999.1, step 2). First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1: `ca-201` issued the certificate of `radius-201a`, and the baseline holds no CA certificate of `ca-201`. The server takes RADIUS over TLS on TCP port 2083, and the default of `set port` is 1812, so set the port. `set ca-cert` names the CA certificate. The CLI Reference has both under `admin radius`, and `set client-cert` too: if the listener asks the client for a certificate, give the unit one: generate a certificate request on the unit by the steps that the CLI Reference gives under `certificate local`, have `ca-201` sign it with client authentication among its key usages, install the signed certificate, and name it with `set client-cert`.
 
    ```text
    config system admin radius
@@ -917,15 +918,17 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    ```
 
 2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account. The baseline holds no CA certificate of `ca-201`, no profile `lab-readonly`, and no RADIUS entry. So install the CA certificate with the commands of Lab 3.4, step 1, make the profile with the commands of Lab 3.1, step 1, and then use the commands of Lab 3.1, step 2, which make the RADIUS entry and the account `<LAB_ADMIN>`. Keep one local account for emergencies, and review it by a documented procedure.
-3. Find the SAML signature options. From 7.6.8, `config system saml` has `signature-algorithm` and `digest-method` for the unit as service provider, and `idp-signature-algorithm` and `idp-digest-method` for the unit as identity provider. Their defaults are `rsa-sha256` and `sha256`. They act only on signed messages, and the unit as service provider neither asks for signed assertions nor signs its requests by default: `want-assertions-signed` and `auth-request-signed` are `disable` (7.6.9 CLI Reference, `saml`). Each option appears only in the role it serves: `role` only when `status` is `enable`, `signature-algorithm` and `digest-method` only when `role` is `SP`, and the two `idp-` options only when `role` is `IDP`. Type `set ?` in the context and keep the output. On the baseline, where SAML is off, it may list none of the four: record that, and look again in step 4 with SAML on.
+3. Find the SAML signature options. From 7.6.8, `config system saml` has `signature-algorithm` and `digest-method` for the unit as service provider, and `idp-signature-algorithm` and `idp-digest-method` for the unit as identity provider. Their defaults are `rsa-sha256` and `sha256`. They act only on signed messages, and the unit as service provider neither asks for signed assertions nor signs its requests by default: `want-assertions-signed` and `auth-request-signed` are `disable` (7.6.9 CLI Reference, `saml`). Each option appears only in the role it serves: `role` only when `status` is `enable`, `signature-algorithm` and `digest-method` only when `role` is `SP`, and the two `idp-` options only when `role` is `IDP`. Type `set ?` in the context and keep the output. On the baseline, where SAML is off, it may list none of the four: record that. Then type `set status enable` and `set ?` again: `role` defaults to `SP`, so it lists `signature-algorithm` and `digest-method`. `abort` leaves the context without saving, so SAML stays off.
 
    ```text
    config system saml
        set ?
-   end
+       set status enable
+       set ?
+   abort
    ```
 
-4. If the program has a SAML identity provider (P5 of Chapter 01), first enter the commands of P5, which set `status enable`, `role SP`, and the settings of the identity provider. Then add these settings, and type `set ?` again: it lists `signature-algorithm` and `digest-method`. The lab of this volume builds no identity provider (Chapter 999, P5).
+4. If the program has a SAML identity provider (P5 of Chapter 01), first enter the commands of P5. They set `status enable`, `role SP`, the address of the unit (`server-address`), from which the unit derives the ACS URL and the entity ID that the identity provider registers, the certificate with which the unit signs its requests (`cert`), and the settings of the identity provider. Make an account for the test administrator with the command of the Chapter 01 row *SAML SSO wildcard admin user to match all users on IdP server*: `config system admin user; edit <SSO_ADMIN>; set user_type sso; set wildcard disable; end`. Without the account, every SAML logon is refused, and the tests show nothing about signatures. Then add these settings, and type `set ?` again: it lists `signature-algorithm` and `digest-method`. The lab of this volume builds no identity provider (Chapter 999, P5).
 
    ```text
    config system saml
@@ -938,11 +941,11 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 5. Without an identity provider, apply the compensating control: leave SAML single sign-on off, and authenticate administrators with certificates (Lab 3.4) or RADIUS (Lab 3.1). The unit then makes and checks no SAML signature.
 
-**Positive test.** The `set ?` output of the first three contexts shows no inactivity option. With SAML on and the unit as service provider, `set ?` in `config system saml` lists `signature-algorithm` and `digest-method`. `<LAB_ADMIN>` logs on to the GUI. Disable that administrator on `radius-201a`: the next logon to `faz-202` is refused, which is how the inactivity rule is enforced. With an identity provider, an administrator logs on through SAML, and the identity provider records a signed request with a SHA-256 signature.
+**Positive test.** The `set ?` output of the first three contexts shows no inactivity option. With `status enable` (step 3, and step 4 if it runs), `set ?` in `config system saml` lists `signature-algorithm` and `digest-method`. `<LAB_ADMIN>` logs on to the GUI. Disable that administrator on `radius-201a`: the next logon to `faz-202` is refused, which is how the inactivity rule is enforced. With an identity provider, `<SSO_ADMIN>` logs on through SAML with an assertion signed with RSA-SHA256, and the identity provider records a signed request with a SHA-256 signature.
 
-**Negative test.** The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. With an identity provider, make it send an assertion without a signature: the unit refuses the logon. Then make it sign the assertion with RSA-SHA1, and record whether the unit refuses the logon: the CLI Reference has no option for the algorithm that the unit accepts on an assertion, so if it accepts the logon, the verification side of the requirement stays an open finding. Without an identity provider, the lab has no negative test for SAML: record that.
+**Negative test.** The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. With an identity provider, and after the positive test has shown that `<SSO_ADMIN>` logs on with a correctly signed assertion, so that a refusal shows the signature check and not a missing account, make it send an assertion without a signature: the unit refuses the logon. Then make it sign the assertion with RSA-SHA1, and record whether the unit refuses the logon: the CLI Reference has no option for the algorithm that the unit accepts on an assertion, so if it accepts the logon, the verification side of the requirement stays an open finding. Without an identity provider, the lab has no negative test for SAML: record that.
 
-**Evidence.** The `set ?` output of the four contexts, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, the SAML settings from `show` if SAML is used, and the two dispositions: an open finding with a compensating control for inactivity, and, for SAML signatures, met for the unit's requests by the settings of step 4, met for assertions only if the unit refused the SHA-1 assertion, or not applicable while SAML is off.
+**Evidence.** The `set ?` output of the four contexts and of SAML on in step 3, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, if SAML is used, the SAML settings and the account `<SSO_ADMIN>` from `show`, from `get system saml` the values of `signature-algorithm` and `digest-method`, which step 4 sets to their defaults, and the `set ?` output of step 4, and the two dispositions: an open finding with a compensating control for inactivity, and, for SAML signatures, met for the unit's requests by the settings of step 4, met for assertions only if the unit refused the SHA-1 assertion, or not applicable while SAML is off.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), and enable the test administrator on `radius-201a` again.
 

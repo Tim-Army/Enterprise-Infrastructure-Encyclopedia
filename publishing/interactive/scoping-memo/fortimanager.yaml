@@ -627,8 +627,9 @@ toe_assessed_configuration_and_preparative_procedures:
   administrator_authentication: >-
     Administrators sign in with a certificate or through the remote
     authentication servers. SAML single sign-on, if used, has the FortiManager
-    as the service provider (role SP), with want-assertions-signed and
-    auth-request-signed enable (both off by default), logout-request-signed
+    as the service provider (role SP), with its address (server-address) and
+    a certificate of its own to sign requests (cert), want-assertions-signed
+    and auth-request-signed enable (both off by default), logout-request-signed
     and logout-response-signed enable if the IdP takes signed logout messages
     (off by default), and SHA-2 signatures (signature-algorithm rsa-sha256 or
     rsa-sha512 and digest-method sha256 or sha512; 7.6.8 or later, where SHA-2
@@ -817,7 +818,7 @@ raid_management:
     - id: R17
       risk_or_limitation: "TACACS+ over TLS arrives in 7.6.8, and the default protocol is TCP without TLS."
       effect: "On an earlier patch, or with the default, the logons and the command text of TACACS+ cross the network with the protection of the protocol only. SRG-APP-000172-NDM-000259 (CAT I) asks that a password crosses the network only in encrypted form."
-      response: "Assess 7.6.8 or later, and set protocol tls and ca-cert in each TACACS+ entry, client-cert if the server asks for a client certificate, and the port of the server's TLS listener (the default stays 49)."
+      response: "Assess 7.6.8 or later, and set protocol tls and ca-cert in each TACACS+ entry, client-cert if the server asks for a client certificate, and the port of the server's TLS listener (the default stays 49). The lab shows it only where its TACACS+ server takes TLS (risk R3); otherwise SRG-APP-000172-NDM-000259 stays open for TACACS+ until the assessed deployment shows it."
   issue_management: >-
     Issues found during authoring are logged with the requirement ID, the status
     proposed, and the owner. An issue that changes scope goes to the approval

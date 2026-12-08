@@ -863,6 +863,29 @@ command, and enter `status enable` and `role SP` before the SAML signature
 options. The memo's test procedures say that TACACS+ over TLS is set where
 the server takes it.
 
+A second review of the labs on the same day confirmed the thirteen
+corrections and found eleven more problems, none of high severity, all
+corrected. Lab 3.15 made no SAML administrator account, so every SAML logon
+would be refused and the signature tests would show nothing. Step 4 now
+makes the account `<SSO_ADMIN>`, and P5 in Chapters 01 and 02 sets
+`server-address` and the signing certificate `cert`. The negative test first
+confirms a correctly signed logon. Step 3 turns SAML on in the context and
+leaves with `abort`, so the 7.6.8 options show without an identity
+provider. The evidence takes the SHA-2 values from `get`, because `show`
+leaves out a default. Lab 999.1 takes an NTP key ID other than 1, the ID of
+the SHA-1 key of Volume CCI, and the address plan names 7.6.8 or later. Lab
+4.1 says where the client certificate of the unit comes from, and its
+positive test reads the log of the TLS listener. The NTP rows of Chapters 01
+and 02 say that `key-type` arrives in 7.6.7. The README states the
+conditions of SAML and TACACS+ over TLS, and the placeholder list of Chapter
+03 names the SAML values. The memo's risks R3 and R6 say that the
+verification of assertions stays open if the unit accepts a SHA-1 one. After
+the review of Volume CCIII, the SAML rows and the memo also set the signing
+certificate `cert`, the placeholder lists and the security advice say that
+`<SECRET>` and `<KEY>` are the values Lab 999.1 shared with the servers, and
+Lab 3.1 makes the client certificate of the unit with client authentication
+among its key usages.
+
 ## Validation and Troubleshooting
 
 To check this volume:
