@@ -634,10 +634,11 @@ one, and the full entry is in the row *Log forwarding to syslog, CEF, or
 another FortiAnalyzer* and in P11. The syslog and log forwarding rows list P11
 and not P6, although the labs install the CA certificate of `ca-201` first,
 because the reference does not say how the unit checks the certificate of a
-syslog server. Six cells give `set subject <CERT_SUBJECT>` with no quotation
-marks, one in Chapter 01 and five in Chapter 02, as step 2 of Lab 3.4 does. A
-subject that has a space takes them too, by the rule that Chapter 01 now
-gives for every value, and the rows were left as the lab has them. The
+syslog server. Six cells gave `set subject <CERT_SUBJECT>` with no quotation
+marks, one in Chapter 01 and five in Chapter 02, as step 2 of Lab 3.4 did. On
+2026-12-08 the owner had the lab put the subject in quotation marks, because a
+subject that has a space takes them, and the six cells followed it. The list
+of placeholders of Chapter 03 now names `<CERT_SUBJECT>`. The
 session that made the change chose what follows the labs and what stays in
 the labs only, and the owner may decide otherwise. All of this rests on the
 8.0.0 reference: no lab has been run.

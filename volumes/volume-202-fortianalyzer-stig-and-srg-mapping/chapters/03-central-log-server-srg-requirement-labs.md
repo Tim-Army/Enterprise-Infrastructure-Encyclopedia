@@ -67,6 +67,7 @@ The placeholders are:
 - `<DEVICE>` for the name that `fgt-202` has in Device Manager.
 - `<MAIL_USER>`, `<MAIL_PASSWORD>`, and `<FAZ_EMAIL>` for the account that `faz-202` has on `mail-202` (Lab 999.3, step 4) and the address of that account.
 - `<SA_EMAIL>` and `<ISSO_EMAIL>` for the addresses of the two mailboxes that Lab 999.3, step 4 makes.
+- `<CERT_SUBJECT>` for the subject of the certificate that `ca-201` issues to the administrator of Lab 3.4, as the certificate gives it. A subject can have spaces, so the command puts it in quotation marks (CLI Reference, Entering spaces in strings).
 - `<SYSLOG_CN>` for the common name in the certificate of `syslog-201a` (Lab 999.1, step 5).
 - `<DISK_ALERT_TEXT>` and `<NO_LOG_TEXT>` for a phrase of a record that the unit writes. Lab 3.10, step 3, and Lab 3.12, step 2, say where to read it. A phrase has spaces, so the two commands put it in quotation marks (CLI Reference, Entering spaces in strings).
 
@@ -325,7 +326,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    config system admin user
        edit <LAB_PKI_ADMIN>
            set user_type pki-auth
-           set subject <CERT_SUBJECT>
+           set subject "<CERT_SUBJECT>"
            set ca lab-ca-201
    end
    config system global
