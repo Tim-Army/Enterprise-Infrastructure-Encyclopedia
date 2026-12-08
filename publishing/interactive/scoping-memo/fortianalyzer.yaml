@@ -11,10 +11,11 @@ header:
   product: Fortinet FortiAnalyzer
   platforms_covered: "FortiAnalyzer-VM (one unit in the lab, and an optional second unit for log aggregation). [Hardware models, if the deployment uses them]"
   product_versions: >-
-    FortiAnalyzer 7.6.x, where x is the patch number. Feature
-    availability checked against the FortiAnalyzer New Features Guides for 7.0
-    to 8.0. Commands checked against the 8.0.0 CLI Reference, not yet against
-    7.6 (risk R3). FIPS validation of 7.6 is not confirmed (risk R1).
+    FortiAnalyzer 7.6.8 or a later 7.6 patch release. Feature availability
+    checked against the FortiAnalyzer New Features Guides for 7.0 to 8.0.
+    Commands and defaults checked against the 7.6.9 CLI Reference; the labs
+    have not been run (risk R3). FIPS validation of 7.6 is not confirmed (risk
+    R1).
   contract_company: "[Contracting organization]"
   vendor_authoring_organization: "[Authoring organization]. Product vendor: Fortinet, Inc."
   reviewing_organization: "[DISA STIG team / program office / AO]"
@@ -33,7 +34,8 @@ executive_summary_and_charter_alignment:
     This memo records the agreed scope for the STIG of Fortinet FortiAnalyzer.
     It fixes (1) which SRGs apply, (2) the boundary of what the STIG covers, and
     (3) which requirements are inherited from other layers. In this memo the
-    Target of Evaluation (TOE) is FortiAnalyzer 7.6.x on FortiAnalyzer-VM.
+    Target of Evaluation (TOE) is FortiAnalyzer 7.6.8 or later on
+    FortiAnalyzer-VM.
     Authoring proceeds against this scope. Changes require an amended memo
     signed by both parties.
   business_case_and_strategic_fit: >-
@@ -60,7 +62,7 @@ executive_summary_and_charter_alignment:
   terminology:
     description: Terms used in this memo.
     terms:
-      - {term: "TOE", meaning: "Target of Evaluation: the product and version whose security functions are assessed. Here it is FortiAnalyzer 7.6.x on FortiAnalyzer-VM."}
+      - {term: "TOE", meaning: "Target of Evaluation: the product and version whose security functions are assessed. Here it is FortiAnalyzer 7.6.8 or later on FortiAnalyzer-VM."}
       - {term: "SRG", meaning: "Security Requirements Guide published by DISA."}
       - {term: "STIG", meaning: "Security Technical Implementation Guide."}
       - {term: "FIPS-CC", meaning: "The FortiAnalyzer operating mode for FIPS 140 and Common Criteria. Turning the mode on is not the same as running a validated image."}
@@ -71,10 +73,10 @@ executive_summary_and_charter_alignment:
 
 scope_and_toe_description:
   toe_identification:
-    target_of_evaluation: "FortiAnalyzer 7.6.x on FortiAnalyzer-VM."
+    target_of_evaluation: "FortiAnalyzer 7.6.8 or later on FortiAnalyzer-VM."
     product_name: Fortinet FortiAnalyzer
     vendor: "Fortinet, Inc."
-    release_line_and_build: "FortiAnalyzer 7.6.x, where x is the patch number. [Exact patch release(s) and build number(s) covered]"
+    release_line_and_build: "FortiAnalyzer 7.6.8 or a later 7.6 patch release. The assessed configuration needs 7.6.8: SHA-256 keys for NTP and the ai-mode setting arrive in 7.6.7, and SHA-2 signatures for SAML and TACACS+ over TLS in 7.6.8. [Exact patch release(s) and build number(s) covered]"
     platforms_covered: >-
       FortiAnalyzer-VM on [hypervisor and version]. Hardware models are covered
       only if the program names them here and documents that they run the same
@@ -106,7 +108,7 @@ scope_and_toe_description:
   toe_architecture:
     description: "The TOE sits between the log sources, the services it depends on, and the systems it sends copies to."
     parts:
-      - {part: "FortiAnalyzer 7.6.x", description: "The firmware image: log reception, the log store and its database, analysis and reporting, the GUI, the CLI, and the API. The operating system, web server, and database are part of the image.", boundary: "Inside the TOE"}
+      - {part: "FortiAnalyzer 7.6.8 or later", description: "The firmware image: log reception, the log store and its database, analysis and reporting, the GUI, the CLI, and the API. The operating system, web server, and database are part of the image.", boundary: "Inside the TOE"}
       - {part: "Virtual machine", description: "The virtual disks and network ports that the hypervisor gives the FortiAnalyzer-VM, as the TOE uses them.", boundary: "Inside the TOE (proposed)"}
       - {part: "Hypervisor", description: "The host that runs the virtual machine, its storage, its virtual network, and the VM console.", boundary: "Outside the TOE; see Inheritance"}
       - {part: "Log sources", description: "FortiGates, other Fortinet devices, and hosts that send syslog over TLS.", boundary: "Outside the TOE"}
@@ -122,17 +124,18 @@ scope_and_toe_description:
       resources_and_ports: "[vCPU, memory, log disk size, and ports]"
       other_details: "Same image and build as the first unit."
   toe_documentation:
-    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands of this memo were taken from the 8.0.0 CLI Reference and must be checked against the 7.6 CLI Reference first (risk R3)."
+    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands and defaults of this memo were checked against the 7.6.9 CLI Reference on 2026-12-08. Its What's New pages give the 7.6 patch that brings each newer option."
     documents:
       - "FortiAnalyzer 7.6 New Features Guide"
-      - "[FortiAnalyzer 7.6 CLI Reference, version] (the commands of this memo are not yet checked against it; see risk R3)"
+      - "FortiAnalyzer 7.6.9 CLI Reference (https://docs.fortinet.com/document/fortianalyzer/7.6.9/cli-reference)"
       - "[FortiAnalyzer 7.6 Administration Guide, version]"
       - "[FortiAnalyzer-VM 7.6 installation guide for the hypervisor, version]"
       - "[FortiAnalyzer 7.6 Release Notes, version]"
   scope_definition:
     in_scope:
       - >-
-        Product and versions: FortiAnalyzer-VM running FortiAnalyzer 7.6.x.
+        Product and versions: FortiAnalyzer-VM running FortiAnalyzer 7.6.8 or a
+        later 7.6 patch release.
       - >-
         Functions: log collection, storage, forwarding, and analysis, and the
         administration and security of the FortiAnalyzer itself.
@@ -161,7 +164,7 @@ scope_and_toe_description:
       - {direction: Incoming, interface_protocol: "OFTP over TLS", peer: "FortiGates and other Fortinet devices", purpose: "Log reception. TLS 1.2 or later, authorized devices only."}
       - {direction: Incoming, interface_protocol: "Syslog over TLS (TCP 6514)", peer: "Hosts and devices of other vendors", purpose: "Log reception. A client certificate that matches a trusted-client entry is required. Unencrypted syslog is off."}
       - {direction: Incoming, interface_protocol: SNMPv3, peer: SNMP manager, purpose: SHA-2 authentication and AES privacy.}
-      - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+, LDAPS", peer: Authentication servers, purpose: Administrator authentication.}
+      - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+ over TLS, LDAPS", peer: Authentication servers, purpose: Administrator authentication.}
       - {direction: Outgoing, interface_protocol: "Syslog (TCP with TLS), forwarded logs", peer: Second log server or SIEM, purpose: Real-time copy of the collected logs on another system.}
       - {direction: Outgoing, interface_protocol: "Syslog (TCP with TLS), own event log", peer: "Central log servers (two for a boundary device)", purpose: The FortiAnalyzer's own audit records.}
       - {direction: Outgoing, interface_protocol: NTP (authenticated), peer: Authoritative NTP servers, purpose: "Time for log time stamps. The same source as the log sources."}
@@ -208,12 +211,8 @@ scope_and_toe_description:
         required_action: "Leave disabled. Adding either needs an amended memo."
       - feature: "FortiAI"
         category: Excluded (proposed)
-        reason: "Needs a license and an outside connection. It is on by default in the 8.0.0 CLI Reference."
-        required_action: "Set ai-mode to disable. [Confirm the default and the command on 7.6.]"
-      - feature: "SAML single sign-on for administrators"
-        category: Excluded on 7.6 (proposed)
-        reason: "SHA-256 and SHA-512 signatures for SAML arrive in 8.0.0 (risk R6)."
-        required_action: "Leave disabled. Use certificates or RADIUS."
+        reason: "Needs a license and an outside connection. It is on by default: ai-mode, which arrives in 7.6.7, defaults to enable in the 7.6.9 CLI Reference."
+        required_action: "Set ai-mode to disable."
       - feature: "FortiCloud single sign-on, SOC remote access, and management from FortiCloud"
         category: Excluded (proposed)
         reason: They let an outside service reach or manage the TOE.
@@ -232,9 +231,9 @@ scope_and_toe_description:
         required_action: "[Action, and whether the feature is off by default]"
   clarification_of_scope:
     - >-
-      The assessment covers only the FortiAnalyzer 7.6.x release, the platforms,
-      and the documentation versions named in this memo. Earlier or later
-      releases and other platforms are not covered.
+      The assessment covers only FortiAnalyzer 7.6.8 and later 7.6 patch
+      releases, the platforms, and the documentation versions named in this
+      memo. Earlier or later releases and other platforms are not covered.
     - >-
       Only the SRG requirements selected in SRG Selection & Requirement Mapping
       are assessed. Other security-related capabilities of the FortiAnalyzer are
@@ -245,9 +244,7 @@ scope_and_toe_description:
       for vulnerabilities that are not obvious.
     - >-
       The FortiAnalyzer must be installed, configured, and managed as described
-      in the TOE Documentation. Other documentation is not relied on, except the
-      8.0.0 CLI Reference for the commands of this memo until they are checked
-      against the 7.6 CLI Reference (risk R3).
+      in the TOE Documentation. Other documentation is not relied on.
     - >-
       The memo covers what the TOE does with a log record after it arrives.
       Whether a log source records the right events is assessed on that source.
@@ -285,7 +282,7 @@ scope_and_toe_description:
       - number: 6
         prerequisite: "Mail server with STARTTLS and an account"
         enables: "Alerts to the SA and ISSO: disk capacity, silent devices, attacks on several devices"
-        how: "config system mail; config system alert-event"
+        how: "config system mail, with secure-option starttls (the default falls back to plain text); config system alert-event"
       - number: 7
         prerequisite: SNMPv3 manager with matching user, authentication and privacy settings
         enables: SNMPv3 queries and notifications with SHA-2 authentication and AES privacy
@@ -293,7 +290,7 @@ scope_and_toe_description:
       - number: 8
         prerequisite: Authoritative NTP servers and their authentication keys
         enables: "Synchronized, authenticated time for receipt time stamps and the FortiAnalyzer's own records"
-        how: "config system ntp. SHA-256 keys need 8.0.0 (risk R10)"
+        how: "config system ntp, with key-type sha256 for each server (7.6.7 or later; the default is md5)"
       - number: 9
         prerequisite: "A second log server or SIEM that accepts syslog over TCP with TLS"
         enables: "Real-time forwarding of collected logs, and off-loading the FortiAnalyzer's own event log"
@@ -503,11 +500,11 @@ inheritance_and_operational_environment:
 
 toe_assessed_configuration_and_preparative_procedures:
   assessed_configuration: >-
-    FortiAnalyzer 7.6.x on FortiAnalyzer-VM, standalone, with the prerequisites
+    FortiAnalyzer 7.6.8 or later on FortiAnalyzer-VM, standalone, with the prerequisites
     in place and management restricted to the management network. [Reference
     configuration file or build identifier for the baseline.]
   obtain_software: >-
-    The FortiAnalyzer-VM 7.6.x image is obtained from [Fortinet support portal].
+    The FortiAnalyzer-VM 7.6 image, 7.6.8 or later, is obtained from [Fortinet support portal].
     [Support entitlement or account needed, the image file name for the
     hypervisor, and whether a separate FIPS-CC image exists for the build.]
   verify_the_image: "[Checksum and signature check procedure, and the expected values.]"
@@ -525,37 +522,42 @@ toe_assessed_configuration_and_preparative_procedures:
     of last resort.]
   settings_off_by_default: >-
     Settings that a requirement needs and that the FortiAnalyzer does not enable
-    by default, from the 8.0.0 CLI Reference: ADOMs, the pre-login banner,
+    by default, from the 7.6.9 CLI Reference: ADOMs, the pre-login banner,
     encryption of private data, the log checksum, the client certificate for GUI
     logon, reliable and TLS-protected log forwarding, reliable and TLS-protected
     syslog for its own logs, and keeping logs after a device is deleted. Three
     defaults must be tightened: the minimum password length is 8, lockout lasts
     60 seconds and counts by IP address, and an unregistered device is allowed
-    service. [Confirm each default on the assessed 7.6 build.]
+    service. [Confirm each default on the assessed build.]
   log_reception_settings: >-
-    TLS 1.2 or later for OFTP. Syslog over TLS on TCP 6514 with client
-    certificate mode strict: the FortiAnalyzer accepts a sender only when its
+    TLS 1.2 or later for OFTP. Syslog over TLS on TCP 6514
+    (syslog-over-tls-port 6514; the default is 514) with client certificate
+    mode strict: the FortiAnalyzer accepts a sender only when its
     certificate matches an entry in the trusted-client list. The list holds one
     entry for each syslog sender: its certificate, or a domain name that the
     certificate carries as its CN or SAN. (proposed) Strict mode is applied to
     port 6514 only (tls-port 6514). Its default also covers port 514, which
     carries OFTP. [Confirm the mode, the port, and the trusted-client list on
-    the assessed 7.6 build.] Unencrypted syslog over TCP and UDP disabled.
+    the assessed build.] Unencrypted syslog over TCP and UDP disabled.
     Unregistered devices get no service until they are authorized. Forwarding is
-    in real time over TCP with TLS.
+    in real time (fwd-max-delay realtime; the default is 5 minutes) over TCP
+    with TLS (fwd-reliable and fwd-secure).
   audit_configuration: >-
     The local event log is on at the information level and is sent to the
     central log servers over TLS. Alerts go by email to the SA and the ISSO.
     [Which events are logged by default, and which must be enabled.]
   cryptographic_settings: >-
     TLS 1.2 or later with the high cipher setting for management and log
-    traffic. SNMPv3 uses SHA-2 authentication and AES privacy. Private data
+    traffic. SNMPv3 uses SHA-2 authentication (auth-proto sha256 or stronger;
+    the default is SHA-1) and AES privacy. Private data
     encryption is on. [Cipher suites allowed; confirm FIPS-CC mode is enabled on
     a validated image.]
   administrator_authentication: >-
     Administrators sign in with a certificate or through the remote
-    authentication servers. [Local account and password policy, and break-glass
-    account handling.]
+    authentication servers. SAML single sign-on, if used, signs with SHA-2
+    (signature-algorithm rsa-sha256 or rsa-sha512 and digest-method sha256 or
+    sha512, and the matching idp- settings; 7.6.8 or later). [Local account and
+    password policy, and break-glass account handling.]
   warning_banner: >-
     The DoW notice and consent banner is displayed before an administrator
     session, in the GUI and over SSH.
@@ -592,7 +594,7 @@ assessment_method_evidence_and_test_configuration:
       services: "Authentication, PKI, NTP, SNMP, mail, SFTP, and second log server hosts on the lab services network"
       management: "A test workstation on a management network, which reaches the FortiAnalyzer over HTTPS and SSH through a gateway, and the hypervisor console"
     components:
-      - {component: FortiAnalyzer-VM, role: Device under test, detail: "FortiAnalyzer 7.6.x, lab host faz-202. [Build, license, hypervisor]"}
+      - {component: FortiAnalyzer-VM, role: Device under test, detail: "FortiAnalyzer 7.6.8 or later, lab host faz-202. [Build, license, hypervisor]"}
       - {component: FortiAnalyzer-VM (optional), role: Collector for the aggregation test, detail: "Same build, lab host faz-202b"}
       - {component: FortiGate-VM, role: Fortinet log source, detail: "Lab host fgt-202. [FortiOS version]"}
       - {component: Test workstation, role: "Management, test tools, and syslog test source", detail: "[Operating system, tools, and management network connection]"}
@@ -651,9 +653,9 @@ raid_management:
       effect: The initial submission would be incomplete at gate G3.
       response: "Give each one a status before gate G3, CAT I first. Many concern the same settings as mapped requirements."
     - id: R3
-      risk_or_limitation: "Commands and defaults come from the 8.0.0 CLI Reference, and the lab procedures have not been run."
-      effect: "A command or default may differ on 7.6.x."
-      response: "Check every command against the 7.6 CLI Reference and run the labs on the assessed build. Record each difference."
+      risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.0 CLI Reference, have not been run."
+      effect: "A command or default may differ on the assessed build."
+      response: "Run the labs on the assessed build. Record each difference."
     - id: R4
       risk_or_limitation: NDM SRG applicability is not settled.
       effect: Duplicate or missing management requirements.
@@ -663,9 +665,9 @@ raid_management:
       effect: SRG-APP-000163-AU-002470 (CAT II) is not met by the TOE.
       response: "Enforce it on the authentication server. Review the local break-glass account by procedure. Record the finding with this mitigation."
     - id: R6
-      risk_or_limitation: "On 7.6, SAML has no SHA-2 choice for signatures. It arrives in 8.0.0."
-      effect: SRG-APP-000610-AU-000050 (CAT I) is not met if SAML is used.
-      response: "Leave SAML off on 7.6 and use certificates or RADIUS. Confirm with DISA how to record the requirement when SAML is off."
+      risk_or_limitation: "SHA-2 signatures for SAML arrive in 7.6.8. An earlier patch has no SHA-2 choice."
+      effect: SRG-APP-000610-AU-000050 (CAT I) is not met if SAML is used on a build before 7.6.8.
+      response: "Assess 7.6.8 or later, and set the SAML signature and digest settings to SHA-2, or leave SAML off and use certificates or RADIUS."
     - id: R7
       risk_or_limitation: "Lockout ends after a set time, not when an administrator releases the account."
       effect: SRG-APP-000345-AU-000400 (CAT II) is not fully met.
@@ -679,13 +681,13 @@ raid_management:
       effect: "Weak evidence for SRG-APP-000080-AU-000010 and SRG-APP-000119-AU-000110 (CAT II)."
       response: "Enable the checksum for tamper detection, limit access by role, and forward logs in real time so that a second copy exists. Agree with DISA whether this is a finding."
     - id: R10
-      risk_or_limitation: "NTP authentication with SHA-256 arrives in 8.0.0."
-      effect: "SRG-APP-000395-NDM-000347 (CAT II) may be met on 7.6 only with a weaker key type."
-      response: "Use the strongest key type 7.6 offers and record it. Confirm with DISA that it is acceptable."
+      risk_or_limitation: "NTP authentication with SHA-256 arrives in 7.6.7, and the default key type is MD5."
+      effect: "SRG-APP-000395-NDM-000347 (CAT II) is met only with SHA-256 keys, which an earlier patch does not offer."
+      response: "Assess 7.6.8 or later and set key-type sha256 for each NTP server."
     - id: R11
-      risk_or_limitation: "The sources used here give no schedule for the log backup command."
-      effect: "SRG-APP-000125-AU-000300 (CAT III) depends on a person."
-      response: "Run it weekly by procedure, or find a scheduled method in the 7.6 documentation. Keep the dated files as evidence."
+      risk_or_limitation: "The log backup command (execute backup logs) has no schedule."
+      effect: "SRG-APP-000125-AU-000300 (CAT III) depends on a person unless a scheduled upload is set."
+      response: "Schedule the upload of log files to the SFTP server (config system log settings, config rolling-regular, upload-trigger on-schedule) and of the unit's own event log (config system locallog disk setting, uploadsched), or run the backup weekly by procedure. Keep the dated files as evidence. [Confirm the scheduled upload on the assessed build.]"
     - id: R12
       risk_or_limitation: "Registration with FortiCloud is mandatory, and the network may have no internet access."
       effect: The unit cannot be used or licensed as planned.

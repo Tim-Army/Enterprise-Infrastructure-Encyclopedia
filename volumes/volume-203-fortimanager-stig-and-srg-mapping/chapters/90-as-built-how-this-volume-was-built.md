@@ -40,7 +40,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). After the tenth check, on 2026-12-06, every lab but Labs 2.6 and 2.13 changed: a lab now makes the accounts, the profiles, the server entries, and the CA certificate that it needs. After a check of those corrections, on the same day, 14 labs changed, all but Labs 2.4, 2.13, and 2.15. After a second reading of that change, also on that day, Labs 2.2, 2.6, 2.7, 2.9, 2.10, and 2.16 changed again. On 2026-12-07, after the ninth check of the page, the backup commands of Labs 2.15 and 2.16 give the password for the content of the file, the banner text of Lab 2.3 has quotation marks, Lab 2.5 names the requirement that TACACS+ without TLS concerns, Lab 2.10 records whether an alert email uses STARTTLS, and the Evidence lines of Labs 2.4, 2.5, 2.10, 2.12, 2.13, 2.14, and 2.15 name `get` for a value that equals the default. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. On 2026-12-05, after a check, Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one. Step 6 of Lab 999.1 now plans the two passwords of the SNMPv3 user and makes the manager ready for the traps. The chapter now names the three options of the labs that 8.0 added, the second syslog server and the SNMP manager among the hosts that take copies, and the FortiGate that Lab 2.14 deletes for its test. After the tenth check, on 2026-12-06, Lab 999.1 names the ports and the certificates of RADIUS and of syslog over TLS and the test administrators, Lab 999.3 sends the test message that its result names, and the chapter says that the baseline holds no profile of the labs and no test account. After a check of those corrections, on the same day, the chapter names the one test command that comes from the FortiAnalyzer reference, Lab 999.1 says where the server certificate of the unit is made, and its step 3 names Lab 2.9 beside Lab 2.5 for the authorization line of the TACACS+ entry. Since 2026-12-07 the backup command of Lab 999.4 gives the password for the content of the file. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. Corrected in ten cells on 2026-12-07, after the ninth check of the page. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. Corrected in ten cells on 2026-12-07, after the ninth check of the page. On 2026-12-08 it moved to the 7.6.9 CLI Reference and to FortiManager 7.6.8 or later. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -980,6 +980,35 @@ every command still rests on the texts.
 The session that made this change also tested it. The labs check and the move
 check of the four product volumes, the two sync checks, and
 `scripts/bash/validate.sh` pass.
+
+### The memo on the 7.6 CLI Reference, 2026-12-08
+
+On 2026-12-08 the owner had the memo rest on the 7.6 CLI Reference. Every
+command, option, and default of the memo was checked against the FortiManager
+7.6.9 CLI Reference, the newest of the 7.6 line, and its What's New pages
+gave the 7.6 patch that brings each newer option. Of 72 claims, 60 held, and the three
+statements that 7.6 has no such setting hold too: no OCSP and no fetch of
+a CRL, no check against compromised passwords, and no limit on the age of
+the event log. Seven did not: ai-mode and geoip arrive in 7.6.7, SHA-256
+keys for NTP in 7.6.7, SHA-2 signatures for SAML in 7.6.8, TACACS+ over
+TLS in 7.6.8, where the memo said 8.0.0 or 8.0.1, and RADIUS over TLS
+arrives in 7.6.2 and TACACS+ accounting in 7.6.5. The reference does not
+say whether a firmware image is checked for its signature, or whether
+TACACS+ accounting goes to the secondary server.
+The assessed configuration needs options of 7.6.7 and 7.6.8, so the owner
+chose 7.6.8 or a later 7.6 patch release as the TOE, where the memo said
+7.6.x. The header, the TOE, the scope, the TOE Documentation, and the
+assessed configuration name that release and the 7.6.9 CLI Reference,
+which replaces the 8.0.1 CLI Reference as the source, and risk R3 now says
+only that the labs, written from the 8.0.1 CLI Reference, have not been
+run. SAML is no longer an excluded feature: it signs with SHA-2 where it is
+used, and FortiCloud single sign-on stays excluded. Risks R10 and R17 now
+name the patch that brings the setting and the setting to use, risk R15
+names the scheduled upload of the event log, and the list of defaults to
+tighten took the SNMPv3 algorithms, the syslog port and certificate name,
+the RADIUS message authenticator, and ext-auth-trusthost-override. The labs of this volume still rest on the 8.0.1 reference. The
+page passes its self-test of 485 checks in the Browser pane. The memo is a
+template, so the change adds no row to its revision history.
 
 ## Validation and Troubleshooting
 

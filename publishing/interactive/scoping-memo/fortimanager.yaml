@@ -11,10 +11,11 @@ header:
   product: Fortinet FortiManager
   platforms_covered: "FortiManager-VM (one unit in the lab). [Hardware models, if the deployment uses them]"
   product_versions: >-
-    FortiManager 7.6.x, where x is the patch number. Feature availability
+    FortiManager 7.6.8 or a later 7.6 patch release. Feature availability
     checked against the FortiManager New Features Guides for 7.0 to 8.0.
-    Commands checked against the 8.0.1 CLI Reference, not yet against 7.6
-    (risk R3). FIPS validation of 7.6 is not confirmed (risk R1).
+    Commands and defaults checked against the 7.6.9 CLI Reference; the labs
+    have not been run (risk R3). FIPS validation of 7.6 is not confirmed (risk
+    R1).
   contract_company: "[Contracting organization]"
   vendor_authoring_organization: "[Authoring organization]. Product vendor: Fortinet, Inc."
   reviewing_organization: "[DISA STIG team / program office / AO]"
@@ -34,7 +35,8 @@ executive_summary_and_charter_alignment:
     This memo records the agreed scope for the STIG of Fortinet FortiManager.
     It fixes (1) which SRGs apply, (2) the boundary of what the STIG covers, and
     (3) which requirements are inherited from other layers. In this memo the
-    Target of Evaluation (TOE) is FortiManager 7.6.x on FortiManager-VM.
+    Target of Evaluation (TOE) is FortiManager 7.6.8 or later on
+    FortiManager-VM.
     Authoring proceeds against this scope. Changes require an amended memo
     signed by both parties.
   business_case_and_strategic_fit: >-
@@ -63,7 +65,7 @@ executive_summary_and_charter_alignment:
   terminology:
     description: Terms used in this memo.
     terms:
-      - {term: "TOE", meaning: "Target of Evaluation: the product and version whose security functions are assessed. Here it is FortiManager 7.6.x on FortiManager-VM."}
+      - {term: "TOE", meaning: "Target of Evaluation: the product and version whose security functions are assessed. Here it is FortiManager 7.6.8 or later on FortiManager-VM."}
       - {term: "SRG", meaning: "Security Requirements Guide published by DISA."}
       - {term: "STIG", meaning: "Security Technical Implementation Guide."}
       - {term: "FIPS-CC", meaning: "The FortiManager operating mode for FIPS 140 and Common Criteria. Turning the mode on is not the same as running a validated image."}
@@ -76,10 +78,10 @@ executive_summary_and_charter_alignment:
 
 scope_and_toe_description:
   toe_identification:
-    target_of_evaluation: "FortiManager 7.6.x on FortiManager-VM."
+    target_of_evaluation: "FortiManager 7.6.8 or later on FortiManager-VM."
     product_name: Fortinet FortiManager
     vendor: "Fortinet, Inc."
-    release_line_and_build: "FortiManager 7.6.x, where x is the patch number. [Exact patch release(s) and build number(s) covered]"
+    release_line_and_build: "FortiManager 7.6.8 or a later 7.6 patch release. The assessed configuration needs 7.6.8: TACACS+ accounting arrives in 7.6.5, SHA-256 keys for NTP and the ai-mode setting in 7.6.7, and TACACS+ over TLS and SHA-2 signatures for SAML in 7.6.8. [Exact patch release(s) and build number(s) covered]"
     platforms_covered: >-
       FortiManager-VM on [hypervisor and version]. Hardware models are covered
       only if the program names them here and documents that they run the same
@@ -111,7 +113,7 @@ scope_and_toe_description:
   toe_architecture:
     description: "The TOE sits between its administrators, the devices it manages, and the services it depends on."
     parts:
-      - {part: "FortiManager 7.6.x", description: "The firmware image: the device database, policy packages and templates, installation, revision history, the GUI, the CLI, and the API. The operating system, web server, and database are part of the image.", boundary: "Inside the TOE"}
+      - {part: "FortiManager 7.6.8 or later", description: "The firmware image: the device database, policy packages and templates, installation, revision history, the GUI, the CLI, and the API. The operating system, web server, and database are part of the image.", boundary: "Inside the TOE"}
       - {part: "Virtual machine", description: "The virtual disks and network ports that the hypervisor gives the FortiManager-VM, as the TOE uses them.", boundary: "Inside the TOE (proposed)"}
       - {part: "Hypervisor", description: "The host that runs the virtual machine, its storage, its virtual network, and the VM console.", boundary: "Outside the TOE; see Inheritance"}
       - {part: "Managed devices", description: "FortiGates, and the FortiSwitches, FortiAPs, and FortiExtenders behind them, whose configuration the TOE holds and installs.", boundary: "Outside the TOE; see Inheritance"}
@@ -123,17 +125,18 @@ scope_and_toe_description:
       resources_and_ports: "One network port, for management and for the tunnels to the managed devices, in the lab. [vCPU, memory, disk size, and ports of the deployment]"
       other_details: "[Hypervisor and version; license size; image file name]"
   toe_documentation:
-    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands of this memo were taken from the 8.0.1 CLI Reference and must be checked against the 7.6 CLI Reference first (risk R3)."
+    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands and defaults of this memo were checked against the 7.6.9 CLI Reference on 2026-12-08. Its What's New pages give the 7.6 patch that brings each newer option."
     documents:
       - "FortiManager 7.6 New Features Guide"
-      - "[FortiManager 7.6 CLI Reference, version] (the commands of this memo are not yet checked against it; see risk R3)"
+      - "FortiManager 7.6.9 CLI Reference (https://docs.fortinet.com/document/fortimanager/7.6.9/cli-reference)"
       - "[FortiManager 7.6 Administration Guide, version]"
       - "[FortiManager-VM 7.6 installation guide for the hypervisor, version]"
       - "[FortiManager 7.6 Release Notes, version]"
   scope_definition:
     in_scope:
       - >-
-        Product and versions: FortiManager-VM running FortiManager 7.6.x.
+        Product and versions: FortiManager-VM running FortiManager 7.6.8 or a
+        later 7.6 patch release.
       - >-
         Functions: the central management of Fortinet devices (the device
         database, policy packages, templates, installation, revisions, and
@@ -172,13 +175,13 @@ scope_and_toe_description:
       - {direction: Incoming, interface_protocol: "FGFM tunnel over TLS", peer: "Managed FortiGates and other Fortinet devices", purpose: "A device opens the tunnel to register and to be managed. TLS 1.2, and only devices that an administrator added or authorized."}
       - {direction: Incoming, interface_protocol: SNMPv3, peer: SNMP manager, purpose: "Queries, with SHA-2 authentication and AES privacy. The port allows SNMP only if the manager queries the unit. [Queries used or not]"}
       - {direction: Outgoing, interface_protocol: "FGFM tunnel over TLS", peer: "Managed FortiGates and other Fortinet devices", purpose: "The FortiManager opens the connection when an administrator adds a device by its address or reclaims a tunnel. [Used or not in the deployment]"}
-      - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+, LDAPS", peer: Authentication servers, purpose: Administrator authentication.}
+      - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+ over TLS, LDAPS", peer: Authentication servers, purpose: Administrator authentication.}
       - {direction: Outgoing, interface_protocol: TACACS+ accounting, peer: TACACS+ server, purpose: "The full text of CLI commands, configuration changes, and logons."}
       - {direction: Outgoing, interface_protocol: "Syslog (TCP with TLS), own event log", peer: "Central log servers (two for a boundary device)", purpose: The FortiManager's own audit records.}
       - {direction: Outgoing, interface_protocol: "Event log to a FortiAnalyzer (optional)", peer: "A FortiAnalyzer, if the deployment has one", purpose: "A second copy of the event log in real time. [Protocol and encryption setting on the assessed build]"}
       - {direction: Outgoing, interface_protocol: NTP (authenticated), peer: Authoritative NTP servers, purpose: Time for the time stamps of the audit records.}
       - {direction: Outgoing, interface_protocol: SNMPv3 notifications, peer: SNMP manager, purpose: "Traps (notifications)."}
-      - {direction: Outgoing, interface_protocol: SMTP with STARTTLS, peer: Mail server, purpose: "Approval requests of the workflow. Alert email, where the assessed build sends it, has settings of its own, and the 8.0.1 CLI Reference names no TLS option among them (risk R16)."}
+      - {direction: Outgoing, interface_protocol: SMTP with STARTTLS, peer: Mail server, purpose: "Approval requests of the workflow. Alert email, where the assessed build sends it, has settings of its own, and the 7.6.9 CLI Reference names no TLS option among them (risk R16)."}
       - {direction: Outgoing, interface_protocol: SFTP, peer: Backup and file server, purpose: "Configuration backups and firmware images."}
       - {direction: Outgoing, interface_protocol: HTTPS, peer: "FortiCloud and FortiGuard", purpose: "Registration, license, and downloads. [Allowed, through a proxy, or an offline method]"}
       - {direction: Outgoing, interface_protocol: DNS, peer: "[DNS servers, or none: every peer is set by address]", purpose: "The names of the mail server, the NTP servers, and the Fortinet services, where they are set by name."}
@@ -221,19 +224,19 @@ scope_and_toe_description:
         required_action: "Leave disabled. Adding either needs an amended memo."
       - feature: "FortiAnalyzer features on the FortiManager"
         category: Excluded (proposed)
-        reason: "They make the unit a log server for other devices, which the Central Log Server SRG governs. They are off by default in the 8.0.1 CLI Reference."
+        reason: "They make the unit a log server for other devices, which the Central Log Server SRG governs. They are off by default (faz-status) in the 7.6.9 CLI Reference."
         required_action: "Keep faz-status at disable. Turning them on needs an amended memo."
       - feature: "FortiAI"
         category: Excluded (proposed)
-        reason: "Needs a license and an outside connection. The option ai-mode is on by default in the 8.0.1 CLI Reference, which lists it as added in 8.0.0."
-        required_action: "Set ai-mode to disable where the build has the option. [The switch on 7.6. The option fortiai of an administrator account is off by default in the reference.]"
-      - feature: "SAML single sign-on for administrators, and FortiCloud single sign-on"
-        category: Excluded on 7.6 (proposed)
-        reason: "SHA-256 and SHA-512 signatures for SAML arrive in 8.0.0 (SRG-APP-000179-NDM-000265). FortiCloud single sign-on lets an outside service authenticate administrators."
-        required_action: "Leave disabled. Use certificates or RADIUS."
+        reason: "Needs a license and an outside connection. The option ai-mode, which arrives in 7.6.7, is on by default in the 7.6.9 CLI Reference."
+        required_action: "Set ai-mode to disable. The option fortiai of an administrator account is off by default; keep it off."
+      - feature: "FortiCloud single sign-on"
+        category: Excluded (proposed)
+        reason: "It lets an outside service authenticate administrators."
+        required_action: "Leave disabled (forticloud-sso, off by default). Use certificates or RADIUS."
       - feature: "Remote access from the FortiManager to the FortiOS GUI or to the CLI of a managed device"
         category: Excluded (proposed)
-        reason: "It gives a FortiManager session a second path into a managed device. The path to the GUI is on by default in the 8.0.1 CLI Reference."
+        reason: "It gives a FortiManager session a second path into a managed device. The path to the GUI is on by default in the 7.6.9 CLI Reference."
         required_action: "Set fgt-gui-proxy to disable, and set term-access to none in every profile. If the program needs either, limit it by profile and assess it."
       - feature: "Management Extension Applications, Fabric connectors, and the FortiSASE connector"
         category: Excluded (proposed)
@@ -241,8 +244,8 @@ scope_and_toe_description:
         required_action: "Do not install or configure, or document the use and assess it."
       - feature: "FortiGuard Distribution Server for managed devices"
         category: Excluded (proposed)
-        reason: "It makes the unit an update and rating server that the managed devices query. Part of it is on by default in the 8.0.1 CLI Reference: avips, geoip, and fct-services."
-        required_action: "Set avips to disable, and geoip where the build has it (config fmupdate service). Set the status of fct-services to disable. Keep the query services at disable, and give the port no serviceaccess. [Confirm on 7.6.] If the devices get their updates from the unit, document the use and assess it."
+        reason: "It makes the unit an update and rating server that the managed devices query. Part of it is on by default in the 7.6.9 CLI Reference: avips, geoip (from 7.6.7), and fct-services."
+        required_action: "Set avips and geoip to disable (config fmupdate service). Set the status of fct-services to disable. Keep the query services at disable, and give the port no serviceaccess. If the devices get their updates from the unit, document the use and assess it."
       - feature: "FortiToken Cloud for the logon of administrators"
         category: Excluded (proposed)
         reason: "It is a cloud service that takes part in the authentication of administrators (risk R12)."
@@ -257,9 +260,9 @@ scope_and_toe_description:
         required_action: "[Action, and whether the feature is off by default]"
   clarification_of_scope:
     - >-
-      The assessment covers only the FortiManager 7.6.x release, the platforms,
-      and the documentation versions named in this memo. Earlier or later
-      releases and other platforms are not covered.
+      The assessment covers only FortiManager 7.6.8 and later 7.6 patch
+      releases, the platforms, and the documentation versions named in this
+      memo. Earlier or later releases and other platforms are not covered.
     - >-
       Only the SRG requirements selected in SRG Selection & Requirement Mapping
       are assessed. Other security-related capabilities of the FortiManager are
@@ -270,9 +273,7 @@ scope_and_toe_description:
       for vulnerabilities that are not obvious.
     - >-
       The FortiManager must be installed, configured, and managed as described
-      in the TOE Documentation. Other documentation is not relied on, except the
-      8.0.1 CLI Reference for the commands of this memo until they are checked
-      against the 7.6 CLI Reference (risk R3).
+      in the TOE Documentation. Other documentation is not relied on.
     - >-
       The memo covers the FortiManager itself. Whether the configuration that
       it installs on a device meets the STIG of that device is assessed on the
@@ -311,7 +312,7 @@ scope_and_toe_description:
       - number: 6
         prerequisite: "Mail server with STARTTLS and an account"
         enables: "The approval requests of the workflow, and alert email where the assessed build sends it (risk R16)"
-        how: "config system mail, with secure-option starttls and auth enable. Alert email has settings of its own in the 8.0.1 CLI Reference: config system alertemail, with a server, a port, and an account, and no option for TLS. [Which of the two the assessed build uses for an alert email, and whether that email is protected (risk R16).]"
+        how: "config system mail, with secure-option starttls and auth enable. Alert email has settings of its own in the 7.6.9 CLI Reference: config system alertemail, with a server, a port, and an account, and no option for TLS. [Which of the two the assessed build uses for an alert email, and whether that email is protected (risk R16).]"
       - number: 7
         prerequisite: SNMPv3 manager with matching user, authentication and privacy settings
         enables: SNMPv3 queries and notifications with SHA-2 authentication and AES privacy
@@ -319,7 +320,7 @@ scope_and_toe_description:
       - number: 8
         prerequisite: Authoritative NTP servers and their authentication keys
         enables: "Synchronized, authenticated time for the FortiManager's records"
-        how: "config system ntp. SHA-256 keys need 8.0.0 (risk R10)"
+        how: "config system ntp, with authentication enable and key-type sha256 for each server (7.6.7 or later; the default is md5)"
       - number: 9
         prerequisite: "Central log servers that accept syslog over TCP with TLS"
         enables: "Off-loading the FortiManager's own event log in real time"
@@ -524,12 +525,12 @@ inheritance_and_operational_environment:
 
 toe_assessed_configuration_and_preparative_procedures:
   assessed_configuration: >-
-    FortiManager 7.6.x on FortiManager-VM, standalone, with the prerequisites
+    FortiManager 7.6.8 or later on FortiManager-VM, standalone, with the prerequisites
     in place, the FortiAnalyzer features off, and management restricted to the
     management network. [Reference configuration file or build identifier for
     the baseline.]
   obtain_software: >-
-    The FortiManager-VM 7.6.x image is obtained from [Fortinet support portal].
+    The FortiManager-VM 7.6 image, 7.6.8 or later, is obtained from [Fortinet support portal].
     [Support entitlement or account needed, the image file name for the
     hypervisor, and whether a separate FIPS-CC image exists for the build.]
   verify_the_image: "[Checksum and signature check procedure, and the expected values.]"
@@ -550,38 +551,41 @@ toe_assessed_configuration_and_preparative_procedures:
     resort.]
   settings_off_by_default: >-
     Settings that a requirement needs and that the FortiManager does not enable
-    by default, from the 8.0.1 CLI Reference: ADOMs, the banner before logon and
+    by default, from the 7.6.9 CLI Reference: ADOMs, the banner before logon and
     the banner after it, the client certificate for GUI logon, the refusal of
     unknown devices and the exclusive use of certificates on the tunnel,
     workspace mode, encryption of private data, reliable and TLS-protected
-    syslog for its own logs, TLS for RADIUS and LDAP, NTP authentication,
-    TACACS+ accounting, the scheduled backup, and the SNMP agent. Defaults to
-    tighten: the minimum password length is 8 (the password policy is on by
-    default from 7.6.4; on an earlier patch, enable it first); each of the four
+    syslog for its own logs, TLS for RADIUS, TACACS+, and LDAP, NTP
+    authentication, TACACS+ accounting, the scheduled backup, and the SNMP
+    agent. Defaults to tighten: the minimum password length is 8; each of the four
     idle timeouts is 900 seconds; lockout lasts 60 seconds and counts by IP
     address; the trusted host of an administrator allows every address; the
     SSH ciphers include chacha20-poly1305; a new SNMPv3 user has no
-    authentication and no privacy; the syslog setting sends from the level
-    notification; mail goes on in plain text when STARTTLS fails; the log has
-    no quota; and an unregistered device is added and allowed service
+    authentication and no privacy, and its defaults are SHA-1 and AES-128; the
+    syslog setting sends from the level notification, and a syslog server
+    keeps port 514 and no check of its certificate name (peer-cert-cn) unless
+    they are set; mail goes on in plain text when STARTTLS fails; a RADIUS
+    server takes the message authenticator only as an option; the log has no
+    quota; and an unregistered device is added and allowed service
     (unreg_dev_opt). Defaults to turn off: FortiAI (ai-mode), the path to the
-    FortiOS GUI of a managed device (fgt-gui-proxy), and the FortiGuard
-    services avips, geoip, and fct-services. This paragraph gives the main
-    differences, not all of them. [Confirm each default on the assessed 7.6
-    build.]
+    FortiOS GUI of a managed device (fgt-gui-proxy), the FortiGuard services
+    avips, geoip, and fct-services, and the trusted hosts that a remote
+    authentication server can give a profile (ext-auth-trusthost-override).
+    This paragraph gives the main differences, not all of them. [Confirm each
+    default on the assessed build.]
   managed_device_settings: >-
     TLS 1.2 for the FGFM tunnel. The tunnel uses its local and CA certificates
     exclusively, and not on a best-effort basis (fgfm-cert-exclusive). A device
     with an unknown serial number cannot register by itself
     (fgfm-deny-unknown), so an administrator adds each device in Device Manager
     first. A virtual machine can use the tunnel only where fgfm-allow-vm is
-    enable. The 8.0.1 CLI Reference gives disable as the default, the option
+    enable. The 7.6.9 CLI Reference gives disable as the default, the option
     exists from 7.6.3, and the lab FortiGate-VM needs enable. [Value in the
     deployment.] (proposed) A device that the unit lists as unregistered gets
     no service (unreg_dev_opt add_no_service under config system admin
     setting). Each managed device belongs to one ADOM. Install verification
     stays on, so the unit verifies each installation against the configuration
-    of the device. [Confirm each setting and its default on the assessed 7.6
+    of the device. [Confirm each setting and its default on the assessed
     build.]
   change_control_settings: >-
     Profiles separate editing from installing: the profile of an editor reads
@@ -600,7 +604,7 @@ toe_assessed_configuration_and_preparative_procedures:
     event log. The log has a quota (log-disk-quota). The log disk counts as
     full at a level that the program sets (log-disk-full-percentage, 80 percent
     by default), and the program chooses what the unit does then: overwrite the
-    oldest records, which is the default, or stop logging (diskfull). The 8.0.1
+    oldest records, which is the default, or stop logging (diskfull). The 7.6.9
     CLI Reference names two warnings: an SNMP trap when the log disk is nearly
     full, and a logged event. [How the assessed build alerts the SA and the
     ISSO: a setting of the unit, the SNMP trap, or an alert of the central log
@@ -614,7 +618,10 @@ toe_assessed_configuration_and_preparative_procedures:
     a validated image.]
   administrator_authentication: >-
     Administrators sign in with a certificate or through the remote
-    authentication servers. The unit keeps one local account, the account of
+    authentication servers. SAML single sign-on, if used, signs with SHA-2
+    (signature-algorithm rsa-sha256 or rsa-sha512 and digest-method sha256 or
+    sha512, and the matching idp- settings; 7.6.8 or later). The unit keeps one
+    local account, the account of
     last resort. A local password has at least 15 characters, with an uppercase
     letter, a lowercase letter, a number, and a special character. An account
     is locked for 15 minutes after three failed logons, counted by user, and an
@@ -667,7 +674,7 @@ assessment_method_evidence_and_test_configuration:
       services: "Authentication, PKI, NTP, SNMP, mail, SFTP, and central log server hosts on the lab services network, and an optional FortiAnalyzer"
       management: "A test workstation on a management network, which reaches the FortiManager over HTTPS and SSH through a gateway, and the hypervisor console"
     components:
-      - {component: FortiManager-VM, role: Device under test, detail: "FortiManager 7.6.x, lab host fmg-203. [Build, license, hypervisor]"}
+      - {component: FortiManager-VM, role: Device under test, detail: "FortiManager 7.6.8 or later, lab host fmg-203. [Build, license, hypervisor]"}
       - {component: FortiGate-VM, role: Managed device, detail: "Lab host fgt-202, in the ADOM lab-203. [FortiOS version]"}
       - {component: Unauthorized FortiGate, role: Unauthorized device, detail: "A FortiGate that no administrator added in Device Manager: a second FortiGate, or the FortiGate-VM after its deletion from Device Manager, as the lab procedure does it. [Unit and FortiOS version]"}
       - {component: Test workstation, role: "Management and test tools", detail: "[Operating system, tools, and management network connection]"}
@@ -740,15 +747,15 @@ raid_management:
       effect: The initial submission would be incomplete at gate G3.
       response: "Give each one a status before gate G3, CAT I first. Several concern sessions and logout, which may need no setting. One of them, SRG-APP-000224-NDM-000270 (session identifiers from an approved random number generator), depends on the validation of risk R1."
     - id: R3
-      risk_or_limitation: "Commands and defaults come from the 8.0.1 CLI Reference, and the lab procedures have not been run."
-      effect: "A command or default may differ on 7.6.x."
-      response: "Check every command against the 7.6 CLI Reference and run the labs on the assessed build. Record each difference."
+      risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.1 CLI Reference, have not been run."
+      effect: "A command or default may differ on the assessed build."
+      response: "Run the labs on the assessed build. Record each difference."
     - id: R4
       risk_or_limitation: "An administrator of the FortiManager can change every managed device."
       effect: "A weakness inside this scope reaches every managed device, whatever the STIG of the device requires."
       response: "Keep the unit on a dedicated management network with trusted hosts, certificate logon, separate profiles for editing and installing, and approval of changes. Record who can open the VM console."
     - id: R5
-      risk_or_limitation: "CRLs are imported by hand. The 8.0.1 CLI Reference has no setting for OCSP or for fetching a CRL."
+      risk_or_limitation: "CRLs are imported by hand: pasted into config system certificate crl, or loaded over TFTP with execute certificate crl import. The 7.6.9 CLI Reference has no setting for OCSP or for fetching a CRL."
       effect: "A revoked certificate works until the next import. SRG-APP-000175-NDM-000262 (CAT I) and SRG-APP-000875-NDM-000280 (CAT II) depend on a procedure."
       response: "Import the CRLs on a schedule that the program sets and record the date of each import, or meet both requirements on the authentication server."
     - id: R6
@@ -756,7 +763,7 @@ raid_management:
       effect: SRG-APP-000170-NDM-000329 (CAT II) is not fully met for local accounts.
       response: "Use remote authentication. Keep one local account and record the finding."
     - id: R7
-      risk_or_limitation: "The 8.0.1 CLI Reference has no setting that checks a new password against a list of compromised passwords."
+      risk_or_limitation: "The 7.6.9 CLI Reference has no setting that checks a new password against a list of compromised passwords. password-history stops the reuse of a password, not the use of a compromised one."
       effect: SRG-APP-000845-NDM-000220 (CAT II) is not met by the TOE.
       response: "Meet it on the authentication server, and make every administrator but one a remote account. Record an open finding with this compensating control."
     - id: R8
@@ -766,13 +773,13 @@ raid_management:
     - id: R9
       risk_or_limitation: "The full text of privileged commands is recorded only through TACACS+ accounting."
       effect: "SRG-APP-000101-NDM-000231 (CAT II) is not met while the TACACS+ server cannot be reached."
-      response: "Monitor the TACACS+ server and treat an outage as an audit failure. Set a secondary server in the same TACACS+ entry (secondary-server; the reference also has tertiary-server). [Confirm on 7.6 that accounting goes to the secondary server.]"
+      response: "Monitor the TACACS+ server and treat an outage as an audit failure. Set a secondary server in the same TACACS+ entry (secondary-server; the reference also has tertiary-server). The accounting setting (config system locallog tacacs+accounting setting, from 7.6.5) names one TACACS+ entry, and the reference does not say whether accounting goes to its secondary server. [Confirm on the assessed build.]"
     - id: R10
-      risk_or_limitation: "NTP authentication with SHA-256 arrives in 8.0.0."
-      effect: "SRG-APP-000395-NDM-000347 (CAT II) may be met on 7.6 only with a weaker key type."
-      response: "Use the strongest key type 7.6 offers and record it. Confirm with DISA that it is acceptable."
+      risk_or_limitation: "NTP authentication with SHA-256 arrives in 7.6.7, and the default key type is MD5."
+      effect: "SRG-APP-000395-NDM-000347 (CAT II) is met only with SHA-256 keys, which an earlier patch does not offer."
+      response: "Assess 7.6.8 or later and set key-type sha256 for each NTP server."
     - id: R11
-      risk_or_limitation: "The 8.0.1 CLI Reference has three syslog settings for the unit's own event log (syslogd, syslogd2, and syslogd3). The lab procedure sets the first two, and the second is not confirmed on 7.6."
+      risk_or_limitation: "The 7.6.9 CLI Reference has three syslog settings for the unit's own event log (syslogd, syslogd2, and syslogd3), in every 7.6 patch. The lab procedure sets the first two, and they have not been tried on a unit."
       effect: "SRG-APP-000516-NDM-000350 (CAT I) asks a boundary device for two central log servers."
       response: "Set the second server with syslogd2 and confirm it on the assessed build (risk R3). If the build does not take it, use a FortiAnalyzer as the second destination, or record why one server is enough."
     - id: R12
@@ -788,17 +795,17 @@ raid_management:
       effect: "The results do not apply, or a requirement is no longer met."
       response: "Check the excluded features in the assessed configuration. Assess another platform under an amended memo."
     - id: R15
-      risk_or_limitation: "The limit on the age of the event log (log-max-days) arrives in 8.0.0."
+      risk_or_limitation: "The 7.6.9 CLI Reference has no limit on the age of the event log (log-max-days arrives in 8.0.0)."
       effect: "On 7.6 only the quota limits the local event log (SRG-APP-000357-NDM-000293, CAT II), and a procedure that sets the age limit fails."
-      response: "Set the quota on the unit, and keep the records for the required time on the central log servers."
+      response: "Set the quota on the unit, and keep the records for the required time on the central log servers. A scheduled upload of the event log to the SFTP server (config system locallog disk setting, upload and uploadsched) keeps a further copy off the unit."
     - id: R16
-      risk_or_limitation: "The 8.0.1 CLI Reference has settings for the mail server and for the sender of alert email. The settings for alert email (config system alertemail) name a server, a port, and an account of their own, and no option for TLS. The reference documents no command that says which event sends an email alert or who receives it, for a full log disk or for a refused access to the audit records."
+      risk_or_limitation: "The 7.6.9 CLI Reference has settings for the mail server and for the sender of alert email. The settings for alert email (config system alertemail) name a server, a port, and an account of their own, and no option for TLS. The reference documents no command that says which event sends an email alert or who receives it, for a full log disk or for a refused access to the audit records."
       effect: "SRG-APP-000360-NDM-000295 and SRG-APP-000795-NDM-000130 (CAT II) are not shown as met by a setting of the unit."
       response: "Record in the lab which alert settings the assessed build takes, what it sends when access to the audit records is refused, and whether an alert email leaves the unit with STARTTLS. The lab does not fill the log disk. Where the unit sends nothing, alert the SA and the ISSO from the SNMP manager or from the central log server."
     - id: R17
-      risk_or_limitation: "TACACS+ over TLS arrives in 8.0.1."
-      effect: "On 7.6 the logons and the command text of TACACS+ cross the network with the protection of the protocol only. SRG-APP-000172-NDM-000259 (CAT I) asks that a password crosses the network only in encrypted form, and the assessor judges whether that protection meets it."
-      response: "Keep the TACACS+ traffic on the management network. [Compensating control of the program.]"
+      risk_or_limitation: "TACACS+ over TLS arrives in 7.6.8, and the default protocol is TCP without TLS."
+      effect: "On an earlier patch, or with the default, the logons and the command text of TACACS+ cross the network with the protection of the protocol only. SRG-APP-000172-NDM-000259 (CAT I) asks that a password crosses the network only in encrypted form."
+      response: "Assess 7.6.8 or later, and set protocol tls with ca-cert and client-cert in each TACACS+ entry."
   issue_management: >-
     Issues found during authoring are logged with the requirement ID, the status
     proposed, and the owner. An issue that changes scope goes to the approval
