@@ -9,6 +9,7 @@
 - Regenerate the CSV downloads and check their row counts.
 - Name what the move changed, and what it left where it was.
 - Describe how the requirement labs of Chapters 02 to 04 and 999 were built.
+- Say how the scoping memo for FortiClient EMS was written, and name its limits.
 
 ## Theory and Architecture
 
@@ -39,6 +40,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | The lab set of the Lab Selector | 2026-12-01 | One entry in `lab-catalog.json` of Volume CMI, read with the lab chapters by `scripts/python/sync_lab_selector.py` | Run the sync after a lab chapter changes |
 | The Lab column of Chapter 01 | 2026-12-01 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
 | CSV files | With the chapter | Generated from the chapter tables by `scripts/python/export_srg_tables.py` | Regenerate whenever a table changes |
+| The scoping memo | 2026-12-08 | Written from Chapters 01 to 04 and 999 on the model of the FortiManager memo of Volume CCIII and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder, with its commands and defaults checked against the EMS 7.4 documents | None. The memo lists its own open items and risks |
 | Move to Volume CCIV | 2026-12-01 | Chapter and `data/` files moved with `git mv` by the `/stig-volume-for` workflow; cross-references rewritten; pointer page left at Chapter 27 of Volume CLXXII | None |
 | 90, this chapter | 2026-12-01 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
@@ -330,6 +332,104 @@ can test. The review changed fourteen labs:
 Eight labs needed no change: Labs 2.22, 2.25, 2.26, 2.28, 2.30, 2.31, 4.12,
 and 4.18.
 
+### The scoping memo
+
+The STIG scoping memo for FortiClient EMS was written on 2026-12-08, on the
+model of the FortiManager memo of Volume CCIII and of the FortiAnalyzer memo
+of Volume CCII. It has the same eleven sections in the same order. It was
+written from this volume: the SRG selection, the requirement coverage, the
+prerequisites, and the limits of the products from Chapter 01, the tests from
+Chapters 02 to 04, and the lab configuration from Chapter 999. The counts were
+made again from the requirement reference of Chapter 01 and its CSV file. Of
+the 243 requirements, 124 are cited by a feature or by the text of Chapter 01:
+71 of the 137 of the UEM Server SRG (11 CAT I, 59 CAT II, and 1 CAT III), all
+14 of the UEM Agent SRG (1 CAT I and 13 CAT II), and 39 of the 92 of the VPN
+SRG (9 CAT I, 29 CAT II, and 1 CAT III). The other 119 are 66 of the UEM
+Server SRG (4 CAT I and 62 CAT II) and 53 of the VPN SRG (3 CAT I, 46 CAT II,
+and 4 CAT III).
+
+The owner chose the 7.4 train for the memo, because Fortinet publishes no 7.6
+train of EMS and FortiClient. The labs of this volume are written for 8.0, so
+the commands and defaults that the memo names were read again, on 2026-12-08,
+in the newest 7.4 documents: the EMS 7.4.9 Administration Guide, the EMS 7.4.8
+CLI Reference, which is the newest CLI Reference of the train, and the
+FortiClient 7.4.9 XML Reference. The What's New pages of the CLI Reference set
+the minimum patch release. The database backup command arrives in 7.4.5, the
+commands for Feature Select and for the console settings in 7.4.6, and the
+commands for the host firewall in 7.4.8, so the memo covers EMS 7.4.8 or a
+later 7.4 patch release, and asks the program to confirm it. The
+certification status comes from Fortinet's product certification pages for
+FIPS and Common Criteria and from the NIST CMVP lists of validated modules and
+of modules in process, read on 2026-12-08.
+
+The memo is the record
+`publishing/interactive/scoping-memo/forticlient-ems.yaml`, with the lab diagram
+`Approved-Scoping-Memo-FortiClient-EMS-Lab-Diagram.svg` beside it. The page
+`publishing/interactive/approved-scoping-memo.html`, the Approved Scoping Memo
+Builder, writes the Word file from the record.
+[Chapter 90 of Volume CCI](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/90-as-built-how-this-volume-was-built.md)
+records how that page works and how it is checked. The memo is a template, as
+every memo of that page is. Its title is `Approved Scoping Memo: FortiClient
+EMS`, and the page names its files after the title:
+`Approved-Scoping-Memo-FortiClient-EMS.docx` and
+`Approved-Scoping-Memo-FortiClient-EMS.yaml`. In the memo, the header field
+Memo ID / version holds `[Memo ID]` and no number, the Date field holds the
+day of the first writing, and the revision history has one row. A change to
+the record is recorded in this chapter, by date, and not in the memo.
+
+The memo differs from the FortiManager memo in these points:
+
+- **Three SRGs and two components.** The memo selects the UEM Server SRG for
+  EMS, the UEM Agent SRG for FortiClient as its agent, and the VPN SRG for the
+  client side of the remote access VPN. It proposes FortiClient as a part of
+  the TOE, as Chapter 01 maps it, and asks DISA to decide it. The 53 gateway
+  requirements of the VPN SRG are proposed for the FortiGate and its STIGs.
+- **A server application on a host.** EMS runs on a Linux host that the
+  program builds, so the host operating system is an inherited layer, with
+  the STIG of its distribution, and not a part of the TOE.
+- **Endpoints in place of managed devices.** The interfaces table has
+  FortiClient Telemetry and the VPN of the agent. Section 6 has the settings
+  for enrollment, for remote access, and for the database backup. Section 7
+  tests enrollment with endpoints of each type and with an endpoint that gives
+  a wrong connection key. Its table of test endpoints has the key of the
+  table of the FortiSwitch memo, so the page needed no new entry for its
+  column widths. The sync script lists the record after the other three, and
+  the page names the memo beside the FortiAnalyzer and FortiManager memos in
+  its note on the format. One check of the self-test of the page used
+  FortiClient EMS as a product with no published memo, and now uses FortiWeb.
+  The self-test passed its 536 checks on 2026-12-08, where it had 485 with
+  three memos.
+- **Differences between 7.4 and the 8.0 labs.** The 7.4.8 CLI Reference has no
+  setting for FortiAI, the 7.4.9 Administration Guide shows no setting for
+  TLS 1.0 and 1.1 on the EMS Settings pane, and it offers a syslog server
+  beside a FortiAnalyzer for the EMS system logs. The memo records these as
+  risk R3 and in section 6.
+- **The lab diagram.** The figure has EMS on its Linux host, the FortiGate-VM,
+  a syslog server and an optional FortiAnalyzer, the service hosts, and the
+  endpoints of the user network, with one endpoint that gives a wrong
+  connection key and is refused.
+- **DoW.** The memo writes DoW, as the other three memos do, where this volume
+  writes DoD.
+
+The memo has these limits:
+
+- No FIPS 140 validation of EMS was found. For FortiClient the lists name the
+  FortiClient Crypto Library 7.0.2 (certificate 4931, an interim validation
+  whose sunset date is 2026-12-19) and the FortiClient Crypto Module v1.0
+  (certificate 5493), and do not say which 7.4 builds use the second. Neither
+  product is on Fortinet's Common Criteria page. This is risk R1 and the
+  first of the memo's six decisions.
+- 119 of the 243 requirements have no feature in Chapter 01 (risk R2).
+- The labs were written for EMS 8.0 and FortiClient 8.0, and none has been run
+  (risk R3).
+- The 7.4.9 Administration Guide says that the allowed hosts of the
+  installation check only the host header of a request, so the memo leaves
+  the limit of the console by address to the host firewall and the trusted
+  hosts (risk R13).
+- Every SRG version and requirement ID must be confirmed against DISA's own
+  files before the memo is signed, and every item in brackets is an open item
+  for the program.
+
 ### The CSV files
 
 One script writes the downloads:
@@ -479,10 +579,13 @@ Volume CLXXII keeps a pointer page at Chapter 27. Fifty-eight requirement labs
 in Chapters 02 to 04 test the 243 requirements of the three SRGs on the lab
 of Chapter 999: the 124 of the map on each host operating system of EMS and
 each endpoint type, and the 119 that no feature cites on EMS and on the
-FortiGate gateway. None has been run yet.
+FortiGate gateway. None has been run yet. The scoping memo for FortiClient
+EMS, written on 2026-12-08, is a record for the Approved Scoping Memo Builder
+page.
 
 - [ ] Can say how each part of the volume was built, and when.
 - [ ] Can explain why the chapter moved and what Volume CLXXII keeps.
 - [ ] Can run the export script and check the row counts.
 - [ ] Can run the labs check and say what it confirms.
+- [ ] Can say what the scoping memo covers, and name its limits.
 - [ ] Knows that SRG and STIG releases need confirmation with DISA.

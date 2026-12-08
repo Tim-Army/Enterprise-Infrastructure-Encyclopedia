@@ -718,7 +718,8 @@ and on 2026-12-04 they came into the repository. On the same day Volume CCIII
 added the record for FortiManager, the third memo of the page. An eighth check
 ran on that day, and its corrections came on 2026-12-05. On that day four
 cells of the FortiManager record also followed a change to the labs of Volume
-CCIII. The page is
+CCIII. On 2026-12-08 Volume CCIV added the record for FortiClient EMS, the
+fourth memo of the page. The page is
 `publishing/interactive/approved-scoping-memo.html`, the Approved Scoping Memo
 Builder, and the diagram of this memo is
 `Approved-Scoping-Memo-FortiSwitch-Lab-Diagram.png`. Both had other names until

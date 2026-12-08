@@ -1,0 +1,910 @@
+title: "Approved Scoping Memo: FortiClient EMS"
+status: ""
+note: >-
+  This is not a DISA-published form. Confirm with DISA (disa.stig_spt@mail.mil)
+  whether a specific format is required. Items in [brackets] need a decision or
+  a fact from the program. Items marked "proposed" need confirmation.
+
+header:
+  memo_id_version: "[Memo ID]"
+  date: "2026-12-08"
+  product: Fortinet FortiClient EMS, with the FortiClient agent that it manages
+  platforms_covered: "FortiClient EMS on a Linux host (one host in the lab, built on each supported operating system in turn), and FortiClient on the endpoints. [Host and endpoint platforms of the deployment]"
+  product_versions: >-
+    FortiClient EMS 7.4.8 or a later 7.4 patch release, with FortiClient 7.4
+    on the endpoints. Feature availability checked against the FortiClient &
+    FortiClient EMS New Features Guides for 7.0 to 8.0. Commands and defaults
+    checked against the EMS 7.4.9 Administration Guide, the EMS 7.4.8 CLI
+    Reference, and the FortiClient 7.4.9 XML Reference; the labs were written
+    for 8.0 and have not been run (risk R3). FIPS validation of EMS 7.4 is not
+    confirmed (risk R1).
+  contract_company: "[Contracting organization]"
+  vendor_authoring_organization: "[Authoring organization]. Product vendor: Fortinet, Inc."
+  reviewing_organization: "[DISA STIG team / program office / AO]"
+  related_records: >-
+    [Vendor STIG Intent Form date, applicability questionnaire date, DISA
+    go/no-go reference]. Companion memos: Approved Scoping Memo: FortiSwitch,
+    Approved Scoping Memo: FortiAnalyzer, and Approved Scoping Memo:
+    FortiManager.
+
+revision_history:
+  - version: "0.1"
+    date: "2026-12-08"
+    author: "[Author]"
+    modifications: "Initial version: SRG selection, boundary, inheritance, signatures."
+
+executive_summary_and_charter_alignment:
+  memo_overview: >-
+    This memo records the agreed scope for the STIG of Fortinet FortiClient
+    EMS. It fixes (1) which SRGs apply, (2) the boundary of what the STIG
+    covers, and (3) which requirements are inherited from other layers. In
+    this memo the Target of Evaluation (TOE) is FortiClient EMS 7.4.8 or later
+    on a Linux host, together with the FortiClient 7.4 agent that it manages
+    (proposed). Authoring proceeds against this scope. Changes require an
+    amended memo signed by both parties.
+  business_case_and_strategic_fit: >-
+    DISA publishes no STIG for FortiClient or FortiClient EMS, so they are
+    assessed directly against the SRGs that match their functions. EMS deploys
+    FortiClient to the endpoints, pushes their profiles and policies, and
+    collects their status, and one of its administrators can change every
+    endpoint it manages. Fixing the scope before authoring prevents rework and
+    gives DISA and the authoring organization one record to review against.
+  core_objectives: >-
+    SRG selection, boundary, inheritance, and countersignature by the DISA
+    approver. Target completion dates and milestones are in Schedule &
+    Milestone Management.
+  governance_authority: >-
+    The Vendor STIG Intent Form and DISA approval open the effort. This memo is
+    countersigned by the DISA approver (Memo Closure & Signatures). Related
+    record dates are in the header table.
+  decisions_needed:
+    description: "These six points change the scope, so they need an answer before gate G2."
+    items:
+      - {number: 1, decision: "Which EMS release and FortiClient builds can claim FIPS validation", why: "No validation of EMS was found. Eight CAT I requirements of the UEM Server SRG and one of the UEM Agent SRG depend on it (risk R1).", owner: "[Vendor / authoring lead with Fortinet Federal]"}
+      - {number: 2, decision: "Whether FortiClient is inside the TOE, as the agent of EMS, or a product of its own", why: "It is proposed inside the TOE, as a second component under the UEM Agent SRG and the client part of the VPN SRG. As a product of its own it would need a memo of its own.", owner: "DISA approver"}
+      - {number: 3, decision: "Whether the UEM Server, UEM Agent, and VPN SRGs are the SRGs that apply", why: "They are the three proposed. The UEM SRGs were written for mobile devices, and no SRG for endpoint management on desktops exists.", owner: "DISA approver"}
+      - {number: 4, decision: "Whether the 53 gateway requirements of the VPN SRG stay with the FortiGate", why: "They are proposed as duties of the VPN gateway, assessed under the FortiGate STIGs and not in this STIG.", owner: "DISA approver"}
+      - {number: 5, decision: "Which host operating systems and endpoint platforms are covered", why: "EMS 7.4 installs on Ubuntu, RHEL, and CentOS Stream. CentOS Stream 9 has no STIG. Each endpoint platform offers a different set of FortiClient modules.", owner: "[Program]"}
+      - {number: 6, decision: "Which minimum patch release of EMS is assessed", why: "7.4.8 is proposed, because the host firewall commands of the assessed configuration arrive in it. A program that sets the host firewall with the tools of the operating system may choose an earlier 7.4 patch under an amended memo.", owner: "[Program]"}
+  terminology:
+    description: Terms used in this memo.
+    terms:
+      - {term: "TOE", meaning: "Target of Evaluation: the product and version whose security functions are assessed. Here it is FortiClient EMS 7.4.8 or later on a Linux host, with the FortiClient 7.4 agent that it manages (proposed)."}
+      - {term: "SRG", meaning: "Security Requirements Guide published by DISA."}
+      - {term: "STIG", meaning: "Security Technical Implementation Guide."}
+      - {term: "UEM", meaning: "Unified Endpoint Management. DISA publishes a UEM Server SRG and a UEM Agent SRG."}
+      - {term: "EMS", meaning: "FortiClient Endpoint Management Server: the server that deploys, configures, and monitors FortiClient."}
+      - {term: "FortiClient Telemetry", meaning: "The TLS connection from the agent to EMS, on port 8013 by default, over which the agent registers, reports, and receives its configuration."}
+      - {term: "Connection key", meaning: "A shared value that an endpoint must give to register with EMS."}
+      - {term: "Endpoint profile and endpoint policy", meaning: "A profile holds the settings of one area, such as Remote Access or System Settings, as a FortiClient XML document. A policy combines profiles and assigns them to groups of endpoints or users."}
+      - {term: "Disconnect lock", meaning: "The settings that keep a user from disconnecting FortiClient from EMS or shutting it down."}
+      - {term: "Security posture tag", meaning: "A tag that EMS gives an endpoint by its state, and that a FortiGate uses in its policies."}
+      - {term: "emscli", meaning: "The command line of EMS on its Linux host, run with sudo."}
+      - {term: "Inheritance", meaning: "A requirement met by a layer outside the TOE instead of by EMS or FortiClient."}
+
+scope_and_toe_description:
+  toe_identification:
+    target_of_evaluation: "FortiClient EMS 7.4.8 or later on a Linux host, with the FortiClient 7.4 agent that it manages (proposed)."
+    product_name: Fortinet FortiClient EMS and FortiClient
+    vendor: "Fortinet, Inc."
+    release_line_and_build: "FortiClient EMS 7.4.8 or a later 7.4 patch release. The assessed configuration needs 7.4.8: the database backup command and the scheduled backup to another server arrive in 7.4.5, the commands for Feature Select and for the console settings in 7.4.6, and the commands for the host firewall in 7.4.8. FortiClient 7.4 on the endpoints. [Exact patch releases and build numbers of EMS and FortiClient covered]"
+    platforms_covered: >-
+      EMS on Ubuntu 22.04 or 24.04 LTS, Red Hat Enterprise Linux 9, or CentOS
+      Stream 9, on [hypervisor and version]. FortiClient on [the endpoint
+      operating systems of the deployment]. Other platforms are covered only
+      if the program names them here and documents that they run the same
+      feature set.
+    platform_equivalence: >-
+      No equivalence is claimed between the host operating systems of EMS. The
+      lab builds the EMS host on each of the four in turn and repeats the labs
+      on each one that the program names. No equivalence is claimed between
+      the endpoint platforms either: FortiClient offers a different set of
+      modules on each, and the mobile and Chromebook apps differ most. Use of
+      any other platform needs its own equivalence argument and an amended
+      memo.
+    deployment_model: "One EMS server on a Linux host, with a local database, that manages FortiClient on the endpoints. No HA cluster, no multitenancy, and no Docker or Kubernetes deployment. The FortiGate that is the VPN gateway, the ZTNA access proxy, and the Fabric peer of EMS is outside the TOE."
+    licensing: >-
+      A ZTNA or EPP license for each managed endpoint, applied to EMS through
+      FortiCloud. Without one no endpoint can register. [License type and
+      number of endpoints, and support contract]
+    cryptographic_validation: >-
+      Not confirmed for EMS 7.4. EMS has a FIPS mode that is chosen at
+      installation, but Fortinet's FIPS certification page and the NIST CMVP
+      lists of validated modules and of modules in process, read on 2026-12-08,
+      name no EMS module. For FortiClient they list two FIPS 140-3 modules:
+      the FortiClient Crypto Library 7.0.2 (certificate 4931, an interim
+      validation on Windows 10 whose sunset date is 2026-12-19), and the
+      FortiClient Crypto Module v1.0 (certificate 5493, validated on
+      2026-08-17). [Which FortiClient 7.4 builds use certificate 5493, on which
+      platforms, and the decision on how to proceed for EMS]
+    common_criteria_niap_status: >-
+      None found. Fortinet's Common Criteria certification page, read on
+      2026-12-08, lists neither FortiClient nor FortiClient EMS. [Confirm on
+      the NIAP Product Compliant List]
+
+  toe_overview:
+    toe_type_and_usage: "The TOE is an endpoint management system. EMS deploys and upgrades FortiClient, pushes endpoint profiles and policies to it, collects the status, software, and vulnerabilities of each endpoint, gives the endpoints security posture tags, and shares them with FortiGates. FortiClient is the agent on the endpoint, and it also is the remote access VPN client of a FortiGate."
+    major_security_features: "Role-based administration with admin roles and trusted hosts; administrator logon through SAML single sign-on or the directory; a login banner, lockout, and session expiration; its own logs, sent to a FortiAnalyzer or a syslog server; a database backup to another server; the TLS channel to the agents with a connection key and certificates from an approved CA; the disconnect lock; code signing of the Windows installers; IKEv2 IPsec VPN settings for the client; Feature Select. See the TOE Summary Specification."
+    non_toe_components_required: "The TOE needs the host operating system, a FortiGate, and the external services listed under Interdependency Mapping. They are outside the TOE and are handled under Inheritance."
+  toe_architecture:
+    description: "The TOE has two components, EMS and FortiClient. It sits between its administrators, the endpoints, the FortiGate, and the services it depends on."
+    parts:
+      - {part: "FortiClient EMS 7.4.8 or later", description: "The EMS application and the services that it installs: the console, the endpoint control service, the installer download service, the database, and emscli.", boundary: "Inside the TOE"}
+      - {part: "FortiClient 7.4", description: "The agent on each managed endpoint: Telemetry, the profiles that EMS sends, the remote access VPN client, and its own logs.", boundary: "Inside the TOE (proposed)"}
+      - {part: "Host operating system of EMS", description: "Ubuntu, RHEL, or CentOS Stream on the host or virtual machine, with its time service, its accounts, and its cryptographic modules.", boundary: "Outside the TOE; see Inheritance"}
+      - {part: "Endpoint operating systems", description: "Windows, Windows Server, macOS, Linux, iOS, Android, and ChromeOS on the endpoints.", boundary: "Outside the TOE; see Inheritance"}
+      - {part: "FortiGate", description: "The VPN gateway, the ZTNA access proxy, and the Fabric peer that takes the security posture tags.", boundary: "Outside the TOE; see Inheritance"}
+      - {part: "Administrator workstation", description: "The computer an administrator uses to reach the console.", boundary: "Outside the TOE"}
+      - {part: "External services", description: "Active Directory, SAML identity provider, PKI, FortiAnalyzer or syslog server, mail server, backup server, NTP, DNS, FortiCloud and FortiGuard.", boundary: "Outside the TOE; see Inheritance"}
+  platforms:
+    - platform: "FortiClient EMS host (under test)"
+      role_in_deployment: "Endpoint management server. Lab host ems-204, built on Ubuntu 24.04, Ubuntu 22.04, RHEL 9, and CentOS Stream 9 in turn. [Role in the deployment]"
+      resources_and_ports: "At least 6 virtual CPUs, 12 GB of memory, and 80 GB of free disk, with no other installed services, and not a domain controller. One network port in the lab. [Size and ports of the deployment]"
+      other_details: "[Hypervisor and version; operating system and its STIG; license]"
+    - platform: "FortiClient endpoints (under test)"
+      role_in_deployment: "Managed agents and VPN clients. Lab hosts fct-204w (Windows 11), fct-204s (Windows Server), fct-204m (macOS), fct-204u (Ubuntu), fct-204r (Red Hat family), fct-204i (iOS), fct-204a (Android), and fct-204c (Chromebook). [Endpoint types of the deployment]"
+      resources_and_ports: "One address on the user segment of the lab for each. [Endpoint models and operating system releases]"
+      other_details: "[FortiClient build for each platform; which platforms the program covers]"
+  toe_documentation:
+    description: "The documentation versions used for the assessment are recorded here so the assessment can be repeated. The commands and defaults of this memo were checked on 2026-12-08 against the newest 7.4 documents: the EMS 7.4.9 Administration Guide, the EMS 7.4.8 CLI Reference, whose What's New pages give the 7.4 patch that brings each command, and the FortiClient 7.4.9 XML Reference."
+    documents:
+      - "FortiClient & FortiClient EMS 7.4 New Features Guide"
+      - "FortiClient EMS 7.4.9 Administration Guide (https://docs.fortinet.com/document/forticlient/7.4.9/ems-administration-guide)"
+      - "FortiClient EMS 7.4.8 CLI Reference (https://docs.fortinet.com/document/forticlient/7.4.8/ems-cli-reference)"
+      - "FortiClient 7.4.9 XML Reference (https://docs.fortinet.com/document/forticlient/7.4.9/xml-reference-guide)"
+      - "[FortiClient 7.4 Administration Guide, version]"
+      - "[FortiClient EMS 7.4 Release Notes and FortiClient 7.4 Release Notes for each platform, versions]"
+  scope_definition:
+    in_scope:
+      - >-
+        Product and versions: FortiClient EMS 7.4.8 or a later 7.4 patch
+        release on a Linux host, and FortiClient 7.4 on the endpoints that it
+        manages (proposed).
+      - >-
+        Functions: the administration and security of EMS itself; the
+        management of endpoints (enrollment, profiles and policies, software
+        deployment, inventory, and the trusted channel to the agents); the
+        agent's acceptance of that management and its own logs; and the
+        client side of the remote access VPN.
+      - "Deployment models: one EMS server with a local database."
+    out_of_scope:
+      - >-
+        All other products, including the FortiGate. The gateway side of the
+        VPN and of ZTNA is assessed under the FortiGate STIGs.
+      - >-
+        The host operating system of EMS and the operating systems of the
+        endpoints. Each is assessed under its own STIG, or under the General
+        Purpose Operating System SRG where it has none. See Inheritance.
+      - >-
+        The external services that EMS and FortiClient depend on (Active
+        Directory, SAML identity provider, PKI, FortiAnalyzer or syslog server,
+        mail server, backup server, NTP, DNS, FortiCloud and FortiGuard). See
+        Inheritance.
+      - "FortiClient Cloud, FortiSASE, and any EMS that a service provider runs."
+      - >-
+        The endpoint protection functions of FortiClient (malware protection,
+        web and video filtering, the application firewall, sandboxing, and
+        vulnerability scanning) as security functions of their own. No UEM or
+        VPN requirement covers them, and an endpoint STIG may require them.
+      - >-
+        Features that are excluded or that need a separate license (see
+        Excluded Functionality).
+  toe_physical_boundary_and_interfaces:
+    description: >-
+      The boundary is the EMS application on its host and the FortiClient
+      agent on each endpoint. Everything a connection reaches beyond them is
+      outside the boundary and is handled under Inheritance. (proposed) The
+      assessed configuration accepts incoming connections only on the
+      interfaces below and authenticates each one. It makes outgoing
+      connections only to the devices and services below.
+    interfaces:
+      - {direction: Incoming, interface_protocol: "Shell of the host (local console or SSH of the operating system)", peer: Host administrator, purpose: "Installation, FIPS mode, emscli, and emergency access. Governed by the STIG of the host."}
+      - {direction: Incoming, interface_protocol: "HTTPS (console)", peer: Administrator workstations on the management network, purpose: "Administration. Remote HTTPS access, with HTTP redirected to HTTPS. Limited by the host firewall and the trusted hosts of each administrator (risk R13)."}
+      - {direction: Incoming, interface_protocol: "FortiClient Telemetry over TLS (port 8013 by default)", peer: FortiClient on the endpoints, purpose: "Registration with the connection key, keepalives, status, and the profiles and policies that EMS sends."}
+      - {direction: Incoming, interface_protocol: "HTTPS (installer downloads, port 10443 by default)", peer: FortiClient on the endpoints, purpose: "Download of the FortiClient installers that EMS builds."}
+      - {direction: Incoming, interface_protocol: "Fabric connector (HTTPS)", peer: FortiGate, purpose: "The FortiGate reads endpoint information and security posture tags. Only a FortiGate that an administrator authorized in EMS. [Port and protection on the assessed build]"}
+      - {direction: Outgoing, interface_protocol: "LDAPS", peer: "Active Directory", purpose: "Directory administrators, and import of endpoints and users."}
+      - {direction: Outgoing, interface_protocol: "SAML (through the browser of the administrator)", peer: SAML identity provider, purpose: "Single sign-on of administrators, with CAC at the identity provider."}
+      - {direction: Outgoing, interface_protocol: "System log to a FortiAnalyzer or a syslog server", peer: "FortiAnalyzer or syslog server", purpose: "The EMS system logs. [Data protocol, and whether it is encrypted, on the assessed build]"}
+      - {direction: Outgoing, interface_protocol: "SMTPS or STARTTLS", peer: Mail server, purpose: "EMS alerts and endpoint alerts."}
+      - {direction: Outgoing, interface_protocol: "SCP or SFTP", peer: Backup server, purpose: "Database backups, by hand and on a schedule."}
+      - {direction: Outgoing, interface_protocol: HTTPS, peer: "FortiCloud and FortiGuard", purpose: "License, signatures, installers, and the check for a new EMS release. [Allowed, through a proxy, or an air-gapped method]"}
+      - {direction: Outgoing, interface_protocol: "Log upload (from FortiClient)", peer: "FortiAnalyzer or syslog server", purpose: "The FortiClient logs and the events of the endpoint operating system, with SSL on for a FortiAnalyzer. [Protection of syslog from the agent]"}
+      - {direction: Outgoing, interface_protocol: "IKEv2 IPsec VPN (from FortiClient)", peer: FortiGate VPN gateway, purpose: "Remote access, with the proposals and certificates that the Remote Access profile sets."}
+  toe_logical_boundary:
+    - function_area: Administrator access
+      what_the_toe_does: "Admin users and admin roles; trusted hosts; remote HTTPS access; lockout, banner, and session expiration; disabling of inactive accounts; password age."
+      primary_srg: UEM Server
+    - function_area: Authentication
+      what_the_toe_does: "Administrators through SAML single sign-on or Active Directory; the built-in admin as the account of last resort."
+      primary_srg: UEM Server
+    - function_area: Audit
+      what_the_toe_does: "EMS logs at a set level, kept for a set time, read in the Log Viewer, and sent to a FortiAnalyzer or a syslog server; FortiClient logs and endpoint events sent to a log server."
+      primary_srg: "UEM Server, UEM Agent"
+    - function_area: Endpoint management
+      what_the_toe_does: "Enrollment with a connection key; profiles and policies; software deployment and signed Windows installers; inventory, status, and security posture tags; Feature Select."
+      primary_srg: UEM Server
+    - function_area: Agent enrollment and trust
+      what_the_toe_does: "The agent accepts configuration only over Telemetry from an EMS whose certificate it validates, and the disconnect lock keeps it enrolled."
+      primary_srg: UEM Agent
+    - function_area: Cryptography
+      what_the_toe_does: "FIPS mode of EMS, chosen at installation; TLS for the console and for Telemetry; certificates from an approved CA."
+      primary_srg: UEM Server
+    - function_area: Remote access client
+      what_the_toe_does: "IKEv2 IPsec VPN with the proposals, groups, and key lives that the Remote Access profile sets; validation of the gateway certificate; the banner before the tunnel; no personal VPNs."
+      primary_srg: VPN
+    - function_area: Backup and software
+      what_the_toe_does: "Encrypted database backup to another server; a supported release; upgrades under change control."
+      primary_srg: UEM Server
+  excluded_functionality:
+    description: >-
+      Features this memo does not list fall into two groups. Non-interfering
+      features have no effect on any in-scope requirement and may be used freely.
+      Excluded features could change whether an in-scope requirement is met if
+      they are enabled, so they are left off or documented. A feature that is
+      present but not needed is not excluded: it is assessed under the
+      requirement to disable nonessential capabilities
+      (SRG-APP-000141-UEM-000079). Only the items below and under Out of scope
+      are excluded.
+    features:
+      - feature: "EMS VM HA clusters, Docker Compose and Kubernetes deployments, and a remote database"
+        category: Excluded (proposed)
+        reason: The deployment model is one server with a local database. Each adds nodes, links, and shared credentials.
+        required_action: "Do not deploy. Adding any needs an amended memo."
+      - feature: "Multitenancy (Manage Multiple Customer Sites)"
+        category: Excluded (proposed)
+        reason: "It splits EMS into sites with administrators of their own."
+        required_action: "Leave off."
+      - feature: "SSL VPN on FortiClient"
+        category: Excluded (proposed)
+        reason: "The TLS version of SSL VPN is set by the gateway, and the Remote Access profile has no setting for it (risk R11)."
+        required_action: "Use IKEv2 IPsec VPN. Keep the SSL VPN feature off with Feature Select or emscli feature set. [Name of the feature in emscli: the 7.4.8 CLI Reference lists none.]"
+      - feature: "RADIUS logon of administrators"
+        category: Excluded (proposed)
+        reason: "It uses PAP, CHAP, or EAP-MD5 and gives no CAC logon (risk R7)."
+        required_action: "Use SAML single sign-on with a CAC-enforcing identity provider."
+      - feature: "Statistics collection"
+        category: Excluded (proposed)
+        reason: "It sends data to Fortinet. It is on by default in the 7.4.8 CLI Reference."
+        required_action: "Set it off: emscli config set stats --enabled false."
+      - feature: "SNMP traps of EMS"
+        category: Excluded (proposed)
+        reason: "They use a community string only. [SNMP version on the assessed build]"
+        required_action: "Leave them disabled, and check with emscli config get snmp."
+      - feature: "FortiGuard Forensics, usage statistics of the endpoints, and other cloud services"
+        category: Excluded (proposed)
+        reason: "They send endpoint data to Fortinet."
+        required_action: "Turn off unless the authorizing official approves the service."
+      - feature: "Chromebook management, FortiPAM, and the features that the program does not use"
+        category: Excluded (proposed)
+        reason: "Each adds a service or a module that no in-scope requirement needs."
+        required_action: "Remove with Feature Select, or document the use and assess it."
+      - feature: "Endpoint protection functions (malware protection, web filtering, application firewall, sandboxing)"
+        category: Non-interfering (proposed)
+        reason: "No UEM or VPN requirement covers them. An endpoint STIG may require them."
+        required_action: "Record what is used. Turn off what is not."
+      - feature: "[Further features the program decides to exclude]"
+        category: "[Excluded or non-interfering]"
+        reason: "[Reason]"
+        required_action: "[Action, and whether the feature is off by default]"
+  clarification_of_scope:
+    - >-
+      The assessment covers only FortiClient EMS 7.4.8 and later 7.4 patch
+      releases, FortiClient 7.4, the platforms, and the documentation versions
+      named in this memo. Earlier or later releases and other platforms are not
+      covered.
+    - >-
+      Only the SRG requirements selected in SRG Selection & Requirement Mapping
+      are assessed. Other security-related capabilities of EMS and FortiClient
+      are not covered.
+    - >-
+      The assessment looks for vulnerabilities only through the survey described
+      in Assessment Method, Evidence & Test Configuration. It does not search
+      for vulnerabilities that are not obvious.
+    - >-
+      EMS and FortiClient must be installed, configured, and managed as
+      described in the TOE Documentation. Other documentation is not relied
+      on.
+    - >-
+      The memo covers the VPN client. Whether the FortiGate meets the gateway
+      requirements of the VPN SRG is assessed on the FortiGate.
+    - >-
+      Functions provided by the environment (the inherited layers) are assessed
+      separately. This memo draws no conclusion about their effectiveness.
+  interdependency_mapping:
+    definition: >-
+      A prerequisite is anything that must exist or be configured before a
+      feature's setting can meet its requirement. A correct setting with a
+      missing prerequisite (no license, so no endpoint can register; the
+      invalid certificate action set to deny with the default EMS certificate;
+      email alerts with no reachable mail server) does not meet the
+      requirement, and the missing prerequisite is the finding.
+    prerequisites:
+      - number: 1
+        prerequisite: "A ZTNA or EPP license for each managed endpoint, applied to EMS (P1)"
+        enables: "Registration of endpoints, remote access, security posture tags, and the Fabric connection"
+        how: "Register the licenses in FortiCloud with the EMS hardware ID. Check Dashboard > Status (License Information)"
+      - number: 2
+        prerequisite: "A supported Linux host built to its STIG, installed with FIPS mode (P3)"
+        enables: "Installing EMS, FIPS mode, and the assessment of the host"
+        how: "Build the host to the system requirements; install EMS with the FIPS installation parameter. Check with emscli system get info fips"
+      - number: 3
+        prerequisite: "Internet access from the host during installation and upgrades, or the air-gapped method (P4), and access to FortiGuard (P5)"
+        enables: "Installation, upgrades, installers, and signatures"
+        how: "Allow the destinations of Required services and ports during upgrade windows; emscli system set proxy where a proxy is used"
+      - number: 4
+        prerequisite: "DoW-approved NTP servers as the time source of the host (P6)"
+        enables: "Accurate time stamps on EMS logs, alerts, and events"
+        how: "Set the time service of the operating system; check with emscli execute time synch"
+      - number: 5
+        prerequisite: "An FQDN for EMS and server certificates from a DoW-approved CA (P7), and the DoW PKI CA certificates (P8)"
+        enables: "Trust in the console, and validation of the EMS certificate by FortiClient, so that the invalid certificate action can be deny"
+        how: "System Settings > EMS Server Certificates and EMS Settings (Webserver Certificate, Endpoint Control Certificate); Endpoint Policy & Components > CA Certificates"
+      - number: 6
+        prerequisite: "A code signing certificate from a DoW-approved CA and a timestamp server (P9)"
+        enables: "Signing of the Windows FortiClient installers"
+        how: "System Settings > EMS Settings (Sign Software Packages, Timestamp server, Certificate, Password)"
+      - number: 7
+        prerequisite: "A backup server reachable over SCP or SFTP, with an account that can write (P11)"
+        enables: "Database backups on another system"
+        how: "System Settings > EMS Settings (Scheduled Backup, Backup Server: Remote); emscli execute backup with a backup password"
+      - number: 8
+        prerequisite: "A mail server that takes mail over SMTPS or STARTTLS, with a certificate from a CA in the store of the host (P14)"
+        enables: "EMS alerts and endpoint alerts by email"
+        how: "System Settings > SMTP Server; System Settings > EMS Alerts and Endpoint Alerts"
+      - number: 9
+        prerequisite: "A FortiAnalyzer, or a syslog server, that takes logs from EMS and from the endpoints (P15)"
+        enables: "Off-loading of EMS system logs, FortiClient logs, and endpoint events"
+        how: "System Settings > Logs (Send system log messages externally); Endpoint Profiles > System Settings (log upload with SSL)"
+      - number: 10
+        prerequisite: "Active Directory over LDAPS with a bind account (P16)"
+        enables: "Directory administrators, AD groups in admin roles, and import of endpoints and users"
+        how: "Administration > Authentication Servers (LDAPS connection, certificate hostname check)"
+      - number: 11
+        prerequisite: "A SAML identity provider that enforces CAC (P18)"
+        enables: "Multifactor and CAC logon of administrators"
+        how: "Administration > SAML SSO"
+      - number: 12
+        prerequisite: "A FortiGate as IKEv2 IPsec VPN gateway with a server certificate from a DoW-approved CA (P21), connected to EMS through the Fabric connector (P20)"
+        enables: "Every provisioned tunnel, the gateway side of the VPN SRG, and the use of the security posture tags"
+        how: "FortiOS settings on the FortiGate; authorize it in Fabric & Connectors > Fabric Devices"
+      - number: 13
+        prerequisite: "CAC smart cards and readers on the endpoints (P24)"
+        enables: "Smart card certificates for the VPN"
+        how: "Issue the cards and install the readers. FortiClient (Linux) has no smart card support"
+      - number: 14
+        prerequisite: "An endpoint platform on which FortiClient supports the module (P25)"
+        enables: "The module on that endpoint"
+        how: "Check the FortiClient feature comparison for each platform"
+
+srg_selection_and_requirement_mapping:
+  source: >-
+    SRGs and requirement IDs are taken from the Security Requirements Guides
+    that DISA publishes on DoW Cyber Exchange
+    (https://www.cyber.mil/stigs/downloads/; library compilation:
+    https://www.cyber.mil/stigs/compilations/). The versions below are those of
+    the October 2026 library. Confirm each one against the current DISA library
+    before signing.
+  selected_srgs:
+    - number: 1
+      name: Unified Endpoint Management (UEM) Server SRG
+      version: V2R6
+      applies: "Yes"
+      rationale: >-
+        The SRG for a server that enrolls endpoints, pushes policies to an
+        agent, deploys software, queries the endpoints, and keeps its own
+        accounts and audit records. That is what EMS does. It also carries the
+        requirement to disable nonessential capabilities
+        (SRG-APP-000141-UEM-000079), so the NDM SRG is not needed: EMS is a
+        server application, not a network device.
+      component_proposed: FortiClient EMS UEM Server
+    - number: 2
+      name: Unified Endpoint Management (UEM) Agent SRG
+      version: V2R2
+      applies: "Yes (proposed)"
+      rationale: >-
+        FortiClient as the managed agent: enrollment and unenrollment,
+        accepting policies only from its server, certificates, audit records,
+        and sending endpoint logs to a server. It applies if FortiClient is
+        inside the TOE (decision 2).
+      component_proposed: FortiClient UEM Agent
+    - number: 3
+      name: Virtual Private Network (VPN) SRG
+      version: V3R5
+      applies: "Proposed: partial"
+      rationale: >-
+        FortiClient as the remote access client of a FortiGate: the banner,
+        authentication, certificate validation, IPsec cryptography, split
+        tunneling, always-on VPN, and logout. The client must match the
+        gateway. The 53 requirements written for the gateway are proposed for
+        the FortiGate and its STIGs (decision 4).
+      component_proposed: FortiClient VPN
+  requirement_coverage:
+    description: >-
+      The mapping that exists today covers 124 of the 243 requirements of the
+      three SRGs with a feature of EMS or FortiClient, each with a written lab
+      procedure. The other 119 have no feature: the 66 of the UEM Server SRG
+      have lab procedures that test them by observation or record a gap, and
+      the 53 of the VPN SRG are duties of the gateway, with lab procedures on
+      the FortiGate. Gate G3 is not met until each requirement has a status.
+    rows:
+      - {srg: UEM Server V2R6, total: "137", mapped: "71 (11 CAT I, 59 CAT II, 1 CAT III)", remaining: "66 (4 CAT I, 62 CAT II)"}
+      - {srg: UEM Agent V2R2, total: "14", mapped: "14 (1 CAT I, 13 CAT II)", remaining: "0"}
+      - {srg: VPN V3R5, total: "92", mapped: "39 (9 CAT I, 29 CAT II, 1 CAT III)", remaining: "53 (3 CAT I, 46 CAT II, 4 CAT III), gateway requirements"}
+    cat_i_unmapped: >-
+      The four unmapped CAT I requirements of the UEM Server SRG ask for
+      FIPS-validated hashes and random numbers: SRG-APP-000156-UEM-000090
+      (replay-resistant authentication), SRG-APP-000172-UEM-000102 (password
+      authentication), SRG-APP-000224-UEM-000135 (session identifiers), and
+      SRG-APP-000610-UEM-000402 (signatures). They depend on risk R1. The three
+      of the VPN SRG are gateway requirements: SRG-NET-000400-VPN-001940,
+      SRG-NET-000565-VPN-002390, and SRG-NET-000565-VPN-002400. Map these
+      first.
+  srgs_considered_and_excluded_proposed: >-
+    Network Device Management SRG: EMS is a server application, and the UEM
+    Server SRG has its own requirement to disable nonessential capabilities.
+    Application Security and Development SRG: the UEM Server SRG is the more
+    specific SRG for this kind of server. [DISA to confirm.] General Purpose
+    Operating System SRG and the operating system STIGs: they govern the host
+    of EMS and the endpoints, under Inheritance. Web Server and Database SRGs:
+    the web server and the database are installed and managed by EMS, not
+    separately. AAA Services SRG: EMS is a client of the directory and the
+    identity provider, not one of them. [DISA to confirm each exclusion.]
+    [Other SRGs raised in the applicability questionnaire, with the reason each
+    is excluded.]
+  mapping_method: >-
+    Each feature is mapped to the SRG requirements it can satisfy. The mapping is
+    a starting point, not a ruling, and must be confirmed with the assessor,
+    especially for organization-defined requirements.
+  basis: "[applicability questionnaire dated __; introductory meeting dated __]. Feature and requirement map: Enterprise Infrastructure Encyclopedia, Volume CCIV, Chapter 01."
+
+  toe_summary_specification:
+    description: "Each TOE security function is listed with how the TOE provides it in the assessed configuration, where the detail is, and the SRG that governs it. This is a summary; the SRG Selection table and the Evidence Record carry the requirement-level mapping."
+    functions:
+      - {toe_security_function: "Security management", how_the_toe_provides_it: "Each administrator has an account with an admin role and trusted hosts. Roles separate reading, endpoint management, and system settings. Remote HTTPS access, the host firewall, and the allowed hosts of the console protect the management path.", detail_in: "Initial Setup", primary_srg: "UEM Server"}
+      - {toe_security_function: "Endpoint management", how_the_toe_provides_it: "An endpoint registers with the connection key and receives the profiles of its policy over Telemetry. Only administrators with the permission create and deploy installers, and EMS signs the Windows installers.", detail_in: "Endpoint Enrollment Settings", primary_srg: "UEM Server"}
+      - {toe_security_function: "Agent trust and enrollment", how_the_toe_provides_it: "FortiClient denies an EMS whose certificate it cannot validate, and the disconnect lock keeps a user from leaving management. Policies are not signed (risk R5).", detail_in: "Endpoint Enrollment Settings", primary_srg: "UEM Agent"}
+      - {toe_security_function: "Security audit", how_the_toe_provides_it: "EMS keeps its logs at the Info level for a set time and sends them to a FortiAnalyzer or a syslog server. FortiClient sends its logs and the events of the endpoint to a log server. [Which administrator actions EMS logs (risk R9).]", detail_in: "Audit Configuration", primary_srg: "UEM Server, UEM Agent"}
+      - {toe_security_function: "Cryptographic support", how_the_toe_provides_it: "FIPS mode of EMS, chosen at installation; TLS for the console and Telemetry; certificates from a DoW-approved CA. [Validated module for the assessed builds.]", detail_in: "Cryptographic Settings", primary_srg: "UEM Server"}
+      - {toe_security_function: "Identification and authentication", how_the_toe_provides_it: "Administrators sign in through SAML single sign-on with CAC or through Active Directory. The built-in admin is kept as the account of last resort. [Local account and password procedure (risk R6).]", detail_in: "Administrator Authentication", primary_srg: "UEM Server"}
+      - {toe_security_function: "TOE access", how_the_toe_provides_it: "A login banner before logon, lockout after three failures, session expiration after 15 minutes, and accounts disabled after 35 days without a logon.", detail_in: "Warning Banner, Administrator Authentication", primary_srg: "UEM Server"}
+      - {toe_security_function: "Reliable time", how_the_toe_provides_it: "EMS takes its time stamps from the host clock, which follows DoW-approved NTP servers.", detail_in: "Initial Setup", primary_srg: "UEM Server"}
+      - {toe_security_function: "Backup", how_the_toe_provides_it: "An encrypted database backup goes to an SFTP server on a schedule, weekly or more often.", detail_in: "Configuration Backup", primary_srg: "UEM Server"}
+      - {toe_security_function: "Remote access", how_the_toe_provides_it: "FortiClient builds IKEv2 IPsec tunnels with AES-256, SHA-384, Diffie-Hellman group 16 or higher, and PFS, validates the gateway certificate, shows the banner, and allows no personal VPNs.", detail_in: "Remote Access Settings", primary_srg: "VPN"}
+      - {toe_security_function: "Protection of the TOE (timely security updates)", how_the_toe_provides_it: "A vendor-supported release, updates within 30 days under change control, and a hash check of each installer by procedure (risk R10).", detail_in: "Software Updates", primary_srg: "UEM Server"}
+
+governance_roles_and_authorities:
+  governance_model: >-
+    The authoring organization writes the STIG content. The DISA STIG reviewer
+    reviews it. The DISA approver countersigns this memo and any amendment.
+    Disagreements go first to Fortinet Federal, then to the DISA approver.
+  raci_proposed:
+    legend: "R = Responsible, A = Accountable, C = Consulted, I = Informed."
+    columns: [Vendor / authoring, Contract company, DISA reviewer, DISA approver, Service owners]
+    rows:
+      - {activity: SRG selection, raci: [R, C, C, A, I]}
+      - {activity: Boundary definition, raci: [R, C, C, A, C]}
+      - {activity: Inheritance agreement, raci: [R, C, C, A, R]}
+      - {activity: STIG authoring, raci: [R, A, I, I, C]}
+      - {activity: Technical review, raci: [C, C, R, A, I]}
+      - {activity: Memo amendments, raci: [R, C, C, A, I]}
+      - {activity: Countersignature, raci: [R, C, C, A, I]}
+  approval_thresholds: >-
+    A change to SRG selection, boundary, or inheritance requires an amended memo
+    signed by both parties. A new SRG release or product version requires a
+    re-check of this memo. A change to an inherited layer also needs the consent
+    of that layer's owner.
+  stage_gate_review:
+    description: Each gate must be met before the next phase starts.
+    gates:
+      - {gate: "G1  Intent", criteria: Vendor STIG Intent Form submitted and accepted., decision_by: DISA STIG team}
+      - {gate: "G2  Scope", criteria: "Applicability questionnaire returned; the decisions in section 1 answered; this memo countersigned.", decision_by: DISA approver}
+      - {gate: "G3  Initial", criteria: Initial submission covers every in-scope SRG requirement with a status; inherited items reference their layer., decision_by: DISA STIG reviewer}
+      - {gate: "G4  Final", criteria: Review comments closed; SRG versions re-verified; memo and STIG consistent., decision_by: DISA approver}
+
+inheritance_and_operational_environment:
+  inheritance:
+    description: >-
+      Requirements fulfilled by a layer outside the STIG boundary are not
+      re-authored here. They are met by the inherited-from layer's own STIG/SRG
+      or by the platform.
+    layers:
+      - layer: Host operating system of EMS
+        governing_stig_or_srg: "RHEL 9 STIG, or Ubuntu 22.04 or 24.04 LTS STIG; General Purpose Operating System SRG for CentOS Stream 9"
+        inherited: "Accounts and shell access of the host, its time service, its cryptographic modules, file permissions of the logs, and the host firewall where the operating system sets it."
+        responsible_party: "[Server owner]"
+        evidence: "Checklist of the host; output of emscli system get info"
+      - layer: Endpoint operating systems
+        governing_stig_or_srg: "[STIG of each endpoint operating system]"
+        inherited: "The endpoint's own accounts, antivirus, firewall, and FIPS requirements, its certificate store, and the uninstall rights of a local administrator."
+        responsible_party: "[Endpoint owner]"
+        evidence: "Checklist of each endpoint type"
+      - layer: "Active Directory and SAML identity provider"
+        governing_stig_or_srg: "AAA Services SRG; [directory and identity provider STIGs]"
+        inherited: "Administrator authentication, CAC and multifactor logon, password rules, and lockout of directory and SAML administrators."
+        responsible_party: "[Directory and identity service owner]"
+        evidence: "Server configuration; Authentication Servers and SAML SSO panes of EMS"
+      - layer: PKI / DoW CA
+        governing_stig_or_srg: "[PKI service STIG or policy]"
+        inherited: "Issuing and revoking the certificates of EMS, of the code signing, of the FortiGate, and of the users."
+        responsible_party: "[PKI owner]"
+        evidence: "Certificates of EMS and their chains; CA certificates on the endpoints"
+      - layer: "FortiAnalyzer or syslog server"
+        governing_stig_or_srg: "Central Log Server SRG; [product STIG]"
+        inherited: "Storage and protection of the EMS logs and the FortiClient logs, and alerts on account events and on a failure of logging."
+        responsible_party: "[Log service owner]"
+        evidence: "Logs settings; a matching record on both systems"
+      - layer: FortiGate
+        governing_stig_or_srg: "FortiGate STIGs; VPN SRG for the gateway requirements"
+        inherited: "The gateway side of the VPN and of ZTNA: TLS versions, full tunnels, sessions, gateway logs, and the use of the security posture tags."
+        responsible_party: "[Owner of the FortiGate]"
+        evidence: "Checklist of the FortiGate; its entry in Fabric Devices"
+      - layer: "NTP, DNS, mail, backup server"
+        governing_stig_or_srg: "[Platform STIG for each server]"
+        inherited: "Authoritative time, name resolution, delivery of alerts, and storage of backups."
+        responsible_party: "[Operations owner]"
+        evidence: "Time service of the host; SMTP Server and EMS Settings panes; server logs"
+      - layer: "Fortinet services (FortiCloud and FortiGuard)"
+        governing_stig_or_srg: "[None: a service of the vendor, under the support contract]"
+        inherited: "License activation, signatures, installers, and the release information of EMS."
+        responsible_party: "[Program, with Fortinet]"
+        evidence: "License Information widget; the support contract; the method for a closed network (risk R14)"
+    statuses_inside_stig:
+      - Applicable - Configurable
+      - Applicable - Inherently Meets
+      - Applicable - Does Not Meet
+      - Not Applicable
+  security_objectives_for_the_toe_proposed:
+    description: "The TOE meets the following objectives when configured as described in this memo. Each maps to a function in the TOE Summary Specification."
+    objectives:
+      - {objective: "Authenticated management", statement: "Only authenticated administrators can manage EMS, through the designated interfaces."}
+      - {objective: "Least privilege", statement: "EMS gives each administrator only the permissions of the assigned admin role."}
+      - {objective: "Trusted endpoints and server", statement: "EMS registers only endpoints with the connection key, and FortiClient accepts configuration only from an EMS whose certificate it validates."}
+      - {objective: "Persistent management", statement: "A user cannot take an endpoint out of management or shut FortiClient down."}
+      - {objective: "Audit of the TOE", statement: "EMS and FortiClient record their security-relevant events with reliable time stamps and send them to a log server."}
+      - {objective: "Recoverable configuration", statement: "EMS keeps an encrypted copy of its database on another system."}
+      - {objective: "Protected remote access", statement: "FortiClient builds VPN tunnels only with approved algorithms to a gateway whose certificate it validates."}
+      - {objective: "Warning banner", statement: "EMS displays the notice and consent banner before an administrator session, and FortiClient before a tunnel."}
+  security_objectives_for_the_operational_environment_proposed:
+    description: >-
+      The assessment assumes the environment provides the following. A finding
+      caused by a missing objective is recorded against the environment, not
+      EMS or FortiClient.
+    objectives:
+      - {objective: Correct configuration, statement: Administrators configure EMS and FortiClient correctly to create the intended security policy.}
+      - {objective: Physical and host security, statement: "The environment protects the host of EMS and its storage commensurate with the value of the data they hold."}
+      - {objective: Trusted administrators, statement: Administrators follow and apply all administrator guidance in a trusted manner.}
+      - {objective: Compliant platforms, statement: "The host of EMS, each endpoint, and the FortiGate meet their own STIGs."}
+      - {objective: Dedicated management network, statement: "The console of EMS is on a network that only administrators can reach."}
+  assumptions_proposed:
+    intro: The following hold before a setting is assessed.
+    items:
+      - The prerequisites listed under Interdependency Mapping are in place.
+      - The host and the endpoints were not compromised before EMS and FortiClient were installed.
+      - >-
+        Administrators use only the designated management interfaces (the
+        console over HTTPS, and the shell of the host) from the management
+        network.
+      - Administrators install software updates according to Fortinet guidance.
+      - Administrators follow this memo and the TOE Documentation to configure and maintain EMS and FortiClient.
+      - The environment prevents negligent or hostile action by an administrator of EMS or of its host.
+
+toe_assessed_configuration_and_preparative_procedures:
+  assessed_configuration: >-
+    FortiClient EMS 7.4.8 or later in FIPS mode on a Linux host built to its
+    STIG, one server with a local database, with the prerequisites in place,
+    the excluded features off, and the console restricted to the management
+    network; FortiClient 7.4 on the endpoints, enrolled with the connection
+    key. [Reference configuration file or build identifier for the
+    baseline.]
+  obtain_software: >-
+    The EMS 7.4 installer, 7.4.8 or later, is obtained from [Fortinet support
+    portal]. FortiClient installers are built by EMS. [Support entitlement or
+    account needed, the installer file name, and the hashes that Fortinet
+    publishes.]
+  verify_the_image: "[Checksum and signature check procedure, and the expected values.]"
+  install_or_upgrade: "[Procedure from the Administration Guide.] EMS is installed with the FIPS installation parameter, because FIPS mode cannot be chosen afterward; without the parameter EMS works in non-FIPS mode. An upgrade runs emscli execute upgrade ems with a checked file, after a snapshot and a database backup."
+  initial_setup: >-
+    The setup steps the assessor follows before testing: build the host to
+    its STIG and point its time service at two NTP servers; install EMS in
+    FIPS mode; apply the license; load the server certificates and the DoW CA
+    certificates; turn on remote HTTPS access with the redirect from HTTP;
+    limit the console with emscli config set console --allowed.hosts, turn
+    on the host firewall with emscli execute enable-firewall, and deny each
+    service that Required services and ports does not list; add Active
+    Directory and SAML single sign-on, and create administrators with a role
+    and trusted hosts; set the session, lockout, and banner settings; set the
+    logs and the mail server; remove unused features with Feature Select;
+    turn off statistics collection and automatic upgrade; schedule the
+    backup; set the connection key; build and sign the installers, and
+    deploy FortiClient with the profiles of the assessed configuration.
+    [Confirm and order these steps.] The built-in admin account must be
+    given a new password and trusted hosts. [Whether it is kept as the account
+    of last resort.]
+  settings_off_by_default: >-
+    Settings that a requirement needs and that EMS does not enable by
+    default, from the 7.4.9 Administration Guide and the 7.4.8 CLI Reference:
+    FIPS mode, which the installer turns on only with its parameter, and the
+    allowed hosts of the console, which have no default. Defaults to change:
+    the automatic upgrade to the latest patch release is on (Let EMS schedule
+    automatic upgrade; emscli config set autoupgrade, default true), and
+    statistics collection is on (emscli config set stats, default true). An
+    installer that EMS creates gets the invalid certificate action allow,
+    from the FortiClient 7.4.9 XML Reference, so the profile must set deny.
+    The disconnect setting of the agent (the XML option that prevents
+    unregistering) is off by default. Admin Lockout Attempt is 3 by default.
+    The guides state no default for the login banner, the lockout period, the
+    session expiration, the disabling of inactive accounts, the password age,
+    the log level, the clearing of logs, the external log destination, or the
+    host firewall. [Confirm each default on the assessed build.]
+  endpoint_enrollment_settings: >-
+    Endpoints register with the FQDN of EMS and the connection key (FortiClient
+    Telemetry Connection Key). The endpoint control certificate comes from a
+    DoW-approved CA. The System Settings profile requires a password to
+    disconnect from EMS, prevents unregistering and the shutdown of
+    FortiClient, keeps the endpoint administrator from disconnecting without
+    a password, sets the invalid certificate action to deny, and installs the
+    DoW CA certificates on the endpoint. The keepalive interval and the
+    offline timeout are far below six hours. [Values of the deployment, and
+    whether an endpoint administrator can uninstall FortiClient on each
+    platform (risk R12).]
+  remote_access_settings: >-
+    The Remote Access profile provisions IKEv2 IPsec tunnels only, with
+    AES-256, SHA-384, Diffie-Hellman group 16 or higher, PFS, and replay
+    detection, and key lives that match the FortiGate. FortiClient rejects an
+    invalid gateway certificate, uses smart card certificates where the
+    platform supports them, shows the DoW notice as the disclaimer message
+    before the tunnel, does not save VPN passwords, and allows no personal
+    VPNs. Split tunnel and network exclusion settings stay empty. [Confirm
+    each setting against the FortiClient 7.4 XML Reference.]
+  audit_configuration: >-
+    EMS logs at the Info level and clears logs only after the retention time
+    that the organization defines. It sends its system log messages to a
+    FortiAnalyzer or a syslog server (System Settings > Logs, Send system log
+    messages externally). FortiClient logs at the Info level and uploads its
+    logs and the events of the operating system to the log server, with SSL
+    on for a FortiAnalyzer. [Admin roles that may read, change, or clear the
+    logs.] [Which administrator actions EMS
+    logs, and whether EMS alerts on a failure of logging (risk R9).]
+    [Data protocol and encryption of the syslog option.]
+  cryptographic_settings: >-
+    EMS is installed in FIPS mode. The console and Telemetry use TLS with
+    certificates from a DoW-approved CA. [Whether FortiGuard downloads use
+    SSL on the assessed build. TLS versions and cipher suites of the console and of Telemetry on the
+    assessed build. The 7.4.9 Administration Guide shows no setting for TLS
+    1.0 and 1.1 on the EMS Settings pane. Confirm FIPS mode on a validated
+    module.]
+  administrator_authentication: >-
+    Administrators sign in through SAML single sign-on with an identity
+    provider that enforces CAC, or through Active Directory. Each has an admin
+    role and trusted hosts. The built-in admin is the account of last resort,
+    with a password of at least 15 characters by procedure. An account is
+    locked after three failed logons for the Admin Lockout Period, a session
+    expires after 15 minutes, an account is disabled after 35 days without a
+    logon, and a local password must change after 180 days. [Lockout period,
+    and local account handling.]
+  warning_banner: >-
+    The DoW notice and consent banner is displayed before an administrator
+    session (Enable login banner), and the logon form follows only after the
+    administrator accepts it. FortiClient shows the same notice before a VPN
+    tunnel.
+  configuration_backup: >-
+    The database is backed up to an SFTP server on a schedule, weekly or more
+    often (Scheduled Backup, Backup Server: Remote), and by procedure before
+    an upgrade (emscli execute backup). Each names a backup password, so the
+    backup file is encrypted. [Schedule, server, and who holds the backup
+    password.]
+  software_updates: >-
+    The release is one the vendor supports. Security updates are installed
+    within 30 days, under change control, and a record of release and
+    installation dates is kept. The automatic upgrade is off, and each
+    installer is checked against the hash that Fortinet publishes before it is
+    installed. EMS signs the Windows FortiClient installers with the code
+    signing certificate. [Check of the macOS and Linux installers.]
+  guidance_used: The documents listed under TOE Documentation.
+
+assessment_method_evidence_and_test_configuration:
+  assessment_method:
+    description: >-
+      Each in-scope SRG requirement is recorded with a status and three kinds of
+      evidence: how EMS or FortiClient meets it, the guidance that tells an
+      administrator how, and a test that shows the setting on the system.
+    evidence:
+      - {evidence: Description, what_it_shows: The feature and setting that meet the requirement., example: The disconnect lock keeps an endpoint enrolled.}
+      - {evidence: Guidance, what_it_shows: Where the documentation tells the administrator how to set it., example: "The Administration Guide, CLI Reference, or XML Reference entry for the setting."}
+      - {evidence: Test, what_it_shows: An observation on EMS or on the endpoint or system it talks to., example: "A refused registration, a refused logon, or the same event record on the log server."}
+  evidence_record: >-
+    For each requirement the record holds: requirement ID, status, feature and
+    setting, documentation reference, test or observation, result, assessor, and
+    date. The record is kept for each host operating system and endpoint
+    platform.
+  test_procedures: >-
+    Fifty-eight lab procedures cover the 243 requirements of the three SRGs,
+    each with a positive and a negative test (Enterprise Infrastructure
+    Encyclopedia, Volume CCIV, Chapters 02 to 04): 32 for the UEM Server SRG,
+    4 for the UEM Agent SRG, and 22 for the VPN SRG, 11 of them on the
+    FortiGate. Eleven are gap procedures: they show that a setting is absent
+    and apply the compensating control. They were written for EMS 8.0 and
+    FortiClient 8.0 and have not been run.
+  test_configuration:
+    description: "EMS and FortiClient are tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
+    diagram: Approved-Scoping-Memo-FortiClient-EMS-Lab-Diagram.png (also Approved-Scoping-Memo-FortiClient-EMS-Lab-Diagram.svg)
+    topology:
+      under_test: "One EMS server on a Linux host on the lab services network, built on each of four host operating systems in turn, and FortiClient endpoints on a user network"
+      endpoints: "An endpoint of each operating system type, three registered at a time with the trial license, which reach EMS over Telemetry and build their tunnels to the FortiGate"
+      services: "A FortiGate-VM as VPN gateway, ZTNA access proxy, SAML identity provider, and Fabric peer; a domain controller; a directory server; RADIUS, NTP, syslog, SFTP, mail, and CA hosts; and an optional FortiAnalyzer"
+      management: "A test workstation on a management network, which reaches the EMS console over HTTPS through a gateway"
+    components:
+      - {component: FortiClient EMS host, role: Device under test, detail: "FortiClient EMS 7.4.8 or later, lab host ems-204, on Ubuntu 24.04, Ubuntu 22.04, RHEL 9, or CentOS Stream 9. [Build, license, hypervisor]"}
+      - {component: FortiClient endpoints, role: "Device under test (agent and VPN client)", detail: "Lab hosts fct-204w, fct-204s, fct-204m, fct-204u, fct-204r, fct-204i, fct-204a, and fct-204c. [FortiClient build for each]"}
+      - {component: FortiGate-VM, role: "VPN gateway, ZTNA access proxy, SAML identity provider, and Fabric peer", detail: "Lab host fgt-202 of the FortiAnalyzer memo. [FortiOS version]"}
+      - {component: Domain controller, role: "Active Directory over LDAPS, and DNS", detail: "Lab host dc-204. [Product and version]"}
+      - {component: Directory server, role: "LDAP user store behind the FortiGate and RADIUS", detail: "Lab host ds-204. [Product and version]"}
+      - {component: Test workstation, role: "Management and test tools", detail: "Lab host admin-201. [Operating system, tools, and management network connection]"}
+      - {component: Gateway, role: "Routes between the management network, the user network, and the lab services network", detail: "Lab host gw-201. [Product and version]"}
+      - {component: CA service, role: "Server, code signing, and user certificates", detail: "Lab host ca-201. Stands in for the DoW PKI. [Product and version]"}
+      - {component: "FortiAnalyzer-VM (optional) and syslog server", role: "Receive the EMS logs and the FortiClient logs", detail: "Lab hosts faz-202 and syslog-201a. [Product and version]"}
+      - {component: NTP servers (two), role: Time of the host, detail: "Lab hosts ntp-201a and ntp-201b. [Product and version]"}
+      - {component: Mail server, role: "EMS alerts and endpoint alerts", detail: "Lab host mail-202. [Product and version]"}
+      - {component: SFTP server, role: Database backups, detail: "Lab host files-201. [Product and version]"}
+      - {component: RADIUS server, role: "Directory logon tests of Lab 2.7 only", detail: "Lab host radius-201a. RADIUS logon of administrators is excluded. [Product and version]"}
+      - {component: FortiCloud and FortiGuard, role: "License activation, installers, and signatures", detail: "[Direct, through a proxy, or the air-gapped method]"}
+  test_endpoints:
+    description: "Enrollment, trust, and remote access are tested with endpoints of each type. With the trial license three endpoints register at a time."
+    endpoints:
+      - {endpoint: "Enrolled desktop endpoint", how_it_connects: "A Windows, Windows Server, macOS, or Linux endpoint registers with the FQDN of EMS and the connection key, and builds an IKEv2 tunnel to the FortiGate.", what_it_tests: "Enrollment, the disconnect lock, trust in the EMS certificate, log upload, and the tunnel settings."}
+      - {endpoint: "Endpoint with a wrong connection key", how_it_connects: "A second endpoint tries to register with a wrong key.", what_it_tests: "That EMS refuses the registration."}
+      - {endpoint: "Endpoint facing an untrusted EMS certificate", how_it_connects: "The endpoint control certificate is changed to one that does not chain to the lab CA.", what_it_tests: "That FortiClient denies the connection and takes no profile change."}
+      - {endpoint: "Mobile and Chromebook endpoints", how_it_connects: "iOS, Android, and Chromebook devices on the user network, where the program covers them.", what_it_tests: "Which settings each platform takes. A device that is not built is recorded as not tested."}
+  enrollment_tests: >-
+    Enrollment is tested both ways: an endpoint with the connection key
+    registers and receives its policy, and one with a wrong key is refused.
+    On an enrolled endpoint the user tries to disconnect from EMS without the
+    password, to shut FortiClient down, and to uninstall it as a local
+    administrator, and each is refused or not offered. An operating system
+    that allows one of them is recorded as a finding for that platform.
+  lab_pki_limitation: >-
+    In the lab a CA service stands in for the DoW PKI, a certificate file in
+    the store of the endpoint stands in for the CAC, and the FortiGate is a
+    SAML identity provider that does not enforce CAC. The lab shows how EMS
+    and FortiClient check a certificate and a trust anchor. It does not show
+    trust in the DoW PKI or the second factor that a CAC gives. Repeat the
+    certificate tests with the DoW PKI before a requirement is recorded as
+    met. [Place and date of that test.]
+  test_location_and_dates: "[Location; start and end dates.]"
+  vulnerability_survey:
+    description: >-
+      The assessor searches public sources for known vulnerabilities that apply
+      to the assessed builds and platforms, and records the date of the last
+      search.
+    sources:
+      - "Fortinet PSIRT advisories (https://www.fortiguard.com/psirt)"
+      - "CVE List (https://www.cve.org)"
+      - "National Vulnerability Database (https://nvd.nist.gov/)"
+      - "CISA Known Exploited Vulnerabilities Catalog (https://www.cisa.gov/known-exploited-vulnerabilities-catalog)"
+    keywords: ["FortiClient EMS", "FortiClient", "FortiClient EMS 7.4", "FortiClient 7.4", "[cryptographic library names]"]
+    date_of_last_search: "[YYYY-MM-DD]"
+
+schedule_and_milestone_management:
+  milestones_note: Dates are set with DISA at the introductory meeting.
+  milestones:
+    - {milestone: Vendor STIG Intent Form submitted, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: DISA approval (go/no-go), target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
+    - {milestone: Applicability questionnaire returned, target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: Introductory meeting, target_date: "[YYYY-MM-DD]", owner: DISA STIG team}
+    - {milestone: Scoping memo countersigned (gate G2), target_date: "[YYYY-MM-DD]", owner: DISA approver}
+    - {milestone: Initial submission (gate G3), target_date: "[YYYY-MM-DD]", owner: Vendor / authoring lead}
+    - {milestone: DISA review comments returned, target_date: "[YYYY-MM-DD]", owner: DISA STIG reviewer}
+    - {milestone: Final submission and publication (gate G4), target_date: "[YYYY-MM-DD]", owner: DISA approver}
+  schedule_control: >-
+    Milestone dates are reviewed at each gate. A slip of more than four days
+    is recorded in the revision history and raised at the next review.
+
+raid_management:
+  risk_register:
+    - id: R1
+      risk_or_limitation: "No FIPS 140 validation was found for FortiClient EMS 7.4, and the FortiClient modules on the list are not tied to 7.4 builds. Fortinet's FIPS page and the NIST CMVP lists, read on 2026-12-08, name the FortiClient Crypto Library 7.0.2 (certificate 4931, interim, sunset 2026-12-19) and the FortiClient Crypto Module v1.0 (certificate 5493), and no EMS module."
+      effect: "SRG-APP-000514-UEM-000389, SRG-APP-000555-UEM-000393, SRG-APP-000179-UEM-000110, and SRG-APP-000412-UEM-000283 (CAT I) of the UEM Server SRG, the four unmapped CAT I requirements of that SRG, and SRG-APP-000555-UEM-100014 (CAT I) of the UEM Agent SRG cannot be shown as met, even with FIPS mode on."
+      response: "Ask Fortinet Federal for the validation status of the EMS build and for the FortiClient 7.4 builds and platforms that use certificate 5493 before gate G2. Rely on the validated modules of the host operating system where they apply. If there is none, record open findings."
+    - id: R2
+      risk_or_limitation: "119 of the 243 requirements have no feature in the map: 66 of the UEM Server SRG, 4 of them CAT I, and 53 of the VPN SRG, 3 of them CAT I."
+      effect: The initial submission would be incomplete at gate G3.
+      response: "Give each one a status before gate G3, CAT I first. The 66 have observation and gap labs. The 53 are proposed for the FortiGate (decision 4)."
+    - id: R3
+      risk_or_limitation: "The labs were written from the 8.0.0 documents for EMS 8.0 and FortiClient 8.0, and they have not been run. The commands and defaults of this memo were checked against the 7.4 documents, which differ: the 7.4.8 CLI Reference has no setting for FortiAI, and the 7.4.9 Administration Guide shows no setting for TLS 1.0 and 1.1 on the EMS Settings pane."
+      effect: "A command, pane, or default of the labs may not exist or may differ on the assessed build."
+      response: "Run the labs on the assessed 7.4 builds. Record each difference."
+    - id: R4
+      risk_or_limitation: "An administrator of EMS can change the configuration of every endpoint and deploy software to it."
+      effect: "A weakness inside this scope reaches every managed endpoint, whatever the STIG of the endpoint requires."
+      response: "Keep the console on a dedicated management network with trusted hosts, SAML logon with CAC, and separate admin roles. Record who has shell access to the host."
+    - id: R5
+      risk_or_limitation: "The guides document no signing of endpoint profiles or policies. They reach FortiClient over the TLS channel of Telemetry."
+      effect: "SRG-APP-000427-UEM-000500, SRG-APP-000427-UEM-000501, and SRG-APP-000427-UEM-000502 (CAT I) and SRG-APP-000427-UEM-100007 (CAT II) are not met by the TOE."
+      response: "Use an endpoint control certificate from a DoW-approved CA, the invalid certificate action deny, and the connection key. Record open findings with this compensating control."
+    - id: R6
+      risk_or_limitation: "The guides document no length, complexity, history, or change rules for local administrator passwords, and do not say how they are stored. Only the password age is set."
+      effect: "SRG-APP-000164-UEM-000094, SRG-APP-000165-UEM-000095, SRG-APP-000166-UEM-000096, SRG-APP-000170-UEM-000100, and SRG-APP-000171-UEM-000101 (CAT II) are not met for local accounts."
+      response: "Use SAML or directory logon. Keep the built-in admin as the account of last resort with a 15-character password by procedure, and record the findings."
+    - id: R7
+      risk_or_limitation: "Administrators get multifactor or CAC logon only through SAML single sign-on. The RADIUS logon uses PAP, CHAP, or EAP-MD5."
+      effect: "SRG-APP-000149-UEM-000083 and SRG-APP-000154-UEM-000088 (CAT II) are met only through the identity provider, and the lab, whose identity provider does not enforce CAC, does not show them."
+      response: "Use SAML with an identity provider that enforces CAC, and test it in the deployment. Leave RADIUS logon off."
+    - id: R8
+      risk_or_limitation: "Lockout ends when the Admin Lockout Period passes. It does not hold the account until an administrator releases it."
+      effect: "SRG-APP-000345-UEM-000218 (CAT II) is not met for local accounts."
+      response: "Set a long lockout period, and let the directory or the identity provider hold the lockout of their administrators."
+    - id: R9
+      risk_or_limitation: "The guides do not list which administrator actions EMS logs or the fields of its records, document no notice of account events, and name no alert for a failure of logging."
+      effect: "SRG-APP-000026-UEM-000015, SRG-APP-000027-UEM-000016, SRG-APP-000343-UEM-000216, SRG-APP-000503-UEM-000378, SRG-APP-000291-UEM-000165, and SRG-APP-000108-UEM-000062 (CAT II) depend on what the build logs."
+      response: "Send the EMS logs to the FortiAnalyzer or syslog server, check the records in the labs, and alert on account events and on missing records there."
+    - id: R10
+      risk_or_limitation: "The guides describe no signature check of EMS installers before an upgrade, and the automatic upgrade to the latest patch release is on by default in the 7.4.9 Administration Guide and the 7.4.8 CLI Reference."
+      effect: "SRG-APP-000479-UEM-000354 and SRG-APP-000131-UEM-000076 (CAT II) depend on a procedure. An upgrade can bypass change control."
+      response: "Turn the automatic upgrade off (emscli config set autoupgrade --enable false), check each installer against the hash that Fortinet publishes, and sign the Windows FortiClient installers."
+    - id: R11
+      risk_or_limitation: "For SSL VPN the TLS version is negotiated with the FortiGate, and the Remote Access profile has no setting for it. Split tunneling is offered by the gateway. The guides document no explicit logout message."
+      effect: "SRG-NET-000062-VPN-000200 (CAT I) and SRG-NET-000530-VPN-002340 (CAT II) rest on the FortiGate. SRG-NET-000369-VPN-001620 (CAT II) rests on the gateway, and SRG-NET-000519-VPN-002290 (CAT II) is not met by the client."
+      response: "Use IKEv2 IPsec VPN and keep SSL VPN off. Enforce TLS 1.2 or later and full tunnels on the FortiGate, and record the logout message as a finding."
+    - id: R12
+      risk_or_limitation: "Two options weaken the disconnect lock: a disconnect by the endpoint administrator without a password, and an uninstall by a local administrator."
+      effect: "SRG-APP-000516-UEM-100011 (CAT II) is not met while either is possible."
+      response: "Leave both off, and test the uninstall on each platform. FortiClient cannot wipe a device, so preventing the unenrollment is the option that applies."
+    - id: R13
+      risk_or_limitation: "The 7.4.9 Administration Guide says that the allowed hosts of the installation check only the host header of a request, not its source address. The 7.4.8 CLI Reference describes the allowed hosts of the console as the hosts that can access it."
+      effect: "The allowed hosts may not limit the console by address. SRG-APP-000142-UEM-000080 and SRG-APP-000383-UEM-000254 (CAT II) then rest on the host firewall and the trusted hosts."
+      response: "Set the host firewall (7.4.8 or later) and the trusted hosts of each administrator. In the lab, try the console from a host that is not allowed and record what refuses it."
+    - id: R14
+      risk_or_limitation: "The licenses are activated through FortiCloud, installation and upgrades need package repositories, and statistics collection is on by default in the 7.4.8 CLI Reference."
+      effect: "The server cannot be licensed or updated as planned on a closed network, and it sends data to Fortinet unless the setting is changed."
+      response: "Ask Fortinet Federal for the air-gapped method before the installation, and set statistics collection off."
+    - id: R15
+      risk_or_limitation: "The lab does not build the CAC and readers, Microsoft Entra ID, Elasticsearch, FortiToken Mobile, or a timestamp server, and it tests the VPN across one lab network, not over the internet."
+      effect: "The requirements that depend on them are shown only in part in the lab."
+      response: "Repeat those tests in the deployment, and record each one that the lab left out."
+    - id: R16
+      risk_or_limitation: "An excluded feature is enabled, or a platform not named here is used."
+      effect: "The results do not apply, or a requirement is no longer met."
+      response: "Check the excluded features in the assessed configuration. Assess another platform under an amended memo."
+  issue_management: >-
+    Issues found during authoring are logged with the requirement ID, the status
+    proposed, and the owner. An issue that changes scope goes to the approval
+    thresholds in Governance, Roles & Authorities.
+  assumptions_and_dependencies: >-
+    Prerequisites are under Interdependency Mapping. Inherited layers are under
+    Inheritance. Environment objectives are under Security Objectives for the
+    Operational Environment.
+
+quality_change_and_compliance_governance:
+  quality_assurance: >-
+    Before signing: SRG versions and requirement IDs are checked against the DISA
+    SRG files, commands are checked against the Administration Guide, CLI
+    Reference, and XML Reference for the releases covered, and a second person
+    reviews the mapping.
+  memo_change_management: >-
+    Scope changes (new SRG release, new product version, boundary change) require
+    an amended memo. Re-check this memo when Fortinet publishes a new EMS or
+    FortiClient release, when the validation status of a release changes, or
+    when DISA releases a new version of the UEM or VPN SRGs.
+  version_control: >-
+    Before any change, the current memo is copied to the versions folder with its
+    version number and date in the file name (for example
+    Approved-Scoping-Memo-FortiClient-EMS_v0.1_2026-12-08.docx). The version
+    number in the header and the revision history are updated with every change.
+    Versions are never edited after they are stored.
+  regulatory_and_policy_compliance: >-
+    The memo follows the DISA vendor STIG process. Cryptography and vendor
+    support lifecycle claims are recorded under TOE Identification. [Change
+    management policy and any further policy the program must meet.]
+  review_cadence: "[e.g. at the initial submission milestone and before publication]."
+
+closure_and_signatures:
+  statement: >-
+    By signing, each party agrees to the SRG selection, boundary and inheritance
+    above.
+  signers:
+    - {role: Vendor / authoring lead, name: "", title_organization: "", signature: "", date: ""}
+    - {role: DISA STIG reviewer, name: "", title_organization: "", signature: "", date: ""}
+    - {role: DISA countersign / approver, name: "", title_organization: "", signature: "", date: ""}
+  archive: >-
+    The countersigned memo is stored as the current version.

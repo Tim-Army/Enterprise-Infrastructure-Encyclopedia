@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 850" width="1000" height="850" role="img" aria-label="FortiClient EMS lab configuration"><rect x="0.5" y="0.5" width="999" height="849" fill="#FFFFFF" stroke="#333333"/>
+<text x="500.0" y="32" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#1F3864" text-anchor="middle">Lab configuration: FortiClient EMS and the FortiClient agents it manages (proposed)</text>
+<rect x="25" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="79.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">AD and</text>
+<text x="79.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">directory server</text>
+<polyline points="79.0,115 79.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="141" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="195.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">CA</text>
+<text x="195.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">(lab PKI)</text>
+<polyline points="195.0,115 195.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="257" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="311.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">NTP (two)</text>
+<text x="311.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">host time</text>
+<polyline points="311.0,115 311.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="373" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="427.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">Mail</text>
+<text x="427.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">(SMTPS)</text>
+<polyline points="427.0,115 427.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="489" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="543.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">SFTP</text>
+<text x="543.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">backups</text>
+<polyline points="543.0,115 543.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="605" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="659.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">RADIUS</text>
+<text x="659.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">(Lab 2.7 only)</text>
+<polyline points="659.0,115 659.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="25" y="148" width="688" height="30" fill="#DEEAF6" stroke="#1F3864" stroke-width="1.5"/>
+<text x="369.0" y="168" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1F3864" text-anchor="middle">Lab services network: LDAPS, NTP, SMTPS, SFTP, RADIUS</text>
+<polyline points="713,163 729,163" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="729" y="138" width="84" height="50" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="771.0" y="159.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Gateway</text>
+<text x="771.0" y="176.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">router</text>
+<polyline points="813,163 831,163" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="831" y="148" width="144" height="30" fill="#DEEAF6" stroke="#1F3864" stroke-width="1.5"/>
+<text x="903.0" y="168" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#1F3864" text-anchor="middle">Management network</text>
+<rect x="849.0" y="55" width="108" height="60" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="903.0" y="81.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">Test</text>
+<text x="903.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">workstation</text>
+<polyline points="903.0,115 903.0,148" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<text x="852" y="208" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#1F3864" text-anchor="middle">HTTPS reaches the EMS</text>
+<text x="852" y="223" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#1F3864" text-anchor="middle">console through the gateway</text>
+<polyline points="500,178 500,280" fill="none" stroke="#1F3864" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="512" y="235" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#1F3864" text-anchor="start">Management and services</text>
+<rect x="345" y="280" width="310" height="180" rx="8" fill="#FAFAFA" stroke="#7F7F7F" stroke-width="1.5" stroke-dasharray="7 4"/>
+<polyline points="500,280 500,325" fill="none" stroke="#1F3864" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="456" y="437" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#555555" text-anchor="start">Linux host: Ubuntu 22.04 or 24.04,</text>
+<text x="456" y="451" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#555555" text-anchor="start">RHEL 9, or CentOS Stream 9</text>
+<rect x="375" y="325" width="250" height="95" rx="5" fill="#D9E2F3" stroke="#1F3864" stroke-width="2.2"/>
+<text x="500.0" y="360.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">FortiClient EMS</text>
+<text x="500.0" y="377.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">Device under test</text>
+<text x="500.0" y="394.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#555555" text-anchor="middle">EMS 7.4.8 or later, FIPS mode</text>
+<text x="140" y="285" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1F3864" text-anchor="middle">VPN gateway and Fabric peer</text>
+<rect x="35" y="305" width="210" height="62" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="140.0" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">FortiGate-VM</text>
+<text x="140.0" y="349.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">lab support, not assessed</text>
+<polyline points="247,340 373,365" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="373.0,365.0 361.2,367.8 363.2,358.0" fill="#333333"/>
+<polygon points="247.0,340.0 258.8,337.2 256.8,347.0" fill="#333333"/>
+<text x="305" y="338" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="middle">Fabric connector</text>
+<text x="860" y="285" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1F3864" text-anchor="middle">Log servers</text>
+<rect x="755" y="305" width="210" height="62" rx="5" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="1.5"/>
+<text x="860.0" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Syslog server</text>
+<text x="860.0" y="349.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">EMS and FortiClient logs</text>
+<rect x="755" y="385" width="210" height="62" rx="5" fill="#FFF2E6" stroke="#C55A11" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="860.0" y="412.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">FortiAnalyzer-VM (optional)</text>
+<text x="860.0" y="429.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">EMS and FortiClient logs</text>
+<polyline points="625,360 753,336" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="753.0,336.0 743.1,342.9 741.3,333.1" fill="#333333"/>
+<polyline points="625,395 753,414" fill="none" stroke="#C55A11" stroke-width="2" stroke-dasharray="7 4"/>
+<polygon points="753.0,414.0 741.4,417.3 742.9,407.4" fill="#C55A11"/>
+<rect x="25" y="560" width="950" height="30" fill="#DEEAF6" stroke="#1F3864" stroke-width="1.5"/>
+<text x="500" y="580" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1F3864" text-anchor="middle">User network: FortiClient endpoints, three registered at a time with the trial license</text>
+<rect x="25" y="610" width="110" height="55" rx="5" fill="#EAF1E4" stroke="#548235" stroke-width="1.8"/>
+<text x="80.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Windows 11</text>
+<text x="80.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">fct-204w</text>
+<polyline points="80.0,610 80.0,590" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="143" y="610" width="110" height="55" rx="5" fill="#EAF1E4" stroke="#548235" stroke-width="1.8"/>
+<text x="198.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Windows Server</text>
+<text x="198.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">fct-204s</text>
+<polyline points="198.0,610 198.0,590" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="261" y="610" width="110" height="55" rx="5" fill="#EAF1E4" stroke="#548235" stroke-width="1.8"/>
+<text x="316.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">macOS</text>
+<text x="316.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">fct-204m</text>
+<polyline points="316.0,610 316.0,590" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="379" y="610" width="110" height="55" rx="5" fill="#EAF1E4" stroke="#548235" stroke-width="1.8"/>
+<text x="434.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Linux (two)</text>
+<text x="434.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">fct-204u, -204r</text>
+<polyline points="434.0,610 434.0,590" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="497" y="610" width="110" height="55" rx="5" fill="#F7F7F7" stroke="#7F7F7F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="552.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Wrong key</text>
+<text x="552.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">negative test</text>
+<rect x="615" y="610" width="110" height="55" rx="5" fill="#EAF1E4" stroke="#548235" stroke-width="1.8"/>
+<text x="670.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">iOS</text>
+<text x="670.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">fct-204i</text>
+<polyline points="670.0,610 670.0,590" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="733" y="610" width="110" height="55" rx="5" fill="#EAF1E4" stroke="#548235" stroke-width="1.8"/>
+<text x="788.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Android</text>
+<text x="788.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">fct-204a</text>
+<polyline points="788.0,610 788.0,590" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<rect x="851" y="610" width="110" height="55" rx="5" fill="#EAF1E4" stroke="#548235" stroke-width="1.8"/>
+<text x="906.0" y="633.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Chromebook</text>
+<text x="906.0" y="650.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="middle">fct-204c</text>
+<polyline points="906.0,610 906.0,590" fill="none" stroke="#1F3864" stroke-width="1.8"/>
+<text x="500" y="685" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle">FortiClient 7.4 on each endpoint: agent and VPN client under test. The mobile and Chromebook endpoints are optional devices.</text>
+<polyline points="440,560 440,422" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="440.0,422.0 445.0,433.0 435.0,433.0" fill="#333333"/>
+<polygon points="440.0,560.0 435.0,549.0 445.0,549.0" fill="#333333"/>
+<text x="432" y="495" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="end">FortiClient Telemetry</text>
+<text x="432" y="510" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="end">(TLS, port 8013)</text>
+<polyline points="140,560 140,369" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="140.0,369.0 145.0,380.0 135.0,380.0" fill="#333333"/>
+<polygon points="140.0,560.0 135.0,549.0 145.0,549.0" fill="#333333"/>
+<text x="152" y="470" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="start">IKEv2 IPsec VPN</text>
+<polyline points="860,560 860,449" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="860.0,449.0 865.0,460.0 855.0,460.0" fill="#333333"/>
+<text x="848" y="495" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="end">Log upload to</text>
+<text x="848" y="510" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#333333" text-anchor="end">either server</text>
+<polyline points="552.0,610 552.0,470" fill="none" stroke="#C00000" stroke-width="2" stroke-dasharray="3 4"/>
+<polyline points="544.0,492 560.0,508" fill="none" stroke="#C00000" stroke-width="3"/>
+<polyline points="560.0,492 544.0,508" fill="none" stroke="#C00000" stroke-width="3"/>
+<text x="566.0" y="504" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#C00000" text-anchor="start">refused</text>
+<polyline points="40,722 100,722" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="110" y="726" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Telemetry, VPN, Fabric, and logs</text>
+<polyline points="330,722 390,722" fill="none" stroke="#1F3864" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="400" y="726" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Management and services</text>
+<polyline points="600,722 660,722" fill="none" stroke="#C55A11" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="670" y="726" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Only when the lab has a FortiAnalyzer</text>
+<polyline points="40,748 100,748" fill="none" stroke="#C00000" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="110" y="752" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#111111" text-anchor="start">Registration that EMS must refuse</text>
+<text x="40" y="784" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#444444" text-anchor="start">The host operating system, services, FortiGate, log servers, gateway, and test workstation are outside the assessed boundary.</text>
+<text x="40" y="804" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#444444" text-anchor="start">EMS, the FortiGate-VM, the service hosts, and the log servers are on the lab services network; the gateway joins the networks.</text>
+<text x="40" y="824" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#444444" text-anchor="start">EMS is built on each host operating system in turn. Its license is activated through FortiCloud; that path is not drawn.</text></svg>
