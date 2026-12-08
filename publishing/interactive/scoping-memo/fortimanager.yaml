@@ -178,7 +178,7 @@ scope_and_toe_description:
       - {direction: Outgoing, interface_protocol: "RADIUS over TLS, TACACS+ over TLS, LDAPS", peer: Authentication servers, purpose: Administrator authentication.}
       - {direction: Outgoing, interface_protocol: TACACS+ accounting, peer: TACACS+ server, purpose: "The full text of CLI commands, configuration changes, and logons."}
       - {direction: Outgoing, interface_protocol: "Syslog (TCP with TLS), own event log", peer: "Central log servers (two for a boundary device)", purpose: The FortiManager's own audit records.}
-      - {direction: Outgoing, interface_protocol: "Event log to a FortiAnalyzer (optional)", peer: "A FortiAnalyzer, if the deployment has one", purpose: "A second copy of the event log in real time. [Protocol and encryption setting on the assessed build]"}
+      - {direction: Outgoing, interface_protocol: "Event log to a FortiAnalyzer (optional)", peer: "A FortiAnalyzer, if the deployment has one", purpose: "A second copy of the event log in real time, with reliable delivery and TLS (reliable and secure-connection)."}
       - {direction: Outgoing, interface_protocol: NTP (authenticated), peer: Authoritative NTP servers, purpose: Time for the time stamps of the audit records.}
       - {direction: Outgoing, interface_protocol: SNMPv3 notifications, peer: SNMP manager, purpose: "Traps (notifications)."}
       - {direction: Outgoing, interface_protocol: SMTP with STARTTLS, peer: Mail server, purpose: "Approval requests of the workflow. Alert email, where the assessed build sends it, has settings of its own, and the 7.6.9 CLI Reference names no TLS option among them (risk R16)."}
@@ -233,19 +233,19 @@ scope_and_toe_description:
       - feature: "FortiCloud single sign-on"
         category: Excluded (proposed)
         reason: "It lets an outside service authenticate administrators."
-        required_action: "Leave disabled (forticloud-sso, off by default). Use certificates or RADIUS."
+        required_action: "Leave disabled (forticloud-sso under config system saml, off by default). Use certificates or RADIUS."
       - feature: "Remote access from the FortiManager to the FortiOS GUI or to the CLI of a managed device"
         category: Excluded (proposed)
         reason: "It gives a FortiManager session a second path into a managed device. The path to the GUI is on by default in the 7.6.9 CLI Reference."
         required_action: "Set fgt-gui-proxy to disable, and set term-access to none in every profile. If the program needs either, limit it by profile and assess it."
-      - feature: "Management Extension Applications, Fabric connectors, and the FortiSASE connector"
+      - feature: "Fabric connectors and the FortiSASE connector"
         category: Excluded (proposed)
-        reason: They run added software or reach systems outside the boundary.
-        required_action: "Do not install or configure, or document the use and assess it."
+        reason: "They reach systems outside the boundary. (Management extension applications were removed in 7.6.4 and do not exist on the TOE.)"
+        required_action: "Do not configure, or document the use and assess it."
       - feature: "FortiGuard Distribution Server for managed devices"
         category: Excluded (proposed)
         reason: "It makes the unit an update and rating server that the managed devices query. Part of it is on by default in the 7.6.9 CLI Reference: avips, geoip (from 7.6.7), and fct-services."
-        required_action: "Set avips and geoip to disable (config fmupdate service). Set the status of fct-services to disable. Keep the query services at disable, and give the port no serviceaccess. If the devices get their updates from the unit, document the use and assess it."
+        required_action: "Set avips and geoip to disable (config fmupdate service). Set the status of fct-services to disable. Keep the query services at disable, and give the port no serviceaccess or ip6-serviceaccess. If the devices get their updates from the unit, document the use and assess it."
       - feature: "FortiToken Cloud for the logon of administrators"
         category: Excluded (proposed)
         reason: "It is a cloud service that takes part in the authentication of administrators (risk R12)."
@@ -261,8 +261,9 @@ scope_and_toe_description:
   clarification_of_scope:
     - >-
       The assessment covers only FortiManager 7.6.8 and later 7.6 patch
-      releases, the platforms, and the documentation versions named in this
-      memo. Earlier or later releases and other platforms are not covered.
+      releases (written "7.6.8 or later" in this memo), the platforms, and the
+      documentation versions named in this memo. Earlier releases, releases
+      after 7.6, and other platforms are not covered.
     - >-
       Only the SRG requirements selected in SRG Selection & Requirement Mapping
       are assessed. Other security-related capabilities of the FortiManager are
@@ -304,7 +305,7 @@ scope_and_toe_description:
       - number: 4
         prerequisite: "Reachable RADIUS, TACACS+, or LDAP servers, each with a unique shared secret or bind account"
         enables: "Remote administrator authentication, TACACS+ accounting of commands, and the password rules the FortiManager cannot enforce"
-        how: "config system admin radius, tacacs, or ldap; then config system admin user"
+        how: "config system admin radius, tacacs, or ldap (for LDAP, secure ldaps or starttls and a ca-cert, which 7.6 requires); then config system admin user"
       - number: 5
         prerequisite: "PKI: the DoW CA certificates and CRLs, and certificates for administrators and for the HTTPS server"
         enables: "Certificate (CAC) logon, revocation checks, and a server certificate from an approved provider"
@@ -328,7 +329,7 @@ scope_and_toe_description:
       - number: 10
         prerequisite: "A FortiAnalyzer, if the deployment has one"
         enables: "A second copy of the event log in real time"
-        how: "config system locallog fortianalyzer setting; authorize the FortiManager on the FortiAnalyzer"
+        how: "config system locallog fortianalyzer setting, with status realtime, reliable enable, secure-connection enable, and peer-cert-cn (each is off or empty by default); authorize the FortiManager on the FortiAnalyzer"
       - number: 11
         prerequisite: "An SFTP server and account"
         enables: "Configuration backups, and loading firmware images"
@@ -342,7 +343,7 @@ scope_and_toe_description:
         enables: "Activation of the VM license"
         how: "Register the unit; check the License Information widget"
       - number: 14
-        prerequisite: "Valid FortiCare support contract"
+        prerequisite: "Valid FortiCare Elite or Premium support contract, registered in FortiCloud (FortiGuard object downloads need one)"
         enables: "Upgrades to a supported release and security updates within 30 days"
         how: "Register the contract; check with diagnose fmupdate dbcontract and diagnose license list"
 
@@ -566,8 +567,12 @@ toe_assessed_configuration_and_preparative_procedures:
     keeps port 514 and no check of its certificate name (peer-cert-cn) unless
     they are set; mail goes on in plain text when STARTTLS fails; a RADIUS
     server takes the message authenticator only as an option; the log has no
-    quota; and an unregistered device is added and allowed service
-    (unreg_dev_opt). Defaults to turn off: FortiAI (ai-mode), the path to the
+    quota; the NTP key type is MD5 (key-type); the scheduled upload of the
+    event log uses FTP (server-type); the event log to a FortiAnalyzer has no
+    TLS (secure-connection); and an unregistered device is added and allowed
+    service (unreg_dev_opt). Defaults to turn off: FortiAI (ai-mode), SCP for
+    administrators (admin-scp, under config system admin setting) unless the
+    program documents a use, the path to the
     FortiOS GUI of a managed device (fgt-gui-proxy), the FortiGuard services
     avips, geoip, and fct-services, and the trusted hosts that a remote
     authentication server can give a profile (ext-auth-trusthost-override).
@@ -618,9 +623,11 @@ toe_assessed_configuration_and_preparative_procedures:
     a validated image.]
   administrator_authentication: >-
     Administrators sign in with a certificate or through the remote
-    authentication servers. SAML single sign-on, if used, signs with SHA-2
-    (signature-algorithm rsa-sha256 or rsa-sha512 and digest-method sha256 or
-    sha512, and the matching idp- settings; 7.6.8 or later). The unit keeps one
+    authentication servers. SAML single sign-on, if used, has the FortiManager
+    as the service provider (role SP), with want-assertions-signed enable (off
+    by default) and SHA-2 signatures (signature-algorithm rsa-sha256 or
+    rsa-sha512 and digest-method sha256 or sha512; 7.6.8 or later, where SHA-2
+    is the default). The unit keeps one
     local account, the account of
     last resort. A local password has at least 15 characters, with an uppercase
     letter, a lowercase letter, a number, and a special character. An account
@@ -749,7 +756,7 @@ raid_management:
     - id: R3
       risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.1 CLI Reference, have not been run."
       effect: "A command or default may differ on the assessed build."
-      response: "Run the labs on the assessed build. Record each difference."
+      response: "Run the labs on the assessed build. Record each difference. Labs 2.5 and 2.12 still treat TLS for TACACS+ and SHA-256 keys for NTP as missing on 7.6: on the assessed build, set protocol tls (with ca-cert) in each TACACS+ entry and key-type sha256 in each NTP server entry, as risks R17 and R10 say, and revise the two labs before they are run."
     - id: R4
       risk_or_limitation: "An administrator of the FortiManager can change every managed device."
       effect: "A weakness inside this scope reaches every managed device, whatever the STIG of the device requires."
@@ -797,7 +804,7 @@ raid_management:
     - id: R15
       risk_or_limitation: "The 7.6.9 CLI Reference has no limit on the age of the event log (log-max-days arrives in 8.0.0)."
       effect: "On 7.6 only the quota limits the local event log (SRG-APP-000357-NDM-000293, CAT II), and a procedure that sets the age limit fails."
-      response: "Set the quota on the unit, and keep the records for the required time on the central log servers. A scheduled upload of the event log to the SFTP server (config system locallog disk setting, upload and uploadsched) keeps a further copy off the unit."
+      response: "Set the quota on the unit, and keep the records for the required time on the central log servers. A scheduled upload of the event log keeps a further copy off the unit: config system locallog disk setting, with upload and uploadsched enable and server-type sftp (the default is FTP, which sends the records and the account password in plain text)."
     - id: R16
       risk_or_limitation: "The 7.6.9 CLI Reference has settings for the mail server and for the sender of alert email. The settings for alert email (config system alertemail) name a server, a port, and an account of their own, and no option for TLS. The reference documents no command that says which event sends an email alert or who receives it, for a full log disk or for a refused access to the audit records."
       effect: "SRG-APP-000360-NDM-000295 and SRG-APP-000795-NDM-000130 (CAT II) are not shown as met by a setting of the unit."
@@ -805,7 +812,7 @@ raid_management:
     - id: R17
       risk_or_limitation: "TACACS+ over TLS arrives in 7.6.8, and the default protocol is TCP without TLS."
       effect: "On an earlier patch, or with the default, the logons and the command text of TACACS+ cross the network with the protection of the protocol only. SRG-APP-000172-NDM-000259 (CAT I) asks that a password crosses the network only in encrypted form."
-      response: "Assess 7.6.8 or later, and set protocol tls with ca-cert and client-cert in each TACACS+ entry."
+      response: "Assess 7.6.8 or later, and set protocol tls and ca-cert in each TACACS+ entry, client-cert if the server asks for a client certificate, and the port of the server's TLS listener (the default stays 49)."
   issue_management: >-
     Issues found during authoring are logged with the requirement ID, the status
     proposed, and the owner. An issue that changes scope goes to the approval

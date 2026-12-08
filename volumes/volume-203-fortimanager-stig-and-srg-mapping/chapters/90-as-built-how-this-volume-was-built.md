@@ -40,7 +40,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 02](02-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapter scaffolded by its script, and each lab written from the commands of Chapter 01 | Labs 2.5, 2.7, 2.9 to 2.14, and the Evidence lines corrected after a check (2026-12-05). After the tenth check, on 2026-12-06, every lab but Labs 2.6 and 2.13 changed: a lab now makes the accounts, the profiles, the server entries, and the CA certificate that it needs. After a check of those corrections, on the same day, 14 labs changed, all but Labs 2.4, 2.13, and 2.15. After a second reading of that change, also on that day, Labs 2.2, 2.6, 2.7, 2.9, 2.10, and 2.16 changed again. On 2026-12-07, after the ninth check of the page, the backup commands of Labs 2.15 and 2.16 give the password for the content of the file, the banner text of Lab 2.3 has quotation marks, Lab 2.5 names the requirement that TACACS+ without TLS concerns, Lab 2.10 records whether an alert email uses STARTTLS, and the Evidence lines of Labs 2.4, 2.5, 2.10, 2.12, 2.13, 2.14, and 2.15 name `get` for a value that equals the default. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from the Chapter 999 of Volumes CCI and CCII, whose lab network and hosts it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and `fmg-203` is its host number 26. On 2026-12-05, after a check, Lab 999.3 got a step that allows a virtual machine on the tunnel, and its later steps moved down by one. Step 6 of Lab 999.1 now plans the two passwords of the SNMPv3 user and makes the manager ready for the traps. The chapter now names the three options of the labs that 8.0 added, the second syslog server and the SNMP manager among the hosts that take copies, and the FortiGate that Lab 2.14 deletes for its test. After the tenth check, on 2026-12-06, Lab 999.1 names the ports and the certificates of RADIUS and of syslog over TLS and the test administrators, Lab 999.3 sends the test message that its result names, and the chapter says that the baseline holds no profile of the labs and no test account. After a check of those corrections, on the same day, the chapter names the one test command that comes from the FortiAnalyzer reference, Lab 999.1 says where the server certificate of the unit is made, and its step 3 names Lab 2.9 beside Lab 2.5 for the authorization line of the TACACS+ entry. Since 2026-12-07 the backup command of Lab 999.4 gives the password for the content of the file. The lab has not been built |
 | The Lab column of Chapter 01 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. Corrected in ten cells on 2026-12-07, after the ninth check of the page. On 2026-12-08 it moved to the 7.6.9 CLI Reference and to FortiManager 7.6.8 or later. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-04 | Written from Chapters 01, 02, and 999 on the model of the FortiSwitch memo of Volume CCI and of the FortiAnalyzer memo of Volume CCII, as a YAML record for the Approved Scoping Memo Builder | The title became Approved Scoping Memo: FortiManager on the same day, as the owner asked, and the names of its files and of its lab diagram follow the title. Corrected on 2026-12-05, after a check, and in risk R16 on 2026-12-06, after the tenth check. Corrected in ten cells on 2026-12-07, after the ninth check of the page. On 2026-12-08 it moved to the 7.6.9 CLI Reference and to FortiManager 7.6.8 or later, and it was corrected the same day, after a review. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Started by the `/stig-volume-for` workflow, then completed from Volume CLXXII's Chapter 90, the chapter, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -1009,6 +1009,28 @@ tighten took the SNMPv3 algorithms, the syslog port and certificate name,
 the RADIUS message authenticator, and ext-auth-trusthost-override. The labs of this volume still rest on the 8.0.1 reference. The
 page passes its self-test of 485 checks in the Browser pane. The memo is a
 template, so the change adds no row to its revision history.
+
+A review of the change on the same day checked the memo against the 7.6.9
+CLI Reference and the 7.6.4 and 7.6.8 Release Notes, and found thirteen
+problems, all corrected. The one of high severity: risk R15 turned on the
+scheduled upload of the event log but did not set server-type sftp, and
+the default is FTP, which sends the records and the account password in
+plain text. Management extension applications are no longer named among
+the excluded features, because 7.6.4 removed them. The event log to a
+FortiAnalyzer now sets reliable delivery, TLS, and the certificate name,
+where the memo left a placeholder. SAML has the FortiManager as the
+service provider with signed assertions required. Risk R3 says that Labs
+2.5 and 2.12 still treat TLS for TACACS+ and SHA-256 keys for NTP as
+missing on 7.6, and must be revised before they are run. The support
+contract is FortiCare Elite or Premium. The defaults to tighten add the
+NTP key type, the FTP upload, and the event log to a FortiAnalyzer with no
+TLS, and the defaults to turn off add SCP for administrators (admin-scp).
+The FortiGuard row names the IPv6 service access option too, LDAPS needs a CA certificate,
+risk R17 names the TACACS+ port and makes the client certificate depend on
+the server, and FortiCloud single sign-on is named under config system
+saml. The clarification of scope says that "7.6.8 or later" means the
+later 7.6 patch releases, not 8.0. The page passes its self-test of 536
+checks.
 
 ## Validation and Troubleshooting
 

@@ -12,8 +12,8 @@ header:
   platforms_covered: "FortiAnalyzer-VM (one unit in the lab, and an optional second unit for log aggregation). [Hardware models, if the deployment uses them]"
   product_versions: >-
     FortiAnalyzer 7.6.8 or a later 7.6 patch release. Feature availability
-    checked against the FortiAnalyzer New Features Guides for 7.0 to 8.0.
-    Commands and defaults checked against the 7.6.9 CLI Reference; the labs
+    checked against the FortiAnalyzer 7.6 New Features Guide and the What's New
+    pages of the 7.6.9 CLI Reference. Commands and defaults checked against the 7.6.9 CLI Reference; the labs
     have not been run (risk R3). FIPS validation of 7.6 is not confirmed (risk
     R1).
   contract_company: "[Contracting organization]"
@@ -103,7 +103,7 @@ scope_and_toe_description:
 
   toe_overview:
     toe_type_and_usage: "The TOE is a central log server. It receives logs from Fortinet devices and from other systems that send syslog, keeps them for a set retention period, searches and correlates them, raises alerts, produces reports, and forwards copies to another log server."
-    major_security_features: "Log reception over TLS from authorized sources; storage quotas and retention by ADOM; log integrity checks; log forwarding and backup to another system; alerts by email; role-based administration through profiles and ADOMs; administrator authentication through RADIUS, TACACS+, LDAP, or certificates; its own audit log with remote syslog over TLS; authenticated time; SNMPv3; a warning banner. See the TOE Summary Specification."
+    major_security_features: "Log reception over TLS from authorized sources; storage quotas and retention by ADOM; log integrity checks; log forwarding and backup to another system; alerts by email; role-based administration through profiles and ADOMs; administrator authentication through RADIUS, TACACS+, LDAP, SAML single sign-on (SHA-2), or certificates; its own audit log with remote syslog over TLS; authenticated time; SNMPv3; a warning banner. See the TOE Summary Specification."
     non_toe_components_required: "The TOE needs log sources and the external services listed under Interdependency Mapping. They are outside the TOE and are handled under Inheritance."
   toe_architecture:
     description: "The TOE sits between the log sources, the services it depends on, and the systems it sends copies to."
@@ -217,10 +217,10 @@ scope_and_toe_description:
         category: Excluded (proposed)
         reason: They let an outside service reach or manage the TOE.
         required_action: "Leave disabled. Registration alone does not need them. [Confirm.]"
-      - feature: "Management extensions (for example the FortiSIEM Collector), Fabric connectors, and playbooks that act on other systems"
+      - feature: "Fabric connectors, and playbooks that act on other systems"
         category: Excluded (proposed)
-        reason: They run added software or act on systems outside the boundary.
-        required_action: "Do not install or configure, or document the use and assess it."
+        reason: "They act on systems outside the boundary. (Management extensions were removed in 7.6.3 and do not exist on the TOE.)"
+        required_action: "Do not configure, or document the use and assess it."
       - feature: "Licensed content (IOC, Outbreak Detection, Security Automation, Security Rating, OT Security)"
         category: Non-interfering (proposed)
         reason: No in-scope requirement depends on it.
@@ -232,8 +232,9 @@ scope_and_toe_description:
   clarification_of_scope:
     - >-
       The assessment covers only FortiAnalyzer 7.6.8 and later 7.6 patch
-      releases, the platforms, and the documentation versions named in this
-      memo. Earlier or later releases and other platforms are not covered.
+      releases (written "7.6.8 or later" in this memo), the platforms, and the
+      documentation versions named in this memo. Earlier releases, releases
+      after 7.6, and other platforms are not covered.
     - >-
       Only the SRG requirements selected in SRG Selection & Requirement Mapping
       are assessed. Other security-related capabilities of the FortiAnalyzer are
@@ -274,7 +275,7 @@ scope_and_toe_description:
       - number: 4
         prerequisite: "Reachable RADIUS, TACACS+, or LDAP servers, each with a unique shared secret or bind account"
         enables: "Remote administrator authentication, and the password, inactivity, and lockout rules the FortiAnalyzer cannot enforce"
-        how: "config system admin radius, tacacs, or ldap; then config system admin user"
+        how: "config system admin radius or tacacs, with protocol tls, ca-cert, and client-cert (TACACS+ over TLS from 7.6.8); config system admin ldap, with secure ldaps and ca-cert; then config system admin user"
       - number: 5
         prerequisite: "PKI: the DoW CA certificates and CRLs, and certificates for administrators and syslog senders"
         enables: "Certificate (CAC) logon, LDAPS validation, and client certificates for syslog over TLS"
@@ -290,7 +291,7 @@ scope_and_toe_description:
       - number: 8
         prerequisite: Authoritative NTP servers and their authentication keys
         enables: "Synchronized, authenticated time for receipt time stamps and the FortiAnalyzer's own records"
-        how: "config system ntp, with key-type sha256 for each server (7.6.7 or later; the default is md5)"
+        how: "config system ntp, config ntpserver: authentication enable, key-type sha256, key, and key-id for each server (key-type arrives in 7.6.7; the default is md5, and authentication defaults to disable)"
       - number: 9
         prerequisite: "A second log server or SIEM that accepts syslog over TCP with TLS"
         enables: "Real-time forwarding of collected logs, and off-loading the FortiAnalyzer's own event log"
@@ -298,7 +299,7 @@ scope_and_toe_description:
       - number: 10
         prerequisite: "Another FortiAnalyzer, when several log servers exist"
         enables: "Aggregation of log servers to one repository"
-        how: "config system log-forward (mode aggregation); config system log-forward-service"
+        how: "On the collector, config system log-forward (mode aggregation). On this unit, config system log-forward-service: accept-aggregation enable and collector-auth enable (both default to disable), then authorize the collector."
       - number: 11
         prerequisite: "An SFTP server and account"
         enables: "Log backups, configuration backups, and loading firmware images"
@@ -312,7 +313,7 @@ scope_and_toe_description:
         enables: "Use of the unit (registration is mandatory from 7.2.1)"
         how: "GUI setup wizard; check the License Information widget"
       - number: 14
-        prerequisite: "Valid FortiCare support contract"
+        prerequisite: "Valid FortiCare Elite or Premium support contract (FortiGuard object updates need one from 7.6.5)"
         enables: "Upgrades to a supported release and security updates within 30 days"
         how: "Register the contract; check with diagnose fmupdate dbcontract and diagnose license list"
 
@@ -388,7 +389,7 @@ srg_selection_and_requirement_mapping:
       - {toe_security_function: "Analysis and alerting", how_the_toe_provides_it: "Log View, FortiView, event handlers, incidents, and reports. Email alerts for capacity, silent devices, and attacks on several devices.", detail_in: "Audit Configuration", primary_srg: "CLS"}
       - {toe_security_function: "Security audit of the TOE", how_the_toe_provides_it: "The local event log records account changes and logons, and is sent to central log servers over TLS. [Events logged by default and events to enable.]", detail_in: "Audit Configuration", primary_srg: "CLS, NDM"}
       - {toe_security_function: "Cryptographic support", how_the_toe_provides_it: "TLS 1.2 or later with high-strength ciphers, SSH, SNMPv3 with SHA-2 and AES, encryption of stored private data, and FIPS-CC mode. [Validated module for the assessed build.]", detail_in: "Cryptographic Settings", primary_srg: "CLS"}
-      - {toe_security_function: "Identification and authentication", how_the_toe_provides_it: "Administrators sign in with a certificate or through RADIUS, TACACS+, or LDAP. Each has an account of their own. [Local account and password policy.]", detail_in: "Administrator Authentication", primary_srg: "CLS, NDM"}
+      - {toe_security_function: "Identification and authentication", how_the_toe_provides_it: "Administrators sign in with a certificate, through RADIUS, TACACS+, or LDAP, or through SAML single sign-on with SHA-2. Each has an account of their own. [Local account and password policy.]", detail_in: "Administrator Authentication", primary_srg: "CLS, NDM"}
       - {toe_security_function: "Security management", how_the_toe_provides_it: "Profiles and ADOMs. Trusted hosts and local-in policies. Encrypted configuration backup over SFTP.", detail_in: "Initial Setup", primary_srg: "CLS, NDM"}
       - {toe_security_function: "Protection of the TOE (timely security updates)", how_the_toe_provides_it: "A vendor-supported release, updates within 30 days, and firmware images with a valid signature.", detail_in: "Software Updates", primary_srg: "CLS"}
       - {toe_security_function: "TOE access", how_the_toe_provides_it: "A warning banner before logon, lockout after three failures, and session timeout. [Timeout and lockout values.]", detail_in: "Warning Banner", primary_srg: "CLS"}
@@ -525,10 +526,15 @@ toe_assessed_configuration_and_preparative_procedures:
     by default, from the 7.6.9 CLI Reference: ADOMs, the pre-login banner,
     encryption of private data, the log checksum, the client certificate for GUI
     logon, reliable and TLS-protected log forwarding, reliable and TLS-protected
-    syslog for its own logs, and keeping logs after a device is deleted. Three
-    defaults must be tightened: the minimum password length is 8, lockout lasts
-    60 seconds and counts by IP address, and an unregistered device is allowed
-    service. [Confirm each default on the assessed build.]
+    syslog for its own logs, and keeping logs after a device is deleted. These
+    defaults must be changed: the minimum password length is 8, lockout lasts
+    60 seconds and counts by IP address, an unregistered device is allowed
+    service, FortiAI is on (ai-mode enable), NTP authentication is off and its
+    key type is MD5, SNMPv3 authentication is SHA-1 (auth-proto sha), mail falls
+    back to plain text, syslog over TLS listens on port 514, the client
+    certificate mode is basic on both ports, forwarding waits up to 5 minutes,
+    and RADIUS and TACACS+ do not use TLS (protocol udp and tcp). [Confirm each
+    default on the assessed build.]
   log_reception_settings: >-
     TLS 1.2 or later for OFTP. Syslog over TLS on TCP 6514
     (syslog-over-tls-port 6514; the default is 514) with client certificate
@@ -556,7 +562,9 @@ toe_assessed_configuration_and_preparative_procedures:
     Administrators sign in with a certificate or through the remote
     authentication servers. SAML single sign-on, if used, signs with SHA-2
     (signature-algorithm rsa-sha256 or rsa-sha512 and digest-method sha256 or
-    sha512, and the matching idp- settings; 7.6.8 or later). [Local account and
+    sha512 when the unit is the service provider, or idp-signature-algorithm
+    and idp-digest-method when it is the identity provider; the defaults are
+    rsa-sha256 and sha256; 7.6.8 or later). [Local account and
     password policy, and break-glass account handling.]
   warning_banner: >-
     The DoW notice and consent banner is displayed before an administrator
@@ -583,7 +591,10 @@ assessment_method_evidence_and_test_configuration:
   test_procedures: >-
     Seventeen lab procedures cover the 65 mapped requirements, each with a
     positive and a negative test (Enterprise Infrastructure Encyclopedia, Volume
-    CCII, Chapters 03 and 04). They are written but have not been run.
+    CCII, Chapters 03 and 04). They are written but have not been run. Labs
+    3.7 and 3.15 still treat SHA-256 NTP keys and SHA-2 SAML signatures as gaps
+    until 8.0.0; on 7.6.8 or later both can be set, and the two labs must be
+    revised before they are run (risk R3).
   test_configuration:
     description: "The FortiAnalyzer-VM is tested in the lab configuration in Figure 1 and the table below. The topology is proposed."
     diagram: Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.png (also Approved-Scoping-Memo-FortiAnalyzer-Lab-Diagram.svg)
@@ -655,7 +666,7 @@ raid_management:
     - id: R3
       risk_or_limitation: "The commands and defaults were checked against the 7.6.9 CLI Reference, but the lab procedures, written from the 8.0.0 CLI Reference, have not been run."
       effect: "A command or default may differ on the assessed build."
-      response: "Run the labs on the assessed build. Record each difference."
+      response: "Run the labs on the assessed build. Record each difference. Revise Labs 3.7 and 3.15 first: they treat SHA-256 NTP keys (SRG-APP-000395-NDM-000347) and SHA-2 SAML signatures (SRG-APP-000610-AU-000050) as gaps until 8.0.0, while this memo relies on both on 7.6.8."
     - id: R4
       risk_or_limitation: NDM SRG applicability is not settled.
       effect: Duplicate or missing management requirements.
@@ -667,7 +678,7 @@ raid_management:
     - id: R6
       risk_or_limitation: "SHA-2 signatures for SAML arrive in 7.6.8. An earlier patch has no SHA-2 choice."
       effect: SRG-APP-000610-AU-000050 (CAT I) is not met if SAML is used on a build before 7.6.8.
-      response: "Assess 7.6.8 or later, and set the SAML signature and digest settings to SHA-2, or leave SAML off and use certificates or RADIUS."
+      response: "Assess 7.6.8 or later, and keep the SAML signature and digest settings at SHA-2 (the default), or leave SAML off and use certificates or RADIUS."
     - id: R7
       risk_or_limitation: "Lockout ends after a set time, not when an administrator releases the account."
       effect: SRG-APP-000345-AU-000400 (CAT II) is not fully met.
@@ -683,11 +694,11 @@ raid_management:
     - id: R10
       risk_or_limitation: "NTP authentication with SHA-256 arrives in 7.6.7, and the default key type is MD5."
       effect: "SRG-APP-000395-NDM-000347 (CAT II) is met only with SHA-256 keys, which an earlier patch does not offer."
-      response: "Assess 7.6.8 or later and set key-type sha256 for each NTP server."
+      response: "Assess 7.6.8 or later, and set authentication enable and key-type sha256 for each NTP server."
     - id: R11
       risk_or_limitation: "The log backup command (execute backup logs) has no schedule."
       effect: "SRG-APP-000125-AU-000300 (CAT III) depends on a person unless a scheduled upload is set."
-      response: "Schedule the upload of log files to the SFTP server (config system log settings, config rolling-regular, upload-trigger on-schedule) and of the unit's own event log (config system locallog disk setting, uploadsched), or run the backup weekly by procedure. Keep the dated files as evidence. [Confirm the scheduled upload on the assessed build.]"
+      response: "Schedule the upload of log files to the SFTP server (config system log settings, config rolling-regular: upload enable, server-type sftp, upload-trigger on-schedule) and of the unit's own event log (config system locallog disk setting: upload enable, server-type SFTP, uploadsched enable, upload-time); both default to upload off and to FTP, or run the backup weekly by procedure. Keep the dated files as evidence. [Confirm the scheduled upload on the assessed build.]"
     - id: R12
       risk_or_limitation: "Registration with FortiCloud is mandatory, and the network may have no internet access."
       effect: The unit cannot be used or licensed as planned.

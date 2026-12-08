@@ -44,7 +44,7 @@ agents, playbooks, registration), read the Volume CLXXII chapter.
 | [Chapter 03](03-central-log-server-srg-requirement-labs.md) and [Chapter 04](04-network-device-management-srg-requirement-labs.md), requirement labs | 2026-11-20 | The `/srg-labs-for` workflow: the requirements grouped into 17 labs, the chapters scaffolded by its script, and each lab written from the commands of Chapters 01 and 02 | Lab 3.8 took the trusted-client entry, the CA certificate of `ca-201`, a third negative test with a certificate of its own, and the authorization of its syslog source on 2026-12-03. Labs 3.12 and 3.13 took a first step on the same day that carries out the steps of Lab 3.8 for the syslog source. Labs 3.9, 3.10, and 3.13 took test accounts, and Labs 3.11 and 4.2 the CA certificate of `ca-201` and the TLS port of the syslog server, on the same day. On 2026-12-04, Labs 3.1, 3.15, and 4.1 took the port and the CA certificate of the RADIUS servers, Labs 3.10 and 3.12 the mail account, and Lab 4.2 the port and the certificate name of the second syslog server. Later on that day, Lab 4.1 took an administrator account for each authentication server, Lab 3.12 its alert entry, the alerts of Labs 3.10 and 3.12 a destination for the SA and one for the ISSO, Lab 3.15 a first step that looks at an account that the unit holds, and Lab 4.2 the commands for the second syslog server. On 2026-12-05, the alert entries of Labs 3.10 and 3.12 took a text criterion, Lab 4.1 a secondary RADIUS server and a negative test that starts the first server again, Lab 4.2 the level `information` for the unit's own log, Lab 3.11 the certificate name of the syslog server, the backup commands of Labs 3.14 and 4.2 the password that protects the content of the file, the Evidence lines `show`, and both chapters a list of their placeholders. On the same day, Lab 3.1 took the SSH logon as a result to record, and Lab 3.15 the step after `abort`, a logon before the account is disabled, and the account enabled again at its end. On 2026-12-07, the alert texts of Labs 3.10 and 3.12 and the banner text of Lab 3.2 took quotation marks, the Evidence lines of Labs 3.2, 3.3, 3.5, 3.6, 3.7, 3.8, and 4.1 name `get` for a value that equals the default, the negative test of Lab 4.2 names the password that it means, the list of Chapter 03 took four placeholders, and step 5 of Lab 999.1 notes the common names of the two syslog certificates. The baseline holds neither the accounts nor the certificate. The labs have not been run |
 | [Chapter 999](999-shared-lab-infrastructure.md), shared lab | 2026-11-20 | Written from the prerequisites of Chapter 01 and from Volume CCI's Chapter 999, whose lab network it reuses | The hosts moved with the plan of Volume CCI on 2026-11-24, when each lab network took a block of its own size. The Lab-Services segment is `10.200.0.32/27`, and the four hosts of this volume are its host numbers 22 to 25. Since 2026-12-04, step 2 of Lab 999.1 names RADIUS over TLS on TCP port 2083, and steps 2 and 3 ask for a test administrator with a name of its own on each authentication server. Since 2026-12-05, step 2 also puts the test administrator of `radius-201a` on `radius-201b`, and step 1 of Lab 999.4 gives the backup command the password that protects the content of the file. Since 2026-12-07, step 5 of Lab 999.1 asks the reader to note the common names of the two syslog certificates. The lab has not been built |
 | The Lab column of Chapters 01 and 02 | 2026-11-20 | Added by the script of `/srg-labs-for` from the labs' requirement rows | Regenerate whenever a lab is added, renamed, or renumbered |
-| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the Approved Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number, and its title became Approved Scoping Memo: FortiAnalyzer, which the names of its files and of its lab diagram follow. Two sentences were corrected on 2026-12-05, after a check, and one more on 2026-12-07, after the ninth check of the page. On 2026-12-08 it moved to the 7.6.9 CLI Reference and to FortiAnalyzer 7.6.8 or later. The memo lists its own open items and risks |
+| The scoping memo | 2026-12-02 | Written from Chapters 01 to 04 and 999 on the model of the FortiSwitch memo of Volume CCI, as a YAML record for the Approved Scoping Memo Builder | Corrected on 2026-12-03, after a review. Changed on 2026-12-04 as the owner asked: first two parts of the text, and then the memo became a template with no status word and no version number, and its title became Approved Scoping Memo: FortiAnalyzer, which the names of its files and of its lab diagram follow. Two sentences were corrected on 2026-12-05, after a check, and one more on 2026-12-07, after the ninth check of the page. On 2026-12-08 it moved to the 7.6.9 CLI Reference and to FortiAnalyzer 7.6.8 or later, and it was corrected the same day, after a review. The memo lists its own open items and risks |
 | 90, this chapter | 2026-11-20 | Written directly from Volume CLXXII's Chapter 90, the two chapters, and the repository history | Updated whenever the volume changes |
 
 Each chapter commit names its chapter in the subject (`Vol CLXXII Ch NN: ...`),
@@ -789,6 +789,29 @@ it needs: the syslog over TLS port 6514, forwarding in real time, STARTTLS
 for mail with no fall back to plain text, and SHA-2 for SNMPv3. The labs of this volume still rest on the 8.0.0 reference. The
 page passes its self-test of 485 checks in the Browser pane. The memo is a
 template, so the change adds no row to its revision history.
+
+A review of the change on the same day checked the memo against the 7.6.9
+CLI Reference and the 7.6.8 Release Notes. Every option name, default, and
+patch claim held. It found ten places where the memo left something out or
+had become out of date, and all ten were corrected. The assessed
+configuration now names every default that must change, where it said
+three, including ai-mode, the NTP key type, the SNMPv3 algorithm, the mail
+fall back, the syslog over TLS port, the client certificate mode,
+forwarding delay, and TLS for RADIUS and TACACS+, which prerequisite 4 now
+sets. Management extensions are no longer named among the excluded
+features, because 7.6.3 removed them. Risk R11 sets the upload on and to
+SFTP, where both default to off and FTP. The aggregation prerequisite
+turns on accept-aggregation and the authentication of collectors. The NTP
+steps turn authentication on. The SAML text says which settings apply when
+the unit is the service provider, and that SHA-2 is the default. The
+summaries list SAML among the ways to sign in. Feature availability rests
+on the 7.6 New Features Guide. The support contract is FortiCare Elite or
+Premium, which FortiGuard object updates need from 7.6.5. Risk R3 and the
+test procedures say that Labs 3.7 and 3.15 still treat SHA-256 NTP keys and
+SHA-2 SAML signatures as gaps until 8.0.0, and must be revised before they
+are run. The clarification of scope says that "7.6.8 or later" means the
+later 7.6 patch releases, not 8.0. The page passes its self-test of 536
+checks.
 
 ## Validation and Troubleshooting
 
