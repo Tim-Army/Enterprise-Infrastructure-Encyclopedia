@@ -16,11 +16,10 @@
 ### What this chapter is for
 
 This volume is planned to hold labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10
-to 14, one chapter for each of the five domains of its exam topics. Chapter 10 is written,
-and Chapters 11 to 14 are planned. This chapter comes first because every lab starts from
-the state it builds:
-the topology, its addresses, and its baseline. The lab numbers this chapter names, such as
-Lab 11.1, are the planned ones.
+to 14, one chapter for each of the five domains of its exam topics. Chapters 10 and 11 are
+written, and Chapters 12 to 14 are planned. This chapter comes first because every lab
+starts from the state it builds: the topology, its addresses, and its baseline. The lab
+numbers this chapter names from Chapter 12 on are the planned ones.
 
 The exam topics come from Cisco's *Implementing and Administering Cisco Solutions (200-301
 CCNA) v2.0* exam topics document. The [README](../README.md) of this volume records the
@@ -205,9 +204,10 @@ The address of each device in each VLAN:
 | srv3 | none | none | `172.16.30.10` |
 
 r2 serves DHCP from host numbers 100 to 199: for VLAN 10 from Lab 10.7, and for VLAN 20
-in the switching labs. Only the wireless lab (Lab 10.5) uses temporary pools on r1. In the
-DHCP lab (Lab 10.7), r1 relays to r2 over the router link; once the switching labs add the
-SVIs, sw1 and sw2 relay to `172.16.100.2`.
+in the routing labs (Chapter 12). Only the wireless lab (Lab 10.5) uses temporary pools on
+r1. In the DHCP lab (Lab 10.7), r1 relays to r2 over the router link; once the routing labs
+add VLAN 100, sw1 and sw2 relay from their SVIs to `172.16.100.2`. The switching labs
+(Chapter 11) give the clients static addresses.
 The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30, 99, 100, and 999
 and the secondary of VLAN 20; sw2 the reverse.
 

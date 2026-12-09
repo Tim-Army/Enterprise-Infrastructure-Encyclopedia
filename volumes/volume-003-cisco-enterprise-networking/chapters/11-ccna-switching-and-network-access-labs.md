@@ -16,7 +16,7 @@
 Domain 2.0 of the CCNA 200-301 v2.0 exam topics, *Switching and Network Access*, is 25
 percent of the exam. It has five objectives, and this chapter has one lab for each. All labs
 run on the CCNA lab of [Chapter 999](999-ccna-lab-infrastructure.md) and start from its
-baseline, except where a Uses line says a lab continues from the one before it.
+baseline, except where a Uses line says a lab continues from Lab 11.1.
 
 ### Objectives and labs
 
@@ -50,26 +50,35 @@ chapter turns it into the distribution and access design of Chapter 999:
   address and trips root guard.
 
 Labs 11.2 to 11.5 each say whether they start from the baseline or continue from Lab 11.1.
-Lab 999.4 resets everything.
+Lab 999.4 resets everything. To run a lab that continues from Lab 11.1 after a reset, run
+Lab 11.1 steps 2 to 4 first. Without a reset, the edge-port settings of Lab 11.2 and LLDP
+from Lab 11.3 may remain; they do no harm to the later labs.
 
 ### Shared prerequisites
 
 - The baseline of Chapter 999 (Lab 999.3), and Chapter 999's interface map for images other
   than IOL.
 - Lab 999.2's record of whether the switch image routes. If it does not, Lab 11.1's SVI
-  steps and the Layer 3 EtherChannel step cannot be run on that platform: record that, and
-  run the rest.
+  step, routed port, and Layer 3 EtherChannel cannot be run on that platform: record that,
+  and run the rest. The later labs then use Chapter 10's Block A on r1 as the gateway of
+  VLAN 10, with an `e0/2.20` subinterface in the same way for VLAN 20, and Blocks C and D
+  with `.1` in place of `.2`.
+- The routes of Lab 999.1, for the SSH check from `admin-201` in Lab 11.1. On Packet Tracer,
+  SSH from sw1 to sw2 instead.
 - A shell with root rights on the Linux nodes, as in Chapter 10. Blocks C and D below
   replace Chapter 10's Block B, with sw1's SVI as gateway.
-- Packages. Lab 11.2 needs `iproute2` on Alpine (busybox `ip` has no `type vlan`, `type
-  bond`, or `neigh replace`), and Lab 11.3 can use `lldpd`. Installing needs internet
-  access, which pc1 and pc2 do not have in this chapter: install before the lab, through
-  the platform's NAT or external connector, or use an image that already has them.
+- Packages. Labs 11.2 (on pc2) and 11.4 (on pc1) need `iproute2` on Alpine: busybox `ip`
+  has no `type bond` or `neigh replace`, and older builds have no `type vlan`. Lab 11.3 can
+  use `lldpd`. Installing needs internet access, which pc1 and pc2 do not have in this
+  chapter: install through the platform's NAT or external connector, or use an image that
+  already has them. A reset that wipes or redeploys the nodes removes the packages, so
+  install them again after it, or use such an image.
 - For the packet captures of Lab 11.4, the capture tool of your platform: CML's link
   capture, Wireshark from GNS3 or EVE-NG (EVE-NG Community needs the Client Integration
   Pack; Pro has a browser capture), `tcpdump` in the node's network namespace on
-  containerlab (`sudo ip netns exec clab-<LAB>-pc1 tcpdump -nn -e -i eth1 -w pc1.pcap` on
-  the containerlab host), or Simulation mode on Packet Tracer.
+  containerlab (`sudo ip netns exec clab-<LAB>-pc1 tcpdump -nn -i eth1 -w pc1.pcap` on the
+  containerlab host, which needs `tcpdump`; read the file with `tcpdump -nn -e -r pc1.pcap`
+  or Wireshark), or Simulation mode on Packet Tracer.
 
 ## Design Considerations
 
@@ -85,14 +94,19 @@ Lab 999.4 resets everything.
 - **Emulators have no PoE and no phones.** Lab 11.2 configures the voice VLAN and PoE
   commands where the image takes them, reads `show power inline` on Packet Tracer's 3650,
   which has PoE, and has a paper part for the rest. Neither PoE on Packet Tracer nor the IOL
-  response to `power inline` was checked.
+  response to `power inline` was checked. On Packet Tracer sw3 is a 2960, which has no PoE
+  and may refuse `switchport trunk encapsulation dot1q`: expect `power inline` to be
+  rejected there, and leave out the encapsulation line where it is.
 - **An LACP partner for a host.** An appliance with two links in an LACP bundle needs a host
   that can bond. Lab 11.2 uses a Linux bond on pc2 with a second link; Packet Tracer's PC
   has one network card, so that step is not run there. On a container platform
   (containerlab, or Docker nodes on GNS3 and EVE-NG) the `bonding` and `8021q` kernel
-  modules come from the host: load them there (`modprobe bonding`, `modprobe 8021q`).
+  modules come from the host. The kernel usually loads them on first use; if `ip link add`
+  reports an unknown type, load them on the host (`modprobe bonding max_bonds=0`, which
+  makes no stray `bond0` there, and `modprobe 8021q`). The container also needs the
+  NET_ADMIN capability, which containerlab's Linux nodes have; check it on GNS3 and EVE-NG.
 - **The east-west variant.** If the baseline includes sw4 (Chapter 999, *The east-west
-  variant*), Labs 11.3 and 11.5 have extra rows for it. With the direct link, spanning tree
+  variant*), Labs 11.3 and 11.5 have extra steps for it. With the direct link, spanning tree
   has a second loop to block. The variant makes six network devices: on CML-Free, stop r2
   while sw4 runs, as Chapter 999 says.
 
@@ -108,7 +122,7 @@ links are `eth1` and up).
 ```text
 ip addr flush dev <IF>
 ip addr add 172.16.10.100/24 dev <IF>
-ip route add default via 172.16.10.2
+ip route replace default via 172.16.10.2
 ```
 
 **Block D, pc2 on VLAN 20 with sw1's SVI as gateway:**
@@ -116,10 +130,12 @@ ip route add default via 172.16.10.2
 ```text
 ip addr flush dev <IF>
 ip addr add 172.16.20.100/24 dev <IF>
-ip route add default via 172.16.20.2
+ip route replace default via 172.16.20.2
 ```
 
-Stop any DHCP client first, as Chapter 10 says. On Packet Tracer, set the same values in
+`replace` also works where the node already has a default route, as containerlab's Linux
+nodes do through their management interface. Stop any DHCP client first, as Chapter 10
+says. On Packet Tracer, set the same values in
 the PC's IP Configuration window.
 
 ## Validation and Troubleshooting
@@ -136,6 +152,12 @@ the PC's IP Configuration window.
 | A neighbor is missing from CDP or LLDP | The protocol is off globally or on the port, or the link is down | `show cdp interface`, `show lldp`, `show lldp interface` |
 | A port is `err-disabled` | BPDU guard, or another protection | `show interfaces status err-disabled`, the log |
 | A port is `root-inconsistent` or `loop-inconsistent` | Root guard saw a better BPDU, or loop guard stopped receiving BPDUs | `show spanning-tree inconsistentports`, `show spanning-tree vlan <N>` |
+| A host cannot reach its gateway | Its port is in the wrong VLAN, or its mask puts the gateway off-subnet | `show mac address-table`, `show interfaces switchport`, the host's address and route |
+| Late collisions on one end, CRC errors on the other | A duplex mismatch | The duplex line and counters of `show interfaces` on both ends, `%CDP-4-DUPLEX_MISMATCH` |
+| One host is unreachable while its subnet is fine | A more specific route, such as a host route to `Null0` | `show ip route <ADDRESS>`, traceroute |
+
+Packet Tracer may lack `show spanning-tree inconsistentports`: read the port's state in
+`show spanning-tree vlan <N>` and the log instead.
 
 ## Security and Best Practices
 
@@ -148,6 +170,8 @@ the PC's IP Configuration window.
 - Turn CDP and LLDP off on ports that face untrusted hosts or other networks: they tell
   whoever listens the model, software version, and addresses of the switch. Keep them on
   ports where phones need them.
+- Shut unused ports and put them in an unused VLAN (999 here), so that a device plugged
+  in lands nowhere; Lab 11.2 step 6 does this on sw3.
 - Port security, DHCP snooping, and the other Layer 2 protections are objective 4.7, in
   Chapter 13.
 
@@ -223,6 +247,7 @@ they continue from this lab's end state.
     switchport mode trunk
     switchport trunk native vlan 999
     switchport trunk allowed vlan 10,20,30,99,100,999
+    switchport nonegotiate
     channel-group 1 mode active
    interface Port-channel1
     switchport trunk encapsulation dot1q
@@ -242,8 +267,8 @@ they continue from this lab's end state.
    default-gateway`, and add the SVIs. sw1:
 
    ```text
-   ip routing
    ip route 0.0.0.0 0.0.0.0 172.16.99.1
+   ip routing
    interface Vlan10
     ip address 172.16.10.2 255.255.255.0
     no shutdown
@@ -255,7 +280,9 @@ they continue from this lab's end state.
     no shutdown
    ```
 
-   sw2: the same with `.3` in place of `.2`.
+   sw2: the same with `.3` in place of `.2`. The default route goes in first, so that an
+   SSH session does not lose its return path when `ip routing` turns off `ip
+   default-gateway`; to be safe, enter this step from the console.
 4. Put pc1 on Block C and pc2 on Block D, so that both use sw1's SVIs as gateway.
 5. A routed physical port, switch to router. The only cable from sw2 to r2 is a trunk, so
    for this test turn sw2 `e0/0` into a routed port and address r2's main interface:
@@ -273,7 +300,8 @@ they continue from this lab's end state.
    `172.16.102.0/30` is a test subnet outside the address plan. While sw2 `e0/0` is routed,
    r2's VLAN 99 subinterface has no trunk to ride, so r2 is reached only by its console or
    from sw2. Undo after the test: on r2, `no ip address` on `Ethernet0/2`; on sw2,
-   `default interface Ethernet0/0`, then the trunk lines of Lab 999.3 for it.
+   `default interface Ethernet0/0`, then the trunk lines of Lab 999.3 for it. If the image
+   refuses `no switchport`, record it and skip this step.
 6. A Layer 3 EtherChannel, briefly. On sw1 and sw2, turn `Port-channel1` into a routed
    bundle and back:
 
@@ -313,12 +341,14 @@ they continue from this lab's end state.
 - In step 5, `ping 172.16.102.2` from sw2 succeeds, and `show interfaces Ethernet0/0
   switchport` on sw2 says `Switchport: Disabled`.
 - After steps 5 and 6 are undone, sw1, sw2, and sw3 still reach `172.16.99.1`, and SSH to
-  sw2 from `admin-201` works.
+  sw2 from `admin-201` works (on Packet Tracer, from sw1).
 
 **Negative test.** Stage each fault, read it, and undo it before the next:
 
 1. On sw1 and sw2, `channel-group 1 mode passive` on both members: no bundle forms. Read
-   `show etherchannel summary` and `show lacp internal`. Set both back to `active`.
+   `show etherchannel summary` and `show lacp internal`. Members flagged `(I)` still forward
+   as two separate trunks, and spanning tree blocks one, so traffic still flows; members
+   flagged `(s)` carry nothing. Set both back to `active`.
 2. On sw2 `Ethernet0/2` only, `switchport trunk native vlan 99`. Read the member's flag
    (suspended, or stand-alone) and the log. Undo.
 3. On sw1, shut both members, `no channel-group 1`, then `channel-group 1 mode on` on both
@@ -327,13 +357,16 @@ they continue from this lab's end state.
    EtherChannel misconfiguration guard may err-disable its side (`channel-misconfig`).
    Read both ends and the log. Undo: the same steps back to `mode active`, and `shutdown`
    and `no shutdown` on `Port-channel1` if it was err-disabled.
-4. On sw1, `switchport trunk allowed vlan remove 20` on `Port-channel1`. Nothing breaks: sw2's
-   `Vlan20` stays up through its trunks to sw3 and r2, and VLAN 20 between sw1 and sw2 now
-   runs through sw3. Read `show interfaces trunk` on both (VLAN 20 is gone from `Po1`'s
-   lists) and `show spanning-tree vlan 20` on sw3, where both uplinks now forward because the
-   loop is gone in VLAN 20. Undo with `switchport trunk allowed vlan add 20`.
-5. On sw1, `no vlan 30`. `Vlan30` goes `up/down`, and VLAN 30 leaves the active list of
-   every trunk on sw1. Read both. Recreate it with `vlan 30` and `name Servers`.
+4. On sw1, `switchport trunk allowed vlan remove 20` on `Port-channel1`. Nothing breaks:
+   sw2's `Vlan20` stays up through its trunks to sw3 and r2, and VLAN 20 between sw1 and sw2
+   now runs through sw3. Read `show interfaces trunk` on both: on sw1, VLAN 20 is gone from
+   all three lists of `Po1`; on sw2 it is still allowed and forwarding, because each end
+   sets its own allowed list and sw1 drops what sw2 sends. Read `show spanning-tree vlan 20`
+   on sw3, where both uplinks now forward because the loop is gone in VLAN 20. Undo with
+   `switchport trunk allowed vlan add 20`.
+5. On sw1, `no vlan 30`. `Vlan30` goes `up/down`, VLAN 30 leaves the active list of every
+   trunk on sw1, and srv3's port `e1/0` goes inactive. Read all three, and `show vlan brief`
+   on sw2, which should still have VLAN 30. Recreate it with `vlan 30` and `name Servers`.
 6. On sw1, `no ip routing`. pc1 can no longer reach pc2. Read `show ip route`. Undo with
    `ip routing`, and add `ip route 0.0.0.0 0.0.0.0 172.16.99.1` again if it is gone.
 
@@ -341,7 +374,7 @@ they continue from this lab's end state.
 the ping and traceroute of the positive test, the routed port and routed bundle, and for each
 fault the output that showed it.
 
-**Return to baseline.** Lab 999.4, unless the next lab continues from here.
+**Return to baseline.** Lab 999.4, unless a later lab continues from here.
 
 ### Lab 11.2 — Edge ports: hosts, access points, phones, virtualized hosts, and appliances
 
@@ -362,11 +395,14 @@ step 5, a second link from sw3 `e1/1` to pc2, added in the emulator with pc2 sto
 add an interface in the node's Interfaces pane; on GNS3, Configure, Network, and raise the
 adapter count; on EVE-NG, Edit and raise the Ethernet count; then add the link. On
 containerlab, add the link to the topology file and run `containerlab deploy --reconfigure`,
-which rebuilds every node, so do it before you start. On containerlab `<IF2>` is `eth2`.
+which rebuilds every node, so do it before you start (`containerlab tools veth create`
+can add a link without a redeploy, where your version has it). On containerlab `<IF2>` is
+`eth2`.
 Packet Tracer cannot run step 5: its PC has one network card. On Packet Tracer, sw3's
 `e1/2` and `e1/3`, which Chapter 999's map does not name, are `fa0/3` and `fa0/4`.
 
-Run each negative test where its step says, before that step's undo.
+Run negative tests 1 and 2 after step 2, and negative tests 3 and 4 where their steps say,
+before that step's undo.
 
 **Configure.**
 
@@ -393,8 +429,9 @@ Run each negative test where its step says, before that step's undo.
    ```
 
    VLAN 20 is the plan's Voice-IoT VLAN. A port with nothing connected stays shut down. An
-   IoT device or a small printer may draw PoE (`power inline auto`); a desktop does not, and
-   `power inline never` on its port stops the switch from offering power.
+   IoT device or a small printer may draw PoE (`power inline auto`). A desktop does not: on
+   a desktop-only port, `power inline never` stops the switch from offering power. It is not
+   set on `e0/2`, because step 2 puts a phone there.
 2. **IP phone.** On sw3 `e0/2`, pc1's port, add a voice VLAN, as if pc1 were plugged into a
    phone's PC port:
 
@@ -473,9 +510,9 @@ Run each negative test where its step says, before that step's undo.
    ip addr add 172.16.20.100/24 dev <IF>.20
    ```
 
-   On Packet Tracer, use a Server with the port as a trunk, and record that the PC cannot
-   tag. Run the positive test of step 4 and negative test 3, then undo:
-   `ip link del <IF>.10`, `ip link del <IF>.20`, Block D on pc2, and on sw3 `default interface
+   On Packet Tracer, configure sw3's side only, and record that neither the PC nor the
+   Server can tag. Run the positive test of step 4 and negative test 3, then undo: `ip link
+   del <IF>.10`, `ip link del <IF>.20`, Block D on pc2, and on sw3 `default interface
    Ethernet0/3` and the access lines of Lab 999.3.
 5. **Network appliance with an LACP bundle.** An appliance such as a server, a firewall, or
    a storage array often has two links in an LACP bundle. On sw3, bundle `e0/3` and `e1/1`
@@ -506,15 +543,30 @@ Run each negative test where its step says, before that step's undo.
    ip link set <IF2> master bond0
    ip link set bond0 up
    ip addr add 172.16.20.100/24 dev bond0
-   ip route add default via 172.16.20.2
+   ip route replace default via 172.16.20.2
    ```
 
    If the kernel has no bonding support, record it and read sw3's side alone: the members
    stay `(I)` or `(s)` with no partner. Run the positive test of step 5 and negative test 4,
-   then undo: on pc2, `ip link del bond0`, `ip link set <IF> up`, `ip link set <IF2> down`,
-   and Block D (deleting the bond takes its members down); on sw3, shut the members, `no
-   interface Port-channel2`, `default interface range Ethernet0/3 , Ethernet1/1`, the access
-   lines of Lab 999.3 on `e0/3`, and `shutdown` on `e1/1`.
+   then undo: on pc2, `ip link del bond0` (which takes its members down), `ip link set <IF>
+   up`, `ip link set <IF2> down`, and Block D; on sw3, shut the members, `no interface
+   Port-channel2`, `default interface range Ethernet0/3 , Ethernet1/1`, and the access lines
+   of Lab 999.3 on `e0/3`. On EVE-NG and containerlab, a reset does not remove the link
+   and network card you added: delete them, and put the containerlab topology file back.
+6. **Unused ports.** On sw3, put every port with no host or link in VLAN 999 and shut it:
+   `e1/1` once step 5 is undone, and `e1/0` unless the east-west variant uses the direct
+   link. For example:
+
+   ```text
+   interface Ethernet1/1
+    description unused
+    switchport mode access
+    switchport access vlan 999
+    shutdown
+   ```
+
+   A device plugged into such a port gets no link, and if the port is ever enabled by
+   mistake, it lands in a VLAN with no gateway and no hosts.
 
 **Paper part: PoE.** An emulator has no power. Answer from Cisco's documents or a real
 switch, and name the source: the power classes of 802.3af, 802.3at, and 802.3bt, and the
@@ -531,28 +583,32 @@ an IP phone to a 3650 port and record `show power inline`.
   `show mac address-table interface Ethernet0/3` on sw3 shows pc2's MAC address in both
   VLANs.
 - In step 5, `show etherchannel summary` on sw3 shows `Po2(SU)` with both members `(P)`,
-  `cat /proc/net/bonding/bond0` on pc2 shows sw3's system MAC address (`Partner Mac Address`,
-  under `802.3ad info`), and pc2
-  pings `172.16.20.2` with either link shut down on sw3.
+  `cat /proc/net/bonding/bond0` on pc2 shows sw3's system MAC address (`Partner Mac
+  Address`, under `802.3ad info`), and pc2 pings `172.16.20.2` with either link down. Take
+  a link down on pc2 (`ip link set <IF2> down`), which `miimon` sees at once; shutting it on
+  sw3 may not take pc2's end down on an emulator, and then failover waits for LACP (about 3
+  seconds with `lacp_rate fast`). Record the loss.
 
 **Negative test.** Stage each fault, read it, and undo it before the next:
 
-1. pc1's port in the wrong VLAN: `switchport access vlan 20` on sw3 `e0/2`. pc1 cannot ping
-   its gateway, and `show mac address-table` shows its MAC in VLAN 20. Undo.
+1. pc1's port in the wrong VLAN: `switchport access vlan 30` on sw3 `e0/2` (not 20, the
+   voice VLAN of that port). pc1 cannot ping its gateway, and `show mac address-table` shows
+   its MAC in VLAN 30. Undo.
 2. A VLAN that does not exist: `switchport access vlan 50` on `e0/2`. Read `show interfaces
    Ethernet0/2 switchport` and the log (the switch may create VLAN 50, or call the port
    inactive). Undo, and `no vlan 50` if it was created.
 3. In step 4, leave VLAN 10 out of the trunk's allowed list: `<IF>.10` gets nothing. Undo.
-4. In step 5, set pc2's bond to `mode balance-rr`: delete the bond, bring both members down,
-   and recreate it with the lines of step 5 in that mode. sw3 gets no LACP partner, and its
-   members are suspended or stand-alone. Read both sides. Undo the same way, with `mode
-   802.3ad miimon 100 lacp_rate fast`.
+4. In step 5, set pc2's bond to round robin: `ip link del bond0`, then `ip link add bond0
+   type bond mode balance-rr miimon 100` (no `lacp_rate`, which only 802.3ad accepts), and
+   the remaining lines of step 5. sw3 gets no LACP partner, and its members are suspended
+   or stand-alone. Read both sides. Undo the same way, with the `ip link add` line of step
+   5.
 
 **Evidence.** The running configuration of each edge port, `show interfaces status`, `show
 interfaces switchport` for the phone port, the trunk and bond outputs, the PoE answers, and
 for each fault the output that showed it.
 
-**Return to baseline.** Lab 999.4, unless the next lab continues from here.
+**Return to baseline.** Lab 999.4.
 
 ### Lab 11.3 — Validate the documentation with CDP and LLDP
 
@@ -595,12 +651,17 @@ check the sw4 rows in a separate pass.
    Record what yours does.
 5. Optionally, on pc1, install and start `lldpd`: `apk add lldpd` and `rc-service lldpd
    start` on Alpine; `apt-get update` and `apt-get install lldpd` on Ubuntu, which starts
-   it; or run `lldpd` directly in a container with no init system. sw3 then lists pc1 under
-   LLDP but not CDP, because lldpd's CDP support is off by default.
+   it; or run `lldpd` directly where the image has no init system. sw3 then lists pc1 under
+   LLDP. Record whether it also appears under CDP: lldpd sends CDP only when started with
+   `-c`, which the service's options file may set.
 
-**Positive test.** Every link of the Links table that is up appears in your table with both
-ends agreeing between documentation, CDP, and LLDP. The shut links (sw1 to sw2 link 2 in the
-baseline, and the unused ports) do not appear, and you say why.
+**Positive test.** Every link between network devices that is up (r1 to r2, r1 to sw1, r2
+to sw2, sw1 to sw2, sw1 and sw2 to sw3, and the sw4 links in the east-west variant) appears
+in your table with both ends agreeing between documentation, CDP, and LLDP. Links to hosts
+and to `ext` show no neighbor, because those ends send neither protocol (pc1 under LLDP if
+lldpd runs); check them with `show mac address-table` instead. A shut link does not appear,
+and you say why: from the baseline that includes sw1 to sw2 link 2, which from Lab 11.1's
+end state is up as a member of `Po1` and appears on both `e0/1` and `e0/2`.
 
 **Negative test.** Stage each fault and undo it before the next:
 
@@ -619,7 +680,8 @@ baseline, and the unused ports) do not appear, and you say why.
 
 **Evidence.** Your table, with the outputs behind it, and for each fault what changed.
 
-**Return to baseline.** Lab 999.4 (or `no lldp run` everywhere, if you continue).
+**Return to baseline.** Lab 999.4 (or `no lldp run` everywhere and stop `lldpd` on pc1, if
+you continue).
 
 ### Lab 11.4 — Troubleshoot with show commands, logs, ping, traceroute, and packet capture
 
@@ -652,7 +714,8 @@ SVIs). The packet capture tool of your platform.
    - On pc1: `ip addr`, `ip route`, `ip neigh`.
 3. Extended ping and traceroute from sw1. In privileged EXEC mode, enter `ping` alone and
    answer the prompts: target `172.16.99.1`, repeat 20, size 1400, source `Vlan10`, and set
-   the DF bit. Then the one-line form, and a traceroute:
+   the DF bit. The other prompts set the timeout, the type of service, the data pattern, and
+   a sweep of sizes. Then the one-line form, and a traceroute:
 
    ```text
    ping 172.16.99.1 source Vlan10 repeat 20 size 1400 df-bit
@@ -661,14 +724,17 @@ SVIs). The packet capture tool of your platform.
 
    Then `ping 172.16.99.1 source Vlan99`. Expect the ping sourced from `Vlan10` to fail and
    the one from `Vlan99` to succeed: r1 has no route back to `172.16.10.0/24` yet. That is
-   the point of choosing the source.
+   the point of choosing the source: on any router or Layer 3 switch, the reply returns to
+   the source address, so the source tests the return route for that subnet.
 4. Capture. On the link from sw3 `e0/2` to pc1, start a capture with your platform's tool,
    and on the sw3 uplink that `show spanning-tree vlan 10` on sw3 shows as its root port.
+   The roots are still the defaults here; if sw3 is the root of VLAN 10, it has no root
+   port: capture on `e0/0`, toward sw1, and record that sw3 won by its MAC address.
    On pc1, `ip neigh flush dev <IF>`, so that the ARP exchange is captured, then ping
    `172.16.20.100` and stop the captures. On Packet Tracer, use Simulation mode: Edit
    Filters, select ARP and ICMP only, and open a PDU at the trunk to see its 802.1Q header.
-   Where the image supports it, an IOS XE embedded packet
-   capture works too (not checked on IOL):
+   Where the image supports it, an IOS XE embedded packet capture works too (not checked
+   on IOL):
 
    ```text
    monitor capture CAP interface Ethernet0/2 both
@@ -708,7 +774,7 @@ each before the next.
 
 **Evidence.** Steps 2 to 4, and for each fault the symptom, the tool, and the output.
 
-**Return to baseline.** Lab 999.4, unless the next lab continues from here.
+**Return to baseline.** Lab 999.4.
 
 ### Lab 11.5 — Rapid PVST+: roots, roles, states, PortFast, and the guards
 
@@ -768,8 +834,7 @@ east-west variant, sw4 and pc3 too; on CML-Free, stop r2, which this lab does no
    segment, so it cannot appear on this lab's point-to-point links; a shut port has the
    **disabled** role; a PortFast port shows `Edge` in its type. The legacy 802.1D states
    disabled, blocking, and listening all map to the Rapid PVST+ state **discarding**.
-5. **PortFast and BPDU guard** on the edge ports of sw3 (and sw4), if Lab 11.2 has not set
-   them, per port:
+5. **PortFast and BPDU guard** on the edge ports of sw3 (and sw4), per port:
 
    ```text
    interface range Ethernet0/2 - 3
@@ -781,8 +846,7 @@ east-west variant, sw4 and pc3 too; on CML-Free, stop r2, which this lab does no
    default`, which apply to every access port. Images that want the `edge` keyword take
    `spanning-tree portfast edge`, `spanning-tree portfast edge trunk`, `spanning-tree
    portfast edge default`, and `spanning-tree portfast edge bpduguard default`; record
-   which form yours takes. Read `show spanning-tree interface
-   Ethernet0/2 detail`.
+   which form yours takes. Read `show spanning-tree interface Ethernet0/2 detail`.
 6. **Root guard** on the distribution ports that face the access layer, so that no access
    switch can become root. sw1 `e0/3` and sw2 `e0/3` (and sw1 `e1/1`, sw2 `e1/0` for sw4):
 
@@ -799,16 +863,19 @@ east-west variant, sw4 and pc3 too; on CML-Free, stop r2, which this lab does no
     spanning-tree guard loop
    ```
 
-   or globally with `spanning-tree loopguard default`.
+   or globally with `spanning-tree loopguard default`. In the east-west variant, set it on
+   sw4's uplinks too, and on sw3 `e1/0` and sw4 `e1/0` with the direct link.
 
 **Positive test.**
 
-- `show spanning-tree root` on every switch names sw1 as root of VLANs 10, 30, 99, and 100,
-  and sw2 of VLAN 20.
+- `show spanning-tree root` on every switch names sw1 as root of VLANs 10, 30, 99, 100, and
+  999, and sw2 of VLAN 20.
 - Your prediction of step 4 matches, or you can explain each difference.
-- Shut sw1 `e0/3`: sw3's alternate port to sw2 becomes its root port for VLAN 10 within a
-  second or two, and a continuous ping from pc1 to `172.16.10.2` loses no more than a few
-  packets. Record how many. `no shutdown` again.
+- Shut sw3 `e0/0`, so that sw3 sees its own link go down: its alternate port to sw2 becomes
+  its root port for VLAN 10 within a second or two, and a continuous ping from pc1 to
+  `172.16.10.2` loses no more than a few packets. Record how many. `no shutdown` again.
+  Shutting sw1's end instead may leave sw3's end up on an emulator; loop guard then blocks
+  `e0/0` after about 6 seconds of missed BPDUs before `e0/1` takes over.
 - `show spanning-tree interface Ethernet0/2 portfast` on sw3 says enabled, and the port goes
   straight to forwarding when pc1's link comes up.
 
@@ -817,14 +884,16 @@ east-west variant, sw4 and pc3 too; on CML-Free, stop r2, which this lab does no
 1. **Root guard.** On sw3, `spanning-tree vlan 10 priority 0`. sw1 and sw2 put their ports
    to sw3 in `root-inconsistent` for VLAN 10: read `show spanning-tree inconsistentports`
    and the `%SPANTREE-2-ROOTGUARD_BLOCK` log. sw3 becomes an island in VLAN 10, so pc1
-   loses its gateway until the fault is undone. Remove the priority and read the ports
-   recover on their own.
+   loses its gateway until the fault is undone. In the east-west variant with the direct
+   link, sw4 makes `e1/0` its root port, sw1 `e1/1` and sw2 `e1/0` go `root-inconsistent`
+   too, and sw4 and pc3 join the island. Remove the priority and read the ports recover on
+   their own.
 2. **BPDU guard.** On sw3, turn on `spanning-tree bpduguard enable` on `e1/0` in the
    east-west variant with the direct link, or temporarily on uplink `e0/1`. The BPDUs from
    the other switch put it in `err-disabled`. Read `show interfaces status err-disabled` and
-   the log. Remove the line, then `shutdown` and `no shutdown`. Optionally set
-   `errdisable recovery cause bpduguard` and `errdisable recovery interval 30` and watch it
-   recover.
+   the log. Remove the line, then `shutdown` and `no shutdown`. To watch automatic recovery
+   instead, set `errdisable recovery cause bpduguard` and `errdisable recovery interval 30`
+   before you remove the line, remove it, and wait without shutting the port.
 3. **Loop guard.** On sw2 `e0/3`, `spanning-tree bpdufilter enable`, so that sw2 stops
    sending BPDUs to sw3 in every VLAN. sw3's port `e0/1`, alternate in VLANs 10, 30, 99,
    100, and 999, would otherwise move to forwarding and make a loop; loop guard puts it in
