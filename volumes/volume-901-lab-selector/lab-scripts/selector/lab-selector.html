@@ -11176,7 +11176,41 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var TAG_KEEP = /(https?:\/\/[^\s"'<>)\]`]+|data-node="[^"]*")/;
   var REPO_BLOB = 'https://github.com/Tim-Army/Enterprise-Infrastructure-Encyclopedia/blob/main/';
   var VOLUME_DIR = 'volumes/volume-201-fortiswitch-stig-and-srg-mapping/';
-  var RESERVED_VLANS = [1, 2001, 2002, 2003, 2004, 2005, 4095].concat(NOHOST.map(function (n) { return n.id; }));
+  // VLAN 1 is the default VLAN of a switch, and 4095 is no VLAN ID. Every VLAN of the lab can take another VLAN ID.
+  var RESERVED_VLANS = [1, 4095];
+  // The VLANs of the lab other than those of the shared segments, each named by the VLAN ID that Chapter 999 gives it:
+  // the VXLAN tenant network (its VNI keeps the number of its VLAN ID), the routed links L1 to L5 (the range in the
+  // VLAN column of the Routed-Links row), and the VLANs that carry no hosts. Each one can take a VLAN ID that you set,
+  // as a shared segment can.
+  var ROUTED_VLANS = (function () {
+    var n = (LABDATA.networks || []).filter(function (x) { return x.name === 'Routed-Links'; })[0], r = /^(\d+)-(\d+)$/.exec(n ? String(n.vlan) : ''), out = [];
+    if (r) for (var i = +r[1]; i <= +r[2]; i++) out.push(i);
+    return out;
+  })();
+  var OTHER_VLANS = (NET.vxlan >= 0 ? [NET.vxlan] : []).concat(ROUTED_VLANS, NOHOST.map(function (n) { return n.id; }));
+  var VLAN_KEYS = SEGMENTS.concat(OTHER_VLANS);
+  // The native VLAN of the trunks, the VLAN without hosts that Chapter 999 calls Native-Dead.
+  var NATIVE_VLAN = (NOHOST.filter(function (n) { return n.name === 'Native-Dead'; })[0] || { id: 99 }).id;
+  // The name of a VLAN of the lab in a sentence, and the short name of its row in the IP addressing section.
+  function vlanLabel(k) {
+    if (SEGMENTS.indexOf(k) >= 0) return 'segment ' + k;
+    if (k === NET.vxlan) return 'the VXLAN tenant network';
+    if (ROUTED_VLANS.indexOf(k) >= 0) return 'routed link L' + (ROUTED_VLANS.indexOf(k) + 1);
+    var n = NOHOST.filter(function (x) { return x.id === k; })[0];
+    return n ? 'the ' + n.name + ' VLAN' : 'VLAN ' + k;
+  }
+  function vlanName(k) {
+    if (k === NET.vxlan) return NET_NAME[k] + ' (VLAN and VNI)';
+    if (ROUTED_VLANS.indexOf(k) >= 0) return 'Routed link L' + (ROUTED_VLANS.indexOf(k) + 1);
+    var n = NOHOST.filter(function (x) { return x.id === k; })[0];
+    return n ? n.name + ' (no hosts)' : SEGNAMES[k] || String(k);
+  }
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // VLAN IDs in a sentence: "2001 to 2005" while they follow each other, as in the chapters, and a list when not.
+  function vlanSpan(ids, sep) {
+    var run = ids.length > 2 && ids.every(function (x, i) { return x === ids[0] + i; });
+    return run ? ids[0] + (sep || ' to ') + ids[ids.length - 1] : sep === '-' ? ids.join(', ') : listAnd(ids.map(String));
+  }
   var DEFAULT_KEY_WIN = '~\\.ssh\\id_ed25519.pub';
 
   var PLATFORMS = {
@@ -11342,6 +11376,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       state.vms[vm.name] = { include: true, name: vm.name, vcpu: String(vm.vcpu), mem: String(vm.memory_mb / 1024), disk: String(vm.disk_gb), override: false, flavor: '', addr: {}, touched: {} };
     });
     SEGMENTS.forEach(function (s) { state.vlans[s] = ''; state.vlanOn[s] = false; state.subnetOn[s] = false; state.subnets[s] = ''; });
+    OTHER_VLANS.forEach(function (k) { state.vlans[k] = ''; state.vlanOn[k] = false; });
   }
   // The supernet that you type holds three things: the IPv4 block (its first two octets), where the subnets start (its
   // first address), and its size when it has a prefix length. Without one, the page picks the smallest size.
@@ -11590,35 +11625,29 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return res;
   }
 
-  // The lab networks that have a VLAN ID of their own: the shared segments, and the VXLAN tenant network, whose VNI
-  // has the same number. In Chapter 999 the VLAN ID of such a network is its number in the Segments table.
-  var VLAN_NETS = SEGMENTS.concat(NET.vxlan >= 0 ? [NET.vxlan] : []);
-  function vlanReason(n) {
-    return n === 1 ? 'the default VLAN of a switch' : NOHOST.some(function (x) { return x.id === n; }) ? 'a VLAN of the lab that carries no hosts' : n >= 2001 && n <= 2005 ? 'a VLAN of the routed links' : 'reserved';
-  }
-
-  // The VLAN ID of each shared segment. It is the number of the segment, as in Chapter 999, wherever the subnet of the
-  // segment lies. A segment whose Override box is selected takes the VLAN ID you type. The VXLAN tenant network has a
-  // VLAN ID and a VNI of its own number.
+  // The VLAN ID of each VLAN of the lab. In Chapter 999 it is the number of the shared segment, the number of the
+  // VXLAN tenant network (whose VNI has the same number), the VLAN of a routed link (2001 to 2005), or the number of a
+  // VLAN that carries no hosts (60 and 99), wherever the subnets lie. A VLAN whose Override box is selected takes the
+  // VLAN ID you type, and the VNI of the VXLAN tenant network follows its VLAN ID. The VXLAN tenant network has a
+  // VLAN only in a build that uses it, so the subnets come first.
   function vlanCheck(sub) {
     var res = { eff: {}, def: {}, err: {}, on: {}, any: false, own: [], vx: null }, used = {}, on = state.vlanOn || {};
-    function bad(n) { return isNaN(n) || n < 2 || n > 4094 ? 'Use a VLAN ID from 2 to 4094' : RESERVED_VLANS.indexOf(n) >= 0 ? 'VLAN ' + n + ' is ' + vlanReason(n) : ''; }
-    if (NET.vxlan >= 0 && sub.at[NET.vxlan] !== undefined) { res.vx = NET.vxlan; used[res.vx] = NET_NAME[NET.vxlan]; }
-    // The segments that keep their number come first, so a VLAN ID that you type is the one that gives way.
-    SEGMENTS.forEach(function (s) {
-      res.def[s] = s; res.on[s] = !!on[s];
-      if (!res.on[s]) { res.eff[s] = s; used[s] = 'segment ' + s; }
-    });
-    SEGMENTS.forEach(function (s) {
-      if (!res.on[s]) return;
-      var t = String(state.vlans[s] === undefined ? '' : state.vlans[s]).trim(), n = /^\d+$/.test(t) ? parseInt(t, 10) : NaN, msg = bad(n);
+    function bad(n) { return n === 1 ? 'VLAN 1 is the default VLAN of a switch' : isNaN(n) || n < 2 || n > 4094 || RESERVED_VLANS.indexOf(n) >= 0 ? 'Use a VLAN ID from 2 to 4094' : ''; }
+    var keys = VLAN_KEYS.filter(function (k) { return k !== NET.vxlan || sub.at[k] !== undefined; });
+    VLAN_KEYS.forEach(function (k) { res.def[k] = k; res.eff[k] = k; res.on[k] = !!on[k]; });
+    // The VLANs that keep the number of the chapters come first, so a VLAN ID that you type is the one that gives way.
+    keys.forEach(function (k) { if (!res.on[k]) used[k] = vlanLabel(k); });
+    keys.forEach(function (k) {
+      if (!res.on[k]) return;
+      var t = String(state.vlans[k] === undefined ? '' : state.vlans[k]).trim(), n = /^\d+$/.test(t) ? parseInt(t, 10) : NaN, msg = bad(n);
       if (!msg && used[n]) msg = 'VLAN ' + n + ' is already the VLAN of ' + used[n];
-      if (msg) { res.err[s] = msg + '. VLAN ' + s + ', the number of the segment, is used'; n = s; if (!used[n]) used[n] = 'segment ' + s; }
-      else { used[n] = 'segment ' + s; res.own.push(s); }
-      res.eff[s] = n;
+      if (msg) { res.err[k] = msg + '. VLAN ' + k + ', ' + (SEGMENTS.indexOf(k) >= 0 ? 'the number of the segment' : 'the VLAN ID in the chapters') + ', is used'; n = k; if (!used[n]) used[n] = vlanLabel(k); }
+      else { used[n] = vlanLabel(k); res.own.push(k); }
+      res.eff[k] = n;
     });
-    // Whether a VLAN ID differs from the one in the chapters, where a segment and its VLAN have one number.
-    SEGMENTS.forEach(function (s) { if (res.eff[s] !== s) res.any = true; });
+    if (NET.vxlan >= 0 && sub.at[NET.vxlan] !== undefined) res.vx = res.eff[NET.vxlan];
+    // Whether a VLAN ID differs from the one in the chapters.
+    VLAN_KEYS.forEach(function (k) { if (res.eff[k] !== k) res.any = true; });
     return res;
   }
 
@@ -11855,6 +11884,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
       if (out.vlan.own.indexOf(s) >= 0) out.warnings.push('Segment ' + s + ' uses VLAN ' + out.vlan.eff[s] + ', which you set. Make the same change on the switches.');
       if (out.sub.typed.indexOf(s) >= 0) out.warnings.push('Segment ' + s + ' uses the subnet ' + out.sub.cidr[s] + ', which you set. The page places the other lab networks around it.');
     });
+    OTHER_VLANS.forEach(function (k) {
+      if (out.vlan.err[k]) out.errors.push('VLAN for ' + vlanLabel(k) + ': ' + out.vlan.err[k]);
+      if (out.vlan.own.indexOf(k) >= 0) out.warnings.push(capFirst(vlanLabel(k)) + ' uses VLAN ' + out.vlan.eff[k] + (k === NET.vxlan ? ' and VNI ' + out.vlan.eff[k] : '') + ', which you set. Make the same change on the switches.');
+    });
     out.addr = addrCheck(out, p4v);
     // The hosts that no script builds, with their addresses in this build.
     out.hosts = handHosts(out, p4v, v6ok ? state.v6 : OLD_V6);
@@ -11988,14 +12021,20 @@ document.getElementById("eieBack").addEventListener("click", function () {
       });
       return vm;
     });
-    // VLAN numbers for the shared segments.
-    var map = {};
+    // VLAN numbers. vlan_segments maps the VLAN ID of a shared segment that was set to the number of the segment, and
+    // make-seed.py takes the gateway address of a trunk VLAN from it. vlan_ids maps each other VLAN of the lab whose
+    // VLAN ID was set (the VXLAN tenant network, a routed link, a VLAN without hosts) from its VLAN ID in Chapter 999
+    // to the one of this build. A NIC of a machine on such a VLAN (a routed link of a peer) takes the new VLAN ID.
+    var map = {}, ids = {};
     SEGMENTS.forEach(function (s) { if (v.vlan.eff[s] !== s) map[v.vlan.eff[s]] = s; });
+    OTHER_VLANS.forEach(function (k) { if (v.vlan.eff[k] !== k) ids[k] = v.vlan.eff[k]; });
+    var newVlan = function (id) { return VLAN_KEYS.indexOf(id) >= 0 ? v.vlan.eff[id] : id; };
     m.vms.forEach(function (vm) {
-      vm.nics.forEach(function (n) { if (n.vlan && SEGMENTS.indexOf(n.vlan) >= 0) n.vlan = v.vlan.eff[n.vlan]; });
-      if (vm.bridge_trunks) vm.bridge_trunks.vlans = vm.bridge_trunks.vlans.map(function (id) { return SEGMENTS.indexOf(id) >= 0 ? v.vlan.eff[id] : id; });
+      vm.nics.forEach(function (n) { if (n.vlan) n.vlan = newVlan(n.vlan); });
+      if (vm.bridge_trunks) vm.bridge_trunks.vlans = vm.bridge_trunks.vlans.map(newVlan);
     });
     if (Object.keys(map).length) m.vlan_segments = map; else delete m.vlan_segments;
+    if (Object.keys(ids).length) m.vlan_ids = ids; else delete m.vlan_ids;
     // The block of every lab network of this build. make-seed.py takes the segment of an address and its host number
     // from this list, and with them the IPv6 address.
     m.segments = v.sub.inUse.map(function (id) { return { id: id, name: NET_NAME[id], ipv4: v.sub.cidr[id] }; });
@@ -12262,6 +12301,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (m.ipv4_prefix !== OLD_V4) lines.push('IPv4 block: ' + OLD_V4 + '.0.0/16 is now ' + m.ipv4_prefix + '.0.0/16. Every address starting with ' + OLD_V4 + '. starts with ' + m.ipv4_prefix + '. instead.');
     if (m.ipv6_prefix !== OLD_V6) lines.push('IPv6 prefix: ' + OLD_V6 + ' is now ' + m.ipv6_prefix + '. Every IPv6 address of the lab uses the new prefix.');
     SEGMENTS.forEach(function (s) { if (v.vlan.eff[s] !== s) lines.push('VLAN: segment ' + s + ' uses VLAN ' + v.vlan.eff[s] + ', not ' + s + ', which you set. Create VLAN ' + v.vlan.eff[s] + ' on both switches and in the trunks.'); });
+    OTHER_VLANS.forEach(function (k) {
+      var e = v.vlan.eff[k];
+      if (e !== k) lines.push('VLAN: ' + vlanLabel(k) + ' uses VLAN ' + e + (k === NET.vxlan ? ' and VNI ' + e : '') + ', not ' + k + ', which you set. Use VLAN ' + e + (k === NET.vxlan ? ' and VNI ' + e : '') + ' on both switches wherever the chapters use ' + k + '.');
+    });
     if (on.start && !r.err.start) lines.push('Lab network range: the subnets start at ' + r.start + ', not at ' + r.auto.start + '.');
     if (on.net && !r.err.net) lines.push('Lab network range: the supernet is ' + r.cidr + ', which you set. The smallest block is ' + r.auto.cidr + '.');
     v.sub.typed.forEach(function (s) { lines.push('Subnet: segment ' + s + ' is ' + v.sub.cidr[s] + ', which you set. Its gateway is ' + v.sub.gw[s] + ', and every address in the segment moves with it.'); });
@@ -12602,16 +12645,33 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (p4 !== OLD_V4) text = text.replace(new RegExp('(^|[^0-9.])' + escRe(OLD_V4) + '\\.(?!\\d)', 'g'), function (all, pre) { return pre + p4 + '.'; });
     // IPv6: an address is the prefix, the number of the segment, and the host number, so only the prefix can change.
     if (p6 !== OLD_V6) text = text.replace(new RegExp(escRe(OLD_V6), 'gi'), p6);
-    // VLAN IDs of the shared segments.
+    // VLAN IDs: those of the shared segments, the VLAN and VNI of the VXLAN tenant network, the VLANs of the routed
+    // links, and the VLANs without hosts.
     if (v.vlan.any) {
-      var mv = function (n) { return SEGMENTS.indexOf(+n) >= 0 ? String(v.vlan.eff[+n]) : n; };
+      var mv = function (n) { return VLAN_KEYS.indexOf(+n) >= 0 ? String(v.vlan.eff[+n]) : n; };
+      // A range of VLANs that each have a VLAN ID of their own (the routed links, 2001 to 2005) becomes the VLAN IDs of
+      // this build, as a range while they follow each other and as a list when not. Another range keeps its form.
+      var mvRange = function (a, sep, b) {
+        var ks = [];
+        for (var i = +a; i <= +b && ks.length <= 64; i++) ks.push(i);
+        if (+b > +a && ks.length <= 64 && ks.every(function (k) { return VLAN_KEYS.indexOf(k) >= 0; })) return vlanSpan(ks.map(function (k) { return v.vlan.eff[k]; }), sep);
+        return mv(a) + sep + mv(b);
+      };
+      var mvList = function (list) { return list.replace(/(\d+)(?:(\s+to\s+|-)(\d+))?/g, function (all, a, sep, b) { return sep ? mvRange(a, sep, b) : mv(a); }); };
       // A list of VLAN IDs after its word. In running text the list can go on in the next line.
-      text = text.replace(/\b(VLANs?|VLAN IDs?|VNI|vlanid|native-vlan|allowed-vlans) (\d+(?:(?:,\s+and\s+|,\s+|\s+and\s+|\s+to\s+|,)\d+)*)/g, function (all, kw, list) { return kw + ' ' + list.replace(/\d+/g, mv); });
+      text = text.replace(/\b(VLANs?|VLAN IDs?|VNI|vlanid|native-vlan|allowed-vlans) (\d+(?:(?:,\s+and\s+|,\s+|\s+and\s+|\s+to\s+|,)\d+)*)/g, function (all, kw, list) { return kw + ' ' + mvList(list); });
+      text = text.replace(/\b(VLANs? \()(\d+\s+to\s+\d+)(\))/g, function (all, a, list, z) { return a + mvList(list) + z; });
+      text = text.replace(/\b(native VLAN to|with native) (\d+)\b/g, function (all, a, n) { return a + ' ' + mv(n); });
       text = text.replace(/\bvlan(\d+)\b/g, function (all, n) { return 'vlan' + mv(n); });
       text = text.replace(/(\{ id: )(\d+)(, link)/g, function (all, a, n, b) { return a + mv(n) + b; });
       // The VLAN column of the Segments table of Chapter 999: the second cell of the row of a network whose VLAN ID is
-      // its own number there.
-      text = text.replace(/^(\| (\d+) \| )(\d+)(?=(?: \(VNI \d+\))? \| ([A-Za-z0-9-]+) \|)/gm, function (all, pre, seg, vl, name) { return seg === vl && NET_NAME[+seg] === name ? pre + mv(vl) : all; });
+      // its own number there, or the range of the routed links. And the VLAN column of the table of the routed links.
+      var rowName = function (id) { var n = NOHOST.filter(function (x) { return x.id === id; })[0]; return NET_NAME[id] || (n ? n.name : ''); };
+      text = text.replace(/^(\| (\d+) \| )(\d+)(?:-(\d+))?(?=(?: \(VNI \d+\))? \| ([A-Za-z0-9-]+) \|)/gm, function (all, pre, seg, vl, to, name) {
+        if (rowName(+seg) !== name) return all;
+        return to ? (+seg === NET.links ? pre + mvRange(vl, '-', to) : all) : seg === vl ? pre + mv(vl) : all;
+      });
+      text = text.replace(/^(\| L(\d) \| )(\d+)(?= \|)/gm, function (all, pre, l, n) { return ROUTED_VLANS[+l - 1] === +n ? pre + mv(n) : all; });
       // The VLAN IDs in a block that creates VLANs on a switch, in the sentence that lists them, and in a frame with two tags.
       text = text.replace(/(config switch vlan\n)([\s\S]*?)(\n\s*end\b)/g, function (all, a, body, z) { return a + body.replace(/^(\s*edit )(\d+)$/gm, function (x, e, n) { return e + mv(n); }) + z; });
       text = text.replace(/(Repeat the block for )(\d+(?:,\s+(?:and\s+)?\d+)*)/g, function (all, a, list) { return a + list.replace(/\d+/g, mv); });
@@ -12670,6 +12730,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (sw) PORTS.forEach(function (p) { L.push('| `<' + p[0] + '>` | ' + p[1] + ' | ' + (v.ports[p[0]] ? '`' + v.ports[p[0]] + '`' : 'not chosen; read it with `get switch interface status`') + ' |'); });
     L.push('', '## Shared segments', '', '| Segment | Name | VLAN ID | IPv4 subnet | Gateway | Subnet in the chapters |', '| --- | --- | --- | --- | --- | --- |');
     SEGMENTS.forEach(function (g) { L.push('| ' + g + ' | ' + SEGNAMES[g] + ' | ' + v.vlan.eff[g] + ' | `' + v.sub.cidr[g] + '` | `' + v.sub.gw[g] + '` | `' + bookCidr(g) + '` |'); });
+    L.push('', '## Other VLANs', '', '| VLAN | VLAN ID | VLAN ID in the chapters |', '| --- | --- | --- |');
+    OTHER_VLANS.forEach(function (k) { if (k !== NET.vxlan || v.vlan.vx !== null) L.push('| ' + vlanName(k) + ' | ' + v.vlan.eff[k] + (k === NET.vxlan ? ' (VNI ' + v.vlan.eff[k] + ')' : '') + ' | ' + k + (k === NET.vxlan ? ' (VNI ' + k + ')' : '') + ' |'); });
     L.push('', '## Other lab networks', '', '| Segment | Name | IPv4 subnet | Subnet in the chapters |', '| --- | --- | --- | --- |');
     v.range.others.forEach(function (o) { L.push('| ' + o.id + ' | ' + o.name + (o.id === NET.vxlan && v.vlan.vx !== null ? ' (VLAN and VNI ' + v.vlan.vx + ')' : '') + ' | `' + o.cidr + '` | `' + bookCidr(o.id) + '` |'); });
     if (m.uplink) L.push('', '## Uplink to the external firewall', '', '- ' + m.uplink.vm + ' keeps its adapter on the build network as the uplink. Step 4 leaves it in place.', '- Uplink address: ' + (m.uplink.address ? '`' + m.uplink.address + '`, the external firewall is `' + m.uplink.gateway + '`, and the DNS server is `' + m.uplink.dns.join('`, `') + '`' : 'from DHCP') + '.',
@@ -13138,7 +13200,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return v.sub.inUse.map(function (id) {
       var n = NETS.filter(function (x) { return x.id === id; })[0] || {}, seg = SEGMENTS.indexOf(id) >= 0;
       return { id: id, name: NET_NAME[id] || '', cidr: v.sub.cidr[id], at: v.sub.at[id], len: v.sub.len[id], segment: seg,
-        vlan: seg ? String(v.vlan.eff[id]) : id === NET.vxlan && v.vlan.vx !== null ? v.vlan.vx + ' (VNI ' + v.vlan.vx + ')' : String(n.vlan || '') };
+        vlan: seg ? String(v.vlan.eff[id]) : id === NET.vxlan && v.vlan.vx !== null ? v.vlan.vx + ' (VNI ' + v.vlan.vx + ')' :
+          id === NET.links && ROUTED_VLANS.length ? vlanSpan(ROUTED_VLANS.map(function (k) { return v.vlan.eff[k]; }), '-') : String(n.vlan || '') };
     }).sort(function (a, b) { return a.at - b.at || a.id - b.id; });
   }
 
@@ -13515,7 +13578,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       box(b.name, s, 'peer', k ? 674 : 36, Y2, 250, 96, nm(b.name) + (asn ? '  (AS ' + asn + ')' : ''), lines.slice(0, 5), { t0: 17, l0: 32 });
     });
     rect(310, 208 + D, 330, 84, '#ffffff', '#9ca3af', { rx: 4, sw: 1 });
-    ['Trunk to each switch: 802.1Q, native VLAN 99 (dead).', 'Lab VLANs: ' + SEGMENTS.map(function (s) { return v.vlan.eff[s]; }).join(', ') + '.', 'Routed links use VLANs 2001 to 2005.', 'Segments 60 (unused) and 99 carry no hosts.',
+    ['Trunk to each switch: 802.1Q, native VLAN ' + v.vlan.eff[NATIVE_VLAN] + ' (dead).', 'Lab VLANs: ' + SEGMENTS.map(function (s) { return v.vlan.eff[s]; }).join(', ') + '.', 'Routed links use VLANs ' + vlanSpan(ROUTED_VLANS.map(function (k) { return v.vlan.eff[k]; })) + '.', 'VLANs ' + listAnd(NOHOST.map(function (n) { return v.vlan.eff[n.id] + ' (' + n.name.toLowerCase() + ')'; })) + ' carry no hosts.',
       wsl ? 'No 802.1Q trunk reaches a switch from WSL.' : one ? 'One trunk on ' + plat.name + ': T1 and T2 are one network.' : net.device ? 'The gateway device must reach both trunks.' : nm(gw) + ' joins the trunks T1 and T2.'
     ].forEach(function (l, i) { text(322, 224 + D + i * 14, l, { size: 10, max: 306 }); });
 
@@ -13531,15 +13594,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var up = peers.map(function (b) { return st(b.name) === 'in'; });
     function link(id, on, d, dash) { out.push('<g data-link="' + id + '" data-state="' + (on ? 'in' : 'out') + '">'); path(d, on ? LINK : '#d1d5db', 2.5, on ? dash : '2 4'); out.push('</g>'); }
     link('L1', up[0], 'M90,' + (296 + D) + ' V' + (400 + D) + ' H150 V' + YS);
-    tag(90, 341 + D, 90, 'L1  VLAN 2001'); text(90, 392 + D, at(NET.links, 0) + '/31', { size: 9.5, anchor: 'middle' });
+    var rl = function (i) { return ROUTED_VLANS[i] === undefined ? 2001 + i : v.vlan.eff[ROUTED_VLANS[i]]; };
+    tag(90, 341 + D, 90, 'L1  VLAN ' + rl(0)); text(90, 392 + D, at(NET.links, 0) + '/31', { size: 9.5, anchor: 'middle' });
     link('L3', up[0], 'M200,' + (296 + D) + ' V' + (386 + D) + ' H600 V' + YS, '8 4');
-    tag(400, 369 + D, 190, 'L3  VLAN 2003  ' + at(NET.links, 4) + '/31');
+    tag(400, 369 + D, 190, 'L3  VLAN ' + rl(2) + '  ' + at(NET.links, 4) + '/31');
     link('L2', up[1], 'M760,' + (296 + D) + ' V' + (396 + D) + ' H370 V' + YS, '3 3');
-    tag(560, 399 + D, 190, 'L2  VLAN 2002  ' + at(NET.links, 2) + '/31');
+    tag(560, 399 + D, 190, 'L2  VLAN ' + rl(1) + '  ' + at(NET.links, 2) + '/31');
     link('L4', up[1], 'M870,' + (296 + D) + ' V' + (400 + D) + ' H790 V' + YS);
-    tag(870, 341 + D, 90, 'L4  VLAN 2004'); text(870, 392 + D, at(NET.links, 6) + '/31', { size: 9.5, anchor: 'middle' });
+    tag(870, 341 + D, 90, 'L4  VLAN ' + rl(3)); text(870, 392 + D, at(NET.links, 6) + '/31', { size: 9.5, anchor: 'middle' });
     path('M420,' + (470 + D) + ' H540', LINK, 3.5);
-    tag(480, 451 + D, 90, 'L5  VLAN 2005'); text(480, 490 + D, at(NET.links, 8) + '/31  to  ' + tail(at(NET.links, 9)) + '/31', { size: 9.5, anchor: 'middle' });
+    tag(480, 451 + D, 90, 'L5  VLAN ' + rl(4)); text(480, 490 + D, at(NET.links, 8) + '/31  to  ' + tail(at(NET.links, 9)) + '/31', { size: 9.5, anchor: 'middle' });
 
     // The physical test endpoints on each switch.
     var port = function (id) { return v.ports[id] || id; }, vni = v.vlan.vx === null ? NET.vxlan : v.vlan.vx, vx = function (k) { var s = SERVICES.filter(function (q) { return q.on === defSw.name[k]; })[0]; return s ? s.name + ': ' + mapIp(s.ipv4, p4, v.sub) + ' (VXLAN tenant, VNI ' + vni + ')' : 'VXLAN tenant host (VNI ' + vni + ')'; };
@@ -13623,6 +13687,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // subnet that was set in it becomes the first block of the size of its segment in that /24, and a machine address
     // that was edited is left out, because it was an address of the old plan.
     var wide = !(s.format >= 3), resized = false, lostAddr = false;
+    // The other VLANs of the lab are named by their VLAN ID in Chapter 999. A file from before they could be set has
+    // none of them, so they keep the VLAN IDs of the chapters.
+    OTHER_VLANS.forEach(function (k) {
+      var typed = !old && s.vlans && s.vlans[k] !== undefined && s.vlans[k] !== null ? String(s.vlans[k]).trim() : '';
+      state.vlans[k] = typed; state.vlanOn[k] = !old && !!(s.vlanOn && s.vlanOn[k]);
+    });
     SEGMENTS.forEach(function (g) {
       var k = old ? OLDSEG[g] : g, typed = s.vlans && s.vlans[k] !== undefined && s.vlans[k] !== null ? String(s.vlans[k]).trim() : '';
       if (old) { if (typed && typed !== String(k)) { state.vlans[g] = typed; state.vlanOn[g] = true; } }
@@ -13759,7 +13829,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
     swCheck: swCheck, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
-    checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, VLAN_NETS: VLAN_NETS, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
+    checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
     imageFlavorId: imageFlavorId, imageFlavorsNeedingFile: imageFlavorsNeedingFile, validIpv4Prefix: validIpv4Prefix, validIpv6Prefix: validIpv6Prefix, effectiveFlavor: effectiveFlavor,
     usedFlavors: usedFlavors, roleKey: roleKey, isoFlavorsNeeded: isoFlavorsNeeded, needsRhelImage: needsRhelImage, isIso: isIso,
@@ -13801,7 +13871,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<label>Subnets</label><div><span class="sub rangeval" id="rcountv"></span><span class="msg small" id="rcountnote"></span></div>';
     h += '<label for="v6">IPv6 prefix</label><div><input type="text" id="v6" class="wide" style="max-width:220px"> <span class="small" id="v6note"></span></div>';
     h += '<label>Subnet allocation</label><div><span class="sub rangeval" id="rplanv"></span><span class="msg small" id="rplannote"></span></div></div><div id="rangewarn"></div>';
-    h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID. The page places every other network, and the routed links keep VLANs 2001 to 2005.</p><p class="small" id="addrpreview"></p></div>';
+    h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID. The page places every other network. The other VLANs of the lab are in the table below: each keeps the VLAN ID of Chapter 999 unless you select its Override box. Only VLAN 1, the default VLAN of a switch, cannot be used.</p>' +
+      '<div class="tscroll"><table id="othervlans" style="margin-top:10px"><tr><th>VLAN</th><th>VLAN ID</th></tr>' + C.OTHER_VLANS.map(function (k) {
+        return '<tr data-vlanrow="' + k + '"><td>' + esc(C.vlanName(k)) + '</td><td><span class="sub rangeval" data-m="vlanval" data-seg="' + k + '"></span><input type="text" class="num" data-vlan="' + k + '" value="' + esc(S.vlans[k] || '') + '" aria-label="VLAN ID of ' + esc(C.vlanLabel(k)) + '"><label class="subset small"><input type="checkbox" data-vlanon="' + k + '"' + (S.vlanOn[k] ? ' checked' : '') + '> Override</label><span class="msg" data-m="vlan" data-seg="' + k + '"></span></td></tr>';
+      }).join('') + '</table></div><p class="small" id="addrpreview"></p></div>';
     h += '<div class="card"><h2><span class="n">7</span> Switches under test</h2><div class="note info" id="swnote" hidden style="margin:0 0 10px">No lab set of this build runs on the switches, so nothing in this section changes the build. It matters once you choose a lab set that does, such as FortiSwitch.</div><p class="hint">The labs were written for an FS-648F-FPOE (access) and an FS-2048F (aggregation). Pick or type the models you have. The lab walkthroughs in the zip then name your models and their host names. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9). Each switch has two management addresses, one on its management port and one in the switch management segment. Type the ones your switches have, and the walkthroughs, the picture, and <code>LAB-VALUES.md</code> use them. An empty field keeps the default, which the note beside it names.</p><div class="field" id="switches"></div><div class="field" style="margin-top:12px"><label for="fswver">FortiSwitchOS version</label><div><select id="fswver"></select> <span class="small">Sets which Fortinet feature matrix the page reads. The lab chapters cite the FortiSwitchOS 7.6.7 CLI Reference, so another release adds a note to the walkthroughs.</span></div></div><div id="fswtable"></div><div id="fswcompare"></div><p class="hint" style="margin-top:12px">Switch ports: the labs write the ports as placeholders such as <code>&lt;PORT_EP1&gt;</code>. Type the ports you use and the walkthroughs in the zip show them. An empty field keeps the placeholder. One name serves both switches, so leave a field empty where the two differ.</p><div class="field" id="ports"></div><div class="field" style="margin-top:12px"><label for="startlab">Start Claude at lab</label><div><select id="startlab"></select> <span class="small">The lab that CLAUDE.md in the zip tells Claude to begin with.</span></div></div></div>';
     h += '<div class="card" id="imagecard" hidden><h2><span class="n">8</span> Images you supply</h2><p class="hint" id="imagehint"></p><div class="field" id="images"></div></div>';
     h += '<div class="card"><h2><span class="n">9</span> Licensing</h2><p class="hint">Products your choices need a license for. <b>Do not type a license key here.</b> The scripts that can apply keys read them from a JSON file on your computer, and this page writes a template for it. Here you record only where you keep each key.</p><div class="field" style="margin-bottom:10px"><label for="licfile">License file the script reads</label><div><input type="text" id="licfile" class="wide"></div></div><div class="tscroll"><table id="lics"></table></div></div>';
@@ -14087,6 +14160,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
       sin.className = 'addr subin' + (serr ? ' err' : set ? ' chg' : '');
       smsg.className = 'msg ' + (serr ? 'bad' : 'warn');
       smsg.textContent = serr || '';
+    });
+    C.OTHER_VLANS.forEach(function (k) {
+      var inp = document.querySelector('[data-vlan="' + k + '"]'), val = document.querySelector('[data-m=vlanval][data-seg="' + k + '"]'), msg = document.querySelector('[data-m=vlan][data-seg="' + k + '"]');
+      if (!inp) return;
+      var bad = v.vlan.err[k], von = !!S.vlanOn[k], unused = k === C.NET.vxlan && v.vlan.vx === null;
+      document.querySelector('[data-vlanon="' + k + '"]').checked = von;
+      val.textContent = k + (k === C.NET.vxlan ? ' (VNI ' + k + ')' : ''); val.style.display = von ? 'none' : ''; inp.style.display = von ? '' : 'none';
+      if (document.activeElement !== inp && inp.value !== (S.vlans[k] || '')) inp.value = S.vlans[k] || '';
+      inp.className = 'num' + (bad ? ' err' : von && !unused ? ' chg' : ''); msg.className = 'msg ' + (bad ? 'bad' : 'small');
+      msg.textContent = bad ? bad : unused ? 'This build does not use the VXLAN tenant network.' : von ? 'You set it' + (k === C.NET.vxlan ? ', and the VNI is the same number' : '') + '. The chapters use VLAN ' + k + '.' : '';
     });
     lastSub = v.sub; lastVlan = v.vlan;
     [['labpw', 'labPw'], ['conpw', 'consolePw'], ['keypw', 'keyPw'], ['winpw', 'winPw'], ['hardpw', 'hardPw']].forEach(function (x) { if (document.activeElement !== $(x[0]) && $(x[0]).value !== S[x[1]]) $(x[0]).value = S[x[1]]; });
@@ -15503,7 +15586,46 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var own140 = v.vlan.eff[5] === 140 && v.vlan.def[5] === 5 && v.vlan.own.join() === '5' && m.vlan_segments['140'] === 5 && v.warnings.some(function (w) { return w === 'Segment 5 uses VLAN 140, which you set. Make the same change on the switches.'; });
     S.vlans[5] = '3'; v = C.validateAll(); var dup = !!v.vlan.err[5] && v.vlan.err[5].indexOf('VLAN 3 is already the VLAN of segment 3') === 0 && v.vlan.eff[5] === 5 && v.vlan.eff[3] === 3;
     var refused = ['1', '60', '99', '2003', String(C.NET.vxlan), '0', '4095', 'x'].map(function (t) { S.vlans[5] = t; return !!C.validateAll().vlan.err[5]; });
-    ok(typedOnly && own140 && dup && refused.every(function (x) { return x; }) && refused.length === 8, 'a VLAN ID that you set needs its Override box, and the default VLAN, the VLANs of the lab without hosts, the routed-link VLANs, the VXLAN VLAN, and a VLAN in use are refused');
+    S.vlans[5] = '60'; var inUse60 = C.validateAll().vlan.err[5].indexOf('VLAN 60 is already the VLAN of the Unused VLAN') === 0;
+    S.vlans[5] = '1'; var def1 = C.validateAll().vlan.err[5].indexOf('VLAN 1 is the default VLAN of a switch') === 0;
+    ok(typedOnly && own140 && dup && refused.every(function (x) { return x; }) && refused.length === 8 && inUse60 && def1, 'a VLAN ID that you set needs its Override box, and the default VLAN, a VLAN ID that is not from 2 to 4094, and a VLAN in use (also one of the VLANs without hosts, the routed links, or the VXLAN tenant network) are refused');
+    // Every other VLAN of the lab can take a VLAN ID too: the VXLAN tenant network (its VNI follows), each routed link,
+    // and each VLAN without hosts. Each one is refused VLAN 1 and a VLAN in use, and its VLAN ID is in the manifest,
+    // the NIC of a peer on a routed link, CHANGES.md, LAB-VALUES.md, and the picture. The gateway has no interface in
+    // these VLANs, so its text does not change.
+    var others = C.OTHER_VLANS, want = {};
+    ok(others.indexOf(C.NET.vxlan) >= 0 && C.ROUTED_VLANS.join() === '2001,2002,2003,2004,2005' && C.NOHOST.map(function (n) { return n.id; }).join() === '60,99' && others.length === 8 && C.NATIVE_VLAN === 99,
+      'the other VLANs of the lab are the VXLAN tenant network, the five routed links, and the two VLANs without hosts');
+    reset(); v = C.validateAll(); var gwDef = {}; ['asa', 'nxos', 'iosxe', 'iosxr', 'fortigate', 'junos'].forEach(function (o) { gwDef[o] = C.gatewayConfig(o, C.netModel(v)).text; });
+    var perVlan = others.map(function (k, i) {
+      reset(); var n = 400 + i; S.vlanOn[k] = true; S.vlans[k] = String(n); v = C.validateAll(); m = C.buildManifest(v); want[k] = n;
+      var set = v.vlan.eff[k] === n && v.vlan.def[k] === k && v.vlan.own.join() === String(k) && v.vlan.any && !v.errors.length && m.vlan_ids && m.vlan_ids[k] === n && m.vlan_segments === undefined &&
+        v.warnings.some(function (w) { return w.indexOf(C.vlanLabel(k).replace(/^t/, 'T').replace(/^r/, 'R') + ' uses VLAN ' + n) === 0; }) &&
+        C.changesText(m, v).indexOf('VLAN: ' + C.vlanLabel(k) + ' uses VLAN ' + n) >= 0 && C.labValuesText(m, v).indexOf('| ' + C.vlanName(k) + ' | ' + n) >= 0;
+      // The NIC of a peer on a routed link takes the VLAN ID, and no NIC keeps the old one.
+      var nics = [].concat.apply([], m.vms.map(function (x) { return x.nics; })), base = [].concat.apply([], C.BASE.vms.map(function (x) { return x.nics; }));
+      var nicOk = nics.filter(function (x) { return x.vlan === k; }).length === 0 && nics.filter(function (x) { return x.vlan === n; }).length === base.filter(function (x) { return x.vlan === k; }).length;
+      var gwSame = Object.keys(gwDef).every(function (o) { return C.gatewayConfig(o, C.netModel(v)).text === gwDef[o]; });
+      var svg = C.topologySvg(m, v), pic = C.ROUTED_VLANS.indexOf(k) >= 0 ? svg.indexOf('L' + (C.ROUTED_VLANS.indexOf(k) + 1) + '  VLAN ' + n) >= 0 : k === C.NET.vxlan ? svg.indexOf('VNI ' + n) >= 0 : svg.indexOf(n + ' (') >= 0;
+      S.vlans[k] = '1'; var one = /default VLAN of a switch/.test(C.validateAll().vlan.err[k] || '') && C.validateAll().vlan.eff[k] === k;
+      S.vlans[k] = '4'; var dupk = (C.validateAll().vlan.err[k] || '').indexOf('VLAN 4 is already the VLAN of segment 4') === 0 && C.validateAll().errors.some(function (e) { return e.indexOf('VLAN for ' + C.vlanLabel(k) + ': ') === 0; });
+      S.vlans[k] = String(others[(i + 1) % others.length]); var dupo = /is already the VLAN of/.test(C.validateAll().vlan.err[k] || '');
+      return set && nicOk && gwSame && pic && one && dupk && dupo ? '' : k + ':' + [set, nicOk, gwSame, pic, one, dupk, dupo].join('/');
+    }).filter(String);
+    ok(!perVlan.length, 'each other VLAN of the lab takes a VLAN ID that you set into the manifest, the NICs, CHANGES.md, LAB-VALUES.md, and the picture, leaves the gateway text alone, and is refused VLAN 1 and a VLAN in use' + (perVlan.length ? ' (' + perVlan.join(' ') + ')' : ''));
+    // The routed links can move together; a segment can take a VLAN ID that another VLAN no longer uses; and the
+    // VXLAN tenant network keeps its VNI equal to its VLAN ID in the table of section 6.
+    reset(); C.ROUTED_VLANS.forEach(function (k, i) { S.vlanOn[k] = true; S.vlans[k] = String(3001 + i); }); S.vlanOn[60] = true; S.vlans[60] = '160'; S.vlanOn[5] = true; S.vlans[5] = '60';
+    S.vlanOn[C.NET.vxlan] = true; S.vlans[C.NET.vxlan] = '113'; v = C.validateAll(); m = C.buildManifest(v);
+    var rows = C.netTable(v), rRow = rows.filter(function (r) { return r.id === C.NET.links; })[0], xRow = rows.filter(function (r) { return r.id === C.NET.vxlan; })[0];
+    ok(!v.errors.length && v.vlan.eff[5] === 60 && v.vlan.eff[60] === 160 && rRow.vlan === '3001-3005' && xRow.vlan === '113 (VNI 113)' && v.vlan.vx === 113 &&
+      C.topologySvg(m, v).indexOf('Routed links use VLANs 3001 to 3005.') >= 0 && vm(m, 'rtr-peer-1').nics.filter(function (x) { return x.vlan === 3001 || x.vlan === 3003; }).length === 2,
+      'the routed links can move together, a segment can take a VLAN ID that a VLAN without hosts gave up, and the VNI of the VXLAN tenant network follows its VLAN ID');
+    // A choices file keeps the other VLANs, and one from before they could be set keeps the VLAN IDs of the chapters.
+    var oSaved = JSON.parse(C.choicesText()); reset(); C.applyChoices(oSaved); v = C.validateAll();
+    var oBack = v.vlan.eff[2001] === 3001 && v.vlan.eff[2005] === 3005 && v.vlan.eff[60] === 160 && v.vlan.eff[5] === 60 && v.vlan.vx === 113 && !v.errors.length;
+    others.forEach(function (k) { delete oSaved.vlans[k]; delete oSaved.vlanOn[k]; }); oSaved.vlans[5] = '140'; reset(); C.applyChoices(oSaved); v = C.validateAll();
+    ok(oBack && others.every(function (k) { return v.vlan.eff[k] === k && !S.vlanOn[k]; }) && v.vlan.eff[5] === 140 && !v.errors.length, 'the choices file keeps the VLAN IDs of the other VLANs, and a file from before they could be set keeps the VLAN IDs of the chapters');
     // A subnet does not give its segment a VLAN ID. A block with any third octet can be set, also one whose third
     // octet is the number of a VLAN that carries no hosts, and the VLAN ID of the segment stays.
     reset(); S.subnetOn[3] = true; S.subnets[3] = C.OLD_V4 + '.60.0' + pl(3); v = C.validateAll(); var free60 = !v.vlan.err[3] && !v.sub.err[3] && v.vlan.eff[3] === 3 && v.sub.cidr[3] === C.OLD_V4 + '.60.0' + pl(3) && !v.errors.length;
@@ -15552,8 +15674,21 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(vsame && wt.indexOf('| 2 | 2 | Lab-Services | `' + str(at7764[2]) + pl(2) + '` |') > 0 && wt.indexOf('| 5 | 140 | Users-8021X | `' + str(at7764[5]) + pl(5) + '` |') > 0 && wt.indexOf('| 13 | 13 (VNI 13) | VXLAN-Tenant | `' + str(at7764[13]) + pl(13) + '` |') > 0 &&
       wt.indexOf('| 60 | 60 | Unused | none |') > 0 && wt.indexOf('| 5 | 5 | Steps | none |') > 0 &&
       wt.indexOf('Repeat the block for 2, 3, 68, 140,\n   6, 7, 8, 60, and 99:') > 0 && wt.indexOf('       edit 68\n           set description SWITCH-MGMT') > 0 && wt.indexOf('       edit 99\n') > 0 && wt.indexOf('config ntpserver\n       edit 2\n') > 0 &&
-      wt.indexOf('NICs on VLANs 2, 140, 6, and\n   8. A frame (outer 99, inner 68). VNI 13 carries segment 13. VLAN IDs 2 to 8, and VLAN 2001.') > 0,
-      'a walkthrough takes the VLAN IDs that you set in the Segments table, in a switch block, in a list that wraps, and in a frame with two tags, and leaves the VNI and other numbers alone');
+      wt.indexOf('NICs on VLANs 2, 140, 6, and\n   8. A frame (outer 99, inner 68). VNI 13 carries segment 13. VLAN IDs 2, 3, 68, 140, 6, 7, and 8, and VLAN 2001.') > 0,
+      'a walkthrough takes the VLAN IDs that you set in the Segments table, in a switch block, in a list that wraps, in a range, and in a frame with two tags, and leaves the VNI and other numbers alone');
+    // The other VLANs of the lab in every form the chapters use: the Segments table, the table of the routed links, a
+    // range in a sentence and in brackets, the VLAN list and a block of the switch, the native VLAN, and the VNI.
+    var osrc = vsrc + '\n| 9 | 2001-2005 | Routed-Links | x |\n| L1 | 2001 | a |\n| L2 | 2002 | b |\n\nCreate VLANs 2001 to 2005 and add them. Each link is a VLAN (2001 to 2005) with an end.\n' +
+      'Set the trunk\'s native VLAN to 99 and list. Tagged for VLANs 2 and 8 with native 99, and unused ports in VLAN 60.\n   set native-vlan 60\n   set vlanid 2001\n   set vlanid 2002\n';
+    S.vlanOn[C.NET.vxlan] = true; S.vlans[C.NET.vxlan] = '213'; S.vlanOn[60] = true; S.vlans[60] = '260'; S.vlanOn[99] = true; S.vlans[99] = '299'; S.vlanOn[2001] = true; S.vlans[2001] = '3001';
+    v = C.validateAll(); m = C.buildManifest(v); wt = C.adaptWalkthrough(osrc, m, v, []);
+    var owant = ['| 13 | 213 (VNI 213) | VXLAN-Tenant |', '| 60 | 260 | Unused | none |', 'Repeat the block for 2, 3, 68, 140,\n   6, 7, 8, 260, and 299:', '       edit 299\n', '(outer 299, inner 68)', 'VNI 213 carries segment 13', 'and VLAN 3001.',
+      '| 9 | 3001, 2002, 2003, 2004, 2005 | Routed-Links |', '| L1 | 3001 | a |', '| L2 | 2002 | b |', 'Create VLANs 3001, 2002, 2003, 2004, and 2005 and', 'a VLAN (3001, 2002, 2003, 2004, and 2005) with', 'native VLAN to 299 and', 'with native 299,', 'in VLAN 260.', 'set native-vlan 260', 'set vlanid 3001', 'set vlanid 2002'];
+    var omiss = owant.filter(function (x) { return wt.indexOf(x) < 0; });
+    C.ROUTED_VLANS.forEach(function (k, i) { S.vlanOn[k] = true; S.vlans[k] = String(3001 + i); }); v = C.validateAll(); m = C.buildManifest(v); wt = C.adaptWalkthrough(osrc, m, v, []);
+    ok(!omiss.length && wt.indexOf('| 9 | 3001-3005 | Routed-Links |') > 0 && wt.indexOf('Create VLANs 3001 to 3005 and') > 0 && wt.indexOf('a VLAN (3001 to 3005) with') > 0,
+      'a walkthrough takes the VLAN IDs of the VXLAN tenant network (and its VNI), the routed links, and the VLANs without hosts in every form the chapters use' + (omiss.length ? ' (missing: ' + omiss.join(' / ') + ')' : ''));
+    C.OTHER_VLANS.forEach(function (k) { S.vlanOn[k] = false; }); v = C.validateAll(); m = C.buildManifest(v);
     var chgNow = C.changeLines(m, v), lvNow = C.labValuesText(m, v), svgNow = C.topologySvg(m, v);
     ok(chgNow.some(function (l) { return l.indexOf('VLAN: segment 5 uses VLAN 140, not 5, which you set.') === 0; }) && chgNow.filter(function (l) { return l.indexOf('VLAN: ') === 0; }).length === 2 && !chgNow.some(function (l) { return l.indexOf('VXLAN: ') === 0; }) &&
       C.changeLines(m, v, true).filter(function (l) { return l.indexOf('VLAN: ') === 0; }).length === 2 && chgNow.some(function (l) { return l === 'Subnet: Lab-Services (segment 2) is ' + str(at7764[2]) + pl(2) + ', not ' + cidr4(2) + '.'; }) &&
@@ -16202,8 +16337,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
       // Rewrite every real lab chapter with a changed build and report anything left from the book values.
       C.resetVms(); S.platform = 'proxmox'; S.version = '8'; C.resetParams();
       C.SETS.forEach(function (s) { S.sets[s.id] = true; });
-      // A VLAN ID is the number of its segment unless it is set, so every shared segment gets one that is set.
-      C.setSupernet('10.77.64.0'); S.v6 = 'fd77:1:2::'; SEGMENTS.forEach(function (s) { S.vlanOn[s] = true; S.vlans[s] = String(100 + 10 * s); }); S.vms['svc-201a'].name = 'radius-a'; S.labTag = '305';
+      // A VLAN ID is the number of its segment unless it is set, so every shared segment gets one that is set, and so
+      // does every other VLAN of the lab: the VXLAN tenant network, the VLANs without hosts, and the routed links, whose
+      // VLAN IDs do not follow each other, so a range in the chapters has to become a list.
+      C.setSupernet('10.77.64.0'); S.v6 = 'fd77:1:2::'; SEGMENTS.forEach(function (s) { S.vlanOn[s] = true; S.vlans[s] = String(100 + 10 * s); });
+      var wOther = {}; wOther[C.NET.vxlan] = 213; C.NOHOST.forEach(function (n, i) { wOther[n.id] = 260 + 39 * i; }); C.ROUTED_VLANS.forEach(function (k, i) { wOther[k] = 3001 + 2 * i; });
+      C.OTHER_VLANS.forEach(function (k) { S.vlanOn[k] = true; S.vlans[k] = String(wOther[k]); }); S.vms['svc-201a'].name = 'radius-a'; S.labTag = '305';
       S.sw.a = 'FS-424E-FPOE'; S.sw.b = 'FS-1048E'; C.PORTS.forEach(function (p, i) { S.ports[p[0]] = 'port' + (i + 1); }); S.fswVersion = '8.0.1';
       // Two of the four switch addresses are typed, so that the copies have to hold an address that was typed and an
       // address that only moved with its subnet. Each takes the first host number of its network that the page accepts
@@ -16230,6 +16369,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
       var count = function (text, a) { return (text.match(new RegExp('(?<![0-9.])' + a.replace(/\./g, '\\.') + '(?![0-9]|\\.[0-9])', 'g')) || []).length; };
       // A check with true as its third item is for a chapter of the lab set that runs on the switches only.
       var checks = [[/7\.6\.x/g, 'release the chapters expect', true], [/10\.200\./g, 'old IPv4 block'], [/fd00:db8:201::/g, 'old IPv6 prefix'], [/\b(?:VLAN|vlanid|native-vlan) [2-8]\b/g, 'old VLAN ID'], [/\bvlan[2-8]\b/g, 'old VLAN interface'],
+        [/\b(?:VLANs?|VNI|vlanid|native-vlan|native VLAN to|with native) (?:13|60|99|200[1-5])\b/g, 'old VLAN ID of a VLAN that is not a shared segment'], [/(?<![\d.:\/-])200[1-5](?![\d.])/g, 'old VLAN of a routed link'],
+        [/^\s*edit (?:60|99)\n\s*set description [A-Z]/gm, 'old VLAN without hosts in a switch block'], [/Repeat the block for [^.]*\b(?:60|99)\b/g, 'old VLAN without hosts in the VLAN list'],
+        [/^\| (\d+) \| \1(?: \(VNI \d+\))? \| (?:VXLAN-Tenant|Unused|Native-Dead) \|/gm, 'old VLAN of a network that is not a shared segment in the Segments table'], [/\bVNI 13\b|\(VNI 13\)/g, 'old VNI'],
         [/^\| (\d+) \| \1(?: \(VNI \d+\))? \| (?:Lab-Services|Admin|Switch-Mgmt|Users-8021X|Users-MAB|Static-Hosts|Guest-AuthFail) \|/gm, 'old VLAN in the Segments table'], [/Repeat the block for [2-8],/g, 'old VLAN list'], [/^\s*edit [2-8]\n\s*set description [A-Z]/gm, 'old VLAN in a switch block'], [/\binner [2-8]\b/g, 'old inner VLAN'],
         [/svc-201a/g, 'old machine name'], [/sw-648f-1|sw-2048f-1|FS-648F-FPOE|FS-2048F/g, 'old switch', true], [/<PORT_[A-Z0-9]+>|<EXTERNAL_PORT>/g, 'port placeholder', true], [/\]\((?:\.\.\/|\d\d-|9\d\d?-)[^)]*\)/g, 'link out of the zip'], [/\b(?:lab|Lab|LAB)201(?![0-9])|(?<![\w.\/-])[a-z]+(?:-[a-z]+)*-201[ab]?(?![\w-])/g, 'old lab name']];
       // Every lab address of a rewritten chapter has to be in a subnet of the build. One that is not came from an

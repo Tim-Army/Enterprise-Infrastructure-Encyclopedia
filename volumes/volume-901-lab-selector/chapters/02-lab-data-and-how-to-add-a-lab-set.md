@@ -57,7 +57,7 @@ A short name keeps the paths in the zip short for Windows, and it has to be uniq
 | The machines a lab uses | The whole text of the lab | The name of a machine of the manifest, or a service name of the shared lab, in backticks |
 | The hosts a lab uses that no script builds | The **Uses.** line | The name of such a host in backticks |
 | The lab networks a lab uses | The whole text of the lab | An address in the block of a lab network, or the name of a host that has one |
-| The service names and the networks of the shared lab | The Hosts table and the Segments table of its Chapter 999 | The columns of those two tables |
+| The service names and the networks of the shared lab | The Hosts table and the Segments table of its Chapter 999 | The columns of those two tables. The VLAN column gives the VLANs that the page can change: the number of a shared segment, of the VXLAN tenant network (`13 (VNI 13)`), and of a network that carries no hosts (60 and 99), and the range of the routed links (`2001-2005`, one VLAN for each link, L1 to L5) |
 | The hosts of a lab set | The **Address plan** table of the Chapter 999 of the set | The columns Host, Role, From, IPv4, and IPv6 |
 | The addresses that the page refuses for a switch | The whole text of every lab chapter | A host address in the block of the out-of-band network or of the Switch-Mgmt segment that no machine of the manifest and no switch has. The first host address of each block is left out: it is the gateway's, and the page refuses it with a reason of its own. The Hosts table of the shared lab gives the name of the host of an address, when it has one |
 
