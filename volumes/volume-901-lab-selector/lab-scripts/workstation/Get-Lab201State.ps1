@@ -110,6 +110,7 @@ if (-not $VmRoot) { $VmRoot = Get-DefaultVmRoot }
 $running = @(& $vmrun -T ws list 2>$null)
 $present = @(); $missing = @(); $runningNames = @(); $baselined = @(); $noBaseline = @()
 $states = [ordered]@{}
+$newestOf = @{}
 foreach ($name in $names) {
   $vmx = Join-Path $VmRoot "$name\$name.vmx"
   if (-not (Test-Path $vmx)) { $missing += $name; continue }
@@ -121,8 +122,14 @@ foreach ($name in $names) {
   } else {
     $states[$name] = 'stopped'
   }
+  # The build script numbers a new baseline when one exists (baseline-201-2, -3, and so on), so any of them counts.
   $snaps = @(& $vmrun -T ws listSnapshots $vmx 2>$null)
-  if ($snaps -contains $SnapshotName) { $baselined += $name } else { $noBaseline += $name }
+  $mine = @($snaps | Where-Object { $_ -eq $SnapshotName -or $_ -match "^$([regex]::Escape($SnapshotName))-\d+$" })
+  if ($mine.Count) {
+    $baselined += $name
+    $newest = $mine | Sort-Object { if ($_ -match '-(\d+)$' -and $_ -ne $SnapshotName) { [int]$Matches[1] } else { 1 } } | Select-Object -Last 1
+    $newestOf[$name] = $newest
+  } else { $noBaseline += $name }
 }
 
 Write-Output "machines_present=$($present.Count)/$total in $VmRoot"
@@ -130,6 +137,8 @@ if ($missing.Count) { Write-Output "machines_missing=$($missing -join ',')" }
 Write-Output "machines_running=$($runningNames.Count)/$($present.Count)"
 Write-Output "first_boot=$(( $states.GetEnumerator() | ForEach-Object { "$($_.Key):$($_.Value)" } ) -join ' ')"
 Write-Output "baseline_$SnapshotName=$($baselined.Count)/$total"
+$newestNames = @($newestOf.Values | Sort-Object -Unique)
+if ($newestNames.Count) { Write-Output "newest_baseline=$($newestNames -join ',')" }
 if ($noBaseline.Count -and $baselined.Count) { Write-Output "no_baseline=$($noBaseline -join ',')" }
 
 $notDone = @($states.GetEnumerator() | Where-Object { $_.Value -in 'not-reported', 'running', 'unknown' } | ForEach-Object { $_.Key })
@@ -189,7 +198,19 @@ if ($present.Count -eq 0) {
 } elseif ($baselined.Count -lt $total) {
   $next = "Baseline not complete ($($baselined.Count)/$total). Check RUN.txt steps 4 and 5 (remove build adapters, then baseline) before any lab."
 } else {
-  $next = 'Machines are built, booted and baselined. Start Lab 999.1 step 1 in walkthroughs\999-shared-lab.md.'
+  # Where the walk stands comes from PROGRESS.md: the last row of its step table, if it has one.
+  $progress = Join-Path $PSScriptRoot 'PROGRESS.md'
+  $last = $null
+  if (Test-Path $progress) {
+    $rows = @(Get-Content $progress | Where-Object { $_ -match '^\s*\|\s*(Lab\s*)?([a-z][a-z0-9]*-)?\d+(\.\d+)?\s*\|' })
+    if ($rows.Count) { $last = ($rows[-1] -split '\|' | ForEach-Object { $_.Trim() }) }
+  }
+  if ($last) {
+    Write-Output "progress_last=Lab $($last[1]) step $($last[2]) $($last[3]) ($($last[4]))"
+    $next = "Machines are built, booted and baselined. PROGRESS.md last logs Lab $($last[1]) step $($last[2]) as $($last[3]). Read PROGRESS.md (its open items too) and go on from there."
+  } else {
+    $next = 'Machines are built, booted and baselined. Start Lab 999.1 step 1 in walkthroughs\999-shared-lab.md.'
+  }
 }
 if ($switchValuesBad) {
   $next += " Not every switch value could be read ($switchValuesBad of 2): write each switch as name=address, as the switch lines above say, and run this script again."

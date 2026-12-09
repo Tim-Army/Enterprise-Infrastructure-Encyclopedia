@@ -66,7 +66,7 @@ The `lab-scripts` folder of this volume is published as files and as one zip.
 | Folder | What it holds |
 | --- | --- |
 | `selector/` | The Lab Selector page |
-| `common/` | The lab catalog, the manifest, the Linux flavor catalog, the switch feature data, the seed tool, and the image resolver |
+| `common/` | The lab catalog, the manifest, the Linux flavor catalog, the switch feature data, the seed tool, the image resolver, and in `tools/` three helpers for the service hosts (new test passwords, the SNMP trap users) |
 | `esxi/`, `vcenter/`, `workstation/`, `proxmox/`, `kvm/`, `wsl/` | One build script for each platform. Volume CCI, Chapters 09 to 14 explain them |
 
 The folder has a `README.md` of its own, which is in the zip.

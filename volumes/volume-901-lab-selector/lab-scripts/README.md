@@ -16,7 +16,7 @@ of Volume CCI, unless the line names another volume.
 | `proxmox/` | Proxmox VE 8.1 or later | 12 | Bash, as root on the node |
 | `wsl/` | WSL 2 on Windows 11 (service hosts only) | 13 | PowerShell |
 | `kvm/` | KVM and libvirt on Linux | 14 | Bash, as root or a libvirt user |
-| `common/` | The manifest, the Linux flavor catalog, the lab catalog, the seed tool, and the image resolver | 09 | Used by all of them |
+| `common/` | The manifest, the Linux flavor catalog, the lab catalog, the seed tool, the image resolver, and `tools/` (helpers for the service hosts: `reset-labtest.sh`, `reset-ldap-passwords.sh`, `add-snmptrap-users.sh`) | 09 | Used by all of them |
 | `selector/` | The Lab Selector page | Volume CMI, Chapter 01 | A web browser |
 
 ## The Lab Selector
@@ -164,7 +164,7 @@ the whole line:
 
 | Script | What the check tests |
 | --- | --- |
-| Workstation | Python and `pycdlib`, the SSH key, the Workstation tools, the manifest, memory, disk space, and the networks |
+| Workstation | Python and `pycdlib`, the SSH key, the Workstation tools, the manifest, memory, disk space, the networks, and, with `-LabAdapter`, whether the lab adapter can carry VLAN tags |
 | ESXi | Python and `pycdlib`, the SSH key, PowerCLI, the manifest and its images, and then, after it logs in, the host version, the datastore, the uplinks, and memory |
 | vCenter and VxRail | The same local tests, and then the version, the datacenter, the host or cluster, the datastore, and the uplinks or the existing switch |
 | Proxmox VE | The Proxmox VE version, Python, the SSH key, the storage, the bridges, the VM IDs, memory, disk space, and the images you supply |

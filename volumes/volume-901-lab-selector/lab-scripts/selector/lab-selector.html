@@ -13057,6 +13057,23 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return String.fromCharCode(0xFEFF) + lines.join('\r\n') + '\r\n';
   }
 
+  // PROGRESS.md as the build zip starts it: the two tables of CLAUDE.md with no rows yet, and a place for decisions
+  // and open items. When a row is wrong or the plan changes, a new row with a note supersedes it; rows are never edited.
+  function progressStartText() {
+    return ['# Lab progress', '',
+      'Claude keeps this log as the labs run, as CLAUDE.md says. The Lab Selector reads the two tables back (Load progress).', '',
+      '## Steps', '',
+      '| Lab | Step | Result | Date | Note | Evidence |',
+      '| --- | --- | --- | --- | --- | --- |', '',
+      '## Requirements', '',
+      '| SRG ID | Lab | Result | Date | Note | Evidence |',
+      '| --- | --- | --- | --- | --- | --- |', '',
+      '## Decisions', '',
+      'What the user decided that differs from LAB-VALUES.md or a walkthrough, with the date.', '',
+      '## Open items', '',
+      'What is left to do or to check, and what a rebuild does not include yet.', ''].join('\n');
+  }
+
   function startText() {
     return ['Start the lab walkthrough with Claude', '',
       'Claude Code (terminal): open a terminal in this folder and run:', '',
@@ -13901,6 +13918,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     files.push({ path: 'diagrams/lab-topology.svg', text: topologySvg(m, v) });
     files.push({ path: 'LAB-VALUES.md', text: labValuesText(m, v) });
     files.push({ path: 'START-CLAUDE.txt', text: startText() });
+    // The log that CLAUDE.md asks for, already there with its two tables, so a session never has to wonder whether
+    // one exists. The evidence folder starts with a note, because a zip keeps no empty folder.
+    files.push({ path: 'PROGRESS.md', text: progressStartText() });
+    files.push({ path: 'evidence/README.txt', text: 'Evidence of the labs: one folder for each lab and date, as CLAUDE.md says (evidence/<lab>/<date>/), with one text file for each command. Secrets are replaced with <SECRET>.\n' });
     // The external firewall text of section 11, as it stands on the page.
     var fwf = firewallFile(v);
     files.push({ path: fwf.path, text: fwf.text });
@@ -13920,7 +13941,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var renamed = function (b) { return labTag() === DEFAULT_TAG ? b : enc.encode(retag(dec.decode(b))); };
     var wanted = [
       ['../' + p.script, p.script], ['../common/make-seed.py', 'common/make-seed.py'], ['../common/flavors.json', 'common/flavors.json'],
-      ['../common/resolve-image.py', 'common/resolve-image.py'], ['../README.md', 'README.md']
+      ['../common/resolve-image.py', 'common/resolve-image.py'], ['../README.md', 'README.md'],
+      // Helpers that Lab 202 needed on the service hosts: new test passwords, and the SNMP trap users.
+      ['../common/tools/reset-labtest.sh', 'tools/reset-labtest.sh'], ['../common/tools/reset-ldap-passwords.sh', 'tools/reset-ldap-passwords.sh'],
+      ['../common/tools/add-snmptrap-users.sh', 'tools/add-snmptrap-users.sh']
     ];
     // The Workstation build also ships the state check, which sits beside common/ at the top of the zip.
     if (p.exe === 'Deploy-Lab201-Workstation.ps1') wanted.push(['../' + p.script.split('/')[0] + '/Get-Lab201State.ps1', 'Get-Lab201State.ps1']);

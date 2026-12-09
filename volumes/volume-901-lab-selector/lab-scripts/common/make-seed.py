@@ -53,6 +53,7 @@ import ipaddress
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -65,6 +66,10 @@ SEGMENTS = {}
 # The segment of the lab services in Chapter 999 (Lab-Services). The DHCP server has no scope there, and the
 # gateway address of that segment is the DNS server that the scopes hand out.
 SERVICES_SEGMENT = 2
+# The MTU of a VLAN interface that the machine tags itself. A hypervisor's bridge to a physical NIC (VMware
+# Workstation's bridged network, for one) can drop a full 1500-byte frame once the guest adds the 4-byte tag,
+# which breaks TLS and SFTP to the lab switches (Lab 202, 2026-12-09). 1496 leaves room for the tag.
+GUEST_VLAN_MTU = 1496
 # The other segments that the firewall of the gateway names (Lab 999.1): the switches are managed from the
 # out-of-band network and from Switch-Mgmt, and the administrator workstation is in Admin.
 MGMT_SEGMENTS = (0, 4)
@@ -90,6 +95,8 @@ table inet lab201 {
   ct helper tftp-helper { type "tftp" protocol udp; }
   chain forward {
     type filter hook forward priority 0; policy drop;
+    # TCP sessions through the gateway fit the smaller MTU of its tagged VLAN interfaces (GUEST_VLAN_MTU).
+    tcp flags syn tcp option maxseg size set rt mtu
     ct state established,related accept
     udp dport 69 ct helper set "tftp-helper"
     ip saddr __ADMIN4__ accept
@@ -473,7 +480,7 @@ def network_config(manifest, vm_index, vm, tagging, flavor=None):
                 body += ["      dhcp4: false", "      link-local: []"]
                 vname = "%sv%d" % (name, vlan)
                 vbody = ["    %s:" % vname, "      id: %d" % vlan, "      link: %s" % name,
-                         "      dhcp6: false", "      accept-ra: false"]
+                         "      mtu: %d" % GUEST_VLAN_MTU, "      dhcp6: false", "      accept-ra: false"]
                 vbody += address_block(nic, routes) + dns_block(nic)
                 vlans.append(vbody)
             else:
@@ -492,7 +499,7 @@ def network_config(manifest, vm_index, vm, tagging, flavor=None):
             seg = int(manifest.get("vlan_segments", {}).get(str(vid), vid))
             v4 = segment_gateway(seg)
             vlans.append(["    vlan%d:" % vid, "      id: %d" % vid, "      link: %s" % trunk["name"],
-                          "      dhcp6: false", "      accept-ra: false", "      addresses:"]
+                          "      mtu: %d" % GUEST_VLAN_MTU, "      dhcp6: false", "      accept-ra: false", "      addresses:"]
                          + [x.rstrip("\n") for x in yaml_list(addresses_of([v4]), 8).splitlines()])
     for d in vm.get("dummies", []):
         dummies.append(["    %s:" % d["name"], "      addresses:"]
@@ -688,7 +695,7 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
     if vm.get("role") == "gateway":
         run.append("systemctl enable --now nftables")
     if vm.get("role") == "services":
-        run += backup_home()
+        run += backup_home(ssh_keys)
     run += service_run
     if takes_lab_time(manifest, vm, fam):
         run.append("systemctl restart systemd-timesyncd || true")
@@ -716,9 +723,12 @@ def service_address(vm, index):
 
     The manifest lists the addresses of each service host in the order of the Lab 999.2 plan, so an address is
     taken by its place in that list. A build that moved its address block gets its own addresses this way.
+    The NIC is found by its address, not by its VLAN ID, because a build may tag the segment with another
+    VLAN ID (vlan_segments), as a second lab on the same switches does.
     """
+    block = segment_block(SERVICES_SEGMENT)
     for nic in vm.get("nics", []):
-        if nic.get("vlan") == SERVICES_SEGMENT and nic.get("ipv4"):
+        if nic.get("vlan") and nic.get("ipv4") and ipaddress.IPv4Interface(nic["ipv4"][0]).ip in block:
             return nic["ipv4"][index].split("/")[0]
     raise ValueError("%s has no lab-services address" % vm.get("name"))
 
@@ -743,10 +753,14 @@ def lab999_2_settings(vm):
              "if $programname == 'snmptrapd' then /var/log/lab201/snmp/snmptrap.log\n"),
         ]
         run += [
-            "mkdir -p /var/log/lab201/snmp",
+            # rsyslog runs as the user syslog, so the trap log folder must be its own, or snmptrap.log is never written.
+            "install -d -m 750 -o syslog -g adm /var/log/lab201/snmp",
             "systemctl daemon-reload",
             "systemctl restart rsyslog || true",
-            "systemctl restart snmptrapd.socket snmptrapd.service || true",
+            # The service must stop before its socket restarts, or the socket cannot bind UDP 162 (errno 13).
+            "systemctl stop snmptrapd.service || true",
+            "systemctl restart snmptrapd.socket || true",
+            "systemctl start snmptrapd.service || true",
         ]
     if vm.get("name") == "svc-201b":
         nfcapd = service_address(vm, 3)  # the fourth address of svc-201b: the NetFlow collector
@@ -756,6 +770,7 @@ def lab999_2_settings(vm):
              'TFTP_USERNAME="tftp"\nTFTP_DIRECTORY="/srv/tftp"\nTFTP_ADDRESS="%s:69"\nTFTP_OPTIONS="--secure --create"\n' % tftp),
             ("/etc/ssh/sshd_config.d/60-lab201-sftp.conf",
              "Match User backup\n    ChrootDirectory /home/backup\n    ForceCommand internal-sftp\n"
+             "    AuthorizedKeysFile /home/backup/.ssh/authorized_keys\n"
              "    PasswordAuthentication yes\n    AllowTcpForwarding no\n    X11Forwarding no\n"),
             ("/etc/systemd/system/lab201-nfcapd.service",
              "[Unit]\nDescription=Lab 201 NetFlow collector (nfcapd)\nAfter=network-online.target\n"
@@ -768,6 +783,8 @@ def lab999_2_settings(vm):
         ]
         run += [
             "mkdir -p /srv/tftp /var/lib/lab201/nfcapd /var/log/lab201",
+            # tftpd-hpa runs as tftp; with --create it can write a new file only into a folder that tftp owns.
+            "chown tftp:tftp /srv/tftp || true",
             "systemctl disable --now nfdump || true",
             "systemctl daemon-reload",
             "sshd -t && systemctl reload ssh || true",
@@ -778,18 +795,28 @@ def lab999_2_settings(vm):
     return files, run
 
 
-def backup_home():
+def backup_home(ssh_keys=None):
     """The chroot of the SFTP-only user "backup" of Lab 999.2 step 5, on the service hosts.
 
     Debian and Ubuntu have a system user "backup" whose home is /var/backups, so the lab's "useradd -m" does
     nothing there, and sshd needs a chroot directory that root owns and nobody else can write. The commands
     make that directory and, when the user exists, the writable place below it. The lab moves the user and
     sets its password itself.
+
+    The build's SSH keys also go into /home/backup/.ssh/authorized_keys, the file the sshd drop-in names, so the
+    SFTP check of Lab 999.2 works from the administrator's computer. sshd reads that file before the chroot.
     """
-    return [
+    run = [
         "install -d -m 755 -o root -g root /home/backup",
         "id backup >/dev/null 2>&1 && install -d -m 750 -o backup -g backup /home/backup/upload || true",
     ]
+    if ssh_keys:
+        run.append("id backup >/dev/null 2>&1 && install -d -m 700 -o backup -g backup /home/backup/.ssh"
+                   " && printf '%%s\\n' %s > /home/backup/.ssh/authorized_keys"
+                   " && chown backup:backup /home/backup/.ssh/authorized_keys"
+                   " && chmod 600 /home/backup/.ssh/authorized_keys || true"
+                   % " ".join(shlex.quote(k) for k in ssh_keys))
+    return run
 
 
 def status_script(vm, flavor, fam, install, source_built):

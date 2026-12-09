@@ -16,6 +16,8 @@
                   network both use it, because Workstation supports one bridge.
     -McastVmnet  host-only, with the DHCP service turned off
   -WanVmnet is the network the build NICs use (vmnet8, the NAT network, by default).
+  -LabAdapter names the physical adapter that the bridged network uses. -Action
+  Check then tests that it can carry the lab's VLAN tags.
 
   Needs PowerShell 5.1 or 7, Workstation Pro 26H1 U1 or later, and Python 3 with
   pycdlib (pip install pycdlib) for the seed ISOs.
@@ -52,6 +54,7 @@ param(
   [string] $WorkDir,
   [string] $WorkstationDir,
   [ValidatePattern('^vmnet\d+$')] [string] $BridgeVmnet = 'vmnet0',
+  [string] $LabAdapter,
   [ValidatePattern('^vmnet\d+$')] [string] $McastVmnet = 'vmnet5',
   [ValidatePattern('^vmnet\d+$')] [string] $WanVmnet = 'vmnet8',
   [string] $OvfToolPath,
@@ -218,7 +221,45 @@ if ($Action -eq 'Check') {
     if ($adapter) { Show-Check 'OK' "$($net[0]), the $($net[1])" }
     else { Show-Check 'WARN' "$($net[0]), the $($net[1]), has no host adapter" 'Create it in the Virtual Network Editor (Chapter 11)' }
   }
-  Show-Check 'OK' "$BridgeVmnet, the bridged network, cannot be checked from here. Bind it to the lab adapter in the Virtual Network Editor"
+  Show-Check 'OK' "$BridgeVmnet, the bridged network, is bound to its adapter in the Virtual Network Editor, which this check cannot read"
+
+  # The lab adapter must pass VLAN tags. The guests tag every lab VLAN themselves, and the bridge hands the tagged
+  # frames to the physical NIC. A driver that strips or filters tags drops the whole lab without an error.
+  $physical = @(Get-NetAdapter -Physical -ErrorAction SilentlyContinue)
+  if (-not $LabAdapter) {
+    $list = ($physical | ForEach-Object { "$($_.Name) ($($_.InterfaceDescription), $($_.Status))" }) -join '; '
+    Show-Check 'WARN' 'No lab adapter was named, so its VLAN tagging is not checked' "Pass -LabAdapter with the adapter that cables to the switches. This computer has: $list"
+  } else {
+    $nic = $physical | Where-Object { $_.Name -eq $LabAdapter } | Select-Object -First 1
+    if (-not $nic) {
+      Show-Check 'FAIL' "No physical adapter is named $LabAdapter" "Use one of: $(($physical | ForEach-Object Name) -join ', ')"
+    } else {
+      Show-Check $(if ($nic.Status -eq 'Up') { 'OK' } else { 'WARN' }) "Lab adapter $LabAdapter ($($nic.InterfaceDescription)): link $($nic.Status), $($nic.LinkSpeed)" 'Cable it to the trunk port of the switch'
+      $bind = Get-NetAdapterBinding -Name $LabAdapter -ErrorAction SilentlyContinue
+      $bridge = $bind | Where-Object { $_.ComponentID -eq 'vmware_bridge' }
+      if ($bridge -and $bridge.Enabled) { Show-Check 'OK' 'VMware Bridge Protocol is on for the lab adapter' }
+      else { Show-Check 'FAIL' 'VMware Bridge Protocol is off or missing on the lab adapter, so the bridged network cannot use it' "Turn it on in the adapter's properties (ncpa.cpl), or repair the Workstation install" }
+      if ($bind | Where-Object { $_.ComponentID -eq 'vms_pp' -and $_.Enabled }) {
+        Show-Check 'FAIL' 'A Hyper-V virtual switch holds the lab adapter, and the VMware bridge does not pass tagged frames through it' 'Pick another adapter, or remove that Hyper-V switch (Hyper-V Manager, Virtual Switch Manager)'
+      }
+      $props = @(Get-NetAdapterAdvancedProperty -Name $LabAdapter -AllProperties -ErrorAction SilentlyContinue)
+      $vlanId = $props | Where-Object { $_.RegistryKeyword -in @('VlanID', 'VLanID', '*VlanID') } | Select-Object -First 1
+      if ($vlanId -and [string]$vlanId.RegistryValue -notin @('', '0')) {
+        Show-Check 'FAIL' "The adapter itself is set to VLAN ID $($vlanId.RegistryValue), so it drops the lab's other VLANs" 'Set its VLAN ID to 0 in the adapter properties (Advanced tab)'
+      }
+      $prio = $props | Where-Object { $_.RegistryKeyword -eq '*PriorityVLANTag' } | Select-Object -First 1
+      if ($prio) { Show-Check 'OK' "Adapter setting $($prio.DisplayName): $($prio.DisplayValue)" }
+      # Intel drivers strip the tag of a received frame unless monitor mode is on (Intel's note on showing VLAN tags).
+      if ($nic.InterfaceDescription -match 'Intel') {
+        $classKey = Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}' -ErrorAction SilentlyContinue |
+          Where-Object { (Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).NetCfgInstanceId -eq $nic.InterfaceGuid } | Select-Object -First 1
+        $monitor = if ($classKey) { (Get-ItemProperty $classKey.PSPath -ErrorAction SilentlyContinue).MonitorModeEnabled } else { $null }
+        if ([string]$monitor -eq '1') { Show-Check 'OK' 'Intel adapter: MonitorModeEnabled is 1, so received VLAN tags reach the guests' }
+        else { Show-Check 'WARN' 'Intel adapter: MonitorModeEnabled is not set, and Intel drivers may strip received VLAN tags' "If Lab 999.1's pings across the switch fail, set the DWORD MonitorModeEnabled = 1 under $(if ($classKey) { $classKey.Name } else { "the adapter's class key" }) and restart the adapter" }
+      }
+      Show-Check 'OK' 'The full test of VLAN tagging is Lab 999.1: tagged pings from the machines through the switch to the gateway'
+    }
+  }
 
   if ($script:failed) { Write-Host "$($script:failed) problem(s) to fix before the build." -ForegroundColor Red; exit 1 }
   Write-Host 'Ready. Run the preview next (-WhatIf).' -ForegroundColor Green
@@ -389,6 +430,29 @@ if ($Action -eq 'Status') {
   return
 }
 
+function Get-BaselineRank {
+  # The rank of the newest baseline of a name among snapshot names: the plain name is 1, name-N is N, none is 0.
+  param([string[]] $Names, [string] $Base)
+  $r = 0
+  foreach ($n in $Names) {
+    if ($n -eq $Base) { $r = [math]::Max($r, 1) }
+    elseif ($n -match "^$([regex]::Escape($Base))-(\d+)$") { $r = [math]::Max($r, [int]$Matches[1]) }
+  }
+  return $r
+}
+
+function Stop-LabVm {
+  # A soft stop asks the guest to shut down. A guest can hang there (two service hosts did on 2026-12-09), and vmrun
+  # then never returns, so the soft stop gets 90 seconds and a hard stop follows.
+  param([string] $Vmx)
+  $p = Start-Process -FilePath $vmrun -ArgumentList @('-T', 'ws', 'stop', "`"$Vmx`"", 'soft') -NoNewWindow -PassThru
+  if (-not $p.WaitForExit(90000)) {
+    Write-Warning "$(Split-Path $Vmx -Leaf) did not shut down within 90 seconds, so it is stopped hard."
+    try { $p.Kill() } catch { }
+    & $vmrun -T ws stop $Vmx hard 2>$null
+  }
+}
+
 if ($Action -eq 'Snapshot') {
   Assert-MachinesFound 'Snapshot'
   # A snapshot keeps the machine's adapters. With the build adapter (adapter 0) still on, a restore would bring
@@ -403,18 +467,28 @@ if ($Action -eq 'Snapshot') {
   if ($withBuildNic.Count) {
     throw "These machines still have their build adapter: $($withBuildNic -join ', '). A snapshot keeps that adapter, and a restore would bring it back with its path to the internet. Run -Action RemoveBuildNics first. No snapshot was taken."
   }
+  # A new baseline never replaces an old one. When any machine already has the name, every machine gets the next
+  # free number instead (baseline-201-2, -3, and so on), so the whole lab shares one name and Restore finds it.
+  $taken = @()
+  foreach ($vmDef in $lab.vms) {
+    $vmx = Join-Path $VmRoot "$($vmDef.name)\$($vmDef.name).vmx"
+    if (Test-Path $vmx) { $taken += @(& $vmrun -T ws listSnapshots $vmx 2>$null) }
+  }
+  # The next number is one above the highest (the plain name counts as 1), so the new baseline is always the one
+  # Restore picks, also after an older one was deleted. The plain name is used only when no baseline of it exists.
+  $high = Get-BaselineRank $taken $SnapshotName
+  $newName = if ($high) { "$SnapshotName-$($high + 1)" } else { $SnapshotName }
+  if ($newName -ne $SnapshotName) { Write-Host "The snapshot $SnapshotName exists, so this baseline is $newName. Restore returns to the newest one." }
   foreach ($vmDef in $lab.vms) {
     $vmx = Join-Path $VmRoot "$($vmDef.name)\$($vmDef.name).vmx"
     if (-not (Test-Path $vmx)) { continue }
-    $have = @(& $vmrun -T ws listSnapshots $vmx 2>$null)
-    # A machine that already has the snapshot is skipped. A stale snapshot of that name (taken before the lab was
-    # changed) is then never replaced, so say so and name the fix.
-    if ($have -contains $SnapshotName) { Write-Warning "$($vmDef.name) already has the snapshot $SnapshotName, so it is skipped. If that snapshot is out of date, delete it first: vmrun -T ws deleteSnapshot `"$vmx`" $SnapshotName"; continue }
-    if (-not $PSCmdlet.ShouldProcess($vmDef.name, "Take the snapshot $SnapshotName")) { continue }
-    Write-Host "Taking the snapshot $SnapshotName of $($vmDef.name)"
-    & $vmrun -T ws snapshot $vmx $SnapshotName
+    if (-not $PSCmdlet.ShouldProcess($vmDef.name, "Take the snapshot $newName")) { continue }
+    Write-Host "Taking the snapshot $newName of $($vmDef.name)"
+    & $vmrun -T ws snapshot $vmx $newName
     if ($LASTEXITCODE -ne 0) { throw "vmrun snapshot failed for $($vmDef.name)." }
   }
+  $old = @($taken | Where-Object { $_ -eq $SnapshotName -or $_ -match "^$([regex]::Escape($SnapshotName))-\d+$" } | Sort-Object -Unique)
+  if ($old.Count) { Write-Host "Older baselines kept: $($old -join ', '). Delete one with: vmrun -T ws deleteSnapshot <vmx> <name>" }
   return
 }
 
@@ -423,20 +497,30 @@ if ($Action -eq 'Restore') {
   $gwFirst = ($lab.vms | Where-Object { $_.role -eq 'gateway' } | Select-Object -First 1).name
   $restoreOrder = @($gwFirst) + @($lab.vms.name | Where-Object { $_ -ne $gwFirst })
   $noSnapshot = @()
+  # One target for the whole lab: the newest baseline of that name on any machine (the highest number Snapshot gave,
+  # baseline-201-N). A machine without it, after a Snapshot run that stopped partway, is named and left as it is,
+  # so the lab is never returned to two different baselines.
+  $all = @()
+  foreach ($name in $restoreOrder) {
+    if ($name -and (Test-Path (Join-Path $VmRoot "$name\$name.vmx"))) { $all += @(& $vmrun -T ws listSnapshots (Join-Path $VmRoot "$name\$name.vmx") 2>$null) }
+  }
+  $rank = Get-BaselineRank $all $SnapshotName
+  $target = if ($rank -gt 1) { "$SnapshotName-$rank" } else { $SnapshotName }
+  if ($target -ne $SnapshotName) { Write-Host "The newest baseline is $target." }
   foreach ($name in $restoreOrder) {
     if (-not $name) { continue }
     $vmx = Join-Path $VmRoot "$name\$name.vmx"
     if (-not (Test-Path $vmx)) { continue }
     $have = @(& $vmrun -T ws listSnapshots $vmx 2>$null)
-    if ($have -notcontains $SnapshotName) { Write-Warning "$name has no snapshot $SnapshotName. It is left as it is."; $noSnapshot += $name; continue }
-    if (-not $PSCmdlet.ShouldProcess($name, "Return to the snapshot $SnapshotName and start")) { continue }
-    Write-Host "Returning $name to the snapshot $SnapshotName"
-    & $vmrun -T ws revertToSnapshot $vmx $SnapshotName
+    if ($have -notcontains $target) { Write-Warning "$name has no snapshot $target. It is left as it is."; $noSnapshot += $name; continue }
+    if (-not $PSCmdlet.ShouldProcess($name, "Return to the snapshot $target and start")) { continue }
+    Write-Host "Returning $name to the snapshot $target"
+    & $vmrun -T ws revertToSnapshot $vmx $target
     if ($LASTEXITCODE -ne 0) { throw "vmrun revertToSnapshot failed for $name." }
     # vmrun leaves a machine suspended when the snapshot was taken while it ran, so start it.
     & $vmrun -T ws start $vmx nogui
   }
-  if ($noSnapshot.Count) { throw "No snapshot $SnapshotName on: $($noSnapshot -join ', '). Take it first with -Action Snapshot." }
+  if ($noSnapshot.Count) { throw "No snapshot $target on: $($noSnapshot -join ', '). Take it first with -Action Snapshot." }
   return
 }
 
@@ -458,7 +542,7 @@ if ($Action -eq 'RemoveBuildNics') {
     $vmx = Join-Path $VmRoot "$($vmDef.name)\$($vmDef.name).vmx"
     if (-not (Test-Path $vmx)) { continue }
     if (-not $PSCmdlet.ShouldProcess($vmDef.name, 'Switch the build network adapter off')) { continue }
-    & $vmrun -T ws stop $vmx soft 2>$null
+    Stop-LabVm $vmx
     # An open Workstation window holds the VMX file, and the edit then fails halfway. Check after the stop (a running
     # machine holds its VMX too), and say what to close.
     try {

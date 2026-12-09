@@ -5443,7 +5443,13 @@
     "minpoll",
     "smtppassword",
     "smtpserver",
-    "smtpuser"
+    "smtpuser",
+    "Realtek",
+    "LDAPI",
+    "ldapi",
+    "autobind",
+    "dirsrv",
+    "ldapmodify"
   ],
   "ignorePaths": [
     "node_modules/**",
