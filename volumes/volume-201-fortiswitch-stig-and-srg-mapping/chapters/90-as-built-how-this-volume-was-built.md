@@ -172,6 +172,11 @@ workbook were kept outside the repository before each change.
    kept as they were. Chapter 01's feature map took v2's command, reference,
    and page for each changed feature. Lab 4.7 took the `detect-ip-conflict`
    spelling that was checked at the CLI.
+   Three edits were then made to the merged rows. The dynamic ARP
+   inspection command keeps the step that trusts the uplink
+   (`set arp-inspection-trust trusted`), which v2 had dropped. Every CLI
+   Reference is named "FortiSwitchOS", without a file extension. A stray
+   space before `;` was removed from the custom automation action command.
 
 ### Reference and Page columns in Chapters 01 to 03
 
