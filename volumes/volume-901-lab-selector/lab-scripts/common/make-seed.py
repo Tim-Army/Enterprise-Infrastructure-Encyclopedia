@@ -500,7 +500,7 @@ def network_config(manifest, vm_index, vm, tagging, flavor=None):
         bridges.append(["    %s:" % trunk["name"], "      interfaces: [%s]" % ", ".join(ports),
                         "      parameters:", "        stp: false", "      dhcp4: false", "      dhcp6: false",
                         "      accept-ra: false", "      link-local: []"])
-        # The host link of the Lab Selector: the computer that runs the lab reaches it over a /30, untagged on the
+        # The host link of the Lab Selector: the computer that runs the lab reaches it over a subnet of its own, untagged on the
         # trunk, because VMware delivers host-to-guest frames untagged (Lab 202).
         link = manifest.get("host_link")
         if link and link.get("address"):
