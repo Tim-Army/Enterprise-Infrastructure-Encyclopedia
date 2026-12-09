@@ -208,8 +208,8 @@ r2 serves DHCP from host numbers 100 to 199: for VLAN 10 from Lab 10.7, and for 
 in the switching labs. Only the wireless lab (Lab 10.5) uses temporary pools on r1. In the
 DHCP lab (Lab 10.7), r1 relays to r2 over the router link; once the switching labs add the
 SVIs, sw1 and sw2 relay to `172.16.100.2`.
-The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30, 99, and 100 and
-the secondary of VLAN 20; sw2 the reverse.
+The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30, 99, 100, and 999
+and the secondary of VLAN 20; sw2 the reverse.
 
 Three addresses are added on the Admin segment of the shared lab, `10.200.0.64/28` (segment
 3). Its host numbers are 1 to 14 (`10.200.0.65` to `10.200.0.78`). gw-201 has host number 1
