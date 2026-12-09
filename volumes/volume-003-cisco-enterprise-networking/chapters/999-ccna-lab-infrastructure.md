@@ -16,10 +16,10 @@
 ### What this chapter is for
 
 This volume is planned to hold labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10
-to 14, one chapter for each of the five domains of its exam topics. Chapters 10 and 11 are
-written, and Chapters 12 to 14 are planned. This chapter comes first because every lab
+to 14, one chapter for each of the five domains of its exam topics. Chapters 10 to 12 are
+written, and Chapters 13 and 14 are planned. This chapter comes first because every lab
 starts from the state it builds: the topology, its addresses, and its baseline. The lab
-numbers this chapter names from Chapter 12 on are the planned ones.
+numbers this chapter names from Chapter 13 on are the planned ones.
 
 The exam topics come from Cisco's *Implementing and Administering Cisco Solutions (200-301
 CCNA) v2.0* exam topics document. The [README](../README.md) of this volume records the
