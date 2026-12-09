@@ -65,6 +65,17 @@ The Cisco side of the crosswalks lives in Volume CLXXII: the
 and the
 [Cisco Catalyst switch map](../volume-172-disa-srgs-and-stigs/chapters/32-cisco-catalyst-switch-feature-version-and-stig-map.md).
 
+## STIG Viewer checklists
+
+The `checklists/` folder holds a STIG Viewer checklist for each lab switch
+(`sw-648f-1` and `sw-2048f-1`) and each of the four SRGs, in both formats:
+`.ckl` for STIG Viewer 2 and `.cklb` for STIG Viewer 3. They come from the lab
+benchmarks of Chapters 04 to 07, so each item has the steps of its lab as its
+check text and fix text, a FortiSwitch STIG ID, legacy IDs, and CCI numbers.
+Every item is Not Reviewed until the labs are run and their results are
+written in. Volume CMI's `make-ckl.py` writes them from the results file of the
+Lab Selector. They are not STIGs, and DISA has not reviewed them.
+
 ## The SRG mapping workbook
 
 The `data/` folder holds the workbook

@@ -183,6 +183,11 @@ workbook were kept outside the repository before each change.
    its STIG ID, legacy IDs, and each CCI with its definition and NIST SP
    800-53 controls from the CCI list of DISA. Volume CMI's
    `make-stig-doc.py` writes the section; a new run replaces it.
+11. **STIG Viewer checklists (2026-12-09).** The `checklists/` folder holds
+   16 checklists: `.ckl` and `.cklb` for `sw-648f-1` and `sw-2048f-1` and
+   each of the four lab benchmarks. Volume CMI's `make-ckl.py` wrote them
+   from the Lab Selector results file, in which no lab had a result yet, so
+   every item is Not Reviewed.
 
 ### Reference and Page columns in Chapters 01 to 03
 
