@@ -2509,6 +2509,23 @@ run `set timezone` or `admintimeout`, and its IPFIX collector stored no
 flows, so the chapter says so. Chapters 05, 07, and 90 of this volume
 still use the earlier RADIUS entry names and IPFIX port.
 
+The same day, Chapters 01 and 04 to 07 were brought in line. They use
+the one `radius-201` entry with a secondary server, Lab 5.6 sends syslog
+over TLS as Lab 999.4 does, and short FIPS-CC notes sit in the steps
+where the 7.6.0 interim build behaved differently: secrets typed by hand
+with their confirmation, `?` typed, `diagnose switch physical-ports
+summary` in place of `get switch interface status`, and no SNMP query
+hosts. Lab 4.1 gives the access switch its own path to RADIUS and the
+802.1X block as it worked, says how to pick the endpoint port for the
+way the endpoint connects, and adds the Windows supplicant steps. Tests
+that print a secret carry a warning. A review found claims stronger
+than the evidence, and they were corrected: Lab 202 proved the 802.1X
+configuration and the unauthorized state but not an authentication end
+to end, it did not record the Windows steps, and nothing showed `show`
+leaving out the log disk defaults. Lab 7.2 step 2 now edits the second
+endpoint port, and Chapter 999 no longer says that `set key` asks for
+the value again.
+
 ## Validation and Troubleshooting
 
 To check this volume:

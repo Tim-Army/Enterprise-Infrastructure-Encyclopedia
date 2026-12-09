@@ -99,12 +99,14 @@ AAA Services requirements are met by the authentication system, not by the switc
 
    ```text
    config user radius
-       edit radius-201a
+       edit radius-201
            set transport-type TLS
            set radsec-tls-min-ver TLSv1-2
            set radsec-cert-validate enable
    end
    ```
+
+   `radius-201` is the entry of Lab 999.4 step 1, with `radius-201a` as its primary server.
 
 4. Add the CA and the client certificate names to the same `config user radius` entry with `set radsec-server-ca-cert <CA_CERT>` and `set radsec-client-cert <CLIENT_CERT>`, and set `set radsec-cert-cn-dns radius-201a`.
 
@@ -148,7 +150,7 @@ The authenticator (the switch) and the authentication server (FreeRADIUS) share 
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT_EP2>
            config port-security
                set port-security-mode 802.1X-mac-based
            end
@@ -169,7 +171,7 @@ The authenticator (the switch) and the authentication server (FreeRADIUS) share 
 
 4. On `radius-201a` and `radius-201b`, permit only secure EAP types: in `/etc/freeradius/3.0/mods-enabled/eap`, set `default_eap_type = tls`, keep the `tls-config`, `ttls`, and `peap` blocks, and remove or comment the `md5`, `leap`, and `gtc` blocks. Restart `freeradius`.
 
-5. Issue a client certificate for the laptop from `ca-201` and set up the supplicant (`wpa_supplicant` with `eap=TLS`, or the operating system's 802.1X settings) to use it.
+5. Issue a client certificate for the laptop from `ca-201` and set up the supplicant (`wpa_supplicant` with `eap=TLS`, or the operating system's 802.1X settings) to use it. On Windows, the Wired AutoConfig service (`dot3svc`) has to run, as in Lab 4.1 step 5.
 
 **Positive test.** Connect the laptop. `diagnose switch 802-1x status` lists the port as authorized only after the exchange, the FreeRADIUS log shows `EAP-TLS` and an Access-Accept, and the laptop receives a DHCP address. Before authentication, `ping` from the laptop to any host fails. On the MAC-based port, connect two hosts through a small switch: each is listed under its own MAC address.
 
@@ -197,15 +199,17 @@ Account management is automated on the server: a user created, disabled, or remo
 
    ```text
    config user radius
-       edit radius-201a
+       edit radius-201
            config acct-server
                edit 1
                    set status enable
                    set server 10.200.0.42
-                   set secret <KEY_1>
+                   set secret <SECRET>
            end
    end
    ```
+
+   **FIPS-CC:** type the `set secret` line and its confirmation by hand, as in Lab 999.4.
 
 2. On `radius-201a`, confirm that the detail accounting file is on (`/var/log/freeradius/radacct/<switch-ip>/detail-<date>`).
 
@@ -235,15 +239,21 @@ Account management is automated on the server: a user created, disabled, or remo
    openssl rand -base64 24
    ```
 
-2. On each switch, set that switch's secret on the RADIUS entry and then use the entry for administrator logins.
+2. On each switch, set that switch's secret on the RADIUS entry and then use the entry for administrator logins. The entry `radius-201` of Lab 999.4 holds both servers, so the switch's secret goes into `secret` and `secondary-secret`, and `radius-201b` needs the same client entry as `radius-201a`:
 
    ```text
    config user radius
-       edit radius-201a
+       edit radius-201
            set server 10.200.0.42
-           set secret <KEY_1>
+           set secret <SECRET>
+           set secondary-server 10.200.0.43
+           set secondary-secret <SECRET>
+       next
    end
+   diagnose test authserver radius radius-201 pap labtest <PASSWORD>
    ```
+
+   **FIPS-CC:** type the `set secret` and `set secondary-secret` lines and their confirmations by hand. The confirmation prints the secret in the terminal, and `diagnose test authserver` takes the password on the command line, so treat both values as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 3. Bind remote administrator logins to the server group.
 
@@ -254,6 +264,8 @@ Account management is automated on the server: a user created, disabled, or remo
            set remote-group lab-radius
    end
    ```
+
+   **FIPS-CC:** the build refuses an administrator without a local password even with `remote-auth enable` (`password must be set`), so type `set password <PASSWORD>` and its confirmation by hand before you leave the entry.
 
 **Positive test.** Log in with a RADIUS administrator on both switches. The FreeRADIUS log shows each request under its own client name.
 

@@ -890,6 +890,8 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
            end
    ```
 
+   **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
+
 2. Observe each behavior: send a probe that triggers an ICMP unreachable, an ICMP mask request, and an ARP request for the router's address, and capture the replies on `rtr-peer-1`.
 
 3. Apply the nearest control: place an upstream ingress ACL that drops the probe traffic before it reaches the switch, and note that the console port is the only out-of-band port (there is no auxiliary port, so `SRG-NET-000019-RTR-000001` does not apply as written).
@@ -930,6 +932,8 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
            end
    ```
 
+   **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
+
 2. From the host, send IPv6 packets with a Routing Header type 0, a Hop-by-Hop header with an invalid option, a Destination Options header with an invalid option, and a packet with an undetermined upper-layer protocol, using `scapy`.
 
 3. Apply the mitigation: drop IPv6 extension-header abuse on the device that supports it, such as the upstream firewall or router, or filter at the host.
@@ -963,6 +967,8 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
    ```text
    config router ?
    ```
+
+   **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
 
 **Positive test.** `config router ?` lists no MPLS, LDP, or RSVP-TE branch, and the Feature Matrix lists none.
 
@@ -1002,6 +1008,8 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
    config router ?
    config switch ?
    ```
+
+   **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
 
 2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
 
@@ -1055,6 +1063,8 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
    end
    ```
 
+   **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
+
 2. Use PIM-SSM so no rendezvous point or register messages exist, and enable IGMP and MLD snooping on the receiver VLAN.
 
 **Positive test.** An SSM join for an approved source and group builds the tree. Snooping limits the stream to the receiving port.
@@ -1087,6 +1097,8 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
    ```text
    config router ?
    ```
+
+   **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
 
 **Positive test.** `config router ?` lists no MSDP branch.
 

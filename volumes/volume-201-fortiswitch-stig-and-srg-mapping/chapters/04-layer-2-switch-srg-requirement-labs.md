@@ -56,7 +56,8 @@ Before each lab, confirm the baseline: `execute ping 10.200.0.42` from the switc
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| An 802.1X port never authorizes | The switch's source address is not a RADIUS client, or the secret differs | Check `clients.conf` on `radius-201a` and the secret in `config user radius` |
+| An 802.1X port never authorizes | The switch's source address is not a RADIUS client, or the secret differs | Check `clients.conf` on `radius-201a` and `radius-201b`, and `secret` and `secondary-secret` in the `radius-201` entry of `config user radius`; test with `diagnose test authserver radius radius-201 pap labtest <PASSWORD>` |
+| A port shows `Port State: unauthorized` with a session at `state=AUTHENTICATING` and `eap_cnt=0` | The endpoint sends no EAP: its supplicant is off | On Windows, start the Wired AutoConfig service (`dot3svc`) and turn on 802.1X on the adapter |
 | A guard setting appears to do nothing | The attack frame never reaches the port, or spanning tree is disabled | Confirm `get switch stp instance` and capture on the port |
 | Storm control does not drop traffic | The generator rate is below the threshold, or the mode is not overridden on the port | Raise the generator rate and check `storm-control-mode override` |
 | A feature command is rejected | The feature is not supported on that switch | Check the Model Support sheet and use the other switch |
@@ -104,26 +105,65 @@ Before each lab, confirm the baseline: `execute ping 10.200.0.42` from the switc
 
 **Uses.** `sw-648f-1`, `radius-201a` and `radius-201b` (P1, P2), segments 5 (802.1X) and 6 (MAB), a laptop with a supplicant on `<PORT_EP1>` and a MAB device on `<PORT_EP2>`. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
+802.1X and MAB run on the switch port the endpoint is plugged into, so pick `<PORT_EP1>` and `<PORT_EP2>` to match how each endpoint connects. A laptop with a copper (RJ-45) adapter needs an RJ-45 port, as on `sw-648f-1`, or a 1000BASE-T SFP in an SFP port. The FS-2048F has no RJ-45 ports (its ports are SFP28), so a copper endpoint cannot plug into `sw-2048f-1` directly; check the data sheet before you rely on a copper SFP there. Do not pick a port that carries other traffic, such as a trunk to a hypervisor: the 802.1X setting cuts that traffic off until the return to baseline.
+
 **Configure.**
 
-1. Create the 802.1X port mode on the host port. Use `802.1X` for the supplicant host and `802.1X-mac-based` for the MAB device.
+1. Give the access switch its path to RADIUS. The switch that holds `<PORT_EP1>` sends the RADIUS requests itself, so it needs everything Lab 999.4 step 1 sets up: an address in the management VLAN that `clients.conf` accepts (Lab 999.3), a route to segment 2, the `radius-201` entry with `secret` and `secondary-secret`, and the group `lab-radius` with the member `radius-201`. Check it before you go on:
+
+   ```text
+   execute ping 10.200.0.42
+   diagnose test authserver radius radius-201 pap labtest <PASSWORD>
+   ```
+
+   The test prints that `labtest` succeeded against the primary server. If it prints `failed`, the shared secret on the switch and in `clients.conf` differ: in Lab 202 it failed until they matched. It takes the password on the command line, so the value shows in the terminal; treat it as seen (Lab 999.6 step 1).
+
+2. Put the supplicant port in the user VLAN and turn on 802.1X. `security-groups` is set on the port, after `config port-security` ends, not inside it:
 
    ```text
    config switch interface
        edit <PORT_EP1>
+           set native-vlan 5
+           set allowed-vlans 5
+           set untagged-vlans 5
+           config port-security
+               set port-security-mode 802.1X
+           end
+           set security-groups lab-radius
+       next
+   end
+   show full-configuration switch interface <PORT_EP1>
+   ```
+
+   `show full-configuration` lists `security-groups "lab-radius"` and, under `config port-security`, `port-security-mode 802.1X` with `mac-auth-bypass disable`, `guest-vlan disable`, and `auth-fail-vlan disable`, so an endpoint that does not authenticate gets nothing. `diagnose switch 802-1x status <PORT_EP1>` then shows `Mode: port-based` and `Port State: unauthorized`. Lab 202 proved the configuration and this state; it did not complete an authentication to `authorized`, so steps 3 to 6 are as designed, not yet run end to end.
+
+3. Set up the MAB port the same way on `<PORT_EP2>`, in VLAN 6, with the MAC-based mode and MAC authentication bypass:
+
+   ```text
+   config switch interface
+       edit <PORT_EP2>
+           set native-vlan 6
+           set allowed-vlans 6
+           set untagged-vlans 6
            config port-security
                set port-security-mode 802.1X-mac-based
                set mac-auth-bypass enable
            end
            set security-groups lab-radius
-   end
-   config user group
-       edit lab-radius
-           set member radius-201a radius-201b
+       next
    end
    ```
 
-2. In `radius-201a` and `radius-201b`, add the supplicant user and, for the MAB device, a user whose name and password are the device MAC address.
+4. In `radius-201a` and `radius-201b`, add the supplicant user and, for the MAB device, a user whose name and password are the device MAC address. The labs use `labtest` as the supplicant user. Without a VLAN attribute from RADIUS, the port keeps its native VLAN.
+
+5. Turn on the supplicant on the laptop. On Windows, as administrator:
+
+   ```powershell
+   Set-Service dot3svc -StartupType Automatic
+   Start-Service dot3svc
+   ```
+
+   Lab 202 did not record these Windows steps. The Wired AutoConfig service (`dot3svc`) has to run, or the adapter has no **Authentication** tab and sends no EAP. On that tab, turn on 802.1X with PEAP and EAP-MSCHAPv2, without the Windows sign-in credentials, and give `labtest` as the user. FreeRADIUS as installed by Lab 999.2 answers EAP with the default self-signed certificate of the Ubuntu `ssl-cert` package, so clear the option to verify the server's identity with its certificate. That is for the lab only: in production the supplicant validates a server certificate from a trusted CA ([Lab 7.2](07-aaa-services-srg-requirement-labs.md#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type)). Disable and enable the adapter to start authentication.
 
 **Positive test.** Connect the laptop. `diagnose switch 802-1x status` lists the port as authorized, the laptop gets a DHCP address in VLAN 5, and the FreeRADIUS log shows an Access-Accept. Connect the MAB device: it is authorized on its MAC address and lands in VLAN 6.
 
@@ -466,7 +506,7 @@ Managed-mode commands run on the FortiGate, not on the switch. The workbook rows
    end
    ```
 
-**Positive test.** `get switch interface` shows host ports untagged in VLAN 5, trunks tagged only for VLANs 2, 3, 4, 5, 6, 7, and 8 with native 99, and unused ports down in VLAN 60. SSH to `10.200.0.91` works from `admin-201`.
+**Positive test.** `get switch interface` shows host ports untagged in VLAN 5, trunks tagged only for VLANs 2, 3, 4, 5, 6, 7, and 8 with native 99, and unused ports down in VLAN 60. `diagnose switch physical-ports summary` shows the status, native VLAN, and speed of each port, so unused ports show `down` in VLAN 60 (**FIPS-CC:** the build has no `get switch interface status`). SSH to `10.200.0.91` works from `admin-201`.
 
 **Negative test.** From `attacker-201`, send a frame tagged with VLAN 4 into the host port: it is discarded. Send a double-tagged frame (outer 99, inner 4): it does not reach segment 4. Plug a host into an unused port: the link stays down.
 
@@ -619,6 +659,8 @@ Both requirements come from the Cisco rules `CISC-L2-000060` and `CISC-L2-000070
            set ?
        end
    ```
+
+   **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
 
 2. Keep VTP frames from being flooded between ports (the only VTP-related setting).
 

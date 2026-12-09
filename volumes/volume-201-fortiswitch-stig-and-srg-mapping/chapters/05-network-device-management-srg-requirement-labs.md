@@ -289,6 +289,8 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
 
 5. Add the remaining character-class settings from the same `config system password-policy` block: `set min-lower-case-letter 1`, `set min-number 1`, `set min-non-alphanumeric 1`.
 
+**FIPS-CC:** `set password` asks for the value again. Type the line and its confirmation by hand; a pasted block makes the next line the confirmation, and it fails with `Entries don't match`. The confirmation prints the value in the terminal, so use a throwaway password for these tests.
+
 **Positive test.** Set a 15-character password with all four classes: it is accepted. Change it to a password that differs by at least eight characters: accepted. `show full-configuration system admin` shows a hash, not the clear password.
 
 **Negative test.** Try to set a short password, one with no upper-case letter, one with no digit, and one with no special character: each is refused with a message naming the rule. Try a change that alters only one character: refused.
@@ -447,22 +449,31 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
    end
    ```
 
-3. Send logs to both servers over TLS. The workbook command uses UDP; use reliable mode with encryption as in Lab 999.4.
+3. Send logs to both servers over TLS. The workbook command uses UDP; use reliable mode with encryption as in Lab 999.4 step 2. The switch needs a certificate of its own for the TLS session and the lab CA to check the server:
 
    ```text
    config log syslogd setting
        set status enable
        set server 10.200.0.45
-       set mode udp
+       set mode reliable
+       set port 6514
        set enc-algorithm high
+       set certificate Fortinet_Factory
+       set source-ip 10.200.0.91
    end
    config log syslogd2 setting
        set status enable
-       set server <SYSLOG_SERVER_2>
+       set server 10.200.0.46
        set mode reliable
+       set port 6514
        set enc-algorithm high
+       set certificate Fortinet_Factory
+       set source-ip 10.200.0.91
    end
+   diagnose log test
    ```
+
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until `set certificate` was there. That build has three log server slots (`syslogd` to `syslogd3`), so on a shared switch use the free ones.
 
 4. In managed mode, configure the FortiGate to collect the switch logs.
 
@@ -474,7 +485,7 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
    end
    ```
 
-**Positive test.** A configuration change appears on both log servers within seconds. `show log disk setting` shows the thresholds.
+**Positive test.** A configuration change appears on both log servers within seconds. `get log disk setting` shows the thresholds; `get` lists settings at their default value, which `show` may leave out.
 
 **Negative test.** Stop `rsyslog` on `syslog-201a`: the switch still delivers to `syslog-201b` and logs the failed connection. Fill the local log to the warning level: an alert line is written.
 
@@ -510,16 +521,27 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
    end
    ```
 
-2. Create an SNMPv3 user with SHA-2 and AES.
+2. Create an SNMPv3 user with SHA-2 and AES. SNMP answers only once `config system snmp sysinfo` has `set status enable` (Lab 999.4 step 4):
 
    ```text
+   config system snmp sysinfo
+       set status enable
+   end
    config system snmp user
-       edit <USER>
+       edit lab-snmp
            set security-level auth-priv
            set auth-proto sha256
-           set auth-pwd <AUTH_PASSWORD>
+           set auth-pwd <SECRET>
+           set priv-proto aes256
+           set priv-pwd <SECRET>
+           set queries enable
+           set notify-hosts 10.200.0.49
+       next
    end
+   get system snmp sysinfo
    ```
+
+   **FIPS-CC:** type the `set auth-pwd` and `set priv-pwd` lines and their confirmations by hand, as in Lab 999.4. The SNMP user has no setting that limits which hosts may query it (the build offers `queries`, `query-port`, `notify-hosts`, and `events`, and no query-host list), so limit SNMP with `allowaccess` on the management SVI and the gateway policy. `get system snmp sysinfo` shows the `engine-id` once SNMP is enabled; the trap receiver needs it in its `createUser -e` line, or it drops the traps without a log line.
 
 3. Use the approved mode for cryptographic authentication.
 
@@ -529,7 +551,7 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
    end
    ```
 
-**Positive test.** `ssh -vv` from `admin-201` shows an approved cipher and MAC. `snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A <SECRET> -x AES-256 -X <SECRET> 10.200.0.92 1.3.6.1.2.1.1` returns the system group.
+**Positive test.** `ssh -vv` from `admin-201` shows an approved cipher and MAC. `snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A <SECRET> -x AES-256 -X <SECRET> 10.200.0.92 1.3.6.1.2.1.1` returns the system group. The `snmpwalk` line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 **Negative test.** Connect with an old cipher (`ssh -c 3des-cbc`) or MAC (`-m hmac-md5`): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -550,21 +572,20 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
 
 **Configure.**
 
-1. Define two RADIUS servers and the group.
+1. Define the two RADIUS servers and the group. As in Lab 999.4 step 1, one entry holds both servers, `radius-201a` as the primary and `radius-201b` as the secondary, and each needs its own secret line; without `secondary-secret` the switch cannot reach the second server:
 
    ```text
    config user radius
-       edit radius-201a
+       edit radius-201
            set server 10.200.0.42
-           set secret <KEY_1>
+           set secret <SECRET>
+           set secondary-server 10.200.0.43
+           set secondary-secret <SECRET>
        next
-       edit radius-201b
-           set server 10.200.0.43
-           set secret <KEY_2>
    end
    config user group
        edit <ADMIN_GROUP>
-           set member radius-201a radius-201b
+           set member radius-201
    end
    config system admin
        edit admin-lab
@@ -582,6 +603,8 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
            set scep-url <DOD_CA_SCEP_URL>
    end
    ```
+
+   **FIPS-CC:** type the `set secret` and `set secondary-secret` lines and their confirmations by hand. The build also refuses an administrator without a local password even with `remote-auth enable` (`password must be set`), so type `set password <PASSWORD>` and its confirmation in `admin-lab` before `next`.
 
 **Positive test.** Log in as a RADIUS administrator. `get system certificate local` lists the enrolled certificate issued by `ca-201`.
 

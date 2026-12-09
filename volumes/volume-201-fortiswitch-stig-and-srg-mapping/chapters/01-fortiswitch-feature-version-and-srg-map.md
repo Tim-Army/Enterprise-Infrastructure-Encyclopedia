@@ -219,6 +219,22 @@ settings are described in words.
 | P17 | A file server (TFTP, FTP, or SFTP) that holds the firmware image | Loading firmware and CPLD software images from the switch CLI | An organization file server, then `execute restore image sftp <IMAGE> <SFTP_SERVER> <USER> <PASSWORD>` or `execute restore image tftp <IMAGE> <TFTP_SERVER>` | FortiSwitchOS 8.0.0 CLI Reference, `execute restore image`; Chapter 01 row *CPLD software upgrade support for OS* |
 | P18 | A flow collector that accepts sFlow or NetFlow and IPFIX records | sFlow sampling and flow export (NetFlow, IPFIX) for traffic monitoring | An organization flow collector, then `config system sflow; config collectors; edit <NAME>; set ip <COLLECTOR_IP>; end; end` or `config system flow-export; config collectors; edit <NAME>; set ip <COLLECTOR_IP>; end; end` | FortiSwitchOS 8.0.0 CLI Reference, `config system sflow` and `config system flow-export` (`config collectors`) |
 
+Three points from running these prerequisites on FortiSwitchOS 7.6.0 interim
+in FIPS-CC mode ([Chapter 999](999-shared-lab-infrastructure.md), Lab 999.4):
+
+- P1 and P2: one `config user radius` entry can hold both servers, with
+  `set secondary-server` and `set secondary-secret`; the group then has that
+  one entry as its member. An entry with a secondary server and no
+  `secondary-secret` cannot reach the second server.
+- P6: SNMP answers only once `config system snmp sysinfo` has
+  `set status enable`. The SNMPv3 user has no setting that limits which hosts
+  may query it, and a trap receiver needs the engine ID of each switch
+  (`get system snmp sysinfo`, field `engine-id`).
+- **FIPS-CC:** each `set secret`, `set secondary-secret`, `set password`,
+  `set auth-pwd`, and `set priv-pwd` line asks for the value again. Type the
+  line and the confirmation by hand; a pasted block fails with
+  `Entries don't match`.
+
 ### The FortiSwitch feature map
 
 Abbreviations in the SRG column: **L2S** is the Layer 2 Switch SRG, **NDM** the

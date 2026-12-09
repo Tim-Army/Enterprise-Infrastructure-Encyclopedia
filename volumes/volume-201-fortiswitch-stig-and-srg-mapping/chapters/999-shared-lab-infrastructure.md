@@ -1255,8 +1255,8 @@ on a server. Fill in where each one comes from before you start:
 | `execute backup config sftp`: the password | The password of `backup` on `svc-201b` | Lab 999.2 step 5 |
 | Sign-in as the lab administrator | The password of `labtest` in `authorize` | Lab 999.2 step 4 |
 
-**FIPS-CC:** each `set secret`, `set password`, `set key`, `set auth-pwd`,
-and `set priv-pwd` line asks for the value again. A pasted block makes the
+**FIPS-CC:** each `set secret`, `set password`, `set auth-pwd`, and
+`set priv-pwd` line asks for the value again in Lab 202. Check `set key` the same way. A pasted block makes the
 next pasted line the confirmation, and the line fails with
 `Entries don't match`. Type each of those lines and its confirmation by
 hand, and paste only the other lines. In Lab 202 the CLI at first rejected
