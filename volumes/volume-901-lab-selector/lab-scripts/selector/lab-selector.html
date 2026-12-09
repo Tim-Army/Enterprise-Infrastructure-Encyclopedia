@@ -11230,7 +11230,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function hostLinkCheck(v) {
     if (!state.hostOn) return null;
     var t = String(state.hostNet || '').trim(), c = cidrParts(t), out = { err: '' };
+    if (state.platform !== 'workstation') { out.err = 'Only VMware Workstation puts this computer on the trunk of the gateway, untagged; on other platforms the link would reach nothing'; return out; }
+    if (gwIsDevice()) { out.err = 'The gateway is a network device, so no script gives it the host link address; configure the device yourself'; return out; }
     if (!c || c.len !== 30) { out.err = 'Type a /30 subnet outside the lab range, such as 192.168.250.0/30'; return out; }
+    if (c.o[0] === 0 || c.o[0] === 127 || c.o[0] >= 224 || (c.o[0] === 169 && c.o[1] === 254)) { out.err = t + ' is a reserved range; use a private /30, such as 192.168.250.0/30'; return out; }
     var n = ip4num(c.o.join('.')), r = cidrParts(v.range.cidr), rn = ip4num(r.o.join('.')), rs = Math.pow(2, 32 - r.len);
     if (n % 4) { out.err = t + ' is not the start of a /30; use ' + ip4str(n - n % 4) + '/30'; return out; }
     if (n < rn + rs && rn < n + 4) { out.err = t + ' is inside the lab range ' + v.range.cidr + '; use a /30 outside it'; return out; }
@@ -11244,6 +11247,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return ['This computer reaches the lab directly over `' + h.net + '`, untagged on the trunk of the gateway: the gateway has `' + h.gw + '/30` on its trunk bridge and forwards from `' + h.net + '` as from the Admin segment.',
       'On this computer, give the adapter on the trunk network (the VMnet of the trunk on Workstation) `' + h.pc + '/30` and a route to `' + h.range + '` through `' + h.gw + '`:',
       '`New-NetIPAddress -InterfaceAlias "<HOST_LINK_ADAPTER>" -IPAddress ' + h.pc + ' -PrefixLength 30`, then `New-NetRoute -InterfaceAlias "<HOST_LINK_ADAPTER>" -DestinationPrefix ' + h.range + ' -NextHop ' + h.gw + '` (as administrator).',
+      'If that adapter takes its address from DHCP, first run `Set-NetIPInterface -InterfaceAlias "<HOST_LINK_ADAPTER>" -Dhcp Disabled`. Pick a /30 that the VMnet of the adapter and the uplink network do not use: the page cannot see them.',
+      'The link works once step 4 has removed the build adapters: until then a lab machine answers through the default route of its build adapter.',
       'Then `ssh <admin>@<lab address>` works without the admin workstation as a jump host. The lab stays isolated: nothing routes from the lab to this computer\'s other networks.'];
   }
   // The console password the page proposes for the admin user. It is published with this page, so it suits a closed lab only.
@@ -15242,11 +15247,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); v = C.validateAll(); m = C.buildManifest(v);
     ok(v.vlan.share === 0 && C.adaptWalkthrough('# T\n\n    edit mgmt-svi\n', m, v, []).indexOf('mgmt-svi-') < 0, 'without shared switches, the VLANs and names are those of the chapters');
     // The host link (Lab 202): a /30 outside the lab range; the manifest, LAB-VALUES.md, and the choices file.
-    reset(); S.hostOn = true; S.hostNet = '172.25.71.0/30'; v = C.validateAll(); m = C.buildManifest(v); var hlF = C.choicesText();
+    reset(); S.platform = 'workstation'; S.hostOn = true; S.hostNet = '172.25.71.0/30'; v = C.validateAll(); m = C.buildManifest(v); var hlF = C.choicesText();
     ok(!v.errors.length && m.host_link && m.host_link.address === '172.25.71.1/30' && m.host_link.subnet === '172.25.71.0/30' && C.labValuesText(m, v).indexOf('## Host link') > 0 && C.labValuesText(m, v).indexOf('-IPAddress 172.25.71.2 -PrefixLength 30') > 0,
       'a host link puts the gateway at the first address of its /30, and LAB-VALUES.md gives this computer the second');
     reset(); C.applyChoices(JSON.parse(hlF)); ok(S.hostOn && S.hostNet === '172.25.71.0/30', 'the choices file keeps the host link');
-    [C.OLD_V4 + '.0.0/30', '172.25.71.1/30', '172.25.71.0/29', 'x'].forEach(function (t) { S.hostNet = t; v = C.validateAll(); ok(v.errors.some(function (e) { return e.indexOf('Host link:') === 0; }) && !C.buildManifest(v).host_link, 'the host link ' + t + ' is refused'); });
+    ['127.0.0.0/30', C.OLD_V4 + '.0.0/30', '172.25.71.1/30', '172.25.71.0/29', 'x'].forEach(function (t) { S.hostNet = t; v = C.validateAll(); ok(v.errors.some(function (e) { return e.indexOf('Host link:') === 0; }) && !C.buildManifest(v).host_link, 'the host link ' + t + ' is refused'); });
+    S.platform = 'proxmox'; S.hostNet = '172.25.71.0/30'; v = C.validateAll(); ok(v.errors.some(function (e) { return e.indexOf('Host link: Only VMware Workstation') === 0; }), 'a host link is refused on a platform other than VMware Workstation');
     reset(); v = C.validateAll(); ok(!C.buildManifest(v).host_link, 'a new build has no host link');
     // A transit switch that is not under test (Lab 202): LAB-VALUES.md, the checklist, the changes, Lab 999.3, the choices file.
     reset(); S.transitOn = true; S.transitName = 'FS-648F-INT'; v = C.validateAll(); m = C.buildManifest(v);
