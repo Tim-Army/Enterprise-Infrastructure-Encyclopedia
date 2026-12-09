@@ -13725,7 +13725,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       box(b.name, s, 'peer', k ? 674 : 36, Y2, 250, 96, nm(b.name) + (asn ? '  (AS ' + asn + ')' : ''), lines.slice(0, 5), { t0: 17, l0: 32 });
     });
     rect(310, 208 + D, 330, 84, '#ffffff', '#9ca3af', { rx: 4, sw: 1 });
-    ['Trunk to each switch: 802.1Q, native VLAN ' + v.vlan.eff[NATIVE_VLAN] + ' (dead).', 'Lab VLANs: ' + SEGMENTS.map(function (s) { return v.vlan.eff[s]; }).join(', ') + '.', 'Routed links use VLANs ' + vlanSpan(ROUTED_VLANS.map(function (k) { return v.vlan.eff[k]; })) + '.', 'VLANs ' + listAnd(NOHOST.map(function (n) { return v.vlan.eff[n.id] + ' (' + n.name.toLowerCase() + ')'; })) + ' carry no hosts.',
+    ['Trunk to each switch: 802.1Q, native VLAN ' + v.vlan.eff[NATIVE_VLAN] + ' (dead).', 'Lab VLANs: ' + SEGMENTS.map(function (s) { return v.vlan.eff[s]; }).join(', ') + '.', (v.sub.at[NET.links] !== undefined ? 'Routed links use VLANs ' + vlanSpan(ROUTED_VLANS.map(function (k) { return v.vlan.eff[k]; })) + '.' : 'No routed links in this build.'), 'VLANs ' + listAnd(NOHOST.map(function (n) { return v.vlan.eff[n.id] + ' (' + n.name.toLowerCase() + ')'; })) + ' carry no hosts.',
       wsl ? 'No 802.1Q trunk reaches a switch from WSL.' : one ? 'One trunk on ' + plat.name + ': T1 and T2 are one network.' : net.device ? 'The gateway device must reach both trunks.' : nm(gw) + ' joins the trunks T1 and T2.'
     ].forEach(function (l, i) { text(322, 224 + D + i * 14, l, { size: 10, max: 306 }); });
 
@@ -15160,7 +15160,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); v = C.validateAll(); m = C.buildManifest(v);
     ok(v.vlan.share === 0 && C.adaptWalkthrough('# T\n\n    edit mgmt-svi\n', m, v, []).indexOf('mgmt-svi-') < 0, 'without shared switches, the VLANs and names are those of the chapters');
     reset(); S.swAddr.a.oob = '172.25.1.14/24'; S.swAddr.b.oob = '172.25.1.14/24'; v = C.validateAll();
-    ok(!v.swAddr.ext.b && v.swAddr.eff.b.oob === v.swAddr.def.b.oob, 'a refused existing address is not kept for the switch that gives way');
+    ok(!v.swAddr.ext.a && !v.swAddr.ext.b && v.swAddr.eff.a.oob === v.swAddr.def.a.oob && v.swAddr.eff.b.oob === v.swAddr.def.b.oob, 'one existing address typed for both switches is refused for both, and neither keeps it');
     S.swAddr.b.oob = ''; S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
     ok(!!v.swAddr.err.a.oob && !v.swAddr.ext.a, 'an existing management address needs a prefix length from 8 to 30');
     // The optional switches of Chapter 999. Off, the build is the build of the chapters. On, each one is in the
