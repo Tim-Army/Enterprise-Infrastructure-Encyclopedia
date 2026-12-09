@@ -11221,6 +11221,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var VOLUME_DIR = 'volumes/volume-201-fortiswitch-stig-and-srg-mapping/';
   // VLAN 1 is the default VLAN of a switch, and 4095 is no VLAN ID. Every VLAN of the lab can take another VLAN ID.
   var RESERVED_VLANS = [1, 4095];
+  // The VLAN offset of a lab on switches that another lab uses too, unless you type another (Lab 202 used 100).
+  var SHARE_DEFAULT = 100;
+  // The switch objects of the chapters whose names do not carry the lab number, so two labs on one switch would share them.
+  var SHARE_NAMES = ['mgmt-svi', 'lab-radius', 'lab-snmp', 'lab-keys', 'lab-ldap', 'admin-lab'];
   // The VLANs of the lab other than those of the shared segments, each named by the VLAN ID that Chapter 999 gives it:
   // the VXLAN tenant network (its VNI keeps the number of its VLAN ID), the routed links L1 to L5 (the range in the
   // VLAN column of the Routed-Links row), and the VLANs that carry no hosts. Each one can take a VLAN ID that you set,
@@ -11374,7 +11378,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* --------------------------------------------------------------- state */
   var state = {
     platform: 'vcenter', version: '8', params: {}, defaultFlavor: DEFAULT_FLAVOR, kind: '', sets: {},
-    v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F', c: 'FS-648F-FPOE', d: 'FS-2048F' }, swOpt: { c: false, d: false, ac: false, ad: false }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', masq: null, labDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
+    v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, shareOn: false, shareOff: '', netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F', c: 'FS-648F-FPOE', d: 'FS-2048F' }, swOpt: { c: false, d: false, ac: false, ad: false }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', masq: null, labDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
     labPw: DEFAULT_CONSOLE_PW, winPw: DEFAULT_CONSOLE_PW, hardPw: DEFAULT_CONSOLE_PW, keyPw: '', prompt: { console: false, key: false, windows: false, hardened: false }
   };
   // The passwords of a build. The lab password is the one every password field starts with, and a field follows it
@@ -11422,6 +11426,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     SEGMENTS.forEach(function (s) { state.vlans[s] = ''; state.vlanOn[s] = false; });
     SUBNET_KEYS.forEach(function (s) { state.subnetOn[s] = false; state.subnets[s] = ''; });
     OTHER_VLANS.forEach(function (k) { state.vlans[k] = ''; state.vlanOn[k] = false; });
+    state.shareOn = false; state.shareOff = '';
   }
   // The supernet that you type holds three things: the IPv4 block (its first two octets), where the subnets start (its
   // first address), and its size when it has a prefix length. Without one, the page picks the smallest size.
@@ -11679,14 +11684,28 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var res = { eff: {}, def: {}, err: {}, on: {}, any: false, own: [], vx: null }, used = {}, on = state.vlanOn || {};
     function bad(n) { return n === 1 ? 'VLAN 1 is the default VLAN of a switch' : isNaN(n) || n < 2 || n > 4094 || RESERVED_VLANS.indexOf(n) >= 0 ? 'Use a VLAN ID from 2 to 4094' : ''; }
     var keys = VLAN_KEYS.filter(function (k) { return (k !== NET.vxlan || sub.at[k] !== undefined) && (ROUTED_VLANS.indexOf(k) < 0 || sub.at[NET.links] !== undefined); });
-    VLAN_KEYS.forEach(function (k) { res.def[k] = k; res.eff[k] = k; res.on[k] = !!on[k]; });
+    // Switches that another lab uses too (Lab 202): the segments, the VXLAN tenant network, and the routed links move
+    // up by the offset, so the two labs do not share a VLAN. Unused and Native-Dead keep their IDs: they mean the
+    // same in every lab. A VLAN whose Override box is selected keeps the ID that you typed.
+    res.share = SHARE_DEFAULT; res.shareErr = '';
+    var shift = SEGMENTS.concat(NET.vxlan >= 0 ? [NET.vxlan] : [], ROUTED_VLANS);
+    if (state.shareOn) {
+      var ot = String(state.shareOff || '').trim(), on2 = ot === '' ? SHARE_DEFAULT : /^\d+$/.test(ot) ? parseInt(ot, 10) : NaN;
+      var top = Math.max.apply(null, shift.filter(function (k) { return keys.indexOf(k) >= 0; }));
+      if (isNaN(on2) || on2 < 1) res.shareErr = 'Type a whole number from 1';
+      else if (top + on2 > 4094) res.shareErr = 'With ' + on2 + ', VLAN ' + top + ' would be ' + (top + on2) + ', above 4094';
+      else if (keys.some(function (k) { return shift.indexOf(k) < 0 && shift.indexOf(k - on2) >= 0 && keys.indexOf(k - on2) >= 0; })) res.shareErr = 'With ' + on2 + ', a VLAN would move onto Unused or Native-Dead';
+      res.share = res.shareErr ? 0 : on2;
+    } else res.share = 0;
+    function base(k) { return res.share && shift.indexOf(k) >= 0 ? k + res.share : k; }
+    VLAN_KEYS.forEach(function (k) { res.def[k] = k; res.eff[k] = base(k); res.on[k] = !!on[k]; });
     // The VLANs that keep the number of the chapters come first, so a VLAN ID that you type is the one that gives way.
-    keys.forEach(function (k) { if (!res.on[k]) used[k] = vlanLabel(k); });
+    keys.forEach(function (k) { if (!res.on[k]) used[base(k)] = vlanLabel(k); });
     keys.forEach(function (k) {
       if (!res.on[k]) return;
       var t = String(state.vlans[k] === undefined ? '' : state.vlans[k]).trim(), n = /^\d+$/.test(t) ? parseInt(t, 10) : NaN, msg = bad(n);
       if (!msg && used[n]) msg = 'VLAN ' + n + ' is already the VLAN of ' + used[n];
-      if (msg) { res.err[k] = msg + '. VLAN ' + k + ', ' + (SEGMENTS.indexOf(k) >= 0 ? 'the number of the segment' : 'the VLAN ID in the chapters') + ', is used'; n = k; if (!used[n]) used[n] = vlanLabel(k); }
+      if (msg) { res.err[k] = msg + '. VLAN ' + base(k) + ', ' + (base(k) !== k ? 'the VLAN ID with the shared-switch offset' : SEGMENTS.indexOf(k) >= 0 ? 'the number of the segment' : 'the VLAN ID in the chapters') + ', is used'; n = base(k); if (!used[n]) used[n] = vlanLabel(k); }
       else { used[n] = vlanLabel(k); res.own.push(k); }
       res.eff[k] = n;
     });
@@ -12372,10 +12391,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (v.plan && v.plan.off.length) lines.push('Labs left out of the plan: ' + v.plan.off.join(', ') + '. CLAUDE.md tells Claude to skip them.');
     if (m.ipv4_prefix !== OLD_V4) lines.push('IPv4 block: ' + OLD_V4 + '.0.0/16 is now ' + m.ipv4_prefix + '.0.0/16. Every address starting with ' + OLD_V4 + '. starts with ' + m.ipv4_prefix + '. instead.');
     if (m.ipv6_prefix !== OLD_V6) lines.push('IPv6 prefix: ' + OLD_V6 + ' is now ' + m.ipv6_prefix + '. Every IPv6 address of the lab uses the new prefix.');
-    SEGMENTS.forEach(function (s) { if (v.vlan.eff[s] !== s) lines.push('VLAN: segment ' + s + ' uses VLAN ' + v.vlan.eff[s] + ', not ' + s + ', which you set. Create VLAN ' + v.vlan.eff[s] + ' on both switches and in the trunks.'); });
+    if (v.vlan.share) lines.push('Shared switches: another lab uses these switches too, so the segments, the VXLAN tenant network, and the routed links use their VLAN ID plus ' + v.vlan.share + ', and the switch objects that both labs would name the same get the suffix -' + labTag() + ' (' + SHARE_NAMES.map(function (x) { return x + '-' + labTag(); }).join(', ') + '). Unused and Native-Dead keep VLANs ' + NOHOST.map(function (n) { return n.id; }).join(' and ') + '.');
+    SEGMENTS.forEach(function (s) { if (v.vlan.eff[s] !== s) lines.push('VLAN: segment ' + s + ' uses VLAN ' + v.vlan.eff[s] + ', not ' + s + ', ' + (v.vlan.on[s] ? 'which you set' : 'with the shared-switch offset') + '. Create VLAN ' + v.vlan.eff[s] + ' on both switches and in the trunks.'); });
     OTHER_VLANS.forEach(function (k) {
       var e = v.vlan.eff[k];
-      if (e !== k) lines.push('VLAN: ' + vlanLabel(k) + ' uses VLAN ' + e + (k === NET.vxlan ? ' and VNI ' + e : '') + ', not ' + k + ', which you set. Use VLAN ' + e + (k === NET.vxlan ? ' and VNI ' + e : '') + ' on both switches wherever the chapters use ' + k + '.');
+      if (e !== k) lines.push('VLAN: ' + vlanLabel(k) + ' uses VLAN ' + e + (k === NET.vxlan ? ' and VNI ' + e : '') + ', not ' + k + ', ' + (v.vlan.on[k] ? 'which you set' : 'with the shared-switch offset') + '. Use VLAN ' + e + (k === NET.vxlan ? ' and VNI ' + e : '') + ' on both switches wherever the chapters use ' + k + '.');
     });
     if (on.start && !r.err.start) lines.push('Lab network range: the subnets start at ' + r.start + ', not at ' + r.auto.start + '.');
     if (on.net && !r.err.net) lines.push('Lab network range: the supernet is ' + r.cidr + ', which you set. The smallest block is ' + r.auto.cidr + '.');
@@ -12691,6 +12711,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // default of this build is another address when the build has other subnets, so the address of the chapters is
     // the one to replace. An address that was not changed moves with its subnet, like every other address.
     // An existing management address replaces the chapter's address with its own prefix length first.
+    // Shared switches: the objects that both labs would create with one name get the suffix of this lab.
+    if (uses && v.vlan.share) SHARE_NAMES.forEach(function (x) { literal(x, x + '-' + labTag()); });
     if (uses) swKeys().forEach(function (k) { if (v.swAddr.ext[k]) literal(swBookAddr(k, 0) + '/' + BOOK[0].len, v.swAddr.ext[k]); });
     if (uses) swKeys().forEach(function (k) { SW_ADDR.forEach(function (x) { var e = v.swAddr.eff[k][x[0]]; if (e !== v.swAddr.def[k][x[0]]) literal(swBookAddr(k, x[1]), e); }); });
     Object.keys(v.names).forEach(function (k) { literal(k, v.names[k]); });
@@ -13806,7 +13828,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, sharedSwitches: state.shareOn ? { offset: state.shareOff } : undefined, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
   // The values of the switches that the file keeps: those of the two switches of the chapters, and those of an
   // optional switch that is selected. A file without an optional switch is the file from before they existed.
@@ -13895,6 +13917,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     state.prompt = {}; ['console', 'key', 'windows', 'hardened'].forEach(function (k) { state.prompt[k] = !!(spw.prompt && spw.prompt[k] === true); });
     if (spw.typed === true) notes.push('the file keeps no password, so the page proposes its default lab password. Type yours again');
     state.labTag = typeof s.labName === 'string' ? s.labName : DEFAULT_TAG;
+    state.shareOn = !!(s.sharedSwitches && typeof s.sharedSwitches === 'object'); state.shareOff = state.shareOn && s.sharedSwitches.offset !== undefined ? String(s.sharedSwitches.offset) : '';
     if (state.labTag !== labTag()) notes.push('the lab name ' + state.labTag + ' is not a valid name, so ' + DEFAULT_TAG + ' is used');
     state.ports = {}; PORTS.forEach(function (p) { if (s.ports && typeof s.ports[p[0]] === 'string') state.ports[p[0]] = s.ports[p[0]]; });
     state.startLab = labsNow().some(function (l) { return l.id === s.startLab; }) ? s.startLab : '999.1';
@@ -13997,7 +14020,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     choicesText: choicesText, applyChoices: applyChoices, adaptWalkthrough: adaptWalkthrough, labValuesText: tagged(labValuesText), claudeText: tagged(claudeText), startText: tagged(startText), claudeHelpText: tagged(claudeHelpText),
     fswFor: fswFor, fswCompare: fswCompare, FSW_BOOK: FSW_BOOK, FSW_DEFAULT: FSW_DEFAULT, get PLAN_LABS() { return planLabs(); }, PLAN_CHAPTERS: PLAN_CHAPTERS, BASE_MACHINES: BASE_MACHINES, labPlanned: labPlanned, planCheck: planCheck, applyPlan: applyPlan,
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
-    swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
+    SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
     checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, EXTRA_NETS: EXTRA_NETS, SUBNET_KEYS: SUBNET_KEYS, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
@@ -14042,6 +14065,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<label for="v6">IPv6 prefix</label><div><input type="text" id="v6" class="wide" style="max-width:220px"> <span class="small" id="v6note"></span></div>';
     h += '<label>Subnet allocation</label><div><span class="sub rangeval" id="rplanv"></span><span class="msg small" id="rplannote"></span></div></div><div id="rangewarn"></div>';
     h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID, and every other network has a field for its subnet: so do the out-of-band and console networks, the routed links (one Override box for their five VLANs, L1 to L5), the networks behind the routing peers, the multicast source network, the VXLAN tenant network (its VNI follows its VLAN ID), the loopbacks, and FortiLink, each in its row when the build uses it. The page places every other network. The two VLANs without hosts, Unused and Native-Dead, have rows at the end of the table with no subnet. Each VLAN keeps the VLAN ID of Chapter 999 unless you select its Override box, and only VLAN 1, the default VLAN of a switch, cannot be used.</p>' +
+      '<div class="field"><label><input type="checkbox" id="shareon"' + (S.shareOn ? ' checked' : '') + '> Another lab uses these switches too</label><div><input type="text" class="num" id="shareoff" value="' + esc(S.shareOff) + '" placeholder="' + C.SHARE_DEFAULT + '" aria-label="VLAN offset"> <span class="small" id="sharenote"></span></div></div>' +
       '<p class="small" id="addrpreview"></p></div>';
     h += '<div class="card"><h2><span class="n">7</span> Switches under test</h2><div class="note info" id="swnote" hidden style="margin:0 0 10px">No lab set of this build runs on the switches, so nothing in this section changes the build. It matters once you choose a lab set that does, such as FortiSwitch.</div><p class="hint">The labs were written for an FS-648F-FPOE (access) and an FS-2048F (aggregation). Pick or type the models you have. The lab walkthroughs in the zip then name your models and their host names. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9). Each switch has two management addresses, one on its management port and one in the switch management segment. Type the ones your switches have, and the walkthroughs, the picture, and <code>LAB-VALUES.md</code> use them. An empty field keeps the default, which the note beside it names.</p><div class="field" id="switches"></div><div class="field" style="margin-top:12px"><label for="fswver">FortiSwitchOS version</label><div><select id="fswver"></select> <span class="small">Sets which Fortinet feature matrix the page reads. The lab chapters cite the FortiSwitchOS 7.6.7 CLI Reference, so another release adds a note to the walkthroughs.</span></div></div><div id="fswtable"></div><div id="fswcompare"></div><p class="hint" style="margin-top:12px">Switch ports: the labs write the ports as placeholders such as <code>&lt;PORT_EP1&gt;</code>. Type the ports you use and the walkthroughs in the zip show them. An empty field keeps the placeholder. One name serves both switches, so leave a field empty where the two differ.</p><div class="field" id="ports"></div><div class="field" style="margin-top:12px"><label for="startlab">Start Claude at lab</label><div><select id="startlab"></select> <span class="small">The lab that CLAUDE.md in the zip tells Claude to begin with.</span></div></div></div>';
     h += '<div class="card" id="imagecard" hidden><h2><span class="n">8</span> Images you supply</h2><p class="hint" id="imagehint"></p><div class="field" id="images"></div></div>';
@@ -14469,6 +14493,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'Every name of the build carries it: ' + ['lab201', 'gw-201', 'LAB201_CONSOLE_PASSWORD', 'baseline-201'].map(function (x) { return C.retag(x); }).join(', ') + ', and the script and zip names. ' + (S.labTag === C.DEFAULT_TAG ? 'The chapters use 201.' : 'The chapters use 201, and the walkthroughs in the zip use ' + S.labTag + '.');
     $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. Required for a login at the console: without it ' + C.BASE.admin_user + ' cannot log in there at all, and the console is the only way in when SSH does not work. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Warning: no console password. ' + C.BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console' + (S.platform === 'workstation' ? ', and on VMware Workstation the console is the only way in when SSH does not work' : '') + '. Type one, or select Prompt.';
     $('conpwnote').className = 'small' + (C.consoleNone() ? ' msg bad' : '');
+    // The VLAN offset for switches that another lab uses too.
+    if ($('sharenote')) {
+      $('shareoff').disabled = !S.shareOn; $('shareoff').className = 'num' + (v.vlan.shareErr ? ' err' : '');
+      $('sharenote').className = 'small' + (v.vlan.shareErr ? ' msg bad' : '');
+      $('sharenote').textContent = !S.shareOn ? 'Select this when the switches already carry another lab, such as Lab 201: this lab then needs its own VLANs and object names.'
+        : v.vlan.shareErr ? v.vlan.shareErr + '. No offset is used.'
+        : 'VLAN offset ' + v.vlan.share + ': the segments, the VXLAN tenant network, and the routed links use their VLAN ID plus ' + v.vlan.share + '. Unused and Native-Dead stay shared. ' + C.SHARE_NAMES.join(', ') + ' get the suffix -' + C.labTag() + ' in the lab copies.';
+    }
     // The address fields of the switches. An empty field shows the default of this build, which moves with its subnet.
     // A default that a machine has too is said here only when a lab set runs on the switches, like its warning.
     C.swKeys().forEach(function (k) {
@@ -14759,6 +14791,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
         var pch = t.getAttribute('data-planch');
         C.PLAN_LABS.forEach(function (l) { if (C.planKey(l) === pch) { if (t.checked) delete S.labsOff[l.id]; else S.labsOff[l.id] = true; } });
       }
+      else if (t.id === 'shareon') S.shareOn = t.checked;
+      else if (t.id === 'shareoff') S.shareOff = t.value;
       else if (t.hasAttribute('data-vlan')) S.vlans[t.getAttribute('data-vlan')] = t.value;
       else if (t.hasAttribute('data-vlanon')) t.getAttribute('data-vlanon').split(',').forEach(function (vg) { S.vlanOn[vg] = t.checked; if (t.checked && !String(S.vlans[vg] || '').trim() && lastVlan) S.vlans[vg] = String(lastVlan.eff[vg]); });
       else if (t.hasAttribute('data-subon')) { var sg = t.getAttribute('data-subon'); S.subnetOn[sg] = t.checked; if (t.checked && !S.subnets[sg] && lastSub) S.subnets[sg] = lastSub.cidr[sg]; }
@@ -15108,7 +15142,23 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(v.swAddr.eff.a.oob === '172.25.1.14' && v.swAddr.ext.a === '172.25.1.14/24' && !v.swAddr.err.a.oob && !!v.swAddr.err.b.oob && !v.swAddr.ext.b &&
       extWt.indexOf('(`172.25.1.14/24`, `fd00:db8:201::b/120`)') > 0 && extWt.indexOf('keeps its existing management address 172.25.1.14/24') > 0 && extWt.indexOf('sw-2048f-1` keeps') < 0 && C.labValuesText(m, v).indexOf('| `<LAB_ADMIN>` | The lab administrator') > 0,
       'a switch keeps an existing management address outside the lab, and Lab 999.3 says so; one inside the lab with a prefix is refused; LAB-VALUES.md defines <LAB_ADMIN>');
-    S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
+    // Switches that another lab uses too (Lab 202): segments, VXLAN, and routed links move by the offset, Unused and
+    // Native-Dead stay, an override still wins, the names get the suffix, and the choices file keeps it.
+    reset(); S.labTag = '202'; S.shareOn = true; S.vlans[4] = '444'; S.vlanOn[4] = true; v = C.validateAll(); m = C.buildManifest(v);
+    var shWt = C.adaptWalkthrough('# T\n\n    edit mgmt-svi\n    set remote-group lab-radius\n    edit lab-snmp\n', m, v, []), shCh = C.changesText(m, v), shF = C.choicesText();
+    ok(v.vlan.share === 100 && v.vlan.eff[2] === 102 && v.vlan.eff[8] === 108 && v.vlan.eff[4] === 444 && C.NOHOST.every(function (n) { return v.vlan.eff[n.id] === n.id; }) &&
+      (C.ROUTED_VLANS.length === 0 || v.vlan.eff[C.ROUTED_VLANS[0]] === C.ROUTED_VLANS[0] + 100) && !v.errors.length &&
+      shWt.indexOf('edit mgmt-svi-202') > 0 && shWt.indexOf('lab-radius-202') > 0 && shWt.indexOf('edit lab-snmp-202') > 0 && shCh.indexOf('Shared switches:') >= 0 && shCh.indexOf('with the shared-switch offset') > 0,
+      'a lab on shared switches moves its VLANs by 100, keeps Unused and Native-Dead and an override, and names its switch objects with -202');
+    reset(); C.applyChoices(JSON.parse(shF));
+    ok(S.shareOn === true && S.labTag === '202', 'the choices file keeps the shared-switch setting');
+    S.shareOff = '4000'; v = C.validateAll();
+    ok(!!v.vlan.shareErr && v.vlan.share === 0 && v.vlan.eff[2] === 2, 'an offset that pushes a VLAN above 4094 is refused and no offset is used');
+    S.shareOff = '52'; v = C.validateAll();
+    ok(!!v.vlan.shareErr && v.vlan.eff[8] === 8, 'an offset that moves a VLAN onto Unused or Native-Dead is refused');
+    reset(); v = C.validateAll(); m = C.buildManifest(v);
+    ok(v.vlan.share === 0 && C.adaptWalkthrough('# T\n\n    edit mgmt-svi\n', m, v, []).indexOf('mgmt-svi-') < 0, 'without shared switches, the VLANs and names are those of the chapters');
+    reset(); S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
     ok(!!v.swAddr.err.a.oob && !v.swAddr.ext.a, 'an existing management address needs a prefix length from 8 to 30');
     // The optional switches of Chapter 999. Off, the build is the build of the chapters. On, each one is in the
     // manifest, the picture, LAB-VALUES.md, CHANGES.md, CHECKLIST.md, the choices file, and the copy of Chapter 999.
