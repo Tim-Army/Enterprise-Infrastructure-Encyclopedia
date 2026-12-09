@@ -12784,7 +12784,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     function hold(x) { tokens.push(x); return '\u0001' + (tokens.length - 1) + '\u0002'; }
     function literal(from, to) {
       if (from === to) return;
-      text = text.replace(new RegExp('(^|[^A-Za-z0-9.-])' + escRe(from) + '(?![A-Za-z0-9-]|\\.\\d)', 'g'), function (all, pre) { return pre + hold(to); });
+      // A name after a number and a hyphen is a name too, as in the file name baseline-201-sw-648f-1.conf.
+      text = text.replace(new RegExp('(^|[^A-Za-z0-9.-]|\\d-)' + escRe(from) + '(?![A-Za-z0-9-]|\\.\\d)', 'g'), function (all, pre) { return pre + hold(to); });
     }
     // Links: chapters in the zip stay relative, the lab diagram points at the copy in the zip, and the rest go to the repository.
     text = text.replace(/\]\(([^)\s]+)\)/g, function (all, target) {
@@ -13052,6 +13053,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       '  | Lab | Step | Result | Date | Note | Evidence |',
       '  | --- | --- | --- | --- | --- | --- |',
       '  | 999.1 | 1 | pass | 2026-01-31 | gateway answers on every VLAN | evidence/999.1/2026-01-31/step-1.txt |', '',
+      '  Never edit or delete a row. When a step is run again, or redone because a machine or switch changed its role, add a new row with the same Lab and Step and start its Note with "supersedes <date>": the Lab Selector counts the last row of each step.',
       '  Result is one of: pass, fail, blocked, skipped. Lab is the lab number only.' + (exPre ? ' For a lab of a chapter whose name has a prefix, put the prefix before the number: `' + exPre.id + '` is Lab ' + exPre.num + ' of `' + exPre.doc + '`.' : '') + ' Use the date as YYYY-MM-DD. Evidence is the file that holds the output, or empty.',
       '- Each requirement lab starts with a table of SRG IDs. When the tests of a lab are finished, add one row for each of its SRG IDs to a second table in `PROGRESS.md`:', '',
       '  | SRG ID | Lab | Result | Date | Note | Evidence |',
@@ -13059,6 +13061,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
       '  | ' + exReq + ' | evidence/' + exId + '/2026-02-02/ |', '',
       '  Here pass means the output showed what the lab expects for that requirement. In a lab whose title starts with "Gaps", the expected result is the gap itself. Use fail when the output did not show it, and blocked when the test could not run.',
       '- Use the values in `LAB-VALUES.md`. If a walkthrough shows a different value, `LAB-VALUES.md` is right. Tell the user about the difference.', '',
+      '## Commands you give the user', '',
+      (sw ? '- Before the first configuration step, confirm with the user which physical switch is which: its model, its host name, and its role in `LAB-VALUES.md`. Ask for `get system status` and LLDP (`get switch lldp neighbors-summary`) rather than guessing cabling, ports, or MAC addresses; on the computer, ask for `Get-NetAdapter`.' : '- Before the first configuration step, confirm with the user which machine is which. Ask for its output rather than guessing addresses, ports, or MAC addresses.'),
+      '- Say where each command runs: which machine, which switch, or the computer of the user. Give one runnable block per message, unindented and short. After a block that ends with `end`, wait for the prompt to come back before the next block.',
+      '- Give finished commands. Look up each address and name in `LAB-VALUES.md`; a line the user is to run never holds a `<placeholder>`. Secrets are the exception: the user types them.',
+      '- On Windows PowerShell, put a command for a remote machine (`ssh host` followed by the command) in single quotes, and avoid dollar signs and escaped double quotes inside it.',
+      '- Never print a secret. To check that a secret is set, count instead of showing it (`show ... | grep -c ENC`). Have the user type secrets at a hidden prompt (`read -s`) or at the prompt of the device.',
+      '- Show expected output as plain text in a sentence or a quote, never as a code block the user could copy and run.',
+      '- When you start a capture or a wait, say how long it runs and what ends it. Do not ask whether to keep waiting. Before you call something lost or failed, check again.',
+      '- Before you say what a snapshot restore keeps or loses, compare the file times with the snapshot time.',
+      (sw ? '- Keep one terminal per switch and one for the computer, and say which one each command is for. If your app can read the terminal of the user, read it after each command instead of asking the user to paste.' : '- If your app can read the terminal of the user, read it after each command instead of asking the user to paste.'), '',
       '## Evidence', '',
       '- Each lab has an **Evidence** line that names the output to keep. Save that output as the lab runs, in `evidence/<lab>/<date>/` in this folder, for example `evidence/' + exId + '/2026-02-02/`. Use one text file for each command.' + (exPre ? ' Name the folder as the lab is named in `PROGRESS.md`, with its prefix: `evidence/' + exPre.id + '/`.' : ''),
       '- Start each file with the lab, the step, the date, ' + (sw ? 'the switch host name and model, and the FortiSwitchOS release that `get system status` shows.' + (others.length ? ' For a lab of another product, use the host name of the unit under test and the release it shows.' : '') : 'the host name of the unit under test, and the release it shows.') +
@@ -13071,7 +13083,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (sw) L.push('- For the switches, the user reloads the baseline configuration that Lab 999.6 saved. Confirm it with `show full-configuration`.');
     if (hosts.length) L.push('- For a host that no script builds, the user restores the snapshot that the lab names under "Return to baseline". Ask before it is restored.');
     L.push('', '## Rules', '',
-      '- Do not change a switch or a machine without the user\'s go-ahead for that step. Show the commands first.',
+      '- Do not change a switch or a machine without the user\'s go-ahead for that step. Show the commands first. That includes small conveniences such as turning the pager off: note each one in `PROGRESS.md` and undo it at the end of the session.',
       '- Run every build script with its preview first (`-WhatIf` or `--dry-run`). The scripts have had limited testing on real hosts.',
       '- Never ask the user to paste a password, a license key, or a private key into the chat. Keys go in the license file or in environment variables on the user\'s computer.',
       '- Keep the lab isolated. Do not route the lab network range `' + v.range.cidr + '` into another network.' + (m.uplink ? ' Its one way out is the uplink of ' + m.uplink.vm + (m.uplink.masquerade ? ', which translates the addresses of the machines with internet access itself. This build needs no external firewall, so the file in `external-firewall/` stays unused.' : ' to the external firewall.') : ''),
@@ -13149,10 +13161,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
       if (!m) return;
       m[1] = m[1].toLowerCase();
       rows++;
-      var r = labs[m[1]] = labs[m[1]] || { pass: 0, fail: 0, blocked: 0, skipped: 0, last: '', evidence: [] };
-      r[m[3].toLowerCase()]++;
+      // A later row for the same lab and step replaces the earlier one (a re-run, or a step redone after a role
+      // changed), so a step that failed and then passed counts as passed. Rows without a step all count.
+      var r = labs[m[1]] = labs[m[1]] || { pass: 0, fail: 0, blocked: 0, skipped: 0, last: '', evidence: [], steps: {} };
+      var stepKey = m[2].trim().toLowerCase();
+      r.steps[stepKey || '#' + rows] = m[3].toLowerCase();
       var d = m[4].trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > r.last) r.last = d;
       var ev = (m[6] || '').trim(); if (ev && r.evidence.indexOf(ev) < 0) r.evidence.push(ev);
+    });
+    Object.keys(labs).forEach(function (id) {
+      var r = labs[id];
+      Object.keys(r.steps).forEach(function (k) { r[r.steps[k]]++; });
     });
     return { labs: labs, reqs: reqs, rows: rows, reqRows: reqRows };
   }
@@ -15669,6 +15688,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(C.labValuesText(m, v).indexOf('| `<PORT_EP1>` | Endpoint port 1 | `port5` |') > 0, 'the lab values list the switch ports');
     var pg = C.parseProgress('| Lab | Step | Result | Date | Note |\n| --- | --- | --- | --- | --- |\n| 999.1 | 1 | pass | 2026-11-20 | ok |\n| 999.1 | 2 | PASS | 2026-11-21 | ok |\n| Lab 4.1 | 3 | fail | 2026-11-21 | no auth |\n| 4.2 | 1 | blocked | x | |\nnot a row\n');
     ok(pg.rows === 4 && C.labStatus('999.1', pg) === 'passed' && pg.labs['999.1'].last === '2026-11-21' && C.labStatus('4.1', pg) === 'failed' && C.labStatus('4.2', pg) === 'blocked' && C.labStatus('5.1', pg) === 'not started', 'PROGRESS.md is read into a status for each lab');
+    var ps = C.parseProgress('| 4.1 | 2 | fail | 2026-11-20 | no auth |\n| 4.1 | 2 | pass | 2026-11-22 | supersedes 2026-11-20 |\n| 4.3 | 1 | pass | 2026-11-20 | |\n| 4.3 | 1 | fail | 2026-11-22 | supersedes 2026-11-20 |\n');
+    ok(C.labStatus('4.1', ps) === 'passed' && C.labStatus('4.3', ps) === 'failed' && ps.labs['4.1'].pass === 1 && ps.labs['4.1'].fail === 0, 'a later PROGRESS.md row for the same step supersedes the earlier one');
     var pc = C.choicesText(); reset(); C.applyChoices(JSON.parse(pc));
     ok(S.ports.PORT_EP1 === 'port5' && S.startLab === '4.1', 'the choices file keeps the switch ports and the start lab');
     // Save choices and Load choices
