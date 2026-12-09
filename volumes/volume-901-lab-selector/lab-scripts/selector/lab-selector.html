@@ -11843,12 +11843,21 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // why. clash names a machine or a host that has the address in use, which can only happen to a default, because a
   // default never moves. The check needs the subnets, the machine addresses, the hosts, and the switch names of v.
   function swAddrCheck(v) {
-    var out = { def: {}, eff: {}, err: {}, range: {}, clash: {}, changed: false }, recs = [], taken = {};
+    var out = { def: {}, eff: {}, err: {}, range: {}, clash: {}, ext: {}, changed: false }, recs = [], taken = {};
     swKeys().forEach(function (k) {
       out.def[k] = {}; out.eff[k] = {}; out.err[k] = {}; out.range[k] = {}; out.clash[k] = {};
       SW_ADDR.forEach(function (x) {
         var kind = x[0], id = x[1], at = v.sub.at[id], size = BOOK[id].size, def = ip4str(at + SW_HOST[k]), first = ip4str(at + 2), last = ip4str(at + size - 2), use = def, msg = '';
         var text = String(((state.swAddr || {})[k] || {})[kind] || '').trim();
+        // An out-of-band address typed with a prefix length is the switch's existing management address, on a network
+        // outside the lab, as on switches that other labs share (Lab 202). The labs keep it and do not re-address the port.
+        if (kind === 'oob' && text.indexOf('/') > 0) {
+          var xp = text.split('/'), xn = ip4num(xp[0]), xl = /^\d+$/.test(xp[1]) ? +xp[1] : NaN;
+          if (isNaN(xn) || !(xl >= 8 && xl <= 30)) msg = 'Type an existing management address with its prefix length, such as 192.0.2.14/24';
+          else if (subNet(v.sub, xn) >= 0) msg = 'An address with a prefix length is an existing address outside the lab networks. Inside them, type it with no prefix length';
+          else { use = ip4str(xn); out.ext[k] = use + '/' + xl; }
+          text = '';
+        }
         if (text) {
           // The text as a number, and its place in the block. The address in use is written the plain way.
           var n = ip4num(text), host = n - at;
@@ -12681,6 +12690,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // A switch address that you typed. The text still holds the address that the chapters give the switch, and the
     // default of this build is another address when the build has other subnets, so the address of the chapters is
     // the one to replace. An address that was not changed moves with its subnet, like every other address.
+    // An existing management address replaces the chapter's address with its own prefix length first.
+    if (uses) swKeys().forEach(function (k) { if (v.swAddr.ext[k]) literal(swBookAddr(k, 0) + '/' + BOOK[0].len, v.swAddr.ext[k]); });
     if (uses) swKeys().forEach(function (k) { SW_ADDR.forEach(function (x) { var e = v.swAddr.eff[k][x[0]]; if (e !== v.swAddr.def[k][x[0]]) literal(swBookAddr(k, x[1]), e); }); });
     Object.keys(v.names).forEach(function (k) { literal(k, v.names[k]); });
     if (uses) swKeys().slice(2).forEach(function (k) { literal(def.name[k], v.sw.name[k]); });
@@ -12757,6 +12768,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
       return h + '\n> **This build.** It has ' + swExtraText(v) + '. ' + swKeys().slice(2).map(function (k) { return '`' + v.sw.name[k] + '` has ' + v.swAddr.eff[k].oob + ' on its management port and ' + v.swAddr.eff[k].svi + ' in Switch-Mgmt'; }).join('; ') +
         '. Links: ' + swLinks(v).map(function (l) { return l.id + ', the ' + l.what + ' (`<' + l.port + '>`)'; }).join('; ') + '.' + (swOptOn('d') ? ' `' + v.sw.name.b + '` and `' + v.sw.name.d + '` are an MCLAG pair.' : '') + (swOptOn('ad') ? ' `' + v.sw.name.a + '` is dual-homed to them: its port of L5 and link A-D are one LAG.' : '') + '\n';
     });
+    // A switch that keeps its existing management address: step 6 of Lab 999.3 checks that address and changes nothing.
+    var extKeys = uses && base ? swKeys().filter(function (k) { return v.swAddr.ext[k]; }) : [];
+    if (extKeys.length) text = text.replace(/^(### Lab 999\.3\b[^\n]*\n)/m, function (all, h) {
+      return h + '\n> **This build.** ' + extKeys.map(function (k) { return '`' + v.sw.name[k] + '` keeps its existing management address ' + v.swAddr.ext[k]; }).join('; ') +
+        ', on a network outside the lab. In step 6, check that address with `show system interface mgmt` and leave it as it is: the session may run over it. ' +
+        'The RADIUS client for the out-of-band network in Lab 999.2 then needs that network too, if the switches send RADIUS from that port.\n';
+    });
     var note = '> **Lab Selector copy.** ' + (!uses
       ? (anyChange(m, v) ? 'The addresses, VLAN IDs, and machine names in this copy are the ones chosen for this build. `LAB-VALUES.md` lists them, and it is right where this text and it differ.'
         : 'This build uses the defaults of the shared lab, so the lab values in this copy match the original chapter.')
@@ -12810,6 +12828,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
     }
     if (v.plan && v.plan.off.length) L.push('## Labs planned for this build', '', '- Planned: ' + baseLabsText() + (hosts.length ? ', the labs that build the hosts of a lab set' : '') + ', and ' + (v.plan.planned.join(', ') || 'no requirement lab') + '.', '- Left out: ' + v.plan.off.join(', ') + '.', '');
+    // Placeholders that name an account rather than a port or an address (Lab 202 found <LAB_ADMIN> undefined).
+    if (sw) L.push('## Lab accounts', '', '| Placeholder in the labs | Meaning |', '| --- | --- |',
+      '| `<LAB_ADMIN>` | The lab administrator that logs in to the switches through RADIUS (Lab 999.3, step 6, and Chapter 05). A user name of your choice: add it to the FreeRADIUS users file of `svc-201a` with its password, create the same name on each switch with `set remote-auth enable`, and keep the local `admin` for recovery. Write the name in `PROGRESS.md`, never the password. |',
+      '| `<SECRET>` | A shared secret or a password that you choose. It stays on the machines and in your password manager, never in a file of the build. |', '');
     if (sw) L.push('## Switch ports', '', '| Placeholder in the labs | Meaning | Port |', '| --- | --- | --- |');
     if (sw) PORTS.forEach(function (p) { L.push('| `<' + p[0] + '>` | ' + p[1] + ' | ' + (v.ports[p[0]] ? '`' + v.ports[p[0]] + '`' : 'not chosen; read it with `get switch interface status`') + ' |'); });
     if (swExtraOn()) swLinks(v).forEach(function (l) { L.push('| `<' + l.port + '>` | Port of link ' + l.id + ' on each of its ends (`' + v.sw.name[l.a] + '`, `' + v.sw.name[l.b] + '`) | read it on each switch with `get switch interface status` |'); });
@@ -14459,7 +14481,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
         ai.className = 'wide' + (ae ? ' err' : eff !== def ? ' chg' : '');
         an.className = 'small' + (ae || ac ? ' msg bad' : '');
         an.textContent = ae ? ae + ': ' + def + '.' : ac ? ac + ' has ' + eff + ' too. Type another address here.'
-          : 'The default is ' + def + (eff !== def ? ', and you set ' + eff : '') + '. Allowed: a host address of ' + v.swAddr.range[k][x] + ', that nothing else in the build and no lab chapter has.';
+          : v.swAddr.ext[k] && x === 'oob' ? 'The switch keeps its existing management address ' + v.swAddr.ext[k] + ', outside the lab. Lab 999.3 checks it and does not change it.'
+          : 'The default is ' + def + (eff !== def ? ', and you set ' + eff : '') + '. Allowed: a host address of ' + v.swAddr.range[k][x] + ', that nothing else in the build and no lab chapter has' +
+            (x === 'oob' ? ', or the switch\'s existing management address with its prefix length (192.0.2.14/24) when it is managed on a network outside the lab.' : '.');
       });
     });
     C.swKeys().forEach(function (k) {
@@ -15076,6 +15100,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!!v.sw.err.a && v.sw.model.a === 'FS-648F-FPOE' && v.sw.name.a === 'sw-648f-1' && v.sw.name.b === 'sw-648f-2', 'a model that is not a FortiSwitch is refused, and two switches of one model get different names');
     reset(); S.sw.b = 'FS-1048E'; var swSaved = C.choicesText(); reset(); C.applyChoices(JSON.parse(swSaved));
     ok(S.sw.b === 'FS-1048E' && S.sw.a === 'FS-648F-FPOE', 'the choices file keeps the switch models');
+    // An existing management address outside the lab (Lab 202): kept with its prefix, said in Lab 999.3, and refused
+    // inside the lab networks or without a usable prefix length.
+    reset(); S.swAddr.a.oob = '172.25.1.14/24'; S.swAddr.b.oob = '10.200.0.80/24'; v = C.validateAll(); m = C.buildManifest(v);
+    var extSrc = '# Chapter 999: Shared Lab Infrastructure\n\n### Lab 999.3 — Baseline the switches\n\n6. Address the out-of-band management port the same way\n   (`10.200.0.11/28`, `fd00:db8:201::b/120`).\n';
+    var extWt = C.adaptWalkthrough(extSrc, m, v, []);
+    ok(v.swAddr.eff.a.oob === '172.25.1.14' && v.swAddr.ext.a === '172.25.1.14/24' && !v.swAddr.err.a.oob && !!v.swAddr.err.b.oob && !v.swAddr.ext.b &&
+      extWt.indexOf('(`172.25.1.14/24`, `fd00:db8:201::b/120`)') > 0 && extWt.indexOf('keeps its existing management address 172.25.1.14/24') > 0 && extWt.indexOf('sw-2048f-1` keeps') < 0 && C.labValuesText(m, v).indexOf('| `<LAB_ADMIN>` | The lab administrator') > 0,
+      'a switch keeps an existing management address outside the lab, and Lab 999.3 says so; one inside the lab with a prefix is refused; LAB-VALUES.md defines <LAB_ADMIN>');
+    S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
+    ok(!!v.swAddr.err.a.oob && !v.swAddr.ext.a, 'an existing management address needs a prefix length from 8 to 30');
     // The optional switches of Chapter 999. Off, the build is the build of the chapters. On, each one is in the
     // manifest, the picture, LAB-VALUES.md, CHANGES.md, CHECKLIST.md, the choices file, and the copy of Chapter 999.
     reset(); v = C.validateAll(); m = C.buildManifest(v);
@@ -15164,7 +15198,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     swTry({ 'a.oob': sub4(0, 2), 'b.oob': sub4(0, last0), 'a.svi': sub4(M4, 2), 'b.svi': sub4(M4, last4) });
     ok(swYes('a.oob', sub4(0, 2)) && swYes('b.oob', sub4(0, last0)) && swYes('a.svi', sub4(M4, 2)) && swYes('b.svi', sub4(M4, last4)) && !v.errors.length && swLinesOf().length === 4,
       'the first host address after the gateway and the last host address of a network are accepted for a switch');
-    ok(['ten', sub4(0, 5) + pl(0), C.OLD_V4 + '.0.300', C.OLD_V4 + '.0', sub4(0, 5) + '.1', sub4(0, 5) + ' ' + sub4(0, 6), '::1'].every(function (text) {
+    swTry({ 'a.oob': sub4(0, 5) + pl(0) });
+    ok(swNo('a.oob', 'An address with a prefix length is an existing address outside the lab networks. Inside them, type it with no prefix length') && !v.swAddr.changed && v.errors.length === 1,
+      'an out-of-band address of the lab with a prefix length is refused for a switch, because a prefix length marks an existing address outside the lab');
+    ok(['ten', C.OLD_V4 + '.0.300', C.OLD_V4 + '.0', sub4(0, 5) + '.1', sub4(0, 5) + ' ' + sub4(0, 6), '::1'].every(function (text) {
       swTry({ 'a.oob': text });
       return swNo('a.oob', 'Type an IPv4 address with no prefix length, such as ' + sub4(0, 11)) && !v.swAddr.changed && v.errors.length === 1 && !swLinesOf().length;
     }), 'text that is not one IPv4 address, such as an address with a prefix length, is refused for a switch, and the default stays in use');
@@ -16545,7 +16582,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var swIn = function (key) { return document.querySelector('[data-swaddr="' + key + '"]'); }, swNote = function (key) { return document.querySelector('[data-m=swaddr][data-k="' + key + '"]'); };
     var swLabel = function (key) { var l = document.querySelector('label[for="' + swIn(key).id + '"]'); return l ? l.textContent : ''; };
     var swKeys = ['a.oob', 'a.svi', 'b.oob', 'b.svi'], M4 = C.NET.mgmt, swV = C.validateAll(), swAt = function (id, host) { return str(swV.sub.at[id] + host); };
-    var swAllowed = function (id) { return 'Allowed: a host address of ' + swV.sub.cidr[id] + ', from ' + swAt(id, 2) + ' to ' + swAt(id, netSize(id) - 2) + ', that nothing else in the build and no lab chapter has.'; };
+    var swAllowed = function (id) { return 'Allowed: a host address of ' + swV.sub.cidr[id] + ', from ' + swAt(id, 2) + ' to ' + swAt(id, netSize(id) - 2) + ', that nothing else in the build and no lab chapter has' + (id === 0 ? ', or the switch\'s existing management address with its prefix length (192.0.2.14/24) when it is managed on a network outside the lab.' : '.'); };
     ok(document.querySelectorAll('[data-swaddr]').length === 4 && swKeys.every(function (key) { return !!swIn(key) && swIn(key).value === '' && swIn(key).className === 'wide' && swNote(key).className === 'small' && swIn(key).closest('.card') === document.querySelector('[data-sw="a"]').closest('.card'); }) &&
       swKeys.map(function (key) { return swIn(key).placeholder; }).join() === [swAt(0, 11), swAt(M4, 11), swAt(0, 12), swAt(M4, 12)].join() &&
       swLabel('a.oob') === 'Access switch, out-of-band management address (segment 0, ' + C.NET_NAME[0] + ')' && swLabel('b.svi') === 'Aggregation switch, management address (segment ' + M4 + ', ' + C.NET_NAME[M4] + ')' &&
