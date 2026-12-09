@@ -11030,7 +11030,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var LABDATA = JSON.parse(document.getElementById('lab201-labs').textContent);
   // Which switch model series support the lab features, from Fortinet's Feature Matrix for each FortiSwitchOS release.
   var FSW = JSON.parse(document.getElementById('lab201-switch-features').textContent);
-  var FSW_VERSIONS = [['7.6.7', 'FortiSwitchOS 7.6.7'], ['8.0.0', 'FortiSwitchOS 8.0.0'], ['8.0.1', 'FortiSwitchOS 8.0.1']], FSW_DEFAULT = '7.6.7';
+  // 7.6.0 is the interim build that Lab 202's switches ran (a FIPS-CC build). The page has no feature matrix for it,
+  // so it is in the list for the walkthroughs and the release text, and its feature support shows as not known.
+  var FSW_VERSIONS = [['7.6.0', 'FortiSwitchOS 7.6.0 (interim, no feature data)'], ['7.6.7', 'FortiSwitchOS 7.6.7'], ['8.0.0', 'FortiSwitchOS 8.0.0'], ['8.0.1', 'FortiSwitchOS 8.0.1']], FSW_DEFAULT = '7.6.7';
   // The release whose CLI Reference the lab chapters cite. A build on another release says so in its walkthroughs.
   var FSW_BOOK = '7.6.7';
   // Every walkthrough and every lab the page knows, of every lab set. What one build uses is in walkthroughsNow(),
@@ -12688,12 +12690,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
     });
     return res;
   }
+  // The releases with a feature matrix, which the comparison table uses.
+  function fswDataVersions() { return FSW_VERSIONS.filter(function (x) { return !!(FSW.versions && FSW.versions[x[0]]); }); }
   function fswCheck(sw) {
     return fswFor(sw, FSW_VERSIONS.some(function (x) { return x[0] === state.fswVersion; }) ? state.fswVersion : FSW_DEFAULT);
   }
   // What changes for the two switches between the releases the page knows. A release that does not list a model is named apart.
   function fswCompare(sw) {
     var per = {}, names = {}, keys = [], rows = [], notListed = { a: [], b: [] };
+    var FSW_VERSIONS = fswDataVersions();
     FSW_VERSIONS.forEach(function (x) { per[x[0]] = fswFor(sw, x[0]); });
     FSW_VERSIONS.forEach(function (x) {
       ['a', 'b'].forEach(function (k) {
@@ -14092,7 +14097,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     choicesText: choicesText, applyChoices: applyChoices, adaptWalkthrough: adaptWalkthrough, labValuesText: tagged(labValuesText), claudeText: tagged(claudeText), startText: tagged(startText), claudeHelpText: tagged(claudeHelpText),
     fswFor: fswFor, fswCompare: fswCompare, FSW_BOOK: FSW_BOOK, FSW_DEFAULT: FSW_DEFAULT, get PLAN_LABS() { return planLabs(); }, PLAN_CHAPTERS: PLAN_CHAPTERS, BASE_MACHINES: BASE_MACHINES, labPlanned: labPlanned, planCheck: planCheck, applyPlan: applyPlan,
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
-    transitText: transitText, hostLinkText: hostLinkText, EP_LINKS: EP_LINKS, SW_NO_RJ45: SW_NO_RJ45, SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
+    fswDataVersions: fswDataVersions, transitText: transitText, hostLinkText: hostLinkText, EP_LINKS: EP_LINKS, SW_NO_RJ45: SW_NO_RJ45, SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
     checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, EXTRA_NETS: EXTRA_NETS, SUBNET_KEYS: SUBNET_KEYS, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
@@ -14532,7 +14537,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
     $('fswtable').innerHTML = fh;
     // What changes for these two models between the releases the page knows.
-    var cmp = C.fswCompare(v.sw), vers = C.FSW_VERSIONS.map(function (x) { return x[0]; }), ch = '';
+    var cmp = C.fswCompare(v.sw), vers = C.fswDataVersions().map(function (x) { return x[0]; }), ch = '';
     var cmpCell = function (val) { return '<td class="c ' + (val === 'yes' ? 'okc' : val === 'no' ? 'badc' : 'small') + '">' + (val || 'not listed') + '</td>'; };
     if (cmp.rows.length) {
       ch = '<div class="tscroll"><table class="prog"><tr><th>Lab feature</th>' + ['a', 'b'].map(function (k) { return vers.map(function (x) { return '<th class="c">' + esc(v.sw.model[k]) + '<br>' + x + '</th>'; }).join(''); }).join('') + '</tr>' +
@@ -15263,6 +15268,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); C.applyChoices(JSON.parse(trF)); ok(S.transitOn && S.transitName === 'FS-648F-INT', 'the choices file keeps the transit switch');
     S.transitName = 'bad name!'; v = C.validateAll(); ok(v.errors.some(function (e) { return e.indexOf('Transit switch:') === 0; }), 'a transit switch name that is not a host name is refused');
     reset(); v = C.validateAll(); m = C.buildManifest(v); ok(!v.transit && C.labValuesText(m, v).indexOf('Transit switch') < 0, 'without a transit switch, nothing mentions one');
+    // FortiSwitchOS 7.6.0 interim: in the list with no feature data, so the page warns and the comparison leaves it out.
+    reset(); S.fswVersion = '7.6.0'; v = C.validateAll();
+    ok(v.fsw.version === '7.6.0' && !v.fsw.has && v.warnings.some(function (w) { return w.indexOf('No feature data is loaded for FortiSwitchOS 7.6.0') === 0; }) && C.fswDataVersions().every(function (x) { return x[0] !== '7.6.0'; }), 'FortiSwitchOS 7.6.0 can be chosen, has no feature data, and is left out of the comparison');
     // The endpoint connection of the 802.1X and MAB labs, against the access switch's ports (Lab 202).
     reset(); v = C.validateAll();
     ok(v.epLink === 'copper' && !v.epPort, 'a copper endpoint on the FS-648F-FPOE needs nothing more');
@@ -15619,7 +15627,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     S.sw.a = 'FS-108F'; S.sw.b = 'FS-524D'; v = C.validateAll();
     ok(st('a', 'sflow') === 'no' && v.fsw.sw.b.series === null && v.warnings.some(function (w) { return w.indexOf('does not list the FS-524D') > 0; }) && C.swSeries('FS-524D', '7.6.7') === '500 Series' && C.swSeries('FS-124E', '7.6.7') === '1xxE, 1xxF' && C.swSeries('FSR-112F-POE', '8.0.1') === 'FSR-112F-POE', 'a model the release does not list is reported as not known');
     reset(); S.fswVersion = '8.0.0'; v = C.validateAll();
-    ok(v.fsw.has && v.fsw.version === '8.0.0' && v.fsw.sw.a.series === '6xxF' && !v.fsw.sw.b.no.some(function (r) { return r.key === 'ipsg'; }) && C.FSW_VERSIONS.length === 3, 'FortiSwitchOS 7.6.7, 8.0.0, and 8.0.1 can be chosen');
+    ok(v.fsw.has && v.fsw.version === '8.0.0' && v.fsw.sw.a.series === '6xxF' && !v.fsw.sw.b.no.some(function (r) { return r.key === 'ipsg'; }) && C.FSW_VERSIONS.length === 4 && C.fswDataVersions().length === 3, 'FortiSwitchOS 7.6.7, 8.0.0, and 8.0.1 can be chosen');
     reset(); S.fswVersion = '8.0.0'; var fv = C.choicesText(); reset(); C.applyChoices(JSON.parse(fv));
     ok(S.fswVersion === '8.0.0' && C.labValuesText(C.buildManifest(C.validateAll()), C.validateAll()).indexOf('- FortiSwitchOS release: 8.0.0') > 0 && C.LABS.every(function (l) { return Array.isArray(l.features); }) && C.LABS.some(function (l) { return l.features.indexOf('dhcp_snooping') >= 0; }), 'the choices file keeps the FortiSwitchOS release, and each lab lists the features it names');
     // Switch ports, start lab, progress, short names
