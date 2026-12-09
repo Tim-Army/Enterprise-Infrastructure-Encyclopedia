@@ -11697,7 +11697,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       else if (keys.some(function (k) { return shift.indexOf(k) < 0 && shift.indexOf(k - on2) >= 0 && keys.indexOf(k - on2) >= 0; })) res.shareErr = 'With ' + on2 + ', a VLAN would move onto Unused or Native-Dead';
       res.share = res.shareErr ? 0 : on2;
     } else res.share = 0;
-    function base(k) { return res.share && shift.indexOf(k) >= 0 ? k + res.share : k; }
+    function base(k) { return res.share && shift.indexOf(k) >= 0 && keys.indexOf(k) >= 0 ? k + res.share : k; }
     VLAN_KEYS.forEach(function (k) { res.def[k] = k; res.eff[k] = base(k); res.on[k] = !!on[k]; });
     // The VLANs that keep the number of the chapters come first, so a VLAN ID that you type is the one that gives way.
     keys.forEach(function (k) { if (!res.on[k]) used[base(k)] = vlanLabel(k); });
@@ -11913,7 +11913,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         out.err[r.k][r.kind] = r.use + ' is already used by ' + (taken[r.use] || v.sw.name[other.k]) + '. The default is kept';
         r.drop = true;
       });
-      recs.forEach(function (r) { if (r.drop) { r.use = r.def; r.drop = false; again = true; } });
+      recs.forEach(function (r) { if (r.drop) { r.use = r.def; r.drop = false; again = true; if (r.kind === 'oob') delete out.ext[r.k]; } });
     }
     recs.forEach(function (r) {
       out.eff[r.k][r.kind] = r.use;
@@ -11954,6 +11954,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     out.vlan = vlanCheck(out.sub);
     SEGMENTS.forEach(function (s) {
       if (out.vlan.err[s]) out.errors.push('VLAN for segment ' + s + ': ' + out.vlan.err[s]);
+      if (s === SEGMENTS[0] && out.vlan.shareErr) out.errors.push('VLAN offset for shared switches: ' + out.vlan.shareErr + '. No offset is used, so this lab would use the VLANs of the other lab');
       if (out.sub.err[s]) out.errors.push('Subnet for segment ' + s + ': ' + out.sub.err[s]);
       if (out.vlan.own.indexOf(s) >= 0) out.warnings.push('Segment ' + s + ' uses VLAN ' + out.vlan.eff[s] + ', which you set. Make the same change on the switches.');
       if (out.sub.typed.indexOf(s) >= 0) out.warnings.push('Segment ' + s + ' uses the subnet ' + out.sub.cidr[s] + ', which you set. The page places the other lab networks around it.');
@@ -12384,7 +12385,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     swKeys().forEach(function (k) { if (v.sw.changed[k]) lines.push('Switch: the ' + SW_ROLE[k].toLowerCase() + ' is an ' + v.sw.model[k] + ' named ' + v.sw.name[k] + ', not the ' + SW_DEFAULT[k] + ' (' + swCheckDefaults().name[k] + '). Check the feature matrix for the model.'); });
     // A switch address that you typed. It changes the IPv4 address only. The IPv6 address of the switch keeps the
     // host number that the chapters give it, and it changes only with the IPv6 prefix of the build, like every other.
-    swKeys().forEach(function (k) { SW_ADDR.forEach(function (x) { if (v.swAddr.eff[k][x[0]] !== v.swAddr.def[k][x[0]]) lines.push('Switch: ' + v.sw.name[k] + ' uses ' + v.swAddr.eff[k][x[0]] + ' as its ' + x[2] + ' (segment ' + x[1] + '), instead of ' + v.swAddr.def[k][x[0]] + '. Its IPv6 address does not change with it.'); }); });
+    swKeys().forEach(function (k) { SW_ADDR.forEach(function (x) { if (v.swAddr.eff[k][x[0]] !== v.swAddr.def[k][x[0]]) lines.push('Switch: ' + v.sw.name[k] + ' uses ' + (x[0] === 'oob' && v.swAddr.ext[k] ? v.swAddr.ext[k] + ', its existing address outside the lab,' : v.swAddr.eff[k][x[0]]) + ' as its ' + x[2] + (x[0] === 'oob' && v.swAddr.ext[k] ? '' : ' (segment ' + x[1] + ')') + ', instead of ' + v.swAddr.def[k][x[0]] + '. Its IPv6 address does not change with it.'); }); });
     if (v.fsw && v.fsw.version !== FSW_BOOK) lines.push('FortiSwitchOS: this build runs ' + v.fsw.version + ', not the ' + FSW_BOOK + ' whose CLI Reference the lab chapters cite. LAB-VALUES.md lists the feature support for ' + v.fsw.version + '. Check a command against the reference for ' + v.fsw.version + ' when the switch refuses it.');
     var setsNow = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name; }), setsDef = SETS.filter(function (s) { return s.selected; }).map(function (s) { return s.name; });
     if (setsNow.join() !== setsDef.join()) lines.push('Lab sets: this build has the labs of ' + (listAnd(setsNow) || 'no lab set, only the shared lab') + '. A new build has the labs of ' + listAnd(setsDef) + '.');
@@ -15153,12 +15154,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); C.applyChoices(JSON.parse(shF));
     ok(S.shareOn === true && S.labTag === '202', 'the choices file keeps the shared-switch setting');
     S.shareOff = '4000'; v = C.validateAll();
-    ok(!!v.vlan.shareErr && v.vlan.share === 0 && v.vlan.eff[2] === 2, 'an offset that pushes a VLAN above 4094 is refused and no offset is used');
+    ok(!!v.vlan.shareErr && v.vlan.share === 0 && v.vlan.eff[2] === 2 && v.errors.some(function (e) { return e.indexOf('VLAN offset for shared switches') === 0; }), 'an offset that pushes a VLAN above 4094 is refused as an error, and no offset is used');
     S.shareOff = '52'; v = C.validateAll();
     ok(!!v.vlan.shareErr && v.vlan.eff[8] === 8, 'an offset that moves a VLAN onto Unused or Native-Dead is refused');
     reset(); v = C.validateAll(); m = C.buildManifest(v);
     ok(v.vlan.share === 0 && C.adaptWalkthrough('# T\n\n    edit mgmt-svi\n', m, v, []).indexOf('mgmt-svi-') < 0, 'without shared switches, the VLANs and names are those of the chapters');
-    reset(); S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
+    reset(); S.swAddr.a.oob = '172.25.1.14/24'; S.swAddr.b.oob = '172.25.1.14/24'; v = C.validateAll();
+    ok(!v.swAddr.ext.b && v.swAddr.eff.b.oob === v.swAddr.def.b.oob, 'a refused existing address is not kept for the switch that gives way');
+    S.swAddr.b.oob = ''; S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
     ok(!!v.swAddr.err.a.oob && !v.swAddr.ext.a, 'an existing management address needs a prefix length from 8 to 30');
     // The optional switches of Chapter 999. Off, the build is the build of the chapters. On, each one is in the
     // manifest, the picture, LAB-VALUES.md, CHANGES.md, CHECKLIST.md, the choices file, and the copy of Chapter 999.
