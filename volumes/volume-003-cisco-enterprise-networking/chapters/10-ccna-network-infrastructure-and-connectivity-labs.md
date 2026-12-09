@@ -22,13 +22,13 @@ and start from its baseline.
 
 | Lab | Objective | Kind |
 | --- | --- | --- |
-| 10.1 | 1.1 Diagnose interface and cable issues | Configure and troubleshoot (logical faults) |
-| 10.2 | 1.2 Describe hypervisors, virtual machines, and containers | Observe |
-| 10.3 | 1.3 Troubleshoot IPv4 addressing and subnetting | Configure and troubleshoot |
-| 10.4 | 1.4 Troubleshoot IPv6 addressing, including modified EUI-64 | Configure and troubleshoot |
+| 10.1 | 1.1 Diagnose interface and cable (copper and fiber) issues such as collisions, errors, mismatched duplex, speed, distance, interface, signal levels, pin out, and cable types | Configure and troubleshoot (logical faults), and a paper part |
+| 10.2 | 1.2 Describe the role and function of hypervisors, virtual machines, and containers | Observe |
+| 10.3 | 1.3 Troubleshoot IPv4 address configuration, assignment, and subnetting (public and private) | Configure and troubleshoot |
+| 10.4 | 1.4 Troubleshoot IPv6 address configuration, assignment, and prefix sizing (unicast and modified EUI 64) | Configure and troubleshoot |
 | 10.5 | 1.5 Describe wireless principles | Observe, or a paper lab |
-| 10.6 | 1.6 Troubleshoot wired and wireless client connectivity | Troubleshoot |
-| 10.7 | 1.7 Troubleshoot DHCPv4 client, server, and relay on IOS | Configure and troubleshoot |
+| 10.6 | 1.6 Troubleshoot wired and wireless client connectivity (IP configuration, network reachability, and wireless security parameters on Windows, MacOS, and Linux) | Troubleshoot |
+| 10.7 | 1.7 Troubleshoot DHCPv4 client, server, and relay on IOS devices | Configure and troubleshoot |
 
 A **configure** lab sets something up, proves it with a positive test, and breaks it on
 purpose in a negative test, undoing each fault before the next. An **observe** lab, for an
@@ -45,8 +45,9 @@ way, so that pc1 can reach the DNS server, srv3. A reset to the baseline removes
 
 ### Shared prerequisites
 
-- The baseline of Chapter 999 (Lab 999.3). Reset to it (Lab 999.4) before each lab, unless
-  the lab's Uses line says it continues from the lab before it.
+- Each lab starts from the baseline of Chapter 999 (Lab 999.3), unless its Uses line says it
+  continues from the lab before it. The Return to baseline step of each lab puts the lab
+  there (Lab 999.4); if you skipped it, reset first.
 - The routes of Lab 999.1 on the shared lab, for any step that reaches `10.200.0.65` or
   uses your own computer on the shared lab. Packet Tracer has no shared lab: each such step
   gives a Packet Tracer alternative.
@@ -54,6 +55,9 @@ way, so that pc1 can reach the DNS server, srv3. A reset to the baseline removes
   topology*). Packet Tracer is the first choice.
 - A shell with root rights on the Linux nodes. On images where you log on as an ordinary
   user, such as the CML Desktop node, put `sudo` before the commands that change settings.
+- pc2 runs Alpine, and the CML Desktop node is probably Alpine-based too (not checked). They
+  may have the busybox versions of `ip` and `ping`: if an option is rejected, install the
+  full tools (`apk add iproute2 iputils`). Their DHCP client is busybox `udhcpc`.
 
 ## Design Considerations
 
@@ -99,9 +103,11 @@ ip route add default via 172.16.10.1
 ```
 
 To give pc1 another address in a fault, run Block B with that address and prefix length
-in the second line. Stop any DHCP client on pc1 first (`dhclient -r <IF>`, or end the
-`udhcpc` process), or it can replace the static address. On Packet Tracer, set the same
-values in the PC's IP Configuration window.
+in the second line. Stop any DHCP client on pc1 first, or it can replace the static
+address: `pkill udhcpc` on Alpine, `dhclient -r <IF>` with dhclient, or `dhcpcd -k <IF>` with
+dhcpcd. If NetworkManager manages `<IF>` (`nmcli dev status` shows it as connected), run
+`nmcli dev set <IF> managed no` first. On Packet Tracer, set the same values in the PC's IP
+Configuration window.
 
 ## Validation and Troubleshooting
 
@@ -112,6 +118,7 @@ values in the PC's IP Configuration window.
 | `err-disabled` | A protection, such as BPDU guard, shut the port | `show interfaces status err-disabled`, the log |
 | A trunk is missing from `show interfaces trunk` | One end is an access port | `show interfaces switchport` on both ends |
 | `%CDP-4-NATIVE_VLAN_MISMATCH` or `%SPANTREE-2-RECV_PVID_ERR` | The native VLAN differs between the ends | `show interfaces trunk` on both ends, `show spanning-tree inconsistentports` |
+| `%SPANTREE-7-RECV_1Q_NON_TRUNK` | An access port receives the 802.1Q BPDUs of a trunk | `show interfaces switchport` on both ends, `show spanning-tree inconsistentports` |
 | Ping to the gateway fails from a host | Wrong mask, wrong gateway, or wrong VLAN | The host's address and route, `ip neigh`, `show vlan brief` |
 | No IPv6 address from SLAAC on a host | No router advertisement on the link, or the host ignores them | `show ipv6 interface` on the router, `accept_ra` and `autoconf` on the host |
 | No DHCP lease | No relay, no route back to the relay, or an exhausted pool | `show ip dhcp binding`, `show ip dhcp pool`, `show ip dhcp server statistics` |
@@ -140,6 +147,10 @@ values in the PC's IP Configuration window.
 3. Derive the modified EUI-64 interface ID of the MAC address `aabb.cc00.0110`.
 4. Why does a relay need a route back from the DHCP server?
 5. Which 2.4 GHz channels do not overlap, and why does that matter?
+6. What is the difference between a type 1 and a type 2 hypervisor?
+7. Which Windows command shows the authentication type and cipher of a Wi-Fi connection?
+8. What is the longest twisted-pair copper run that Ethernet allows, and which kind of fiber
+   suits a 10 km link?
 
 ## Hands-On Lab
 
@@ -150,7 +161,7 @@ of a link that does not come up or does not carry traffic.
 
 | Objective | Topic |
 | --- | --- |
-| 1.1 | Diagnose interface and cable issues |
+| 1.1 | Diagnose interface and cable (copper and fiber) issues such as collisions, errors, mismatched duplex, speed, distance, interface, signal levels, pin out, and cable types |
 
 **Uses.** sw1, sw2, and sw3, at the baseline.
 
@@ -158,7 +169,7 @@ of a link that does not come up or does not carry traffic.
 
 1. On sw3, shut down `Ethernet0/1`, the link to sw2, so that the link from sw1 is sw3's only
    path. Otherwise sw3 stays reachable through sw2 and the faults below do not show.
-2. Record the healthy state of the sw1 to sw3 link. Read the status pair (line status and
+2. On sw1, record the healthy state of the sw1 to sw3 link. Read the status pair (line status and
    protocol status), the speed and duplex, and whether they were negotiated:
 
    ```text
@@ -178,17 +189,20 @@ switches, and the error counters (input errors, CRC, collisions, late collisions
 zero while you ping sw3 from sw1 (`ping 172.16.99.13 repeat 100`).
 
 **Negative test.** Stage each fault on sw3's `Ethernet0/0`, read it, and undo it before the
-next. In faults 1 to 4, the ping from sw1 to `172.16.99.13` fails; in fault 5, record any
-loss.
+next. Work on sw3 from its console: while a fault is staged, sw3 cannot be reached over the
+network. In faults 1 to 4, the ping from sw1 to `172.16.99.13` fails; in fault 5, record any
+loss. Faults 2 and 3 are trunk faults, which Chapter 11 covers in depth (objective 2.1);
+here they are read as interface symptoms.
 
 1. `shutdown`. sw3 shows the port `administratively down/down`. On a real link sw1 shows
    `down/down`; an emulator may keep sw1's end up. Record what yours shows. Undo with `no
    shutdown`.
 2. `switchport mode access`. The link stays up. sw1 still lists `Ethernet0/3` as a trunk,
    because it is set to `switchport mode trunk`, but sw3 no longer does, and VLAN 99 no
-   longer crosses the link. Expect a CDP native VLAN mismatch (999 against 1) and a
-   spanning-tree PVID message that blocks the port; record the messages you get. Undo with
-   `switchport mode trunk`.
+   longer crosses the link. Expect a CDP native VLAN mismatch (999 against 1) and
+   `%SPANTREE-7-RECV_1Q_NON_TRUNK`, with sw3's port blocked as type inconsistent in `show
+   spanning-tree inconsistentports`; record the messages you get. Undo with `switchport mode
+   trunk`.
 3. `switchport trunk native vlan 99`. Read the CDP native VLAN mismatch message and the
    spanning-tree message on both switches, and `show spanning-tree inconsistentports`. Undo
    with `switchport trunk native vlan 999`.
@@ -202,9 +216,26 @@ loss.
    fault, and record the symptoms of a duplex mismatch (late collisions on the half-duplex
    end, CRC errors and runts on the full-duplex end) instead.
 
-**Evidence.** The output of step 2, the ping and counters of the positive test, and for each
+**Paper part: cables and signal levels.** An emulator has no cables, so answer these from
+vendor documents or your own hardware, and name the source of each fact:
+
+1. Copper: the cable categories, the 100 m limit of a twisted-pair run, the T568A and T568B
+   pin outs, a straight-through against a crossover cable, and what Auto-MDIX does.
+2. Fiber: multimode against single-mode, the reach of each, and common optic types (for
+   example 1000BASE-SX and 1000BASE-LX).
+3. Signal levels: what `show interfaces transceiver detail` reports, the receive and
+   transmit power in dBm against the alarm and warning thresholds. If you have a switch with
+   an optic, capture it.
+
+Then name the cause of each of these faults: a receive power below the low alarm threshold;
+no link between two switches with Auto-MDIX off and a straight-through cable; late
+collisions on one end and CRC errors on the other; and a 150 m copper run that links but
+takes errors.
+
+**Evidence.** The output of step 2, the ping and counters of the positive test, for each
 fault of the negative test the status line of both ends, the log messages, the counters, and
-the ping result, with a note of any command the image rejected.
+the ping result, with a note of any command the image rejected, and your answers to the
+paper part.
 
 **Return to baseline.** Lab 999.4.
 
@@ -214,7 +245,7 @@ the ping result, with a note of any command the image rejected.
 
 | Objective | Topic |
 | --- | --- |
-| 1.2 | Describe hypervisors, virtual machines, and containers |
+| 1.2 | Describe the role and function of hypervisors, virtual machines, and containers |
 
 **Uses.** `emu-003` and the hypervisor that runs it. On Packet Tracer, a paper lab.
 
@@ -244,7 +275,9 @@ processes inside it, with nested virtualization where a virtual machine runs ins
 
 **Negative test.** Stop pc2 and show that only it stops: the other nodes and `emu-003` keep
 running. Compare the isolation of a virtual machine (its own kernel) with that of a container
-(a shared kernel), from your step 3.
+(a shared kernel), from your step 3. Where the platform has a container node, run `uname -r`
+in it and on `emu-003`: they match, because a container shares the host's kernel, while a
+virtual machine node reports its own.
 
 **Evidence.** The outputs of steps 2 and 4, your record of steps 1 and 3, the node states
 before and after you stop pc2, and a sketch of the layers.
@@ -259,7 +292,7 @@ the address, or the gateway is wrong.
 
 | Objective | Topic |
 | --- | --- |
-| 1.3 | Troubleshoot IPv4 addressing and subnetting |
+| 1.3 | Troubleshoot IPv4 address configuration, assignment, and subnetting (public and private) |
 
 **Uses.** r1, sw1, sw2, sw3, and pc1. sw2 carries no lab setting, but spanning tree may send
 the traffic through it.
@@ -271,6 +304,10 @@ the traffic through it.
 3. Work out on paper, before any test:
    - The private ranges of RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), and
      which of them the lab uses.
+   - Whether each of `10.200.0.65`, `172.16.10.100`, `172.32.0.1`, and `8.8.8.8` is private
+     or public, and why a private address needs NAT (Chapter 13) to reach the internet.
+   - How pc1 gets its address in this lab (static, Block B) and in Lab 10.7 (DHCP), and
+     what each method needs on the host and on the network.
    - The network, broadcast, and host range of `172.16.10.0/24`, `172.16.10.128/25`, and
      `172.16.10.96/27`, and which of them contains `172.16.10.100` and `172.16.10.200`.
    - A VLSM plan that splits `172.16.40.0/24` into subnets for 100, 50, and 20 hosts and
@@ -293,8 +330,10 @@ record what it does:
    the ping to r1 fails. Record `ip neigh` on pc1 and `show ip arp` on r1 to see where it
    stops: r1 is not expected to accept the broadcast address as a host.
 4. On r1, change the mask of `Ethernet0/2.10` to `255.255.255.128`: pc1 at `.100/24` still
-   reaches r1, but a host at `.200/24` would not get answers back. Explain why from the two
-   masks, then restore `255.255.255.0`.
+   reaches r1. Then run Block B on pc1 with `172.16.10.200/24`. pc1 sees `172.16.10.1` on its
+   link, but r1 sees `.200` outside its `/25` and does not answer its ARP request, so the
+   ping fails. Read `ip neigh` on pc1 and `show ip arp` on r1, explain the result from the
+   two masks, then restore `255.255.255.0` and Block B.
 
 **Evidence.** Your worksheet of step 3, the outputs of the positive test, for faults 1 to 3
 pc1's address, route, and neighbors (`ip addr`, `ip route`, `ip neigh`) with the ping result
@@ -310,11 +349,11 @@ IPv6 address types, and find the fault when a host gets no address from SLAAC.
 
 | Objective | Topic |
 | --- | --- |
-| 1.4 | Troubleshoot IPv6 addressing, including modified EUI-64 |
+| 1.4 | Troubleshoot IPv6 address configuration, assignment, and prefix sizing (unicast and modified EUI 64) |
 
 **Uses.** r1, sw1, sw2, sw3, and pc1. On Packet Tracer, set pc1's IPv6 Configuration to
 Automatic in place of step 5, read it with `ipv6config`, and in negative test 3 set the
-address as static.
+address as static. Packet Tracer builds the interface ID by EUI-64 only.
 
 **Configure.**
 
@@ -339,12 +378,21 @@ address as static.
    link-local (`fe80::/10`), and the multicast groups (`ff02::1`, `ff02::2`, and the
    solicited-node group `ff02::1:ff..`). With EUI-64 the two addresses share their last 24
    bits, so one solicited-node group serves both. Add global unicast (`2000::/3`) and
-   anycast to your notes, with what each is for.
+   anycast to your notes, with what each is for. Objective 1.4 names unicast addresses; the
+   multicast and anycast types support this step and are not named in it.
 5. On pc1, let the kernel take router advertisements and build an address from them:
    `sysctl -w net.ipv6.conf.<IF>.accept_ra=1` (or `2` if forwarding is on for that
    interface) and `sysctl -w net.ipv6.conf.<IF>.autoconf=1`. Bring the interface down and
-   up. If NetworkManager or systemd-networkd manages the interface, it may override these
-   settings; set IPv6 to automatic in it instead.
+   up (`ip link set <IF> down`, then `ip link set <IF> up`). That removes pc1's static IPv4
+   address, so run Block B again afterward. If NetworkManager or systemd-networkd manages the
+   interface, it may override these settings; set IPv6 to automatic in it instead.
+6. On paper:
+   - Prefix sizing: a `/48` for a site, a `/56` for a small site, a `/64` for every LAN
+     (SLAAC and EUI-64 need it), and a `/127` for a point-to-point link (RFC 6164). How many
+     `/64` subnets fit in a `/56` and in a `/48`?
+   - Assignment: static, SLAAC, stateless DHCPv6 (an address by SLAAC, and other settings
+     such as the DNS server by DHCPv6), and stateful DHCPv6, and which flag of a router
+     advertisement (M or O) selects each DHCPv6 method.
 
 **Positive test.** r1 shows a `fd00:db8:3:10:` address ending in your hand-derived interface
 ID, and pc1 shows an address in `fd00:db8:3:10::/64` from SLAAC (`ip -6 addr`) and a default
@@ -356,9 +404,11 @@ stable-privacy method instead of EUI-64; record which it used. From pc1, `ping -
 
 1. On r1, `ipv6 nd ra suppress all` on `Ethernet0/2.10`. Restart pc1's interface: it gets
    no SLAAC address and no default route. Remove the command. Packet Tracer may not accept
-   the `all` keyword; try `ipv6 nd ra suppress`.
-2. On r1, try `ipv6 address fd00:db8:3:10::/80 eui-64`. Record whether IOS rejects it or
-   what address it builds, and why EUI-64 needs a 64-bit prefix. Remove it.
+   the `all` keyword; try `ipv6 nd ra suppress`. Without `all`, a router still answers a
+   router solicitation, so a PC may still get an address: record that.
+2. On r1, try `ipv6 address fd00:db8:3:12::/80 eui-64`, a prefix that does not overlap the
+   `/64` already on the interface, so that a refusal is about the length. Record whether IOS
+   rejects it or what address it builds, and why EUI-64 needs a 64-bit prefix. Remove it.
 3. On pc1, stop SLAAC and remove what it learned: `sysctl -w net.ipv6.conf.<IF>.accept_ra=0`,
    `ip -6 addr flush dev <IF> scope global`, and `ip -6 route del default`. Add
    `fd00:db8:3:11::100/64` by hand and ping r1's `fd00:` address (from Configure step 2)
@@ -367,8 +417,8 @@ stable-privacy method instead of EUI-64; record which it used. From pc1, `ping -
    means pc1 has no route; if a route to `fd00:db8:3:10::/64` survived the flush, the
    request leaves, and the failure is that r1 has no route back to `fd00:db8:3:11::/64`.
 
-**Evidence.** `show ipv6 interface Ethernet0/2.10`, your EUI-64 worksheet and address-type
-notes, pc1's `ip -6 addr` and `ip -6 route` in each state, and the results of the negative
+**Evidence.** `show ipv6 interface Ethernet0/2.10`, your EUI-64 worksheet, address-type
+notes, and the answers of step 6, pc1's `ip -6 addr` and `ip -6 route` in each state, and the results of the negative
 tests.
 
 **Return to baseline.** Lab 999.4.
@@ -380,10 +430,10 @@ evidence of a controller, an access point, and a client, or of captured outputs.
 
 | Objective | Topic |
 | --- | --- |
-| 1.5 a | Band and channel |
-| 1.5 b | RF |
-| 1.5 c | Security protocols |
-| 1.5 d | Interference |
+| 1.5.a | Band and channel selection |
+| 1.5.b | RF characteristics |
+| 1.5.c | Security protocols |
+| 1.5.d | Cause of interference |
 
 **Uses.** The wireless topology of Chapter 999: r1, sw1, sw3, pc1, the controller, one access
 point, and `wc1`. On Packet Tracer, a WLC, a lightweight access point with its power adapter
@@ -391,7 +441,8 @@ plugged in, and a laptop with a wireless module as `wc1`. On CML, the 9800-CL, w
 point and wireless client nodes if your release has them, or a physical access point and
 client. The 9800-CL is on the supplemental image ISO and needs 4 vCPUs and 8 GB of memory for
 the local mode this lab uses; whether CML-Free accepts it was not checked. If none of these
-is available, a paper lab with captured outputs of a controller.
+is available, a paper lab: this volume supplies no captured outputs, so read the sample
+outputs in Cisco's configuration guides for the 9800 and for AireOS controllers.
 
 **Configure.** None of these steps was checked against the documentation of a platform; use
 its GUI and setup wizard, and record the path you took.
@@ -411,8 +462,10 @@ its GUI and setup wizard, and record the path you took.
     default-router 172.16.10.1
    ```
 
-2. Delete the link from sw1 `e0/2` to sw2 `e0/2` and the link from sw3 `e0/3` to pc2.
-   Connect the controller to sw1 `e0/2` and the access point to sw3 `e0/3`. On sw1:
+2. Stop sw1 and sw3 first if the platform does not allow link changes on running nodes.
+   Delete the link from sw1 `e0/2` to sw2 `e0/2` and the link from sw3 `e0/3` to pc2.
+   Connect the controller to sw1 `e0/2` and the access point to sw3 `e0/3`. With a physical
+   access point on CML, leave out the access point's link and sw3's lines (step 3). On sw1:
 
    ```text
    interface Ethernet0/2
@@ -430,19 +483,31 @@ its GUI and setup wizard, and record the path you took.
     switchport access vlan 99
    ```
 
-3. On the controller, give the management interface `172.16.99.20/24` on VLAN 99 with the
-   gateway `172.16.99.1`, and a dynamic interface on VLAN 10 at `172.16.10.20/24` with the
-   gateway and the primary DHCP server `172.16.10.1`. The access point gets an address from
-   r1's VLAN 99 pool and finds the controller by broadcast on the same subnet, so no DHCP
-   option 43 is needed.
+3. On the controller, give the wireless management interface `172.16.99.20/24` on VLAN 99
+   with the gateway `172.16.99.1`, and map the clients to VLAN 10:
+   - **Catalyst 9800-CL.** An SVI, `interface Vlan99`, with that address,
+     `wireless management interface Vlan99`, and a default route to `172.16.99.1`. The
+     clients need no interface on VLAN 10: in step 5 a policy profile maps the WLAN to VLAN
+     10, and a policy tag on the access point joins the WLAN to that profile. r1 answers the
+     clients' DHCP over the trunk.
+   - **Packet Tracer WLC (AireOS style).** The management interface as above, and a dynamic
+     interface on VLAN 10 at `172.16.10.20/24` with the gateway and the primary DHCP server
+     `172.16.10.1`.
+
+   The access point gets an address from r1's VLAN 99 pool and should find the controller by
+   broadcast on the same subnet. If it does not join, add DHCP option 43 with the
+   controller's address to r1's VLAN 99 pool, `option 43 hex f104ac106314` (type `f1`, length
+   4, then `172.16.99.20`), and restart the access point.
 
    With a physical access point on CML, the access point is on the bridged Admin network,
-   not on sw3. Give it the static address `10.200.0.77/28`, the gateway `10.200.0.65`, and
-   the controller address `172.16.99.20`, and let gw-201 pass CAPWAP (UDP 5246 and 5247)
-   between it and `172.16.99.20` over the route of Lab 999.1. None of this was checked.
+   not on sw3. Give it the static address `10.200.0.77/28`, the gateway `10.200.0.76` (r1,
+   which routes to VLAN 99 directly), and the controller address `172.16.99.20`. The gateway
+   `10.200.0.65` would send its CAPWAP traffic (UDP 5246 and 5247) through gw-201 and back
+   out the same segment to r1, which a firewall may drop. None of this was checked.
 4. Record the access point's band and channel for 2.4 GHz and 5 GHz, and 6 GHz if it has
    it, from the controller's access point view.
-5. Create a WLAN mapped to VLAN 10 with WPA2-Personal and join `wc1` to it: it associates,
+5. Create a WLAN mapped to VLAN 10 (on the 9800-CL, through the policy profile and tag of
+   step 3) with WPA2-Personal, and join `wc1` to it: it associates,
    authenticates, and gets an address from r1's VLAN 10 pool. Record the SSID, the security
    type, the client's band and channel, and its address.
 6. Change the WLAN to WPA3-Personal (SAE), or WPA2/WPA3 transition mode if `wc1` does not
@@ -457,18 +522,24 @@ its GUI and setup wizard, and record the path you took.
    - WPA2 and WPA3 Enterprise with 802.1X (including the WPA3 192-bit mode), open networks
      with OWE, and what PMF protects.
    - What RSSI, SNR, and dBm mean, with a reading from the client if the platform gives one.
+   - RF characteristics: absorption, reflection, refraction, and scattering; free-space path
+     loss; that 3 dB doubles or halves the power and 10 dB multiplies or divides it by ten;
+     and SNR as the signal minus the noise floor. For example, an RSSI of -67 dBm over a
+     noise floor of -92 dBm gives an SNR of 25 dB.
 
 **Positive test.** `wc1` joins with each security type the platform offers and gets an
 address from `172.16.10.110` up, and your record shows its band, channel, and security type
 each time.
 
 **Negative test.** Join `wc1` with a wrong passphrase: it is refused; record whether the
-controller logs it. Then set the access point's 2.4 GHz channel by hand (a static or custom
-channel), move it from channel 1 to channel 3, which overlaps channel 1, and record what the
-controller reports. If the platform does not offer channel 3, record that. A single access point has no neighbor to interfere with,
-so if nothing changes, list from your notes the sources of interference (other access
-points on overlapping channels, microwave ovens, Bluetooth, cordless phones) and what each
-affects.
+controller logs it. Then set the access point's 2.4 GHz radio by hand to channel 1, record
+the controller's view, set it to channel 3, which overlaps channels 1 and 6, and record what
+the controller reports. If the platform does not offer channel 3, record that. A single
+access point has no neighbor to interfere with, so the platform may show no change. In that
+case, do this on paper: three access points in one room on channels 1, 3, and 6, and a
+fourth on channel 1 in the next room. Name each co-channel and adjacent-channel overlap, its
+effect, and a channel plan that removes it. Then list the other causes of interference
+(microwave ovens, Bluetooth, cordless phones) and the band each affects.
 
 **Evidence.** The controller's access point and client views, the WLAN settings, the leases
 of `wc1`, the refused join, and your notes of step 7, with a note of what the platform could
@@ -485,7 +556,7 @@ operating system, and find the fault when a client cannot connect.
 
 | Objective | Topic |
 | --- | --- |
-| 1.6 | Troubleshoot wired and wireless client connectivity |
+| 1.6 | Troubleshoot wired and wireless client connectivity (IP configuration, network reachability, and wireless security parameters on Windows, MacOS, and Linux) |
 
 **Uses.** r1, sw1, sw3, pc1, and srv3; your own Windows or macOS computer, or a VM, on the
 shared lab; and `wc1`. If you ran Lab 10.5 and kept its topology, continue from it (r1
@@ -502,49 +573,34 @@ already has Block A); otherwise start from the baseline and leave out the wirele
     ip address 172.16.30.1 255.255.255.0
    ```
 
-2. On srv3, serve the zone `ccna.lab` with an A record `r1.ccna.lab` for `172.16.10.1`.
-   On a Debian or Ubuntu image, add to `/etc/bind/named.conf.local`:
-
-   ```text
-   zone "ccna.lab" { type master; file "/etc/bind/db.ccna.lab"; };
-   ```
-
-   and write `/etc/bind/db.ccna.lab`:
-
-   ```text
-   $TTL 300
-   @   IN SOA srv3.ccna.lab. admin.ccna.lab. ( 1 3600 600 86400 300 )
-       IN NS  srv3.ccna.lab.
-   srv3 IN A  172.16.30.10
-   r1  IN A  172.16.10.1
-   ```
-
-   Check both with `named-checkconf` and `named-checkzone ccna.lab /etc/bind/db.ccna.lab`,
-   and restart BIND (`systemctl restart named`, or `bind9` on older releases). A reset to the
-   baseline removes the zone; the DNS lab of Chapter 13 (objective 4.4) starts again from
-   these lines. On
-   Packet Tracer, turn on the DNS service of a server at `172.16.30.10` and add the A
-   record there.
-3. On pc1, Block B, and set the DNS server to `172.16.30.10`: with systemd-resolved,
-   `resolvectl dns <IF> 172.16.30.10`; otherwise in `/etc/resolv.conf`.
+2. On srv3, check the zone `ccna.lab` that the baseline serves (Lab 999.3, step 5):
+   `dig @127.0.0.1 r1.ccna.lab` answers `172.16.10.1`. If a reset erased it, run srv3's
+   script of Lab 999.3 again. On Packet Tracer, the Server's DNS service holds the record.
+3. On pc1, Block B, and set the DNS server to `172.16.30.10`: on Alpine and the CML Desktop
+   node, `echo 'nameserver 172.16.30.10' > /etc/resolv.conf` (a DHCP client may overwrite
+   the file, which is one reason Block B stops it); with systemd-resolved, `resolvectl dns
+   <IF> 172.16.30.10`.
 4. Read the client's settings on each operating system:
 
    | Setting | Linux (pc1) | Windows | macOS |
    | --- | --- | --- | --- |
-   | Address and mask | `ip addr` | `ipconfig /all` | `ifconfig`, or `networksetup -getinfo <SERVICE>` |
+   | Address and mask | `ip addr` | `ipconfig /all`, `Get-NetIPConfiguration` | `ifconfig`, `ipconfig getifaddr en0`, or `networksetup -getinfo <SERVICE>` |
    | Default gateway | `ip route` | `ipconfig /all`, `route print` | `netstat -rn` |
-   | DNS server | `resolvectl status` or `/etc/resolv.conf` | `ipconfig /all` | `scutil --dns` |
-   | Reach a host | `ping`, `traceroute` | `ping`, `tracert`, `Test-NetConnection` | `ping`, `traceroute` |
+   | DNS server | `/etc/resolv.conf`, or `resolvectl status` | `ipconfig /all` | `scutil --dns` |
+   | Resolve a name | `nslookup`, `dig` | `nslookup`, `Resolve-DnsName` | `nslookup`, `dig` |
+   | Reach a host | `ping`, `traceroute` | `ping`, `tracert`, `Test-NetConnection -TraceRoute` | `ping`, `traceroute` |
 
-   `<SERVICE>` is the name of the network service, from `networksetup -listallnetworkservices`.
-   For a wireless client, read its wireless state too: on Linux, `iw dev <IF> link` or
-   `nmcli dev wifi`; on Windows, `netsh wlan show interfaces`; on macOS, the Wi-Fi menu with
-   the Option key, or `wdutil info`. On Packet Tracer, the laptop's IP Configuration and
-   wireless windows.
+   `<SERVICE>` is the name of the network service, from `networksetup
+   -listallnetworkservices`; quote a name with a space, such as `"Wi-Fi"`. For a wireless
+   client, read its wireless state and security parameters too: on Linux, `iw dev <IF> link`
+   and `nmcli -f SSID,SECURITY dev wifi`; on Windows, `netsh wlan show interfaces` (the
+   Authentication and Cipher lines); on macOS, the Wi-Fi menu with the Option key, or `sudo
+   wdutil info`. On Packet Tracer, the laptop's IP Configuration and wireless windows.
 
 **Positive test.** pc1 pings `172.16.10.1` and `10.200.0.65` (through r1's default route and
 the return route of Lab 999.1; if gw-201 is a FortiGate, it must allow ping from
-`172.16.0.0/16`), and `ping r1.ccna.lab` resolves and answers. Your Windows or macOS client
+`172.16.0.0/16`), `nslookup r1.ccna.lab 172.16.30.10` answers `172.16.10.1`, and `ping
+r1.ccna.lab` resolves and answers. Your Windows or macOS client
 pings `10.200.0.76`. `wc1`, if present, pings `172.16.10.1`. On Packet Tracer, which has no
 shared lab, pc1 pings `172.16.99.1` instead, and a Packet Tracer PC stands in for the
 Windows client.
@@ -564,7 +620,15 @@ the next:
    pool (`no ip dhcp pool VLAN10`), and join `wc1` again with the right SSID and passphrase:
    it associates but gets no IPv4 lease, and shows no IPv4 address or an IPv4 link-local
    (APIPA) address in `169.254.0.0/16`. Read each state with the wireless commands of step 4,
-   and put the pool back.
+   and put the pool back with the `ip dhcp pool VLAN10` lines of Lab 10.5 step 1.
+5. On a Windows or macOS VM (not your own computer), set a static address on the Admin
+   segment with a wrong default gateway, such as `10.200.0.70`. `ping 10.200.0.76` still
+   works, but `ping 172.16.10.1` fails. Find it with `ipconfig /all` and `route print`
+   (Windows) or `netstat -rn` (macOS), and restore the setting.
+6. Wireless, if the platform offers WPA3: set the WLAN to WPA3-Personal only (SAE, with PMF
+   required), and join `wc1` with a profile that offers WPA2 only. It does not join. Read the
+   security type and cipher on the client with the commands of step 4 and on the controller,
+   then set the WLAN back.
 
 **Evidence.** The table of step 4 filled in with each client's output, the `named-checkzone`
 result, and for each fault the client output that showed it.
@@ -578,7 +642,7 @@ and find the fault when a client gets none.
 
 | Objective | Topic |
 | --- | --- |
-| 1.7 | Troubleshoot DHCPv4 client, server, and relay on IOS |
+| 1.7 | Troubleshoot DHCPv4 client, server, and relay on IOS devices |
 
 **Uses.** r1, r2, sw1, sw3, and pc1. In this lab r1 relays to r2 over the router link; once
 the switching labs add the SVIs, sw1 and sw2 relay to `172.16.100.2` instead. On Packet
@@ -623,9 +687,10 @@ SVI.
     ip helper-address 172.16.0.2
    ```
 
-4. On pc1, take an address by DHCP with the client of its image (`dhclient <IF>`, `udhcpc -i
-   <IF>`, or the network settings of a desktop image). To release it, `dhclient -r <IF>`, or
-   end `udhcpc`.
+4. On pc1, take an address by DHCP with the client of its image: `udhcpc -i <IF>` on Alpine,
+   `dhclient <IF>` where isc-dhcp-client is installed, `dhcpcd <IF>` on Ubuntu 24.04, or the
+   network settings of a desktop image. To release it: `kill -USR2 $(pidof udhcpc)`, then
+   `pkill udhcpc`; `dhclient -r <IF>`; or `dhcpcd -k <IF>`.
 5. On sw3, make an SVI on VLAN 10 an IOS DHCP client:
 
    ```text
@@ -638,7 +703,8 @@ SVI.
    privileged EXEC mode. If a renew stalls after the bindings are cleared, `shutdown` and
    `no shutdown` on the SVI send a new DISCOVER. sw3 may also learn a default route from the
    lease: record whether it replaces `ip default-gateway`, and check that SSH to
-   `172.16.99.13` from sw1 still works.
+   `172.16.99.13` from `admin-201` still works. That path crosses r1, so it needs sw3's
+   default route; skip the check on Packet Tracer.
 
 **Positive test.** pc1 and sw3 each get an address from `172.16.10.100` to `172.16.10.199`
 with the gateway `172.16.10.1`. On r2, `show ip dhcp binding` lists both (sw3 by a client
@@ -668,7 +734,9 @@ fault before the next:
    Give pc1 the static address `172.16.10.150` (Block B with that address), and renew sw3.
    r2 pings `.150` before it offers it, gets a reply, and marks a conflict: sw3 gets no
    address. Read `show ip dhcp conflict`. Remove the two exclusions, `clear ip dhcp
-   conflict *`, return pc1 to DHCP, and renew sw3: both get addresses again.
+   conflict *`, return pc1 to DHCP, and renew sw3: both get addresses again. Packet Tracer's
+   DHCP server may not ping before it offers; if sw3 gets `.150` there, record that this
+   fault cannot be shown on Packet Tracer.
 
 **Evidence.** The configuration of steps 1 to 3, the bindings and pool, the leases on pc1
 and sw3, and for each fault the output that showed it.
@@ -691,6 +759,7 @@ seven objectives: interface faults, virtualization, IPv4 and IPv6 addressing, wi
 principles, client connectivity, and DHCP.
 
 - [ ] Can read an interface's status and error counters and name the fault.
+- [ ] Can name copper and fiber cable types, pin outs, and their reach.
 - [ ] Can place the hypervisor, virtual machines, containers, and virtual switches of the lab.
 - [ ] Can subnet an IPv4 block with VLSM and find a wrong mask or gateway.
 - [ ] Can derive a modified EUI-64 interface ID by hand and classify IPv6 addresses.

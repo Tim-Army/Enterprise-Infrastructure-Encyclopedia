@@ -5,10 +5,14 @@
     "aabbcc",
     "ccff",
     "fffe",
+    "getifaddr",
     "getinfo",
     "listallnetworkservices",
+    "mdix",
+    "multimode",
     "networksetup",
     "nonoverlapping",
+    "recables",
     "Urls"
   ],
   "words": [

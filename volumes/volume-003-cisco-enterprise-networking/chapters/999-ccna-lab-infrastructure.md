@@ -67,6 +67,10 @@ Objective 4.3 names NAT/PAT on IOS XE routers, so the routers run IOS XE. An IOL
 you supply may be an older classic IOS build: check `show version`. The labs do not use
 IOSv for routers.
 
+On containerlab, the routers are kind `cisco_iol`, the switches kind `cisco_iol` with
+`type: L2`, and a Cat8000v kind `cisco_c8000v`. IOSvL2 has no containerlab kind of its own,
+so use IOL-L2 there. These kinds were not checked against the containerlab documentation.
+
 ### What the switch images must do
 
 sw1 and sw2 route: they hold the SVIs, OSPF, HSRP, and VRRP labs. Whether a Layer 2 image
@@ -89,6 +93,7 @@ SVI, FHRP, and switch OSPF labs are not run on that platform.
 | sw1 to sw3 | sw1 `e0/3` | sw3 `e0/0` | 802.1Q trunk |
 | sw2 to sw3 | sw2 `e0/3` | sw3 `e0/1` | 802.1Q trunk |
 | srv3 | srv3 | sw1 `e1/0` | Access port, VLAN 30 |
+| srv3 internet | srv3, second interface | A NAT connector or node | Address by DHCP; used only to install BIND (Lab 999.3) |
 | pc1 | pc1 | sw3 `e0/2` | Access port, VLAN 10 |
 | pc2 | pc2 | sw3 `e0/3` | Access port, VLAN 20 |
 
@@ -104,7 +109,8 @@ starts.
 
 Wireless needs a controller, an access point, and a wireless client, `wc1`. The wireless
 labs use a second topology: r1, sw1, sw3, the controller, one access point, and `wc1`,
-with pc1. r2 and sw2 are stopped, so on CML-Free the network devices stay at five.
+with pc1 and srv3. r2, sw2, and pc2 are stopped, and Lab 10.5 recables sw1 `e0/2` and sw3
+`e0/3`, so on CML-Free the network devices stay at five.
 
 Cisco's pages disagree about CML. The CML-Free page and the CML 2.11 release notes name
 wireless access points and wireless clients among the node kinds that the limits count. The
@@ -116,9 +122,11 @@ access points through a bridged external connector. Check the node list of your 
   wireless module, and is the first choice for the wireless labs.
 - **CML** with access point and wireless client nodes: build the topology with them.
 - **CML** without them: the 9800-CL with a physical access point and a physical client on the
-  bridged network, if you have them. A physical access point is not a CML node.
-- **Otherwise**, including GNS3, EVE-NG, and containerlab: the wireless labs are paper labs
-  that read captured outputs, and the lab records that.
+  bridged network, if you have them. A physical access point is not a CML node; it takes
+  ap-003 (`10.200.0.77`) from the address plan (Lab 10.5).
+- **Otherwise**, including GNS3, EVE-NG, and containerlab: the wireless labs are paper labs,
+  and the lab records that. This volume supplies no captured outputs: read the sample outputs
+  in Cisco's configuration guides for the 9800 and for AireOS controllers.
 
 The wireless topology has no baseline of its own: Lab 10.5 builds it from the baseline.
 
@@ -173,9 +181,9 @@ The address of each device in each VLAN:
 | srv3 | none | none | `172.16.30.10` |
 
 r2 serves DHCP from host numbers 100 to 199: for VLAN 10 from Lab 10.7, and for VLAN 20
-in the switching labs. In the DHCP lab (Lab 10.7),
-r1 relays to r2 over the router link; once the switching labs add the SVIs, sw1 and sw2
-relay to `172.16.100.2`.
+in the switching labs. Only the wireless lab (Lab 10.5) uses temporary pools on r1. In the
+DHCP lab (Lab 10.7), r1 relays to r2 over the router link; once the switching labs add the
+SVIs, sw1 and sw2 relay to `172.16.100.2`.
 The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30, 99, and 100 and
 the secondary of VLAN 20; sw2 the reverse.
 
@@ -217,7 +225,7 @@ Lab 999.3 sets; the shared lab has no IPv6 route to the CCNA lab.
 The baseline is the state after Lab 999.3: every network device has a host name, a local
 administrator, SSH, and an address on VLAN 99; the switches have their default gateway; the
 links are up as the Links table says; r1 has its uplink and its default route; and srv3 has
-BIND installed. Routing protocols, FHRP, DHCP, NAT, ACLs, the EtherChannel, the
+its address and serves the zone `ccna.lab` with BIND. Routing protocols, FHRP, DHCP, NAT, ACLs, the EtherChannel, the
 spanning-tree roots, and the security features are not in the baseline: the labs add them. A
 lab that needs another lab's work says so in its Uses line.
 
@@ -286,7 +294,7 @@ Linux command, use the equivalent:
 | `ip neigh` | `arp -a` |
 | `traceroute` | `tracert` |
 | `dhclient`, `udhcpc`; release | IP Configuration set to DHCP; `ipconfig /renew`, `ipconfig /release` |
-| `sysctl` for router advertisements | IPv6 Configuration set to Automatic; `ipv6config` |
+| `sysctl` for router advertisements | IPv6 Configuration set to Automatic; `ipv6config` (Packet Tracer builds the interface ID by EUI-64 only) |
 | BIND on srv3 | The Server's DNS service |
 
 Some IOS commands of the labs may be missing from Packet Tracer, for example `show ip dhcp
@@ -295,8 +303,8 @@ and `show spanning-tree inconsistentports`. Where one is rejected, use Simulatio
 an event filter for the protocol (DHCP, ARP, ICMP, STP) to see the same packets, and record
 the missing command as a platform limit. A Packet Tracer PC may accept a setting that Linux
 refuses, or refuse one that Linux accepts: record what it does. Packet Tracer may ask for the
-key size after `crypto key generate rsa`; answer 2048. r1's default route has no next hop
-on Packet Tracer, which is harmless.
+key size after `crypto key generate rsa`; answer 2048. On Packet Tracer r1 has no uplink, so
+its default route stays out of the routing table; ignore that.
 
 ### Scripted builds
 
@@ -325,18 +333,24 @@ After Lab 999.3, and after every reset:
   `ping 172.16.99.13` (sw3) succeed.
 - From `admin-201`, SSH reaches r1 at `10.200.0.76`, and, after Lab 999.1's routes, sw1 at
   `172.16.99.11` (CML, GNS3, EVE-NG, containerlab).
+- On srv3, `ip addr` shows `172.16.30.10`, and `dig @127.0.0.1 r1.ccna.lab` answers
+  `172.16.10.1`.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | A node does not start on CML | Five network devices are already running on CML-Free, or the server is short of memory | Stop a node; give the server more memory |
 | `admin-201` cannot reach r1 | The external connector or cloud node is not bridged to the Admin network, or the hypervisor drops frames from r1's MAC address | Bridge it to the network that carries VLAN 3. On a VMware port group, allow promiscuous mode and forged transmits (or MAC learning) |
 | `admin-201` reaches r1 but not sw1 | No route to `172.16.0.0/16`, or sw1 has no default gateway | Add the routes of Lab 999.1; set `ip default-gateway 172.16.99.1` |
+| The same, and sw1 shows `ip routing` | `ip default-gateway` does not apply while a switch routes | Add `ip route 0.0.0.0 0.0.0.0 172.16.99.1` |
+| srv3 has no address or no BIND after a reset | The reset erased its disk | Run srv3's script of Lab 999.3 step 5 again; on CML, check its cloud-init configuration |
 | ARP fails across an IOL-to-IOL link with an outbound ACL | A known issue of IOL in CML 2.11 | Cisco gives no workaround. This chapter suggests applying the ACL inbound on the other side; record it |
 | A command is rejected | The image or Packet Tracer does not have it | Record it as a platform limit in the lab's evidence |
 
 ## Security and Best Practices
 
-- The lab is isolated: only r1 reaches the shared lab.
+- The lab is isolated: only r1 reaches the shared lab. srv3's NAT link reaches the internet,
+  for package installs only; srv3 routes only `172.16.0.0/16` into the lab, so it answers
+  the CCNA lab and not the shared lab.
 - Generate the passwords of each run, and never commit them or the shared secrets. Write
   them as `<PASSWORD>` or `<SECRET>` in the evidence.
 - Use images under a license you hold. CML includes its images; for GNS3, EVE-NG, and
@@ -383,8 +397,8 @@ accept it as a client. Skip this lab on Packet Tracer.
    they do not need TLS.
 5. On `ntp-201a`, allow `172.16.99.0/24` and `10.200.0.76` to query.
 6. On `files-201`, add an SFTP account `ccna` with a folder for configurations and images.
-7. On `nms-201`, record the SNMPv3 user name that the SNMP lab will create for the CCNA
-   devices.
+7. On `nms-201`, record the SNMPv3 user name `ccna-snmp`, which the SNMP lab creates on the
+   CCNA devices.
 8. On `admin-201`, install Ansible and the `cisco.ios` collection, for Lab 14.5.
 
 **Expected result.** `ip route` on `admin-201` shows the route to `172.16.0.0/16`; RADIUS,
@@ -413,8 +427,11 @@ do is recorded.
    `evidence/999.2/<date>/platform.txt`.
 3. Fill in the interface map: for each row of the Links table, the interface name on each
    end for your images.
-4. Start one switch node with eight interfaces, and enter these lines. Record which are
-   accepted in `platform.txt`, then delete the node.
+4. Start one router node and check that `show version` reports IOS XE. Start one switch
+   node with eight interfaces, and record whether it routes by default: `show
+   running-config | include ip routing`. Then enter these lines, record which are accepted
+   in `platform.txt`, and delete both nodes. HSRP and VRRP are on different SVIs, because
+   some releases refuse two FHRP protocols on one interface.
 
    ```text
    ip routing
@@ -425,9 +442,15 @@ do is recorded.
    interface Vlan99
     ip address 172.16.99.250 255.255.255.0
     standby 1 ip 172.16.99.254
+   interface Vlan30
+    ip address 172.16.30.250 255.255.255.0
     vrrp 1 address-family ipv4
-     address 172.16.99.253 primary
+     address 172.16.30.253 primary
    ```
+
+5. On CML, if you plan to run the wireless labs there, load the Catalyst 9800-CL from the
+   supplemental image ISO, start it once, and record in `platform.txt` whether CML-Free
+   accepts it and the memory it uses. Then delete it.
 
 **Expected result.** The platform starts a router node and a switch node and shows their
 consoles, and `platform.txt` lists what the switch image accepted.
@@ -442,10 +465,10 @@ consoles, and `platform.txt` lists what the switch image accepted.
 
 1. Add the nodes and the links of the Links table, with eight interfaces on each switch. On
    CML, add an external connector in bridge mode to the Admin network; on GNS3 and EVE-NG, a
-   cloud node bridged to it; on containerlab, a host bridge to it. Install BIND on srv3
-   before it loses internet access: give it a temporary second link to a network with
-   internet access (on CML, an external connector in NAT mode), run `sudo apt install
-   bind9`, then remove the link. Or use an image that has BIND.
+   cloud node bridged to it; on containerlab, a host bridge to it. Give srv3 its second
+   link, to a network with internet access: on CML, an external connector in NAT mode;
+   elsewhere, the platform's NAT node or network. It stays in the baseline, so that srv3 can
+   install BIND again after a reset (step 5).
 2. On every network device, set the host name, a local administrator, and SSH. For sw1 (on
    r1, r2, sw2, and sw3 the same with their own host names):
 
@@ -528,8 +551,11 @@ consoles, and `platform.txt` lists what the switch image accepted.
    ```
 
    If an image rejects `switchport trunk encapsulation dot1q`, it supports 802.1Q only:
-   leave the line out. Once a lab enables `ip routing` on sw1 or sw2, `ip default-gateway`
-   no longer applies there, and the lab adds a default route in its place. On Packet Tracer,
+   leave the line out. If Lab 999.2 found that the switch image routes by default, also add
+   `ip route 0.0.0.0 0.0.0.0 172.16.99.1` on each switch, because `ip default-gateway`
+   applies only while a switch does not route. Once a lab enables `ip routing` on sw1 or
+   sw2, `ip default-gateway` no longer applies there, and the lab adds a default route in
+   its place. On Packet Tracer,
    add a power supply module to each 3650 before you start it, or its ports stay down.
 4. On r1 and r2, bring up the links and add the VLAN 99 subinterface. On r1, give the uplink
    its addresses and a default route. r1:
@@ -550,27 +576,55 @@ consoles, and `platform.txt` lists what the switch image accepted.
    ip route 0.0.0.0 0.0.0.0 10.200.0.65
    ```
 
-   r2: the same without `e0/0`, `ipv6 unicast-routing`, and the route, with `172.16.99.2` on
-   `e0/2.99`, and a default route to `172.16.99.1`.
-5. On srv3, give the VLAN 30 interface its address and a default route, and make them
-   persistent in the image's network configuration (for example netplan on Ubuntu):
+   r2: the same, but leave out `ipv6 unicast-routing`, the `Ethernet0/0` lines, and r1's
+   default route. Put `172.16.99.2` on `e0/2.99`, and add `ip route 0.0.0.0 0.0.0.0
+   172.16.99.1`.
+5. Build srv3 with this script, as root. `<IF>` is the VLAN 30 interface and `<NAT_IF>` the
+   NAT link, from `ip link`. On CML, put the script in the node's cloud-init configuration
+   (its `runcmd` list), so that it runs again whenever a wiped srv3 starts. On the other
+   platforms, keep the script on `admin-201` and run it again after a reset that erased
+   srv3.
 
    ```text
-   sudo ip addr add 172.16.30.10/24 dev <IF>
-   sudo ip route add default via 172.16.30.1
+   ip addr add 172.16.30.10/24 dev <IF>
+   ip link set <IF> up
+   ip route add 172.16.0.0/16 via 172.16.30.1
+   dhclient <NAT_IF> || dhcpcd <NAT_IF>
+   apt-get update
+   apt-get install -y bind9 bind9-dnsutils
+   grep -q ccna.lab /etc/bind/named.conf.local || cat >> /etc/bind/named.conf.local <<'EOF'
+   zone "ccna.lab" { type master; file "/etc/bind/db.ccna.lab"; };
+   EOF
+   cat > /etc/bind/db.ccna.lab <<'EOF'
+   $TTL 300
+   @    IN SOA srv3.ccna.lab. admin.ccna.lab. ( 1 3600 600 86400 300 )
+        IN NS  srv3.ccna.lab.
+   srv3 IN A   172.16.30.10
+   r1   IN A   172.16.10.1
+   EOF
+   named-checkconf
+   named-checkzone ccna.lab /etc/bind/db.ccna.lab
+   systemctl restart named
    ```
 
-   `<IF>` is the interface, from `ip link`. The gateway answers once a lab gives VLAN 30 one:
-   r1's `e0/2.30` in Lab 10.6, or the VRRP lab.
+   The NAT link gets srv3's default route, so the lab is reached by the route to
+   `172.16.0.0/16`. Its gateway answers once a lab gives VLAN 30 one: r1's `e0/2.30` in Lab
+   10.6, or the VRRP lab. If the NAT link already has an address, the `dhclient` line does
+   no harm; if neither client exists, bring the link up with the image's network settings.
+   Lab 10.6 queries the zone, and the DNS lab of Chapter 13 (objective 4.4) builds on it. On
+   Packet Tracer, srv3 is a Server with no NAT link: turn on its DNS service and add the A
+   records `srv3.ccna.lab` and `r1.ccna.lab`.
 6. Save the configuration of every device (`copy running-config startup-config`).
 7. Take the baseline:
    - **CML.** Extract the configurations of all nodes (the lab's Extract Configs action),
-     then export the lab as a YAML file. Whether the export holds the configurations
-     without that step was not checked.
+     then export the lab as a YAML file, which also holds srv3's cloud-init configuration.
+     Whether the export holds the configurations without that step was not checked.
    - **GNS3.** Stop all nodes, then take a snapshot named `baseline-003`.
-   - **EVE-NG.** Export the configurations of all nodes from the lab, and keep the files.
-   - **containerlab.** Save the configurations of all nodes (`containerlab save`), and keep
-     them next to the topology file.
+   - **EVE-NG.** Export the configurations of all nodes (More actions, then Export all
+     CFGs), and keep the files.
+   - **containerlab.** Save the configurations of all nodes (`containerlab save`). Copy the
+     saved files next to the topology file, and set each node's `startup-config:` to its
+     file, because a cleanup deletes the lab directory that `save` writes to.
    - **Packet Tracer.** Save the file as `ccna-baseline.pkt`.
 
 **Expected result.** The checks of *Validation and Troubleshooting* pass.
@@ -586,10 +640,12 @@ consoles, and `platform.txt` lists what the switch image accepted.
 1. Restore the baseline. None of these methods was checked against the platform's
    documentation; confirm the first reset with the checks below.
    - **CML.** Stop and wipe the lab, delete it, and import the YAML file of the baseline.
+     srv3 runs its cloud-init script when it starts.
    - **GNS3.** Stop all nodes, and restore the snapshot `baseline-003`.
-   - **EVE-NG.** Wipe the nodes, and load the exported configurations as their startup
-     configurations.
-   - **containerlab.** Destroy the lab, and deploy it again with the saved configurations.
+   - **EVE-NG.** Set the nodes' startup configurations to the exported ones (More actions,
+     then Set nodes startup-cfg to exported), and wipe the nodes. Run srv3's script again.
+   - **containerlab.** `containerlab destroy -t <FILE> --cleanup`, then `containerlab deploy
+     -t <FILE>`, where `<FILE>` is the topology file. Run srv3's script again.
    - **Packet Tracer.** Open `ccna-baseline.pkt`.
 2. Put back by hand anything a lab changed on a reused host of Volume CCI.
 
