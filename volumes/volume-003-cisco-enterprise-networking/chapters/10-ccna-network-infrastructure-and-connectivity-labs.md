@@ -38,8 +38,8 @@ A **paper lab** reads captured outputs when the platform has no device to run on
 ### Why the routed parts run on the routers
 
 Labs 10.3 to 10.7 need a gateway for VLAN 10. In the final design that is HSRP on sw1 and
-sw2 (Chapter 11). Whether a switch image routes is something Lab 999.2 has you test, and it
-may not, so these labs give r1 a temporary subinterface, `e0/2.10`, as the gateway of VLAN
+sw2 (Chapter 12, objective 3.4). Whether a switch image routes is something Lab 999.2 has
+you test, and it may not, so these labs give r1 a temporary subinterface, `e0/2.10`, as the gateway of VLAN
 10. The trunk from sw1 to r1 already carries VLAN 10. Lab 10.6 adds `e0/2.30` in the same
 way, so that pc1 can reach the DNS server, srv3. A reset to the baseline removes them.
 

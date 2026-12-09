@@ -54,6 +54,7 @@ physical Catalyst hardware, or a Cisco DevNet sandbox where the platform
 8. [IOS XE Programmability and Network Automation](chapters/08-ios-xe-programmability-and-network-automation.md) — YANG data models, NETCONF/RESTCONF/gNMI, model-driven telemetry, Guest Shell and EEM on-box automation, and off-box automation with the `cisco.ios` Ansible collection.
 9. [Catalyst Center, SD-Access, Assurance, and Operations](chapters/09-catalyst-center-sd-access-assurance-and-operations.md) — Catalyst Center's Discovery/Inventory/LAN Automation/Provision workflow, SD-Access fabric roles, LISP/VXLAN, Virtual Networks and SGTs, and Assurance health scores and Path Trace.
 10. [CCNA Labs — Network Infrastructure and Connectivity](chapters/10-ccna-network-infrastructure-and-connectivity-labs.md) — CCNA v2.0 domain 1.0: one lab for each of objectives 1.1 to 1.7.
+11. [CCNA Labs — Switching and Network Access](chapters/11-ccna-switching-and-network-access-labs.md) — CCNA v2.0 domain 2.0: one lab for each of objectives 2.1 to 2.5.
 999. [CCNA Lab Infrastructure](chapters/999-ccna-lab-infrastructure.md) — the CCNA 200-301 v2.0 lab on CML, GNS3, EVE-NG or containerlab, or Packet Tracer: topology, addresses, baseline.
 
 ## Volume resources
