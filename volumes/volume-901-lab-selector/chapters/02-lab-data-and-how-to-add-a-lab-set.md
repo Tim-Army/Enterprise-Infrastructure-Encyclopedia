@@ -84,7 +84,7 @@ The site build publishes the folder under `downloads/volume-901-lab-selector/`:
 - `lab-scripts/diagrams/lab-topology.svg`, the diagram of the shared lab, with a PNG copy when `rsvg-convert` is installed.
 - `volume-901-lab-selector-lab-scripts.zip`, the same files in one zip.
 
-The portal links the page under **Interactive companions** and on the page of this volume. The portal page of the volume of each lab set has a link that opens the page with that lab set selected. `sync_lab_selector.py --set-links` gives the site build the lab sets for those links. Until 2026-11-20 the folder was published under `downloads/volume-201-fortiswitch-stig-and-srg-mapping/`. A page at the old address of the Lab Builder forwards to the Lab Selector. The old address of the zip has no forward.
+The portal links the page under **Interactive companions** and on the page of this volume. Above that list, the portal's **Open an interactive page** picker offers every interactive companion, with a filter. It reads its choices from the list, so a new companion needs only its list item. The portal page of the volume of each lab set has a link that opens the page with that lab set selected. `sync_lab_selector.py --set-links` gives the site build the lab sets for those links. Until 2026-11-20 the folder was published under `downloads/volume-201-fortiswitch-stig-and-srg-mapping/`. A page at the old address of the Lab Builder forwards to the Lab Selector. The old address of the zip has no forward.
 
 ## Design Considerations
 

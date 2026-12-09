@@ -199,8 +199,49 @@ volume_title() {
   echo "<li><a href=\"epub/Enterprise-Infrastructure-Encyclopedia.epub\">Download (EPUB)</a></li>"
   echo "</ul>"
   if [[ -f "$output/interactive/cisco-u-learning-paths.html" ]]; then
+    # A picker for every interactive companion. It reads its choices from the list below it, so a new companion
+    # needs only its list item. Without JavaScript it stays hidden and the list works as before.
+    cat <<'HTML'
+<section id="companion-picker" hidden>
+<h2>Open an interactive page</h2>
+<p><label for="companion-filter">Filter</label> <input id="companion-filter" type="search" placeholder="quiz, SRG, lab" />
+<label for="companion-select">Page</label> <select id="companion-select"></select>
+<button id="companion-open" type="button">Open</button></p>
+<p id="companion-about"></p>
+</section>
+<script>
+// The list comes after this script in the page, so the picker is filled once the page is read.
+document.addEventListener('DOMContentLoaded', function () {
+  var list = document.getElementById('companion-list');
+  if (!list) return;
+  var items = Array.prototype.map.call(list.querySelectorAll('li'), function (li) {
+    var a = li.querySelector('a');
+    return { href: a.getAttribute('href'), name: a.textContent, about: li.textContent };
+  });
+  var sel = document.getElementById('companion-select'), filter = document.getElementById('companion-filter');
+  var about = document.getElementById('companion-about');
+  function fill() {
+    var q = filter.value.trim().toLowerCase();
+    sel.textContent = '';
+    items.filter(function (it) { return !q || it.about.toLowerCase().indexOf(q) >= 0; }).forEach(function (it) {
+      var o = document.createElement('option'); o.value = it.href; o.textContent = it.name; sel.appendChild(o);
+    });
+    show();
+  }
+  function show() {
+    var it = items.filter(function (x) { return x.href === sel.value; })[0];
+    about.textContent = it ? it.about : 'No page matches the filter.';
+  }
+  filter.addEventListener('input', fill);
+  sel.addEventListener('change', show);
+  document.getElementById('companion-open').addEventListener('click', function () { if (sel.value) location.href = sel.value; });
+  fill();
+  document.getElementById('companion-picker').hidden = false;
+});
+</script>
+HTML
     echo "<h2>Interactive companions</h2>"
-    echo "<ul>"
+    echo "<ul id=\"companion-list\">"
     echo "<li><a href=\"interactive/cisco-u-learning-paths.html\">Cisco U. Learning Paths &mdash; searchable CE-credit &amp; access catalog</a> (companion to <a href=\"html/volume-997-master-appendices/Enterprise-Infrastructure-Encyclopedia.html#c01\">Master Appendices, Chapter 01</a>)</li>"
     if [[ -f "$output/interactive/fortigate-operator-quiz.html" ]]; then
       echo "<li><a href=\"interactive/fortigate-operator-quiz.html\">FortiGate 7.6 Operator Practice Exam &mdash; interactive self-check</a> (companion to <a href=\"html/volume-019-fortinet-network-security/Enterprise-Infrastructure-Encyclopedia.html#c16\">Fortinet NSE, Chapter 16</a>)</li>"
