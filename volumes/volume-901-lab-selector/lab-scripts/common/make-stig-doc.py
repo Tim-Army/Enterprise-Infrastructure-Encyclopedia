@@ -286,13 +286,14 @@ def main(argv):
         files = [f for f in files if args.include_archived or not any(part.endswith("_archive") for part in os.path.normpath(f).split(os.sep))]
         if not files:
             raise Problem("no benchmark (*-xccdf.xml) in %s" % args.benchmarks)
-        out = args.out or (args.benchmarks if os.path.isdir(args.benchmarks) else os.path.dirname(args.benchmarks))
-        os.makedirs(out, exist_ok=True)
+        if args.out:
+            os.makedirs(args.out, exist_ok=True)
         missing = set()
         for path in files:
             bench = read_items(path)
             missing |= set(n for r in bench["rules"] for n in r["cci"] if cci and n not in cci)
-            base = os.path.join(out, os.path.basename(path)[:-len("-xccdf.xml")])
+            # Beside each benchmark, in its package folder, unless --out names a folder.
+            base = os.path.join(args.out or os.path.dirname(path), os.path.basename(path)[:-len("-xccdf.xml")])
             for suffix, text in ((".md", markdown(bench, cci)), (".html", page(bench, cci))):
                 with io.open(base + suffix, "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(text)

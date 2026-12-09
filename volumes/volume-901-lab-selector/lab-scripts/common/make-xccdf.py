@@ -319,14 +319,24 @@ def build(catalog_path, walkthroughs, disa, release, date):
         notes.append("These lab chapters were not found: %s. Name their folder with --walkthroughs." % ", ".join(missing))
     wanted = set(row["srg"] for bench in found for lab in bench["labs"] for row in lab["rows"])
     srg_rules = {}
-    for srg in (mk.find_benchmarks(disa, wanted) if disa else []):
+
+    def of_disa(benches):
+        """The benchmarks of DISA only: a lab benchmark of this encyclopedia (an older run of this script) gives no CCI."""
+        kept = []
+        for b in benches:
+            if b["id"].startswith("EIE_") or "Lab Benchmark" in b["title"] or "not a DISA STIG" in b["title"] or "Enterprise Infrastructure Encyclopedia" in b["description"]:
+                notes.append("%s is a lab benchmark of this encyclopedia, not a benchmark of DISA, so its CCI numbers were not used" % b["from"])
+            else:
+                kept.append(b)
+        return kept
+    for srg in (of_disa(mk.find_benchmarks(disa, wanted)) if disa else []):
         for rule in srg["rules"]:
             if rule["fields"]["Rule_Ver"] == rule["srg"]:  # an SRG rule, not a STIG rule
                 srg_rules.setdefault(rule["srg"], (rule, "%s, Version %s, %s" % (srg["title"], srg["version"], srg["release"])))
     # A requirement that no SRG given holds, such as one that an SRG has dropped, takes its CCI numbers from a STIG
     # of DISA that still has it (given with --disa), as STIG Viewer would show them.
     rest = wanted - set(srg_rules)
-    for stig in (mk.find_benchmarks(disa, rest) if disa and rest else []):
+    for stig in (of_disa(mk.find_benchmarks(disa, rest)) if disa and rest else []):
         for rule in stig["rules"]:
             if rule["srg"] in rest:
                 srg_rules.setdefault(rule["srg"], (rule, "%s, Version %s, %s" % (stig["title"], stig["version"], stig["release"])))
@@ -644,6 +654,25 @@ def selftest():
         ok(mk.lab_benchmarks(path).get("EIE_TestSwitch_Test_device_labs") == "4." and mk.lab_old_identifiers(path).get("EIE_TestSwitch_Test_device_labs") == "EIE_TestSwitch_TD"
            and mk.lab_products(path).get("EIE_TestSwitch_AAA_services_labs") == "TestSwitch" and "EIE_TestSwitch_AAA_services_labs" in mk.lab_archived(path),
            "a benchmark with the identifier of an older release still finds its labs, product, and archive mark")
+        lab_copy = os.path.join(folder, "lab-in-disa")
+        os.makedirs(lab_copy)
+        with io.open(os.path.join(out, names[1]), encoding="utf-8") as fh:
+            built = fh.read()
+        with io.open(os.path.join(lab_copy, "EIE_TestSwitch_TD_V1R3_Manual-xccdf.xml"), "w", encoding="utf-8") as fh:
+            fh.write(built.replace("CCI-000002", "CCI-999999"))
+        with io.open(os.path.join(lab_copy, "U_Test_SRG_V1R2_Manual-xccdf.xml"), "w", encoding="utf-8") as fh:
+            fh.write(srg)
+        lab_run, lab_notes = build(path, None, [lab_copy], 3, date)
+        part_rule = next(r for b in lab_run for r in b["rules"] if r["srg"] == "SRG-NET-000002-TST-000002")
+        ok(part_rule["cci"] == [] and any("lab benchmark of this encyclopedia" in n for n in lab_notes), "a lab benchmark in --disa gives no CCI number, with a note")
+        old_dir = os.path.join(folder, "old-and-new")
+        os.makedirs(old_dir)
+        with io.open(os.path.join(old_dir, "EIE_TestSwitch_TD_V1R3_Manual-xccdf.xml"), "w", encoding="utf-8") as fh:
+            fh.write(built)
+        with io.open(os.path.join(old_dir, "EIE_TestSwitch_Test_device_labs_V1R3_Manual-xccdf.xml"), "w", encoding="utf-8") as fh:
+            fh.write(built.replace('id="EIE_TestSwitch_TD"', 'id="EIE_TestSwitch_Test_device_labs"'))
+        picked = mk.find_benchmarks([old_dir], set(row["SRG ID"] for row in rows), mk.lab_old_identifiers(path))
+        ok([b["id"] for b in picked] == ["EIE_TestSwitch_TD"], "a benchmark with an old identifier beside the new one is used once, as the new one: %s" % [b["id"] for b in picked])
         ok(mk.package_tag([b for b in found if b["id"] == "EIE_TestSwitch_TD"]) == "Y26M01", "the date tag of a checklist comes from the package of its benchmarks")
         lists = os.path.join(folder, "lists")
         files, _, written = mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), lists, "", mk.FORMATS["both"], mk.lab_benchmarks(path), mk.lab_products(path), archived=mk.lab_archived(path))
@@ -678,7 +707,7 @@ def selftest():
 
 def main(argv):
     parser = argparse.ArgumentParser(description="Write XCCDF benchmarks for the lab products from the SRG requirement labs. They are not STIGs.")
-    parser.add_argument("--disa", nargs="+", help="where the SRG files of DISA are, for the CCI numbers and the discussions: a folder, an SRG zip, the library zip, or an xccdf file")
+    parser.add_argument("--disa", nargs="+", help="the SRG benchmarks of DISA, for the CCI numbers and the discussions: the SRG-STIG library zip, an SRG zip, a folder of them, or an xccdf file. A STIG zip can be added for a requirement that an SRG dropped; a folder of STIGs only gives no CCI numbers")
     parser.add_argument("--walkthroughs", help="the folder with the lab chapters under their short names (default: beside this script, or the volumes of the repository)")
     parser.add_argument("--catalog", default=os.path.join(HERE, "lab-catalog.json"), help="the lab catalog (default: lab-catalog.json beside this script)")
     parser.add_argument("--release", type=int, default=1, help="the release number of the benchmarks (default: 1)")

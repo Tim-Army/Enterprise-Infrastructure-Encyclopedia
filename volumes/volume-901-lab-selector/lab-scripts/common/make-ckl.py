@@ -29,9 +29,10 @@ every rule of its SRG. A rule that no lab tests on the device stays Not Reviewed
 A lab chapter that the catalog marks "archived" (FortiSwitch AAA Services: that SRG applies to the
 AAA server, not the switch) is left out of every checklist unless --include-archived is given.
 
-DISA publishes a schema for .ckl (checklist schema 2.5) and none for .cklb. So a .cklb file
-follows the files that STIG Viewer 3 saves: the same keys, in the same order, with the same kinds
-of values.
+DISA publishes a schema for .ckl (checklist schema 2.5) and one for .cklb (the SV3 CKLB 1.0 JSON
+schema). A .cklb file follows the files that STIG Viewer 3 saves: the same keys, in the same order,
+with the same kinds of values. Those files hold keys that the 1.0 schema does not list, such as
+target_data.classification and the version of a STIG, and this script writes them too.
 
 How a lab result becomes a status:
 
@@ -105,8 +106,9 @@ VULN_ATTRIBUTES = ["Vuln_Num", "Severity", "Group_Title", "Rule_ID", "Rule_Ver",
 VULN_TAIL = ["STATUS", "FINDING_DETAILS", "COMMENTS", "SEVERITY_OVERRIDE", "SEVERITY_JUSTIFICATION"]
 STATUSES = {NOT_A_FINDING, OPEN, NA, NOT_REVIEWED}
 SEVERITY_OVERRIDES = {"", "low", "medium", "high"}
-# The .cklb format of STIG Viewer 3. DISA publishes no schema for it, so these are the keys of a file that STIG
-# Viewer 3 saved, in its order, and the words that it uses for the statuses.
+# The .cklb format of STIG Viewer 3: the keys of a file that STIG Viewer 3 saved, in its order, and the words that it
+# uses for the statuses. DISA's SV3 CKLB 1.0 JSON schema lists fewer keys (not target_data.classification or the
+# version of a STIG); STIG Viewer 3 writes them, so they stay.
 CKLB_STATUS = {NOT_A_FINDING: "not_a_finding", OPEN: "open", NA: "not_applicable", NOT_REVIEWED: "not_reviewed"}
 CKLB_TOP = ["title", "id", "stigs", "active", "mode", "has_path", "target_data", "cklb_version"]
 CKLB_TARGET = ["target_type", "host_name", "ip_address", "mac_address", "fqdn", "comments", "role", "is_web_database",
@@ -198,9 +200,11 @@ def devices_of(row):
     tested, models = row.get("Tested on", ""), [m.strip() for m in row.get("Switch model", "").split(" and ") if m.strip()]
     if tested == BOTH_SWITCHES:
         return [(role, models[i] if i < len(models) else "") for i, role in enumerate(SWITCH_ROLES)]
-    if not tested:
-        return []
-    return [(tested, models[0] if models else "")]
+    # A row can name several devices, with commas between them: "sw-a, sw-b".
+    names = [t.strip() for t in tested.split(",") if t.strip()]
+    if len(names) > 1:
+        return [(name, models[i] if i < len(models) else (models[0] if len(models) == 1 else "")) for i, name in enumerate(names)]
+    return [(names[0], models[0] if models else "")] if names else []
 
 
 # ------------------------------------------------------------------ the lab chapters
@@ -475,17 +479,22 @@ def srg_id(fields):
     return fields["Rule_Ver"]
 
 
-def find_benchmarks(paths, wanted):
-    """The benchmarks that hold a rule for a requirement of the results file: the newest release of each."""
+def find_benchmarks(paths, wanted, old_ids=None):
+    """The benchmarks that hold a rule for a requirement of the results file: the newest release of each.
+
+    old_ids maps the identifiers of an older release of make-xccdf.py to the new ones (lab_old_identifiers). A
+    benchmark with an old identifier counts as the one with the new identifier, and the new one is preferred."""
     best = {}
+    old_ids = old_ids or {}
     for only_srg in (True, False):
         for name, data in benchmark_data(paths, only_srg):
             bench = parse_benchmark(data, name)
             if not bench or not any(rule["srg"] in wanted for rule in bench["rules"]):
                 continue
-            key = (int(bench["version"]) if bench["version"].isdigit() else 0, release_number(bench["release"]))
-            if bench["id"] not in best or key > best[bench["id"]][0]:
-                best[bench["id"]] = (key, bench)
+            ident = old_ids.get(bench["id"], bench["id"])
+            key = (bench["id"] == ident, int(bench["version"]) if bench["version"].isdigit() else 0, release_number(bench["release"]))
+            if ident not in best or key > best[ident][0]:
+                best[ident] = (key, bench)
         if best:
             break
     return [best[k][1] for k in sorted(best)]
@@ -673,6 +682,7 @@ def checklist_problems(text):
     ids = [next((d.findtext("SID_DATA") for d in s.iter("SI_DATA") if d.findtext("SID_NAME") == "stigid"), None) for s in stigs]
     if len(set(ids)) != len(ids):
         problems.append("two iSTIG elements have the same stigid")
+    uuids = []
     for stig in stigs:
         children = [c.tag for c in stig]
         if children[:1] != ["STIG_INFO"] or len(children) < 2 or any(c != "VULN" for c in children[1:]):
@@ -682,6 +692,12 @@ def checklist_problems(text):
             tags = [c.tag for c in item]
             if item.tag != "SI_DATA" or tags not in (["SID_NAME"], ["SID_NAME", "SID_DATA"]) or item.findtext("SID_NAME") not in SID_NAMES:
                 problems.append("STIG_INFO: an SI_DATA element is wrong (%s)" % item.findtext("SID_NAME"))
+        if [item.findtext("SID_NAME") for item in stig.find("STIG_INFO")] != SID_NAMES:
+            problems.append("STIG_INFO: the SI_DATA elements are missing, used twice, or out of order")
+        info_uuid = next((item.findtext("SID_DATA") for item in stig.find("STIG_INFO") if item.findtext("SID_NAME") == "uuid"), "") or ""
+        if not UUID.match(info_uuid):
+            problems.append("STIG_INFO: the uuid %r is not a UUID" % info_uuid)
+        uuids.append(info_uuid)
         for vuln in stig.findall("VULN"):
             tags = [c.tag for c in vuln]
             count = len([t for t in tags if t == "STIG_DATA"])
@@ -692,10 +708,16 @@ def checklist_problems(text):
             for data in vuln.findall("STIG_DATA"):
                 if [c.tag for c in data] != ["VULN_ATTRIBUTE", "ATTRIBUTE_DATA"] or data.findtext("VULN_ATTRIBUTE") not in VULN_ATTRIBUTES:
                     problems.append("VULN %s: a STIG_DATA element is wrong (%s)" % (number, data.findtext("VULN_ATTRIBUTE")))
+            # The attributes come in the order of VULN_ATTRIBUTES, each once, but LEGACY_ID and CCI_REF can repeat.
+            order = [VULN_ATTRIBUTES.index(n) for n in (d.findtext("VULN_ATTRIBUTE") for d in vuln.findall("STIG_DATA")) if n in VULN_ATTRIBUTES]
+            if any(b < a or (b == a and VULN_ATTRIBUTES[a] not in ("LEGACY_ID", "CCI_REF")) for a, b in zip(order, order[1:])):
+                problems.append("VULN %s: its STIG_DATA elements are out of order or used twice" % number)
             if vuln.findtext("STATUS") not in STATUSES:
                 problems.append("VULN %s: the status %r is not one of the schema" % (number, vuln.findtext("STATUS")))
             if (vuln.findtext("SEVERITY_OVERRIDE") or "") not in SEVERITY_OVERRIDES:
                 problems.append("VULN %s: the severity override %r is not one of the schema" % (number, vuln.findtext("SEVERITY_OVERRIDE")))
+    if len(set(uuids)) != len(uuids):
+        problems.append("two iSTIG elements have the same uuid")
     return problems
 
 
@@ -898,10 +920,13 @@ def package_tag(benchmarks):
 
 
 def checklist_label(benchmarks, products):
-    """The middle of the name of a device's checklist: EIE_<product> when every benchmark is a lab benchmark of one
-    product, and Lab_SRGs otherwise (the SRGs of DISA)."""
-    named = set((products or {}).get(bench["id"]) for bench in benchmarks)
-    return "EIE_%s" % named.pop() if len(named) == 1 and None not in named else "Lab_SRGs"
+    """The middle of the name of a device's checklist: EIE_<product> for the lab benchmarks of one product,
+    EIE_<product>_<product> for those of several, Lab_SRGs for the SRGs of DISA only, and EIE_Labs for a mix."""
+    named = [(products or {}).get(bench["id"]) for bench in benchmarks]
+    labs = sorted(set(n for n in named if n))
+    if not labs:
+        return "Lab_SRGs"
+    return "EIE_Labs" if None in named else "EIE_" + "_".join(labs)
 
 
 def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMATS["cklb"], scopes=None, products=None, per_srg=False, package=None, archived=None):
@@ -925,21 +950,24 @@ def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMA
         return by
 
     every = rows_by_rule(None)
-    in_benchmark = set(rule["srg"] for bench in benchmarks for rule in bench["rules"])
+    used = [b for b in benchmarks if not (archived and b["id"] in archived)]
+    in_benchmark = set(rule["srg"] for bench in used for rule in bench["rules"])
+    in_archived = set(rule["srg"] for bench in benchmarks if bench not in used for rule in bench["rules"]) - in_benchmark
     os.makedirs(out, exist_ok=True)
     files, notes, written = [], [], 0
-    # One date tag for every checklist of the run.
-    run_tag = package or package_tag([b for b in benchmarks if not (archived and b["id"] in archived)])
+    # Each benchmark with a requirement that a lab tests on a device becomes a STIG of the device's checklist.
+    per_device = []
     for device in devices:
-        # Each benchmark with a requirement that a lab tests on the device becomes a STIG of the device's checklist.
         tested_stigs = []
-        for bench in benchmarks:
-            if archived and bench["id"] in archived:
-                continue
+        for bench in used:
             by_rule = rows_by_rule(scopes[bench["id"]]) if scopes and bench["id"] in scopes else every
             entries = [rule_entry(rule["srg"], device, by_rule, known) for rule in bench["rules"]]
             if any(e[3] for e in entries):
                 tested_stigs.append((bench, entries))
+        per_device.append((device, tested_stigs))
+    # One date tag for every checklist of the run, from the benchmarks that the checklists hold.
+    run_tag = package or package_tag([b for _, stigs in per_device for b, _ in stigs])
+    for device, tested_stigs in per_device:
         if per_srg:
             groups = [("%s_%s_V%sR%d" % (device["file"], re.sub(r"[^A-Za-z0-9._-]+", "-", bench["id"]), bench["version"], release_number(bench["release"])),
                        [(bench, entries)]) for bench, entries in tested_stigs]
@@ -964,7 +992,15 @@ def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMA
             files.append("%s%s: %d STIG(s) (%s), %d rules, %d with a lab on this device. %s" % (
                 base, " and ".join(".%s" % kind for kind in kinds), len(stigs), ", ".join(b["id"] for b, _ in stigs), len(entries),
                 sum(1 for e in entries if e[3]), ", ".join("%s %d" % (STATUS_TEXT[s], count[s]) for s in (NOT_A_FINDING, OPEN, NA, NOT_REVIEWED))))
-    outside = sorted(set((row["SRG ID"], row["Lab"], row["Result"]) for row in rows if row["SRG ID"] not in in_benchmark))
+    nowhere = [row for row in rows if not devices_of(row)]
+    if nowhere:
+        notes.append("%d row(s) of the results file name no device (Tested on is empty), so no checklist has them:" % len(nowhere))
+        notes += ["  %s (Lab %s, result: %s)" % (row["SRG ID"], row["Lab"], row["Result"]) for row in nowhere]
+    shelved = sorted(set((row["SRG ID"], row["Lab"], row["Result"]) for row in rows if row["SRG ID"] in in_archived))
+    if shelved:
+        notes.append("%d requirement(s) of the results file are tested by an archived benchmark only, so no checklist has them. Use --include-archived to add it:" % len(set(o[0] for o in shelved)))
+        notes += ["  %s (Lab %s, result: %s)" % o for o in shelved]
+    outside = sorted(set((row["SRG ID"], row["Lab"], row["Result"]) for row in rows if row["SRG ID"] not in in_benchmark and row["SRG ID"] not in in_archived))
     if outside:
         notes.append("%d requirement(s) of the results file are in no benchmark that was given, so no checklist has them:" % len(set(o[0] for o in outside)))
         notes += ["  %s (Lab %s, result: %s)" % o for o in outside]
@@ -1187,6 +1223,22 @@ def selftest():
         write_checklists(rows, known, [bench, second], devices[:1], arch2, "", products=products, archived=None)
         with io.open(os.path.join(arch2, os.listdir(arch2)[0]), encoding="utf-8") as fh:
             ok(len(json.loads(fh.read())["stigs"]) == 2, "with --include-archived it is in the checklist again")
+        ok(devices_of({"Tested on": "sw-x, sw-y", "Switch model": "FS-A and FS-B"}) == [("sw-x", "FS-A"), ("sw-y", "FS-B")]
+           and devices_of({"Tested on": "unit-1"}) == [("unit-1", "")] and devices_of({"Tested on": ""}) == [], "a row that names two devices with a comma counts for each")
+        lone = dict(rows[0], **{"Tested on": ""})
+        _, lone_notes, _ = write_checklists(rows + [lone], known, [bench], devices[:1], os.path.join(folder, "lone"), "", per_srg=True)
+        ok(any("name no device" in n for n in lone_notes), "a row that names no device is listed in the notes")
+        _, arch_notes, _ = write_checklists(rows, known, [second], devices[:1], os.path.join(folder, "arch3"), "", archived={"Test_Router_SRG": "why"})
+        ok(any("archived benchmark only" in n and "--include-archived" in n for n in arch_notes) and not any("in no benchmark that was given" in n and "000001" in n for n in arch_notes),
+           "a requirement that only an archived benchmark has is named in the notes, with the option that adds it back")
+        ok(checklist_label([bench, second], {"Test_SRG": "A", "Test_Router_SRG": "B"}) == "EIE_A_B" and checklist_label([bench, second], {"Test_SRG": "A"}) == "EIE_Labs"
+           and checklist_label([bench], None) == "Lab_SRGs", "a checklist of two lab products names both; Lab_SRGs is for the SRGs of DISA only")
+        ok(checklist_problems(xboth.replace("<SID_NAME>title</SID_NAME>", "<SID_NAME>source</SID_NAME>", 1)) != [], "the check of a .ckl file finds SI_DATA used twice or out of order")
+        moved = xboth.replace("<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>", "<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>", 1)
+        ok(checklist_problems(moved) != [], "the check of a .ckl file finds STIG_DATA out of order")
+        second_uuid = second["uuid"]
+        ok(checklist_problems(xboth.replace(second_uuid, bench["uuid"])) != [] and checklist_problems(xboth.replace(second_uuid, "not-a-uuid")) != [],
+           "the check of a .ckl file finds two iSTIG elements with the same uuid, and a uuid that is not one")
         other_name = os.path.join(folder, "other")
         write_checklists(rows, known, [bench, second], devices[:1], other_name, "", products=None, package="Y26M12")
         ok(os.listdir(other_name) == ["sw-a-1_Lab_SRGs_Y26M12.cklb"], "a checklist from the SRGs of DISA has a name of its own, and the date tag that is given: %s" % os.listdir(other_name))
@@ -1236,7 +1288,7 @@ def main(argv):
         if not chapters:
             raise Problem("No lab chapter was found (%s). The chapters say what a passed lab means for a requirement. Name their folder with --walkthroughs" % ", ".join(missing))
         known = read_requirements(chapters)
-        benchmarks = find_benchmarks(args.disa, set(row["SRG ID"] for row in rows))
+        benchmarks = find_benchmarks(args.disa, set(row["SRG ID"] for row in rows), lab_old_identifiers(args.catalog))
         if not benchmarks:
             raise Problem("No benchmark under %s has a rule for a requirement of the results file. Give the SRG zips of DISA, or the folder that holds them" % ", ".join(args.disa))
         old = lab_old_identifiers(args.catalog)
