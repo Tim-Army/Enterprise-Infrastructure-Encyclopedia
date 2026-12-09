@@ -11063,7 +11063,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // The lab networks that the page names in its texts and its picture. They are found by their names in Chapter 999,
   // so their numbers can change there.
   function netId(name) { var n = NETS.filter(function (x) { return x.name === name; })[0]; return n ? n.id : -1; }
-  var NET = { mgmt: netId('Switch-Mgmt'), dot1x: netId('Users-8021X'), mab: netId('Users-MAB'), links: netId('Routed-Links'), vxlan: netId('VXLAN-Tenant'), loop: netId('Loopbacks'), fortilink: netId('FortiLink') };
+  var NET = { mgmt: netId('Switch-Mgmt'), dot1x: netId('Users-8021X'), mab: netId('Users-MAB'), links: netId('Routed-Links'), vxlan: netId('VXLAN-Tenant'), mcast: netId('Mcast-Source'), oob: netId('OOB-Mgmt'), console: netId('Console-OOB'), peer1: netId('Peer1-Nets'), peer2: netId('Peer2-Nets'), loop: netId('Loopbacks'), fortilink: netId('FortiLink') };
   // The labs you can plan or leave out. A lab that builds hosts (a lab of the shared lab, or of the Chapter 999 of a
   // lab set) is always planned when its lab set is in the build.
   function isSharedLab(l) { return !!l.shared; }
@@ -11129,6 +11129,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // 999 a segment number and its VLAN ID are one number.
   var SEGMENTS = [2, 3, 4, 5, 6, 7, 8], SEGNAMES = {};
   SEGMENTS.forEach(function (s) { SEGNAMES[s] = NET_NAME[s]; });
+  // The other lab networks whose subnet you can set as you can that of a shared segment: the out-of-band network and
+  // the console network (every address in them moves too, also those of the switches), the routed links (the page
+  // carves the ends of each link from the block), the networks behind the two routing peers, the multicast source
+  // network behind rtr-peer-1, the VXLAN tenant network, the loopbacks (every loopback address moves with the block),
+  // and FortiLink. Each keeps the size of its block in Chapter 999.
+  var EXTRA_NETS = [NET.oob, NET.console, NET.links, NET.peer1, NET.peer2, NET.mcast, NET.vxlan, NET.loop, NET.fortilink].filter(function (id) { return id >= 0; });
+  var SUBNET_KEYS = SEGMENTS.concat(EXTRA_NETS);
   // The operating systems the page writes a gateway and a firewall configuration for, in the order of the two lists.
   var NET_OS = [['asa', 'Cisco ASA'], ['nxos', 'Cisco Nexus (NX-OS)'], ['iosxe', 'Cisco IOS XE'], ['iosxr', 'Cisco IOS XR'], ['fortigate', 'FortiGate (FortiOS)'], ['junos', 'Juniper Junos OS']];
   // The text that is written when a name is not one of these.
@@ -11412,7 +11419,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     BASE.vms.forEach(function (vm) {
       state.vms[vm.name] = { include: true, name: vm.name, vcpu: String(vm.vcpu), mem: String(vm.memory_mb / 1024), disk: String(vm.disk_gb), override: false, flavor: '', addr: {}, touched: {} };
     });
-    SEGMENTS.forEach(function (s) { state.vlans[s] = ''; state.vlanOn[s] = false; state.subnetOn[s] = false; state.subnets[s] = ''; });
+    SEGMENTS.forEach(function (s) { state.vlans[s] = ''; state.vlanOn[s] = false; });
+    SUBNET_KEYS.forEach(function (s) { state.subnetOn[s] = false; state.subnets[s] = ''; });
     OTHER_VLANS.forEach(function (k) { state.vlans[k] = ''; state.vlanOn[k] = false; });
   }
   // The supernet that you type holds three things: the IPv4 block (its first two octets), where the subnets start (its
@@ -11670,7 +11678,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function vlanCheck(sub) {
     var res = { eff: {}, def: {}, err: {}, on: {}, any: false, own: [], vx: null }, used = {}, on = state.vlanOn || {};
     function bad(n) { return n === 1 ? 'VLAN 1 is the default VLAN of a switch' : isNaN(n) || n < 2 || n > 4094 || RESERVED_VLANS.indexOf(n) >= 0 ? 'Use a VLAN ID from 2 to 4094' : ''; }
-    var keys = VLAN_KEYS.filter(function (k) { return k !== NET.vxlan || sub.at[k] !== undefined; });
+    var keys = VLAN_KEYS.filter(function (k) { return (k !== NET.vxlan || sub.at[k] !== undefined) && (ROUTED_VLANS.indexOf(k) < 0 || sub.at[NET.links] !== undefined); });
     VLAN_KEYS.forEach(function (k) { res.def[k] = k; res.eff[k] = k; res.on[k] = !!on[k]; });
     // The VLANs that keep the number of the chapters come first, so a VLAN ID that you type is the one that gives way.
     keys.forEach(function (k) { if (!res.on[k]) used[k] = vlanLabel(k); });
@@ -11725,8 +11733,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
       else if (s0 < blockStart || s0 >= blockEnd) res.startErr = 'Use an address in ' + p4 + '.0.0/16';
       else start = s0;
     }
-    // A subnet that you set. One that cannot be used is reported, and the page then places the segment itself.
-    SEGMENTS.forEach(function (s) {
+    // A subnet that you set. One that cannot be used is reported, and the page then places the network itself. A
+    // network that the build does not use keeps what you typed, and nothing places it.
+    SUBNET_KEYS.forEach(function (s) {
       var b = BOOK[s], t = String(state.subnets[s] || '').trim();
       if (!state.subnetOn[s] || !t || !b || res.inUse.indexOf(s) < 0) return;
       var m = /^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/.exec(t), a = m ? ip4num(m[1]) : NaN, pr = isNaN(a) ? null : privateRange(a);
@@ -11770,7 +11779,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       // Whether a network is somewhere else than in the plan of Chapter 999, counted from the start of the block.
       if (a - blockStart !== b.at - BOOK_START) res.any = true;
     });
-    SEGMENTS.forEach(function (s) { res.def[s] = res.cidr[s]; if (res.err[s]) res.err[s] += '. ' + res.cidr[s] + ' is used'; });
+    SUBNET_KEYS.forEach(function (s) { res.def[s] = res.cidr[s]; if (res.err[s]) res.err[s] += '. ' + res.cidr[s] + ' is used'; });
     res.start = start; res.need = res.row.length; res.end = placed.end;
     return res;
   }
@@ -11920,6 +11929,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
       if (out.sub.err[s]) out.errors.push('Subnet for segment ' + s + ': ' + out.sub.err[s]);
       if (out.vlan.own.indexOf(s) >= 0) out.warnings.push('Segment ' + s + ' uses VLAN ' + out.vlan.eff[s] + ', which you set. Make the same change on the switches.');
       if (out.sub.typed.indexOf(s) >= 0) out.warnings.push('Segment ' + s + ' uses the subnet ' + out.sub.cidr[s] + ', which you set. The page places the other lab networks around it.');
+    });
+    EXTRA_NETS.forEach(function (s) {
+      if (out.sub.err[s]) out.errors.push('Subnet for ' + NET_NAME[s] + ' (segment ' + s + '): ' + out.sub.err[s]);
+      if (out.sub.typed.indexOf(s) >= 0) out.warnings.push(NET_NAME[s] + ' (segment ' + s + ') uses the subnet ' + out.sub.cidr[s] + ', which you set. The page places the other lab networks around it.');
     });
     OTHER_VLANS.forEach(function (k) {
       if (out.vlan.err[k]) out.errors.push('VLAN for ' + vlanLabel(k) + ': ' + out.vlan.err[k]);
@@ -12357,7 +12370,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     });
     if (on.start && !r.err.start) lines.push('Lab network range: the subnets start at ' + r.start + ', not at ' + r.auto.start + '.');
     if (on.net && !r.err.net) lines.push('Lab network range: the supernet is ' + r.cidr + ', which you set. The smallest block is ' + r.auto.cidr + '.');
-    v.sub.typed.forEach(function (s) { lines.push('Subnet: segment ' + s + ' is ' + v.sub.cidr[s] + ', which you set. Its gateway is ' + v.sub.gw[s] + ', and every address in the segment moves with it.'); });
+    v.sub.typed.forEach(function (s) {
+      if (SEGMENTS.indexOf(s) >= 0) lines.push('Subnet: segment ' + s + ' is ' + v.sub.cidr[s] + ', which you set. Its gateway is ' + v.sub.gw[s] + ', and every address in the segment moves with it.');
+      else lines.push('Subnet: ' + NET_NAME[s] + ' (segment ' + s + ') is ' + v.sub.cidr[s] + ', not ' + bookCidr(s) + ', which you set. Every address in it moves with it' + (s === NET.links ? ', also both ends of each routed link' : '') + '.');
+    });
     if (!yours) {
       // A network that is not where the plan of Chapter 999 has it, and that you did not place yourself.
       var moved = v.sub.inUse.filter(function (id) { return v.sub.typed.indexOf(id) < 0 && v.sub.at[id] !== BOOK[id].at; });
@@ -13751,13 +13767,20 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: state.subnetOn, subnets: state.subnets, vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
   // The values of the switches that the file keeps: those of the two switches of the chapters, and those of an
   // optional switch that is selected. A file without an optional switch is the file from before they existed.
   function swSaved(o) { var r = {}; ['a', 'b', 'c', 'd'].forEach(function (k) { if (k < 'c' || (state.swOpt || {})[k]) r[k] = o[k]; }); return r; }
   function swOptSaved() { var o = state.swOpt || {}; if (!(o.c || o.d || o.ac || o.ad)) return undefined; var r = { second_access: !!o.c, access_link: !!o.ac, second_aggregation: !!o.d }; if (o.ad) r.access_dual_home = true; return r; }
   // Put a saved choices file back into the page state. Returns notes about values it could not use.
+  // The subnets of the choices file. A network other than a shared segment is in it only when its subnet was set or
+  // typed, so a file of a build that sets none is the file of before such a subnet could be set.
+  function subnetsSaved(o) {
+    var out = {};
+    Object.keys(o).forEach(function (k) { if (SEGMENTS.indexOf(+k) >= 0 || state.subnetOn[k] || String(state.subnets[k] || '').trim()) out[k] = o[k]; });
+    return out;
+  }
   function applyChoices(s) {
     if (!s || typeof s !== 'object' || Array.isArray(s)) throw new Error('It is not a Lab Selector choices file');
     if (Array.isArray(s.vms)) throw new Error('It is a lab manifest (lab201-vms.json), not a choices file. Load the lab-selector-choices.json that Save choices or the zip gives you');
@@ -13796,6 +13819,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
         if (wide && w24 && BOOK[g] && BOOK[g].len !== 24) { net = w24[1] + '.0/' + BOOK[g].len; if (state.subnetOn[g]) resized = true; }
         state.subnets[g] = net;
       }
+    });
+    // The other networks whose subnet can be set. A file from before they could be set has none of them, and in a
+    // file of the old numbering their numbers meant other segments.
+    if (!old && !wide) EXTRA_NETS.forEach(function (g) {
+      if (s.subnetOn && s.subnetOn[g]) state.subnetOn[g] = true;
+      if (s.subnets && s.subnets[g]) state.subnets[g] = String(s.subnets[g]);
     });
     if (old) notes.push('these choices are from before the lab plan was renumbered, so their subnets and VLAN IDs follow the new plan, and machine addresses you had edited were left out');
     Object.keys(state.vms).forEach(function (k) {
@@ -13924,7 +13953,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
     swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
-    checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
+    checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, EXTRA_NETS: EXTRA_NETS, SUBNET_KEYS: SUBNET_KEYS, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
     imageFlavorId: imageFlavorId, imageFlavorsNeedingFile: imageFlavorsNeedingFile, validIpv4Prefix: validIpv4Prefix, validIpv6Prefix: validIpv6Prefix, effectiveFlavor: effectiveFlavor,
     usedFlavors: usedFlavors, roleKey: roleKey, isoFlavorsNeeded: isoFlavorsNeeded, needsRhelImage: needsRhelImage, isIso: isIso,
@@ -13966,8 +13995,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<label>Subnets</label><div><span class="sub rangeval" id="rcountv"></span><span class="msg small" id="rcountnote"></span></div>';
     h += '<label for="v6">IPv6 prefix</label><div><input type="text" id="v6" class="wide" style="max-width:220px"> <span class="small" id="v6note"></span></div>';
     h += '<label>Subnet allocation</label><div><span class="sub rangeval" id="rplanv"></span><span class="msg small" id="rplannote"></span></div></div><div id="rangewarn"></div>';
-    h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID. The page places every other network. The other VLANs of the lab are in the table below: each keeps the VLAN ID of Chapter 999 unless you select its Override box. Only VLAN 1, the default VLAN of a switch, cannot be used.</p>' +
-      '<div class="tscroll"><table id="othervlans" style="margin-top:10px"><tr><th>VLAN</th><th>VLAN ID</th></tr>' + C.OTHER_VLANS.map(function (k) {
+    h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID, and every other network has a field for its subnet: so do the out-of-band and console networks, the routed links (one Override box for their five VLANs, L1 to L5), the networks behind the routing peers, the multicast source network, the VXLAN tenant network (its VNI follows its VLAN ID), the loopbacks, and FortiLink, each in its row when the build uses it. The page places every other network. The VLANs without hosts are in the table below. Each VLAN keeps the VLAN ID of Chapter 999 unless you select its Override box, and only VLAN 1, the default VLAN of a switch, cannot be used.</p>' +
+      '<div class="tscroll"><table id="othervlans" style="margin-top:10px"><tr><th>VLAN</th><th>VLAN ID</th></tr>' + C.NOHOST.map(function (n) { return n.id; }).map(function (k) {
         return '<tr data-vlanrow="' + k + '"><td>' + esc(C.vlanName(k)) + '</td><td><span class="sub rangeval" data-m="vlanval" data-seg="' + k + '"></span><input type="text" class="num" data-vlan="' + k + '" value="' + esc(S.vlans[k] || '') + '" aria-label="VLAN ID of ' + esc(C.vlanLabel(k)) + '"><label class="subset small"><input type="checkbox" data-vlanon="' + k + '"' + (S.vlanOn[k] ? ' checked' : '') + '> Override</label><span class="msg" data-m="vlan" data-seg="' + k + '"></span></td></tr>';
       }).join('') + '</table></div><p class="small" id="addrpreview"></p></div>';
     h += '<div class="card"><h2><span class="n">7</span> Switches under test</h2><div class="note info" id="swnote" hidden style="margin:0 0 10px">No lab set of this build runs on the switches, so nothing in this section changes the build. It matters once you choose a lab set that does, such as FortiSwitch.</div><p class="hint">The labs were written for an FS-648F-FPOE (access) and an FS-2048F (aggregation). Pick or type the models you have. The lab walkthroughs in the zip then name your models and their host names. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9). Each switch has two management addresses, one on its management port and one in the switch management segment. Type the ones your switches have, and the walkthroughs, the picture, and <code>LAB-VALUES.md</code> use them. An empty field keeps the default, which the note beside it names.</p><div class="field" id="switches"></div><div class="field" style="margin-top:12px"><label for="fswver">FortiSwitchOS version</label><div><select id="fswver"></select> <span class="small">Sets which Fortinet feature matrix the page reads. The lab chapters cite the FortiSwitchOS 7.6.7 CLI Reference, so another release adds a note to the walkthroughs.</span></div></div><div id="fswtable"></div><div id="fswcompare"></div><p class="hint" style="margin-top:12px">Switch ports: the labs write the ports as placeholders such as <code>&lt;PORT_EP1&gt;</code>. Type the ports you use and the walkthroughs in the zip show them. An empty field keeps the placeholder. One name serves both switches, so leave a field empty where the two differ.</p><div class="field" id="ports"></div><div class="field" style="margin-top:12px"><label for="startlab">Start Claude at lab</label><div><select id="startlab"></select> <span class="small">The lab that CLAUDE.md in the zip tells Claude to begin with.</span></div></div></div>';
@@ -14139,12 +14168,20 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var h = '<tr><th>Segment</th><th>Name</th><th>IPv4 subnet</th><th>VLAN ID</th></tr>';
     // The supernet is no lab network, so its row has no data-net. renderDependent fills it with every refresh.
     h += '<tr data-sup="1"><td></td><td><b>Supernet</b></td><td colspan="2"><span class="sub" data-m="supcidr"></span> <span class="small" data-m="suprange"></span></td></tr>';
+    // The subnet cell of a network whose subnet can be set, and the VLAN cell of a network with one VLAN ID.
+    function subCell(s) { return '<td><span class="sub" data-m="subnet" data-seg="' + s + '"></span><input type="text" class="addr subin" data-sub="' + s + '" value="' + esc(S.subnets[s] || '') + '" aria-label="IPv4 subnet of segment ' + s + '"><label class="subset small"><input type="checkbox" data-subon="' + s + '"' + (S.subnetOn[s] ? ' checked' : '') + '> Set subnet</label><span class="msg" data-m="submsg" data-seg="' + s + '"></span></td>'; }
+    function vlanCell(s) { return '<td><span class="sub rangeval" data-m="vlanval" data-seg="' + s + '"></span><input type="text" class="num" data-vlan="' + s + '" value="' + esc(S.vlans[s] || '') + '" aria-label="VLAN ID of ' + esc(C.vlanLabel(s)) + '"><label class="subset small"><input type="checkbox" data-vlanon="' + s + '"' + (S.vlanOn[s] ? ' checked' : '') + '> Override</label><span class="msg" data-m="vlan" data-seg="' + s + '"></span></td>'; }
     rows.forEach(function (r) {
       var s = r.id;
-      if (!r.segment) { h += '<tr data-net="' + s + '"><td>' + s + '</td><td>' + esc(r.name) + '</td><td><span class="sub" data-m="netsub" data-net="' + s + '"></span></td><td><span class="sub" data-m="netvlan" data-net="' + s + '"></span></td></tr>'; return; }
-      h += '<tr data-net="' + s + '"><td>' + s + '</td><td>' + SEGNAMES[s] + '</td>' +
-        '<td><span class="sub" data-m="subnet" data-seg="' + s + '"></span><input type="text" class="addr subin" data-sub="' + s + '" value="' + esc(S.subnets[s] || '') + '" aria-label="IPv4 subnet of segment ' + s + '"><label class="subset small"><input type="checkbox" data-subon="' + s + '"' + (S.subnetOn[s] ? ' checked' : '') + '> Set subnet</label><span class="msg" data-m="submsg" data-seg="' + s + '"></span></td>' +
-        '<td><span class="sub rangeval" data-m="vlanval" data-seg="' + s + '"></span><input type="text" class="num" data-vlan="' + s + '" value="' + esc(S.vlans[s] || '') + '" aria-label="VLAN ID of segment ' + s + '"><label class="subset small"><input type="checkbox" data-vlanon="' + s + '"' + (S.vlanOn[s] ? ' checked' : '') + '> Override</label><span class="msg" data-m="vlan" data-seg="' + s + '"></span></td></tr>';
+      if (!r.segment && C.EXTRA_NETS.indexOf(s) < 0) { h += '<tr data-net="' + s + '"><td>' + s + '</td><td>' + esc(r.name) + '</td><td><span class="sub" data-m="netsub" data-net="' + s + '"></span></td><td><span class="sub" data-m="netvlan" data-net="' + s + '"></span></td></tr>'; return; }
+      var vc;
+      if (r.segment || s === C.NET.vxlan) vc = vlanCell(s);
+      // The routed links: one Override box for the five VLANs L1 to L5, and a small field for each.
+      else if (s === C.NET.links && C.ROUTED_VLANS.length) vc = '<td><span class="sub rangeval" data-m="netvlan" data-net="' + s + '"></span><span data-m="rlbox">' + C.ROUTED_VLANS.map(function (k, i) {
+          return '<label class="subset small">L' + (i + 1) + ' <input type="text" class="num" style="width:4.5em" data-vlan="' + k + '" value="' + esc(S.vlans[k] || '') + '" aria-label="VLAN ID of ' + esc(C.vlanLabel(k)) + '"></label>';
+        }).join(' ') + '</span><label class="subset small"><input type="checkbox" data-vlanon="' + C.ROUTED_VLANS.join(',') + '"' + (C.ROUTED_VLANS.some(function (k) { return S.vlanOn[k]; }) ? ' checked' : '') + '> Override</label><span class="msg" data-m="rlmsg"></span></td>';
+      else vc = '<td><span class="sub" data-m="netvlan" data-net="' + s + '"></span></td>';
+      h += '<tr data-net="' + s + '"><td>' + s + '</td><td>' + esc(r.name) + '</td>' + subCell(s) + vc + '</tr>';
     });
     box.innerHTML = h; sigNets = sig;
   }
@@ -14244,13 +14281,18 @@ document.getElementById("eieBack").addEventListener("click", function () {
       if (b && b.textContent !== r.vlan) b.textContent = r.vlan;
     });
     SEGMENTS.forEach(function (s) {
-      var inp = document.querySelector('[data-vlan="' + s + '"]'), val = document.querySelector('[data-m=vlanval][data-seg="' + s + '"]'), msg = document.querySelector('[data-m=vlan][data-seg="' + s + '"]'), sub = document.querySelector('[data-m=subnet][data-seg="' + s + '"]');
+      var inp = document.querySelector('[data-vlan="' + s + '"]'), val = document.querySelector('[data-m=vlanval][data-seg="' + s + '"]'), msg = document.querySelector('[data-m=vlan][data-seg="' + s + '"]');
       var bad = v.vlan.err[s], von = !!S.vlanOn[s];
       document.querySelector('[data-vlanon="' + s + '"]').checked = von;
       val.textContent = isNaN(v.vlan.def[s]) ? '' : v.vlan.def[s]; val.style.display = von ? 'none' : ''; inp.style.display = von ? '' : 'none';
       if (document.activeElement !== inp && inp.value !== (S.vlans[s] || '')) inp.value = S.vlans[s] || '';
       inp.className = 'num' + (bad ? ' err' : von ? ' chg' : ''); msg.className = 'msg ' + (bad ? 'bad' : 'small');
       msg.textContent = bad ? bad : von ? 'You set it. The number of the segment is ' + v.vlan.def[s] + '.' : '';
+    });
+    // The subnet field of every network whose subnet can be set and that has a row in this build.
+    C.SUBNET_KEYS.forEach(function (s) {
+      var sub = document.querySelector('[data-m=subnet][data-seg="' + s + '"]');
+      if (!sub) return;
       var on = !!S.subnetOn[s], sin = document.querySelector('[data-sub="' + s + '"]'), smsg = document.querySelector('[data-m=submsg][data-seg="' + s + '"]'), serr = v.sub.err[s];
       var set = v.sub.typed.indexOf(s) >= 0;
       sub.textContent = v.sub.cidr[s]; sub.style.display = on ? 'none' : ''; sub.className = 'sub';
@@ -14260,7 +14302,24 @@ document.getElementById("eieBack").addEventListener("click", function () {
       smsg.className = 'msg ' + (serr ? 'bad' : 'warn');
       smsg.textContent = serr || '';
     });
+    // The five VLANs of the routed links, with one Override box in their row.
+    var rlOn = document.querySelector('[data-vlanon="' + C.ROUTED_VLANS.join(',') + '"]');
+    if (rlOn) {
+      var rlAny = C.ROUTED_VLANS.some(function (k) { return S.vlanOn[k]; }), rlBad = C.ROUTED_VLANS.filter(function (k) { return v.vlan.err[k]; });
+      rlOn.checked = rlAny;
+      document.querySelector('[data-m=rlbox]').style.display = rlAny ? '' : 'none';
+      document.querySelector('[data-m=netvlan][data-net="' + C.NET.links + '"]').style.display = rlAny ? 'none' : '';
+      C.ROUTED_VLANS.forEach(function (k) {
+        var inp = document.querySelector('[data-vlan="' + k + '"]');
+        if (document.activeElement !== inp && inp.value !== (S.vlans[k] || '')) inp.value = S.vlans[k] || '';
+        inp.placeholder = String(k); inp.className = 'num' + (v.vlan.err[k] ? ' err' : S.vlanOn[k] && v.vlan.own.indexOf(k) >= 0 ? ' chg' : '');
+      });
+      var rlm = document.querySelector('[data-m=rlmsg]');
+      rlm.className = 'msg ' + (rlBad.length ? 'bad' : 'small');
+      rlm.textContent = rlBad.length ? rlBad.map(function (k) { return 'L' + (C.ROUTED_VLANS.indexOf(k) + 1) + ': ' + v.vlan.err[k]; }).join(' ') : rlAny ? 'You set them. The chapters use VLANs ' + C.ROUTED_VLANS[0] + ' to ' + C.ROUTED_VLANS[C.ROUTED_VLANS.length - 1] + '.' : '';
+    }
     C.OTHER_VLANS.forEach(function (k) {
+      if (C.ROUTED_VLANS.indexOf(k) >= 0) return;
       var inp = document.querySelector('[data-vlan="' + k + '"]'), val = document.querySelector('[data-m=vlanval][data-seg="' + k + '"]'), msg = document.querySelector('[data-m=vlan][data-seg="' + k + '"]');
       if (!inp) return;
       var bad = v.vlan.err[k], von = !!S.vlanOn[k], unused = k === C.NET.vxlan && v.vlan.vx === null;
@@ -14653,7 +14712,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         C.PLAN_LABS.forEach(function (l) { if (C.planKey(l) === pch) { if (t.checked) delete S.labsOff[l.id]; else S.labsOff[l.id] = true; } });
       }
       else if (t.hasAttribute('data-vlan')) S.vlans[t.getAttribute('data-vlan')] = t.value;
-      else if (t.hasAttribute('data-vlanon')) { var vg = t.getAttribute('data-vlanon'); S.vlanOn[vg] = t.checked; if (t.checked && !String(S.vlans[vg] || '').trim() && lastVlan) S.vlans[vg] = String(lastVlan.eff[vg]); }
+      else if (t.hasAttribute('data-vlanon')) t.getAttribute('data-vlanon').split(',').forEach(function (vg) { S.vlanOn[vg] = t.checked; if (t.checked && !String(S.vlans[vg] || '').trim() && lastVlan) S.vlans[vg] = String(lastVlan.eff[vg]); });
       else if (t.hasAttribute('data-subon')) { var sg = t.getAttribute('data-subon'); S.subnetOn[sg] = t.checked; if (t.checked && !S.subnets[sg] && lastSub) S.subnets[sg] = lastSub.cidr[sg]; }
       else if (t.hasAttribute('data-swopt')) { S.swOpt[t.getAttribute('data-swopt')] = t.checked; renderSwitches(); }
       else if (t.hasAttribute('data-sw')) S.sw[t.getAttribute('data-sw')] = t.value;
@@ -14896,6 +14955,59 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'a subnet that you set must be a block of the size of its network, and its first address');
     reset(); S.subnetOn[5] = true; S.subnetOn[6] = true; S.subnets[5] = '192.168.77.0' + pl(5); S.subnets[6] = '192.168.77.0' + pl(6); v = C.validateAll();
     ok(!v.sub.err[5] && !!v.sub.err[6] && v.sub.err[6].indexOf('overlaps the subnet that you set for segment 5') > 0 && v.sub.typed.join() === '5', 'two subnets that you set cannot overlap');
+    // The other networks with a Set subnet box: the routed links, the networks behind the routing peers, the multicast
+    // source network, the VXLAN tenant network, the loopbacks, and FortiLink. Each one takes a block of its size that
+    // you set, and every address in it moves with it: in the manifest (also the ends of the routed links, the
+    // loopbacks, and the networks the peers advertise), CHANGES.md, LAB-VALUES.md, the picture, the gateway texts, and
+    // a walkthrough. A block of another size, a public one, and one that overlaps a subnet that you set are refused.
+    var exIds = C.EXTRA_NETS, exAll = function () { reset(); C.SETS.forEach(function (x) { S.sets[x.id] = true; }); };
+    ok([C.NET.oob, C.NET.console, C.NET.links, C.NET.peer1, C.NET.peer2, C.NET.mcast, C.NET.vxlan, C.NET.loop, C.NET.fortilink].join() === exIds.join() && exIds.every(function (id) { return id >= 0; }) && C.SUBNET_KEYS.length === C.SEGMENTS.length + 9 && C.NETS.every(function (n) { return C.SUBNET_KEYS.indexOf(n.id) >= 0; }),
+      'every lab network has a Set subnet box: the shared segments, the out-of-band and console networks, the routed links, the networks behind the routing peers, the multicast source network, the VXLAN tenant network, the loopbacks, and FortiLink');
+    var baseAddrs = function (id) { var out = []; C.BASE.vms.forEach(function (b) { (b.nics || []).concat(b.dummies || []).forEach(function (p) { (p.ipv4 || []).concat(p.gateway4 ? [p.gateway4] : []).forEach(function (a) { a = String(a).split('/')[0]; if (C.bookNet(num(a)) === id) out.push(b.name + ' ' + (num(a) - book[id])); }); }); }); return out.sort(); };
+    var manAddrs = function (m, at, size) { var out = []; m.vms.forEach(function (x) { (x.nics || []).concat(x.dummies || []).forEach(function (p) { (p.ipv4 || []).concat(p.gateway4 ? [p.gateway4] : []).forEach(function (a) { a = String(a).split('/')[0]; var n = num(a); if (n >= at && n < at + size) out.push(x.name + ' ' + (n - at)); }); }); }); return out.sort(); };
+    exAll(); v = C.validateAll(); m = C.buildManifest(v); var exSvg0 = C.topologySvg(m, v), exGw0 = {}; ['asa', 'nxos', 'iosxe', 'iosxr', 'fortigate', 'junos'].forEach(function (o) { exGw0[o] = C.gatewayConfig(o, C.netModel(v)).text; });
+    var exBad = exIds.map(function (id, i) {
+      var at = num('192.168.' + (100 + i) + '.0'), cidr = str(at) + pl(id), size = Math.pow(2, 32 - netLen(id)), was = v.sub.at[id];
+      exAll(); S.subnetOn[id] = true; S.subnets[id] = cidr; var w = C.validateAll(), mm = C.buildManifest(w), f = [];
+      if (w.errors.length || w.sub.cidr[id] !== cidr || w.sub.typed.join() !== String(id)) f.push('set');
+      if ((mm.segments.filter(function (x) { return x.id === id; })[0] || {}).ipv4 !== cidr) f.push('segments');
+      if (manAddrs(mm, at, size).join() !== baseAddrs(id).join()) f.push('addresses');
+      if (!w.warnings.some(function (x) { return x.indexOf(C.NET_NAME[id] + ' (segment ' + id + ') uses the subnet ' + cidr) === 0; })) f.push('warning');
+      if (C.changesText(mm, w).indexOf('Subnet: ' + C.NET_NAME[id] + ' (segment ' + id + ') is ' + cidr + ', not ' + C.bookCidr(id) + ', which you set.') < 0) f.push('CHANGES.md');
+      if (C.labValuesText(mm, w).indexOf('`' + cidr + '`') < 0) f.push('LAB-VALUES.md');
+      var pre = '192.168.' + (100 + i) + '.', svg = C.topologySvg(mm, w);
+      if (exSvg0.indexOf(str(was + 1).split('.').slice(0, 3).join('.') + '.') >= 0 && baseAddrs(id).length && svg.indexOf(pre) < 0) f.push('picture');
+      ['asa', 'nxos', 'iosxe', 'iosxr', 'fortigate', 'junos'].forEach(function (o) {
+        var g = C.gatewayConfig(o, C.netModel(w)).text;
+        if (g.indexOf(str(was)) >= 0 && g.indexOf(pre) < 0) f.push('gateway ' + o);
+      });
+      var src = 'Block ' + C.bookCidr(id) + ', first host ' + str(book[id] + 1) + ', last ' + str(book[id] + size - 2) + '.\n', wt = C.adaptWalkthrough(src, mm, w, []);
+      if (wt.indexOf('Block ' + cidr + ', first host ' + str(at + 1) + ', last ' + str(at + size - 2) + '.') < 0) f.push('walkthrough');
+      S.subnets[id] = '192.168.' + (100 + i) + '.0/' + (netLen(id) - 1); if ((C.validateAll().sub.err[id] || '').indexOf('Use a /' + netLen(id) + ' network') !== 0) f.push('size');
+      S.subnets[id] = '8.8.' + i + '.0' + pl(id); if (!/private range/.test(C.validateAll().sub.err[id] || '')) f.push('public');
+      S.subnetOn[5] = true; S.subnets[5] = '192.168.' + (100 + i) + '.0' + pl(5); S.subnets[id] = cidr; w = C.validateAll();
+      if ((w.sub.err[id] || '').indexOf('overlaps the subnet that you set for segment 5') < 0 || w.sub.cidr[id] === cidr || !w.errors.some(function (e) { return e.indexOf('Subnet for ' + C.NET_NAME[id] + ' (segment ' + id + '): ') === 0; })) f.push('overlap');
+      return f.length ? C.NET_NAME[id] + ': ' + f.join('/') : '';
+    }).filter(String);
+    ok(!exBad.length, 'each of these networks takes a subnet that you set into the manifest (every address in it, also the ends of the routed links and the loopbacks), CHANGES.md, LAB-VALUES.md, the picture, the gateway texts, and a walkthrough, and a block of another size, a public block, and an overlap are refused' + (exBad.length ? ' (' + exBad.join('; ') + ')' : ''));
+    // All of them at once, inside the IPv4 block, with the routed links on VLANs that you set: rtr-peer-1 has its
+    // link ends, its loopback, its advertised network, and the multicast source network in the new blocks.
+    exAll(); exIds.forEach(function (id, i) { S.subnetOn[id] = true; S.subnets[id] = C.OLD_V4 + '.' + (200 + i) + '.0' + pl(id); });
+    S.vlanOn[C.NET.vxlan] = true; S.vlans[C.NET.vxlan] = '113'; C.ROUTED_VLANS.forEach(function (k, j) { S.vlanOn[k] = true; S.vlans[k] = String(3001 + j); });
+    v = C.validateAll(); m = C.buildManifest(v); var p1 = vm(m, 'rtr-peer-1'), p1a = [].concat.apply([], p1.nics.concat(p1.dummies || []).map(function (x) { return x.ipv4 || []; }));
+    var nt = C.netTable(v), rowOf9 = nt.filter(function (r) { return r.id === C.NET.links; })[0];
+    ok(!v.errors.length && v.sub.typed.length === exIds.length && p1a.indexOf(C.OLD_V4 + '.202.1/31') >= 0 && p1a.indexOf(C.OLD_V4 + '.202.5/31') >= 0 && p1a.indexOf(C.OLD_V4 + '.205.1' + pl(C.NET.mcast)) >= 0 &&
+      p1a.indexOf(C.OLD_V4 + '.207.' + (C.ip4num('10.200.0.221') - book[C.NET.loop]) + '/32') >= 0 && p1a.indexOf(C.OLD_V4 + '.203.1/24') >= 0 && p1.nics.some(function (x) { return x.vlan === 3001; }) &&
+      rowOf9.vlan === '3001-3005' && rowOf9.cidr === C.OLD_V4 + '.202.0' + pl(C.NET.links) && C.topologySvg(m, v).indexOf(C.OLD_V4 + '.202.0/31') >= 0 && v.vlan.vx === 113,
+      'with every one of these subnets set and the routed links on other VLANs, rtr-peer-1 has its link ends, loopback, advertised network, and multicast address in the new blocks');
+    // The choices file keeps these subnets, and a file without them (from before they could be set) loads with the
+    // page placing them, and so does the default build, whose file names none of them.
+    var exSaved = JSON.parse(C.choicesText()); exAll(); var exDef = JSON.parse(C.choicesText());
+    C.applyChoices(exSaved); v = C.validateAll();
+    var exBack = exIds.every(function (id, i) { return S.subnetOn[id] && v.sub.cidr[id] === C.OLD_V4 + '.' + (200 + i) + '.0' + pl(id); }) && !v.errors.length;
+    exIds.forEach(function (id) { delete exSaved.subnetOn[id]; delete exSaved.subnets[id]; }); C.applyChoices(exSaved); v = C.validateAll();
+    ok(exBack && exIds.every(function (id) { return !S.subnetOn[id] && exDef.subnetOn[id] === undefined && exDef.subnets[id] === undefined && v.sub.typed.indexOf(id) < 0; }) && !v.errors.length,
+      'the choices file keeps these subnets, names none of them when none is set, and a file without them loads with the page placing them');
     reset(); S.v4 = '10.77'; S.vlanOn[3] = true; S.vlans[3] = '120'; v = C.validateAll(); m = C.buildManifest(v);
     ok(vm(m, 'admin-201').nics[1].ipv4[0] === str(at77[3] + 10) + pl(3) && vm(m, 'admin-201').nics[1].gateway4 === str(at77[3] + 1) && vm(m, 'admin-201').nics[1].vlan === 120 && !v.sub.any, 'the networks keep their places inside a moved IPv4 block');
     // Host 27 of Lab-Services is free in the plan of Chapter 999.
@@ -16072,7 +16184,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(stat(0) === '13' && stat(1) === '18', 'the page starts with 13 machines and 18 vCPUs');
     // The table of the IP addressing section has every lab network of the build, from the first subnet of the lab on.
     var firstRow = document.querySelector('#vlans tr[data-net]');
-    ok(netRowIds().join() === byAt(book) && netRowIds().join() !== netIds.join() && firstRow.getAttribute('data-net') === '0' && netRow(0).indexOf(cidr4(0)) > 0 && !firstRow.querySelector('input') && !!document.querySelector('#vlans tr[data-net="2"] input[data-sub="2"]') &&
+    ok(netRowIds().join() === byAt(book) && netRowIds().join() !== netIds.join() && firstRow.getAttribute('data-net') === '0' && netRow(0).indexOf(cidr4(0)) > 0 && !firstRow.querySelector('input[data-vlan]') && !!document.querySelector('#vlans tr[data-net="2"] input[data-sub="2"]') &&
       netIds.every(function (id) { return netRow(id).indexOf(cidr4(id)) > 0; }) && netRow(C.NET.vxlan).indexOf(C.NET.vxlan + ' (VNI ' + C.NET.vxlan + ')') > 0 && !$('othernets') && $('netnote').textContent.indexOf('The page places every other network') > 0,
       'the table of the IP addressing section starts at the first subnet of the lab and has a row for every lab network');
     // The row above the lab networks is the supernet, with its first and its last address.
@@ -16081,6 +16193,22 @@ document.getElementById("eieBack").addEventListener("click", function () {
       supRow.querySelector('[data-m=supcidr]').textContent === rng0.cidr && rng0.cidr === C.BOOK_RANGE.cidr && supRow.querySelector('[data-m=suprange]').textContent === rng0.net + ' to ' + rng0.last &&
       rng0.net === C.OLD_V4 + '.0.0' && rng0.last === str(num(rng0.net) + rng0.size - 1) && document.querySelectorAll('#vlans tr[data-sup]').length === 1,
       'the first row of the table is the supernet of the lab, with its first and its last address');
+    // The other networks with a Set subnet box have it in their rows of this table. The routed links have one Override
+    // box for their five VLANs and a field for each, the VXLAN tenant network has its own, and a network behind a peer,
+    // the multicast source network, the loopbacks, and FortiLink keep their VLAN cells. The table under it keeps only
+    // the VLANs without hosts.
+    var exRows = C.EXTRA_NETS.filter(function (id) { return !!document.querySelector('#vlans tr[data-net="' + id + '"]'); }), rlKey = C.ROUTED_VLANS.join(',');
+    var exCells = exRows.every(function (id) { return !!document.querySelector('#vlans tr[data-net="' + id + '"] input[data-sub="' + id + '"]') && !!document.querySelector('#vlans tr[data-net="' + id + '"] input[data-subon="' + id + '"]'); });
+    var rlIns = document.querySelectorAll('#vlans tr[data-net="' + C.NET.links + '"] input[data-vlan]').length, mcRow = document.querySelector('#vlans tr[data-net="' + C.NET.mcast + '"]');
+    document.querySelector('[data-vlanon="' + rlKey + '"]').click(); var rlAll = C.ROUTED_VLANS.every(function (k) { return S.vlanOn[k] && S.vlans[k] === String(k); });
+    type('input[data-vlan="' + C.ROUTED_VLANS[1] + '"]', '3002'); var rlSet = C.validateAll().vlan.eff[C.ROUTED_VLANS[1]] === 3002;
+    document.querySelector('[data-vlanon="' + rlKey + '"]').click(); var rlOff = C.ROUTED_VLANS.every(function (k) { return !S.vlanOn[k]; }) && C.validateAll().vlan.eff[C.ROUTED_VLANS[1]] === C.ROUTED_VLANS[1];
+    document.querySelector('[data-subon="' + C.NET.mcast + '"]').click(); var mcFill = S.subnets[C.NET.mcast] === cidr4(C.NET.mcast) && S.subnetOn[C.NET.mcast];
+    document.querySelector('[data-subon="' + C.NET.mcast + '"]').click(); S.subnets[C.NET.mcast] = ''; refresh();
+    var allRows = Array.prototype.every.call(document.querySelectorAll('#vlans tr[data-net]'), function (tr) { return !!tr.querySelector('input[data-sub]'); });
+    ok(allRows && exRows.length === C.EXTRA_NETS.length && exCells && rlIns === 5 && !!document.querySelector('#vlans tr[data-net="' + C.NET.vxlan + '"] input[data-vlan="' + C.NET.vxlan + '"]') && !mcRow.querySelector('input[data-vlan]') && mcRow.textContent.indexOf('behind rtr-peer-1') > 0 &&
+      rlAll && rlSet && rlOff && mcFill && document.querySelectorAll('#othervlans tr[data-vlanrow]').length === C.NOHOST.length,
+      'the routed links, the networks behind the peers, the multicast source network, the VXLAN tenant network, the loopbacks, and FortiLink have a Set subnet box in their rows, the routed links have one Override box for their five VLAN fields, and the table below keeps the VLANs without hosts');
     // A subnet that you set puts its segment at the place of that address, once you have left the table.
     document.querySelector('[data-subon="3"]').click();
     var subIn = document.querySelector('input[data-sub="3"]'); subIn.focus();
@@ -16499,6 +16627,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
       C.setSupernet('10.77.64.0'); S.v6 = 'fd77:1:2::'; SEGMENTS.forEach(function (s) { S.vlanOn[s] = true; S.vlans[s] = String(100 + 10 * s); });
       var wOther = {}; wOther[C.NET.vxlan] = 213; C.NOHOST.forEach(function (n, i) { wOther[n.id] = 260 + 39 * i; }); C.ROUTED_VLANS.forEach(function (k, i) { wOther[k] = 3001 + 2 * i; });
       C.OTHER_VLANS.forEach(function (k) { S.vlanOn[k] = true; S.vlans[k] = String(wOther[k]); }); S.vms['svc-201a'].name = 'radius-a'; S.labTag = '305';
+      // The other networks with a Set subnet box each get a subnet that is set, at the top of the supernet, so that an
+      // address that did not move with its network would be outside the subnets of the build.
+      C.EXTRA_NETS.forEach(function (id, i) { S.subnetOn[id] = true; S.subnets[id] = '10.77.' + (120 + i) + '.0/' + C.BOOK[id].len; });
       S.sw.a = 'FS-424E-FPOE'; S.sw.b = 'FS-1048E'; C.PORTS.forEach(function (p, i) { S.ports[p[0]] = 'port' + (i + 1); }); S.fswVersion = '8.0.1';
       // Two of the four switch addresses are typed, so that the copies have to hold an address that was typed and an
       // address that only moved with its subnet. Each takes the first host number of its network that the page accepts
