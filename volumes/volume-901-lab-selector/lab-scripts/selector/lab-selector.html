@@ -11202,12 +11202,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
     'FSR-108F', 'FSR-112F-POE', 'FSR-216F-POE', 'FSR-424F-POE'];
   // How the endpoint host of the 802.1X and MAB labs connects to its port (<PORT_EP1>, <PORT_EP2>) on the access switch.
   // Lab 202's endpoint had a copper NIC, and the FS-2048F it first used has no RJ-45 port. The models below have only
-  // SFP, SFP+, SFP28, or QSFP ports (not yet checked against each data sheet); every other model in SW_MODELS has RJ-45 ports and SFP uplinks.
+  // SFP, SFP+, SFP28, or QSFP ports; every other model in SW_MODELS has RJ-45 ports and SFP uplinks. Not yet checked against each data sheet.
   var EP_LINKS = [['copper', 'Copper NIC (RJ-45)'], ['fiber', 'Fiber NIC (SFP optic)'], ['dac', 'Direct-attach cable (DAC)']];
-  var SW_NO_RJ45 = ['FS-524D', 'FS-548D', 'FS-1024E', 'FS-1048E', 'FS-1048G', 'FS-2048F', 'FS-3032E', 'FS-3032G'];
+  var SW_NO_RJ45 = ['FS-1024E', 'FS-1048E', 'FS-2048F', 'FS-3032E'];
+  // Models whose port types the page does not know: a model you type that is not in SW_MODELS, and these.
+  var SW_PORTS_UNKNOWN = ['FS-1048G', 'FS-3032G'];
   function epPortText(model, link) {
+    if (SW_MODELS.indexOf(model) < 0 || SW_PORTS_UNKNOWN.indexOf(model) >= 0) return 'The page does not know the ports of the ' + model + '. Check its data sheet: a ' + (link === 'copper' ? 'copper NIC needs an RJ-45 port or a 1000BASE-T SFP module' : (link === 'dac' ? 'DAC' : 'fiber') + ' NIC needs an SFP port at the speed of the NIC');
     if (link === 'copper') return SW_NO_RJ45.indexOf(model) >= 0 ? 'The ' + model + ' has no RJ-45 port. The endpoint needs a 1000BASE-T SFP module in one of its ports, if the model takes one, or a fiber or DAC NIC; or run the 802.1X and MAB labs on a switch with RJ-45 ports' : '';
-    return SW_NO_RJ45.indexOf(model) >= 0 ? '' : 'The ' + model + ' has RJ-45 access ports, so use one of its SFP uplink ports for the endpoint, with the matching ' + (link === 'dac' ? 'cable' : 'optic') + ', and keep it out of the uplink trunk';
+    return SW_NO_RJ45.indexOf(model) >= 0 ? '' : 'The ' + model + ' has RJ-45 access ports, so use one of its SFP uplink ports for the endpoint, with the matching ' + (link === 'dac' ? 'cable' : 'optic') + ' at a speed that port takes (check the data sheet), and keep it out of the uplink trunk';
   }
   // The console password the page proposes for the admin user. It is published with this page, so it suits a closed lab only.
   var DEFAULT_CONSOLE_PW = 'ISEisC00L123!';
@@ -14510,7 +14513,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('conpwnote').textContent = S.platform === 'wsl' ? 'Not used on WSL.' : S.prompt.console ? 'The build asks for it. SSH still takes only your key.' : S.consolePw ? 'For the admin user at the machine console and for sudo. Required for a login at the console: without it ' + C.BASE.admin_user + ' cannot log in there at all, and the console is the only way in when SSH does not work. SSH still takes only your key. ' + (S.consolePw === C.DEFAULT_CONSOLE_PW ? 'This default is published with the page, so change it outside a closed lab.' : '') : 'Warning: no console password. ' + C.BASE.admin_user + ' cannot log in at the machine console at all, and SSH with your key is the only way in. A console password is required for a login at the console' + (S.platform === 'workstation' ? ', and on VMware Workstation the console is the only way in when SSH does not work' : '') + '. Type one, or select Prompt.';
     $('conpwnote').className = 'small' + (C.consoleNone() ? ' msg bad' : '');
     // How the endpoint of the 802.1X and MAB labs connects, against the ports of the access switch.
-    if ($('epnote')) { $('epnote').className = 'small' + (v.epPort ? ' msg bad' : ''); $('epnote').textContent = v.epPort ? v.epPort + '.' : 'How the endpoint host of the 802.1X and MAB labs connects to <PORT_EP1> and <PORT_EP2> on ' + v.sw.name.a + '. Its ports suit this.'; }
+    if ($('epnote')) { $('epnote').className = 'small' + (v.epPort && C.switchesOn() ? ' msg bad' : ''); $('epnote').textContent = v.epPort ? v.epPort + '.' : 'How the endpoint host of the 802.1X and MAB labs connects to <PORT_EP1> and <PORT_EP2> on ' + v.sw.name.a + '. Its ports suit this.'; }
     // The VLAN offset for switches that another lab uses too.
     if ($('sharenote')) {
       $('shareoff').disabled = !S.shareOn; $('shareoff').className = 'num' + (v.vlan.shareErr ? ' err' : '');
@@ -15186,6 +15189,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!v.epPort, 'a DAC endpoint on the FS-2048F needs nothing more');
     reset(); C.applyChoices(JSON.parse(epF)); ok(S.epLink === 'dac', 'the choices file keeps the endpoint connection');
     S.sw.a = 'FS-648F-FPOE'; S.epLink = 'fiber'; v = C.validateAll(); ok(/SFP uplink ports/.test(v.epPort), 'a fiber endpoint on a switch with RJ-45 access ports is told to use an SFP port');
+    S.sw.a = 'FS-3032G'; S.epLink = 'copper'; v = C.validateAll(); ok(/does not know the ports of the FS-3032G/.test(v.epPort), 'a model whose ports the page does not know is said to be unknown, not assumed to have RJ-45 ports');
     reset(); S.swAddr.a.oob = '172.25.1.14/24'; S.swAddr.b.oob = '172.25.1.14/24'; v = C.validateAll();
     ok(!v.swAddr.ext.a && !v.swAddr.ext.b && v.swAddr.eff.a.oob === v.swAddr.def.a.oob && v.swAddr.eff.b.oob === v.swAddr.def.b.oob, 'one existing address typed for both switches is refused for both, and neither keeps it');
     S.swAddr.b.oob = ''; S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
