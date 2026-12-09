@@ -76,6 +76,10 @@ Every item is Not Reviewed until the labs are run and their results are
 written in. Volume CMI's `make-ckl.py` writes them from the results file of the
 Lab Selector. They are not STIGs, and DISA has not reviewed them.
 
+The folder also holds the lab benchmarks the checklists come from, as XCCDF
+files (`EIE_*_V1R1_Manual-xccdf.xml`), which STIG Viewer can import to start
+a new checklist.
+
 On the published portal, the volume's page links to all 16 in one zip,
 `downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping-checklists.zip`,
 and each one is also at
