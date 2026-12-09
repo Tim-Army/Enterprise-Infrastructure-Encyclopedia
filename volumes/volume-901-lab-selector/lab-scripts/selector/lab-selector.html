@@ -3536,7 +3536,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "doc": "999-shared-lab.md",
       "set": "fortiswitch",
       "shared": true,
-      "features": [],
+      "features": [
+        "radius_admin",
+        "fips",
+        "static_route"
+      ],
       "srg": [],
       "switches": [],
       "machines": [
@@ -3567,14 +3571,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "features": [
         "radius_admin",
         "sflow",
-        "flow_export"
+        "flow_export",
+        "fips"
       ],
       "srg": [],
       "switches": [],
       "machines": [
         "svc-201a",
-        "svc-201b",
-        "ldap-201"
+        "svc-201b"
       ],
       "other": [],
       "nets": [
@@ -3617,7 +3621,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "doc": "999-shared-lab.md",
       "set": "fortiswitch",
       "shared": true,
-      "features": [],
+      "features": [
+        "fips"
+      ],
       "srg": [],
       "switches": [],
       "machines": [

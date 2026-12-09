@@ -433,16 +433,23 @@ you run a requirement lab.
 | 2 | From `sw-648f-1`, `execute ping 10.200.0.42` | Replies from `radius-201a` |
 | 3 | `get system status` on each switch | The model you expect and a 7.6.x FortiSwitchOS release |
 | 4 | `execute license status` on each switch | The Advanced Features License is valid |
-| 5 | `get system ntp` | Synchronized to `10.200.0.47` or `10.200.0.48` |
-| 6 | Log in with a RADIUS account | The login appears in the FreeRADIUS log and in `syslog-201a` |
-| 7 | `execute backup config sftp <FILE> 10.200.0.51 <USER>` | The file appears on `files-201` |
+| 5 | `diagnose sys ntp status` | `synchronized: yes`, with `10.200.0.47` or `10.200.0.48` marked `selected` |
+| 6 | Log in with a RADIUS account | The Access-Accept appears in the FreeRADIUS log (`auth = yes`) or a capture, and the login in `syslog-201a` |
+| 7 | `execute backup config sftp upload/<FILE> 10.200.0.51 backup <PASSWORD>` | The file appears in `/home/backup/upload/` on `files-201` |
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | A switch cannot reach any service | The trunk does not carry VLAN 4, or the native VLAN is wrong | Check `allowed-vlans` and `native-vlan` on the trunk port, and the VLAN subinterfaces on `gw-201` |
 | RADIUS login fails but the server is reachable | The shared secret differs, or the switch is not a client | Match the secret and add the switch's source address to `clients.conf` |
-| Syslog arrives on UDP but not over TLS | The CA certificate is not trusted, or the port differs | Use port 6514 on both ends and install the lab CA on the switch |
-| NTP never synchronizes | The key ID or key differs between the switch and `chrony` | Match `key-id` and `key`, and check `chronyc sources` |
+| The FreeRADIUS log shows `invalid Message-Authenticator! (Shared secret is incorrect.)` and the switch gets no reply | The secret on the switch differs from the client's `secret` in `clients.conf`; with `require_message_authenticator` the server drops the request without an answer | Type the secret again on the switch (by hand on FIPS-CC), for `secret` and `secondary-secret` alike, and test with `diagnose test authserver radius` |
+| A RADIUS sign-in works, but the FreeRADIUS log has no line for it | FreeRADIUS logs no sign-ins by default (`auth = no`) | Set `auth = yes` in the `log` section of `radiusd.conf`, or capture UDP 1812 |
+| Syslog arrives on UDP but not over TLS | The CA certificate is not trusted, the port differs, or the switch has no certificate for the session | Use port 6514 on both ends, install the lab CA on the switch, and `set certificate Fortinet_Factory` in the syslog setting |
+| TLS sessions (syslog) or SFTP backups start and then stall, while ping works | Full-size frames are lost on the path: the virtual machines tag their own VLANs, and a 1500-byte packet with its 4-byte tag did not cross to the physical switch ports in Lab 202 | Test with `ping -M do -s 1472`. After the change, 1468 is the largest size that passes (MTU 1496). Lab 202 set MTU 1496 on the VLAN 4 interface of `gw-201`, and other VLANs that reach switch ports may need it too |
+| NTP never synchronizes | The key ID or key differs between the switch and `chrony` | Match `key-id` and `key` (the whole key from `chrony.keys`), wait two minutes, and check `diagnose sys ntp status` for `selected` |
+| `snmpwalk` to the management SVI times out | SNMP is off in `config system snmp sysinfo`, or the SVI does not allow SNMP | `set status enable` in `sysinfo`, and `set allowaccess ping ssh snmp` on the SVI |
+| Traps arrive (a capture shows them) but `snmptrap.log` stays empty | No `createUser` line for the engine ID of the switch, or rsyslog cannot write `/var/log/lab201/snmp` | Add the line (`add-snmptrap-users.sh`) and make the folder `syslog:adm`, mode 750 |
+| A link end answers IPv4 but not IPv6 | No `ip6-allowaccess ping` on the interface, or IPv6 duplicate address detection failed because another switch holds the address | Set `ip6-allowaccess ping`, and remove the leftover interface from the other switch |
+| `sudo ls /var/log/lab201/*.log` reports `No such file or directory` though the files exist | Your own shell expands the `*` before `sudo` runs, and your user cannot read the folder | Let a root shell expand it: `sudo sh -c 'ls -l /var/log/lab201/*.log'` |
 | NTP stops synchronizing after the NTP hosts restart | `chrony` reaches no upstream server and has no `local` line | Add the `local` line and the `server` line of Lab 999.2 to `chrony.conf`, or give the two hosts internet access |
 | `admin-201` shows `NTPSynchronized=no`, and `timedatectl timesync-status` names `ntp.ubuntu.com` | `systemd-timesyncd` still has the Ubuntu default server, which the machine can neither resolve nor reach | Set `NTP=` to the two lab servers in `/etc/systemd/timesyncd.conf.d/lab201.conf` (Lab 999.2 step 2) and restart `systemd-timesyncd` |
 | IPv6 pings fail while IPv4 works | A /112 host tried SLAAC, or the host has no static IPv6 address | Set the address statically; SLAAC cannot work on a /112 |
@@ -459,7 +466,7 @@ you run a requirement lab.
 - **No shared secrets between labs.** Generate new RADIUS, NTP, SNMPv3, and
   routing keys for each lab, and delete them in the cleanup step.
 - **Use the strongest settings that the requirement names.** The baseline uses
-  SNMPv3 with SHA-2 authentication and AES privacy, TLS for syslog, and SSH for
+  SNMPv3 with SHA-2 authentication and AES-256 privacy, TLS for syslog, and SSH for
   management. Do not enable Telnet, HTTP, or SNMPv1/v2c to make a test easier.
 - **Back up before every change.** A saved configuration is what makes a lab
   repeatable (Lab 999.6).
@@ -514,6 +521,22 @@ Placeholders used below: `<SECRET>` is a value you generate for this lab.
 names; read them with `get switch interface status` and write them in your
 lab notes before you start.
 
+**Working over SSH.** You need a console only until a machine or a switch
+answers on the lab network. After that, work from your own computer over SSH
+through `admin-201`: `ssh -J <ADMIN_USER>@<ADMIN_201> <ADMIN_USER>@<HOST>`,
+where `<ADMIN_201>` is the address of `admin-201` that your computer reaches.
+Some machines stay out of reach of `admin-201` until the switches route the
+links of Lab 999.5: `rtr-peer-1`, `rtr-peer-2`, and `mcast-src-201`, which
+sit behind the routed links. Use the hypervisor console for those. A switch
+ends an idle SSH session after the time in `set admintimeout <MINUTES>` under
+`config system global`; raise it for the lab if the sessions drop while you
+read. Lab 202 did not test that setting on the 7.6.0 interim FIPS-CC build.
+
+**Version notes.** The labs of this chapter were run on FortiSwitchOS 7.6.0
+interim (build 8073) in FIPS-CC mode in Lab 202 (2026-12-09). A step where
+that build behaves differently has a short **FIPS-CC:** note. A 7.6.x GA
+release without FIPS-CC mode may not need it.
+
 **Automated build.** [Chapters 09 to 14](09-esxi-7-8-and-9-lab-virtual-machine-automation.md)
 script the creation of the virtual machines below (not their service
 configuration) on ESXi, vCenter, Dell VxRail, Workstation Pro, Proxmox VE, KVM, and WSL. They give
@@ -552,6 +575,14 @@ and allows only the traffic the baseline needs.
    Run `sudo netplan apply`. Segment 0 (out-of-band) is a separate NIC
    attached to the switches' management ports; give it `10.200.0.1/28` and
    `fd00:db8:201::1/120` the same way.
+
+   The machines that the build scripts make use other names than `eth1`
+   and `ens18` in these examples. Their NICs are `nic0`, `nic1`, and
+   `nic2`. On `gw-201` the uplink is `nic0`, the trunk NIC sits under the
+   bridge `br-trunk`, and the VLAN interfaces are `vlan2` to `vlan8`. On the
+   other machines a VLAN interface is `nic<N>v<VLAN>`, for example `nic1v2`
+   for VLAN 2 on `nic1`. Read the names with `ip -br link` before you edit a
+   file.
 3. Turn on forwarding for both address families:
 
    ```bash
@@ -596,7 +627,7 @@ and allows only the traffic the baseline needs.
 
    The ports are 22 (SFTP), 69 (TFTP), 123 (NTP), 161 and 162 (SNMP), 389
    and 636 (LDAP and LDAPS), 514 and 6514 (syslog), 1812 and 1813 (RADIUS),
-   2055 and 4739 (NetFlow and IPFIX), and 6343 (sFlow). Adjust them if you change a service's port. The switches
+   2055 (IPFIX, where `nfcapd` listens) and 4739 (the IANA IPFIX port, unused here), and 6343 (sFlow). Adjust them if you change a service's port. The switches
    reach the services through `gw-201`, so a failed test points at this policy
    first. The `tftp-helper` lines are needed: a TFTP server answers from a
    new port, so without the connection-tracking helper the data packets are
@@ -665,8 +696,12 @@ address in the host table.
    option and the `server` line keep the two hosts on one time: each polls
    the other, one serves its own clock, and the other follows it. The
    switches poll both servers, and two clocks that drift apart would leave
-   them without a time they can trust. These lines follow the chrony
-   documentation of the `local` directive and have not been run in this lab.
+   them without a time they can trust. In Lab 202, with no upstream server,
+   one host served its own clock at stratum 10 and the other followed it at
+   stratum 11 (`chronyc tracking`), so a stratum of 10 on one host and 11 on
+   the other is the expected state. That lab's `svc-201a` had
+   `local stratum 11` instead of 10; it still worked, but use the line
+   above on both hosts.
 
    The other Linux machines are clients. Ubuntu's `systemd-timesyncd` ships
    with the server `ntp.ubuntu.com`, which a lab machine can neither resolve
@@ -736,30 +771,63 @@ address in the host table.
    client switches-oob {
        ipaddr = 10.200.0.0/28
        secret = <SECRET>
+       require_message_authenticator = yes
+       limit_proxy_state = yes
    }
    client switches-mgmt {
        ipaddr = 10.200.0.80/28
        secret = <SECRET>
+       require_message_authenticator = yes
+       limit_proxy_state = yes
    }
    ```
+
+   The last two lines of each block are the hardening against BlastRADIUS
+   (CVE-2024-3596): the server drops an Access-Request without a
+   Message-Authenticator attribute. `limit_proxy_state` exists only in
+   recent FreeRADIUS 3.2 releases; if `freeradius -C` rejects it, remove that
+   line and keep the other. In Lab 202 the blocks had neither
+   line. FreeRADIUS logged a BlastRADIUS warning for the `localhost` client
+   at every start, and when the first request from a switch arrived with a
+   Message-Authenticator it set `require_message_authenticator = true` for
+   `switches-mgmt` by itself and said so in the log. The switches send the
+   attribute, so the setting costs nothing. Lab 202 did not exercise
+   `limit_proxy_state`.
 
    Write the blocks over several lines as shown. FreeRADIUS 3.2 refuses the
    one-line form with semicolons (`Expected comma`). Add a test user at the
    top of `/etc/freeradius/3.0/mods-config/files/authorize`, for example
-   `<USER> Cleartext-Password := "<PASSWORD>"`. That is the file the `files`
-   module reads on Ubuntu 24.04; `/etc/freeradius/3.0/users` is a separate
-   file there that nothing reads. Check the configuration with
+   `labtest Cleartext-Password := "<PASSWORD>"`. The labs use `labtest` as
+   that user, and Lab 999.4 makes it the lab administrator. That is the file
+   the `files` module reads on Ubuntu 24.04; `/etc/freeradius/3.0/users` is
+   a separate file there that nothing reads. Check the configuration with
    `freeradius -C`, restart `freeradius`, and
-   test it locally with `radtest <USER> <PASSWORD> 127.0.0.1 0 testing123`
+   test it locally with `radtest labtest <PASSWORD> 127.0.0.1 0 testing123`
    (use the local `localhost` client's secret). Run the same configuration on
    `svc-201b` with its own secret.
+
+   If the password of `labtest` is lost, `reset-labtest.sh` in
+   `lab-scripts/common/tools/` of the Lab Selector's zip sets a new one. Run
+   it on each service host as the admin user: it reads the password at a
+   hidden prompt, keeps a backup of the `authorize` file, checks the new file
+   with `freeradius -C`, restarts FreeRADIUS, and sends one `radtest`.
+
+   FreeRADIUS does not log an accepted or rejected sign-in by default
+   (`auth = no` in the `log` section of `/etc/freeradius/3.0/radiusd.conf`).
+   Set `auth = yes` there, or capture the exchange with
+   `sudo tcpdump -ni <NIC> udp port 1812`, when a lab needs to see it.
 5. **Collectors and file server (P15, P16, P17), on `svc-201b`.** Install
    `openssh-server` and `tftpd-hpa`. In `/etc/default/tftpd-hpa` set
    `TFTP_DIRECTORY` and `TFTP_ADDRESS` (`10.200.0.51:69`), and
    `TFTP_OPTIONS="--secure --create"` so that a switch can upload a file that
-   does not exist yet. Test it from `admin-201`, whose build installs the
-   `tftp-hpa` client: `tftp 10.200.0.51 -c put <FILE>`. The service hosts
-   have no TFTP client.
+   does not exist yet. With `--create`, the TFTP directory has to be writable
+   by the `tftp` user: `chown tftp:tftp /srv/tftp` (mode 755). Lab 202 found
+   it owned by `root:nogroup`, and every upload failed with
+   `Error code 0: Permission denied` until the owner changed. Test it from
+   `admin-201`, whose build installs the `tftp-hpa` client:
+   `tftp 10.200.0.51 -c put <FILE>`. Read the output, not the exit code: the
+   client exits with 0 even when the server refuses the file. The service
+   hosts have no TFTP client.
 
    Create a backup user with an SFTP-only chroot. Ubuntu already has a system
    user `backup` with the home directory `/var/backups` and no login shell,
@@ -867,17 +935,22 @@ address in the host table.
 
 8. **SNMPv3 manager (P6), on `svc-201a`.** Install `snmp` (for `snmpwalk`) and
    `snmptrapd`. The user you create on the switch in Lab 999.4 is the one you
-   query with, and the trap receiver needs the same user. Ubuntu runs
+   query with, and the trap receiver needs the same user. Build the receiver
+   now, but add its `createUser` lines after Lab 999.4 step 4, because they
+   need the engine ID of each switch. Ubuntu runs
    `snmptrapd` as the user `Debian-snmp` from a hardened, socket-activated
    unit, which changes three things:
 
    - `/etc/snmp/snmptrapd.conf` must be readable by `Debian-snmp`
      (`chown Debian-snmp:Debian-snmp`, `chmod 600`). It holds one
-     `createUser -e <ENGINE_ID> <USER> SHA-256 <SECRET> AES <SECRET>` line
-     for each switch, where `<ENGINE_ID>` is the engine ID of that switch
-     (Lab 999.4 step 4 says where it comes from), and
+     `createUser -e <ENGINE_ID> <USER> SHA-256 <SECRET> AES-256 <SECRET>`
+     line for each switch, where `<ENGINE_ID>` is the engine ID of that
+     switch (Lab 999.4 step 4 says where it comes from), and
      `authUser log,execute <USER> priv`. A trap from an engine ID that has
      no `createUser` line is dropped without a log line.
+     `add-snmptrap-users.sh` in `lab-scripts/common/tools/` writes these
+     lines: `./add-snmptrap-users.sh lab-snmp <ENGINE_ID_1> <ENGINE_ID_2>`,
+     with the two passwords read at hidden prompts.
    - The bind address comes from the socket unit, not from `snmpTrapdAddr`.
      Write the drop-in `/etc/systemd/system/snmptrapd.socket.d/lab201.conf`:
 
@@ -892,7 +965,9 @@ address in the host table.
      that replaces `ExecStart=` with `/usr/sbin/snmptrapd -Lsd -f`, and let
      rsyslog file them with
      `if $programname == 'snmptrapd' then /var/log/lab201/snmp/snmptrap.log`
-     in `/etc/rsyslog.d/20-lab201-snmptrap.conf`.
+     in `/etc/rsyslog.d/20-lab201-snmptrap.conf`. rsyslog runs as `syslog`,
+     so make `/var/log/lab201/snmp` `syslog:adm` with mode 750; in Lab 202
+     it was `root:root`, and no trap log appeared until the owner changed.
 
    Run `systemctl daemon-reload`, restart `snmptrapd.socket` and
    `snmptrapd.service`, and confirm the listener on `10.200.0.49:162` with
@@ -949,21 +1024,30 @@ address in the host table.
    - An anonymous `ldapsearch -x -H ldap://10.200.0.41:389 -b dc=lab201,dc=lab '(uid=ldaptest)'`
      is refused with result 48 (`inappropriateAuthentication`).
 
+   If the passwords of `switchbind` and `ldaptest` are lost,
+   `reset-ldap-passwords.sh <LDAP_ADDRESS>` in `lab-scripts/common/tools/`
+   sets new ones on `ldap-201` (it reads them at hidden prompts) and runs the
+   two bind tests above.
+
    The switch side, `config user ldap`, is in Lab 999.4 beside the RADIUS
    servers. `ldap-201` has no internet access, like `ca-201`.
 9. **Snapshot every virtual machine.** The `baseline-201` snapshot that the
    build scripts take predates the service configuration of this lab, and
    Lab 999.6 retakes it only at the end of this chapter, so a return to the
    baseline in between would undo this lab. Shut the machines down and take a
-   snapshot named `lab999-2` of each one with the script of your platform
-   (Chapters 09 to 14), with the preview first. On VMware Workstation:
+   new baseline of each one with the script of your platform (Chapters 09
+   to 14), with the preview first. On VMware Workstation:
 
    ```powershell
-   .\Deploy-Lab201-Workstation.ps1 -Action Snapshot -SnapshotName lab999-2 -WhatIf
-   .\Deploy-Lab201-Workstation.ps1 -Action Snapshot -SnapshotName lab999-2
+   .\Deploy-Lab201-Workstation.ps1 -Action Snapshot -WhatIf
+   .\Deploy-Lab201-Workstation.ps1 -Action Snapshot
    ```
 
-   Start the machines again afterward.
+   Keep the default name. When `baseline-201` exists, the script names the
+   new snapshot `baseline-201-2`, `-3`, and so on, and `-Action Restore`
+   returns to the newest of them, so a normal restore keeps this lab's work.
+   A snapshot with a name of its own is restored only when you name it with
+   `-SnapshotName`. Start the machines again afterward.
 
 **Expected result.** Each service answers locally, and `ss -lntu` shows the
 listeners on the right addresses, with `10.200.0.41:389` and `10.200.0.41:636`
@@ -977,13 +1061,17 @@ gateway before the switches join:
 - **SFTP as `backup`.** A public key in
   `/home/backup/.ssh/authorized_keys` on `svc-201b` (owned by `backup`,
   mode 600, the directory mode 700) works inside the chroot. From
-  `admin-201`, `sftp backup@10.200.0.51` lands in `/` of the chroot, and
+  `admin-201`, `sftp -o StrictHostKeyChecking=accept-new backup@10.200.0.51`
+  (the option stores the host key on the first connection without a
+  prompt) lands in `/` of the chroot, and
   `put <FILE> upload/` succeeds. `ssh backup@10.200.0.51` is refused with
   `This service allows sftp connections only`. The switches keep using the
   password.
 - **A DHCP lease.** `attacker-201` needs no extra package. Add a VLAN 5
   sub-interface to its trunk NIC, ask once with BusyBox, and remove the
-  interface again:
+  interface again. Use the VLAN ID of segment 5 in your build: a build whose
+  plan gives the segments other VLAN IDs (`LAB-VALUES.md`) needs that ID in
+  `id 5`.
 
   ```bash
   sudo ip link add link nic1 name dhcptest5 type vlan id 5 && sudo ip link set dhcptest5 up
@@ -1005,11 +1093,35 @@ shared VLANs, a trunk, and a management SVI that `gw-201` can reach. Run this
 on each switch, with the values for `sw-648f-1` shown (`sw-2048f-1` uses
 host number 12: `10.200.0.92` and `fd00:db8:201::40c`).
 
-1. Connect to the console, then set the hostname and read the model:
+**Read before you write.** A switch may come to the lab with a configuration,
+and it may be shared with another lab or with other equipment. Before each
+step, show the part of the configuration it changes (`show switch vlan`,
+`show switch interface <PORT>`, `show system interface`,
+`show router static`, `show log syslogd setting`, and so on). Confirm the
+wiring early with `get switch lldp neighbors-summary`: it names the device
+and port at the far end of each link, so you know which port is the trunk
+and which links join the switches before you set a VLAN on them. On a shared
+switch, add to the configuration and never overwrite it:
+
+- take the next free entry of a table (a static route, an NTP server, a
+  flow collector) and leave the entries that exist;
+- take a free log server slot (`syslogd`, `syslogd2`, `syslogd3`) and leave
+  the ones in use;
+- give the lab's own objects names that do not clash (`lab-radius`,
+  `lab-snmp`, an interface name): if the name exists, add a suffix;
+- route only the lab supernet (`10.200.0.0/22` and `fd00:db8:201::/112`)
+  through `gw-201` and do not add a second default route.
+
+1. Connect to the console, then set the hostname and read the model. Set
+   the time zone of the lab too, the same on every switch, so that log
+   times compare. In Lab 202 the two switches had different zones, and
+   their log lines were two hours apart although both clocks were right.
+   Lab 202 did not run `set timezone`; `set timezone ?` lists the zones:
 
    ```text
    config system global
        set hostname sw-648f-1
+       set timezone <TIMEZONE>
    end
    get system status
    ```
@@ -1046,16 +1158,37 @@ host number 12: `10.200.0.92` and `fd00:db8:201::40c`).
    end
    ```
 
+   A switch that reaches `gw-201` through another switch needs the same
+   VLANs on every link of that path, on both ends: the inter-switch links
+   and the trunk of the other switch. Add them to the list each port has,
+   and do not replace that list on a shared switch. In Lab 202 one switch
+   reached the gateway only through two other switches, and the path worked
+   once each link on it carried the lab VLANs.
+
 5. Give the switch an in-band management address (P10) and a route to the
-   gateway, and limit management to SSH and ping:
+   gateway. The management SVI sits on the switch's `internal` interface,
+   which carries a VLAN only when it is in its `allowed-vlans`, so add VLAN
+   4 there first, after the VLANs it already allows:
+
+   ```text
+   config switch interface
+       edit internal
+           set allowed-vlans <EXISTING_VLANS>,4
+       next
+   end
+   ```
+
+   Then make the SVI. Allow SNMP on it from the start, because Lab 999.4
+   queries the switch over this address, and limit management to SSH,
+   ping, and SNMP:
 
    ```text
    config system interface
        edit mgmt-svi
-           set interface internal
            set vlanid 4
+           set interface internal
            set ip 10.200.0.91 255.255.255.240
-           set allowaccess ping ssh
+           set allowaccess ping ssh snmp
            config ipv6
                set ip6-address fd00:db8:201::40b/120
            end
@@ -1075,11 +1208,30 @@ host number 12: `10.200.0.92` and `fd00:db8:201::40c`).
    end
    ```
 
+   Set `vlanid` before `interface`. On the 7.6.0 interim FIPS-CC build of
+   Lab 202, `set interface internal` first printed a `command parse error` line; the
+   SVI still came up on `internal`, and with `vlanid` first the line did
+   not appear.
+
+   On a switch that already has a default route (another lab's, for
+   example), do not add a second one. Take the next free entry of
+   `config router static` and `config router static6` and route only the
+   lab supernet, `set dst 10.200.0.0 255.255.252.0` and
+   `set dst fd00:db8:201::/112`, through the same gateways.
+
 6. Address the out-of-band management port the same way
    (`10.200.0.11/28`, `fd00:db8:201::b/120`), reading its name from
-   `get system interface physical`.
-7. Park the unused ports (`<PORT_UNUSED>`) in VLAN 60 and set them down. Keep
-   the list in your lab notes.
+   `get system interface physical`. If you reach the switch through that
+   port already, on another management network, leave its address alone:
+   a new address ends the session you are working in. Record the address
+   it has in your lab notes and use it as the out-of-band address. Lab 202
+   kept the existing management addresses of its switches this way.
+7. Park the unused ports (`<PORT_UNUSED>`) in VLAN 60 and set them down.
+   Park only a port that is down and has no configuration of its own: show
+   each port before you change it. A port that is up, has a description, or
+   carries VLANs other than the defaults belongs to someone, so leave it.
+   Keep two lists in your lab notes: the parked ports, and the ports you
+   reserve for the labs (test endpoints, routed links), which stay enabled.
 
 **Expected result.** `execute ping 10.200.0.81` and `execute ping6
 fd00:db8:201::401` succeed from the switch, and `admin-201` reaches
@@ -1090,29 +1242,75 @@ fd00:db8:201::401` succeed from the switch, and `admin-201` reaches
 Goal: authentication, logging, time, SNMPv3, flow export, and backup, each
 proven.
 
-1. RADIUS and a group (P1, P2). Use the lab values from Lab 999.2:
+Several secrets go into the switch in this lab, and each has to match one
+on a server. Fill in where each one comes from before you start:
+
+| Switch setting | Must match | Where it is set |
+| --- | --- | --- |
+| `config user radius`: `secret` and `secondary-secret` | The `secret` of the client blocks in `clients.conf` on `svc-201a` and on `svc-201b` | Lab 999.2 step 4 |
+| `config user ldap`: `password` | The password of `uid=switchbind,ou=services` | Lab 999.2 step 8a |
+| `config system ntp`: `key` of each server | The key of key ID 1 in `/etc/chrony/chrony.keys` | Lab 999.2 step 2 |
+| `config system snmp user`: `auth-pwd` and `priv-pwd` | The two passwords of the `createUser` lines on `svc-201a` | Lab 999.2 step 8 |
+| `config system admin`: `password` of the lab administrator | No server: the local fallback password | This lab, step 6 |
+| `execute backup config sftp`: the password | The password of `backup` on `svc-201b` | Lab 999.2 step 5 |
+| Sign-in as the lab administrator | The password of `labtest` in `authorize` | Lab 999.2 step 4 |
+
+**FIPS-CC:** each `set secret`, `set password`, `set key`, `set auth-pwd`,
+and `set priv-pwd` line asks for the value again. A pasted block makes the
+next pasted line the confirmation, and the line fails with
+`Entries don't match`. Type each of those lines and its confirmation by
+hand, and paste only the other lines. In Lab 202 the CLI at first rejected
+the RADIUS secret confirmation even for typed values, and the secrets were
+set in the web interface; later the same lines typed by hand worked. The
+confirmation also prints the value in the terminal, so treat every value
+typed this way as seen (Lab 999.6 step 1).
+
+1. RADIUS and a group (P1, P2). Use the lab values from Lab 999.2. One
+   entry holds both servers, the primary and the secondary, and each server
+   needs its own secret line; an entry with a `secondary-server` and no
+   `secondary-secret` cannot reach the second server:
 
    ```text
    config user radius
-       edit radius-201a
+       edit radius-201
            set server 10.200.0.42
            set secret <SECRET>
-       next
-       edit radius-201b
-           set server 10.200.0.43
-           set secret <SECRET>
+           set secondary-server 10.200.0.43
+           set secondary-secret <SECRET>
        next
    end
    config user group
        edit lab-radius
-           set member radius-201a radius-201b
+           set member radius-201
        next
    end
+   diagnose test authserver radius radius-201 pap labtest <PASSWORD>
    ```
+
+   The test prints whether the server accepted `labtest`. Lab 202 used this
+   layout, one entry with both servers, on both switches.
 
    An LDAP server as the second remote source (P1), with the bind account
    and the lab CA of Lab 999.2 step 8a. Import the lab CA on the switch
-   first (`config system certificate ca`), then:
+   first. Paste the root certificate from `/etc/ssl/lab201/ca.pem` between
+   the quotes, with its `BEGIN` and `END` lines:
+
+   ```text
+   config system certificate ca
+       edit lab201-ca
+           set ca "<PEM>"
+       next
+   end
+   get system certificate ca lab201-ca
+   ```
+
+   **FIPS-CC:** the build has no CLI command to fetch a certificate by TFTP
+   or SCP (`execute certificate ca` gives `command parse error`), so the
+   pasted PEM is the way in. Then the server, with the settings in this
+   order: `secure ldaps` before `ca-cert`, and `type regular` before
+   `username` and `password`. On the 7.6.0 interim FIPS-CC build,
+   `ca-cert` appears among the settings only once `secure` is `ldaps`, and
+   `username` and `password` only once `type` is `regular`:
 
    ```text
    config user ldap
@@ -1120,10 +1318,10 @@ proven.
            set server 10.200.0.41
            set port 636
            set secure ldaps
-           set ca-cert <LAB_CA>
+           set type regular
            set cnid uid
            set dn ou=people,dc=lab201,dc=lab
-           set type regular
+           set ca-cert lab201-ca
            set username uid=switchbind,ou=services,dc=lab201,dc=lab
            set password <SECRET>
        next
@@ -1133,15 +1331,15 @@ proven.
            set member ldap-201
        next
    end
+   diagnose test authserver ldap ldap-201 ldaptest <PASSWORD>
    ```
 
-   The attribute names follow the FortiOS form of `config user ldap`, which
-   FortiSwitchOS shares. Confirm them against the FortiSwitchOS 7.6.7 CLI
-   Reference before you type them, in particular `cnid`, `secure`, and
-   `ca-cert`. The server was proven from `ldap-201` itself; no switch has
-   bound to it yet.
+   In Lab 202 the test succeeded on both switches and named the group
+   `netadmins`.
 
-2. Syslog to both log servers (P4):
+2. Syslog to both log servers (P4). The switch opens the TLS session with a
+   certificate of its own and checks the server against the lab CA of step
+   1. Set the certificate and send from the management SVI:
 
    ```text
    config log syslogd setting
@@ -1150,6 +1348,8 @@ proven.
        set mode reliable
        set port 6514
        set enc-algorithm high
+       set certificate Fortinet_Factory
+       set source-ip 10.200.0.91
    end
    config log syslogd2 setting
        set status enable
@@ -1157,10 +1357,28 @@ proven.
        set mode reliable
        set port 6514
        set enc-algorithm high
+       set certificate Fortinet_Factory
+       set source-ip 10.200.0.91
    end
+   diagnose log test
    ```
 
-3. Authenticated NTP (P5):
+   `diagnose log test` writes a set of test events, so the log servers have
+   something to receive at once. In Lab 202, on the 7.6.0 interim FIPS-CC
+   build, the switch did not open TCP 6514 until `set certificate
+   Fortinet_Factory` was there, and it rejected the server's certificate
+   until the lab CA was imported. That build has three log server slots,
+   `syslogd`, `syslogd2`, and `syslogd3`, and no `syslogd4`; on a shared
+   switch, use the free ones. The log file on the server takes the switch's
+   address as its name, `/var/log/lab201/10.200.0.91.log`, not its host
+   name.
+
+3. Authenticated NTP (P5). The block sets no key type: a server entry
+   authenticates with SHA1 under NTPv4, its default, and with MD5 only when
+   `set ntpv3 enable` turns it to NTPv3. SHA1 matches the key of Lab 999.2
+   step 2, so leave `ntpv3` off. The key is the whole value from
+   `chrony.keys`. On a shared switch, add entries 3 and 4 instead of
+   overwriting 1 and 2:
 
    ```text
    config system ntp
@@ -1181,11 +1399,29 @@ proven.
            next
        end
    end
+   diagnose sys ntp status
    ```
 
-4. An SNMPv3 user (P6):
+   `diagnose sys ntp status` shows `synchronized: yes` and one server
+   marked `selected`. It takes about two minutes after a key change before
+   a server is selected, so wait before you change the key again. A server
+   that stays `no data` while `reachable` has a wrong key. `chronyc
+   clients` on the server lists the switch either way, so it does not
+   prove authentication.
+
+4. SNMP on the switch, then an SNMPv3 user (P6). SNMP is off for the whole
+   switch until `config system snmp sysinfo` turns it on, and a user alone
+   does not answer. Set the system description, contact, and location
+   there too, because a manager reads them as `sysDescr`, `sysContact`, and
+   `sysLocation`:
 
    ```text
+   config system snmp sysinfo
+       set status enable
+       set description <DESCRIPTION>
+       set contact-info <CONTACT>
+       set location <LOCATION>
+   end
    config system snmp user
        edit lab-snmp
            set security-level auth-priv
@@ -1201,14 +1437,19 @@ proven.
 
    The trap receiver on `svc-201a` (Lab 999.2 step 8) accepts an SNMPv3 trap
    only from an engine ID it has a `createUser -e` line for, so each switch
-   needs a line of its own. Read the engine ID of the switch with
-   `show full-configuration system snmp sysinfo` (`engine-id`), or set one
-   there with `set engine-id <HEX>`, and put the same value in the
-   `createUser -e` line of that switch on `svc-201a`. A trap from an unknown
-   engine ID is dropped without a log line, so a missing trap points here
-   first.
+   needs a line of its own. With SNMP enabled, `get system snmp sysinfo`
+   shows the engine ID of the switch (`engine-id`): `0x8000304404`
+   followed by the serial number of the switch in hexadecimal ASCII. Before
+   SNMP is enabled the field is empty. Put that value in the `createUser -e`
+   line of that switch on `svc-201a` (Lab 999.2 step 8, or
+   `add-snmptrap-users.sh`). A trap from an unknown engine ID is dropped
+   without a log line, so a missing trap points here first. Send a test trap
+   from the switch with `diagnose snmp trap send`, and look for it in
+   `/var/log/lab201/snmp/snmptrap.log`.
 
-5. Flow export (P17):
+5. Flow export (P17). The collector `flow-201` runs `nfcapd` on port 2055
+   (Lab 999.2 step 5), so the IPFIX collector uses that port. On a shared
+   switch, take the next free collector entry:
 
    ```text
    config system sflow
@@ -1223,19 +1464,44 @@ proven.
        config collectors
            edit 1
                set ip 10.200.0.50
-               set port 4739
+               set port 2055
                set transport udp
            next
        end
    end
    ```
 
-6. Point a lab administrator at the group (P2). Keep the local `admin` account
-   for recovery:
+   Both sFlow and flow export see only the traffic of ports with packet
+   sampling on, and no port has it by default. Turn it on for each port
+   whose traffic you want, for example the trunk:
+
+   ```text
+   config switch interface
+       edit <PORT_TRUNK>
+           set packet-sampler enabled
+           set packet-sample-rate 512
+           set sflow-counter-interval 10
+       next
+   end
+   ```
+
+   sFlow counter samples then arrive about every `sflow-counter-interval`
+   seconds. Flow export is slower: a flow is exported only when it expires
+   (`timeout-udp` 300 seconds, `timeout-tcp` 3600 seconds in
+   `get system flow-export`), and the templates go out every 5 minutes
+   (`template-export-period`). At 1 packet in 512, a quiet lab yields few
+   flows; use a lower rate for the test if you need more. Check the switch
+   side without a collector with `get system flow-export-data statistics`
+   (flows exported, records and packets sent, send errors) and
+   `get system flow-export-data flows`.
+
+6. Point a lab administrator at the group (P2). The labs use `labtest`, the
+   RADIUS test user of Lab 999.2 step 4. Keep the local `admin` account for
+   recovery:
 
    ```text
    config system admin
-       edit <LAB_ADMIN>
+       edit labtest
            set accprofile super_admin
            set remote-auth enable
            set remote-group lab-radius
@@ -1243,19 +1509,42 @@ proven.
    end
    ```
 
+   Then type `set password <PASSWORD>` and its confirmation by hand before
+   `next`. **FIPS-CC:** the build refuses an administrator without a local
+   password even with `remote-auth enable`: `next` prints
+   `password must be set` and discards the entry. The local password is a
+   fallback when no RADIUS server answers. Make it differ from the RADIUS
+   password of `labtest`, or a successful sign-in does not show which of
+   the two was checked.
+
 7. Prove each one:
-   - Log in over SSH as `<LAB_ADMIN>` with the RADIUS password; confirm the
-     access request in the FreeRADIUS log.
-   - `get system ntp` and `chronyc clients` on `svc-201a`.
+   - Log in over SSH as `labtest` with the RADIUS password, and confirm the
+     Access-Request and the Access-Accept on `svc-201a`, in the FreeRADIUS
+     log with `auth = yes` or in a capture of UDP 1812 (Lab 999.2 step 4).
+   - `diagnose sys ntp status` on the switch: one server `selected`.
    - From `svc-201a`: `snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A <SECRET> -x AES-256 -X <SECRET> 10.200.0.91 1.3.6.1.2.1.1`.
+   - `diagnose snmp trap send`, and the trap in
+     `/var/log/lab201/snmp/snmptrap.log` on `svc-201a`.
    - Confirm a configuration-change log line in
-     `/var/log/lab201/sw-648f-1.log` on both log servers.
-   - `execute backup config sftp baseline-648f.conf 10.200.0.51 <USER>
-     <PASSWORD>`, and confirm the file on `files-201`.
+     `/var/log/lab201/10.200.0.91.log` on both log servers.
+   - sFlow samples from the switch with `sflowtool`, and the IPFIX counters
+     of `get system flow-export-data statistics`.
+   - `execute backup config sftp upload/<FILE> 10.200.0.51 backup
+     <PASSWORD>`, and confirm the file in `/home/backup/upload/` on
+     `files-201`. The chroot lets `backup` write only under `upload/`, so
+     the file name needs that folder. The switch takes the password only as
+     the last argument, so it shows in the terminal: treat it as seen (Lab
+     999.6 step 1). If a backup stays at 0 bytes, run it again; in Lab 202
+     one first try stalled and the second worked (an MTU problem is
+     suspected, see the troubleshooting table).
 
 **Expected result.** All the checks pass on `sw-648f-1` and again on
 `sw-2048f-1`. If the AES-256 SNMP query fails, check which privacy protocol
-the manager supports and note it for the SNMP requirement lab.
+the manager supports and note it for the SNMP requirement lab. In Lab 202
+everything passed on both switches except IPFIX: the packets reached
+`nfcapd` and the switch reported no send errors, but `nfdump` stored no
+flows (the records showed protocol 0). Treat IPFIX as unproven until a lab
+shows stored flows.
 
 ### Lab 999.5 — Build the routed links and the peers
 
@@ -1274,13 +1563,21 @@ Goal: L1 to L5 up, with each peer reachable by its loopback.
            set ip 10.200.0.160 255.255.255.254
            config ipv6
                set ip6-address fd00:db8:201::900/127
+               set ip6-allowaccess ping
            end
        next
    end
    ```
 
    and give `sw-2048f-1` the other end of L5 (`10.200.0.169/31`,
-   `fd00:db8:201::909/127`).
+   `fd00:db8:201::909/127`). Without `ip6-allowaccess ping` the switch end
+   does not answer an IPv6 ping; in Lab 202 the links answered over IPv6
+   only after it was set on every link interface. On a shared switch, check
+   with `show system interface` that no other switch already holds a link
+   address (a leftover from an earlier build, for example): Lab 202 found
+   such leftovers, and IPv6 duplicate address detection failed on the new
+   interfaces until they were removed. After you add an IPv6 address, wait a
+   few seconds for duplicate address detection to finish before you ping.
 3. Build `rtr-peer-1` and `rtr-peer-2` as small FRR virtual machines (or
    FortiGate-VMs). Give each its link addresses, its loopback
    (`10.200.0.221/32` and `fd00:db8:201::e0d/128` for peer 1;
@@ -1296,14 +1593,24 @@ Goal: L1 to L5 up, with each peer reachable by its loopback.
 
 Goal: a saved state that every lab starts from.
 
-1. On each switch, save the configuration on the flash and off the switch:
+1. First replace every secret that appeared in a terminal during the build
+   (the FIPS-CC confirmations of Lab 999.4, the SFTP password, a value
+   pasted on a command line), on the switch and on the server it matches,
+   so that the baseline holds no value anyone has seen. Then, on each
+   switch, save the configuration on the flash and off the switch, with one
+   file per switch:
 
    ```text
    execute backup config flash baseline-201
-   execute backup config sftp baseline-648f.conf 10.200.0.51 <USER> <PASSWORD>
+   execute backup config sftp upload/baseline-201-sw-648f-1.conf 10.200.0.51 backup <PASSWORD>
    ```
 
-2. Snapshot every virtual machine and name the snapshot `baseline-201`.
+   The file name is `baseline-<LAB>-<SWITCH>.conf`, so the files of the two
+   switches, and of two labs, never overwrite each other.
+
+2. Snapshot every virtual machine with the script of your platform, as in
+   Lab 999.2 step 9. The snapshot is `baseline-201`, or the next free
+   `baseline-201-<N>`.
 3. To reset between labs, restore the virtual machine snapshots and reload the
    baseline configuration from `files-201`. Use the commands in the FortiSwitchOS
    CLI Reference (`execute restore config`) and confirm the result with

@@ -2472,6 +2472,43 @@ places, and both were changed by hand:
   "Chapter 02". The check did not read the text of a link before. The text
   now names the volume.
 
+### What the Lab 202 build taught Chapter 999, 2026-12-09
+
+Lab 202 ran Chapter 999 on two FS-2048F switches with FortiSwitchOS 7.6.0
+interim (FIPS-CC), on switches that Lab 201 already used. Chapter 999 now
+carries what that run found:
+
+- **Shared switches.** Read the running configuration before you write,
+  confirm the wiring with LLDP, take the next free table entry or syslog
+  slot, and route only the lab supernet.
+- **Lab 999.3.** The inter-switch links and `internal` carry the lab
+  VLANs, `vlanid` comes before `interface`, an existing management address
+  that is the access path stays, only unused and unconfigured ports are
+  parked, and the management SVI allows ping, SSH, and SNMP from the start.
+- **Lab 999.4.** A table of which secret goes where. One RADIUS entry with
+  a secondary server, the lab CA pasted into `config system certificate
+  ca`, syslog over TLS in a free slot with `Fortinet_Factory`, NTP checked
+  with `diagnose sys ntp status`, switch-wide SNMP with the engine ID
+  format and a test trap, sFlow and IPFIX with their export timers and the
+  IPFIX port where `nfcapd` listens (2055), and the LDAP set order.
+- **FIPS-CC notes in the steps.** Typing secrets, a local password for an
+  administrator with remote authentication, and no CLI fetch of a CA
+  certificate.
+- **Services.** BlastRADIUS hardening in `clients.conf`, AES-256 for the
+  trap user, the `/srv/tftp` owner, and the three tools in
+  `common/tools/`.
+- **Troubleshooting.** Rows for the shared secret, logins that are not
+  logged, the guest MTU, SNMP timeouts, an empty trap log, IPv6 on the
+  routed links, and globs under `sudo`.
+
+A review checked every command against the session transcript and found
+no wrong syntax. It corrected the gap between the two switches' log times
+to two hours, the exact parse-error text, the largest ping that passes at
+MTU 1496 (1468), and the description of the IPFIX ports. Lab 202 did not
+run `set timezone` or `admintimeout`, and its IPFIX collector stored no
+flows, so the chapter says so. Chapters 05, 07, and 90 of this volume
+still use the earlier RADIUS entry names and IPFIX port.
+
 ## Validation and Troubleshooting
 
 To check this volume:
