@@ -381,6 +381,12 @@ The owner asked that a checklist item of a lab benchmark hold every field of a S
 
 Both self-tests pass (`make-xccdf.py` 20 checks, `make-ckl.py` 37), and `check_lab_scripts.py` writes 10 benchmarks with 572 rules. A FortiSwitch Layer 2 checklist written from the new benchmark fills the same fields as one written from the Layer 2 Switch SRG, and fills the legacy IDs of all 33 rules. No benchmark was opened in STIG Viewer.
 
+### Checklist items as STIG Viewer shows them, 2026-12-09
+
+The owner gave an item of the Cisco IOS XE Switch STIG as STIG Viewer shows it and asked for the lab benchmarks in that layout, in a readable file, in the checklists, and in the lab chapters. A new script, `common/make-stig-doc.py`, reads a benchmark and the CCI list of DISA (`U_CCI_List.zip`, downloaded from the DoD Cyber Exchange with the owner's approval) and writes the items to a Markdown file and an HTML file beside the benchmark. With `--chapters` it writes a generated *Checklist Items* section into each lab chapter, between two comment lines, after *Lab Verification*. In a chapter an item links to its lab for the check text and the fix text, which are in the same chapter. The lab readers stop at that section's heading, and the benchmarks written after the change were the same as those before it.
+
+The checklists did not change. The .ckl format of STIG Viewer 2 and the .cklb format of STIG Viewer 3 hold CCI numbers only, and STIG Viewer shows the definitions from its own copy of the CCI list. The FortiSwitch chapters of Volume CCI were the first to get the section: 185 items in Chapters 04 to 07. Markdownlint and the spell check pass on them, with eight words of DISA's discussions added to the dictionary. No item was opened in STIG Viewer.
+
 ### What was tested, and what was not
 
 The checks of this table ran on 2026-11-23, on a local copy of the published folder, except the last row. On 2026-11-24 the self-test, the walkthrough test, the check of the lab scripts, and `validate.sh` ran again, and the table of section 6 was tried by hand. They ran once more on the same day, after each lab network took a block of its own size, and section 6 was tried by hand again.

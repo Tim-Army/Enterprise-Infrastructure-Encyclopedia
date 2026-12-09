@@ -605,6 +605,19 @@ Read this before you use a benchmark:
 - **Not opened in STIG Viewer.** Each file is valid against the XCCDF 1.1.4 schema and has the layout of a benchmark of DISA, and the stylesheet that DISA ships with a STIG renders every rule of it. No benchmark had been opened in STIG Viewer when this was written.
 - **`make-xccdf.py` needs `make-ckl.py` beside it.** It uses its readers for the lab chapters and for the files of DISA.
 
+### Read the benchmarks as STIG checklist items
+
+`common/make-stig-doc.py` lays out every rule of a benchmark as STIG Viewer shows an item of a STIG: Group ID, Rule ID, STIG ID, SRG ID, Severity, Legacy IDs, Classification, Rule Title, Discussion, Check Text, Fix Text, and each CCI with its definition and the NIST SP 800-53 controls it maps to. It writes a Markdown file and an HTML file beside each benchmark.
+
+```text
+python common/make-stig-doc.py --benchmarks benchmarks --cci U_CCI_List.zip
+python common/make-stig-doc.py --benchmarks benchmarks --cci U_CCI_List.zip --only FortiSwitch --chapters <the volumes folder of the repository>
+```
+
+A benchmark holds the CCI numbers but not their definitions, and STIG Viewer reads those from the CCI list of DISA. So does this script: download `U_CCI_List.zip` from the DoD Cyber Exchange and name it with `--cci`. Without it an item shows its CCI numbers only. A checklist (.ckl or .cklb) has no field for a CCI definition either; STIG Viewer shows it from its own copy of the list.
+
+With `--chapters`, the script also writes a *Checklist Items* section into each lab chapter, after *Lab Verification*. There an item gives its fields, the discussion of DISA, and its CCIs, and links to its lab for the check text and the fix text. A new run replaces the section, so run `make-xccdf.py` first.
+
 ## What is in `common/`
 
 - `lab201-vms.json` lists the twelve machines, their sizes, networks, and IPv4
@@ -618,6 +631,9 @@ Read this before you use a benchmark:
   lab chapters that it reads.
 - `make-xccdf.py` writes benchmarks (XCCDF files) for the lab products from the
   lab chapters. They are not STIGs.
+- `make-stig-doc.py` lays out the rules of those benchmarks as STIG checklist
+  items, with the CCI definitions of DISA, in Markdown and HTML files and in the
+  lab chapters.
 
 The published copy of this folder also has `diagrams/lab-topology.svg` and `lab-topology.png`, the Chapter 999 network diagram. The site build adds them, so they are not in the repository copy of this folder. The zip that the Lab Selector makes holds a picture of your own build in their place, which the page draws.
 

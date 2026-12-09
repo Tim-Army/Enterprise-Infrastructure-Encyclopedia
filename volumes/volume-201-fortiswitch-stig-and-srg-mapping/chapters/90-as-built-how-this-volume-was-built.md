@@ -177,6 +177,12 @@ workbook were kept outside the repository before each change.
    (`set arp-inspection-trust trusted`), which v2 had dropped. Every CLI
    Reference is named "FortiSwitchOS", without a file extension. A stray
    space before `;` was removed from the custom automation action command.
+10. **Checklist items in the lab chapters (2026-12-09).** Chapters 04 to 07
+   end with a generated *Checklist Items* section: each requirement as an
+   item of the lab benchmark, laid out as STIG Viewer shows a STIG, with
+   its STIG ID, legacy IDs, and each CCI with its definition and NIST SP
+   800-53 controls from the CCI list of DISA. Volume CMI's
+   `make-stig-doc.py` writes the section; a new run replaces it.
 
 ### Reference and Page columns in Chapters 01 to 03
 

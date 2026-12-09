@@ -270,6 +270,249 @@ Complete this sign-off once Labs 7.1 to 7.4 have been run end to end, including 
 - **Lab verified by:** *pending*
 - **Date:** *pending*
 
+<!-- checklist-items: written by make-stig-doc.py from the benchmark of this chapter; a new run replaces this section -->
+
+## Checklist Items
+
+Each requirement of this chapter as an item of the benchmark *FortiSwitch AAA Services SRG Lab Benchmark (not a DISA STIG)* (Version: 1 Release: 1 Benchmark Date: 09 Dec 2026), laid out as STIG Viewer shows a STIG. These items come from a benchmark of the Enterprise Infrastructure Encyclopedia. They are not a STIG, and DISA has not reviewed them. The check text and the fix text of an item are the parts of its lab named below; the benchmark and the files `make-stig-doc.py` writes beside it hold them in full. The CCI definitions and their NIST SP 800-53 references are those of the CCI list of DISA.
+
+### FSW-AA-000040 — SRG-APP-000172-AAA-000520
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-APP-000172-AAA-000520 |
+| Rule ID | SV-FSW-APP-000172-AAA-000520r1 |
+| STIG ID | FSW-AA-000040 |
+| SRG ID | SRG-APP-000172-AAA-000520 |
+| Severity | CAT I |
+| Legacy IDs | SV-204672, V-204672 |
+| Classification | Unclassified |
+
+**Rule Title:** AAA Services must be configured to encrypt transmitted credentials using a FIPS-validated cryptographic module.
+
+**Discussion:**
+
+Passwords need to be protected at all times and encryption is the standard method for protecting passwords. If passwords are not encrypted, they can be plainly read (i.e., clear text) and easily compromised.
+
+AAA Services can accomplish this by making direct function calls to encryption modules or by leveraging operating system encryption capabilities.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 7.1](#lab-71--encrypt-radius-credentials-with-radsec-tls). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 7.1](#lab-71--encrypt-radius-credentials-with-radsec-tls).
+
+**CCIs:**
+
+**CCI-000197**: For password-based authentication, transmit passwords only over cryptographically-protected channels.
+
+- NIST SP 800-53 :: IA-5 (1) (c)
+- NIST SP 800-53A :: IA-5 (1).1 (v)
+- NIST SP 800-53 Revision 4 :: IA-5 (1) (c)
+- NIST SP 800-53 Revision 5 :: IA-5 (1) (c)
+
+### FSW-AA-000020 — SRG-APP-000142-AAA-000020
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-APP-000142-AAA-000020 |
+| Rule ID | SV-FSW-APP-000142-AAA-000020r1 |
+| STIG ID | FSW-AA-000020 |
+| SRG ID | SRG-APP-000142-AAA-000020 |
+| Severity | CAT I |
+| Legacy IDs | SV-204658, V-204658 |
+| Classification | Unclassified |
+
+**Rule Title:** AAA Services must be configured to use protocols that encrypt credentials when authenticating clients, as defined in the PPSM CAL and vulnerability assessments.
+
+**Discussion:**
+
+Authentication protection of the client credentials (specifically the password or shared secret) prevents unauthorized access to resources. The RADIUS protocol encrypts the password field in the access-request packet, from the client to the AAA server. The remainder of the packet is unencrypted. Other information, such as username, authorized services, and accounting, can be captured by a third-party. TACACS+ encrypts the entire body of the packet but leaves a standard TACACS+ header. Within the header is a field that indicates whether the body is encrypted or not. Other protocols have similar protections. When unencrypted credentials are passed, adversaries can gain access to resources.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 7.1](#lab-71--encrypt-radius-credentials-with-radsec-tls). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 7.1](#lab-71--encrypt-radius-credentials-with-radsec-tls).
+
+**CCIs:**
+
+**CCI-000382**: Configure the system to prohibit or restrict the use of organization-defined prohibited or restricted functions, system ports, protocols, software, and/or services.
+
+- NIST SP 800-53 :: CM-7
+- NIST SP 800-53A :: CM-7.1 (iii)
+- NIST SP 800-53 Revision 4 :: CM-7 b
+- NIST SP 800-53 Revision 5 :: CM-7 b
+
+### FSW-AA-000030 — SRG-APP-000158-AAA-000420
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-APP-000158-AAA-000420 |
+| Rule ID | SV-FSW-APP-000158-AAA-000420r1 |
+| STIG ID | FSW-AA-000030 |
+| SRG ID | SRG-APP-000158-AAA-000420 |
+| Severity | CAT II |
+| Legacy IDs | SV-204663, V-204663 |
+| Classification | Unclassified |
+
+**Rule Title:** AAA Services used for 802.1x must be configured to uniquely identify network endpoints (supplicants) before the authenticator establishes any connection.
+
+**Discussion:**
+
+Without identifying devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity.
+
+For distributed architectures (e.g., service-oriented architectures), the decisions regarding the validation of identification claims may be made by services separate from the services acting on those decisions. In such situations, it is necessary to provide the identification decisions (as opposed to the actual identifiers) to the services that need to act on those decisions.
+
+This requirement applies to applications that connect either locally, remotely, or through a network to an endpoint device (including but not limited to workstations, printers, servers [outside a datacenter], VoIP phones, VTC CODECs). Gateways and SOA applications are examples of where this requirement would apply.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 7.2](#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 7.2](#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type).
+
+**CCIs:**
+
+**CCI-000778**: Uniquely identify organization-defined devices and/or types of devices before establishing a local, remote, and/or network connection.
+
+- NIST SP 800-53 :: IA-3
+- NIST SP 800-53A :: IA-3.1 (ii)
+- NIST SP 800-53 Revision 4 :: IA-3
+- NIST SP 800-53 Revision 5 :: IA-3
+
+### FSW-AA-000050 — SRG-APP-000394-AAA-000430
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-APP-000394-AAA-000430 |
+| Rule ID | SV-FSW-APP-000394-AAA-000430r1 |
+| STIG ID | FSW-AA-000050 |
+| SRG ID | SRG-APP-000394-AAA-000430 |
+| Severity | CAT II |
+| Legacy IDs | SV-204693, V-204693 |
+| Classification | Unclassified |
+
+**Rule Title:** AAA Services used for 802.1x must be configured to authenticate network endpoint devices (supplicants) before the authenticator establishes any connection.
+
+**Discussion:**
+
+Without authenticating devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity.
+
+For distributed architectures (e.g., service-oriented architectures), the decisions regarding the validation of authentication claims may be made by services separate from the services acting on those decisions. In such situations, it is necessary to provide authentication decisions (as opposed to the actual authenticators) to the services that need to act on those decisions.
+
+This requirement applies to applications that connect either locally, remotely, or through a network to an endpoint device (including but not limited to workstations, printers, servers [outside a datacenter], VoIP phones, VTC CODECs). Gateways and SOA applications are examples of where this requirement would apply.
+
+Device authentication is a solution enabling an organization to manage devices. It is an additional layer of authentication ensuring only specific pre-authorized devices can access the system.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 7.2](#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 7.2](#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type).
+
+**CCIs:**
+
+**CCI-001958**: Authenticate organization-defined devices and/or types of devices before establishing a local, remote, and/or network connection.
+
+- NIST SP 800-53 Revision 4 :: IA-3
+- NIST SP 800-53 Revision 5 :: IA-3
+
+### FSW-AA-000060 — SRG-APP-000516-AAA-000440
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-APP-000516-AAA-000440 |
+| Rule ID | SV-FSW-APP-000516-AAA-000440r1 |
+| STIG ID | FSW-AA-000060 |
+| SRG ID | SRG-APP-000516-AAA-000440 |
+| Severity | CAT II |
+| Legacy IDs | SV-204698, V-204698 |
+| Classification | Unclassified |
+
+**Rule Title:** AAA Services used for 802.1x must be configured to use secure Extensible Authentication Protocol (EAP), such as EAP-TLS, EAP-TTLS, and PEAP.
+
+**Discussion:**
+
+Additional new EAP methods/types are still being proposed. However, the three being considered secure are EAP-TLS, EAP-TTLS, and PEAP. PEAP is the preferred EAP type to be used in DoW for its ability to support a greater number of operating systems and its capability to transmit statement of health information, per NSA NAC study.
+
+Lightweight EAP (LEAP) is a CISCO proprietary protocol providing an easy-to-deploy one-password authentication. LEAP is vulnerable to dictionary attacks. A "man in the middle" can capture traffic, identify a password, and then use it to access a WLAN. LEAP is inappropriate and does not provide sufficient security for use on DoW networks.
+
+EAP-MD5 is functionally similar to CHAP and is susceptible to eavesdropping because the password credentials are sent as a hash (not encrypted). In addition, server administrators would be required to store unencrypted passwords on their servers violating other security policies. EAP-MD5 is inappropriate and does not provide sufficient security for use on DoW networks.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 7.2](#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 7.2](#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-AA-000010 — SRG-APP-000023-AAA-000030
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-APP-000023-AAA-000030 |
+| Rule ID | SV-FSW-APP-000023-AAA-000030r1 |
+| STIG ID | FSW-AA-000010 |
+| SRG ID | SRG-APP-000023-AAA-000030 |
+| Severity | CAT II |
+| Legacy IDs | SV-204636, V-204636 |
+| Classification | Unclassified |
+
+**Rule Title:** AAA Services must be configured to provide automated account management functions.
+
+**Discussion:**
+
+Enterprise environments make account management challenging and complex. A manual process for account management functions adds the risk of a potential oversight or other error. A comprehensive account management process that includes automation helps to ensure accounts designated as requiring attention are consistently and promptly addressed. Examples include, but are not limited to, using automation to disable inactive accounts after a specified time period, or to lock accounts after a specified number of unsuccessful attempts at logon.
+
+AAA Services must be configured to automatically provide account management functions, and these functions must immediately enforce the organization's current account policy. The automated mechanisms may reside within AAA Services or may be directory services providing automated account management externally. Automated mechanisms may be composed of differing technologies that when placed together contain an overall automated mechanism supporting an organization's automated account management requirements.
+
+Account management functions include assignment of role membership; identifying account type; specifying user access authorizations (i.e., privileges); account removal, update, or termination; and administrative alerts. The use of automated mechanisms can include, for example, using email or text messaging to automatically notifying account managers when users are terminated or transferred; using the information system to monitor account usage; and using automated telephonic notification to report atypical system account usage.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 7.3](#lab-73--automated-account-management-with-radius-accounting). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 7.3](#lab-73--automated-account-management-with-radius-accounting).
+
+**CCIs:**
+
+**CCI-000015**: Support the management of system accounts using organization-defined automated mechanisms.
+
+- NIST SP 800-53 :: AC-2 (1)
+- NIST SP 800-53A :: AC-2 (1).1
+- NIST SP 800-53 Revision 4 :: AC-2 (1)
+- NIST SP 800-53 Revision 5 :: AC-2 (1)
+
+### FSW-AA-000070 — SRG-APP-000516-AAA-000640
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-APP-000516-AAA-000640 |
+| Rule ID | SV-FSW-APP-000516-AAA-000640r1 |
+| STIG ID | FSW-AA-000070 |
+| SRG ID | SRG-APP-000516-AAA-000640 |
+| Severity | CAT II |
+| Legacy IDs | SV-204701, V-204701 |
+| Classification | Unclassified |
+
+**Rule Title:** AAA Services must be configured to use a unique shared secret for communication (i.e. RADIUS, TACACS+) with clients requesting authentication services.
+
+**Discussion:**
+
+Using standardized authentication protocols such as RADIUS, TACACS+, and Kerberos, an authentication server provides centralized and robust authentication services for the management of network components. An authentication server is very scalable as it supports many user accounts and authentication sessions with the network components.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 7.4](#lab-74--unique-shared-secret-for-each-radius-and-tacacs-client). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 7.4](#lab-74--unique-shared-secret-for-each-radius-and-tacacs-client).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+<!-- end of checklist-items -->
+
 ## Summary and Completion Checklist
 
 This chapter proves the seven AAA Services SRG requirements that land on a FortiSwitch: RADIUS over TLS with certificate validation and a capture that shows the credentials are encrypted, 802.1X with a secure EAP type, RADIUS accounting for automated account management, and a unique shared secret for each client.

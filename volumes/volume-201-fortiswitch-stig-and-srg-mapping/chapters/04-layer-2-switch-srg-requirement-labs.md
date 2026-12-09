@@ -652,6 +652,1071 @@ Complete this sign-off once Labs 4.1 to 4.9 have been run end to end, including 
 - **Lab verified by:** *pending*
 - **Date:** *pending*
 
+<!-- checklist-items: written by make-stig-doc.py from the benchmark of this chapter; a new run replaces this section -->
+
+## Checklist Items
+
+Each requirement of this chapter as an item of the benchmark *FortiSwitch Layer 2 Switch SRG Lab Benchmark (not a DISA STIG)* (Version: 1 Release: 1 Benchmark Date: 09 Dec 2026), laid out as STIG Viewer shows a STIG. These items come from a benchmark of the Enterprise Infrastructure Encyclopedia. They are not a STIG, and DISA has not reviewed them. The check text and the fix text of an item are the parts of its lab named below; the benchmark and the files `make-stig-doc.py` writes beside it hold them in full. The CCI definitions and their NIST SP 800-53 references are those of the CCI list of DISA.
+
+### FSW-L2-000030 — SRG-NET-000148-L2S-000015
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000148-L2S-000015 |
+| Rule ID | SV-FSW-NET-000148-L2S-000015r1 |
+| STIG ID | FSW-L2-000030 |
+| SRG ID | SRG-NET-000148-L2S-000015 |
+| Severity | CAT I |
+| Legacy IDs | SV-206647, V-206647 |
+| Classification | Unclassified |
+
+**Rule Title:** Identify and authenticate every endpoint before it connects
+
+**Discussion:**
+
+Controlling LAN access via 802.1x authentication can assist in preventing a malicious user from connecting an unauthorized PC to a switch port to inject or receive data from the network without detection.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.1](#lab-41--authenticate-every-endpoint-8021x-and-mac-authentication-bypass). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.1](#lab-41--authenticate-every-endpoint-8021x-and-mac-authentication-bypass).
+
+**CCIs:**
+
+**CCI-000778**: Uniquely identify organization-defined devices and/or types of devices before establishing a local, remote, and/or network connection.
+
+- NIST SP 800-53 :: IA-3
+- NIST SP 800-53A :: IA-3.1 (ii)
+- NIST SP 800-53 Revision 4 :: IA-3
+- NIST SP 800-53 Revision 5 :: IA-3
+
+### FSW-L2-000100 — SRG-NET-000343-L2S-000016
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000343-L2S-000016 |
+| Rule ID | SV-FSW-NET-000343-L2S-000016r1 |
+| STIG ID | FSW-L2-000100 |
+| SRG ID | SRG-NET-000343-L2S-000016 |
+| Severity | CAT II |
+| Legacy IDs | SV-206653, V-206653 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must authenticate all network-connected endpoint devices before establishing any connection.
+
+**Discussion:**
+
+Without authenticating devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity.
+
+For distributed architectures (e.g., service-oriented architectures), the decisions regarding the validation of authentication claims may be made by services separate from the services acting on those decisions. In such situations, it is necessary to provide authentication decisions (as opposed to the actual authenticators) to the services that need to act on those decisions.
+
+This requirement applies to applications that connect either locally, remotely, or through a network to an endpoint device (including, but not limited to, workstations, printers, servers (outside a datacenter), VoIP Phones, and VTC CODECs). Gateways and SOA applications are examples of where this requirement would apply.
+
+Device authentication is a solution enabling an organization to manage devices. It is an additional layer of authentication ensuring only specific pre-authorized devices can access the system.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
+
+**CCIs:**
+
+**CCI-001958**: Authenticate organization-defined devices and/or types of devices before establishing a local, remote, and/or network connection.
+
+- NIST SP 800-53 Revision 4 :: IA-3
+- NIST SP 800-53 Revision 5 :: IA-3
+
+### FSW-L2-000010 — SRG-NET-000057-L2S-000005
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000057-L2S-000005 |
+| Rule ID | SV-FSW-NET-000057-L2S-000005r1 |
+| STIG ID | FSW-L2-000010 |
+| SRG ID | SRG-NET-000057-L2S-000005 |
+| Severity | CAT II |
+| Legacy IDs | SV-278980, V-278980 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined.
+
+**Discussion:**
+
+If the layer 2 switch does not dynamically reconfigure the data security attributes as data is created and combined, there is the possibility that the security attributes will not correctly reflect the data with which they are associated.
+
+Security attributes are abstractions representing the basic properties or characteristics of an entity (e.g., subjects and objects) with respect to safeguarding information. These attributes are typically associated with internal data structures (e.g., data records, buffers, files) within the application and are used to enable the implementation of access control and flow control policies, reflect special dissemination, handling or distribution instructions, or support other aspects of the information security policy. Organizations define the security attributes of their data (e.g., classified, CUI). Examples of security labels for packets include traffic flow (e.g., source, destination, and protocol combination); traffic classification based on QoS markings for preferred treatment; and VLAN identification.
+
+When data is created and/or combined, data security attributes defined by organizational policy must be dynamically created and/or updated to reflect the potential change in data sensitivity and characteristics. Dynamic association of security attributes is appropriate whenever the security characteristics of information changes over time. Security attributes may change, for example, due to information aggregation issues (i.e., the security characteristics of individual information elements are different from the combined elements), changes in individual access authorizations (i.e., privileges), and changes in the security category of information.
+
+This requirement also applies to Zero Trust initiatives.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
+
+**CCIs:**
+
+**CCI-001424**: Dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined.
+
+- NIST SP 800-53 :: AC-16 (1)
+- NIST SP 800-53A :: AC-16 (1).1
+- NIST SP 800-53 Revision 4 :: AC-16 (1)
+- NIST SP 800-53 Revision 5 :: AC-16 (1)
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000310 — SRG-NET-000520-L2S-000105
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000520-L2S-000105 |
+| Rule ID | SV-FSW-NET-000520-L2S-000105r1 |
+| STIG ID | FSW-L2-000310 |
+| SRG ID | SRG-NET-000520-L2S-000105 |
+| Severity | CAT II |
+| Legacy IDs | SV-278987, V-278987 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined.
+
+**Discussion:**
+
+If the layer 2 switch does not dynamically reconfigure the data security attributes as data is created and combined, there is the possibility that the security attributes will not correctly reflect the data with which they are associated.
+
+Security attributes are abstractions representing the basic properties or characteristics of an entity (e.g., subjects and objects) with respect to safeguarding information. These attributes are typically associated with internal data structures (e.g., data records, buffers, and files) within the application and are used to enable the implementation of access control and flow control policies, reflect special dissemination, handling or distribution instructions, or support other aspects of the information security policy. Organizations define the security attributes of their data (e.g., classified and CUI). Security labels for packets may include traffic flow information (e.g., source, destination, protocol combination); traffic classification based on QoS markings for preferred treatment; and VLAN identification.
+
+When data is created and/or combined, data security attributes defined by organizational policy must be dynamically created and/or updated to reflect the potential change in data sensitivity and characteristics. Dynamic association of security attributes is appropriate whenever the security characteristics of information changes over time. Security attributes may change due to information aggregation issues (i.e., the security characteristics of individual information elements are different from the combined elements); changes in individual access authorizations (i.e., privileges); or changes in the security category of information.
+
+This requirement also applies to Zero Trust initiatives.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
+
+**CCIs:**
+
+**CCI-002272**: Dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined.
+
+- NIST SP 800-53 Revision 4 :: AC-16 (1)
+- NIST SP 800-53 Revision 5 :: AC-16 (1)
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000320 — SRG-NET-000715-L2S-000120
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000715-L2S-000120 |
+| Rule ID | SV-FSW-NET-000715-L2S-000120r1 |
+| STIG ID | FSW-L2-000320 |
+| SRG ID | SRG-NET-000715-L2S-000120 |
+| Severity | CAT II |
+| Legacy IDs | SV-263667, V-263667 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions.
+
+**Discussion:**
+
+Separating critical system components and functions from other noncritical system components and functions through separate subnetworks may be necessary to reduce susceptibility to a catastrophic or debilitating breach or compromise that results in system failure. For example, physically separating the command and control function from the in-flight entertainment function through separate subnetworks in a commercial aircraft provides an increased level of assurance in the trustworthiness of critical system functions.
+
+This requirement also applies to Zero Trust initiatives.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
+
+**CCIs:**
+
+**CCI-004891**: Implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions.
+
+- NIST SP 800-53 Revision 5 :: SC-7 (29)
+
+### FSW-L2-000110 — SRG-NET-000362-L2S-000021
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000362-L2S-000021 |
+| Rule ID | SV-FSW-NET-000362-L2S-000021r1 |
+| STIG ID | FSW-L2-000110 |
+| SRG ID | SRG-NET-000362-L2S-000021 |
+| Severity | CAT III |
+| Legacy IDs | SV-206654, V-206654 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable Root Guard on ports facing access switches
+
+**Discussion:**
+
+Spanning Tree Protocol (STP) does not provide any means for the network administrator to securely enforce the topology of the switched network. Any switch can be the root bridge in a network. However, a more optimal forwarding topology places the root bridge at a specific predetermined location. With the standard STP, any bridge in the network with a lower bridge ID takes the role of the root bridge. The administrator cannot enforce the position of the root bridge but can set the root bridge priority to 0 in an effort to secure the root bridge position.
+
+The root guard feature provides a way to enforce the root bridge placement in the network. If the bridge receives superior STP Bridge Protocol Data Units (BPDUs) on a root guard-enabled port, root guard moves this port to a root-inconsistent STP state and no traffic can be forwarded across this port while it is in this state. To enforce the position of the root bridge it is imperative that root guard is enabled on all ports where the root bridge should never appear.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+
+**CCIs:**
+
+**CCI-002385**: Protect against or limit the effects of organization-defined types of denial-of-service events.
+
+- NIST SP 800-53 Revision 4 :: SC-5
+- NIST SP 800-53 Revision 5 :: SC-5 a
+
+### FSW-L2-000120 — SRG-NET-000362-L2S-000022
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000362-L2S-000022 |
+| Rule ID | SV-FSW-NET-000362-L2S-000022r1 |
+| STIG ID | FSW-L2-000120 |
+| SRG ID | SRG-NET-000362-L2S-000022 |
+| Severity | CAT II |
+| Legacy IDs | SV-206655, V-206655 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable BPDU Guard on user-facing and untrusted ports
+
+**Discussion:**
+
+If a rogue switch is introduced into the topology and transmits a Bridge Protocol Data Unit (BPDU) with a lower bridge priority than the existing root bridge, it will become the new root bridge and cause a topology change, rendering the network in a suboptimal state. The STP PortFast BPDU guard enhancement allows network designers to enforce the STP domain borders and keep the active topology predictable. The devices behind the ports that have STP PortFast enabled are not able to influence the STP topology. At the reception of BPDUs, the BPDU guard operation disables the port that has PortFast configured. The BPDU guard transitions the port into errdisable state and sends a log message.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+
+**CCIs:**
+
+**CCI-002385**: Protect against or limit the effects of organization-defined types of denial-of-service events.
+
+- NIST SP 800-53 Revision 4 :: SC-5
+- NIST SP 800-53 Revision 5 :: SC-5 a
+
+### FSW-L2-000130 — SRG-NET-000362-L2S-000023
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000362-L2S-000023 |
+| Rule ID | SV-FSW-NET-000362-L2S-000023r1 |
+| STIG ID | FSW-L2-000130 |
+| SRG ID | SRG-NET-000362-L2S-000023 |
+| Severity | CAT II |
+| Legacy IDs | SV-206656, V-206656 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable STP Loop Guard
+
+**Discussion:**
+
+The Spanning Tree Protocol (STP) loop guard feature provides additional protection against STP loops. An STP loop is created when an STP blocking port in a redundant topology erroneously transitions to the forwarding state. In its operation, STP relies on continuous reception and transmission of BPDUs based on the port role. The designated port transmits BPDUs, and the non-designated port receives BPDUs. When one of the ports in a physically redundant topology no longer receives BPDUs, the STP conceives that the topology is loop free. Eventually, the blocking port from the alternate or backup port becomes a designated port and moves to a forwarding state. This situation creates a loop. The loop guard feature makes additional checks. If BPDUs are not received on a non-designated port and loop guard is enabled, that port is moved into the STP loop-inconsistent blocking state.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+
+**CCIs:**
+
+**CCI-002385**: Protect against or limit the effects of organization-defined types of denial-of-service events.
+
+- NIST SP 800-53 Revision 4 :: SC-5
+- NIST SP 800-53 Revision 5 :: SC-5 a
+
+### FSW-L2-000200 — SRG-NET-000512-L2S-000003
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000003 |
+| Rule ID | SV-FSW-NET-000512-L2S-000003r1 |
+| STIG ID | FSW-L2-000200 |
+| SRG ID | SRG-NET-000512-L2S-000003 |
+| Severity | CAT II |
+| Legacy IDs | SV-206663, V-206663 |
+| Classification | Unclassified |
+
+**Rule Title:** Run Rapid STP where VLANs span switches with redundant links
+
+**Discussion:**
+
+Spanning Tree Protocol (STP) is implemented on bridges and switches to prevent layer 2 loops when a broadcast domain spans multiple bridges and switches and when redundant links are provisioned to provide high availability in case of link failures. Convergence time can be significantly reduced using Rapid STP (802.1w) instead of STP (802.1d), resulting in improved availability. Rapid STP should be deployed by implementing either Rapid Per-VLAN-Spanning-Tree (Rapid-PVST) or Multiple Spanning-Tree Protocol (MSTP), the latter scales much better when there are many VLANs.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000180 — SRG-NET-000512-L2S-000001
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000001 |
+| Rule ID | SV-FSW-NET-000512-L2S-000001r1 |
+| STIG ID | FSW-L2-000180 |
+| SRG ID | SRG-NET-000512-L2S-000001 |
+| Severity | CAT III |
+| Legacy IDs | SV-206661, V-206661 |
+| Classification | Unclassified |
+
+**Rule Title:** Configure storm control on all host-facing ports
+
+**Discussion:**
+
+A traffic storm occurs when packets flood a LAN, creating excessive traffic and degrading network performance. Traffic storm control prevents network disruption by suppressing ingress traffic when the number of packets reaches a configured threshold levels. Traffic storm control monitors ingress traffic levels on a port and drops traffic when the number of packets reaches the configured threshold level during any one-second interval.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000140 — SRG-NET-000362-L2S-000024
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000362-L2S-000024 |
+| Rule ID | SV-FSW-NET-000362-L2S-000024r1 |
+| STIG ID | FSW-L2-000140 |
+| SRG ID | SRG-NET-000362-L2S-000024 |
+| Severity | CAT II |
+| Legacy IDs | SV-206657, V-206657 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable Unknown Unicast Flood Blocking on host ports
+
+**Discussion:**
+
+Access layer switches use the Content Addressable Memory (CAM) table to direct traffic to specific ports based on the VLAN number and the destination MAC address of the frame. When a router has an Address Resolution Protocol (ARP) entry for a destination host and forwards it to the access layer switch and there is no entry corresponding to the frame's destination MAC address in the incoming VLAN, the frame will be sent to all forwarding ports within the respective VLAN, which causes flooding. Large amounts of flooded traffic can saturate low-bandwidth links, causing network performance issues or complete connectivity outage to the connected devices. Unknown unicast flooding has been a nagging problem in networks that have asymmetric routing and default timers. To mitigate the risk of a connectivity outage, the Unknown Unicast Flood Blocking (UUFB) feature must be implemented on all access layer switches. The UUFB feature will block unknown unicast traffic flooding and only permit egress traffic with MAC addresses that are known to exit on the port.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+
+**CCIs:**
+
+**CCI-002385**: Protect against or limit the effects of organization-defined types of denial-of-service events.
+
+- NIST SP 800-53 Revision 4 :: SC-5
+- NIST SP 800-53 Revision 5 :: SC-5 a
+
+### FSW-L2-000190 — SRG-NET-000512-L2S-000002
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000002 |
+| Rule ID | SV-FSW-NET-000512-L2S-000002r1 |
+| STIG ID | FSW-L2-000190 |
+| SRG ID | SRG-NET-000512-L2S-000002 |
+| Severity | CAT III |
+| Legacy IDs | SV-206662, V-206662 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable IGMP or MLD snooping on all VLANs
+
+**Discussion:**
+
+IGMP and MLD snooping provides a way to constrain multicast traffic at Layer 2. By monitoring the IGMP or MLD membership reports sent by hosts within a VLAN, the snooping application can set up Layer 2 multicast forwarding tables to deliver specific multicast traffic only to interfaces connected to hosts interested in receiving the traffic, thereby significantly reducing the volume of multicast traffic that would otherwise flood the VLAN.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000050 — SRG-NET-000193-L2S-000020
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000193-L2S-000020 |
+| Rule ID | SV-FSW-NET-000193-L2S-000020r1 |
+| STIG ID | FSW-L2-000050 |
+| SRG ID | SRG-NET-000193-L2S-000020 |
+| Severity | CAT II |
+| Legacy IDs | SV-206649, V-206649 |
+| Classification | Unclassified |
+
+**Rule Title:** Manage excess bandwidth to limit flooding denial-of-service attacks
+
+**Discussion:**
+
+Denial of service is a condition when a resource is not available for legitimate users. Packet flooding DDoS attacks are referred to as volumetric attacks and have the objective of overloading a network or circuit to deny or seriously degrade performance, which denies access to the services that normally traverse the network or circuit. Volumetric attacks have become relatively easy to launch by using readily available tools such as Low Orbit Ion Cannon or by using botnets.
+
+Measures to mitigate the effects of a successful volumetric attack must be taken to ensure that sufficient capacity is available for mission-critical traffic. Managing capacity may include, for example, establishing selected network usage priorities or quotas and enforcing them using rate limiting, Quality of Service (QoS), or other resource reservation control methods. These measures may also mitigate the effects of sudden decreases in network capacity that are the result of accidental or intentional physical damage to telecommunications facilities (such as cable cuts or weather-related outages).
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+
+**CCIs:**
+
+**CCI-001095**: Manage capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service attacks.
+
+- NIST SP 800-53 :: SC-5 (2)
+- NIST SP 800-53A :: SC-5 (2).1
+- NIST SP 800-53 Revision 4 :: SC-5 (2)
+- NIST SP 800-53 Revision 5 :: SC-5 (2)
+
+### FSW-L2-000150 — SRG-NET-000362-L2S-000025
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000362-L2S-000025 |
+| Rule ID | SV-FSW-NET-000362-L2S-000025r1 |
+| STIG ID | FSW-L2-000150 |
+| SRG ID | SRG-NET-000362-L2S-000025 |
+| Severity | CAT II |
+| Legacy IDs | SV-206658, V-206658 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable DHCP snooping on all user VLANs
+
+**Discussion:**
+
+In an enterprise network, devices under administrative control are trusted sources. These devices include the switches, routers, and servers in the network. Host ports and unknown DHCP servers are considered untrusted sources. An unknown DHCP server on the network on an untrusted port is called a spurious DHCP server, any device (PC, Wireless Access Point) that is loaded with DHCP server enabled. The DHCP snooping feature determines whether traffic sources are trusted or untrusted. The potential exists for a spurious DHCP server to respond to DHCPDISCOVER messages before the real server has time to respond. DHCP snooping allows switches on the network to trust the port a DHCP server is connected to and not trust the other ports.
+
+The DHCP snooping feature validates DHCP messages received from untrusted sources and filters out invalid messages as well as rate-limits DHCP traffic from trusted and untrusted sources. DHCP snooping feature builds and maintains a binding database, which contains information about untrusted hosts with leased IP addresses, and it utilizes the database to validate subsequent requests from untrusted hosts. Other security features, such as IP Source Guard and Dynamic Address Resolution Protocol (ARP) Inspection (DAI), also use information stored in the DHCP snooping binding database. Hence, it is imperative that the DHCP snooping feature is enabled on all VLANs.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
+
+**CCIs:**
+
+**CCI-002385**: Protect against or limit the effects of organization-defined types of denial-of-service events.
+
+- NIST SP 800-53 Revision 4 :: SC-5
+- NIST SP 800-53 Revision 5 :: SC-5 a
+
+### FSW-L2-000170 — SRG-NET-000362-L2S-000027
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000362-L2S-000027 |
+| Rule ID | SV-FSW-NET-000362-L2S-000027r1 |
+| STIG ID | FSW-L2-000170 |
+| SRG ID | SRG-NET-000362-L2S-000027 |
+| Severity | CAT II |
+| Legacy IDs | SV-206660, V-206660 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable Dynamic ARP Inspection on all user VLANs
+
+**Discussion:**
+
+DAI intercepts Address Resolution Protocol (ARP) requests and verifies that each of these packets has a valid IP-to-MAC address binding before updating the local ARP cache and before forwarding the packet to the appropriate destination. Invalid ARP packets are dropped and logged. DAI determines the validity of an ARP packet based on valid IP-to-MAC address bindings stored in the DHCP snooping binding database. If the ARP packet is received on a trusted interface, the switch forwards the packet without any checks. On untrusted interfaces, the switch forwards the packet only if it is valid.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
+
+**CCIs:**
+
+**CCI-002385**: Protect against or limit the effects of organization-defined types of denial-of-service events.
+
+- NIST SP 800-53 Revision 4 :: SC-5
+- NIST SP 800-53 Revision 5 :: SC-5 a
+
+### FSW-L2-000160 — SRG-NET-000362-L2S-000026
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000362-L2S-000026 |
+| Rule ID | SV-FSW-NET-000362-L2S-000026r1 |
+| STIG ID | FSW-L2-000160 |
+| SRG ID | SRG-NET-000362-L2S-000026 |
+| Severity | CAT II |
+| Legacy IDs | SV-206659, V-206659 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable IP Source Guard on user-facing and untrusted ports
+
+**Discussion:**
+
+IP Source Guard provides source IP address filtering on a Layer 2 port to prevent a malicious host from impersonating a legitimate host by assuming the legitimate host's IP address. The feature uses dynamic DHCP snooping and static IP source binding to match IP addresses to hosts on untrusted Layer 2 access ports. Initially, all IP traffic on the protected port is blocked except for DHCP packets. After a client receives an IP address from the DHCP server, or after static IP source binding is configured by the administrator, all traffic with that IP source address is permitted from that client. Traffic from other hosts is denied. This filtering limits a host's ability to attack the network by claiming a neighbor host's IP address.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
+
+**CCIs:**
+
+**CCI-002385**: Protect against or limit the effects of organization-defined types of denial-of-service events.
+
+- NIST SP 800-53 Revision 4 :: SC-5
+- NIST SP 800-53 Revision 5 :: SC-5 a
+
+### FSW-L2-000270 — SRG-NET-000512-L2S-000011
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000011 |
+| Rule ID | SV-FSW-NET-000512-L2S-000011r1 |
+| STIG ID | FSW-L2-000270 |
+| SRG ID | SRG-NET-000512-L2S-000011 |
+| Severity | CAT II |
+| Legacy IDs | SV-206670, V-206670 |
+| Classification | Unclassified |
+
+**Rule Title:** Configure user-facing and untrusted ports as access ports
+
+**Discussion:**
+
+Double encapsulation can be initiated by an attacker who has access to a switch port belonging to the native VLAN of the trunk port. Knowing the victim's MAC address and with the victim attached to a different switch belonging to the same trunk group, thereby requiring the trunk link and frame tagging, the malicious user can begin the attack by sending frames with two sets of tags. The outer tag that will have the attacker's VLAN ID (probably the well-known and omnipresent default VLAN) is stripped off by the switch, and the inner tag that will have the victim's VLAN ID is used by the switch as the next hop and sent out the trunk port.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000240 — SRG-NET-000512-L2S-000008
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000008 |
+| Rule ID | SV-FSW-NET-000512-L2S-000008r1 |
+| STIG ID | FSW-L2-000240 |
+| SRG ID | SRG-NET-000512-L2S-000008 |
+| Severity | CAT II |
+| Legacy IDs | SV-206667, V-206667 |
+| Classification | Unclassified |
+
+**Rule Title:** Keep the default VLAN off host-facing ports
+
+**Discussion:**
+
+In a VLAN-based network, switches use the default VLAN (i.e., VLAN 1) for in-band management and to communicate with other networking devices using Spanning-Tree Protocol (STP), Dynamic Trunking Protocol (DTP), VLAN Trunking Protocol (VTP), and Port Aggregation Protocol (PAgP)—all untagged traffic. As a consequence, the default VLAN may unwisely span the entire network if not appropriately pruned. If its scope is large enough, the risk of compromise can increase significantly.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000290 — SRG-NET-000512-L2S-000013
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000013 |
+| Rule ID | SV-FSW-NET-000512-L2S-000013r1 |
+| STIG ID | FSW-L2-000290 |
+| SRG ID | SRG-NET-000512-L2S-000013 |
+| Severity | CAT III |
+| Legacy IDs | SV-206672, V-206672 |
+| Classification | Unclassified |
+
+**Rule Title:** Assign no access ports to the native VLAN
+
+**Discussion:**
+
+Double encapsulation can be initiated by an attacker who has access to a switch port belonging to the native VLAN of the trunk port. Knowing the victim’s MAC address and with the victim attached to a different switch belonging to the same trunk group, thereby requiring the trunk link and frame tagging, the malicious user can begin the attack by sending frames with two sets of tags. The outer tag that will have the attacker’s VLAN ID (probably the well-known and omnipresent default VLAN) is stripped off by the switch, and the inner tag that will have the victim’s VLAN ID is used by the switch as the next hop and sent out the trunk port.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000280 — SRG-NET-000512-L2S-000012
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000012 |
+| Rule ID | SV-FSW-NET-000512-L2S-000012r1 |
+| STIG ID | FSW-L2-000280 |
+| SRG ID | SRG-NET-000512-L2S-000012 |
+| Severity | CAT II |
+| Legacy IDs | SV-206671, V-206671 |
+| Classification | Unclassified |
+
+**Rule Title:** Use a native VLAN other than the default VLAN on 802.1Q trunks
+
+**Discussion:**
+
+VLAN hopping can be initiated by an attacker who has access to a switch port belonging to the same VLAN as the native VLAN of the trunk link connecting to another switch that the victim is connected to. If the attacker knows the victim’s MAC address, it can forge a frame with two 802.1q tags and a layer 2 header with the destination address of the victim. Since the frame will ingress the switch from a port belonging to its native VLAN, the trunk port connecting to the victim’s switch will simply remove the outer tag because native VLAN traffic is to be untagged. The switch will forward the frame on to the trunk link unaware of the inner tag with a VLAN ID of which the victim’s  switch port is a member.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000250 — SRG-NET-000512-L2S-000009
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000009 |
+| Rule ID | SV-FSW-NET-000512-L2S-000009r1 |
+| STIG ID | FSW-L2-000250 |
+| SRG ID | SRG-NET-000512-L2S-000009 |
+| Severity | CAT II |
+| Legacy IDs | SV-206668, V-206668 |
+| Classification | Unclassified |
+
+**Rule Title:** Prune the default VLAN from trunks that do not need it
+
+**Discussion:**
+
+The default VLAN (i.e., VLAN 1) is a special VLAN used for control plane traffic such as Spanning-Tree Protocol (STP), Dynamic Trunking Protocol (DTP), VLAN Trunking Protocol (VTP), and Port Aggregation Protocol (PAgP). VLAN 1 is enabled on all trunks and ports by default. With larger campus networks, care needs to be taken about the diameter of the STP domain for the default VLAN. Instability in one part of the network could affect the default VLAN, thereby influencing control-plane stability and therefore STP stability for all other VLANs.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000220 — SRG-NET-000512-L2S-000005
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000005 |
+| Rule ID | SV-FSW-NET-000512-L2S-000005r1 |
+| STIG ID | FSW-L2-000220 |
+| SRG ID | SRG-NET-000512-L2S-000005 |
+| Severity | CAT II |
+| Legacy IDs | SV-206665, V-206665 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable all trunk links statically
+
+**Discussion:**
+
+When trunk negotiation is enabled dynamically via features such as Dynamic Trunk Protocol (DTP) or similar, considerable time can be spent negotiating trunk settings (802.1q or ISL) when a node or interface is restored. While this negotiation is happening, traffic is dropped because the link is up from a layer 2 perspective. Packet loss can be eliminated by setting the interface statically to trunk mode, thereby avoiding dynamic trunk protocol negotiation and significantly reducing any outage when restoring a failed link or switch.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000230 — SRG-NET-000512-L2S-000007
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000007 |
+| Rule ID | SV-FSW-NET-000512-L2S-000007r1 |
+| STIG ID | FSW-L2-000230 |
+| SRG ID | SRG-NET-000512-L2S-000007 |
+| Severity | CAT II |
+| Legacy IDs | SV-206666, V-206666 |
+| Classification | Unclassified |
+
+**Rule Title:** Put disabled ports in an unused VLAN
+
+**Discussion:**
+
+It is possible that a disabled port that is assigned to a user or management VLAN becomes enabled by accident or by an attacker and as a result gains access to that VLAN as a member.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000260 — SRG-NET-000512-L2S-000010
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000010 |
+| Rule ID | SV-FSW-NET-000512-L2S-000010r1 |
+| STIG ID | FSW-L2-000260 |
+| SRG ID | SRG-NET-000512-L2S-000010 |
+| Severity | CAT II |
+| Legacy IDs | SV-206669, V-206669 |
+| Classification | Unclassified |
+
+**Rule Title:** Keep management traffic off the default VLAN
+
+**Discussion:**
+
+Switches use the default VLAN (i.e., VLAN 1) for in-band management and to communicate with directly connected switches using Spanning-Tree Protocol (STP), Dynamic Trunking Protocol (DTP), VLAN Trunking Protocol (VTP), and Port Aggregation Protocol (PAgP)—all untagged traffic. As a consequence, the default VLAN may unwisely span the entire network if not appropriately pruned. If its scope is large enough, the risk of compromise can increase significantly.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000060 — SRG-NET-000235-L2S-000031
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000235-L2S-000031 |
+| Rule ID | SV-FSW-NET-000235-L2S-000031r1 |
+| STIG ID | FSW-L2-000060 |
+| SRG ID | SRG-NET-000235-L2S-000031 |
+| Severity | CAT II |
+| Legacy IDs | SV-206650, V-206650 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must be configured to fail securely in the event of an operational failure.
+
+**Discussion:**
+
+If the switch fails in an unsecure manner (open), unauthorized traffic originating externally to the enclave may enter or the device may permit unauthorized information release. Fail secure is a condition achieved by employing information system mechanisms to ensure, in the event of an operational failure of the switch, that it does not enter into an unsecure state where intended security properties no longer hold.
+
+If the device fails, it must not fail in a manner that will allow unauthorized access. If the switch fails for any reason, it must stop forwarding traffic altogether or maintain the configured security policies. If the device stops forwarding traffic, maintaining network availability would be achieved through device redundancy.
+
+An example is a firewall that blocks all traffic rather than allowing all traffic when a firewall component fails (e.g., fail closed and do not forward traffic). This prevents an attacker from forcing a failure of the system in order to obtain access. Abort refers to stopping a program or function before it has finished naturally. The term abort refers to both requested and unexpected terminations.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+
+**CCIs:**
+
+**CCI-001126**: Prevent systems from entering unsecure states in the event of an operational failure of a boundary protection device.
+
+- NIST SP 800-53 :: SC-7 (18)
+- NIST SP 800-53A :: SC-7 (18)
+- NIST SP 800-53 Revision 4 :: SC-7 (18)
+- NIST SP 800-53 Revision 5 :: SC-7 (18)
+
+### FSW-L2-000330 — SRG-NET-000760-L2S-000160
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000760-L2S-000160 |
+| Rule ID | SV-FSW-NET-000760-L2S-000160r1 |
+| STIG ID | FSW-L2-000330 |
+| SRG ID | SRG-NET-000760-L2S-000160 |
+| Severity | CAT II |
+| Legacy IDs | SV-263668, V-263668 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must establish organization-defined alternate communications paths for system operations organizational command and control.
+
+**Discussion:**
+
+An incident, whether adversarial- or nonadversarial-based, can disrupt established communications paths used for system operations and organizational command and control. Alternate communications paths reduce the risk of all communications paths being affected by the same incident. To compound the problem, the inability of organizational officials to obtain timely information about disruptions or to provide timely direction to operational elements after a communications path incident, can impact the ability of the organization to respond to such incidents in a timely manner. Establishing alternate communications paths for command and control purposes, including designating alternative decision makers if primary decision makers are unavailable and establishing the extent and limitations of their actions, can greatly facilitate the organization's ability to continue to operate and take appropriate actions during an incident.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+
+**CCIs:**
+
+**CCI-004931**: Establish organization-defined alternate communications paths for system operations organizational command and control.
+
+- NIST SP 800-53 Revision 5 :: SC-47
+
+### FSW-L2-000020 — SRG-NET-000131-L2S-000014
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000131-L2S-000014 |
+| Rule ID | SV-FSW-NET-000131-L2S-000014r1 |
+| STIG ID | FSW-L2-000020 |
+| SRG ID | SRG-NET-000131-L2S-000014 |
+| Severity | CAT II |
+| Legacy IDs | SV-206646, V-206646 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must be configured to disable non-essential capabilities.
+
+**Discussion:**
+
+A compromised switch introduces risk to the entire network infrastructure as well as data resources that are accessible via the network. The perimeter defense has no oversight or control of attacks by malicious users within the network. Preventing network breaches from within is dependent on implementing a comprehensive defense-in-depth strategy, including securing each device connected to the network. This is accomplished by following and implementing all security guidance applicable for each node type. A fundamental step in securing each switch is to enable only the capabilities required for operation.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+
+**CCIs:**
+
+**CCI-000381**: Configure the system to provide only organization-defined mission essential capabilities.
+
+- NIST SP 800-53 :: CM-7
+- NIST SP 800-53A :: CM-7.1 (ii)
+- NIST SP 800-53 Revision 4 :: CM-7 a
+- NIST SP 800-53 Revision 5 :: CM-7 a
+
+### FSW-L2-000300 — SRG-NET-000512-L2S-000100
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000100 |
+| Rule ID | SV-FSW-NET-000512-L2S-000100r1 |
+| STIG ID | FSW-L2-000300 |
+| SRG ID | SRG-NET-000512-L2S-000100 |
+| Severity | CAT II |
+| Legacy IDs | SV-216507, V-216507 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs.
+
+**Discussion:**
+
+Configuring the network device to implement organization-wide security implementation guides and security checklists ensures compliance with federal standards and establishes a common security baseline across DoD that reflects the most restrictive security posture consistent with operational requirements.
+
+Configuration settings are the set of parameters that can be changed that affect the security posture and/or functionality of the network device. Security-related parameters are those parameters impacting the security state of the network device, including the parameters required to satisfy other security control requirements.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000070 — SRG-NET-000325-L2S-000041
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000325-L2S-000041 |
+| Rule ID | SV-FSW-NET-000325-L2S-000041r1 |
+| STIG ID | FSW-L2-000070 |
+| SRG ID | SRG-NET-000325-L2S-000041 |
+| Severity | CAT II |
+| Legacy IDs | SV-278983, V-278983 |
+| Classification | Unclassified |
+
+**Rule Title:** The layer 2 switch must uniquely identify and authenticate source by organization, system, application, and/or individual for information transfer.
+
+**Discussion:**
+
+Attribution is a critical component of a security concept of operations. The ability to identify source and destination points for information flowing in information systems, allows the forensic reconstruction of events when required, and encourages policy compliance by attributing policy violations to specific organizations/individuals. Successful domain authentication requires that information system labels distinguish among systems, organizations, and individuals involved in preparing, sending, receiving, or disseminating information.
+
+This requirement applies to layer 2 switches that transfer information between different security domains (e.g., cross-domain solutions).
+
+This requirement also applies to Zero Trust initiatives.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+
+**CCIs:**
+
+**CCI-002205**: Uniquely identify and authenticate source by organization, system, application, service, and/or individual for information transfer.
+
+- NIST SP 800-53 Revision 4 :: AC-4 (17)
+- NIST SP 800-53 Revision 5 :: AC-4 (17)
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FSW-L2-000080 — SRG-NET-000331-L2S-000001
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000331-L2S-000001 |
+| Rule ID | SV-FSW-NET-000331-L2S-000001r1 |
+| STIG ID | FSW-L2-000080 |
+| SRG ID | SRG-NET-000331-L2S-000001 |
+| Severity | CAT II |
+| Legacy IDs | SV-220677, V-220677 |
+| Classification | Unclassified |
+
+**Rule Title:** Let authorized users select a user session to capture
+
+**Discussion:**
+
+Without the capability to select a user session to capture/record or view/hear, investigations into suspicious or harmful events would be hampered by the volume of information captured. The volume of information captured may also adversely impact the operation for the network. Session audits may include port mirroring, tracking websites visited, and recording information and/or file transfers.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span).
+
+**CCIs:**
+
+**CCI-001919**: Provide the capability for organization-defined users or roles to select a user session to record; view; hear; or log the content of a user session under organization-defined circumstances.
+
+- NIST SP 800-53 Revision 4 :: AU-14
+- NIST SP 800-53 Revision 5 :: AU-14 a
+
+### FSW-L2-000090 — SRG-NET-000332-L2S-000002
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000332-L2S-000002 |
+| Rule ID | SV-FSW-NET-000332-L2S-000002r1 |
+| STIG ID | FSW-L2-000090 |
+| SRG ID | SRG-NET-000332-L2S-000002 |
+| Severity | CAT II |
+| Legacy IDs | SV-220678, V-220678 |
+| Classification | Unclassified |
+
+**Rule Title:** Let authorized users view a user session in real time from a separate component
+
+**Discussion:**
+
+Without the capability to remotely view/hear all content related to a user session, investigations into suspicious user activity would be hampered. Real-time monitoring allows authorized personnel to take action before additional damage is done. The ability to observe user sessions as they are happening allows for interceding in ongoing events that after-the-fact review of captured content would not allow.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span).
+
+**CCIs:**
+
+**CCI-001920**: Provide the capability for authorized users to remotely view and hear content related to an established user session in real time.
+
+- NIST SP 800-53 Revision 4 :: AU-14 (3)
+- NIST SP 800-53 Revision 5 :: AU-14 (3)
+
+### FSW-L2-000040 — SRG-NET-000168-L2S-000019
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000168-L2S-000019 |
+| Rule ID | SV-FSW-NET-000168-L2S-000019r1 |
+| STIG ID | FSW-L2-000040 |
+| SRG ID | SRG-NET-000168-L2S-000019 |
+| Severity | CAT II |
+| Legacy IDs | SV-206648, V-206648 |
+| Classification | Unclassified |
+
+**Rule Title:** Authenticate VTP messages with the strongest available hash
+
+**Discussion:**
+
+VTP or other similarly named vendor features, provide central management of VLAN domains, thus reducing administration in a switched network. When configuring a new VLAN on a VTP server, the VLAN is distributed through all switches in the domain. This reduces the need to configure the same VLAN everywhere. VTP pruning preserves bandwidth by preventing VLAN traffic (unknown MAC, broadcast, multicast) from being sent down trunk links when not needed; that is, there are no access switch ports in neighboring switches belonging to such VLANs. An attack can force a digest change for the VTP domain enabling a rogue device to become the VTP server, which could allow unauthorized access to previously blocked VLANs or allow the addition of unauthorized switches into the domain. Authenticating VTP messages with a cryptographic hash function can reduce the risk of the VTP domain's being compromised.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.9](#lab-49--gaps-vtp-and-udld). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.9](#lab-49--gaps-vtp-and-udld).
+
+**CCIs:**
+
+**CCI-000803**: Implement mechanisms for authentication to a cryptographic module that meet the requirements of applicable laws, Executive Orders, directives, policies, regulations, standards, and guidance for such authentication.
+
+- NIST SP 800-53 :: IA-7
+- NIST SP 800-53A :: IA-7.1
+- NIST SP 800-53 Revision 4 :: IA-7
+- NIST SP 800-53 Revision 5 :: IA-7
+
+### FSW-L2-000210 — SRG-NET-000512-L2S-000004
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FSW-NET-000512-L2S-000004 |
+| Rule ID | SV-FSW-NET-000512-L2S-000004r1 |
+| STIG ID | FSW-L2-000210 |
+| SRG ID | SRG-NET-000512-L2S-000004 |
+| Severity | CAT II |
+| Legacy IDs | SV-206664, V-206664 |
+| Classification | Unclassified |
+
+**Rule Title:** Enable UDLD to protect against one-way links
+
+**Discussion:**
+
+Physical misconfiguration of network ports can cause network instability for protocols such as STP.
+
+In topologies where fiber optic interconnections are used, physical misconnections can occur that allow a link to appear to be up when there is a mismatched set of transmit/receive pairs.
+Although more common in fiber connections, it can occur in misconfigured copper cables.
+
+Features such as Unidirectional Link Detection (UDLD) are layer 2 protocols that can detect these physical misconfigurations by verifying that traffic is flowing bidirectionally between neighbors. Vendors may have different names for similar features. Ports configured with these features enabled periodically transmit packets to neighbor devices. If the packets are not echoed back within a specific time frame, the link is flagged as unidirectional and the interface is shut down.
+
+Note: UDLD is a Cisco-proprietary protocol. However, other switch vendors, such as 3Com, Extreme, and D-Link, have similar functionality in their products, respectively: Device Link Detection Protocol (DLDP), Extreme Link Status Monitoring (ELSM), and D-Link Unidirectional Link Detection (DULD).
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.9](#lab-49--gaps-vtp-and-udld). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.9](#lab-49--gaps-vtp-and-udld).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+<!-- end of checklist-items -->
+
 ## Summary and Completion Checklist
 
 This chapter proves the Layer 2 Switch SRG requirements on FortiSwitch, one lab per group of requirements, and documents the two the switch cannot meet. Each lab ends with evidence and a return to the baseline.
