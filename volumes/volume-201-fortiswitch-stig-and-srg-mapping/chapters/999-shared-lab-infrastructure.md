@@ -52,12 +52,13 @@ The labs need the two switches above and no more. A lab that wants to see
 traffic cross between switches of one layer can add one or both of these
 optional switches. The Lab Selector
 ([Volume CMI, Chapter 01](../../volume-901-lab-selector/chapters/01-the-lab-selector.md))
-offers each as a check box, and both are off in a new build.
+offers each as a check box, with two more for the links of `sw-648f-1`
+below, and all are off in a new build.
 
 | Name | Model | Role | Links (optional) |
 | --- | --- | --- | --- |
 | `sw-648f-2` | FS-648F-FPOE | Optional second access switch: the access role of `sw-648f-1` | C-B to `sw-2048f-1`; C-D to `sw-2048f-2` when that switch is in; A-C to `sw-648f-1` when the direct link is chosen |
-| `sw-2048f-2` | FS-2048F | Optional second aggregation switch: an MCLAG pair with `sw-2048f-1` | B-D to `sw-2048f-1`, the inter-chassis link (ICL) of the pair; A-D to `sw-648f-1`; C-D to `sw-648f-2` when that switch is in |
+| `sw-2048f-2` | FS-2048F | Optional second aggregation switch: an MCLAG pair with `sw-2048f-1` | B-D to `sw-2048f-1`, the inter-chassis link (ICL) of the pair; A-D to `sw-648f-1`, a member of its MCLAG uplink when it is dual-homed; C-D to `sw-648f-2` when that switch is in |
 
 - **Second access switch.** Endpoints on `sw-648f-1` and on `sw-648f-2`
   reach each other through the aggregation layer, so their traffic crosses
@@ -71,7 +72,21 @@ offers each as a check box, and both are off in a new build.
   (`set mclag enable`), so its uplinks C-B and C-D form one link aggregation
   group. Link A-D is a plain 802.1Q trunk, so the links of `sw-648f-1` stay as
   the labs describe them, and spanning tree blocks A-D while `sw-2048f-1` is
-  the root bridge.
+  the root bridge, unless `sw-648f-1` is dual-homed (below).
+- **Dual-homed `sw-648f-1`.** With the second aggregation switch, the Lab
+  Selector can dual-home `sw-648f-1` to `sw-2048f-1` and `sw-2048f-2`. Its port
+  of routed link L5 (link A-B, `<PORT_A_B>`) and link A-D become one LAG, and
+  the pair ends it as one MCLAG trunk, like the uplink of `sw-648f-2`. On
+  `sw-648f-1`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`,
+  `set members <PORT_A_B> <PORT_A_D>`. On `sw-2048f-1`: the same trunk with
+  `set members <PORT_A_B>` and `set mclag enable`. On `sw-2048f-2`: the same
+  trunk with `set members <PORT_A_D>` and `set mclag enable`. Allow VLAN 2005
+  on the trunk and the ICL, because L5 now rides the LAG. The port of L5 is the
+  one chosen because it is the Layer 2 path between the two switches that the
+  labs already name, so `sw-648f-1` keeps one uplink and spanning tree blocks
+  nothing. Pulling the port of L5 (Lab 4.4) then leaves `sw-648f-1` up
+  through `sw-2048f-2`; pull A-D too to see the topology change. The LAG of
+  Lab 4.7 still takes two other ports.
 - **Addresses.** An optional switch is Layer 2 only: it has the two
   management addresses and no routed link or loopback. `sw-648f-2` is host
   number 10 (`10.200.0.10` and `10.200.0.90`), and `sw-2048f-2` is host
@@ -82,8 +97,8 @@ offers each as a check box, and both are off in a new build.
   link is a trunk with the lab VLANs, native VLAN 99. The trunks to `gw-201`
   stay as they are: an optional switch reaches the gateway through the
   aggregation layer. The ports are placeholders (`<PORT_C_B>`, `<PORT_C_D>`,
-  `<PORT_A_C>`, `<PORT_A_D>`, `<PORT_B_D>`) that name the port of the link on
-  the switch you configure.
+  `<PORT_A_C>`, `<PORT_A_D>`, `<PORT_B_D>`, and `<PORT_A_B>`, the port of
+  L5) that name the port of the link on the switch you configure.
 
 The requirement labs were written for two switches. A lab that pulls the link
 between the switches or reads the spanning tree sees the added links too, so
