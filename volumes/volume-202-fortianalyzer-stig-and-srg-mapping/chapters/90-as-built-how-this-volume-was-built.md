@@ -893,6 +893,19 @@ before P5 names it. The placeholder lists say that `<PASSWORD>` in the
 the security advice deletes only the passwords made for the run. Labs 3.1
 and 3.9 say that they test no SAML setting and that Lab 3.15 tests SAML.
 
+### STIG Viewer checklists and checklist items, 2026-12-09
+
+The lab benchmarks of this volume were rebuilt with Volume CMI's
+`make-xccdf.py` and the SRG files of DISA, so each rule has a STIG ID
+(`FAZ-…-000010`, by tens in the order of the SRG IDs), the Rule ID and Vuln ID
+of its SRG rule as legacy IDs, and its CCI numbers: Central Log Server SRG (Chapter 03, 60 items); Network Device Management SRG (Chapter 04, 5 items). `make-stig-doc.py`
+wrote a *Checklist Items* section at the end of Chapters 03 and 04, with each CCI's
+definition and NIST SP 800-53 controls from the CCI list of DISA.
+`make-ckl.py` wrote the 4 checklists in `checklists/` from the Lab Selector
+results file, in which no lab had a result yet, so every item is Not
+Reviewed. The site build publishes them on the volume's page as one zip. No
+checklist was opened in STIG Viewer.
+
 ## Validation and Troubleshooting
 
 To check this volume:

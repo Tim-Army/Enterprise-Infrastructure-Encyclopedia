@@ -265,6 +265,180 @@ Complete this sign-off once Labs 4.1 to 4.2 have been run end to end, including 
 - **Lab verified by:** *pending*
 - **Date:** *pending*
 
+<!-- checklist-items: written by make-stig-doc.py from the benchmark of this chapter; a new run replaces this section -->
+
+## Checklist Items
+
+Each requirement of this chapter as an item of the benchmark *FortiAnalyzer Network Device Management SRG Lab Benchmark (not a DISA STIG)* (Version: 1 Release: 1 Benchmark Date: 09 Dec 2026), laid out as STIG Viewer shows a STIG. These items come from a benchmark of the Enterprise Infrastructure Encyclopedia. They are not a STIG, and DISA has not reviewed them. The check text and the fix text of an item are the parts of its lab named below; the benchmark and the files `make-stig-doc.py` writes beside it hold them in full. The CCI definitions and their NIST SP 800-53 references are those of the CCI list of DISA.
+
+### FAZ-ND-000010 — SRG-APP-000395-NDM-000310
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000395-NDM-000310 |
+| Rule ID | SV-FAZ-APP-000395-NDM-000310r1 |
+| STIG ID | FAZ-ND-000010 |
+| SRG ID | SRG-APP-000395-NDM-000310 |
+| Severity | CAT II |
+| Legacy IDs | SV-202111, V-202111 |
+| Classification | Unclassified |
+
+**Rule Title:** Authenticate SNMP messages with a FIPS-validated HMAC.
+
+**Discussion:**
+
+Without authenticating devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity. Bidirectional authentication provides stronger safeguards to validate the identity of other devices for connections that are of greater risk.
+
+A local connection is any connection with a device communicating without the use of a network. A network connection is any connection with a device that communicates through a network (e.g., local area or wide area network, Internet). A remote connection is any connection with a device communicating through an external network (e.g., the Internet).
+
+Because of the challenges of applying this requirement on a large scale, organizations are encouraged to only apply the requirement to those limited number (and type) of devices that truly need to support this capability.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.1](#lab-41--management-services-snmpv3-authenticated-ntp-sources-and-authentication-servers). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.1](#lab-41--management-services-snmpv3-authenticated-ntp-sources-and-authentication-servers).
+
+**CCIs:**
+
+**CCI-001967**: Authenticate organization-defined devices and/or types of devices before establishing a local, remote, and/or network connection using bidirectional authentication that is cryptographically based.
+
+- NIST SP 800-53 Revision 4 :: IA-3 (1)
+- NIST SP 800-53 Revision 5 :: IA-3 (1)
+
+### FAZ-ND-000020 — SRG-APP-000395-NDM-000347
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000395-NDM-000347 |
+| Rule ID | SV-FAZ-APP-000395-NDM-000347r1 |
+| STIG ID | FAZ-ND-000020 |
+| SRG ID | SRG-APP-000395-NDM-000347 |
+| Severity | CAT II |
+| Legacy IDs | SV-202112, V-202112 |
+| Classification | Unclassified |
+
+**Rule Title:** Authenticate NTP sources cryptographically.
+
+**Discussion:**
+
+If Network Time Protocol is not authenticated, an attacker can introduce a rogue NTP server. This rogue server can then be used to send incorrect time information to network devices, which will make log timestamps inaccurate and affect scheduled actions. NTP authentication is used to prevent this tampering by authenticating the time source.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.1](#lab-41--management-services-snmpv3-authenticated-ntp-sources-and-authentication-servers). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.1](#lab-41--management-services-snmpv3-authenticated-ntp-sources-and-authentication-servers).
+
+**CCIs:**
+
+**CCI-001967**: Authenticate organization-defined devices and/or types of devices before establishing a local, remote, and/or network connection using bidirectional authentication that is cryptographically based.
+
+- NIST SP 800-53 Revision 4 :: IA-3 (1)
+- NIST SP 800-53 Revision 5 :: IA-3 (1)
+
+### FAZ-ND-000030 — SRG-APP-000516-NDM-000336
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-NDM-000336 |
+| Rule ID | SV-FAZ-APP-000516-NDM-000336r1 |
+| STIG ID | FAZ-ND-000030 |
+| SRG ID | SRG-APP-000516-NDM-000336 |
+| Severity | CAT I |
+| Legacy IDs | SV-202132, V-202132 |
+| Classification | Unclassified |
+
+**Rule Title:** Authenticate administrators through at least one authentication server (two for boundary devices).
+
+**Discussion:**
+
+Centralized management of authentication settings increases the security of remote and nonlocal access methods. This control is particularly important protection against the insider threat. With robust centralized management, audit records for administrator account access to the organization's network devices can be more readily analyzed for trends and anomalies. The alternative method of defining administrator accounts on each device exposes the device configuration to remote access authentication attacks and system administrators with multiple authenticators for each network device.
+
+A network boundary device is a piece of networking hardware that sits at the edge of a network, controlling the flow of data traffic between the internal network and external networks like the internet. It acts as a gatekeeper, enforcing security policies and protecting the internal network from unauthorized access and malicious attacks. Having a second authentication server delivers a defense in depth approach for critical boundary devices.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.1](#lab-41--management-services-snmpv3-authenticated-ntp-sources-and-authentication-servers). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.1](#lab-41--management-services-snmpv3-authenticated-ntp-sources-and-authentication-servers).
+
+**CCIs:**
+
+**CCI-000370**: Manage configuration settings for organization-defined system components using organization-defined automated mechanisms.
+
+- NIST SP 800-53 :: CM-6 (1)
+- NIST SP 800-53A :: CM-6 (1).1
+- NIST SP 800-53 Revision 4 :: CM-6 (1)
+- NIST SP 800-53 Revision 5 :: CM-6 (1)
+
+### FAZ-ND-000040 — SRG-APP-000516-NDM-000340
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-NDM-000340 |
+| Rule ID | SV-FAZ-APP-000516-NDM-000340r1 |
+| STIG ID | FAZ-ND-000040 |
+| SRG ID | SRG-APP-000516-NDM-000340 |
+| Severity | CAT II |
+| Legacy IDs | SV-202136, V-202136 |
+| Classification | Unclassified |
+
+**Rule Title:** Back up system-level information when changes occur.
+
+**Discussion:**
+
+System-level information includes default and customized settings and security attributes, including ACLs that relate to the network device configuration, as well as software required for the execution and operation of the device. Information system backup is a critical step in ensuring system integrity and availability. If the system fails and there is no backup of the system-level information, a denial of service condition is possible for all who utilize this critical network component.
+
+This control requires the network device to support the organizational central backup process for system-level information associated with the network device. This function may be provided by the network device itself; however, the preferred best practice is a centralized backup rather than each network device performing discrete backups.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--configuration-backup-and-the-units-own-logs-to-a-central-log-server). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--configuration-backup-and-the-units-own-logs-to-a-central-log-server).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+**CCI-000537**: Conduct backups of system-level information contained in the system per organization-defined frequency that is consistent with recovery time and recovery point objectives.
+
+- NIST SP 800-53 :: CP-9 (b)
+- NIST SP 800-53A :: CP-9.1 (v)
+- NIST SP 800-53 Revision 4 :: CP-9 (b)
+- NIST SP 800-53 Revision 5 :: CP-9 (b)
+
+### FAZ-ND-000050 — SRG-APP-000516-NDM-000350
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-NDM-000350 |
+| Rule ID | SV-FAZ-APP-000516-NDM-000350r1 |
+| STIG ID | FAZ-ND-000050 |
+| SRG ID | SRG-APP-000516-NDM-000350 |
+| Severity | CAT I |
+| Legacy IDs | SV-213467, V-213467 |
+| Classification | Unclassified |
+
+**Rule Title:** Send the device's own logs to at least one central log server (two for boundary devices).
+
+**Discussion:**
+
+The aggregation of log data kept on a syslog server can be used to detect attacks and trigger an alert to the appropriate security personnel. The stored log data can be used to detect weaknesses in security that enable the network IA team to find and address these weaknesses before breaches can occur. Reviewing these logs, whether before or after a security breach, are important in showing whether someone is an internal employee or an outside threat.
+
+A network boundary device is a piece of networking hardware that sits at the edge of a network, controlling the flow of data traffic between the internal network and external networks like the internet. It acts as a gatekeeper, enforcing security policies and protecting the internal network from unauthorized access and malicious attacks. Having a second central log server delivers a defense in depth approach for critical boundary devices.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--configuration-backup-and-the-units-own-logs-to-a-central-log-server). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--configuration-backup-and-the-units-own-logs-to-a-central-log-server).
+
+**CCIs:**
+
+**CCI-001851**: Transfer audit logs per organization-defined frequency to a different system, system component, or media than the system or system component conducting the logging.
+
+- NIST SP 800-53 Revision 4 :: AU-4 (1)
+- NIST SP 800-53 Revision 5 :: AU-4 (1)
+
+<!-- end of checklist-items -->
+
 ## Summary and Completion Checklist
 
 This chapter proves the five Network Device Management SRG requirements that Chapter 01 maps to FortiAnalyzer, in two labs: SNMPv3, authenticated time, and authentication servers in Lab 4.1, and the configuration backup and the unit's own logs in Lab 4.2. FortiAnalyzer has a setting for each of the five, so the chapter has no gap lab.

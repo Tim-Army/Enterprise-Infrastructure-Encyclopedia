@@ -82,6 +82,26 @@ The files moved with the chapters, so the download addresses changed. The
 addresses under `data/volume-172-disa-srgs-and-stigs/` that began with `12-`
 and `38-` no longer exist.
 
+## STIG Viewer checklists
+
+The `checklists/` folder holds a STIG Viewer checklist for the lab FortiAnalyzer
+(`faz-202`) for each lab benchmark: Central Log Server SRG (Chapter 03, 60 items); Network Device Management SRG (Chapter 04, 5 items). Each comes in both formats, `.ckl` for STIG
+Viewer 2 and `.cklb` for STIG Viewer 3, so there are 4 files. Each item has
+the steps of its lab as its check text and fix text, a STIG ID, legacy IDs,
+and CCI numbers. Every item is Not Reviewed until the labs are run and their
+results are written in. Volume CMI's `make-ckl.py` writes them from the
+results file of the Lab Selector. They are not STIGs, and DISA has not
+reviewed them.
+
+On the published portal, the volume's page links to all of them in one zip,
+`downloads/volume-202-fortianalyzer-stig-and-srg-mapping/volume-202-fortianalyzer-stig-and-srg-mapping-checklists.zip`, and each one is also at
+`downloads/volume-202-fortianalyzer-stig-and-srg-mapping/checklists/<file>`.
+
+The lab chapters (Chapters 03 and 04) end with a *Checklist Items* section that lays out
+each requirement as STIG Viewer shows an item of a STIG, with each CCI's
+definition and NIST SP 800-53 controls from the CCI list of DISA. Volume
+CMI's `make-stig-doc.py` writes it; a new run replaces it.
+
 ## The scoping memo
 
 A STIG scoping memo records the agreed scope for the STIG of a product: which

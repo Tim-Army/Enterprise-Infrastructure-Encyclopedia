@@ -1106,6 +1106,19 @@ in the `sftp` backup commands is the password of the account on
 `files-201`, and the security advice deletes only the passwords made for
 the run.
 
+### STIG Viewer checklists and checklist items, 2026-12-09
+
+The lab benchmarks of this volume were rebuilt with Volume CMI's
+`make-xccdf.py` and the SRG files of DISA, so each rule has a STIG ID
+(`FMG-…-000010`, by tens in the order of the SRG IDs), the Rule ID and Vuln ID
+of its SRG rule as legacy IDs, and its CCI numbers: Network Device Management SRG (Chapter 02, 79 items). `make-stig-doc.py`
+wrote a *Checklist Items* section at the end of Chapter 02, with each CCI's
+definition and NIST SP 800-53 controls from the CCI list of DISA.
+`make-ckl.py` wrote the 2 checklists in `checklists/` from the Lab Selector
+results file, in which no lab had a result yet, so every item is Not
+Reviewed. The site build publishes them on the volume's page as one zip. No
+checklist was opened in STIG Viewer.
+
 ## Validation and Troubleshooting
 
 To check this volume:

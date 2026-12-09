@@ -956,6 +956,1999 @@ Complete this sign-off once Labs 3.1 to 3.15 have been run end to end, including
 - **Lab verified by:** *pending*
 - **Date:** *pending*
 
+<!-- checklist-items: written by make-stig-doc.py from the benchmark of this chapter; a new run replaces this section -->
+
+## Checklist Items
+
+Each requirement of this chapter as an item of the benchmark *FortiAnalyzer Central Log Server SRG Lab Benchmark (not a DISA STIG)* (Version: 1 Release: 1 Benchmark Date: 09 Dec 2026), laid out as STIG Viewer shows a STIG. These items come from a benchmark of the Enterprise Infrastructure Encyclopedia. They are not a STIG, and DISA has not reviewed them. The check text and the fix text of an item are the parts of its lab named below; the benchmark and the files `make-stig-doc.py` writes beside it hold them in full. The CCI definitions and their NIST SP 800-53 references are those of the CCI list of DISA.
+
+### FAZ-AU-000020 — SRG-APP-000033-AU-001610
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000033-AU-001610 |
+| Rule ID | SV-FAZ-APP-000033-AU-001610r1 |
+| STIG ID | FAZ-AU-000020 |
+| SRG ID | SRG-APP-000033-AU-001610 |
+| Severity | CAT I |
+| Legacy IDs | SV-206447, V-206447 |
+| Classification | Unclassified |
+
+**Rule Title:** Enforce approved authorizations (roles) for access to the log server and its data.
+
+**Discussion:**
+
+To mitigate the risk of unauthorized access to sensitive information by entities that have been issued certificates by DoW-approved PKIs, all DoW systems (e.g., networks, web servers, and web portals) must be properly configured to incorporate access control methods that do not rely solely on the possession of a certificate for access. Successful authentication must not automatically give an entity access to an asset or security boundary. Authorization procedures and controls must be implemented to ensure each authenticated entity also has a validated and current authorization. Authorization is the process of determining whether an entity, once authenticated, is permitted to access a specific asset. Information systems use access control policies and enforcement mechanisms to implement this requirement.
+
+Access control policies include identity-based policies, role-based policies, and attribute-based policies. Access enforcement mechanisms include access control lists, access control matrices, and cryptography. These policies and mechanisms must be employed by the application to control access between users (or processes acting on behalf of users) and objects (e.g., devices, files, records, processes, programs, and domains) in the information system.
+
+This requirement also applies to Zero Trust initiatives.
+
+This requirement is applicable to access control enforcement applications (e.g., authentication servers) and other applications that perform information and system access control functions.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services).
+
+**CCIs:**
+
+**CCI-000213**: Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+
+- NIST SP 800-53 :: AC-3
+- NIST SP 800-53A :: AC-3.1
+- NIST SP 800-53 Revision 4 :: AC-3
+- NIST SP 800-53 Revision 5 :: AC-3
+
+### FAZ-AU-000210 — SRG-APP-000148-AU-002270
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000148-AU-002270 |
+| Rule ID | SV-FAZ-APP-000148-AU-002270r1 |
+| STIG ID | FAZ-AU-000210 |
+| SRG ID | SRG-APP-000148-AU-002270 |
+| Severity | CAT I |
+| Legacy IDs | SV-206460, V-206460 |
+| Classification | Unclassified |
+
+**Rule Title:** Uniquely identify and authenticate every user.
+
+**Discussion:**
+
+To assure accountability and prevent unauthenticated access, organizational users must be identified and authenticated to prevent potential misuse and compromise of the system.
+
+Organizational users include organizational employees or individuals the organization deems to have equivalent status of employees (e.g., contractors). Organizational users (and any processes acting on behalf of users) must be uniquely identified and authenticated for all accesses.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services).
+
+**CCIs:**
+
+**CCI-000764**: Uniquely identify and authenticate organizational users and associate that unique identification with processes acting on behalf of those users.
+
+- NIST SP 800-53 :: IA-2
+- NIST SP 800-53A :: IA-2.1
+- NIST SP 800-53 Revision 4 :: IA-2
+- NIST SP 800-53 Revision 5 :: IA-2
+
+### FAZ-AU-000560 — SRG-APP-000815-AU-000260
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000815-AU-000260 |
+| Rule ID | SV-FAZ-APP-000815-AU-000260r1 |
+| STIG ID | FAZ-AU-000560 |
+| SRG ID | SRG-APP-000815-AU-000260 |
+| Severity | CAT II |
+| Legacy IDs | SV-263572, V-263572 |
+| Classification | Unclassified |
+
+**Rule Title:** Authenticate users individually before access to shared accounts.
+
+**Discussion:**
+
+Individual authentication prior to shared group authentication mitigates the risk of using group accounts or authenticators.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services).
+
+**CCIs:**
+
+**CCI-004045**: Require users to be individually authenticated before granting access to the shared accounts or resources.
+
+- NIST SP 800-53 Revision 5 :: IA-2 (5)
+
+### FAZ-AU-000480 — SRG-APP-000516-AU-000410
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-AU-000410 |
+| Rule ID | SV-FAZ-APP-000516-AU-000410r1 |
+| STIG ID | FAZ-AU-000480 |
+| SRG ID | SRG-APP-000516-AU-000410 |
+| Severity | CAT II |
+| Legacy IDs | SV-206518, V-206518 |
+| Classification | Unclassified |
+
+**Rule Title:** Analysis and viewing functions meet DoD trusted path and access rules.
+
+**Discussion:**
+
+Analysis, viewing, and indexing functions, services, and applications, such as analysis tools and other vendor-provided applications, must be secured. Software used to perform additional functions, which resides on the server, must also be secured or could provide a vector for unauthorized access to the events repository.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FAZ-AU-000200 — SRG-APP-000141-AU-000090
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000141-AU-000090 |
+| Rule ID | SV-FAZ-APP-000141-AU-000090r1 |
+| STIG ID | FAZ-AU-000200 |
+| SRG ID | SRG-APP-000141-AU-000090 |
+| Severity | CAT II |
+| Legacy IDs | SV-221920, V-221920 |
+| Classification | Unclassified |
+
+**Rule Title:** Disable non-essential capabilities.
+
+**Discussion:**
+
+It is detrimental for applications to provide, or install by default, functionality exceeding requirements or mission objectives. These unnecessary capabilities or services are often overlooked and therefore may remain unsecured. They increase the risk to the platform by providing additional attack vectors.
+
+Applications are capable of providing a wide variety of functions and services. Some of the functions and services, provided by default, may not be necessary to support essential organizational operations (e.g., key missions, functions).
+
+Examples of non-essential capabilities include, but are not limited to, advertising software or browser plug-ins not related to requirements or providing a wide array of functionality not required for every mission, but cannot be disabled.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.1](#lab-31--administrator-access-control-roles-adoms-individual-accounts-trusted-hosts-and-services).
+
+**CCIs:**
+
+**CCI-000381**: Configure the system to provide only organization-defined mission essential capabilities.
+
+- NIST SP 800-53 :: CM-7
+- NIST SP 800-53A :: CM-7.1 (ii)
+- NIST SP 800-53 Revision 4 :: CM-7 a
+- NIST SP 800-53 Revision 5 :: CM-7 a
+
+### FAZ-AU-000030 — SRG-APP-000065-AU-000240
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000065-AU-000240 |
+| Rule ID | SV-FAZ-APP-000065-AU-000240r1 |
+| STIG ID | FAZ-AU-000030 |
+| SRG ID | SRG-APP-000065-AU-000240 |
+| Severity | CAT II |
+| Legacy IDs | SV-221904, V-221904 |
+| Classification | Unclassified |
+
+**Rule Title:** Limit logons to three consecutive failures in 15 minutes.
+
+**Discussion:**
+
+By limiting the number of failed login attempts, the risk of unauthorized system access via user password guessing, otherwise known as brute forcing, is reduced. Limits are imposed by locking the account.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout).
+
+**CCIs:**
+
+**CCI-000044**: Enforce the organization-defined limit of consecutive invalid logon attempts by a user during the organization-defined time period.
+
+- NIST SP 800-53 :: AC-7 a
+- NIST SP 800-53A :: AC-7.1 (ii)
+- NIST SP 800-53 Revision 4 :: AC-7 a
+- NIST SP 800-53 Revision 5 :: AC-7 a
+
+### FAZ-AU-000300 — SRG-APP-000345-AU-000400
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000345-AU-000400 |
+| Rule ID | SV-FAZ-APP-000345-AU-000400r1 |
+| STIG ID | FAZ-AU-000300 |
+| SRG ID | SRG-APP-000345-AU-000400 |
+| Severity | CAT II |
+| Legacy IDs | SV-221925, V-221925 |
+| Classification | Unclassified |
+
+**Rule Title:** Keep an account locked until an administrator releases it after three failures in 15 minutes.
+
+**Discussion:**
+
+By limiting the number of failed login attempts, the risk of unauthorized system access via user password guessing, otherwise known as brute forcing, is reduced. Limits are imposed by locking the account.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout).
+
+**CCIs:**
+
+**CCI-002238**: Automatically lock the account or node for either an organization-defined time period, until the locked account or node is released by an administrator, or delays the next logon prompt according to the organization-defined delay algorithm when the maximum number of unsuccessful logon attempts is exceeded.
+
+- NIST SP 800-53 Revision 4 :: AC-7 b
+- NIST SP 800-53 Revision 5 :: AC-7 b
+
+### FAZ-AU-000040 — SRG-APP-000068-AU-000035
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000068-AU-000035 |
+| Rule ID | SV-FAZ-APP-000068-AU-000035r1 |
+| STIG ID | FAZ-AU-000040 |
+| SRG ID | SRG-APP-000068-AU-000035 |
+| Severity | CAT III |
+| Legacy IDs | SV-221905, V-221905 |
+| Classification | Unclassified |
+
+**Rule Title:** Show the DoD Notice and Consent Banner before logon.
+
+**Discussion:**
+
+Display of the DoW-approved use notification before granting access to the application ensures privacy and security notification verbiage used is consistent with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance.
+
+System use notifications are required only for access via logon interfaces with human users and are not required when such human interfaces do not exist.
+
+The banner must be formatted in accordance with DTM-08-060. Use the following verbiage for applications that can accommodate banners of 1300 characters:
+
+"You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+-The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+-At any time, the USG may inspect and seize data stored on this IS.
+
+-Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+-This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+-Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+
+Use the following verbiage for operating systems that have severe limitations on the number of characters that can be displayed in the banner:
+
+"I've read & consent to terms in IS user agreem't."
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout).
+
+**CCIs:**
+
+**CCI-000048**: Display an organization-defined system use notification message or banner to users before granting access to the system that provides privacy and security notices consistent with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidelines.
+
+- NIST SP 800-53 :: AC-8 a
+- NIST SP 800-53A :: AC-8.1 (ii)
+- NIST SP 800-53 Revision 4 :: AC-8 a
+- NIST SP 800-53 Revision 5 :: AC-8 a
+
+### FAZ-AU-000290 — SRG-APP-000295-AU-000190
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000295-AU-000190 |
+| Rule ID | SV-FAZ-APP-000295-AU-000190r1 |
+| STIG ID | FAZ-AU-000290 |
+| SRG ID | SRG-APP-000295-AU-000190 |
+| Severity | CAT II |
+| Legacy IDs | SV-221922, V-221922 |
+| Classification | Unclassified |
+
+**Rule Title:** End user sessions after organization-defined conditions.
+
+**Discussion:**
+
+Automatic session termination addresses the termination of user-initiated logical sessions in contrast to the termination of network connections that are associated with communications sessions (i.e., network disconnect). A logical session (for local, network, and remote access) is initiated whenever a user (or process acting on behalf of a user) accesses an organizational information system. Such user sessions can be terminated (and thus terminate user access) without terminating network sessions.
+
+Session termination terminates all processes associated with a user's logical session except those processes that are specifically created by the user (i.e., session owner) to continue after the session is terminated.
+
+Conditions or trigger events requiring automatic session termination can include, for example, organization-defined periods of user inactivity, targeted responses to certain types of incidents, and time-of-day restrictions on information system use.
+
+This capability is typically reserved for specific application system functionality where the system owner, data owner, or organization requires additional assurance. Based upon requirements and events specified by the data or application owner, the application developer must incorporate logic into the application that will provide a control mechanism that disconnects users upon the defined event trigger. The methods for incorporating this requirement will be determined and specified on a case by case basis during the application design and development stages.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.2](#lab-32--logon-protections-lockout-banner-and-session-timeout).
+
+**CCIs:**
+
+**CCI-002361**: Automatically terminate a user session after organization-defined conditions or trigger events requiring session disconnect.
+
+- NIST SP 800-53 Revision 4 :: AC-12
+- NIST SP 800-53 Revision 5 :: AC-12
+
+### FAZ-AU-000240 — SRG-APP-000164-AU-002480
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000164-AU-002480 |
+| Rule ID | SV-FAZ-APP-000164-AU-002480r1 |
+| STIG ID | FAZ-AU-000240 |
+| SRG ID | SRG-APP-000164-AU-002480 |
+| Severity | CAT II |
+| Legacy IDs | SV-206467, V-206467 |
+| Classification | Unclassified |
+
+**Rule Title:** Require passwords of at least 15 characters.
+
+**Discussion:**
+
+The shorter the password, the lower the number of possible combinations that need to be tested before the password is compromised.
+
+Password complexity, or strength, is a measure of the effectiveness of a password in resisting attempts at guessing and brute-force attacks. Password length is one factor of several that helps to determine strength and how long it takes to crack a password. The shorter the password, the lower the number of possible combinations that need to be tested before the password is compromised.
+
+Use of more characters in a password helps to exponentially increase the time and/or resources required to compromise the password.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime).
+
+**CCIs:**
+
+**CCI-004066**: For password-based authentication, enforce organization-defined composition and complexity rules.
+
+- NIST SP 800-53 Revision 5 :: IA-5 (1) (h)
+
+### FAZ-AU-000250 — SRG-APP-000166-AU-002490
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000166-AU-002490 |
+| Rule ID | SV-FAZ-APP-000166-AU-002490r1 |
+| STIG ID | FAZ-AU-000250 |
+| SRG ID | SRG-APP-000166-AU-002490 |
+| Severity | CAT III |
+| Legacy IDs | SV-206469, V-206469 |
+| Classification | Unclassified |
+
+**Rule Title:** Require at least one uppercase character in passwords.
+
+**Discussion:**
+
+Use of a complex password helps to increase the time and resources required to compromise the password. Password complexity, or strength, is a measure of the effectiveness of a password in resisting attempts at guessing and brute-force attacks.
+
+Password complexity is one factor of several that determine how long it takes to crack a password. The more complex the password is, the greater the number of possible combinations that need to be tested before the password is compromised.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime).
+
+**CCIs:**
+
+**CCI-004066**: For password-based authentication, enforce organization-defined composition and complexity rules.
+
+- NIST SP 800-53 Revision 5 :: IA-5 (1) (h)
+
+### FAZ-AU-000260 — SRG-APP-000170-AU-002530
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000170-AU-002530 |
+| Rule ID | SV-FAZ-APP-000170-AU-002530r1 |
+| STIG ID | FAZ-AU-000260 |
+| SRG ID | SRG-APP-000170-AU-002530 |
+| Severity | CAT III |
+| Legacy IDs | SV-206473, V-206473 |
+| Classification | Unclassified |
+
+**Rule Title:** Require at least eight changed characters when a password changes.
+
+**Discussion:**
+
+If the application allows the user to consecutively reuse extensive portions of passwords, this increases the chances of password compromise by increasing the window of opportunity for attempts at guessing and brute-force attacks.
+
+The number of changed characters refers to the number of changes required with respect to the total number of positions in the current password. In other words, characters may be the same within the two passwords; however, the positions of the like characters must be different.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime).
+
+**CCIs:**
+
+**CCI-004066**: For password-based authentication, enforce organization-defined composition and complexity rules.
+
+- NIST SP 800-53 Revision 5 :: IA-5 (1) (h)
+
+### FAZ-AU-000270 — SRG-APP-000174-AU-002570
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000174-AU-002570 |
+| Rule ID | SV-FAZ-APP-000174-AU-002570r1 |
+| STIG ID | FAZ-AU-000270 |
+| SRG ID | SRG-APP-000174-AU-002570 |
+| Severity | CAT III |
+| Legacy IDs | SV-206477, V-206477 |
+| Classification | Unclassified |
+
+**Rule Title:** Limit password lifetime to 180 days.
+
+**Discussion:**
+
+Any password, no matter how complex, can eventually be cracked. Therefore, passwords need to be changed at specific intervals.
+
+One method of minimizing this risk is to use complex passwords and periodically change them. If the application does not limit the lifetime of passwords and force users to change their passwords, there is the risk that the system and/or application passwords could be compromised.
+
+This requirement does not include emergency administration accounts that are meant for access to the application in case of failure. These accounts are not required to have maximum password lifetime restrictions.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.3](#lab-33--password-policy-length-character-classes-change-distance-and-lifetime).
+
+**CCIs:**
+
+**CCI-004066**: For password-based authentication, enforce organization-defined composition and complexity rules.
+
+- NIST SP 800-53 Revision 5 :: IA-5 (1) (h)
+
+### FAZ-AU-000220 — SRG-APP-000149-AU-002280
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000149-AU-002280 |
+| Rule ID | SV-FAZ-APP-000149-AU-002280r1 |
+| STIG ID | FAZ-AU-000220 |
+| SRG ID | SRG-APP-000149-AU-002280 |
+| Severity | CAT II |
+| Legacy IDs | SV-206461, V-206461 |
+| Classification | Unclassified |
+
+**Rule Title:** Use multifactor authentication for network access to privileged accounts.
+
+**Discussion:**
+
+Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased.
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include:
+(i) something a user knows (e.g., password/PIN);
+(ii) something a user has (e.g., cryptographic identification device, token); or
+(iii) something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the Internet).
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation).
+
+**CCIs:**
+
+**CCI-000765**: Implement multifactor authentication for access to privileged accounts.
+
+- NIST SP 800-53 :: IA-2 (1)
+- NIST SP 800-53A :: IA-2 (1).1
+- NIST SP 800-53 Revision 4 :: IA-2 (1)
+- NIST SP 800-53 Revision 5 :: IA-2 (1)
+
+### FAZ-AU-000280 — SRG-APP-000175-AU-002630
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000175-AU-002630 |
+| Rule ID | SV-FAZ-APP-000175-AU-002630r1 |
+| STIG ID | FAZ-AU-000280 |
+| SRG ID | SRG-APP-000175-AU-002630 |
+| Severity | CAT I |
+| Legacy IDs | SV-206478, V-206478 |
+| Classification | Unclassified |
+
+**Rule Title:** Validate PKI certificates to a trust anchor, including revocation status.
+
+**Discussion:**
+
+Without path validation, an informed trust decision by the relying party cannot be made when presented with any certificate not already explicitly trusted.
+
+A trust anchor is an authoritative entity represented via a public key and associated data. It is used in the context of public key infrastructures, X.509 digital certificates, and DNSSEC.
+
+When there is a chain of trust, usually the top entity to be trusted becomes the trust anchor; it can be, for example, a Certification Authority (CA). A certification path starts with the subject certificate and proceeds through a number of intermediate certificates up to a trusted root certificate, typically issued by a trusted CA.
+
+This requirement verifies that a certification path to an accepted trust anchor is used to for certificate validation and that the path includes status information. Path validation is necessary for a relying party to make an informed trust decision when presented with any certificate not already explicitly trusted. Status information for certification paths includes certificate revocation lists or online certificate status protocol responses. Validation of the certificate status information is out of scope for this requirement.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation).
+
+**CCIs:**
+
+**CCI-000185**: For public key-based authentication, validate certificates by constructing and verifying a certification path to an accepted trust anchor including checking certificate status information.
+
+- NIST SP 800-53 :: IA-5 (2)
+- NIST SP 800-53A :: IA-5 (2).1
+- NIST SP 800-53 Revision 4 :: IA-5 (2) (a)
+- NIST SP 800-53 Revision 5 :: IA-5 (2) (b) (1)
+
+### FAZ-AU-000350 — SRG-APP-000391-AU-002290
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000391-AU-002290 |
+| Rule ID | SV-FAZ-APP-000391-AU-002290r1 |
+| STIG ID | FAZ-AU-000350 |
+| SRG ID | SRG-APP-000391-AU-002290 |
+| Severity | CAT II |
+| Legacy IDs | SV-206506, V-206506 |
+| Classification | Unclassified |
+
+**Rule Title:** Accept the DoD CAC credential.
+
+**Discussion:**
+
+The use of Personal Identity Verification (PIV) credentials facilitates standardization and reduces the risk of unauthorized access.
+
+DoW has mandated the use of the CAC to support identity management and personal authentication for systems covered under HSPD 12, as well as a primary component of layered protection for national security systems.
+
+If the application cannot meet this requirement, the risk may be mitigated through use of an authentication server.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation).
+
+**CCIs:**
+
+**CCI-001953**: Accept Personal Identity Verification-compliant credentials.
+
+- NIST SP 800-53 Revision 4 :: IA-2 (12)
+- NIST SP 800-53 Revision 5 :: IA-2 (12)
+
+### FAZ-AU-000360 — SRG-APP-000427-AU-000040
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000427-AU-000040 |
+| Rule ID | SV-FAZ-APP-000427-AU-000040r1 |
+| STIG ID | FAZ-AU-000360 |
+| SRG ID | SRG-APP-000427-AU-000040 |
+| Severity | CAT II |
+| Legacy IDs | SV-221927, V-221927 |
+| Classification | Unclassified |
+
+**Rule Title:** Trust only DoD PKI certificate authorities for protected sessions.
+
+**Discussion:**
+
+Untrusted Certificate Authorities (CA) can issue certificates, but they may be issued by organizations or individuals that seek to compromise DoW systems or by organizations with insufficient security controls. If the CA used for verifying the certificate is not a DoW-approved CA, trust of this CA has not been established.
+
+The DoW will only accept PKI certificates obtained from a DoW-approved internal or external certificate authority. Reliance on CAs for the establishment of secure sessions includes, for example, the use of TLS certificates.
+
+This requirement focuses on communications protection for the application session rather than for the network packet.
+
+This requirement applies to applications that utilize communications sessions. This includes, but is not limited to, web-based applications and Service-Oriented Architectures (SOA).
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation).
+
+**CCIs:**
+
+**CCI-002470**: Only allow the use of organization-defined certificate authorities for verification of the establishment of protected sessions.
+
+- NIST SP 800-53 Revision 4 :: SC-23 (5)
+- NIST SP 800-53 Revision 5 :: SC-23 (5)
+
+### FAZ-AU-000570 — SRG-APP-000910-AU-000390
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000910-AU-000390 |
+| Rule ID | SV-FAZ-APP-000910-AU-000390r1 |
+| STIG ID | FAZ-AU-000570 |
+| SRG ID | SRG-APP-000910-AU-000390 |
+| Severity | CAT II |
+| Legacy IDs | SV-263582, V-263582 |
+| Classification | Unclassified |
+
+**Rule Title:** Keep only approved trust anchors in certificate stores.
+
+**Discussion:**
+
+Public key infrastructure (PKI) certificates are certificates with visibility external to organizational systems and certificates related to the internal operations of systems, such as application-specific time services. In cryptographic systems with a hierarchical structure, a trust anchor is an authoritative source (i.e., a certificate authority) for which trust is assumed and not derived. A root certificate for a PKI system is an example of a trust anchor. A trust store or certificate store maintains a list of trusted root certificates.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.4](#lab-34--certificates-and-multifactor-authentication-pki-administrators-trust-anchors-and-revocation).
+
+**CCIs:**
+
+**CCI-004909**: Include only approved trust anchors in trust stores or certificate stores managed by the organization.
+
+- NIST SP 800-53 Revision 5 :: SC-17 b
+
+### FAZ-AU-000010 — SRG-APP-000026-AU-000580
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000026-AU-000580 |
+| Rule ID | SV-FAZ-APP-000026-AU-000580r1 |
+| STIG ID | FAZ-AU-000010 |
+| SRG ID | SRG-APP-000026-AU-000580 |
+| Severity | CAT II |
+| Legacy IDs | SV-221900, V-221900 |
+| Classification | Unclassified |
+
+**Rule Title:** Audit the creation of accounts on the log server.
+
+**Discussion:**
+
+Once an attacker establishes access to a system, the attacker often attempts to create a persistent method of re-establishing access. One way to accomplish this is for the attacker to simply create a new account. Auditing of account creation is one method for mitigating this risk. A comprehensive account management process will ensure an audit trail documents the creation of application user accounts and, as required, notifies administrators and/or application owners exists. Such a process greatly reduces the risk that accounts will be surreptitiously created and provides logging that can be used for forensic purposes.
+
+To address access requirements, many application developers choose to integrate their applications with enterprise-level authentication/access/auditing mechanisms meeting or exceeding access control policy requirements. Such integration allows the application developer to off-load those access control functions and focus on core application features and functionality.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.5](#lab-35--the-log-servers-own-audit-records-accounts-logons-and-event-types). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.5](#lab-35--the-log-servers-own-audit-records-accounts-logons-and-event-types).
+
+**CCIs:**
+
+**CCI-000018**: Automatically audit account creation actions.
+
+- NIST SP 800-53 :: AC-2 (4)
+- NIST SP 800-53A :: AC-2 (4).1 (i and ii)
+- NIST SP 800-53 Revision 4 :: AC-2 (4)
+- NIST SP 800-53 Revision 5 :: AC-2 (4)
+
+### FAZ-AU-000120 — SRG-APP-000095-AU-000680
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000095-AU-000680 |
+| Rule ID | SV-FAZ-APP-000095-AU-000680r1 |
+| STIG ID | FAZ-AU-000120 |
+| SRG ID | SRG-APP-000095-AU-000680 |
+| Severity | CAT III |
+| Legacy IDs | SV-221908, V-221908 |
+| Classification | Unclassified |
+
+**Rule Title:** The log server's own audit records show what type of event occurred.
+
+**Discussion:**
+
+Without establishing what type of event occurred, it would be difficult to establish, correlate, and investigate the events relating to an incident, or identify those responsible for one.
+
+Audit record content that may be necessary to satisfy the requirement of this policy includes, for example, time stamps, source and destination addresses, user/process identifiers, event descriptions, success/fail indications, filenames involved, and access control or flow control rules invoked.
+
+Associating event types with detected events in the application and audit logs provides a means of investigating an attack; recognizing resource utilization or capacity thresholds; or identifying an improperly configured application.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.5](#lab-35--the-log-servers-own-audit-records-accounts-logons-and-event-types). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.5](#lab-35--the-log-servers-own-audit-records-accounts-logons-and-event-types).
+
+**CCIs:**
+
+**CCI-000130**: Ensure that audit records contain information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+- NIST SP 800-53A :: AU-3.1
+- NIST SP 800-53 Revision 4 :: AU-3
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+### FAZ-AU-000390 — SRG-APP-000503-AU-000280
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000503-AU-000280 |
+| Rule ID | SV-FAZ-APP-000503-AU-000280r1 |
+| STIG ID | FAZ-AU-000390 |
+| SRG ID | SRG-APP-000503-AU-000280 |
+| Severity | CAT II |
+| Legacy IDs | SV-221928, V-221928 |
+| Classification | Unclassified |
+
+**Rule Title:** Audit successful and unsuccessful logons.
+
+**Discussion:**
+
+Without generating audit records that are specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident, or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.5](#lab-35--the-log-servers-own-audit-records-accounts-logons-and-event-types). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.5](#lab-35--the-log-servers-own-audit-records-accounts-logons-and-event-types).
+
+**CCIs:**
+
+**CCI-000172**: Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+- NIST SP 800-53A :: AU-12.1 (iv)
+- NIST SP 800-53 Revision 4 :: AU-12 c
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+### FAZ-AU-000400 — SRG-APP-000514-AU-002890
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000514-AU-002890 |
+| Rule ID | SV-FAZ-APP-000514-AU-002890r1 |
+| STIG ID | FAZ-AU-000400 |
+| SRG ID | SRG-APP-000514-AU-002890 |
+| Severity | CAT I |
+| Legacy IDs | SV-206510, V-206510 |
+| Classification | Unclassified |
+
+**Rule Title:** Use FIPS-validated cryptography for signatures, hashes, and encryption.
+
+**Discussion:**
+
+FIPS 140-2/140-3 precludes the use of unvalidated cryptography for the cryptographic protection of sensitive or valuable data within Federal systems. Unvalidated cryptography is viewed by NIST as providing no protection to the information or data. In effect, the data would be considered unprotected plaintext. If the agency specifies that the information or data be cryptographically protected, then FIPS 140-2/140-3 is applicable. In essence, if cryptography is required, it must be validated. Cryptographic modules that have been approved for classified use may be used in lieu of modules that have been validated against the FIPS 140-2/140-3 standard.
+
+This requirement also applies to Zero Trust initiatives.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.6](#lab-36--cryptography-and-key-protection-fips-cc-mode-strong-ciphers-and-private-data-encryption). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.6](#lab-36--cryptography-and-key-protection-fips-cc-mode-strong-ciphers-and-private-data-encryption).
+
+**CCIs:**
+
+**CCI-002450**: Implement organization-defined types of cryptography for each specified cryptography use.
+
+- NIST SP 800-53 Revision 4 :: SC-13
+- NIST SP 800-53 Revision 5 :: SC-13 b
+
+### FAZ-AU-000580 — SRG-APP-000915-AU-000400
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000915-AU-000400 |
+| Rule ID | SV-FAZ-APP-000915-AU-000400r1 |
+| STIG ID | FAZ-AU-000580 |
+| SRG ID | SRG-APP-000915-AU-000400 |
+| Severity | CAT II |
+| Legacy IDs | SV-263583, V-263583 |
+| Classification | Unclassified |
+
+**Rule Title:** Protect stored cryptographic keys.
+
+**Discussion:**
+
+A Trusted Platform Module (TPM) is an example of a hardware-protected data store that can be used to protect cryptographic keys.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.6](#lab-36--cryptography-and-key-protection-fips-cc-mode-strong-ciphers-and-private-data-encryption). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.6](#lab-36--cryptography-and-key-protection-fips-cc-mode-strong-ciphers-and-private-data-encryption).
+
+**CCIs:**
+
+**CCI-004910**: Provide protected storage for cryptographic keys with organization-defined safeguards and/or hardware protected key store.
+
+- NIST SP 800-53 Revision 5 :: SC-28 (3)
+
+### FAZ-AU-000590 — SRG-APP-000920-AU-000410
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000920-AU-000410 |
+| Rule ID | SV-FAZ-APP-000920-AU-000410r1 |
+| STIG ID | FAZ-AU-000590 |
+| SRG ID | SRG-APP-000920-AU-000410 |
+| Severity | CAT II |
+| Legacy IDs | SV-263584, V-263584 |
+| Classification | Unclassified |
+
+**Rule Title:** Synchronize system clocks within and between systems.
+
+**Discussion:**
+
+Time synchronization of system clocks is essential for the correct execution of many system services, including identification and authentication processes that involve certificates and time-of-day restrictions as part of access control. Denial of service or failure to deny expired credentials may result without properly synchronized clocks within and between systems and system components. Time is commonly expressed in Coordinated Universal Time (UTC), a modern continuation of Greenwich Mean Time (GMT), or local time with an offset from UTC. The granularity of time measurements refers to the degree of synchronization between system clocks and reference clocks, such as clocks synchronizing within hundreds of milliseconds or tens of milliseconds. Organizations may define different time granularities for system components. Time service can be critical to other security capabilities such as access control and identification and authentication depending on the nature of the mechanisms used to support the capabilities.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.7](#lab-37--time-authenticated-ntp-and-receipt-time-stamps). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.7](#lab-37--time-authenticated-ntp-and-receipt-time-stamps).
+
+**CCIs:**
+
+**CCI-004922**: Synchronize system clocks within and between systems or system components.
+
+- NIST SP 800-53 Revision 5 :: SC-45
+
+### FAZ-AU-000070 — SRG-APP-000086-AU-000030
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000086-AU-000030 |
+| Rule ID | SV-FAZ-APP-000086-AU-000030r1 |
+| STIG ID | FAZ-AU-000070 |
+| SRG ID | SRG-APP-000086-AU-000030 |
+| Severity | CAT III |
+| Legacy IDs | SV-206450, V-206450 |
+| Classification | Unclassified |
+
+**Rule Title:** Keep log time stamps within one second, using the same NTP source as the devices.
+
+**Discussion:**
+
+If the application is not configured to collate records based on the time when the events occurred, the ability to perform forensic analysis and investigations across multiple components is significantly degraded. If the SIEM or other Central Log Server is out of sync with the host and devices for which it stores event logs, this may impact the accuracy of the records stored.
+
+Log records are time correlated if the time stamps in the individual log records can be reliably related to the time stamps in other log records to achieve a time ordering of the records within an organization-defined level of tolerance.
+
+This requirement applies only to applications that compile system-wide log records for multiple systems or system components.
+
+Note: The actual configuration and security requirements for NTP is handled in the host OS or NDM STIGs that are also required as part of a Central Log Server review.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.7](#lab-37--time-authenticated-ntp-and-receipt-time-stamps). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.7](#lab-37--time-authenticated-ntp-and-receipt-time-stamps).
+
+**CCIs:**
+
+**CCI-000174**: Compile audit records from organization-defined information system components into a system-wide (logical or physical) audit trail that is time-correlated to within an organization-defined level of tolerance for relationship between time stamps of individual records in the audit trail.
+
+- NIST SP 800-53 :: AU-12 (1)
+- NIST SP 800-53A :: AU-12 (1).1 (iii and v)
+- NIST SP 800-53 Revision 4 :: AU-12 (1)
+- NIST SP 800-53 Revision 5 :: AU-12 (1)
+
+### FAZ-AU-000340 — SRG-APP-000374-AU-000290
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000374-AU-000290 |
+| Rule ID | SV-FAZ-APP-000374-AU-000290r1 |
+| STIG ID | FAZ-AU-000340 |
+| SRG ID | SRG-APP-000374-AU-000290 |
+| Severity | CAT III |
+| Legacy IDs | SV-206504, V-206504 |
+| Classification | Unclassified |
+
+**Rule Title:** Time-stamp records on receipt in a form that maps to UTC.
+
+**Discussion:**
+
+If time stamps are not consistently applied and there is no common time reference, it is difficult to perform forensic analysis.
+
+Time stamps generated by the application include date and time. Time is commonly expressed in UTC, a modern continuation of Greenwich Mean Time (GMT), or local time with an offset from UTC.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.7](#lab-37--time-authenticated-ntp-and-receipt-time-stamps). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.7](#lab-37--time-authenticated-ntp-and-receipt-time-stamps).
+
+**CCIs:**
+
+**CCI-001890**: Record time stamps for audit records that use Coordinated Universal Time, have a fixed local time offset from Coordinated Universal Time, or that include the local time offset as part of the time stamp.
+
+- NIST SP 800-53 Revision 4 :: AU-8 b
+- NIST SP 800-53 Revision 5 :: AU-8 b
+
+### FAZ-AU-000060 — SRG-APP-000086-AU-000020
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000086-AU-000020 |
+| Rule ID | SV-FAZ-APP-000086-AU-000020r1 |
+| STIG ID | FAZ-AU-000060 |
+| SRG ID | SRG-APP-000086-AU-000020 |
+| Severity | CAT III |
+| Legacy IDs | SV-206449, V-206449 |
+| Classification | Unclassified |
+
+**Rule Title:** Aggregate log records from the devices and hosts in scope.
+
+**Discussion:**
+
+If the application is not configured to collate records based on the time when the events occurred, the ability to perform forensic analysis and investigations across multiple components is significantly degraded. Centralized log aggregation must also include logs from databases and servers (e.g., Windows) that do not natively send logs using the syslog protocol.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes).
+
+**CCIs:**
+
+**CCI-000174**: Compile audit records from organization-defined information system components into a system-wide (logical or physical) audit trail that is time-correlated to within an organization-defined level of tolerance for relationship between time stamps of individual records in the audit trail.
+
+- NIST SP 800-53 :: AU-12 (1)
+- NIST SP 800-53A :: AU-12 (1).1 (iii and v)
+- NIST SP 800-53 Revision 4 :: AU-12 (1)
+- NIST SP 800-53 Revision 5 :: AU-12 (1)
+
+### FAZ-AU-000420 — SRG-APP-000516-AU-000330
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-AU-000330 |
+| Rule ID | SV-FAZ-APP-000516-AU-000330r1 |
+| STIG ID | FAZ-AU-000420 |
+| SRG ID | SRG-APP-000516-AU-000330 |
+| Severity | CAT II |
+| Legacy IDs | SV-206512, V-206512 |
+| Classification | Unclassified |
+
+**Rule Title:** Keep the identity of the original source host in each record.
+
+**Discussion:**
+
+In this case the information producer is the device based on IP address or some other identifier of the device producing the information. The source of the record must be bound to the record using cryptographic means.
+
+Some events servers allow the administrator to retain only portions of the record sent by devices and hosts.
+
+This requirement applies to log aggregation servers with the role of fulfilling the DoW requirement for a central log repository. The syslog, SIEM, or other event servers must retain this information with each log record to support incident investigations.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FAZ-AU-000430 — SRG-APP-000516-AU-000340
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-AU-000340 |
+| Rule ID | SV-FAZ-APP-000516-AU-000340r1 |
+| STIG ID | FAZ-AU-000430 |
+| SRG ID | SRG-APP-000516-AU-000340 |
+| Severity | CAT II |
+| Legacy IDs | SV-206513, V-206513 |
+| Classification | Unclassified |
+
+**Rule Title:** Use TCP to receive and transmit log records.
+
+**Discussion:**
+
+If the default UDP protocol is used for communication between the hosts and devices to the Central Log Server, then log records that do not reach the log server are not detected as a data loss. The use of TCP to transport log records to the log servers improves delivery reliability, adds data integrity, and gives the option to encrypt the traffic if the log server communication is not protected using a management network (preferred) or VPN based on mission requirements.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FAZ-AU-000370 — SRG-APP-000439-AU-004310
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000439-AU-004310 |
+| Rule ID | SV-FAZ-APP-000439-AU-004310r1 |
+| STIG ID | FAZ-AU-000370 |
+| SRG ID | SRG-APP-000439-AU-004310 |
+| Severity | CAT I |
+| Legacy IDs | SV-206509, V-206509 |
+| Classification | Unclassified |
+
+**Rule Title:** Protect the confidentiality and integrity of transmitted information, including logs.
+
+**Discussion:**
+
+Without protection of the transmitted information, confidentiality and integrity may be compromised as unprotected communications can be intercepted and read or altered.
+
+This requirement applies only to applications that are either distributed or can allow access to data nonlocally, for example, forwarding to SIEM systems. When transmitting data, applications need to leverage transmission protection mechanisms, such as TLS, SSL VPNs, or IPSEC.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes).
+
+**CCIs:**
+
+**CCI-002418**: Protect the confidentiality and/or integrity of transmitted information.
+
+- NIST SP 800-53 Revision 4 :: SC-8
+- NIST SP 800-53 Revision 5 :: SC-8
+
+### FAZ-AU-000090 — SRG-APP-000089-AU-000400
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000089-AU-000400 |
+| Rule ID | SV-FAZ-APP-000089-AU-000400r1 |
+| STIG ID | FAZ-AU-000090 |
+| SRG ID | SRG-APP-000089-AU-000400 |
+| Severity | CAT II |
+| Legacy IDs | SV-206453, V-206453 |
+| Classification | Unclassified |
+
+**Rule Title:** Keep the DoD-defined attributes of the records the devices send.
+
+**Discussion:**
+
+Log records can be generated from various components within the application (e.g., process, module). Certain specific application functionalities may be audited as well. The list of audited events is the set of events for which audits are to be generated. This set of events is typically a subset of the list of all events for which the system is capable of generating log records.
+
+DoW has defined a list of information or attributes that must be included in the log record, including date, time, source, destination, module, severity level (category of information), etc. Other log record content that may be necessary to satisfy the requirement of this policy includes, for example, time stamps, source and destination addresses, user/process identifiers, event descriptions, success/fail indications, filenames involved, and access control or flow control rules invoked.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.8](#lab-38--receiving-logs-authorized-sources-tls-tcp-source-identity-and-record-attributes).
+
+**CCIs:**
+
+**CCI-000169**: Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+- NIST SP 800-53A :: AU-12.1 (ii)
+- NIST SP 800-53 Revision 4 :: AU-12 a
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+### FAZ-AU-000050 — SRG-APP-000080-AU-000010
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000080-AU-000010 |
+| Rule ID | SV-FAZ-APP-000080-AU-000010r1 |
+| STIG ID | FAZ-AU-000050 |
+| SRG ID | SRG-APP-000080-AU-000010 |
+| Severity | CAT II |
+| Legacy IDs | SV-206448, V-206448 |
+| Classification | Unclassified |
+
+**Rule Title:** Protect received log data from alteration that would break attribution.
+
+**Discussion:**
+
+Without non-repudiation, it is impossible to positively attribute an action to an individual (or process acting on behalf of an individual).
+
+The records stored by the Central Log Server must be protected against such alteration as removing the identifier. A hash is one way of performing this function. The server must not allow the removal of identifiers or date/time, or it must severely restrict the ability to do so. Additionally, the log administrator access and activity with the user account information.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools).
+
+**CCIs:**
+
+**CCI-000166**: Provide irrefutable evidence that an individual (or process acting on behalf of an individual) falsely denying having performed organization-defined actions to be covered by non-repudiation.
+
+- NIST SP 800-53 :: AU-10
+- NIST SP 800-53A :: AU-10.1
+- NIST SP 800-53 Revision 4 :: AU-10
+- NIST SP 800-53 Revision 5 :: AU-10
+
+### FAZ-AU-000150 — SRG-APP-000118-AU-000100
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000118-AU-000100 |
+| Rule ID | SV-FAZ-APP-000118-AU-000100r1 |
+| STIG ID | FAZ-AU-000150 |
+| SRG ID | SRG-APP-000118-AU-000100 |
+| Severity | CAT II |
+| Legacy IDs | SV-221914, V-221914 |
+| Classification | Unclassified |
+
+**Rule Title:** Protect stored log data from unauthorized reading.
+
+**Discussion:**
+
+If audit data were to become compromised, then competent forensic analysis and discovery of the true source of potentially malicious system activity is difficult if not impossible to achieve. In addition, access to audit records provides information an attacker could potentially use to his or her advantage.
+
+To ensure the veracity of audit data, the information system and/or the application must protect audit information from any and all unauthorized access. This includes read, write, and copy access.
+
+This requirement can be achieved through multiple methods which will depend upon system architecture and design. Commonly employed methods for protecting audit information include least privilege permissions as well as restricting the location and number of log file repositories.
+
+Additionally, applications with user interfaces to audit records should not allow for the unfettered manipulation of or access to those records via the application. If the application provides access to the audit data, the application becomes accountable for ensuring audit information is protected from unauthorized access.
+
+Audit information includes all information (e.g., audit records, audit settings, and audit reports) needed to successfully audit information system activity.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools).
+
+**CCIs:**
+
+**CCI-000162**: Protect audit information from unauthorized access.
+
+- NIST SP 800-53 :: AU-9
+- NIST SP 800-53A :: AU-9.1
+- NIST SP 800-53 Revision 4 :: AU-9
+- NIST SP 800-53 Revision 5 :: AU-9 a
+
+### FAZ-AU-000160 — SRG-APP-000119-AU-000110
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000119-AU-000110 |
+| Rule ID | SV-FAZ-APP-000119-AU-000110r1 |
+| STIG ID | FAZ-AU-000160 |
+| SRG ID | SRG-APP-000119-AU-000110 |
+| Severity | CAT II |
+| Legacy IDs | SV-221915, V-221915 |
+| Classification | Unclassified |
+
+**Rule Title:** Protect stored log data from unauthorized modification.
+
+**Discussion:**
+
+If audit data were to become compromised, then forensic analysis and discovery of the true source of potentially malicious system activity is impossible to achieve.
+
+To ensure the veracity of audit data, the information system and/or the application must protect audit information from unauthorized modification.
+
+This requirement can be achieved through multiple methods, which will depend upon system architecture and design. Some commonly employed methods include ensuring log files receive the proper file system permissions, and limiting log data locations.
+
+Applications providing a user interface to audit data will leverage user permissions and roles identifying the user accessing the data and the corresponding rights that the user enjoys in order to make access decisions regarding the modification of audit data.
+
+Audit information includes all information (e.g., audit records, audit settings, and audit reports) needed to successfully audit information system activity.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools).
+
+**CCIs:**
+
+**CCI-000163**: Protect audit information from unauthorized modification.
+
+- NIST SP 800-53 :: AU-9
+- NIST SP 800-53A :: AU-9.1
+- NIST SP 800-53 Revision 4 :: AU-9
+- NIST SP 800-53 Revision 5 :: AU-9 a
+
+### FAZ-AU-000170 — SRG-APP-000120-AU-000120
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000120-AU-000120 |
+| Rule ID | SV-FAZ-APP-000120-AU-000120r1 |
+| STIG ID | FAZ-AU-000170 |
+| SRG ID | SRG-APP-000120-AU-000120 |
+| Severity | CAT II |
+| Legacy IDs | SV-221916, V-221916 |
+| Classification | Unclassified |
+
+**Rule Title:** Protect stored log data from unauthorized deletion.
+
+**Discussion:**
+
+If audit data were to become compromised, then forensic analysis and discovery of the true source of potentially malicious system activity is impossible to achieve.
+
+To ensure the veracity of audit data, the information system and/or the application must protect audit information from unauthorized deletion. This requirement can be achieved through multiple methods, which will depend upon system architecture and design.
+
+Some commonly employed methods include: ensuring log files receive the proper file system permissions utilizing file system protections, restricting access, and backing up log data to ensure log data is retained.
+
+Applications providing a user interface to audit data will leverage user permissions and roles identifying the user accessing the data and the corresponding rights the user enjoys in order make access decisions regarding the deletion of audit data.
+
+Audit information includes all information (e.g., audit records, audit settings, and audit reports) needed to successfully audit information system activity. Audit information may include data from other applications or be included with the audit application itself.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools).
+
+**CCIs:**
+
+**CCI-000164**: Protect audit information from unauthorized deletion.
+
+- NIST SP 800-53 :: AU-9
+- NIST SP 800-53A :: AU-9.1
+- NIST SP 800-53 Revision 4 :: AU-9
+- NIST SP 800-53 Revision 5 :: AU-9 a
+
+### FAZ-AU-000180 — SRG-APP-000121-AU-000130
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000121-AU-000130 |
+| Rule ID | SV-FAZ-APP-000121-AU-000130r1 |
+| STIG ID | FAZ-AU-000180 |
+| SRG ID | SRG-APP-000121-AU-000130 |
+| Severity | CAT II |
+| Legacy IDs | SV-221917, V-221917 |
+| Classification | Unclassified |
+
+**Rule Title:** Protect the log analysis tools from unauthorized access.
+
+**Discussion:**
+
+Protecting audit data also includes identifying and protecting the tools used to view and manipulate log data. Therefore, protecting audit tools is necessary to prevent unauthorized operation on audit data.
+
+Applications providing tools to interface with audit data will leverage user permissions and roles identifying the user accessing the tools and the corresponding rights the user enjoys in order make access decisions regarding the access to audit tools.
+
+Audit tools include, but are not limited to, vendor-provided and open source audit tools needed to successfully view and manipulate audit information system activity and records. Audit tools include custom queries and report generators.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.9](#lab-39--protecting-stored-logs-integrity-reading-modification-deletion-and-the-analysis-tools).
+
+**CCIs:**
+
+**CCI-001493**: Protect audit tools from unauthorized access.
+
+- NIST SP 800-53 :: AU-9
+- NIST SP 800-53A :: AU-9.1
+- NIST SP 800-53 Revision 4 :: AU-9
+- NIST SP 800-53 Revision 5 :: AU-9 a
+
+### FAZ-AU-000100 — SRG-APP-000090-AU-000070
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000090-AU-000070 |
+| Rule ID | SV-FAZ-APP-000090-AU-000070r1 |
+| STIG ID | FAZ-AU-000100 |
+| SRG ID | SRG-APP-000090-AU-000070 |
+| Severity | CAT III |
+| Legacy IDs | SV-206454, V-206454 |
+| Classification | Unclassified |
+
+**Rule Title:** Only the ISSM, or roles the ISSM appoints, select which events are retained.
+
+**Discussion:**
+
+Without restricting which roles and individuals can select which events are audited, unauthorized personnel may be able to prevent the auditing of critical events. Misconfigured audits may degrade the system's performance by overwhelming the audit log. Misconfigured audits may also make it more difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+The list of audited events is the set of events for which audits are to be generated. This set of events is typically a subset of the list of all events for which the system is capable of generating log records.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.10](#lab-310--retention-and-storage-data-policy-automatic-deletion-and-the-75-percent-alert). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.10](#lab-310--retention-and-storage-data-policy-automatic-deletion-and-the-75-percent-alert).
+
+**CCIs:**
+
+**CCI-000171**: Allow organization-defined personnel or roles to select the event types that are to be logged by specific components of the system.
+
+- NIST SP 800-53 :: AU-12 b
+- NIST SP 800-53A :: AU-12.1 (iii)
+- NIST SP 800-53 Revision 4 :: AU-12 b
+- NIST SP 800-53 Revision 5 :: AU-12 b
+
+### FAZ-AU-000110 — SRG-APP-000095-AU-000050
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000095-AU-000050 |
+| Rule ID | SV-FAZ-APP-000095-AU-000050r1 |
+| STIG ID | FAZ-AU-000110 |
+| SRG ID | SRG-APP-000095-AU-000050 |
+| Severity | CAT III |
+| Legacy IDs | SV-241819, V-241819 |
+| Classification | Unclassified |
+
+**Rule Title:** Configure log retention by criticality, event type, or retention period.
+
+**Discussion:**
+
+If authorized individuals do not have the ability to modify auditing parameters in response to a changing threat environment, the organization may not be able to respond effectively and important forensic information may be lost.
+
+The organization must define and document log retention requirements for each device and host and then configure the Central Log Sever to comply with the required retention period.
+
+This requirement enables organizations to extend or limit auditing as necessary to meet organizational requirements. Auditing that is limited to conserve information system resources may be extended to address certain threat situations. In addition, auditing may be limited to a specific set of events to facilitate audit reduction, analysis, and reporting. Organizations can establish time thresholds in which audit actions are changed; for example, in near real time, within minutes, or within hours.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.10](#lab-310--retention-and-storage-data-policy-automatic-deletion-and-the-75-percent-alert). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.10](#lab-310--retention-and-storage-data-policy-automatic-deletion-and-the-75-percent-alert).
+
+**CCIs:**
+
+**CCI-001914**: Provide the capability for organization-defined individuals or roles to change the logging to be performed on organization-defined system components based on organization-defined selectable event criteria within organization-defined time thresholds.
+
+- NIST SP 800-53 Revision 4 :: AU-12 (3)
+- NIST SP 800-53 Revision 5 :: AU-12 (3)
+
+**CCI-000130**: Ensure that audit records contain information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+- NIST SP 800-53A :: AU-3.1
+- NIST SP 800-53 Revision 4 :: AU-3
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+### FAZ-AU-000320 — SRG-APP-000359-AU-000120
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000359-AU-000120 |
+| Rule ID | SV-FAZ-APP-000359-AU-000120r1 |
+| STIG ID | FAZ-AU-000320 |
+| SRG ID | SRG-APP-000359-AU-000120 |
+| Severity | CAT III |
+| Legacy IDs | SV-206492, V-206492 |
+| Classification | Unclassified |
+
+**Rule Title:** Alert the SA and ISSO when log storage reaches 75 percent.
+
+**Discussion:**
+
+If security personnel are not notified immediately upon storage volume utilization reaching 75 percent, they are unable to plan for storage capacity expansion.
+
+Although this may be part of the operating system function, for the enterprise events management system, this is most often a function managed through the application since it is a critical function and requires the use of a large amount of external storage.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.10](#lab-310--retention-and-storage-data-policy-automatic-deletion-and-the-75-percent-alert). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.10](#lab-310--retention-and-storage-data-policy-automatic-deletion-and-the-75-percent-alert).
+
+**CCIs:**
+
+**CCI-001855**: Provide a warning to organization-defined personnel, roles, and/or locations within an organization-defined time period when allocated audit log storage volume reaches an organization-defined percentage of repository maximum audit log storage capacity.
+
+- NIST SP 800-53 Revision 4 :: AU-5 (1)
+- NIST SP 800-53 Revision 5 :: AU-5 (1)
+
+### FAZ-AU-000310 — SRG-APP-000358-AU-000100
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000358-AU-000100 |
+| Rule ID | SV-FAZ-APP-000358-AU-000100r1 |
+| STIG ID | FAZ-AU-000310 |
+| SRG ID | SRG-APP-000358-AU-000100 |
+| Severity | CAT II |
+| Legacy IDs | SV-206491, V-206491 |
+| Classification | Unclassified |
+
+**Rule Title:** Off-load log records to a different system or media.
+
+**Discussion:**
+
+Information stored in one location is vulnerable to accidental or incidental deletion or alteration.
+
+Off-loading is a common process in information systems with limited audit storage capacity. Although this may be part of the operating system function, for the enterprise events management system, this is most often a function managed through the application since it is a critical function and requires the use of a large amount of external storage.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation).
+
+**CCIs:**
+
+**CCI-001851**: Transfer audit logs per organization-defined frequency to a different system, system component, or media than the system or system component conducting the logging.
+
+- NIST SP 800-53 Revision 4 :: AU-4 (1)
+- NIST SP 800-53 Revision 5 :: AU-4 (1)
+
+### FAZ-AU-000410 — SRG-APP-000515-AU-000110
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000515-AU-000110 |
+| Rule ID | SV-FAZ-APP-000515-AU-000110r1 |
+| STIG ID | FAZ-AU-000410 |
+| SRG ID | SRG-APP-000515-AU-000110 |
+| Severity | CAT III |
+| Legacy IDs | SV-206511, V-206511 |
+| Classification | Unclassified |
+
+**Rule Title:** Off-load records in real time (interconnected systems) or weekly (standalone).
+
+**Discussion:**
+
+Information stored in one location is vulnerable to accidental or incidental deletion or alteration.
+
+Off-loading is a common process in information systems with limited audit storage capacity. Although this may be part of the operating system function, for the enterprise events management system, this is most often a function managed through the application since it is a critical function and requires the use of a large amount of external storage.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation).
+
+**CCIs:**
+
+**CCI-001851**: Transfer audit logs per organization-defined frequency to a different system, system component, or media than the system or system component conducting the logging.
+
+- NIST SP 800-53 Revision 4 :: AU-4 (1)
+- NIST SP 800-53 Revision 5 :: AU-4 (1)
+
+### FAZ-AU-000190 — SRG-APP-000125-AU-000300
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000125-AU-000300 |
+| Rule ID | SV-FAZ-APP-000125-AU-000300r1 |
+| STIG ID | FAZ-AU-000190 |
+| SRG ID | SRG-APP-000125-AU-000300 |
+| Severity | CAT III |
+| Legacy IDs | SV-206458, V-206458 |
+| Classification | Unclassified |
+
+**Rule Title:** Back up the log repository at least weekly to another system.
+
+**Discussion:**
+
+Protection of log data includes ensuring log data is not accidentally lost or deleted. Backing up log records to a different system or onto separate media than the system being audited on an organizationally defined frequency helps to ensure that in the event of a catastrophic system failure, the log records will be retained.
+
+This helps to ensure that a compromise of the information system being audited does not also result in a compromise of the log records.
+
+This requirement only applies to applications that have a native backup capability for log records. Operating system backup requirements cover applications that do not provide native backup functions.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation).
+
+**CCIs:**
+
+**CCI-001348**: Store audit records on an organization-defined frequency in a repository that is part of a physically different system or system component than the system or component being audited.
+
+- NIST SP 800-53 :: AU-9 (2)
+- NIST SP 800-53A :: AU-9 (2).1 (iii)
+- NIST SP 800-53 Revision 4 :: AU-9 (2)
+- NIST SP 800-53 Revision 5 :: AU-9 (2)
+
+### FAZ-AU-000080 — SRG-APP-000086-AU-000390
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000086-AU-000390 |
+| Rule ID | SV-FAZ-APP-000086-AU-000390r1 |
+| STIG ID | FAZ-AU-000080 |
+| SRG ID | SRG-APP-000086-AU-000390 |
+| Severity | CAT II |
+| Legacy IDs | SV-206451, V-206451 |
+| Classification | Unclassified |
+
+**Rule Title:** Where several log servers exist, aggregate them to a central repository.
+
+**Discussion:**
+
+Log servers (e.g., syslog servers) are often used on network segments to consolidate from the devices and hosts on that network segment. However, this does not achieve compliance with the DoW requirement for a centralized enclave log server.
+
+To comply with this requirement, create a central log server that aggregates multiple log servers or use another method to ensure log analysis and management is centrally managed and available to enterprise forensics and analysis tools. This server is often called a log aggregator, SIEM, or events server.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.11](#lab-311--off-loading-and-backup-log-forwarding-weekly-backup-and-aggregation).
+
+**CCIs:**
+
+**CCI-000174**: Compile audit records from organization-defined information system components into a system-wide (logical or physical) audit trail that is time-correlated to within an organization-defined level of tolerance for relationship between time stamps of individual records in the audit trail.
+
+- NIST SP 800-53 :: AU-12 (1)
+- NIST SP 800-53A :: AU-12 (1).1 (iii and v)
+- NIST SP 800-53 Revision 4 :: AU-12 (1)
+- NIST SP 800-53 Revision 5 :: AU-12 (1)
+
+### FAZ-AU-000330 — SRG-APP-000360-AU-000130
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000360-AU-000130 |
+| Rule ID | SV-FAZ-APP-000360-AU-000130r1 |
+| STIG ID | FAZ-AU-000330 |
+| SRG ID | SRG-APP-000360-AU-000130 |
+| Severity | CAT III |
+| Legacy IDs | SV-206493, V-206493 |
+| Classification | Unclassified |
+
+**Rule Title:** Alert the SA and ISSO in real time on audit failures, such as devices that stop sending logs.
+
+**Discussion:**
+
+It is critical for the appropriate personnel to be aware if a system is at risk of failing to process audit logs as required. Without a real-time alert, security personnel may be unaware of an impending failure of the audit function and application operation may be adversely affected.
+
+Alerts provide organizations with urgent messages. Real-time alerts provide these messages immediately (i.e., the time from event detection to alert occurs in seconds or less). User-configurable controls on the Central Log Server help avoid generating excessive numbers of alert messages. Define realistic alerting limits and thresholds to avoid creating excessive numbers of alerts for noncritical events.
+
+This requirement must be mapped to the severity levels used by the system to denote a failure, active attack, attack involving multiple systems, and other critical notifications, at a minimum. However, note that the IDS/IDPS and other monitoring systems may already be configured for direct notification of many types of critical security alerts.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents).
+
+**CCIs:**
+
+**CCI-001858**: Provide an alert in an organization-defined real-time-period to organization-defined personnel, roles, and/or locations when organization-defined audit failure events requiring real-time alerts occur.
+
+- NIST SP 800-53 Revision 4 :: AU-5 (2)
+- NIST SP 800-53 Revision 5 :: AU-5 (2)
+
+### FAZ-AU-000440 — SRG-APP-000516-AU-000350
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-AU-000350 |
+| Rule ID | SV-FAZ-APP-000516-AU-000350r1 |
+| STIG ID | FAZ-AU-000440 |
+| SRG ID | SRG-APP-000516-AU-000350 |
+| Severity | CAT II |
+| Legacy IDs | SV-206514, V-206514 |
+| Classification | Unclassified |
+
+**Rule Title:** Notify the SA and ISSO when an attack is seen on multiple devices.
+
+**Discussion:**
+
+Notification may be configured to be sent by the device, SNMP server, or Central Log Server. The best practice is for these notifications to be sent by a robust events management server.
+
+This is a function provided by most enterprise-level SIEMs. If the Central Log Server does not provide this function, it must forward the log records to a log server that does.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FAZ-AU-000470 — SRG-APP-000516-AU-000380
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-AU-000380 |
+| Rule ID | SV-FAZ-APP-000516-AU-000380r1 |
+| STIG ID | FAZ-AU-000470 |
+| SRG ID | SRG-APP-000516-AU-000380 |
+| Severity | CAT II |
+| Legacy IDs | SV-206517, V-206517 |
+| Classification | Unclassified |
+
+**Rule Title:** Configure the defined severity of each event the devices send.
+
+**Discussion:**
+
+This supports prioritization functions, which is a major reason why centralized management is a requirement in DoW. This includes different features that help highlight the important events over less critical security events. This may be accomplished by correlating security events with vulnerability data or other asset information. Prioritization algorithms often use severity information provided by the original log source as well. The criticality levels used by the site and the actions that are taken based on the levels established for each system are documented in the SSP. These levels and actions can only be leveraged for alerts, notifications, and reports which correlate asset information if they are configured in the Central Log Server.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FAZ-AU-000450 — SRG-APP-000516-AU-000360
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-AU-000360 |
+| Rule ID | SV-FAZ-APP-000516-AU-000360r1 |
+| STIG ID | FAZ-AU-000450 |
+| SRG ID | SRG-APP-000516-AU-000360 |
+| Severity | CAT II |
+| Legacy IDs | SV-206515, V-206515 |
+| Classification | Unclassified |
+
+**Rule Title:** Create trouble tickets automatically for defined threats, within seconds.
+
+**Discussion:**
+
+In most Central Log Server products today, log review (threat detection), can be automated by creating correlation content matching the organizational-defined Events of Interest (e.g., account change actions, privilege command use, and other AU and AC family controls) to automatically notify or automatically create trouble tickets for threats as they are detected in real time. Auditors have repeatedly expressed a strong preference for automated ticketing. They are also more likely to follow up on the threat and action items needed to address the detected issues if the ticketing process is automated.
+
+This is a function provided by most enterprise-level SIEMs. If the Central Log Server does not provide this function, it must forward the log records to a log server that does.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.12](#lab-312--alerting-silent-devices-attacks-on-several-devices-event-severity-and-incidents).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FAZ-AU-000130 — SRG-APP-000111-AU-000150
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000111-AU-000150 |
+| Rule ID | SV-FAZ-APP-000111-AU-000150r1 |
+| STIG ID | FAZ-AU-000130 |
+| SRG ID | SRG-APP-000111-AU-000150 |
+| Severity | CAT III |
+| Legacy IDs | SV-206455, V-206455 |
+| Classification | Unclassified |
+
+**Rule Title:** Analyze log records across multiple devices for review by authorized users.
+
+**Discussion:**
+
+Successful incident response and auditing relies on timely, accurate system information and analysis to allow the organization to identify and respond to potential incidents in a proficient manner. If the application does not provide the ability to centrally review the application logs, forensic analysis is negatively impacted.
+
+Segregation of logging data to multiple disparate computer systems is counterproductive and makes log analysis and event notification difficult to implement and manage, particularly when the system or application has multiple logging components written to different locations or systems.
+
+Automated mechanisms for centralized reviews and analyses include, for example, Security Information and Event Management (SIEM) products.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-000154**: Provide the capability to centrally review and analyze audit records from multiple components within the system.
+
+- NIST SP 800-53 :: AU-6 (4)
+- NIST SP 800-53A :: AU-6 (4).1
+- NIST SP 800-53 Revision 4 :: AU-6 (4)
+- NIST SP 800-53 Revision 5 :: AU-6 (4)
+
+### FAZ-AU-000140 — SRG-APP-000115-AU-000160
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000115-AU-000160 |
+| Rule ID | SV-FAZ-APP-000115-AU-000160r1 |
+| STIG ID | FAZ-AU-000140 |
+| SRG ID | SRG-APP-000115-AU-000160 |
+| Severity | CAT III |
+| Legacy IDs | SV-206456, V-206456 |
+| Classification | Unclassified |
+
+**Rule Title:** Filter log records on demand for events of interest.
+
+**Discussion:**
+
+The ability to specify the event criteria that are of interest provides the persons reviewing the logs with the ability to quickly isolate and identify these events without having to review entries that are of little or no consequence to the investigation. Without this capability, forensic investigations are impeded.
+
+Events of interest can be identified by the content of specific log record fields including, for example, identities of individuals, event types, event locations, event times, event dates, system resources involved, IP addresses involved, or information objects accessed. Organizations may define audit event criteria to any degree of granularity required; for example, locations selectable by general networking location (e.g., by network or subnetwork) or by specific information system component. This requires applications to be configured to customize log record reports based on organization-defined criteria.
+
+Summary reports provide oversight for security devices, helping to identify when a device is not detecting or blocking to the extent one would expect. A simple “top 10” list of what was detected and blocked, with a count by severity, can help prioritize security responses. Operational reports detailing the source hosts for any given malware can then direct remediation responses.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-000158**: Provide the capability to process, sort, and search audit records for events of interest based on organization-defined audit fields within audit records.
+
+- NIST SP 800-53 :: AU-7 (1)
+- NIST SP 800-53A :: AU-7 (1).1
+- NIST SP 800-53 Revision 4 :: AU-7 (1)
+- NIST SP 800-53 Revision 5 :: AU-7 (1)
+
+### FAZ-AU-000460 — SRG-APP-000516-AU-000370
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000516-AU-000370 |
+| Rule ID | SV-FAZ-APP-000516-AU-000370r1 |
+| STIG ID | FAZ-AU-000460 |
+| SRG ID | SRG-APP-000516-AU-000370 |
+| Severity | CAT II |
+| Legacy IDs | SV-206516, V-206516 |
+| Classification | Unclassified |
+
+**Rule Title:** Aggregate events that show account actions on the devices in scope.
+
+**Discussion:**
+
+If the Central Log Server is configured to filter or remove account log records transmitted by devices and hosts within its scope of coverage, forensic analysis tools will be less effective at detecting and reporting on important attack vectors. A comprehensive account management process must include capturing log records for the creation of user accounts and notification of administrators and/or application owners. Such a process greatly reduces the risk that accounts will be surreptitiously created and provides logging that can be used for forensic purposes.
+
+This requirement addresses the concern that the Central Log Server may be configured to filter out certain levels of information, which may result in the discarding of DoW-required accounting actions addressed in the AC-2 (4) controls such as creation, modification, deletion, and removal of privileged accounts.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-000366**: Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+- NIST SP 800-53A :: CM-6.1 (iv)
+- NIST SP 800-53 Revision 4 :: CM-6 b
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+### FAZ-AU-000500 — SRG-APP-000745-AU-000120
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000745-AU-000120 |
+| Rule ID | SV-FAZ-APP-000745-AU-000120r1 |
+| STIG ID | FAZ-AU-000500 |
+| SRG ID | SRG-APP-000745-AU-000120 |
+| Severity | CAT II |
+| Legacy IDs | SV-263558, V-263558 |
+| Classification | Unclassified |
+
+**Rule Title:** Review and analyze audit records from many components centrally.
+
+**Discussion:**
+
+Automated mechanisms for centralized reviews and analyses include security information and event management products.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-003821**: Implement the capability to centrally review and analyze audit records from multiple components within the system.
+
+- NIST SP 800-53 Revision 5 :: AU-6 (4)
+
+### FAZ-AU-000510 — SRG-APP-000750-AU-000130
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000750-AU-000130 |
+| Rule ID | SV-FAZ-APP-000750-AU-000130r1 |
+| STIG ID | FAZ-AU-000510 |
+| SRG ID | SRG-APP-000750-AU-000130 |
+| Severity | CAT II |
+| Legacy IDs | SV-263559, V-263559 |
+| Classification | Unclassified |
+
+**Rule Title:** Provide audit reduction for on-demand review.
+
+**Discussion:**
+
+Audit record reduction is a process that manipulates collected audit log information and organizes it into a summary format that is more meaningful to analysts. Audit record reduction and report generation capabilities do not always emanate from the same system or from the same organizational entities that conduct audit logging activities. The audit record reduction capability includes modern data mining techniques with advanced data filters to identify anomalous behavior in audit records. The report generation capability provided by the system can generate customizable reports. Time ordering of audit records can be an issue if the granularity of the timestamp in the record is insufficient.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-003822**: Implement an audit reduction capability that supports on-demand audit review and analysis.
+
+- NIST SP 800-53 Revision 5 :: AU-7 a
+
+### FAZ-AU-000520 — SRG-APP-000770-AU-000170
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000770-AU-000170 |
+| Rule ID | SV-FAZ-APP-000770-AU-000170r1 |
+| STIG ID | FAZ-AU-000520 |
+| SRG ID | SRG-APP-000770-AU-000170 |
+| Severity | CAT II |
+| Legacy IDs | SV-263563, V-263563 |
+| Classification | Unclassified |
+
+**Rule Title:** Generate reports on demand.
+
+**Discussion:**
+
+Audit record reduction is a process that manipulates collected audit log information and organizes it into a summary format that is more meaningful to analysts. Audit record reduction and report generation capabilities do not always emanate from the same system or from the same organizational entities that conduct audit logging activities. The audit record reduction capability includes modern data mining techniques with advanced data filters to identify anomalous behavior in audit records. The report generation capability provided by the system can generate customizable reports. Time ordering of audit records can be an issue if the granularity of the timestamp in the record is insufficient.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-003826**: Implement a report generation capability that supports on-demand reporting requirements.
+
+- NIST SP 800-53 Revision 5 :: AU-7 a
+
+### FAZ-AU-000530 — SRG-APP-000775-AU-000180
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000775-AU-000180 |
+| Rule ID | SV-FAZ-APP-000775-AU-000180r1 |
+| STIG ID | FAZ-AU-000530 |
+| SRG ID | SRG-APP-000775-AU-000180 |
+| Severity | CAT II |
+| Legacy IDs | SV-263564, V-263564 |
+| Classification | Unclassified |
+
+**Rule Title:** Generate reports for after-the-fact incident investigations.
+
+**Discussion:**
+
+Audit record reduction is a process that manipulates collected audit log information and organizes it into a summary format that is more meaningful to analysts. Audit record reduction and report generation capabilities do not always emanate from the same system or from the same organizational entities that conduct audit logging activities. The audit record reduction capability includes modern data mining techniques with advanced data filters to identify anomalous behavior in audit records. The report generation capability provided by the system can generate customizable reports. Time ordering of audit records can be an issue if the granularity of the timestamp in the record is insufficient.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-003827**: Implement a report generation capability that supports after-the-fact investigations of incidents.
+
+- NIST SP 800-53 Revision 5 :: AU-7 a
+
+### FAZ-AU-000540 — SRG-APP-000790-AU-000210
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000790-AU-000210 |
+| Rule ID | SV-FAZ-APP-000790-AU-000210r1 |
+| STIG ID | FAZ-AU-000540 |
+| SRG ID | SRG-APP-000790-AU-000210 |
+| Severity | CAT II |
+| Legacy IDs | SV-263567, V-263567 |
+| Classification | Unclassified |
+
+**Rule Title:** Process, sort, and search records by defined audit fields.
+
+**Discussion:**
+
+Events of interest can be identified by the content of audit records, including system resources involved, information objects accessed, identities of individuals, event types, event locations, event dates and times, Internet Protocol addresses involved, or event success or failure. Organizations may define event criteria to any degree of granularity required, such as locations selectable by a general networking location or by specific system component.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.13](#lab-313--analysis-and-reporting-correlation-fortiview-log-view-audit-reduction-and-reports).
+
+**CCIs:**
+
+**CCI-003830**: Implement the capability to process, sort, and search audit records for events of interest based on organization-defined audit fields within audit records.
+
+- NIST SP 800-53 Revision 5 :: AU-7 (1)
+
+### FAZ-AU-000600 — SRG-APP-001035-AU-000430
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-001035-AU-000430 |
+| Rule ID | SV-FAZ-APP-001035-AU-000430r1 |
+| STIG ID | FAZ-AU-000600 |
+| SRG ID | SRG-APP-001035-AU-000430 |
+| Severity | CAT I |
+| Legacy IDs | SV-278989, V-278989 |
+| Classification | Unclassified |
+
+**Rule Title:** Run a release the vendor supports.
+
+**Discussion:**
+
+Unsupported software and systems should not be used because fixes to newly identified bugs will not be implemented by the vendor. The lack of support can result in potential vulnerabilities.
+
+Software and systems at unsupported servicing levels or releases will not receive security updates for new vulnerabilities, which leaves them subject to exploitation.
+
+When maintenance updates and patches are no longer available, software is no longer considered supported and should be upgraded or decommissioned.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.14](#lab-314--software-supported-release-security-updates-and-signed-firmware). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.14](#lab-314--software-supported-release-security-updates-and-signed-firmware).
+
+**CCIs:**
+
+**CCI-003376**: Replace system components when support for the components is no longer available from the developer, vendor, or manufacturer.
+
+- NIST SP 800-53 Revision 4 :: SA-22 a
+- NIST SP 800-53 Revision 5 :: SA-22 a
+
+### FAZ-AU-000380 — SRG-APP-000456-AU-000270
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000456-AU-000270 |
+| Rule ID | SV-FAZ-APP-000456-AU-000270r1 |
+| STIG ID | FAZ-AU-000380 |
+| SRG ID | SRG-APP-000456-AU-000270 |
+| Severity | CAT I |
+| Legacy IDs | SV-278988, V-278988 |
+| Classification | Unclassified |
+
+**Rule Title:** Install security-relevant updates within 30 days.
+
+**Discussion:**
+
+Security flaws with software applications are discovered daily. Vendors are constantly updating and patching their products to address newly discovered security vulnerabilities. Organizations (including any contractor to the organization) are required to promptly install security-relevant software updates (e.g., patches, service packs, and hot fixes). Flaws discovered during security assessments, continuous monitoring, incident response activities, or information system error handling must also be addressed expeditiously.
+
+Organization-defined time periods for updating security-relevant software may vary based on a variety of factors including, for example, the security category of the information system or the criticality of the update (i.e., severity of the vulnerability related to the discovered flaw).
+
+This requirement will apply to software patch management solutions that are used to install patches across the enclave and also to applications themselves that are not part of that patch management solution. For example, many browsers today provide the capability to install their own patch software. Patch criticality, as well as system criticality will vary. Therefore, the tactical situations regarding the patch management process will also vary. This means that the time period used must be a configurable parameter. Time frames for application of security-relevant software updates may be dependent upon the Information Assurance Vulnerability Management (IAVM) process.
+
+The application will be configured to check for and install security-relevant software updates within an identified time period from the availability of the update. The specific time period will be defined by an authoritative source (e.g. IAVM, CTOs, DTMs, and STIGs).
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.14](#lab-314--software-supported-release-security-updates-and-signed-firmware). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.14](#lab-314--software-supported-release-security-updates-and-signed-firmware).
+
+**CCIs:**
+
+**CCI-002605**: Install security-relevant software updates within an organization-defined time period of the release of the updates.
+
+- NIST SP 800-53 Revision 4 :: SI-2 c
+- NIST SP 800-53 Revision 5 :: SI-2 c
+
+### FAZ-AU-000550 — SRG-APP-000810-AU-000250
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000810-AU-000250 |
+| Rule ID | SV-FAZ-APP-000810-AU-000250r1 |
+| STIG ID | FAZ-AU-000550 |
+| SRG ID | SRG-APP-000810-AU-000250 |
+| Severity | CAT II |
+| Legacy IDs | SV-263571, V-263571 |
+| Classification | Unclassified |
+
+**Rule Title:** Install only software and firmware with a verified, approved signature.
+
+**Discussion:**
+
+Software and firmware components prevented from installation unless signed with recognized and approved certificates include software and firmware version updates, patches, service packs, device drivers, and basic input/output system updates. Organizations can identify applicable software and firmware components by type, by specific items, or a combination of both. Digital signatures and organizational verification of such signatures is a method of code authentication.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.14](#lab-314--software-supported-release-security-updates-and-signed-firmware). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.14](#lab-314--software-supported-release-security-updates-and-signed-firmware).
+
+**CCIs:**
+
+**CCI-003992**: Prevent the installation of organization-defined software and firmware components without verification that the component has been digitally signed using a certificate that is recognized and approved by the organization.
+
+- NIST SP 800-53 Revision 5 :: CM-14
+
+### FAZ-AU-000230 — SRG-APP-000163-AU-002470
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000163-AU-002470 |
+| Rule ID | SV-FAZ-APP-000163-AU-002470r1 |
+| STIG ID | FAZ-AU-000230 |
+| SRG ID | SRG-APP-000163-AU-002470 |
+| Severity | CAT II |
+| Legacy IDs | SV-206466, V-206466 |
+| Classification | Unclassified |
+
+**Rule Title:** Disable accounts after 35 days of inactivity.
+
+**Discussion:**
+
+Inactive identifiers pose a risk to systems and applications. Attackers that are able to exploit an inactive identifier can potentially obtain and maintain undetected access to the application. Owners of inactive accounts will not notice if unauthorized access to their user account has been obtained.
+
+Applications need to track periods of inactivity and disable application identifiers after 35 days of inactivity.
+
+Management of user identifiers is not applicable to shared information system accounts (e.g., guest and anonymous accounts). It is commonly the case that a user account is the name of an information system account associated with an individual.
+
+To avoid having to build complex user management capabilities directly into their application, wise developers leverage the underlying OS or other user account management infrastructure (AD, LDAP) already in place within the organization that meets organizational user account management requirements.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.15](#lab-315--gap-account-inactivity-and-sha-2-signatures-for-saml). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.15](#lab-315--gap-account-inactivity-and-sha-2-signatures-for-saml).
+
+**CCIs:**
+
+**CCI-003627**: Disable accounts when the accounts have expired.
+
+- NIST SP 800-53 Revision 5 :: AC-2 (3) (a)
+
+### FAZ-AU-000490 — SRG-APP-000610-AU-000050
+
+| Field | Value |
+| --- | --- |
+| Group ID | V-FAZ-APP-000610-AU-000050 |
+| Rule ID | SV-FAZ-APP-000610-AU-000050r1 |
+| STIG ID | FAZ-AU-000490 |
+| SRG ID | SRG-APP-000610-AU-000050 |
+| Severity | CAT I |
+| Legacy IDs | SV-221929, V-221929 |
+| Classification | Unclassified |
+
+**Rule Title:** Use SHA-2 or stronger for digital signatures.
+
+**Discussion:**
+
+Without cryptographic integrity protections, information can be altered by unauthorized users without detection.
+
+To protect the integrity of the authenticator and authentication mechanism used for the cryptographic module used by the network device, the application, operating system, or protocol must be configured to use one of the following hash functions for hashing the password or other authenticator in accordance with SP 800-131Ar1: SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224, SHA-512/256, SHA3-224, SHA3-256, SHA3-384, and SHA3-512.
+
+For digital signature verification, SP800-131Ar1 allows SHA-1 for legacy use where needed.
+
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 3.15](#lab-315--gap-account-inactivity-and-sha-2-signatures-for-saml). If the positive test or the negative test does not give the result that is described, this is a finding.
+
+**Fix Text:** *Configure* of [Lab 3.15](#lab-315--gap-account-inactivity-and-sha-2-signatures-for-saml).
+
+**CCIs:**
+
+**CCI-000803**: Implement mechanisms for authentication to a cryptographic module that meet the requirements of applicable laws, Executive Orders, directives, policies, regulations, standards, and guidance for such authentication.
+
+- NIST SP 800-53 :: IA-7
+- NIST SP 800-53A :: IA-7.1
+- NIST SP 800-53 Revision 4 :: IA-7
+- NIST SP 800-53 Revision 5 :: IA-7
+
+<!-- end of checklist-items -->
+
 ## Summary and Completion Checklist
 
 This chapter proves the 60 Central Log Server SRG requirements of FortiAnalyzer in fifteen labs, on a FortiAnalyzer-VM that runs release 7.6.8 or a later 7.6 patch. Fourteen labs configure a setting and test it both ways. Lab 3.15 documents the requirement the lab unit cannot meet: it has no setting that disables an inactive account. It also sets the SHA-2 signatures of SAML, which arrive in 7.6.8, and which the lab can test only with a SAML identity provider. The labs also record three requirements that the unit meets only in part: a lockout that ends by time, a password change of four characters, and a log checksum that is MD5-based.

@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Made by make-ckl.py, a lab script of the Enterprise Infrastructure Encyclopedia. STIG Viewer checklist schema 2.5.-->
+<CHECKLIST>
+	<ASSET>
+		<ROLE>None</ROLE>
+		<ASSET_TYPE>Computing</ASSET_TYPE>
+		<HOST_NAME>faz-202</HOST_NAME>
+		<HOST_IP>10.200.0.54</HOST_IP>
+		<HOST_MAC></HOST_MAC>
+		<HOST_FQDN></HOST_FQDN>
+		<TARGET_COMMENT>Lab device of the SRG requirement labs. The statuses come from the lab results.</TARGET_COMMENT>
+		<TECH_AREA></TECH_AREA>
+		<TARGET_KEY>0</TARGET_KEY>
+		<WEB_OR_DATABASE>false</WEB_OR_DATABASE>
+		<WEB_DB_SITE></WEB_DB_SITE>
+		<WEB_DB_INSTANCE></WEB_DB_INSTANCE>
+	</ASSET>
+	<STIGS>
+		<iSTIG>
+			<STIG_INFO>
+				<SI_DATA>
+					<SID_NAME>version</SID_NAME>
+					<SID_DATA>1</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>classification</SID_NAME>
+					<SID_DATA>UNCLASSIFIED</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>customname</SID_NAME>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>stigid</SID_NAME>
+					<SID_DATA>EIE_FortiAnalyzer_Network_device_management_labs</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>description</SID_NAME>
+					<SID_DATA>This benchmark is the work of the Enterprise Infrastructure Encyclopedia. It is not a Security Technical Implementation Guide, and DISA has not reviewed it. DISA publishes no STIG for FortiAnalyzer. Each rule is a requirement of the Network Device Management SRG, with the steps of the lab of Volume CCII, Chapter 04 that tests it on FortiAnalyzer as its check text and its fix text. The CCI numbers and the discussion of each requirement come from: Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026.</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>filename</SID_NAME>
+					<SID_DATA>EIE_FortiAnalyzer_Network_device_management_labs_V1R1_Manual-xccdf.xml</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>releaseinfo</SID_NAME>
+					<SID_DATA>Release: 1 Benchmark Date: 09 Dec 2026</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>title</SID_NAME>
+					<SID_DATA>FortiAnalyzer Network Device Management SRG Lab Benchmark (not a DISA STIG)</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>uuid</SID_NAME>
+					<SID_DATA>ca97d7ce-3766-5755-84c9-b81a269daaf4</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>notice</SID_NAME>
+					<SID_DATA>terms-of-use</SID_DATA>
+				</SI_DATA>
+				<SI_DATA>
+					<SID_NAME>source</SID_NAME>
+					<SID_DATA>Volume CCII, Chapter 04</SID_DATA>
+				</SI_DATA>
+			</STIG_INFO>
+			<VULN>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-FAZ-APP-000395-NDM-000310</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>medium</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SRG-APP-000395-NDM-000310</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-FAZ-APP-000395-NDM-000310r1_rule</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FAZ-ND-000010</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Authenticate SNMP messages with a FIPS-validated HMAC.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Goal of the lab: Show that SNMP, NTP, and administrator logons each authenticate against the lab's servers, and that a second authentication server takes over when the first fails.
+
+Discussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:
+Without authenticating devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity. Bidirectional authentication provides stronger safeguards to validate the identity of other devices for connections that are of greater risk.
+
+A local connection is any connection with a device communicating without the use of a network. A network connection is any connection with a device that communicates through a network (e.g., local area or wide area network, Internet). A remote connection is any connection with a device communicating through an external network (e.g., the Internet).
+
+Because of the challenges of applying this requirement on a large scale, organizations are encouraged to only apply the requirement to those limited number (and type) of devices that truly need to support this capability.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Uses: faz-202, nms-201, ntp-201a, ntp-201b, radius-201a, radius-201b, tacacs-201, ca-201 for the third step, and admin-201.
+
+Positive test: From nms-201, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. &lt;LAB_ADMIN&gt; logs on to the GUI, and the log of radius-201a shows the request. &lt;LAB_ADMIN_B&gt; and &lt;LAB_ADMIN_T&gt; log on to the GUI through radius-201b and tacacs-201. If tacacs-201 takes TLS, the log of its TLS listener shows the logon of &lt;LAB_ADMIN_T&gt;. Stop radius-201a: &lt;LAB_ADMIN&gt; still logs on, and the log of radius-201b shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too.
+
+Negative test: From nms-201, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start radius-201a again, and confirm that &lt;LAB_ADMIN&gt; logs on through it. A logon of &lt;LAB_ADMIN&gt; with a wrong password is refused. Then change set secret and set secondary-secret of the entry radius-201a on faz-202 to wrong values: a unit that uses the secrets refuses the logon of &lt;LAB_ADMIN&gt;. The CLI Reference does not say whether the unit uses them when the protocol is tls, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).
+
+Evidence: The snmp, ntp, radius, and tacacs settings, the three administrator accounts, and the CA certificate from show, and from get a value that equals the default, the answered and the unanswered SNMP queries, the lines of the logs of radius-201a, radius-201b, and tacacs-201 that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, whether the TACACS+ logon went over TLS (the log of the TLS listener of tacacs-201) or the recorded limit if tacacs-201 takes no TLS, and what the unit did with the wrong secrets.
+
+If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Configure:
+1. Create an SNMPv3 user with SHA-2 authentication and AES privacy, for queries and notifications from nms-201.
+
+       config system snmp user
+           edit &lt;SNMP_USER&gt;
+               set security-level auth-priv
+               set auth-proto sha256
+               set priv-proto aes256
+               set notify-hosts 10.200.0.49
+               set queries enable
+       end
+
+2. Authenticate both NTP sources, ntp-201a and ntp-201b, as in Lab 3.7, with the key type sha256.
+3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. set protocol tls needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificates of both servers, and the baseline holds no CA certificate of ca-201. The servers take RADIUS over TLS on TCP port 2083, and the default of set port is 1812, so set the port, and name the CA certificate with set ca-cert. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry radius-201a also names radius-201b as its secondary server, with set secondary-server and set secondary-secret (CLI Reference, admin radius). set secondary-secret takes the secret that radius-201b shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from ca-201, so the same values fit both. From 7.6.8 the TACACS+ entry takes set protocol tls, set ca-cert, and set client-cert (7.6.9 CLI Reference, What's New for 7.6.8). If tacacs-201 takes TACACS+ over TLS with a certificate from ca-201 (Lab 999.1, step 3), keep the last two lines of the entry below, add set client-cert with a local certificate of the unit from ca-201, made by the steps that Lab 3.1, step 2 (Chapter 03) names (CLI Reference, certificate local), if the server asks the client for a certificate, and set the port if its TLS listener does not use 49, the default of set port. If it does not, leave the two lines out: the TACACS+ traffic then goes over TCP with the protection of the protocol only. Keep it on the Lab-Services segment, and record the limit.
+
+       config system admin radius
+           edit radius-201a
+               set server 10.200.0.42
+               set secret &lt;SECRET&gt;
+               set secondary-server 10.200.0.43
+               set secondary-secret &lt;SECRET&gt;
+               set protocol tls
+               set port 2083
+               set ca-cert lab-ca-201
+               set message-authenticator require
+       end
+       config system admin radius
+           edit radius-201b
+               set server 10.200.0.43
+               set secret &lt;SECRET&gt;
+               set protocol tls
+               set port 2083
+               set ca-cert lab-ca-201
+               set message-authenticator require
+       end
+       config system admin tacacs
+           edit tacacs-201
+               set server 10.200.0.44
+               set key &lt;KEY&gt;
+               set authorization enable
+               set protocol tls
+               set ca-cert lab-ca-201
+       end
+
+4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under config system admin user that names its server (CLI Reference, admin user), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. &lt;LAB_ADMIN&gt; logs on through the entry radius-201a, which has radius-201b as its secondary server, so both servers hold that administrator (Lab 999.1, step 2). Restricted_User is a predefined access profile, so the baseline holds it.
+
+       config system admin user
+           edit &lt;LAB_ADMIN&gt;
+               set user_type radius
+               set radius_server radius-201a
+               set profileid Restricted_User
+               set adom lab-202
+           next
+           edit &lt;LAB_ADMIN_B&gt;
+               set user_type radius
+               set radius_server radius-201b
+               set profileid Restricted_User
+               set adom lab-202
+           next
+           edit &lt;LAB_ADMIN_T&gt;
+               set user_type tacacs-plus
+               set tacacs-plus-server tacacs-201
+               set profileid Restricted_User
+               set adom lab-202
+       end</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FortiAnalyzer Network Device Management SRG Lab Benchmark (not a DISA STIG) :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>ca97d7ce-3766-5755-84c9-b81a269daaf4</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-202111</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-202111</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>CCI-001967</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STATUS>Not_Reviewed</STATUS>
+				<FINDING_DETAILS></FINDING_DETAILS>
+				<COMMENTS>Lab faz-4.1 (Management services: SNMPv3, authenticated NTP sources, and authentication servers) tests this requirement on this device.</COMMENTS>
+				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
+				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
+			</VULN>
+			<VULN>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-FAZ-APP-000395-NDM-000347</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>medium</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SRG-APP-000395-NDM-000347</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-FAZ-APP-000395-NDM-000347r1_rule</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FAZ-ND-000020</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Authenticate NTP sources cryptographically.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Goal of the lab: Show that SNMP, NTP, and administrator logons each authenticate against the lab's servers, and that a second authentication server takes over when the first fails.
+
+Discussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:
+If Network Time Protocol is not authenticated, an attacker can introduce a rogue NTP server. This rogue server can then be used to send incorrect time information to network devices, which will make log timestamps inaccurate and affect scheduled actions. NTP authentication is used to prevent this tampering by authenticating the time source.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Uses: faz-202, nms-201, ntp-201a, ntp-201b, radius-201a, radius-201b, tacacs-201, ca-201 for the third step, and admin-201.
+
+Positive test: From nms-201, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. &lt;LAB_ADMIN&gt; logs on to the GUI, and the log of radius-201a shows the request. &lt;LAB_ADMIN_B&gt; and &lt;LAB_ADMIN_T&gt; log on to the GUI through radius-201b and tacacs-201. If tacacs-201 takes TLS, the log of its TLS listener shows the logon of &lt;LAB_ADMIN_T&gt;. Stop radius-201a: &lt;LAB_ADMIN&gt; still logs on, and the log of radius-201b shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too.
+
+Negative test: From nms-201, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start radius-201a again, and confirm that &lt;LAB_ADMIN&gt; logs on through it. A logon of &lt;LAB_ADMIN&gt; with a wrong password is refused. Then change set secret and set secondary-secret of the entry radius-201a on faz-202 to wrong values: a unit that uses the secrets refuses the logon of &lt;LAB_ADMIN&gt;. The CLI Reference does not say whether the unit uses them when the protocol is tls, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).
+
+Evidence: The snmp, ntp, radius, and tacacs settings, the three administrator accounts, and the CA certificate from show, and from get a value that equals the default, the answered and the unanswered SNMP queries, the lines of the logs of radius-201a, radius-201b, and tacacs-201 that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, whether the TACACS+ logon went over TLS (the log of the TLS listener of tacacs-201) or the recorded limit if tacacs-201 takes no TLS, and what the unit did with the wrong secrets.
+
+If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Configure:
+1. Create an SNMPv3 user with SHA-2 authentication and AES privacy, for queries and notifications from nms-201.
+
+       config system snmp user
+           edit &lt;SNMP_USER&gt;
+               set security-level auth-priv
+               set auth-proto sha256
+               set priv-proto aes256
+               set notify-hosts 10.200.0.49
+               set queries enable
+       end
+
+2. Authenticate both NTP sources, ntp-201a and ntp-201b, as in Lab 3.7, with the key type sha256.
+3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. set protocol tls needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificates of both servers, and the baseline holds no CA certificate of ca-201. The servers take RADIUS over TLS on TCP port 2083, and the default of set port is 1812, so set the port, and name the CA certificate with set ca-cert. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry radius-201a also names radius-201b as its secondary server, with set secondary-server and set secondary-secret (CLI Reference, admin radius). set secondary-secret takes the secret that radius-201b shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from ca-201, so the same values fit both. From 7.6.8 the TACACS+ entry takes set protocol tls, set ca-cert, and set client-cert (7.6.9 CLI Reference, What's New for 7.6.8). If tacacs-201 takes TACACS+ over TLS with a certificate from ca-201 (Lab 999.1, step 3), keep the last two lines of the entry below, add set client-cert with a local certificate of the unit from ca-201, made by the steps that Lab 3.1, step 2 (Chapter 03) names (CLI Reference, certificate local), if the server asks the client for a certificate, and set the port if its TLS listener does not use 49, the default of set port. If it does not, leave the two lines out: the TACACS+ traffic then goes over TCP with the protection of the protocol only. Keep it on the Lab-Services segment, and record the limit.
+
+       config system admin radius
+           edit radius-201a
+               set server 10.200.0.42
+               set secret &lt;SECRET&gt;
+               set secondary-server 10.200.0.43
+               set secondary-secret &lt;SECRET&gt;
+               set protocol tls
+               set port 2083
+               set ca-cert lab-ca-201
+               set message-authenticator require
+       end
+       config system admin radius
+           edit radius-201b
+               set server 10.200.0.43
+               set secret &lt;SECRET&gt;
+               set protocol tls
+               set port 2083
+               set ca-cert lab-ca-201
+               set message-authenticator require
+       end
+       config system admin tacacs
+           edit tacacs-201
+               set server 10.200.0.44
+               set key &lt;KEY&gt;
+               set authorization enable
+               set protocol tls
+               set ca-cert lab-ca-201
+       end
+
+4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under config system admin user that names its server (CLI Reference, admin user), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. &lt;LAB_ADMIN&gt; logs on through the entry radius-201a, which has radius-201b as its secondary server, so both servers hold that administrator (Lab 999.1, step 2). Restricted_User is a predefined access profile, so the baseline holds it.
+
+       config system admin user
+           edit &lt;LAB_ADMIN&gt;
+               set user_type radius
+               set radius_server radius-201a
+               set profileid Restricted_User
+               set adom lab-202
+           next
+           edit &lt;LAB_ADMIN_B&gt;
+               set user_type radius
+               set radius_server radius-201b
+               set profileid Restricted_User
+               set adom lab-202
+           next
+           edit &lt;LAB_ADMIN_T&gt;
+               set user_type tacacs-plus
+               set tacacs-plus-server tacacs-201
+               set profileid Restricted_User
+               set adom lab-202
+       end</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FortiAnalyzer Network Device Management SRG Lab Benchmark (not a DISA STIG) :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>ca97d7ce-3766-5755-84c9-b81a269daaf4</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-202112</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-202112</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>CCI-001967</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STATUS>Not_Reviewed</STATUS>
+				<FINDING_DETAILS></FINDING_DETAILS>
+				<COMMENTS>Lab faz-4.1 (Management services: SNMPv3, authenticated NTP sources, and authentication servers) tests this requirement on this device.</COMMENTS>
+				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
+				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
+			</VULN>
+			<VULN>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-FAZ-APP-000516-NDM-000336</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>high</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SRG-APP-000516-NDM-000336</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-FAZ-APP-000516-NDM-000336r1_rule</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FAZ-ND-000030</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Authenticate administrators through at least one authentication server (two for boundary devices).</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Goal of the lab: Show that SNMP, NTP, and administrator logons each authenticate against the lab's servers, and that a second authentication server takes over when the first fails.
+
+Discussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:
+Centralized management of authentication settings increases the security of remote and nonlocal access methods. This control is particularly important protection against the insider threat. With robust centralized management, audit records for administrator account access to the organization's network devices can be more readily analyzed for trends and anomalies. The alternative method of defining administrator accounts on each device exposes the device configuration to remote access authentication attacks and system administrators with multiple authenticators for each network device.
+
+A network boundary device is a piece of networking hardware that sits at the edge of a network, controlling the flow of data traffic between the internal network and external networks like the internet. It acts as a gatekeeper, enforcing security policies and protecting the internal network from unauthorized access and malicious attacks. Having a second authentication server delivers a defense in depth approach for critical boundary devices.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Uses: faz-202, nms-201, ntp-201a, ntp-201b, radius-201a, radius-201b, tacacs-201, ca-201 for the third step, and admin-201.
+
+Positive test: From nms-201, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. &lt;LAB_ADMIN&gt; logs on to the GUI, and the log of radius-201a shows the request. &lt;LAB_ADMIN_B&gt; and &lt;LAB_ADMIN_T&gt; log on to the GUI through radius-201b and tacacs-201. If tacacs-201 takes TLS, the log of its TLS listener shows the logon of &lt;LAB_ADMIN_T&gt;. Stop radius-201a: &lt;LAB_ADMIN&gt; still logs on, and the log of radius-201b shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too.
+
+Negative test: From nms-201, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start radius-201a again, and confirm that &lt;LAB_ADMIN&gt; logs on through it. A logon of &lt;LAB_ADMIN&gt; with a wrong password is refused. Then change set secret and set secondary-secret of the entry radius-201a on faz-202 to wrong values: a unit that uses the secrets refuses the logon of &lt;LAB_ADMIN&gt;. The CLI Reference does not say whether the unit uses them when the protocol is tls, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).
+
+Evidence: The snmp, ntp, radius, and tacacs settings, the three administrator accounts, and the CA certificate from show, and from get a value that equals the default, the answered and the unanswered SNMP queries, the lines of the logs of radius-201a, radius-201b, and tacacs-201 that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, whether the TACACS+ logon went over TLS (the log of the TLS listener of tacacs-201) or the recorded limit if tacacs-201 takes no TLS, and what the unit did with the wrong secrets.
+
+If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.
+
+Configure:
+1. Create an SNMPv3 user with SHA-2 authentication and AES privacy, for queries and notifications from nms-201.
+
+       config system snmp user
+           edit &lt;SNMP_USER&gt;
+               set security-level auth-priv
+               set auth-proto sha256
+               set priv-proto aes256
+               set notify-hosts 10.200.0.49
+               set queries enable
+       end
+
+2. Authenticate both NTP sources, ntp-201a and ntp-201b, as in Lab 3.7, with the key type sha256.
+3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. set protocol tls needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificates of both servers, and the baseline holds no CA certificate of ca-201. The servers take RADIUS over TLS on TCP port 2083, and the default of set port is 1812, so set the port, and name the CA certificate with set ca-cert. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry radius-201a also names radius-201b as its secondary server, with set secondary-server and set secondary-secret (CLI Reference, admin radius). set secondary-secret takes the secret that radius-201b shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from ca-201, so the same values fit both. From 7.6.8 the TACACS+ entry takes set protocol tls, set ca-cert, and set client-cert (7.6.9 CLI Reference, What's New for 7.6.8). If tacacs-201 takes TACACS+ over TLS with a certificate from ca-201 (Lab 999.1, step 3), keep the last two lines of the entry below, add set client-cert with a local certificate of the unit from ca-201, made by the steps that Lab 3.1, step 2 (Chapter 03) names (CLI Reference, certificate local), if the server asks the client for a certificate, and set the port if its TLS listener does not use 49, the default of set port. If it does not, leave the two lines out: the TACACS+ traffic then goes over TCP with the protection of the protocol only. Keep it on the Lab-Services segment, and record the limit.
+
+       config system admin radius
+           edit radius-201a
+               set server 10.200.0.42
+               set secret &lt;SECRET&gt;
+               set secondary-server 10.200.0.43
+               set secondary-secret &lt;SECRET&gt;
+               set protocol tls
+               set port 2083
+               set ca-cert lab-ca-201
+               set message-authenticator require
+       end
+       config system admin radius
+           edit radius-201b
+               set server 10.200.0.43
+               set secret &lt;SECRET&gt;
+               set protocol tls
+               set port 2083
+               set ca-cert lab-ca-201
+               set message-authenticator require
+       end
+       config system admin tacacs
+           edit tacacs-201
+               set server 10.200.0.44
+               set key &lt;KEY&gt;
+               set authorization enable
+               set protocol tls
+               set ca-cert lab-ca-201
+       end
+
+4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under config system admin user that names its server (CLI Reference, admin user), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. &lt;LAB_ADMIN&gt; logs on through the entry radius-201a, which has radius-201b as its secondary server, so both servers hold that administrator (Lab 999.1, step 2). Restricted_User is a predefined access profile, so the baseline holds it.
+
+       config system admin user
+           edit &lt;LAB_ADMIN&gt;
+               set user_type radius
+               set radius_server radius-201a
+               set profileid Restricted_User
+               set adom lab-202
+           next
+           edit &lt;LAB_ADMIN_B&gt;
+               set user_type radius
+               set radius_server radius-201b
+               set profileid Restricted_User
+               set adom lab-202
+           next
+           edit &lt;LAB_ADMIN_T&gt;
+               set user_type tacacs-plus
+               set tacacs-plus-server tacacs-201
+               set profileid Restricted_User
+               set adom lab-202
+       end</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FortiAnalyzer Network Device Management SRG Lab Benchmark (not a DISA STIG) :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>ca97d7ce-3766-5755-84c9-b81a269daaf4</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-202132</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-202132</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>CCI-000370</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STATUS>Not_Reviewed</STATUS>
+				<FINDING_DETAILS></FINDING_DETAILS>
+				<COMMENTS>Lab faz-4.1 (Management services: SNMPv3, authenticated NTP sources, and authentication servers) tests this requirement on this device.</COMMENTS>
+				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
+				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
+			</VULN>
+			<VULN>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-FAZ-APP-000516-NDM-000340</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>medium</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SRG-APP-000516-NDM-000340</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-FAZ-APP-000516-NDM-000340r1_rule</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FAZ-ND-000040</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Back up system-level information when changes occur.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.
+
+Goal of the lab: Show that the configuration is backed up to another system, and that the unit's own event log reaches a central log server over TLS.
+
+Discussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:
+System-level information includes default and customized settings and security attributes, including ACLs that relate to the network device configuration, as well as software required for the execution and operation of the device. Information system backup is a critical step in ensuring system integrity and availability. If the system fails and there is no backup of the system-level information, a denial of service condition is possible for all who utilize this critical network component.
+
+This control requires the network device to support the organizational central backup process for system-level information associated with the network device. This function may be provided by the network device itself; however, the preferred best practice is a centralized backup rather than each network device performing discrete backups.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.
+
+Uses: faz-202, files-201, syslog-201a, syslog-201b, ca-201 for the second step, and admin-201.
+
+Positive test: Change a setting, for example add a test account, and run the backup: a dated, encrypted file appears on files-201. Log on and log off: the records appear on syslog-201a, and on syslog-201b if the release has the second setting, received over TLS on TCP, with faz-202 as their source.
+
+Negative test: Run the backup with a wrong password for the account on files-201: it fails, and the unit reports the failure. Give syslog-201a a certificate of another CA: a unit that checks the certificate of the server sends nothing, and a capture on syslog-201a shows no record from faz-202 in clear text. The CLI Reference does not say how the unit checks that certificate, so record what your release does.
+
+Evidence: The backup, syslog, and locallog settings and the CA certificate from show, the list of backup files on files-201 with their dates, one record on syslog-201a with its time, and one on syslog-201b if the unit sends to it, the failed backup, and what the unit and the capture showed while syslog-201a had the certificate of another CA.
+
+If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.
+
+Configure:
+1. Schedule an encrypted backup of the configuration to files-201. The SRG asks for a backup when changes occur. Chapter 01 gives the scheduled backup, so after a change also run the backup at once with the second command. Its last argument is the password that protects the content of the file (&lt;crptpasswd&gt; in the CLI Reference, backup). The example of the reference leaves it out, and the content is then not protected.
+
+       config system backup all-settings
+           set status enable
+           set protocol sftp
+           set server 10.200.0.51
+           set user &lt;USER&gt;
+           set passwd &lt;PASSWORD&gt;
+           set crptpasswd &lt;ENCRYPTION_PASSWORD&gt;
+       end
+       execute backup all-settings sftp 10.200.0.51 &lt;FILE&gt; &lt;USER&gt; &lt;PASSWORD&gt; &lt;ENCRYPTION_PASSWORD&gt;
+
+2. Send the unit's own event log to syslog-201a over TCP with TLS. First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificate of syslog-201a (Lab 999.1, step 5), and the baseline holds no CA certificate of ca-201. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of set port is 514, so set the port. set peer-cert-cn gives the common name of the certificate of the syslog server. The CLI Reference has both under syslog. &lt;SYSLOG_CN&gt; is that name in the certificate of syslog-201a. The unit sends its own messages at the level of set severity and above, and the default is notification (CLI Reference, locallog syslogd setting). The reference does not give the level of the logon and logoff records, so set information, as the example of the reference does.
+
+       config system syslog
+           edit syslog-201a
+               set ip 10.200.0.45
+               set port 6514
+               set reliable enable
+               set secure-connection enable
+               set peer-cert-cn &lt;SYSLOG_CN&gt;
+       end
+       config system locallog syslogd setting
+           set status enable
+           set syslog-name syslog-201a
+           set severity information
+       end
+
+3. Add syslog-201b (10.200.0.46) in the same way, with port 6514 and with the common name of its own certificate, &lt;SYSLOG_CN_B&gt;, for set peer-cert-cn, and send the unit's own log to it with a second setting at the same level. Chapter 01 gives one syslogd setting. The CLI Reference has three: syslogd, syslogd2, and syslogd3. That reference is for 8.0.0, so type config system locallog ? to see whether release 7.6 has the second one. If it has not, record that the unit sends its own log to one server.
+
+       config system syslog
+           edit syslog-201b
+               set ip 10.200.0.46
+               set port 6514
+               set reliable enable
+               set secure-connection enable
+               set peer-cert-cn &lt;SYSLOG_CN_B&gt;
+       end
+       config system locallog syslogd2 setting
+           set status enable
+           set syslog-name syslog-201b
+           set severity information
+       end</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FortiAnalyzer Network Device Management SRG Lab Benchmark (not a DISA STIG) :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>ca97d7ce-3766-5755-84c9-b81a269daaf4</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-202136</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-202136</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>CCI-000366</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>CCI-000537</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STATUS>Not_Reviewed</STATUS>
+				<FINDING_DETAILS></FINDING_DETAILS>
+				<COMMENTS>Lab faz-4.2 (Configuration backup and the unit's own logs to a central log server) tests this requirement on this device.</COMMENTS>
+				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
+				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
+			</VULN>
+			<VULN>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-FAZ-APP-000516-NDM-000350</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>high</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SRG-APP-000516-NDM-000350</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-FAZ-APP-000516-NDM-000350r1_rule</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FAZ-ND-000050</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Send the device's own logs to at least one central log server (two for boundary devices).</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.
+
+Goal of the lab: Show that the configuration is backed up to another system, and that the unit's own event log reaches a central log server over TLS.
+
+Discussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:
+The aggregation of log data kept on a syslog server can be used to detect attacks and trigger an alert to the appropriate security personnel. The stored log data can be used to detect weaknesses in security that enable the network IA team to find and address these weaknesses before breaches can occur. Reviewing these logs, whether before or after a security breach, are important in showing whether someone is an internal employee or an outside threat.
+
+A network boundary device is a piece of networking hardware that sits at the edge of a network, controlling the flow of data traffic between the internal network and external networks like the internet. It acts as a gatekeeper, enforcing security policies and protecting the internal network from unauthorized access and malicious attacks. Having a second central log server delivers a defense in depth approach for critical boundary devices.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.
+
+Uses: faz-202, files-201, syslog-201a, syslog-201b, ca-201 for the second step, and admin-201.
+
+Positive test: Change a setting, for example add a test account, and run the backup: a dated, encrypted file appears on files-201. Log on and log off: the records appear on syslog-201a, and on syslog-201b if the release has the second setting, received over TLS on TCP, with faz-202 as their source.
+
+Negative test: Run the backup with a wrong password for the account on files-201: it fails, and the unit reports the failure. Give syslog-201a a certificate of another CA: a unit that checks the certificate of the server sends nothing, and a capture on syslog-201a shows no record from faz-202 in clear text. The CLI Reference does not say how the unit checks that certificate, so record what your release does.
+
+Evidence: The backup, syslog, and locallog settings and the CA certificate from show, the list of backup files on files-201 with their dates, one record on syslog-201a with its time, and one on syslog-201b if the unit sends to it, the failed backup, and what the unit and the capture showed while syslog-201a had the certificate of another CA.
+
+If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.
+
+Configure:
+1. Schedule an encrypted backup of the configuration to files-201. The SRG asks for a backup when changes occur. Chapter 01 gives the scheduled backup, so after a change also run the backup at once with the second command. Its last argument is the password that protects the content of the file (&lt;crptpasswd&gt; in the CLI Reference, backup). The example of the reference leaves it out, and the content is then not protected.
+
+       config system backup all-settings
+           set status enable
+           set protocol sftp
+           set server 10.200.0.51
+           set user &lt;USER&gt;
+           set passwd &lt;PASSWORD&gt;
+           set crptpasswd &lt;ENCRYPTION_PASSWORD&gt;
+       end
+       execute backup all-settings sftp 10.200.0.51 &lt;FILE&gt; &lt;USER&gt; &lt;PASSWORD&gt; &lt;ENCRYPTION_PASSWORD&gt;
+
+2. Send the unit's own event log to syslog-201a over TCP with TLS. First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificate of syslog-201a (Lab 999.1, step 5), and the baseline holds no CA certificate of ca-201. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of set port is 514, so set the port. set peer-cert-cn gives the common name of the certificate of the syslog server. The CLI Reference has both under syslog. &lt;SYSLOG_CN&gt; is that name in the certificate of syslog-201a. The unit sends its own messages at the level of set severity and above, and the default is notification (CLI Reference, locallog syslogd setting). The reference does not give the level of the logon and logoff records, so set information, as the example of the reference does.
+
+       config system syslog
+           edit syslog-201a
+               set ip 10.200.0.45
+               set port 6514
+               set reliable enable
+               set secure-connection enable
+               set peer-cert-cn &lt;SYSLOG_CN&gt;
+       end
+       config system locallog syslogd setting
+           set status enable
+           set syslog-name syslog-201a
+           set severity information
+       end
+
+3. Add syslog-201b (10.200.0.46) in the same way, with port 6514 and with the common name of its own certificate, &lt;SYSLOG_CN_B&gt;, for set peer-cert-cn, and send the unit's own log to it with a second setting at the same level. Chapter 01 gives one syslogd setting. The CLI Reference has three: syslogd, syslogd2, and syslogd3. That reference is for 8.0.0, so type config system locallog ? to see whether release 7.6 has the second one. If it has not, record that the unit sends its own log to one server.
+
+       config system syslog
+           edit syslog-201b
+               set ip 10.200.0.46
+               set port 6514
+               set reliable enable
+               set secure-connection enable
+               set peer-cert-cn &lt;SYSLOG_CN_B&gt;
+       end
+       config system locallog syslogd2 setting
+           set status enable
+           set syslog-name syslog-201b
+           set severity information
+       end</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>FortiAnalyzer Network Device Management SRG Lab Benchmark (not a DISA STIG) :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>ca97d7ce-3766-5755-84c9-b81a269daaf4</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>SV-213467</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>V-213467</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STIG_DATA>
+					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
+					<ATTRIBUTE_DATA>CCI-001851</ATTRIBUTE_DATA>
+				</STIG_DATA>
+				<STATUS>Not_Reviewed</STATUS>
+				<FINDING_DETAILS></FINDING_DETAILS>
+				<COMMENTS>Lab faz-4.2 (Configuration backup and the unit's own logs to a central log server) tests this requirement on this device.</COMMENTS>
+				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
+				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
+			</VULN>
+		</iSTIG>
+	</STIGS>
+</CHECKLIST>

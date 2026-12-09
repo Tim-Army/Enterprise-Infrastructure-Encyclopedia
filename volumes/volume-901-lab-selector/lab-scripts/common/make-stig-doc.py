@@ -108,7 +108,8 @@ def read_items(path):
     for rule in bench["rules"]:
         f = rule["fields"]
         discussion = f.get("Vuln_Discuss", "")
-        lab = re.match(r"Lab (\S+) of Volume (\S+), Chapter (\d+): (.+?)\.\n", discussion + "\n")
+        # A lab set with a prefix numbers its labs fmg-2.1; the chapter heading says Lab 2.1.
+        lab = re.match(r"Lab (?:[a-z]+-)?(\S+) of Volume (\S+), Chapter (\d+): (.+?)\.\n", discussion + "\n")
         rule["lab"] = {"number": lab.group(1), "title": lab.group(4)} if lab else None
         own = re.search(r"Discussion of the requirement in the [^\n]*:\n(.*)$", discussion, re.S)
         rule["disa_discussion"] = own.group(1).strip() if own else ""
