@@ -120,7 +120,7 @@ title as an IOS XE rule, it takes Chapter 02's FortiSwitch side unchanged.
 ### The workbook, step by step
 
 The workbook,
-`data/01-fortiswitch-feature-version-and-srg-map-feature-map-20261103.xlsx`,
+`data/01-fortiswitch-feature-version-and-srg-map-feature-map-20261209.xlsx`,
 began as a hand-filled sheet that maps FortiSwitch features to SRG
 requirements. It was changed in these steps on 2026-11-04. Backups of the
 workbook were kept outside the repository before each change.
@@ -160,6 +160,18 @@ workbook were kept outside the repository before each change.
    system rather than met on the switch, and the FortiGate prerequisite P7
    stays on the list. Prerequisites that a row requires were added, bringing
    the list to 17 (P1 to P17).
+9. **The v2 crosswalk (2026-12-09).** The team's checked crosswalk,
+   `01-fortiswitch-srg-workbook-crosswalk-v2.xlsx`, was merged into the
+   workbook as the source of truth, and the workbook took the date
+   2026-12-09. v2 holds the 286 feature rows and 15 of the Router rule rows.
+   For those rows its values replaced the workbook's: 283 CLI verifiers,
+   143 comments, 79 references, 93 pages, and 20 commands. v2 added two
+   columns, "Validated by" and "Peer-review Validated by". Its prerequisite
+   sources (P1 to P15) cite the 8.0.0 references. The 137 rule rows, the
+   prerequisites P16 and P17, and the sheets that v2 does not have were
+   kept as they were. Chapter 01's feature map took v2's command, reference,
+   and page for each changed feature. Lab 4.7 took the `detect-ip-conflict`
+   spelling that was checked at the CLI.
 
 ### Reference and Page columns in Chapters 01 to 03
 

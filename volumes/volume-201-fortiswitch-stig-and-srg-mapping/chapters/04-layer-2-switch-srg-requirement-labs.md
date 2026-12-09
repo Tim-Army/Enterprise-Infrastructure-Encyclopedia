@@ -523,7 +523,7 @@ The row for the DoD security configuration settings (`SRG-NET-000512-L2S-000100`
 
    ```text
    config system global
-       set detect_ip_conflict enable
+       set detect-ip-conflict enable
    end
    ```
 

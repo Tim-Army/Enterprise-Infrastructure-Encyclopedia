@@ -68,7 +68,7 @@ and the
 ## The SRG mapping workbook
 
 The `data/` folder holds the workbook
-`01-fortiswitch-feature-version-and-srg-map-feature-map-20261103.xlsx`, a
+`01-fortiswitch-feature-version-and-srg-map-feature-map-20261209.xlsx`, a
 working copy of the FortiSwitch SRG mapping. Its main sheets are the original
 Milestone-1 sheet, the FortiSwitch-versus-Cisco crosswalk (438 rows), the
 prerequisites list (17 entries), the references, and a FortiSwitchOS 7.6.7

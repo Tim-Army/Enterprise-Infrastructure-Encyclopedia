@@ -29,7 +29,7 @@ import openpyxl
 
 VOLUME = "volume-201-fortiswitch-stig-and-srg-mapping"
 DATA = os.path.join("volumes", VOLUME, "data")
-DEFAULT_WORKBOOK = os.path.join(DATA, "01-fortiswitch-feature-version-and-srg-map-feature-map-20261103.xlsx")
+DEFAULT_WORKBOOK = os.path.join(DATA, "01-fortiswitch-feature-version-and-srg-map-feature-map-20261209.xlsx")
 TEMPLATE = os.path.join("scripts", "python", "srg_workbook_page.html.tpl")
 PAGE = os.path.join("publishing", "interactive", "fortiswitch-srg-crosswalk.html")
 
