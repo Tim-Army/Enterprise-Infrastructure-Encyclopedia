@@ -449,7 +449,7 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
    end
    ```
 
-3. Send logs to both servers over TLS. The workbook command uses UDP; use reliable mode with encryption as in Lab 999.4 step 2. The switch needs a certificate of its own for the TLS session and the lab CA to check the server:
+3. Send logs to both servers over TLS. The workbook command uses UDP; use reliable mode with encryption as in Lab 999.4 step 2. The switch needs a certificate of its own for the TLS session and the lab CA to check the server. Import the CA first (Lab 999.4, `config system certificate ca`), and check that the VLAN interfaces of `gw-201` have MTU 1496 (the build scripts set it; see the MTU row in the Chapter 999 troubleshooting table): in Lab 202, logs arrived only after both:
 
    ```text
    config log syslogd setting

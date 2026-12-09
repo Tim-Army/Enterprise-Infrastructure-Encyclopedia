@@ -2523,8 +2523,10 @@ than the evidence, and they were corrected: Lab 202 proved the 802.1X
 configuration and the unauthorized state but not an authentication end
 to end, it did not record the Windows steps, and nothing showed `show`
 leaving out the log disk defaults. Lab 7.2 step 2 now edits the second
-endpoint port, and Chapter 999 no longer says that `set key` asks for
-the value again.
+endpoint port, Chapter 999 no longer says that `set key` asks for the
+value again and says to check it the same way, and the Lab Selector data
+were synced with the chapters. A second review added the CA import and
+the MTU fix to Lab 5.6, which needed both in Lab 202.
 
 ## Validation and Troubleshooting
 

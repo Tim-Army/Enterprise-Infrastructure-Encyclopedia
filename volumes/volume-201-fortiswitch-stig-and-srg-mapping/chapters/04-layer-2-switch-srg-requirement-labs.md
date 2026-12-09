@@ -135,7 +135,7 @@ Before each lab, confirm the baseline: `execute ping 10.200.0.42` from the switc
    show full-configuration switch interface <PORT_EP1>
    ```
 
-   `show full-configuration` lists `security-groups "lab-radius"` and, under `config port-security`, `port-security-mode 802.1X` with `mac-auth-bypass disable`, `guest-vlan disable`, and `auth-fail-vlan disable`, so an endpoint that does not authenticate gets nothing. `diagnose switch 802-1x status <PORT_EP1>` then shows `Mode: port-based` and `Port State: unauthorized`. Lab 202 proved the configuration and this state; it did not complete an authentication to `authorized`, so steps 3 to 6 are as designed, not yet run end to end.
+   `show full-configuration` lists `security-groups "lab-radius"` and, under `config port-security`, `port-security-mode 802.1X` with `mac-auth-bypass disable`, `guest-vlan disable`, and `auth-fail-vlan disable`, so an endpoint that does not authenticate gets nothing. `diagnose switch 802-1x status <PORT_EP1>` then shows `Mode: port-based` and `Port State: unauthorized`. Lab 202 proved the configuration and this state; it did not complete an authentication to `authorized`, so steps 3 to 5 are as designed, not yet run end to end.
 
 3. Set up the MAB port the same way on `<PORT_EP2>`, in VLAN 6, with the MAC-based mode and MAC authentication bypass:
 
