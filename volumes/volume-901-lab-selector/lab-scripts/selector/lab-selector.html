@@ -11220,7 +11220,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var nm = v.transit.named ? '`' + v.transit.name + '`' : 'The transit switch';
     return [nm + ' is not under test. The labs do not configure it, and its host name stays as it is.',
       'Create VLANs ' + vlanSpan(ids) + ' on it, and allow them on two trunks: `<TRANSIT_HOST_PORT>` to the hypervisor and `<TRANSIT_SWITCH_PORT>` to `' + v.sw.name.a + '`. Native VLAN ' + v.vlan.eff[NATIVE_VLAN] + ' on both.',
-      'In Lab 999.3, step 4 on `' + v.sw.name.a + '` makes its trunk toward the transit switch instead of toward the hypervisor.',
+      'In Lab 999.3, step 4 makes the trunk of `' + v.sw.name.a + '` toward the transit switch instead of toward the hypervisor. If the trunk of `' + v.sw.name.b + '` runs through it too, give it a third trunk port the same way.',
       'The guests tag their VLANs and leave room for the tag (MTU 1496); check that the transit switch passes 1500-byte frames with a tag, or the TLS sessions of the labs stall.'];
   }
   // The console password the page proposes for the admin user. It is published with this page, so it suits a closed lab only.
@@ -12020,7 +12020,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // A switch that is not under test and carries the lab trunk from the host to the switches (Lab 202's FS-648F-INT).
     // The labs do not configure it beyond its VLANs and trunks; its host name is only a label.
     out.transit = state.transitOn ? { name: String(state.transitName || '').trim() || 'transit switch', named: !!String(state.transitName || '').trim() } : null;
-    if (out.transit && !/^[A-Za-z0-9][A-Za-z0-9._-]{0,34}$/.test(out.transit.name)) { out.errors.push('Transit switch: use a host name of letters, digits, dots, hyphens, and underscores'); out.transit.name = 'transit switch'; out.transit.named = false; }
+    if (out.transit && switchesOn() && !/^[A-Za-z0-9][A-Za-z0-9._-]{0,34}$/.test(out.transit.name)) { out.errors.push('Transit switch: use a host name of letters, digits, dots, hyphens, and underscores'); out.transit.name = 'transit switch'; out.transit.named = false; }
     out.epLink = EP_LINKS.some(function (x) { return x[0] === state.epLink; }) ? state.epLink : 'copper';
     out.epPort = epPortText(out.sw.model.a, out.epLink);
     if (switchesOn() && out.epPort) out.warnings.push('Endpoint port: ' + out.epPort + '.');
