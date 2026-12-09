@@ -67,9 +67,11 @@ and the
 
 ## STIG Viewer checklists
 
-The `checklists/` folder holds a STIG Viewer checklist for each lab switch
-(`sw-648f-1` and `sw-2048f-1`) and each of the four SRGs, in both formats:
-`.ckl` for STIG Viewer 2 and `.cklb` for STIG Viewer 3. They come from the lab
+The `checklists/` folder holds one STIG Viewer checklist for FortiSwitch for
+each of the four SRGs, in both formats: `.ckl` for STIG Viewer 2 and `.cklb`
+for STIG Viewer 3. A checklist covers every FortiSwitch model; the lab
+switches (`sw-648f-1`, FS-648F-FPOE, and `sw-2048f-1`, FS-2048F) share it, and
+a requirement that only one model supports says so in its lab. They come from the lab
 benchmarks of Chapters 04 to 07, so each item has the steps of its lab as its
 check text and fix text, a FortiSwitch STIG ID, legacy IDs, and CCI numbers.
 Every item is Not Reviewed until the labs are run and their results are
@@ -80,7 +82,7 @@ The folder also holds the lab benchmarks the checklists come from, as XCCDF
 files (`EIE_*_V1R1_Manual-xccdf.xml`), which STIG Viewer can import to start
 a new checklist.
 
-On the published portal, the volume's page links to all 16 in one zip,
+On the published portal, the volume's page links to all of them in one zip,
 `downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping-checklists.zip`,
 and each one is also at
 `downloads/volume-201-fortiswitch-stig-and-srg-mapping/checklists/<file>`.

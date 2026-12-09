@@ -4,11 +4,11 @@
 	<ASSET>
 		<ROLE>None</ROLE>
 		<ASSET_TYPE>Computing</ASSET_TYPE>
-		<HOST_NAME>sw-648f-1</HOST_NAME>
+		<HOST_NAME>fortiswitch</HOST_NAME>
 		<HOST_IP></HOST_IP>
 		<HOST_MAC></HOST_MAC>
 		<HOST_FQDN></HOST_FQDN>
-		<TARGET_COMMENT>Access switch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.</TARGET_COMMENT>
+		<TARGET_COMMENT>fortiswitch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.</TARGET_COMMENT>
 		<TECH_AREA></TECH_AREA>
 		<TARGET_KEY>0</TARGET_KEY>
 		<WEB_OR_DATABASE>false</WEB_OR_DATABASE>
@@ -2474,7 +2474,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on another device (Aggregation switch), not on this one.</COMMENTS>
+				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -2638,7 +2638,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on another device (Aggregation switch), not on this one.</COMMENTS>
+				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -2802,7 +2802,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on another device (Aggregation switch), not on this one.</COMMENTS>
+				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>

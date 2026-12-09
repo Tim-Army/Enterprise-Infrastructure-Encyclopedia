@@ -1,6 +1,6 @@
 {
-  "title": "sw-648f-1_EIE_FortiSwitch_Router_labs_V1R1",
-  "id": "a8d6a558-7fc6-56ce-898f-b1c166f6aa4f",
+  "title": "fortiswitch_EIE_FortiSwitch_Router_labs_V1R1",
+  "id": "d7299caa-11f2-5708-bf8d-7cb73d88f372",
   "stigs": [
     {
       "stig_name": "FortiSwitch Router SRG Lab Benchmark (not a DISA STIG)",
@@ -8,7 +8,7 @@
       "stig_id": "EIE_FortiSwitch_Router_labs",
       "release_info": "Release: 1 Benchmark Date: 09 Dec 2026",
       "version": "1",
-      "uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+      "uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
       "reference_identifier": "0",
       "size": 92,
       "rules": [
@@ -55,8 +55,8 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "5c3fa97e-7a93-573f-b84d-ea3d97eb5403",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "baa57614-f833-5998-93f5-6c3e36743747",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.1 (Interface and IPv6 hygiene) tests this requirement on this device.",
@@ -105,8 +105,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "9861abfc-6e32-51a1-9481-d41405524721",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "6704dc9d-f245-595c-b8fb-6b303a57728d",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.1 (Interface and IPv6 hygiene) tests this requirement on this device.",
@@ -155,8 +155,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "304d5fd7-0ee3-58cd-94e1-f77c5e1ba5de",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "20bb0e7a-13ea-57b5-93ba-aa92c8d24474",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.1 (Interface and IPv6 hygiene) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -205,8 +205,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "c2b11ab7-bcc0-5247-8156-c7b4d0d0ba21",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "b81e43e5-ac9e-53d4-aeb0-51fa06c2d4c8",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.1 (Interface and IPv6 hygiene) tests this requirement on this device.",
@@ -255,8 +255,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "a9ef956c-0a5c-5b27-ab25-26d8bcbb3ce5",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "914bbf1d-75bd-547a-9ce5-9ff6cedf9440",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.1 (Interface and IPv6 hygiene) tests this requirement on this device.",
@@ -305,8 +305,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "c27d8871-8b4d-52da-9f40-9ca73773362f",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "f2719a31-eac0-575c-9587-83b91f5706f0",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.1 (Interface and IPv6 hygiene) tests this requirement on this device.",
@@ -355,8 +355,8 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "3cc93cba-75dd-58f0-8ab2-a10a9e49c2dd",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "6c3f9c11-8465-5f57-880f-c0b822f1712f",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.1 (Interface and IPv6 hygiene) tests this requirement on this device.",
@@ -405,8 +405,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "35571ddf-d39a-5fee-94fb-488fc80032a7",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "790b76a0-19c6-5177-bc25-5523963e71d8",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.2 (ACL information-flow control and logging of dropped packets) tests this requirement on this device.",
@@ -455,8 +455,8 @@
             "CCI-000134"
           ],
           "reference_identifier": "0",
-          "uuid": "7d782beb-7722-5d62-8fa1-ae63aafa077e",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "50770d7a-74c1-5c3b-88bb-2fd5b143ea85",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.2 (ACL information-flow control and logging of dropped packets) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -505,8 +505,8 @@
             "CCI-000132"
           ],
           "reference_identifier": "0",
-          "uuid": "5f5c919d-1a80-5b63-8e71-898dd0a2f0bf",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "3bfdee9b-0068-5e23-bcd1-b74677547d10",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.2 (ACL information-flow control and logging of dropped packets) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -555,8 +555,8 @@
             "CCI-000133"
           ],
           "reference_identifier": "0",
-          "uuid": "1a0f5e7b-45ae-5072-96fe-c77d7e9b06dd",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "00c86862-8310-5ee8-9fe8-91c356ad2f46",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.2 (ACL information-flow control and logging of dropped packets) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -605,11 +605,11 @@
             "CCI-001109"
           ],
           "reference_identifier": "0",
-          "uuid": "d9d9be64-e27f-5640-911d-8e144486d8a0",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "a2afc7c4-8351-5249-b131-82972305a0cd",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         },
         {
@@ -655,11 +655,11 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "b2829f56-d46c-5c3e-95a1-bcc29d667c45",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "ef914e1e-dc7e-5de7-9486-460023ffd20b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -705,11 +705,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "19f26c8b-e276-58d9-9886-788e4526d5ab",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "fad795f8-0d85-5eb7-bba4-12ac157d7109",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -755,11 +755,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "0ce78718-8ef5-5f03-96f6-8b07e2e6b079",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "20b19892-f854-55db-a12e-aed63217baac",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -805,11 +805,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "0c3dd09d-894b-59a5-b8bb-ab2fc2cdd119",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "59087b6d-6a6b-5598-9a5e-09a5a47d4f76",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -855,11 +855,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "26529a8e-4176-5713-b10f-2424e52a0de1",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "b102dbe4-aefa-55b2-87be-076e08d3a014",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -905,11 +905,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "a6f4a3e0-9e00-5e82-b819-1cdc13304496",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "e4d183b7-15a3-5f8b-82b1-53ad15f66651",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -955,11 +955,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "32590182-5f17-5e70-a95a-9e953c8576f2",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "966bd4f4-c3c1-5cd1-afb1-72fce77f15e7",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1005,11 +1005,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "9213c0e7-b1a6-55b4-b1f7-b7f2dcdb5df9",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "00508690-8140-5222-9a66-1c646125605c",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1055,11 +1055,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "dca25b6c-8ce1-59dc-85e8-254dc79fde06",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "86582e56-36bf-5d0f-b474-3a3fe4fc1b5a",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1105,11 +1105,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "ef0c7f13-a64f-575b-905c-50c597a4d9d3",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "e11156b7-0e0d-5403-a110-dbf021a13901",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.3 (Perimeter filtering: default deny, bogons, source validation, and management traffic) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1155,8 +1155,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "81545381-d24e-516b-b78f-af732768c226",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "0d7c18e8-ed7a-538b-ac64-5db4b7c076d7",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.4 (Control-plane protection and QoS) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -1205,8 +1205,8 @@
             "CCI-001095"
           ],
           "reference_identifier": "0",
-          "uuid": "3e7a7b40-d4ef-58c2-b864-3fbc7fd4f9ea",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "30a83da5-8f13-5bc1-8adc-42e8dd6b95c2",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.4 (Control-plane protection and QoS) tests this requirement on this device.",
@@ -1255,8 +1255,8 @@
             "CCI-000803"
           ],
           "reference_identifier": "0",
-          "uuid": "e836f11e-e6a3-5552-b964-5c09a23414a3",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "c7278538-f146-555f-80df-462dfacc0459",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.5 (Routing protocol and gateway redundancy authentication) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -1305,8 +1305,8 @@
             "CCI-001184"
           ],
           "reference_identifier": "0",
-          "uuid": "ba918281-84fb-5b11-9f07-e67211577418",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "c456247f-b704-565e-aa7d-1a0f7427e18b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.5 (Routing protocol and gateway redundancy authentication) tests this requirement on this device.",
@@ -1355,8 +1355,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "25448eca-c4ea-57c5-b66a-532cabe8bac9",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "e3f686c6-ddbc-5937-8a1e-ab565fcf8fc7",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1405,8 +1405,8 @@
             "CCI-001184"
           ],
           "reference_identifier": "0",
-          "uuid": "e7efa3e0-d9d2-51b8-ae2f-6803f2b5ed67",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "fe0a0d62-716e-5ffb-8b2b-b26021a971f9",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1455,8 +1455,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "d44fb1d3-e3d8-5ca2-af1c-363fabd36166",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "3d856684-1729-520a-a4cd-8c0153a894af",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1505,8 +1505,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "55f30f58-5cb5-5793-84f2-d9ed786fb50e",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "08f6bc02-651a-55a6-a263-a3d84bf09623",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1555,8 +1555,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "4767c023-f7a0-59c1-930e-526ec6cf3917",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "b33bef94-985f-55b9-9b38-32f3dc8254b7",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1605,8 +1605,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "31636099-4656-5b88-9749-49781ba85bec",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "2b3c58f6-9dfa-554c-a32a-d7bea52bdc4a",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1655,8 +1655,8 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "18973349-bf69-58f1-9305-879ff7e39cb8",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "db51e31e-0bce-5792-9687-ca7765abd4df",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1705,8 +1705,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "a67a5e3a-ae03-5131-96b4-d65c2cbe5166",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "3145f519-712b-5a59-8f59-0dc765a9641e",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1755,8 +1755,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "59ebf698-5be5-5042-9576-b4606a8a6f65",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "5aa74bf1-9634-5bdd-a85d-9a974031b7f7",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1805,8 +1805,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "6c82b499-a2a3-584c-b2ea-41e7d03bc73d",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "3b19f3d6-77f1-5fa6-b4d9-d56ace77b7de",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1855,8 +1855,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "d6157bca-9ad5-5ac9-b1a2-25e1fef90852",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "0abee35b-f8cd-5756-8dab-152ca3b86b5b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1905,8 +1905,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "468e4fa8-6083-5c52-b2df-b392df3067c9",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "e589fcc6-9947-527e-af30-df66d98579c4",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.6 (BGP session and route protection) tests this requirement on this device.",
@@ -1955,11 +1955,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "2c38dde0-32e8-5f82-9f6d-8547970da037",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "dd5b9f24-7236-5367-a5a5-4b437edf0448",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.7 (VRF separation) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.7 (VRF separation) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         },
         {
@@ -2005,8 +2005,8 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "a777c50d-a693-524f-a4a3-4608b3557626",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "0cd69031-b275-5b62-bb73-4e36cba91dba",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.8 (Multicast routing: PIM interfaces, neighbor filters, and boundaries) tests this requirement on this device.",
@@ -2055,8 +2055,8 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "af7fad10-2fc3-5574-b985-6cc986efdd80",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "ad24d861-13e5-5be3-9fea-881cc9213b17",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.8 (Multicast routing: PIM interfaces, neighbor filters, and boundaries) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -2105,8 +2105,8 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "1c74960c-afd4-5702-9cfc-43d228d31f48",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "f39ca157-c9d5-5e1e-bab1-e1a83d314379",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.8 (Multicast routing: PIM interfaces, neighbor filters, and boundaries) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -2155,8 +2155,8 @@
             "CCI-000803"
           ],
           "reference_identifier": "0",
-          "uuid": "03a65fbe-171e-5d1e-adb5-be26b5dbf0c0",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "e413a869-ad7c-50e6-a824-ea7472a76bd0",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.9 (Hashed routing authentication with key lifetimes of 180 days or less) tests this requirement on this device.",
@@ -2205,8 +2205,8 @@
             "CCI-001184"
           ],
           "reference_identifier": "0",
-          "uuid": "05b6a937-7dde-5f5d-9080-2eb5038110dd",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "245918ef-5b36-5fb3-b69d-38349d1ad779",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.9 (Hashed routing authentication with key lifetimes of 180 days or less) tests this requirement on this device. Alignment in the crosswalk: Partial.",
@@ -2255,8 +2255,8 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "6373cf64-11fb-57d5-9519-bda972e870b6",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "0a1b5252-a5a0-5591-8791-d5125b471bd8",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.10 (Turn off call-home and drop fragmented ICMP) tests this requirement on this device.",
@@ -2305,8 +2305,8 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "4beb8314-a690-51d4-b324-0679fc7a6cfc",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "35aa889d-15c1-5320-94e7-9d2504c5765f",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.10 (Turn off call-home and drop fragmented ICMP) tests this requirement on this device.",
@@ -2355,8 +2355,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "d11befe3-9a2b-550d-98d9-7fbf71106ff8",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "22c2826a-439c-50c6-aab5-fe76c591f0ad",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.11 (Gaps: ICMP and ARP behavior, auxiliary port, forwarding architecture, and IP options) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -2405,8 +2405,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "e2e1d108-f4ca-55d6-a528-1726273e87bd",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "69ec2e6f-5a30-5127-bff7-6513e3f9252c",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.11 (Gaps: ICMP and ARP behavior, auxiliary port, forwarding architecture, and IP options) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -2455,8 +2455,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "660baf7d-d197-5051-8991-ed6501ae93b3",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "413c05cc-698e-5e4a-bba6-2ac9b8798ace",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.11 (Gaps: ICMP and ARP behavior, auxiliary port, forwarding architecture, and IP options) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -2505,8 +2505,8 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "86742822-21a5-57c4-ad81-6e2fe6126525",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "39a9587e-781b-5b5f-bcf4-885aeefcbde0",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.11 (Gaps: ICMP and ARP behavior, auxiliary port, forwarding architecture, and IP options) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -2555,8 +2555,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "6341e66f-7cd2-596a-b199-a8033c545af0",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "9cc795f8-2837-566c-8bb0-aa7e17118ba4",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.11 (Gaps: ICMP and ARP behavior, auxiliary port, forwarding architecture, and IP options) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -2605,8 +2605,8 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "031598de-112b-54ce-9b30-0ee1b634acc4",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "af2d6ca4-a919-5139-b48f-acdf0d39c19b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.11 (Gaps: ICMP and ARP behavior, auxiliary port, forwarding architecture, and IP options) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -2655,8 +2655,8 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "69da6972-ef7a-5d67-bd41-56d9cbf1c6c0",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "bf094950-81e7-536b-9b47-a77c90f8bc26",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.11 (Gaps: ICMP and ARP behavior, auxiliary port, forwarding architecture, and IP options) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -2705,11 +2705,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "72dd81be-d0a9-590c-86b7-76d375cce925",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "7373ae95-83ea-561e-a73c-48e3482ef07d",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -2755,11 +2755,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "4bea849b-addd-52e9-804c-385545052ead",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "576d0cf8-ffcc-5e0a-a102-9690700c2260",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -2805,11 +2805,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "6cc8cac7-98a7-5443-97ac-cb3233ed7948",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "a330f6b1-f3cc-5de5-8c08-828069d8f229",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -2855,11 +2855,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "15656efb-dac1-59d0-8f36-05a8bfb273e7",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "e1516526-4c7d-5ce5-9dd1-1af67c5ea465",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -2905,11 +2905,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "cbaac7b6-70d0-594c-9b49-2ee9740fffb8",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "7bd59eaf-35d3-5e10-a8a8-fecccb023a7b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -2955,11 +2955,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "f9d93cb1-2b58-54bf-b942-05037519b88e",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "c4ca5a59-adf4-5cb9-8e19-0c8ae913d2f9",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3005,11 +3005,11 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "209294ab-2f95-5519-a829-a93a2c5e9aa4",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "8db7a9b8-7e3c-5ef7-a562-9377d9d7d5e2",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.12 (Gaps: IPv6 extension-header filtering) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3055,8 +3055,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "b04c6803-8a2f-564e-9b9d-ae12208f7e76",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "51a2e701-83f8-5de1-ae88-778f02a20cdf",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.13 (Gaps: MPLS, LDP, and RSVP-TE) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -3105,8 +3105,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "6d9d6a72-3701-5497-b7fc-fbc6c92e7cef",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "0445ded3-06b1-5ac1-a4e8-bae07db2c14d",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.13 (Gaps: MPLS, LDP, and RSVP-TE) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -3155,8 +3155,8 @@
             "CCI-001095"
           ],
           "reference_identifier": "0",
-          "uuid": "784b5030-2f83-585c-bd1d-b01d32bd5e55",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "f00590b2-04d8-5083-9fc2-09c07e12c9b5",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.13 (Gaps: MPLS, LDP, and RSVP-TE) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -3205,8 +3205,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "d9514801-8e14-5839-9fea-9644c447a46a",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "57e7cc00-4d23-5246-8b5b-8580d247845f",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.13 (Gaps: MPLS, LDP, and RSVP-TE) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -3255,8 +3255,8 @@
             "CCI-001958"
           ],
           "reference_identifier": "0",
-          "uuid": "38a75dbc-9041-5085-92a1-a8a883239a5b",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "d3303ece-e103-5a4f-b702-70a2f455e928",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.13 (Gaps: MPLS, LDP, and RSVP-TE) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -3305,11 +3305,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "f546a50d-f3fd-555e-bf87-1381634a4f07",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "3b06fd00-9b33-5f16-9d94-8e60fe4319f9",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3355,11 +3355,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "1b7276bb-4d8d-584c-b240-8f5924d88ea5",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "4f088dab-1ea2-59b6-84af-3220c77f230b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3405,11 +3405,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "79a4c039-feef-5e30-9304-b2909aad4e6f",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "4b6c0a95-3ad9-5a4d-ac24-57b1d82de045",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3455,11 +3455,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "bd655c7b-fc72-582b-9cac-15804dc3584b",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "7921e616-d76d-5c18-b0fe-f0df3176f899",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3505,11 +3505,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "2c3b5df2-6c88-584c-99de-41ffaa5090da",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "6bfdde41-25fb-5ba6-b393-75f75225d816",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3555,11 +3555,11 @@
             "CCI-001095"
           ],
           "reference_identifier": "0",
-          "uuid": "26b539f9-c9c8-5d74-a7bd-a68759f42fe3",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "17d7ac82-d1d2-5d02-a60a-b190e218d5b7",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3605,11 +3605,11 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "4cf37616-d16b-5e89-9423-649abb37e50a",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "75a696ed-fa45-5d3f-b52e-feef5f52ac76",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3655,11 +3655,11 @@
             "CCI-001094"
           ],
           "reference_identifier": "0",
-          "uuid": "a0994dd3-69b9-5369-a8d2-17ec71794b1c",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "c02f2ab6-52be-5881-be78-9693a896702e",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
           "finding_details": ""
         },
         {
@@ -3705,11 +3705,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "c227bb69-c089-517e-a259-ff0269bc83ff",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "83602354-3e2e-5331-9cc5-2f4c7b98cd6a",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
           "finding_details": ""
         },
         {
@@ -3755,11 +3755,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "897ff71e-e736-573c-91d7-31cf0318c1a0",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "7ac38b90-5281-5d2c-8f62-d49d4f3c94bf",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
           "finding_details": ""
         },
         {
@@ -3805,11 +3805,11 @@
             "CCI-001097"
           ],
           "reference_identifier": "0",
-          "uuid": "99e7c004-80c1-5cc5-93d4-658f1644f733",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "2b3db0d2-9064-504d-9810-03c37c3245a1",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
           "finding_details": ""
         },
         {
@@ -3855,11 +3855,11 @@
             "CCI-001095"
           ],
           "reference_identifier": "0",
-          "uuid": "c16cdfd2-4b25-5b5f-a1fe-5e9506053c25",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "33e42c60-9f93-5a61-ae7a-b5c30831ccad",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
           "finding_details": ""
         },
         {
@@ -3905,11 +3905,11 @@
             "CCI-001095"
           ],
           "reference_identifier": "0",
-          "uuid": "a0469338-647f-5c85-89f9-73dea33a07e7",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "01946d58-25c6-5cf5-9be0-4bdccbc6f030",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on another device (Aggregation switch), not on this one.",
+          "comments": "Lab 6.14 (Gaps: provider-edge L3VPN, L2VPN, VPLS, and provider QoS roles) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
           "finding_details": ""
         },
         {
@@ -3955,8 +3955,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "2995806f-fe97-5afd-9cf4-2f760e31feac",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "ef68c993-cadd-5134-a060-9dfbb6c894d6",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4005,8 +4005,8 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "45551f33-668f-5e24-9623-204e78f7f9a8",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "954ded21-75f5-500b-8c4c-e4d554f733a0",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4055,8 +4055,8 @@
             "CCI-001414"
           ],
           "reference_identifier": "0",
-          "uuid": "84071886-8431-55be-baeb-796d310b6b13",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "8a47c30d-fb16-596f-b5d2-9ca9876bca4b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4105,8 +4105,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "465318bd-5d43-5a73-b7aa-dd753b87d528",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "419b7e0c-19da-55a7-9593-450823c4592c",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4155,8 +4155,8 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "46e51f26-5fd1-563c-a5b4-6b9c25adcdec",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "b01d5b51-7332-5519-aac8-7fbf85dfdb43",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -4205,8 +4205,8 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "7d65b446-8b97-5099-b80e-5e0f7e1aa4e2",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "dc2dfad4-67ff-5f01-8495-acfcd03eb9b5",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -4255,8 +4255,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "85fa5660-c839-5493-8e76-37ce073262ff",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "995752a6-f7bd-59cc-b412-3cd7c1ad8372",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not supported.",
@@ -4305,8 +4305,8 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "b55208b7-5e85-5a98-93aa-1226cc91b1c6",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "fbe00555-4510-5a19-8e77-53aa93877674",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.15 (Gaps: rendezvous-point and designated-router multicast controls) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4355,8 +4355,8 @@
             "CCI-002403"
           ],
           "reference_identifier": "0",
-          "uuid": "8e9b6364-9611-57a9-a847-140b66ffd75e",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "35877577-3f99-55c8-9274-b6c988881562",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.16 (Gaps: MSDP) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4405,8 +4405,8 @@
             "CCI-001958"
           ],
           "reference_identifier": "0",
-          "uuid": "cecc2f6b-25f5-5880-ab82-6a3d928bb1a8",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "b87513f4-345c-522c-9c12-28841948f416",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.16 (Gaps: MSDP) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4455,8 +4455,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "adacd51e-7d97-591f-bc07-c02b039b0358",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "27666f66-0a02-53c4-a1ed-411921fa5e1c",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.16 (Gaps: MSDP) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4505,8 +4505,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "f9ddce8e-7bd6-5a1a-b7ea-986bc0ffe419",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "cc0d87fd-e445-5ed0-acc8-f06e1a59337b",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.16 (Gaps: MSDP) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4555,8 +4555,8 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "94b01e50-9abc-5c9a-9709-0061ad8855ed",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "9afad9d1-5a45-5c89-900d-f9728b43c2c2",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.16 (Gaps: MSDP) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4605,8 +4605,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "af28ed53-85f8-5e76-a4a5-020eea8e67d0",
-          "stig_uuid": "1f741aa7-4c72-514b-9506-0e508ffb531c",
+          "uuid": "5d4cd751-acd3-5eca-8189-3b8ed76d1c1c",
+          "stig_uuid": "3cc56153-f8d4-5560-a8cc-1176602d57b2",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 6.16 (Gaps: MSDP) tests this requirement on this device. Alignment in the crosswalk: Not applicable.",
@@ -4620,11 +4620,11 @@
   "has_path": true,
   "target_data": {
     "target_type": "Computing",
-    "host_name": "sw-648f-1",
+    "host_name": "fortiswitch",
     "ip_address": "",
     "mac_address": "",
     "fqdn": "",
-    "comments": "Access switch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.",
+    "comments": "fortiswitch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.",
     "role": "None",
     "is_web_database": false,
     "technology_area": "",

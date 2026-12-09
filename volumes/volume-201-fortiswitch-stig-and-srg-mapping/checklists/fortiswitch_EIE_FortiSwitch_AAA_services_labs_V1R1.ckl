@@ -4,11 +4,11 @@
 	<ASSET>
 		<ROLE>None</ROLE>
 		<ASSET_TYPE>Computing</ASSET_TYPE>
-		<HOST_NAME>sw-648f-1</HOST_NAME>
+		<HOST_NAME>fortiswitch</HOST_NAME>
 		<HOST_IP></HOST_IP>
 		<HOST_MAC></HOST_MAC>
 		<HOST_FQDN></HOST_FQDN>
-		<TARGET_COMMENT>Access switch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.</TARGET_COMMENT>
+		<TARGET_COMMENT>fortiswitch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.</TARGET_COMMENT>
 		<TECH_AREA></TECH_AREA>
 		<TARGET_KEY>0</TARGET_KEY>
 		<WEB_OR_DATABASE>false</WEB_OR_DATABASE>

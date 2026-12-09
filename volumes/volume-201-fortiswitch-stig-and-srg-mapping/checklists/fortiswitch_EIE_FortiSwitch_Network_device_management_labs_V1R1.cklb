@@ -1,6 +1,6 @@
 {
-  "title": "sw-2048f-1_EIE_FortiSwitch_Network_device_management_labs_V1R1",
-  "id": "e9252cdd-80f1-58be-aed4-3ceb50636432",
+  "title": "fortiswitch_EIE_FortiSwitch_Network_device_management_labs_V1R1",
+  "id": "ec8eddfb-7daf-5b17-8f0e-5d27d1af4345",
   "stigs": [
     {
       "stig_name": "FortiSwitch Network Device Management SRG Lab Benchmark (not a DISA STIG)",
@@ -8,7 +8,7 @@
       "stig_id": "EIE_FortiSwitch_Network_device_management_labs",
       "release_info": "Release: 1 Benchmark Date: 09 Dec 2026",
       "version": "1",
-      "uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+      "uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
       "reference_identifier": "0",
       "size": 53,
       "rules": [
@@ -55,11 +55,11 @@
             "CCI-000054"
           ],
           "reference_identifier": "0",
-          "uuid": "5085e433-3fa6-54e3-b17b-c916a0a44c22",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "ca850cee-e99b-5e0a-8c53-9c9f827b40c7",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         },
         {
@@ -105,11 +105,11 @@
             "CCI-000213"
           ],
           "reference_identifier": "0",
-          "uuid": "6c6bf233-ca0b-5187-8173-5521bcb77cdb",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "4128a9be-6c12-5e33-a177-58227362f146",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -155,11 +155,11 @@
             "CCI-001368"
           ],
           "reference_identifier": "0",
-          "uuid": "ea08083d-a1af-56a9-a1ce-13f38b748d39",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "0bac7b33-213d-5824-afc2-a333f27e1dc4",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -205,11 +205,11 @@
             "CCI-001499"
           ],
           "reference_identifier": "0",
-          "uuid": "a49ff8bb-3804-5683-92ae-790627fea132",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "4cfa5973-6082-5229-9a69-d74134826010",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -255,11 +255,11 @@
             "CCI-000163"
           ],
           "reference_identifier": "0",
-          "uuid": "c424cc13-881d-5035-ac4f-efc60c33aeed",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "a81a59aa-c13c-54ed-866c-8208fceed0a5",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -305,11 +305,11 @@
             "CCI-000164"
           ],
           "reference_identifier": "0",
-          "uuid": "64bec46f-75c7-589d-9d52-b4afb829d36e",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "f0dd4203-8fda-5343-a21c-1fc2c442cbed",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -355,11 +355,11 @@
             "CCI-000382"
           ],
           "reference_identifier": "0",
-          "uuid": "0d61326e-3662-56b2-a35b-e3ad816684cb",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "e7cd47a5-10e0-5e52-8a14-482674a2d500",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -406,11 +406,11 @@
             "CCI-002111"
           ],
           "reference_identifier": "0",
-          "uuid": "688511ce-b1fc-5015-8f99-42778da36dbb",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "619e5800-ddcc-50ff-8986-0235293648e8",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.1 (Administrator access control: roles, trusted hosts, services, and the local account) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -456,11 +456,11 @@
             "CCI-000044"
           ],
           "reference_identifier": "0",
-          "uuid": "250b9558-ba5a-5d50-aadd-c9655665f8c7",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "6a06538c-d6df-54f6-80c0-b09ef81b9f71",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -506,11 +506,11 @@
             "CCI-000048"
           ],
           "reference_identifier": "0",
-          "uuid": "4fa9d60c-a17e-5f43-a152-7e4679429873",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "df158999-de07-5022-aee9-ac784545507f",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -556,11 +556,11 @@
             "CCI-001133"
           ],
           "reference_identifier": "0",
-          "uuid": "372fe9fb-c9f3-5c6f-9491-33c32889fdef",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "8a210edd-a09c-5114-8c17-dc8add08520b",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -606,11 +606,11 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "59cdfb4e-6c95-5517-816a-c852967c4841",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "0440684f-60d4-5dd5-b492-85a709a01df1",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -656,11 +656,11 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "d83fd123-73a9-56dd-a947-63db4bb2d0d8",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "41b0d74c-878e-57bd-b96a-b4735276157a",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -706,11 +706,11 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "a6de6e72-c82d-562a-9e89-9b7c22b0d419",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "bbf0b9fc-19ad-5873-8f4b-51f20b8516bf",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -756,11 +756,11 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "be8c43ae-870a-5e6d-8e09-972bb8f983b3",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "3ab661b6-b0e7-5749-a20c-8bdcfc30defc",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -806,11 +806,11 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "a3f07f56-036b-5991-93da-8a30e7b7b3e7",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "dbaf18da-65d7-5041-92e1-fe00d45c6c82",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -856,11 +856,11 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "56b03cf6-698e-588a-87b5-b5f536961dff",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "754a9798-31cb-5988-92a1-dc4c81b9d27b",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         },
         {
@@ -906,11 +906,11 @@
             "CCI-004062"
           ],
           "reference_identifier": "0",
-          "uuid": "d2d8cdff-33c0-55d2-a63b-c38c1dc6bc11",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "8d4629e5-e2e6-5e46-a870-502aecc04c0b",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.3 (Password policy: length, character classes, change distance, and hashing) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -956,11 +956,11 @@
             "CCI-000018"
           ],
           "reference_identifier": "0",
-          "uuid": "40cc3edc-44cb-5e51-9a8d-8fdea0e5e837",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "ec6cdfc3-0fc7-5981-9888-7795ba1ad81c",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1006,11 +1006,11 @@
             "CCI-001403"
           ],
           "reference_identifier": "0",
-          "uuid": "b3d9b0cf-5de3-50ac-bc2c-4139b0fe4f77",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "c79810cf-60de-5810-b035-d161a9f2dcf3",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1056,11 +1056,11 @@
             "CCI-001404"
           ],
           "reference_identifier": "0",
-          "uuid": "444feeb8-1ed6-5b22-8170-c86de1fa8696",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "c398aea7-1a2b-5ced-b64c-d638fcc588fb",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1106,11 +1106,11 @@
             "CCI-001405"
           ],
           "reference_identifier": "0",
-          "uuid": "1832aecd-e629-5714-93bb-606a7cd2abf4",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "a7511555-980e-519f-b18c-e94fe410de45",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1156,11 +1156,11 @@
             "CCI-002130"
           ],
           "reference_identifier": "0",
-          "uuid": "560d1ba5-56ac-591c-bbf3-4c463b76ff34",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "b84c3058-0e92-59a0-82aa-3e981a0c6889",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1206,11 +1206,11 @@
             "CCI-000166"
           ],
           "reference_identifier": "0",
-          "uuid": "866c9587-baca-54d7-8f3b-168e0cccf2d6",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "251d5261-5288-50cb-8c1b-f8c2833f203e",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1256,11 +1256,11 @@
             "CCI-000135"
           ],
           "reference_identifier": "0",
-          "uuid": "516941a8-1f1a-5649-931c-b3a9f461d0f0",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "cc2573e4-4864-5538-8ae3-ad02d4c5fbcf",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         },
         {
@@ -1306,11 +1306,11 @@
             "CCI-000172"
           ],
           "reference_identifier": "0",
-          "uuid": "7eab8b28-44d4-5261-a436-de5ce785d69b",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "d1a0cc67-5163-57c7-804c-670d26b01d0c",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1356,11 +1356,11 @@
             "CCI-000172"
           ],
           "reference_identifier": "0",
-          "uuid": "91885e7d-1ccc-5e0c-914d-4860d5243642",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "ecc1c821-809c-50c9-9065-deda45541ed9",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1406,11 +1406,11 @@
             "CCI-000172"
           ],
           "reference_identifier": "0",
-          "uuid": "3e74c067-0ed5-57c3-aee6-6c0f196cc490",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "42c18a30-87b2-52e6-a268-46e9516a0a66",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.4 (Audit events: accounts, privileged commands, and logons) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1456,11 +1456,11 @@
             "CCI-000131"
           ],
           "reference_identifier": "0",
-          "uuid": "1ececd37-8ca9-5455-8db6-d661461334aa",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "7802aecf-ea6e-5452-bba3-c99053ff015a",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1506,11 +1506,11 @@
             "CCI-000132"
           ],
           "reference_identifier": "0",
-          "uuid": "8fa78164-fb94-571a-a124-75bdbe92568c",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "c395bb42-42de-5de2-9a59-00fef2c6acf5",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         },
         {
@@ -1556,11 +1556,11 @@
             "CCI-001890"
           ],
           "reference_identifier": "0",
-          "uuid": "956a1d22-3f17-5824-8528-a17e3271741d",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "9581b2ff-00f0-5f12-baee-40fd686d984b",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1606,11 +1606,11 @@
             "CCI-004923"
           ],
           "reference_identifier": "0",
-          "uuid": "2c3bbb59-f8b8-583f-bc10-a9a8453ebd8f",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "dc7b92ef-800b-55db-a54e-6e5170042aae",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1656,11 +1656,11 @@
             "CCI-001967"
           ],
           "reference_identifier": "0",
-          "uuid": "04c35908-055d-5429-8107-97413c371698",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "8cda8cdb-c043-573a-a5b2-4279317c22ed",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1706,11 +1706,11 @@
             "CCI-004922"
           ],
           "reference_identifier": "0",
-          "uuid": "f1fcd590-f162-55b5-8dc2-c15737aaf216",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "8d5fd4d6-2f94-5151-8bdd-7f4c830af0f6",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.5 (Audit record content and time: time stamps, source, and clock) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1756,11 +1756,11 @@
             "CCI-001849"
           ],
           "reference_identifier": "0",
-          "uuid": "2aef069c-02c5-55ad-b633-7d0947a8d995",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "e20bac30-580f-5844-87fd-dbdb3814b8bd",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1806,11 +1806,11 @@
             "CCI-001858"
           ],
           "reference_identifier": "0",
-          "uuid": "6e0df5a9-efa3-5087-aee6-b6cd93fc8866",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "a0e2de30-5249-5005-b43b-aadaa2b2a622",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         },
         {
@@ -1856,11 +1856,11 @@
             "CCI-001851"
           ],
           "reference_identifier": "0",
-          "uuid": "e59acd97-351b-535f-9e94-de889c1467a9",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "bdb8876e-9072-527c-9e8e-4d0a7df82e12",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1906,11 +1906,11 @@
             "CCI-001851"
           ],
           "reference_identifier": "0",
-          "uuid": "d7624997-f500-56b5-8712-fb45e70e3d2f",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "fab1fd6b-0136-537e-a96a-823a3eaa2dfc",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.6 (Audit storage, failure alerts, and off-load to two log servers) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -1956,8 +1956,8 @@
             "CCI-002890"
           ],
           "reference_identifier": "0",
-          "uuid": "f6a56647-2ad0-55f5-b27b-0f80c0c6eca8",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "e32dc578-4b6f-57d3-a7f3-872002887e71",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 5.7 (Cryptography and remote maintenance: FIPS mode, strong ciphers, and SNMPv3) tests this requirement on this device.",
@@ -2006,8 +2006,8 @@
             "CCI-003123"
           ],
           "reference_identifier": "0",
-          "uuid": "65dfcf9c-1d0e-5290-b222-5891516805fe",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "79c9984a-74b6-566f-b31a-4c40bb3faaff",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 5.7 (Cryptography and remote maintenance: FIPS mode, strong ciphers, and SNMPv3) tests this requirement on this device.",
@@ -2056,8 +2056,8 @@
             "CCI-000803"
           ],
           "reference_identifier": "0",
-          "uuid": "13f41154-58a0-58ed-8ddb-b9914d7f3e5f",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "c24c59b4-8107-5edb-adc0-2e5608569633",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 5.7 (Cryptography and remote maintenance: FIPS mode, strong ciphers, and SNMPv3) tests this requirement on this device.",
@@ -2106,8 +2106,8 @@
             "CCI-001967"
           ],
           "reference_identifier": "0",
-          "uuid": "1f3d978d-1740-5785-a05d-aa30b7e071b2",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "cbcdce51-2277-59f0-9f7d-bfcf1558b743",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 5.7 (Cryptography and remote maintenance: FIPS mode, strong ciphers, and SNMPv3) tests this requirement on this device.",
@@ -2156,11 +2156,11 @@
             "CCI-000370"
           ],
           "reference_identifier": "0",
-          "uuid": "9969c2ad-3a71-560d-ad0b-d5137d0bede9",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "05e82a2c-8df0-52f4-98d8-35fb0256a582",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.8 (Authentication servers and public key certificates) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.8 (Authentication servers and public key certificates) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2207,11 +2207,11 @@
             "CCI-001159"
           ],
           "reference_identifier": "0",
-          "uuid": "fda36ebf-be6c-51f1-9e34-0c7c61e65ac6",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "044a83cc-2f80-5792-9ba4-4861a17a3759",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.8 (Authentication servers and public key certificates) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.8 (Authentication servers and public key certificates) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2258,11 +2258,11 @@
             "CCI-000537"
           ],
           "reference_identifier": "0",
-          "uuid": "f30d8bf5-8164-5219-af8b-0301bd8b9fec",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "b3136d21-5839-59fc-b1ed-7df74fa28089",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2308,11 +2308,11 @@
             "CCI-003376"
           ],
           "reference_identifier": "0",
-          "uuid": "86a74720-3b2f-524c-a127-c0a598791538",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "a8b7d931-6f3b-57ae-83b4-2bdf3e70f15c",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2358,11 +2358,11 @@
             "CCI-002607"
           ],
           "reference_identifier": "0",
-          "uuid": "96b6be26-1c24-57e1-969c-a323fd7b5d8f",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "50bf147d-9703-54a3-a047-a8e3b8ba002f",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2408,11 +2408,11 @@
             "CCI-003992"
           ],
           "reference_identifier": "0",
-          "uuid": "f0ac02d1-ddf7-5274-a0d3-736c54056535",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "113fdddb-85b3-57ea-aeb7-352904e5cf6a",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.9 (Configuration backup, supported releases, and firmware integrity) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2458,11 +2458,11 @@
             "CCI-002234"
           ],
           "reference_identifier": "0",
-          "uuid": "38e4ceba-2b61-5e52-9145-a0e7df9c0a4a",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "fb601d83-fae7-58df-b36f-c91fa6e4e41e",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.10 (Audit of privileged functions, privilege changes, and session start and end) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.10 (Audit of privileged functions, privilege changes, and session start and end) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2508,11 +2508,11 @@
             "CCI-000172"
           ],
           "reference_identifier": "0",
-          "uuid": "899c69d9-4818-5226-9340-af2f1932b797",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "3909843c-f0b8-59ae-b51c-56fa6047db35",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.10 (Audit of privileged functions, privilege changes, and session start and end) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.10 (Audit of privileged functions, privilege changes, and session start and end) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2558,11 +2558,11 @@
             "CCI-000172"
           ],
           "reference_identifier": "0",
-          "uuid": "b0893feb-78b4-584d-ab20-f046d6610984",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "8a15b51c-e32c-54d1-ab7c-4bf1073152a7",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.10 (Audit of privileged functions, privilege changes, and session start and end) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.10 (Audit of privileged functions, privilege changes, and session start and end) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2608,11 +2608,11 @@
             "CCI-001941"
           ],
           "reference_identifier": "0",
-          "uuid": "0aac96f7-0714-5f13-93bc-cc9b9ded2503",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "d8996aec-9f46-5c67-95cd-eefd970c89bd",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.11 (Replay-resistant management access) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.11 (Replay-resistant management access) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -2658,11 +2658,11 @@
             "CCI-002385"
           ],
           "reference_identifier": "0",
-          "uuid": "08eda961-c3e5-5f0d-a36d-432d5e84f5ff",
-          "stig_uuid": "644c00a9-6557-5443-ab3c-407a7cd46c39",
+          "uuid": "673cb043-a117-5414-988e-c218c71fd685",
+          "stig_uuid": "7e66b6df-9b89-5c5e-a21c-2ef4824b77ad",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 5.12 (Denial-of-service safeguards for the switch) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 5.12 (Denial-of-service safeguards for the switch) tests this requirement on this device. Alignment in the crosswalk: Partial.",
           "finding_details": ""
         }
       ]
@@ -2673,11 +2673,11 @@
   "has_path": true,
   "target_data": {
     "target_type": "Computing",
-    "host_name": "sw-2048f-1",
+    "host_name": "fortiswitch",
     "ip_address": "",
     "mac_address": "",
     "fqdn": "",
-    "comments": "Aggregation switch, FS-2048F, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.",
+    "comments": "fortiswitch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.",
     "role": "None",
     "is_web_database": false,
     "technology_area": "",

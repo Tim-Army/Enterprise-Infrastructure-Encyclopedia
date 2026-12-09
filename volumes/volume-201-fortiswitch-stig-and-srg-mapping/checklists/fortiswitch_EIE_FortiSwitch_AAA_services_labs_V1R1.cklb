@@ -1,6 +1,6 @@
 {
-  "title": "sw-2048f-1_EIE_FortiSwitch_AAA_services_labs_V1R1",
-  "id": "f378b101-946b-5932-9e98-f8614ab4ea71",
+  "title": "fortiswitch_EIE_FortiSwitch_AAA_services_labs_V1R1",
+  "id": "3b0f22e3-2114-5f51-8815-bf3a03592add",
   "stigs": [
     {
       "stig_name": "FortiSwitch AAA Services SRG Lab Benchmark (not a DISA STIG)",
@@ -8,7 +8,7 @@
       "stig_id": "EIE_FortiSwitch_AAA_services_labs",
       "release_info": "Release: 1 Benchmark Date: 09 Dec 2026",
       "version": "1",
-      "uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+      "uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
       "reference_identifier": "0",
       "size": 7,
       "rules": [
@@ -55,11 +55,11 @@
             "CCI-000197"
           ],
           "reference_identifier": "0",
-          "uuid": "17ad0315-cedf-5eeb-9c5d-4bef897446ab",
-          "stig_uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+          "uuid": "56ec2dfd-7292-5b96-b4c1-d4dc111bad7c",
+          "stig_uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 7.1 (Encrypt RADIUS credentials with RadSec (TLS)) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 7.1 (Encrypt RADIUS credentials with RadSec (TLS)) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -105,11 +105,11 @@
             "CCI-000382"
           ],
           "reference_identifier": "0",
-          "uuid": "1cd4dc2d-fcbe-516a-b0a6-351c986b603e",
-          "stig_uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+          "uuid": "6c955414-ef65-5d04-ac41-dd6f5362c840",
+          "stig_uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 7.1 (Encrypt RADIUS credentials with RadSec (TLS)) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 7.1 (Encrypt RADIUS credentials with RadSec (TLS)) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -155,11 +155,11 @@
             "CCI-000778"
           ],
           "reference_identifier": "0",
-          "uuid": "876b233f-eda4-5213-9471-7d46aa6a6646",
-          "stig_uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+          "uuid": "bd8ee5ba-727d-5786-bb66-cf98f72928ba",
+          "stig_uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 7.2 (802.1X on the authentication server: unique identification, authentication, and EAP type) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 7.2 (802.1X on the authentication server: unique identification, authentication, and EAP type) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -205,11 +205,11 @@
             "CCI-001958"
           ],
           "reference_identifier": "0",
-          "uuid": "9d0808fe-8ea7-5ccd-816c-94d49469fc8d",
-          "stig_uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+          "uuid": "90e5d01a-f3c5-504a-829e-abff6d22241c",
+          "stig_uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 7.2 (802.1X on the authentication server: unique identification, authentication, and EAP type) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 7.2 (802.1X on the authentication server: unique identification, authentication, and EAP type) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -255,11 +255,11 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "456bfc4a-1cdb-5067-9ea1-853bf75571ee",
-          "stig_uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+          "uuid": "750d61f1-868f-55fe-bb9d-77dfcbc4235b",
+          "stig_uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 7.2 (802.1X on the authentication server: unique identification, authentication, and EAP type) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 7.2 (802.1X on the authentication server: unique identification, authentication, and EAP type) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -305,11 +305,11 @@
             "CCI-000015"
           ],
           "reference_identifier": "0",
-          "uuid": "c9efca47-3422-537b-b916-24bb789dbf3b",
-          "stig_uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+          "uuid": "53098da9-e84e-5047-ad5a-578eba16b04c",
+          "stig_uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab 7.3 (Automated account management with RADIUS accounting) tests this requirement on another device (Access switch), not on this one.",
+          "comments": "Lab 7.3 (Automated account management with RADIUS accounting) tests this requirement on this device.",
           "finding_details": ""
         },
         {
@@ -355,8 +355,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "8c7e7805-9fe0-5290-b55d-bfdb1e3f3a98",
-          "stig_uuid": "048b7307-4c0c-55be-b0d3-8f04e2f10555",
+          "uuid": "1b87e65a-c648-5798-9858-f5a81198aad5",
+          "stig_uuid": "01c2d30e-5e9c-5c88-8862-3b57c676c069",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab 7.4 (Unique shared secret for each RADIUS and TACACS+ client) tests this requirement on this device.",
@@ -370,11 +370,11 @@
   "has_path": true,
   "target_data": {
     "target_type": "Computing",
-    "host_name": "sw-2048f-1",
+    "host_name": "fortiswitch",
     "ip_address": "",
     "mac_address": "",
     "fqdn": "",
-    "comments": "Aggregation switch, FS-2048F, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.",
+    "comments": "fortiswitch, FS-648F-FPOE, FortiSwitchOS 7.6.7. Lab device of the SRG requirement labs. The statuses come from the lab results.",
     "role": "None",
     "is_web_database": false,
     "technology_area": "",
