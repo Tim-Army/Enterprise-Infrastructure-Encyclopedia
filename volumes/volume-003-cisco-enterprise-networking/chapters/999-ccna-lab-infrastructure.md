@@ -15,10 +15,11 @@
 
 ### What this chapter is for
 
-Chapters 10 to 14 hold the labs for the Cisco CCNA exam, 200-301 v2.0, one chapter for each
-of its five domains. Every lab starts from the same known state, so that its evidence can be
-compared with that of another lab. This chapter builds that state: the topology, its
-addresses, and its baseline.
+This volume is planned to hold labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10
+to 14, one chapter for each of the five domains of its exam topics. Those chapters are not
+written yet; this chapter comes first because every lab will start from the state it builds:
+the topology, its addresses, and its baseline. The lab numbers this chapter names, such as
+Lab 11.1, are the planned ones.
 
 The exam topics come from Cisco's *Implementing and Administering Cisco Solutions (200-301
 CCNA) v2.0* exam topics document. The [README](../README.md) of this volume records the
@@ -30,16 +31,17 @@ a test. The labs follow version 2.0 only.
 
 | Platform | What it is | Images | Limits that shape the labs |
 | --- | --- | --- | --- |
-| Cisco Modeling Labs (CML) 2.11 | A Cisco network emulator, run as a VM or on bare metal, with a web GUI and a REST API | Included. CML-Free has IOL, IOL-L2, ASAv, Ubuntu, Alpine, and Desktop nodes; 2.11 adds a Catalyst 9800 WLC and access points | CML-Free runs 5 network devices and 5 auxiliary nodes at once. External connectors and unmanaged switches count toward neither. An access point counts as a network device. A node does not start above 80% memory use |
+| Cisco Modeling Labs (CML) 2.11 | A Cisco network emulator, run as a VM or on bare metal, with a web GUI and a REST API | Included. CML-Free has IOL, IOL-L2, ASAv, Ubuntu, Alpine, and Desktop nodes. CML also supports a Catalyst 9800 WLC and access points | CML-Free runs 5 network devices and 5 auxiliary nodes at once. External connectors and unmanaged switches count toward neither. An access point counts as a network device |
 | GNS3 with the GNS3 VM | An open-source emulator with a desktop GUI and a server API | None included: you supply the images under your own license | The memory of the host |
 | EVE-NG or containerlab | Emulators that run the same kinds of images; containerlab builds a lab from a YAML file | None included: you supply them | The memory of the host |
 | Cisco Packet Tracer | A network simulator from the Cisco Networking Academy, free with an account | Built in | A simulator with its own command set, which cannot connect to the shared lab |
 
-The facts about CML come from Cisco's CML-Free page and the CML 2.11 release notes, checked
-on 8 December 2026. The features of GNS3, EVE-NG, containerlab, and Packet Tracer were
-**not** checked against their documentation. So each lab names the features it needs, and
-its evidence records what your platform did. A lab that your platform cannot run is recorded
-as not run on that platform, with the reason.
+The facts about CML come from Cisco's CML-Free page and the CML release notes, checked on
+8 December 2026. Everything else this chapter says about a platform, including the GNS3,
+EVE-NG, containerlab, and Packet Tracer device names, the reset methods of Lab 999.4, and
+which images route, was **not** checked against vendor documentation. So each lab names
+the features it needs, and its evidence records what your platform did. A lab that your
+platform cannot run is recorded as not run on that platform, with the reason.
 
 ### The core topology
 
@@ -50,46 +52,62 @@ images.
 
 | Node | Role | CML | GNS3, EVE-NG, containerlab | Packet Tracer |
 | --- | --- | --- | --- | --- |
-| r1 | Edge router: uplink and NAT/PAT to the shared lab, OSPF | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
+| r1 | Edge router: uplink, PAT for the user VLANs, OSPF | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
 | r2 | Second router: OSPF, DHCP server | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
-| sw1 | Distribution switch: SVIs, HSRP, VRRP master, OSPF | IOL-L2-XE | IOL-L2 (IOS XE build) or IOSvL2 | 3650-24PS |
-| sw2 | Distribution switch: SVIs, HSRP, VRRP backup, OSPF | IOL-L2-XE | IOL-L2 (IOS XE build) or IOSvL2 | 3650-24PS |
-| sw3 | Access switch: edge ports, port security, Layer 2 security | IOL-L2-XE | IOL-L2 (IOS XE build) or IOSvL2 | 2960-24TT |
-| pc1 | Client on VLAN 10 | Desktop | A Linux VM or container | PC |
-| pc2 | Client on VLAN 20 | Alpine | A Linux VM or container | PC |
+| sw1 | Distribution switch: SVIs, HSRP, VRRP, OSPF | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 3650-24PS |
+| sw2 | Distribution switch: SVIs, HSRP, VRRP, OSPF | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 3650-24PS |
+| sw3 | Access switch: edge ports, port security, Layer 2 security | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 2960-24TT |
+| pc1 | Linux client on VLAN 10 | Desktop | A Linux VM or container | PC |
+| pc2 | Linux client on VLAN 20 | Alpine | A Linux VM or container | PC |
 | srv3 | DNS server (BIND) on VLAN 30 | Ubuntu | A Linux VM or container | Server (DNS service) |
 | ext | Bridge to the Admin segment of the shared lab | External connector | Cloud node (GNS3, EVE-NG); a host bridge (containerlab) | None |
 
 Objective 4.3 names NAT/PAT on IOS XE routers, so the routers run IOS XE. An IOL image that
-you supply may be an older classic IOS build: check `show version`. IOSv runs IOS 15, and the
-labs do not use it for routers.
+you supply may be an older classic IOS build: check `show version`. The labs do not use
+IOSv for routers.
+
+### What the switch images must do
+
+sw1 and sw2 route: they hold the SVIs, OSPF, HSRP, and VRRP labs. Whether a Layer 2 image
+routes, and which of these it supports, was not checked for any platform. Lab 999.2 has you
+test `ip routing`, `ipv6 unicast-routing`, `router ospf`, `router ospfv3`, `standby`, and
+`vrrp` on a switch node and record the result. If the switch image lacks VRRP, the VRRP lab
+runs on r1 and r2 on the transit VLAN instead; if it cannot route at all, record that the
+SVI, FHRP, and switch OSPF labs are not run on that platform.
 
 #### Links
 
 | Link | End A | End B | Baseline |
 | --- | --- | --- | --- |
 | Uplink | r1 `e0/0` | ext | Routed, `10.200.0.76/28` |
-| Router link | r1 `e0/1` | r2 `e0/1` | Up, no address (Chapter 12 adds `172.16.0.0/30`) |
-| r1 to sw1 | r1 `e0/2` | sw1 `e0/0` | 802.1Q trunk; r1 has subinterface `e0/2.99` |
-| r2 to sw2 | r2 `e0/2` | sw2 `e0/0` | 802.1Q trunk; r2 has subinterface `e0/2.99` |
+| Router link | r1 `e0/1` | r2 `e0/1` | Up, no address (the routing labs add `172.16.0.0/30`) |
+| r1 to sw1 | r1 `e0/2` | sw1 `e0/0` | Trunk on sw1; r1 has subinterface `e0/2.99` (the routing labs add `e0/2.100`) |
+| r2 to sw2 | r2 `e0/2` | sw2 `e0/0` | Trunk on sw2; r2 has subinterface `e0/2.99` (the routing labs add `e0/2.100`) |
 | sw1 to sw2, link 1 | sw1 `e0/1` | sw2 `e0/1` | 802.1Q trunk |
-| sw1 to sw2, link 2 | sw1 `e0/2` | sw2 `e0/2` | Cabled and shut down; Lab 11.1 bundles both links with LACP |
+| sw1 to sw2, link 2 | sw1 `e0/2` | sw2 `e0/2` | Cabled and shut down on both ends; Lab 11.1 bundles both links with LACP |
 | sw1 to sw3 | sw1 `e0/3` | sw3 `e0/0` | 802.1Q trunk |
 | sw2 to sw3 | sw2 `e0/3` | sw3 `e0/1` | 802.1Q trunk |
 | srv3 | srv3 | sw1 `e1/0` | Access port, VLAN 30 |
-| pc1 | pc1 | sw3 `e1/0` | Access port, VLAN 10 |
-| pc2 | pc2 | sw3 `e1/1` | Access port, VLAN 20 |
+| pc1 | pc1 | sw3 `e0/2` | Access port, VLAN 10 |
+| pc2 | pc2 | sw3 `e0/3` | Access port, VLAN 20 |
 
-Every trunk carries VLANs 10, 20, 30, 99, and 100, with native VLAN 999.
+The trunks between switches, and the switch end of each router link, allow VLANs 10, 20,
+30, 99, 100, and 999, with native VLAN 999. The routers have no native-VLAN subinterface, so
+a switch may log a CDP native VLAN mismatch on the router link; that log is expected.
+
+sw1 needs a fifth port, `e1/0`, which is in the second slot of an IOL node. Give each switch
+node at least eight interfaces (two slots) when you add it.
 
 #### The wireless topology
 
 Wireless needs a controller and an access point, and on CML-Free both count as network
-devices. So the wireless labs use a second topology: r1, sw1, sw3, a Catalyst 9800 WLC
-node, and one access point, with a wireless client as an auxiliary node. On Packet Tracer,
-use its wireless controller and a lightweight access point, if your release has them. If
-your emulator has no access point image, the wireless labs are paper labs: they read
-captured outputs, and the lab records that.
+devices. So the wireless labs use a second topology of five network devices: r1, sw1, sw3,
+a Catalyst 9800 WLC node, and one access point, with a wireless client node, `wc1`, as an
+auxiliary node. Whether CML-Free includes the WLC image was not checked. On Packet Tracer,
+use its wireless controller, a lightweight access point, and a wireless-capable PC, if your
+release has them. If your platform has no access point image, the wireless labs are paper
+labs: they read captured outputs, and the lab records that. The wireless topology has no
+baseline of its own: the first wireless lab builds it from the baseline of r1, sw1, and sw3.
 
 ### Topology
 
@@ -108,30 +126,31 @@ captured outputs, and the lab records that.
                                   |        trunks         |
                                   | e0/0                  | e0/1
                                   +---------- sw3 --------+
-                                        e1/0 /   \ e1/1
+                                        e0/2 /   \ e0/3
                                           pc1     pc2
 ```
 
 ### Address plan
 
 The internal addresses come from `172.16.0.0/16` and `fd00:db8:3::/48`, which the shared
-lab does not use. The VLAN number is the third octet of IPv4 and the fourth group of IPv6.
+lab does not use. The VLAN number is the third octet of IPv4 and is written with the same
+digits as the fourth group of IPv6 (VLAN 100 is `fd00:db8:3:100::/64`, a hexadecimal 100).
 
 | VLAN or link | Name | IPv4 | IPv6 | Gateway |
 | --- | --- | --- | --- | --- |
 | 10 | Users | `172.16.10.0/24` | `fd00:db8:3:10::/64` | `172.16.10.1` (HSRP; sw1 active) |
 | 20 | Voice-IoT | `172.16.20.0/24` | `fd00:db8:3:20::/64` | `172.16.20.1` (HSRP; sw2 active) |
 | 30 | Servers | `172.16.30.0/24` | `fd00:db8:3:30::/64` | `172.16.30.1` (VRRP; sw1 master) |
-| 99 | Mgmt | `172.16.99.0/24` | `fd00:db8:3:99::/64` | none in the baseline |
+| 99 | Mgmt | `172.16.99.0/24` | `fd00:db8:3:99::/64` | `172.16.99.1` (r1) |
 | 100 | Transit (OSPF broadcast segment, DR/BDR) | `172.16.100.0/24` | `fd00:db8:3:100::/64` | none |
 | 999 | Native-Unused | none | none | none |
 | r1–r2 | Point-to-point link | `172.16.0.0/30` | `fd00:db8:3:1::/64` | none |
 | r1 loopback | Router ID | `172.16.255.1/32` | `fd00:db8:3:ff::1/128` | none |
 | r2 loopback | Router ID | `172.16.255.2/32` | `fd00:db8:3:ff::2/128` | none |
 
-The host part is the same in every internal VLAN: r1 is `.1` on the transit VLAN only, and:
+The address of each device in each VLAN:
 
-| Device | VLAN 99 (baseline) | VLAN 100 (Chapter 12) | VLANs 10, 20, 30 (Chapter 11) |
+| Device | VLAN 99 (baseline) | VLAN 100 (routing labs) | VLANs 10, 20, 30 (switching labs) |
 | --- | --- | --- | --- |
 | r1 | `172.16.99.1` | `172.16.100.1` | none |
 | r2 | `172.16.99.2` | `172.16.100.2` | none |
@@ -140,13 +159,14 @@ The host part is the same in every internal VLAN: r1 is `.1` on the transit VLAN
 | sw3 | `172.16.99.13` | none | none |
 | srv3 | none | none | `172.16.30.10` |
 
-r2 serves DHCP for VLANs 10 and 20 from host numbers 100 to 199, and sw1 and sw2 relay to
-it (Lab 10.7). The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30,
-99, and 100 and the secondary of VLAN 20; sw2 the reverse.
+r2 serves DHCP for VLANs 10 and 20 from host numbers 100 to 199. sw1 and sw2 relay to
+`172.16.100.2`, so the DHCP relay lab (Lab 10.7) needs the SVIs and the transit VLAN first.
+The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30, 99, and 100 and
+the secondary of VLAN 20; sw2 the reverse.
 
-Two addresses are added on the Admin segment of the shared lab, `10.200.0.64/28`. Its host
-numbers are 1 to 14 (`10.200.0.65` to `10.200.0.78`). gw-201 has host number 1 and
-admin-201 host number 10. Packet Tracer uses neither new address.
+Two addresses are added on the Admin segment of the shared lab, `10.200.0.64/28` (segment
+3). Its host numbers are 1 to 14 (`10.200.0.65` to `10.200.0.78`). gw-201 has host number 1
+and admin-201 host number 10. Packet Tracer uses neither new address.
 
 | Host | Role | From | IPv4 | IPv6 |
 | --- | --- | --- | --- | --- |
@@ -161,16 +181,29 @@ admin-201 host number 10. Packet Tracer uses neither new address.
 | files-201 | SFTP server | Volume CCI | `10.200.0.51` | `fd00:db8:201::213` |
 | admin-201 | Administrator workstation, and the Ansible control host | Volume CCI | `10.200.0.74` | `fd00:db8:201::30a` |
 
-Once Chapter 13 sets up NAT, r1 translates the internal addresses to `10.200.0.76` (PAT),
-so every reused server sees the CCNA lab as one client. Lab 999.1 adds that client to them.
+### How the CCNA lab reaches the shared lab
+
+Ansible, SNMP polling, and SSH file transfer start on a shared-lab host and connect to a
+CCNA device, so the shared lab must route to the CCNA lab, not only accept traffic from it.
+Lab 999.1 adds a route to `172.16.0.0/16` through `10.200.0.76` on gw-201 and on admin-201,
+and r1 routes the management VLAN, `172.16.99.0/24`, without translation. The reused servers
+accept `172.16.99.0/24` and `10.200.0.76` as clients.
+
+PAT, from the NAT lab, translates only the user VLANs 10, 20, and 30 to `10.200.0.76`. In the
+baseline the switches reach the shared lab through r1 by their VLAN 99 addresses; r2, sw2, and
+sw3 reach r1 only on VLAN 99 until the routing labs add OSPF.
+
+IPv6 stays inside the CCNA lab. The plan reserves `fd00:db8:201::30c` for r1's uplink, which
+Lab 999.3 sets; the shared lab has no IPv6 route to the CCNA lab.
 
 ### The baseline
 
 The baseline is the state after Lab 999.3: every network device has a host name, a local
-administrator, SSH, and an address on VLAN 99; the links are up as the Links table says;
-and r1 has its uplink. Routing, FHRP, DHCP, NAT, ACLs, the EtherChannel, the spanning-tree
-roots, and the security features are not in the baseline: the labs add them. A lab that
-needs another lab's work says so in its Uses line.
+administrator, SSH, and an address on VLAN 99; the switches have their default gateway; the
+links are up as the Links table says; r1 has its uplink and its default route; and srv3 has
+BIND installed. Routing protocols, FHRP, DHCP, NAT, ACLs, the EtherChannel, the
+spanning-tree roots, and the security features are not in the baseline: the labs add them. A
+lab that needs another lab's work says so in its Uses line.
 
 ## Design Considerations
 
@@ -178,16 +211,28 @@ needs another lab's work says so in its Uses line.
   of five network devices is why the labs use one access switch and no third router.
 - **IOS XE where the exam names it.** IOL-XE, IOL-L2-XE, and Cat8000v run IOS XE.
 - **Mark what a platform cannot do.** Some features may be missing or not enforced on a
-  platform: Power over Ethernet on an emulator, storm control and RA guard on a virtual
-  switch, SSH file transfer and Ansible on a simulator. These were not checked for every
-  platform. A lab names its features, and its evidence says whether your platform supported
-  each.
+  platform. These were not checked for every platform:
+  - Power over Ethernet on an emulator, which has no power to give.
+  - Storm control and RA guard on a virtual switch: the commands may be accepted without
+    taking effect, so the labs test the effect, not only the command.
+  - Physical cable faults (objective 1.1) on any emulator: the labs stage logical faults,
+    such as a shut port, a speed or duplex mismatch, or an error-disabled port, and read
+    captured outputs for the physical ones.
+  - SSH file transfer and Ansible on Packet Tracer.
+- **Not every edge device exists.** Objective 2.2 names edge ports for access points, VoIP
+  phones, virtualized hosts, and appliances, with PoE and LACP. The core topology has Linux
+  hosts only. The edge-port labs configure those ports and say which parts are configuration
+  only, and use Packet Tracer's phones and access points where it has them.
+- **Clients beyond Linux.** Objective 1.6 names Windows, macOS, and Linux clients. pc1 and
+  pc2 are Linux. For Windows and macOS, use your own computer on the shared lab, or a VM you
+  supply, and record which you used.
 - **Reuse the shared lab.** RADIUS, TACACS+, syslog, NTP, SNMP, SFTP, and the Ansible host
   already exist in Volume CCI. Packet Tracer cannot reach them, so on it the labs use the
   servers that Packet Tracer simulates.
 - **Objectives that ask you to describe still get a lab.** Objectives that ask you to
   describe or interpret (for example 1.2, 1.5, 3.4, 4.5, 5.1, and 5.3) get labs that
-  observe, read outputs, or compare, and say so.
+  observe, read outputs, or compare, and say so. For 1.2, the hypervisor is `emu-003` and the
+  containers are those of containerlab or the Linux nodes.
 
 ## Implementation and Automation
 
@@ -220,18 +265,21 @@ does. With Packet Tracer, keep it on the computer that runs Packet Tracer, with 
 After Lab 999.3, and after every reset:
 
 - Every network device answers `show version` and shows its host name.
-- `show cdp neighbors` on sw1 lists r1, sw2, and sw3.
+- `show cdp neighbors` on sw1 lists r1, sw2 (on `e0/1` only), and sw3; on r1, it lists sw1
+  and r2.
 - `show interfaces trunk` on sw1 lists `e0/0`, `e0/1`, and `e0/3`, with VLANs 10, 20, 30,
-  99, and 100 allowed and VLAN 999 native.
-- From sw1, `ping 172.16.99.1` (r1) and `ping 172.16.99.13` (sw3) succeed.
-- From `admin-201`, SSH reaches r1 at `10.200.0.76` (CML, GNS3, EVE-NG, containerlab). Both
-  are in the Admin segment, so no route is needed.
+  99, 100, and 999 allowed and VLAN 999 native.
+- From sw1, `ping 172.16.99.1` (r1), `ping 172.16.99.2` (r2), `ping 172.16.99.12` (sw2), and
+  `ping 172.16.99.13` (sw3) succeed.
+- From `admin-201`, SSH reaches r1 at `10.200.0.76`, and, after Lab 999.1's routes, sw1 at
+  `172.16.99.11` (CML, GNS3, EVE-NG, containerlab).
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| A node does not start on CML | Five network devices are already running on CML-Free, or the server is above 80% of its memory | Stop a node; give the server more memory |
-| `admin-201` cannot reach r1 | The external connector or cloud node is not bridged to the Admin network of the hypervisor | Bridge it to the network that carries VLAN 3 |
-| ARP fails across an IOL-to-IOL link with an outbound ACL | A known issue of IOL in CML 2.11 | Apply the ACL inbound on the other side, and record it |
+| A node does not start on CML | Five network devices are already running on CML-Free, or the server is short of memory | Stop a node; give the server more memory |
+| `admin-201` cannot reach r1 | The external connector or cloud node is not bridged to the Admin network, or the hypervisor drops frames from r1's MAC address | Bridge it to the network that carries VLAN 3. On a VMware port group, allow promiscuous mode and forged transmits (or MAC learning) |
+| `admin-201` reaches r1 but not sw1 | No route to `172.16.0.0/16`, or sw1 has no default gateway | Add the routes of Lab 999.1; set `ip default-gateway 172.16.99.1` |
+| ARP fails across an IOL-to-IOL link with an outbound ACL | A known issue of IOL in CML 2.11 | Cisco gives no workaround. This chapter suggests applying the ACL inbound on the other side; record it |
 | A command is rejected | The image or Packet Tracer does not have it | Record it as a platform limit in the lab's evidence |
 
 ## Security and Best Practices
@@ -257,37 +305,46 @@ After Lab 999.3, and after every reset:
 1. Why does the core topology have exactly five network devices?
 2. Why do the routers run IOS XE and not IOSv?
 3. Why is the second link between sw1 and sw2 shut down in the baseline?
-4. What does r1 do so that the reused servers see the CCNA lab as one client?
+4. Why does PAT translate the user VLANs but not the management VLAN?
 5. How does a lab record a feature that your platform does not have?
 
 ## Hands-On Lab
 
 ### Lab 999.1 — Prepare the shared lab for the CCNA lab
 
-**Goal.** The reused servers of Volume CCI accept `10.200.0.76` as a client. Skip this lab
-on Packet Tracer.
+**Goal.** The shared lab routes to the CCNA lab, and the reused servers of Volume CCI
+accept it as a client. Skip this lab on Packet Tracer.
 
-**Uses.** `radius-201a`, `tacacs-201`, `syslog-201a`, `nms-201`, `files-201`, `admin-201`.
+**Uses.** `gw-201`, `radius-201a`, `tacacs-201`, `syslog-201a`, `ntp-201a`, `nms-201`,
+`files-201`, `admin-201`.
 
 1. Confirm that the shared lab runs: from `admin-201`, ping `10.200.0.65` and each reused
    host of the address plan.
-2. On `radius-201a` and `tacacs-201`, add `10.200.0.76` as a client with a shared secret,
-   `<SECRET>`, and a test administrator, `<LAB_ADMIN>`.
-3. On `syslog-201a`, accept plain syslog over UDP 514 from `10.200.0.76` into a file of its
-   own. The CCNA labs read syslog content (objective 5.6); they do not need TLS.
-4. On `files-201`, add an SFTP account `ccna` with a folder for configurations and images.
-5. On `nms-201`, plan an SNMPv3 user for the CCNA devices.
-6. On `admin-201`, install Ansible and the `cisco.ios` collection, for Lab 14.5.
+2. On `gw-201` and on `admin-201`, add a static route to `172.16.0.0/16` through
+   `10.200.0.76`. If gw-201 is a FortiGate, also allow traffic between the Lab-Services
+   segment and that route in its firewall policy.
+3. On `radius-201a` and `tacacs-201`, add `172.16.99.0/24` and `10.200.0.76` as clients
+   with a shared secret, `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`.
+4. On `syslog-201a`, accept plain syslog over UDP 514 from `172.16.99.0/24` and
+   `10.200.0.76` into a file of its own. The CCNA labs read syslog content (objective 5.6);
+   they do not need TLS.
+5. On `ntp-201a`, allow `172.16.99.0/24` and `10.200.0.76` to query.
+6. On `files-201`, add an SFTP account `ccna` with a folder for configurations and images.
+7. On `nms-201`, record the SNMPv3 user name that the SNMP lab will create for the CCNA
+   devices.
+8. On `admin-201`, install Ansible and the `cisco.ios` collection, for Lab 14.5.
 
-**Expected result.** Each server lists the client `10.200.0.76`, and on `admin-201`,
-`ansible-galaxy collection list cisco.ios` lists the collection.
+**Expected result.** `ip route` on `admin-201` shows the route to `172.16.0.0/16`; RADIUS,
+TACACS+, syslog, and NTP list the new clients; `files-201` has the account `ccna`; and
+`ansible-galaxy collection list cisco.ios` on `admin-201` lists the collection.
 
-**Rollback.** Remove the client entries, the account `ccna`, and the SNMPv3 user when the
-CCNA lab is retired.
+**Rollback.** Remove the routes, the client entries, the account `ccna`, and the SNMPv3
+user when the CCNA lab is retired.
 
 ### Lab 999.2 — Deploy the platform
 
-**Goal.** The platform runs, and the interface map is filled in.
+**Goal.** The platform runs, the interface map is filled in, and what the switch image can
+do is recorded.
 
 **Uses.** `emu-003`, or the computer that runs Packet Tracer.
 
@@ -303,10 +360,14 @@ CCNA lab is retired.
    `evidence/999.2/<date>/platform.txt`.
 3. Fill in the interface map: for each row of the Links table, the interface name on each
    end for your images.
+4. Start one switch node with eight interfaces. Enter `ip routing`, `ipv6
+   unicast-routing`, `router ospf 1`, `router ospfv3 1`, and, under an SVI, `standby 1 ip`
+   and `vrrp 1 address-family ipv4`. Record which are accepted in `platform.txt`.
 
-**Expected result.** The platform starts a test router node and shows its console.
+**Expected result.** The platform starts a router node and a switch node and shows their
+consoles, and `platform.txt` lists what the switch image accepted.
 
-**Rollback.** Delete the test node.
+**Rollback.** Delete the test nodes.
 
 ### Lab 999.3 — Build the core topology and the baseline
 
@@ -314,10 +375,12 @@ CCNA lab is retired.
 
 **Uses.** All nodes of the core topology, and `admin-201`.
 
-1. Add the nodes and the links of the Links table. On CML, add an external connector in
-   bridge mode to the Admin network; on GNS3 and EVE-NG, a cloud node bridged to it; on
-   containerlab, a host bridge to it.
-2. On each network device, set the host name, a local administrator, and SSH. For sw1:
+1. Add the nodes and the links of the Links table, with eight interfaces on each switch. On
+   CML, add an external connector in bridge mode to the Admin network; on GNS3 and EVE-NG, a
+   cloud node bridged to it; on containerlab, a host bridge to it. Install BIND on srv3's
+   image before you cut it off from the internet, or use an image that has it.
+2. On every network device, set the host name, a local administrator, and SSH. For sw1 (on
+   r1, r2, sw2, and sw3 the same with their own host names):
 
    ```text
    hostname sw1
@@ -330,9 +393,9 @@ CCNA lab is retired.
     transport input ssh
    ```
 
-3. On sw1, sw2, and sw3, create the VLANs, and make the inter-switch and router-facing links
-   of the Links table 802.1Q trunks. Shut down the second link between sw1 and sw2. Give
-   each switch its VLAN 99 address. For sw1:
+   Packet Tracer may want `ip domain-name` in place of `ip domain name`.
+3. On sw1, sw2, and sw3, create the VLANs, configure the ports of the Links table, give the
+   switch its VLAN 99 address, and set its default gateway. sw1:
 
    ```text
    vlan 10
@@ -362,16 +425,53 @@ CCNA lab is retired.
    interface Vlan99
     ip address 172.16.99.11 255.255.255.0
     no shutdown
+   ip default-gateway 172.16.99.1
    ```
 
-   On sw3, `e1/0` is an access port in VLAN 10 and `e1/1` in VLAN 20. If an image rejects
-   `switchport trunk encapsulation dot1q`, it supports 802.1Q only: leave the line out.
-4. On r1 and r2, bring up the links and add the VLAN 99 subinterface. On r1, give the uplink
-   its address and a default route. For r1:
+   sw2: the same VLANs and trunk ports, `e0/2` shut down, no `e1/0`, and:
 
    ```text
+   interface Vlan99
+    ip address 172.16.99.12 255.255.255.0
+    no shutdown
+   ip default-gateway 172.16.99.1
+   ```
+
+   sw3: the same VLANs, and:
+
+   ```text
+   interface range Ethernet0/0 - 1
+    switchport trunk encapsulation dot1q
+    switchport mode trunk
+    switchport trunk native vlan 999
+    switchport trunk allowed vlan 10,20,30,99,100,999
+    no shutdown
+   interface Ethernet0/2
+    switchport mode access
+    switchport access vlan 10
+    no shutdown
+   interface Ethernet0/3
+    switchport mode access
+    switchport access vlan 20
+    no shutdown
+   interface Vlan99
+    ip address 172.16.99.13 255.255.255.0
+    no shutdown
+   ip default-gateway 172.16.99.1
+   ```
+
+   If an image rejects `switchport trunk encapsulation dot1q`, it supports 802.1Q only:
+   leave the line out. Once a lab enables `ip routing` on sw1 or sw2, `ip default-gateway`
+   no longer applies there, and the lab adds a default route in its place. On Packet Tracer,
+   a 3650 may need its power supply module added before its ports come up.
+4. On r1 and r2, bring up the links and add the VLAN 99 subinterface. On r1, give the uplink
+   its addresses and a default route. r1:
+
+   ```text
+   ipv6 unicast-routing
    interface Ethernet0/0
     ip address 10.200.0.76 255.255.255.240
+    ipv6 address fd00:db8:201::30c/120
     no shutdown
    interface Ethernet0/1
     no shutdown
@@ -383,11 +483,20 @@ CCNA lab is retired.
    ip route 0.0.0.0 0.0.0.0 10.200.0.65
    ```
 
-   On r2, the same without `e0/0` and the route, with `172.16.99.2` on `e0/2.99`.
-5. Save the configuration of every device (`copy running-config startup-config`).
-6. Take the baseline: on CML, export the lab as a YAML file; on GNS3, take a snapshot named
-   `baseline-003`; on EVE-NG and containerlab, save the configurations next to the topology;
-   on Packet Tracer, save the file as `ccna-baseline.pkt`.
+   r2: the same without `e0/0`, `ipv6 unicast-routing`, and the route, with `172.16.99.2` on
+   `e0/2.99`, and a default route to `172.16.99.1`.
+5. On srv3, give the VLAN 30 interface `172.16.30.10/24`. Its gateway, `172.16.30.1`,
+   answers once the VRRP lab runs.
+6. Save the configuration of every device (`copy running-config startup-config`).
+7. Take the baseline:
+   - **CML.** Extract the configurations of all nodes (the lab's Extract Configs action),
+     then export the lab as a YAML file. Whether the export holds the configurations
+     without that step was not checked.
+   - **GNS3.** Stop all nodes, then take a snapshot named `baseline-003`.
+   - **EVE-NG.** Export the configurations of all nodes from the lab, and keep the files.
+   - **containerlab.** Save the configurations of all nodes (`containerlab save`), and keep
+     them next to the topology file.
+   - **Packet Tracer.** Save the file as `ccna-baseline.pkt`.
 
 **Expected result.** The checks of *Validation and Troubleshooting* pass.
 
@@ -399,9 +508,14 @@ CCNA lab is retired.
 
 **Uses.** All nodes of the core topology, and the reused hosts that the last lab changed.
 
-1. Restore the baseline: on CML, wipe the lab and import the YAML file; on GNS3, restore the
-   snapshot `baseline-003`; on EVE-NG and containerlab, load the saved configurations; on
-   Packet Tracer, open `ccna-baseline.pkt`.
+1. Restore the baseline. None of these methods was checked against the platform's
+   documentation; confirm the first reset with the checks below.
+   - **CML.** Stop and wipe the lab, delete it, and import the YAML file of the baseline.
+   - **GNS3.** Stop all nodes, and restore the snapshot `baseline-003`.
+   - **EVE-NG.** Wipe the nodes, and load the exported configurations as their startup
+     configurations.
+   - **containerlab.** Destroy the lab, and deploy it again with the saved configurations.
+   - **Packet Tracer.** Open `ccna-baseline.pkt`.
 2. Put back by hand anything a lab changed on a reused host of Volume CCI.
 
 **Expected result.** After a reset, the checks of *Validation and Troubleshooting* pass
@@ -411,8 +525,9 @@ without an edit.
 
 ### Cleanup
 
-When a run of labs ends, delete the run's passwords from every node, and shut `emu-003`
-down. Remove the client entries of `10.200.0.76` if the CCNA lab will not return.
+When a run of labs ends, wipe or delete the lab on the platform, which removes the run's
+passwords with it, and shut `emu-003` down. If the CCNA lab will not return, also do the
+Rollback of Lab 999.1.
 
 ## Lab Verification
 
@@ -427,10 +542,11 @@ Cisco's CML documentation, and Volume CCI's Chapter 999, and no node of it has b
 
 This chapter builds the CCNA lab of Volume III on CML, GNS3, EVE-NG or containerlab, or
 Packet Tracer: five network devices that fit CML-Free, three helper nodes, a wireless
-variant, and a bridge to the shared lab of Volume CCI. Labs 999.1 to 999.4 prepare the
-shared lab, deploy the platform, build the baseline, and reset to it.
+variant, and a routed connection to the shared lab of Volume CCI. Labs 999.1 to 999.4
+prepare the shared lab, deploy the platform, build the baseline, and reset to it.
 
 - [ ] Can name the five network devices and the image each runs on your platform.
 - [ ] Can address any node from the plan.
+- [ ] Has recorded what the switch image of the platform can do.
 - [ ] Has taken the baseline and reset to it.
 - [ ] Knows how a lab records a feature that the platform does not have.
