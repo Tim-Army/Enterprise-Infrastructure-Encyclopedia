@@ -328,7 +328,7 @@ def parse_benchmark(data, name):
                   "Check_Content_Ref": ref.get("name") if ref is not None and ref.get("name") else "M",
                   "Weight": rule.get("weight") or "10.0", "Class": "Unclass", "TargetKey": text(rule, "x:reference/dc:identifier")}
         fields.update(parts)
-        bench["rules"].append({"fields": fields, "legacy": legacy, "cci": cci, "group_description": text(group, "x:description"),
+        bench["rules"].append({"fields": fields, "srg": srg_id(fields), "legacy": legacy, "cci": cci, "group_description": text(group, "x:description"),
                                "check_href": ref.get("href") if ref is not None and ref.get("href") else ""})
     bench["uuid"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "disa-benchmark:%s:%s:%s" % (bench["id"], bench["version"], bench["release"])))
     return bench if bench["rules"] else None
@@ -378,13 +378,22 @@ def benchmark_data(paths, only_srg):
                     warn("%s is not a zip file. It was not read" % file)
 
 
+def srg_id(fields):
+    """The SRG ID of a rule. In an SRG it is the rule's version; in a STIG, and in a lab benchmark, the version is the
+    STIG ID and the group title is the SRG ID."""
+    for value in (fields["Rule_Ver"], fields["Group_Title"]):
+        if value.startswith("SRG-"):
+            return value
+    return fields["Rule_Ver"]
+
+
 def find_benchmarks(paths, wanted):
     """The benchmarks that hold a rule for a requirement of the results file: the newest release of each."""
     best = {}
     for only_srg in (True, False):
         for name, data in benchmark_data(paths, only_srg):
             bench = parse_benchmark(data, name)
-            if not bench or not any(rule["fields"]["Rule_Ver"] in wanted for rule in bench["rules"]):
+            if not bench or not any(rule["srg"] in wanted for rule in bench["rules"]):
                 continue
             key = (int(bench["version"]) if bench["version"].isdigit() else 0, release_number(bench["release"]))
             if bench["id"] not in best or key > best[bench["id"]][0]:
@@ -767,13 +776,13 @@ def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMA
         return by
 
     every = rows_by_rule(None)
-    in_benchmark = set(rule["fields"]["Rule_Ver"] for bench in benchmarks for rule in bench["rules"])
+    in_benchmark = set(rule["srg"] for bench in benchmarks for rule in bench["rules"])
     os.makedirs(out, exist_ok=True)
     files, notes, written = [], [], 0
     for device in devices:
         for bench in benchmarks:
             by_rule = rows_by_rule(scopes[bench["id"]]) if scopes and bench["id"] in scopes else every
-            entries = [rule_entry(rule["fields"]["Rule_Ver"], device, by_rule, known) for rule in bench["rules"]]
+            entries = [rule_entry(rule["srg"], device, by_rule, known) for rule in bench["rules"]]
             tested = sum(1 for e in entries if e[3])
             if not tested:
                 continue

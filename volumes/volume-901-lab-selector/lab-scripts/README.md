@@ -576,7 +576,7 @@ Read this before you use a checklist:
 DISA publishes no STIG for FortiSwitch, FortiAnalyzer, FortiManager, or FortiClient and EMS. So a checklist from an SRG shows the general check text and fix text of the SRG. `common/make-xccdf.py` writes a benchmark (an XCCDF file) for each lab chapter that has requirement rows, ten in all. A rule of such a benchmark is one requirement, with the steps of its lab in place of the general texts.
 
 ```text
-python common/make-xccdf.py --disa <folder with the zips of DISA> --out benchmarks
+python common/make-xccdf.py --disa <folder with the zips of DISA> <a STIG zip such as U_Cisco_NX-OS_Switch_Y26M07_STIG.zip> --out benchmarks
 python common/make-ckl.py --results lab201-results.csv --disa benchmarks --lab-values LAB-VALUES.md --out checklists
 ```
 
@@ -584,13 +584,16 @@ The first command writes the benchmarks. The second one writes checklists from t
 
 | Part of the rule | Where it comes from |
 | --- | --- |
-| Identifier (STIG ID) | The SRG ID of the row, as in the SRG |
+| Group title | The SRG ID of the row, as in a STIG of DISA |
+| STIG ID | The product, the SRG, and a number by tens in the order of the SRG IDs, as DISA numbers them: `FSW-L2-000010`, `FSW-ND-000010`, `FSW-RT-000010`, `FSW-AA-000010` |
+| Vuln ID and Rule ID | The product and the SRG ID (`V-FSW-NET-000057-L2S-000005`). DISA issues the numeric IDs, so a lab benchmark does not take one |
 | Title | The *Requirement* cell of the row |
 | Severity | The *CAT* cell of the row |
 | Discussion | The goal of the lab and the alignment in the crosswalk |
 | Check text | *Uses*, *Positive test*, *Negative test*, and *Evidence* of the lab, and what a pass means |
 | Fix text | *Configure* of the lab |
-| CCI numbers | The SRG rule of DISA, when `--disa` is given |
+| CCI numbers | The SRG rule of DISA, when `--disa` is given. A requirement that no SRG given still holds takes them from a STIG of DISA given with `--disa` that does |
+| Legacy IDs | The Rule ID and Vuln ID of that rule of DISA, without the revision (`SV-206647`, `V-206647`), so a checklist item leads back to it |
 
 `--disa` is optional. Without it the rules have no CCI numbers and no discussion from the SRG. `--release` and `--date` set the release number and the benchmark date. With `--walkthroughs`, the script reads the chapter copies of a Lab Selector zip, so the texts hold the addresses of that build.
 

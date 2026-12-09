@@ -370,6 +370,17 @@ The owner found that rows 9, 12, and 13 of the table of section 6 still looked f
 
 The self-test passed 381 checks, the walkthrough test passed for 15 chapters with every subnet set, and the zip test listed 23 files with none missing. For a default build, with every lab set and with an NX-OS gateway, the text of every file in the zip was the same as before the change. A seed of `rtr-peer-1` with moved Routed-Links, Mcast-Source, Peer1-Nets, Loopbacks, and OOB-Mgmt was rendered and read. No lab was built with the change.
 
+### The fields of a STIG checklist item, 2026-12-09
+
+The owner asked that a checklist item of a lab benchmark hold every field of a STIG checklist item. Compared with the Cisco IOS XE Switch STIG of DISA, element by element, the lab benchmarks had every field, but four were empty or held something else. `make-xccdf.py` now fills them as a STIG does:
+
+- **STIG ID.** The version of a rule is a STIG ID, numbered as DISA numbers them: the product, the SRG, and a number by tens in the order of the SRG IDs (`FSW-L2-000010`). The group title stays the SRG ID, as in a STIG. `make-ckl.py` now matches results by the SRG ID, which it reads from the version of an SRG rule and from the group title of a STIG rule.
+- **Legacy IDs.** A rule takes the Rule ID and Vuln ID of the rule of DISA it comes from, without the revision (`SV-206647`, `V-206647`). The Vuln ID and Rule ID of the lab rule keep their product form, because DISA issues the numeric ones.
+- **CCI numbers for a requirement that no SRG holds.** Two Layer 2 requirements of the FortiSwitch labs, `SRG-NET-000331-L2S-000001` and `SRG-NET-000332-L2S-000002`, are not in the Layer 2 Switch SRG V3R4. They now take their CCI numbers (CCI-001919 and CCI-001920) and legacy IDs from the Cisco NX-OS Switch STIG, given with `--disa`. An SRG rule always comes before a STIG rule.
+- **The publisher link.** The reference of a benchmark has an `href`, as DISA's has.
+
+Both self-tests pass (`make-xccdf.py` 20 checks, `make-ckl.py` 37), and `check_lab_scripts.py` writes 10 benchmarks with 572 rules. A FortiSwitch Layer 2 checklist written from the new benchmark fills the same fields as one written from the Layer 2 Switch SRG, and fills the legacy IDs of all 33 rules. No benchmark was opened in STIG Viewer.
+
 ### What was tested, and what was not
 
 The checks of this table ran on 2026-11-23, on a local copy of the published folder, except the last row. On 2026-11-24 the self-test, the walkthrough test, the check of the lab scripts, and `validate.sh` ran again, and the table of section 6 was tried by hand. They ran once more on the same day, after each lab network took a block of its own size, and section 6 was tried by hand again.

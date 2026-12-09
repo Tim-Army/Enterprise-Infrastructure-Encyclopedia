@@ -21,10 +21,14 @@ What a rule takes from the lab chapter:
     fix text         Configure of the lab
 
 With --disa, a rule also takes the CCI numbers and the discussion of the SRG rule that it comes
-from. This script does not download the files of DISA.
+from, and the Rule ID and Vuln ID of that rule as its legacy identifiers. A requirement that no SRG
+given holds (an SRG can drop one that a STIG still has) takes them from a STIG given with --disa.
+This script does not download the files of DISA.
 
-The identifier of a rule is its SRG ID, as in the SRG. So the results file of the Lab Selector
-fits these benchmarks as it fits the SRGs.
+The fields of a rule are those of a rule of a DISA STIG. Its group title is its SRG ID, and its
+version is a STIG ID: the product, the SRG, and a number by tens in the order of the SRG IDs
+(FSW-L2-000010). make-ckl.py matches results by the SRG ID, so the results file of the Lab
+Selector fits these benchmarks as it fits the SRGs.
 
 It reads the readers of make-ckl.py, which has to be beside this script.
 
@@ -44,6 +48,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 SEVERITY = {"I": "high", "II": "medium", "III": "low"}
 PUBLISHER = "Enterprise Infrastructure Encyclopedia"
+HOME = "https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia"
 # A part of a lab starts with its name in bold: **Goal.** Show that ...
 PART = re.compile(r"^\*\*([^*]+?)\.\*\*\s*(.*)$")
 # The nine profiles that every benchmark of DISA has. Each one selects every rule.
@@ -180,6 +185,21 @@ def rule_texts(lab, row, info, product, volume, chapter, srg_rule, srg_label):
 
 # ------------------------------------------------------------------ the benchmark file
 
+def stig_area(srg):
+    """The short name of an SRG in a STIG ID, as DISA writes it (CISC-L2, CISC-ND, CISC-RT): L2S is L2, NDM is ND."""
+    area = srg.split("-")[3]
+    return {"L2S": "L2"}.get(area, area[:2])
+
+
+def legacy_ids(srg_rule):
+    """The legacy identifiers of a rule: the Vuln ID and Rule ID of the rule of DISA that it comes from, without the
+    revision, in the form that DISA gives legacy identifiers (SV-110269, V-101165)."""
+    if not srg_rule:
+        return []
+    rule_id = re.sub(r"r\d+_rule$", "", srg_rule["fields"]["Rule_ID"])
+    return [x for x in (rule_id, srg_rule["fields"]["Vuln_Num"]) if x]
+
+
 def tag(name, value="", **attributes):
     text = "".join(' %s="%s"' % (key.replace("__", ":").replace("_", "-"), mk.xml_text(str(val)).replace('"', "&quot;")) for key, val in attributes.items())
     return "<%s%s>%s</%s>" % (name, text, mk.xml_text(value), name)
@@ -195,7 +215,7 @@ def benchmark_text(bench):
            'http://cpe.mitre.org/files/cpe-dictionary_2.1.xsd" id="%s" xml:lang="en" xmlns="%s">' % (mk.xml_text(bench["id"]), mk.XCCDF),
            tag("status", "draft", date=bench["date"].isoformat()), tag("title", bench["title"]), tag("description", bench["description"]),
            '<notice id="terms-of-use" xml:lang="en"></notice><front-matter xml:lang="en"></front-matter><rear-matter xml:lang="en"></rear-matter>',
-           "<reference>%s%s</reference>" % (tag("dc:publisher", PUBLISHER), tag("dc:source", bench["source"])),
+           "<reference href=\"%s\">%s%s</reference>" % (HOME, tag("dc:publisher", PUBLISHER), tag("dc:source", bench["source"])),
            tag("plain-text", "Release: %d Benchmark Date: %02d %s %d" % (bench["release"], bench["date"].day, MONTHS[bench["date"].month - 1], bench["date"].year), id="release-info"),
            tag("plain-text", "make-xccdf.py", id="generator"), tag("plain-text", "1.10.0", id="conventionsVersion"), tag("version", "1")]
     for ident, title in PROFILES:
@@ -209,10 +229,11 @@ def benchmark_text(bench):
         out.append('<Group id="%s">%s%s<Rule id="S%sr%d_rule" weight="10.0" severity="%s">%s%s%s<reference>%s%s%s%s%s</reference>%s%s<fix id="F-%s_fix" />'
                    '<check system="C-%s_chk"><check-content-ref href="%s" name="M" />%s</check></Rule></Group>' % (
                        rule["group"], tag("title", rule["srg"]), tag("description", "<GroupDescription></GroupDescription>"),
-                       rule["group"], bench["release"], rule["severity"], tag("version", rule["srg"]), tag("title", rule["title"]),
+                       rule["group"], bench["release"], rule["severity"], tag("version", rule["stig_id"]), tag("title", rule["title"]),
                        tag("description", description), tag("dc:title", "Lab target %s" % bench["product"]), tag("dc:publisher", PUBLISHER),
                        tag("dc:type", "Lab target"), tag("dc:subject", bench["product"]), tag("dc:identifier", "0"),
-                       "".join(tag("ident", cci, system="http://cyber.mil/cci") for cci in rule["cci"]),
+                       "".join(tag("ident", x, system="http://cyber.mil/legacy") for x in rule["legacy"])
+                       + "".join(tag("ident", cci, system="http://cyber.mil/cci") for cci in rule["cci"]),
                        tag("fixtext", rule["fix"], fixref="F-%s_fix" % key), key, key, mk.xml_text(bench["id"] + ".xml"), tag("check-content", rule["check"])))
     out.append("</Benchmark>")
     return "".join(out[:3]) + "".join(out[3:]) + "\n"
@@ -282,7 +303,15 @@ def build(catalog_path, walkthroughs, disa, release, date):
     srg_rules = {}
     for srg in (mk.find_benchmarks(disa, wanted) if disa else []):
         for rule in srg["rules"]:
-            srg_rules.setdefault(rule["fields"]["Rule_Ver"], (rule, "%s, Version %s, %s" % (srg["title"], srg["version"], srg["release"])))
+            if rule["fields"]["Rule_Ver"] == rule["srg"]:  # an SRG rule, not a STIG rule
+                srg_rules.setdefault(rule["srg"], (rule, "%s, Version %s, %s" % (srg["title"], srg["version"], srg["release"])))
+    # A requirement that no SRG given holds, such as one that an SRG has dropped, takes its CCI numbers from a STIG
+    # of DISA that still has it (given with --disa), as STIG Viewer would show them.
+    rest = wanted - set(srg_rules)
+    for stig in (mk.find_benchmarks(disa, rest) if disa and rest else []):
+        for rule in stig["rules"]:
+            if rule["srg"] in rest:
+                srg_rules.setdefault(rule["srg"], (rule, "%s, Version %s, %s" % (stig["title"], stig["version"], stig["release"])))
     for bench in found:
         bench["title"] = "%s %s Lab Benchmark (not a DISA STIG)" % (bench["product"], bench["srg"])
         bench["source"] = "Volume %s, Chapter %s" % (bench["volume"], bench["chapter"])
@@ -302,7 +331,12 @@ def build(catalog_path, walkthroughs, disa, release, date):
                 discussion, check, fix = rule_texts(lab, row, info, bench["product"], bench["volume"], bench["chapter"], srg_rule, label)
                 bench["rules"].append({"srg": row["srg"], "group": "V-%s-%s" % (bench["code"], row["srg"][4:]), "severity": SEVERITY[row["cat"]],
                                        "title": row["requirement"], "discussion": discussion, "check": check, "fix": fix,
-                                       "cci": list(srg_rule["cci"]) if srg_rule else [], "kind": info["kind"], "lab": lab["id"]})
+                                       "cci": list(srg_rule["cci"]) if srg_rule else [],
+                                       "legacy": legacy_ids(srg_rule), "kind": info["kind"], "lab": lab["id"]})
+        # The STIG ID of each rule, as DISA numbers them: product, SRG, and a number by tens in the order of the SRG IDs.
+        order = sorted(set(r["srg"] for r in bench["rules"]), key=lambda s: [int(n) if n.isdigit() else n for n in re.split(r"(\d+)", s)])
+        for rule in bench["rules"]:
+            rule["stig_id"] = "%s-%s-%06d" % (bench["code"], stig_area(rule["srg"]), 10 * (order.index(rule["srg"]) + 1))
         if outside:
             notes.append("%s: %d requirement(s) are in no benchmark of DISA that was given, so their rules have no CCI number: %s" % (bench["id"], len(outside), ", ".join(outside)))
     return found, notes
@@ -366,6 +400,12 @@ def selftest():
         os.makedirs(disa)
         with io.open(os.path.join(disa, "U_Test_SRG_V1R2_Manual-xccdf.xml"), "w", encoding="utf-8") as fh:
             fh.write(srg)
+        # A STIG that still holds a requirement the SRG does not: its group title is the SRG ID.
+        stig = ('<?xml version="1.0"?><Benchmark xmlns="%s" id="Test_Switch_STIG"><title>Test Switch STIG</title><plain-text id="release-info">Release: 1 Benchmark Date: 01 Jan 2026</plain-text>'
+                '<version>1</version><Group id="V-2"><title>SRG-NET-000002-TST-000002</title><Rule id="SV-2r4_rule" severity="medium"><version>TEST-SW-000010</version><title>t</title>'
+                '<description>&lt;VulnDiscussion&gt;Why the STIG cares.&lt;/VulnDiscussion&gt;</description><ident system="http://cyber.mil/cci">CCI-000002</ident></Rule></Group></Benchmark>' % mk.XCCDF)
+        with io.open(os.path.join(disa, "U_Test_Switch_STIG_V1R1_Manual-xccdf.xml"), "w", encoding="utf-8") as fh:
+            fh.write(stig)
         date = datetime.date(2026, 1, 2)
         benchmarks, notes = build(path, None, [disa], 3, date)
         ok([b["id"] for b in benchmarks] == ["EIE_TestSwitch_Test_device_labs", "EIE_TestLog_Test_device_labs"], "one benchmark for each chapter with requirement rows, and none for a chapter without: %s" % [b["id"] for b in benchmarks])
@@ -380,15 +420,20 @@ def selftest():
         ok(back is not None and back["id"] == "EIE_TestSwitch_Test_device_labs" and back["version"] == "1" and back["release"] == "Release: 3 Benchmark Date: 02 Jan 2026"
            and back["title"] == "TestSwitch Test Device SRG Lab Benchmark (not a DISA STIG)" and "not a Security Technical Implementation Guide" in back["description"],
            "make-ckl.py reads the benchmark, and its title and description say that it is no STIG")
-        rules = dict((r["fields"]["Rule_Ver"], r) for r in back["rules"]) if back else {}
+        rules = dict((r["srg"], r) for r in back["rules"]) if back else {}
         one, part, gap, na = (rules.get("SRG-NET-00000%d-TST-00000%d" % (i, i)) for i in (1, 2, 3, 4))
         ok(len(rules) == 4 and one["fields"]["Severity"] == "high" and part["fields"]["Severity"] == "low" and gap["fields"]["Severity"] == "medium", "a rule for each requirement row, with the severity of its CAT")
         ok(one["fields"]["Vuln_Num"] == "V-TES-NET-000001-TST-000001" and one["fields"]["Rule_ID"] == "SV-TES-NET-000001-TST-000001r3_rule" and one["fields"]["Group_Title"] == "SRG-NET-000001-TST-000001"
            and one["fields"]["Rule_Title"] == "Meet it", "the identifiers of a rule come from its SRG ID, and its title from the requirement cell")
+        ok([r["fields"]["Rule_Ver"] for r in (one, part, gap, na)] == ["TES-TS-000010", "TES-TS-000020", "TES-TS-000030", "TES-TS-000040"],
+           "each rule has a STIG ID, numbered by tens in the order of the SRG IDs: %s" % [r["fields"]["Rule_Ver"] for r in (one, part, gap, na)])
+        ok(one["legacy"] == ["SV-1", "V-1"] and part["legacy"] == ["SV-2", "V-2"] and gap["legacy"] == [] and '<reference href="%s">' % HOME in text,
+           "a rule's legacy identifiers are the Rule ID and Vuln ID of its SRG rule, and the benchmark links to its publisher: %s" % one["legacy"])
         ok("Show that x < 5 & more." in one["fields"]["Vuln_Discuss"] and "Lab 4.1 of Volume I, Chapter 04: A requirement lab." in one["fields"]["Vuln_Discuss"]
            and "Alignment in the crosswalk: Partial." in part["fields"]["Vuln_Discuss"], "the discussion holds the goal of the lab without its marks, and the alignment")
-        ok(one["cci"] == ["CCI-000015"] and "Why it matters." in one["fields"]["Vuln_Discuss"] and part["cci"] == [] and any("no CCI number" in n and "000002" in n for n in notes),
-           "a rule takes the CCI numbers and the discussion of its SRG rule, and a rule without one is named")
+        ok(one["cci"] == ["CCI-000015"] and "Why it matters." in one["fields"]["Vuln_Discuss"] and part["cci"] == ["CCI-000002"] and gap["cci"] == []
+           and any("no CCI number" in n and "000003" in n and "000002" not in n for n in notes),
+           "a rule takes the CCI numbers and the discussion of its SRG rule, or of a STIG rule when no SRG has it, and a rule without one is named")
         ok("Positive test: It works." in one["fields"]["Check_Content"] and "Negative test: It refuses." in one["fields"]["Check_Content"] and "Evidence: show a." in one["fields"]["Check_Content"]
            and "Uses: sw-1." in one["fields"]["Check_Content"] and "Return to baseline" not in one["fields"]["Check_Content"], "the check text holds the tests and the evidence of the lab")
         ok("1. Set it.\n\n       config a\n           set b <PORT>\n       end" in one["fields"]["Fix_Text"], "the fix text holds the steps of the lab, and a code block keeps its lines: %r" % one["fields"]["Fix_Text"][-80:])
@@ -422,7 +467,7 @@ def selftest():
         if written == 4:
             with io.open(os.path.join(lists, made[1]), encoding="utf-8") as fh:
                 doc = json.loads(fh.read())
-            status = dict((r["rule_version"], r["status"]) for r in doc["stigs"][0]["rules"])
+            status = dict((r["group_tree"][0]["title"], r["status"]) for r in doc["stigs"][0]["rules"])
             ok(status == {"SRG-NET-000001-TST-000001": "not_a_finding", "SRG-NET-000002-TST-000002": "not_reviewed", "SRG-NET-000003-TST-000003": "open", "SRG-NET-000004-TST-000004": "not_reviewed"},
                "the statuses of a checklist from a lab benchmark are those of the lab results: %s" % status)
             with io.open(os.path.join(lists, made[3]), encoding="utf-8") as fh:
