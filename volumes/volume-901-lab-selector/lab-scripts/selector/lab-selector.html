@@ -11202,7 +11202,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     'FSR-108F', 'FSR-112F-POE', 'FSR-216F-POE', 'FSR-424F-POE'];
   // How the endpoint host of the 802.1X and MAB labs connects to its port (<PORT_EP1>, <PORT_EP2>) on the access switch.
   // Lab 202's endpoint had a copper NIC, and the FS-2048F it first used has no RJ-45 port. The models below have only
-  // SFP, SFP+, SFP28, or QSFP ports (Fortinet data sheets); every other model in SW_MODELS has RJ-45 ports and SFP uplinks.
+  // SFP, SFP+, SFP28, or QSFP ports (not yet checked against each data sheet); every other model in SW_MODELS has RJ-45 ports and SFP uplinks.
   var EP_LINKS = [['copper', 'Copper NIC (RJ-45)'], ['fiber', 'Fiber NIC (SFP optic)'], ['dac', 'Direct-attach cable (DAC)']];
   var SW_NO_RJ45 = ['FS-524D', 'FS-548D', 'FS-1024E', 'FS-1048E', 'FS-1048G', 'FS-2048F', 'FS-3032E', 'FS-3032G'];
   function epPortText(model, link) {
