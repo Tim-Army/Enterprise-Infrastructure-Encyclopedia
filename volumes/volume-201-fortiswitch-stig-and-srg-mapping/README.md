@@ -76,6 +76,11 @@ Every item is Not Reviewed until the labs are run and their results are
 written in. Volume CMI's `make-ckl.py` writes them from the results file of the
 Lab Selector. They are not STIGs, and DISA has not reviewed them.
 
+On the published portal, the volume's page links to all 16 in one zip,
+`downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping-checklists.zip`,
+and each one is also at
+`downloads/volume-201-fortiswitch-stig-and-srg-mapping/checklists/<file>`.
+
 ## The SRG mapping workbook
 
 The `data/` folder holds the workbook

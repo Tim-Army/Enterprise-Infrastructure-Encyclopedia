@@ -142,6 +142,20 @@ for data_dir in volumes/*/data; do
   cp "$data_dir"/*.csv "$output/data/$vol/"
 done
 
+# STIG Viewer checklists (.ckl and .cklb) that a volume keeps in checklists/.
+# Published at downloads/<volume>/checklists/, with all of them in
+# downloads/<volume>/<volume>-checklists.zip.
+for ckl_dir in volumes/*/checklists; do
+  [[ -d "$ckl_dir" ]] || continue
+  vol="$(basename "$(dirname "$ckl_dir")")"
+  mkdir -p "$output/downloads/$vol/checklists"
+  cp "$ckl_dir"/*.ckl "$ckl_dir"/*.cklb "$output/downloads/$vol/checklists/"
+  python3 -c 'import sys, zipfile, os
+with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
+    for name in sorted(os.listdir(sys.argv[2])):
+        z.write(os.path.join(sys.argv[2], name), name)' "$output/downloads/$vol/$vol-checklists.zip" "$output/downloads/$vol/checklists"
+done
+
 page_head() {
   # $1 = <title> text
   # $2 = relative prefix from this page back to the site root, e.g. "../../"
@@ -235,6 +249,9 @@ for volume_dir in volumes/*/; do
     fi
     if [[ -f "$output/downloads/$slug/$slug-lab-scripts.zip" ]]; then
       echo "<li><a href=\"../../downloads/$slug/$slug-lab-scripts.zip\">Download the lab automation scripts (.zip)</a></li>"
+    fi
+    if [[ -f "$output/downloads/$slug/$slug-checklists.zip" ]]; then
+      echo "<li><a href=\"../../downloads/$slug/$slug-checklists.zip\">Download the STIG Viewer checklists (.ckl and .cklb, .zip)</a> (not STIGs, and not reviewed by DISA)</li>"
     fi
     if [[ -f "$output/downloads/$slug/lab-scripts/selector/lab-selector.html" ]]; then
       echo "<li><a href=\"../../downloads/$slug/lab-scripts/selector/lab-selector.html\">Lab Selector: choose the labs, a platform, and options, and get the manifest, the commands, the checklist, and the walkthroughs</a></li>"
