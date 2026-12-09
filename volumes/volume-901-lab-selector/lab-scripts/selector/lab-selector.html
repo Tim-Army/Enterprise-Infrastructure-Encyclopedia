@@ -13083,7 +13083,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (sw) L.push('- For the switches, the user reloads the baseline configuration that Lab 999.6 saved. Confirm it with `show full-configuration`.');
     if (hosts.length) L.push('- For a host that no script builds, the user restores the snapshot that the lab names under "Return to baseline". Ask before it is restored.');
     L.push('', '## Rules', '',
-      '- Do not change a switch or a machine without the user\'s go-ahead for that step. Show the commands first. That includes small conveniences such as turning the pager off: note each one in `PROGRESS.md` and undo it at the end of the session.',
+      '- Do not change a switch or a machine without the user\'s go-ahead for that step. Show the commands first. That includes small conveniences such as turning the pager off: note each one under a heading `## Session changes` at the end of `PROGRESS.md` and undo it at the end of the session.',
       '- Run every build script with its preview first (`-WhatIf` or `--dry-run`). The scripts have had limited testing on real hosts.',
       '- Never ask the user to paste a password, a license key, or a private key into the chat. Keys go in the license file or in environment variables on the user\'s computer.',
       '- Keep the lab isolated. Do not route the lab network range `' + v.range.cidr + '` into another network.' + (m.uplink ? ' Its one way out is the uplink of ' + m.uplink.vm + (m.uplink.masquerade ? ', which translates the addresses of the machines with internet access itself. This build needs no external firewall, so the file in `external-firewall/` stays unused.' : ' to the external firewall.') : ''),
@@ -13164,7 +13164,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       // A later row for the same lab and step replaces the earlier one (a re-run, or a step redone after a role
       // changed), so a step that failed and then passed counts as passed. Rows without a step all count.
       var r = labs[m[1]] = labs[m[1]] || { pass: 0, fail: 0, blocked: 0, skipped: 0, last: '', evidence: [], steps: {} };
-      var stepKey = m[2].trim().toLowerCase();
+      var stepKey = m[2].trim().toLowerCase().replace(/^step\s*/, '');
       r.steps[stepKey || '#' + rows] = m[3].toLowerCase();
       var d = m[4].trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > r.last) r.last = d;
       var ev = (m[6] || '').trim(); if (ev && r.evidence.indexOf(ev) < 0) r.evidence.push(ev);
