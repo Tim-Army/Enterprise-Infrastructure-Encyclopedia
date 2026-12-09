@@ -277,11 +277,13 @@ def main(argv):
     parser.add_argument("--out", help="the folder for the Markdown and HTML files (default: beside the benchmarks)")
     parser.add_argument("--chapters", help="the volumes folder of the repository: write the Checklist Items section into each lab chapter")
     parser.add_argument("--only", help="only the benchmarks whose file name contains this text, such as FortiSwitch")
+    parser.add_argument("--include-archived", action="store_true", help="also the archived benchmarks (in an EIE_<product>_archive folder), which are left out by default, so that their chapters keep their Checklist Items")
     args = parser.parse_args(argv)
     try:
         cci = read_cci(args.cci)
-        files = [args.benchmarks] if os.path.isfile(args.benchmarks) else sorted(glob.glob(os.path.join(args.benchmarks, "*-xccdf.xml")))
+        files = [args.benchmarks] if os.path.isfile(args.benchmarks) else sorted(glob.glob(os.path.join(args.benchmarks, "**", "*-xccdf.xml"), recursive=True))
         files = [f for f in files if not args.only or args.only in os.path.basename(f)]
+        files = [f for f in files if args.include_archived or not any(part.endswith("_archive") for part in os.path.normpath(f).split(os.sep))]
         if not files:
             raise Problem("no benchmark (*-xccdf.xml) in %s" % args.benchmarks)
         out = args.out or (args.benchmarks if os.path.isdir(args.benchmarks) else os.path.dirname(args.benchmarks))

@@ -60,6 +60,7 @@
         {
           "file": "07-aaa-services-srg-requirement-labs.md",
           "short": "07-aaa-labs.md",
+          "archived": "The AAA Services SRG applies to the AAA server, not the switch. The Cisco IOS XE Switch package of DISA has NDM, L2S, and RTR STIGs only.",
           "name": "AAA services labs"
         },
         {

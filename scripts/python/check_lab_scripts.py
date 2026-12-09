@@ -298,10 +298,11 @@ def check_benchmarks(folder, problems):
         if result.returncode != 0:
             problems.append("make-xccdf.py failed on the lab chapters: %s" % (result.stderr.strip().splitlines() or ["no message"])[-1])
             return None
-        files = sorted(name for name in os.listdir(out) if name.endswith("-xccdf.xml"))
+        # The benchmarks are in a package folder for each product (EIE_FortiSwitch_Y26M01_STIG).
+        files = sorted(os.path.join(top, name) for top, _, names in os.walk(out) for name in names if name.endswith("-xccdf.xml"))
         rules = 0
         for name in files:
-            with open(os.path.join(out, name), encoding="utf-8") as fh:
+            with open(name, encoding="utf-8") as fh:
                 rules += len(re.findall(r"<Rule ", fh.read()))
     page = os.path.join(folder, "selector", "lab-selector.html")
     if os.path.isfile(page):

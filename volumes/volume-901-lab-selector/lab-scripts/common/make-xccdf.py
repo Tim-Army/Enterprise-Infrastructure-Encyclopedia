@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write XCCDF benchmarks for the lab products from the SRG requirement labs.
 
-    python make-xccdf.py [--disa <folder, zip, or xccdf file>] [--out benchmarks]
+    python make-xccdf.py [--disa <folder, zip, or xccdf file>] [--package-date YYYY-MM] [--out benchmarks]
 
 DISA publishes no STIG for FortiSwitch, FortiAnalyzer, or FortiManager, so a checklist for one of
 them holds the general check and fix texts of an SRG. This script writes a benchmark for each lab
@@ -9,8 +9,25 @@ chapter that has requirement rows: one rule for each requirement, with the steps
 the check text and the fix text. STIG Viewer can open such a benchmark, and make-ckl.py can
 write checklists from it in place of the SRG.
 
+The benchmarks of a product make a package, as DISA packages the STIGs of a product that falls
+under several SRGs (U_Cisco_IOS-XE_Switch_Y26M04_STIG holds an NDM, an L2S, and an RTR STIG):
+
+    benchmarks/EIE_FortiSwitch_Y26M12_STIG/            and EIE_FortiSwitch_Y26M12_STIG.zip beside it
+        EIE_FortiSwitch_NDM_V1R1_Manual-xccdf.xml      one benchmark for each SRG
+        EIE_FortiSwitch_L2S_V1R1_Manual-xccdf.xml
+        ...
+        EIE_FortiSwitch_Overview.md                    the SRGs, the rule counts, the lab chapters, and how
+                                                       to make one checklist with every benchmark
+        EIE_FortiSwitch_Revision_History.md
+
+The date tag (Y26M12) comes from --package-date, or from the benchmark date. Each benchmark keeps
+its own identifier (EIE_<product>_<SRG tag>, the same in every release), version, and release. Its
+title is "EIE <product> <SRG tag> Lab Benchmark". The SRG tags are those of DISA (NDM, L2S, RTR,
+AAA), and CLS for the Central Log Server SRG, which DISA names no STIG after (SRG_TAGS in make-ckl.py).
+
 These benchmarks are the work of the Enterprise Infrastructure Encyclopedia. They are not STIGs,
-and DISA has not reviewed them. Each one says so in its title and its description.
+and DISA has not reviewed them. Each one says so in its description, and the overview of its package
+says so too. Its title calls it a lab benchmark, never a Security Technical Implementation Guide.
 
 What a rule takes from the lab chapter:
 
@@ -42,6 +59,7 @@ import json
 import os
 import re
 import sys
+import zipfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -282,7 +300,7 @@ def build(catalog_path, walkthroughs, disa, release, date):
         catalog = json.load(fh)
     chapters, missing = mk.chapter_files(catalog_path, walkthroughs)
     paths = iter(chapters)
-    names = mk.lab_benchmarks(catalog_path)
+    names = dict(((entry.get("id"), chapter.get("file")), ident) for ident, entry, chapter in mk.lab_benchmark_sets(catalog_path))
     found, notes = [], []
     for entry in catalog.get("sets", []):
         for chapter in entry.get("chapters", []):
@@ -293,9 +311,9 @@ def build(catalog_path, walkthroughs, disa, release, date):
             if not any(lab["rows"] for lab in labs):
                 continue
             known = mk.read_requirements([(prefix, path)])
-            ident = next(k for k, v in names.items() if v == mk.lab_scope(entry, chapter))
+            ident = names[(entry.get("id"), chapter.get("file"))]
             number = re.match(r"\d+", chapter.get("file", "0")).group(0)
-            found.append({"id": ident, "product": entry["name"], "srg": srg_name(heading), "volume": entry.get("roman", ""), "chapter": number,
+            found.append({"id": ident, "product": entry["name"], "package_name": mk.product_name(entry), "tag": mk.srg_tag(chapter), "archived": chapter.get("archived", ""), "srg": srg_name(heading), "volume": entry.get("roman", ""), "chapter": number,
                           "code": (prefix or ("fsw" if entry.get("switches") else entry["id"][:3])).upper(), "labs": labs, "known": known, "release": release, "date": date})
     if missing:
         notes.append("These lab chapters were not found: %s. Name their folder with --walkthroughs." % ", ".join(missing))
@@ -313,13 +331,14 @@ def build(catalog_path, walkthroughs, disa, release, date):
             if rule["srg"] in rest:
                 srg_rules.setdefault(rule["srg"], (rule, "%s, Version %s, %s" % (stig["title"], stig["version"], stig["release"])))
     for bench in found:
-        bench["title"] = "%s %s Lab Benchmark (not a DISA STIG)" % (bench["product"], bench["srg"])
+        # Named as DISA names the STIGs of a product package (Cisco IOS XE Switch NDM STIG), but never a STIG.
+        bench["title"] = "EIE %s %s Lab Benchmark" % (bench["product"], bench["tag"])
         bench["source"] = "Volume %s, Chapter %s" % (bench["volume"], bench["chapter"])
         used = sorted(set(srg_rules[row["srg"]][1] for lab in bench["labs"] for row in lab["rows"] if row["srg"] in srg_rules))
         bench["description"] = ("This benchmark is the work of the Enterprise Infrastructure Encyclopedia. It is not a Security Technical Implementation Guide, "
-                                "and DISA has not reviewed it. DISA publishes no STIG for %s. Each rule is a requirement of the %s, with the steps of the lab of "
+                                "and DISA has not reviewed it. DISA publishes no STIG for %s. It is the %s benchmark of the lab package of the product. Each rule is a requirement of the %s, with the steps of the lab of "
                                 "%s that tests it on %s as its check text and its fix text.%s" % (
-                                    bench["product"], bench["srg"], bench["source"], bench["product"],
+                                    bench["product"], bench["tag"], bench["srg"], bench["source"], bench["product"],
                                     " The CCI numbers and the discussion of each requirement come from: %s." % "; ".join(used) if used else ""))
         bench["rules"], outside = [], []
         for lab in bench["labs"]:
@@ -342,21 +361,140 @@ def build(catalog_path, walkthroughs, disa, release, date):
     return found, notes
 
 
-def write_benchmarks(benchmarks, out):
-    os.makedirs(out, exist_ok=True)
-    lines = []
-    for bench in benchmarks:
+def package_name(product, package):
+    """The name of the package of a product, as DISA names one (U_Cisco_IOS-XE_Switch_Y26M04_STIG): EIE_FortiSwitch_Y26M12_STIG."""
+    return "EIE_%s_%s_STIG" % (product, package)
+
+
+def file_name(bench):
+    return "%s_V1R%d_Manual-xccdf.xml" % (bench["id"], bench["release"])
+
+
+def clear_owned(folder, keep):
+    """Remove the files of an older run from a package or archive folder: the benchmarks, overviews, revision histories,
+    and README that this script writes, but none that it is about to write again, and no other file."""
+    for name in os.listdir(folder):
+        mine = name.endswith("-xccdf.xml") or re.match(r"^EIE_.+_(Overview|Revision_History)\.md$", name) or name == "README.md"
+        if mine and name not in keep and os.path.isfile(os.path.join(folder, name)):
+            os.remove(os.path.join(folder, name))
+
+
+def write_archive(product, benches, out):
+    """The archived benchmarks of a product (an "archived" chapter of the catalog), in EIE_<product>_archive beside the
+    package, with a README that says why they are not in the package."""
+    if not benches:
+        return []
+    folder = os.path.join(out, "EIE_%s_archive" % product)
+    os.makedirs(folder, exist_ok=True)
+    clear_owned(folder, set(file_name(b) for b in benches) | {"README.md"})
+    readme = ["# EIE %s: Archived Lab Benchmarks" % benches[0]["product"], "",
+              "These lab benchmarks are not in the package of %s and not in its checklists. They are not STIGs, and DISA has not reviewed them." % benches[0]["product"], ""]
+    for bench in benches:
         text = benchmark_text(bench)
         problems = benchmark_problems(text, len(bench["rules"]))
         if problems:
             raise Problem("The benchmark %s does not follow its layout: %s" % (bench["id"], "; ".join(problems[:3])))
-        name = "%s_V1R%d_Manual-xccdf.xml" % (bench["id"], bench["release"])
-        with io.open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as fh:
+        with io.open(os.path.join(folder, file_name(bench)), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
+        labs = [lab["id"] for lab in bench["labs"] if lab["rows"]]
+        readme += ["## %s (`%s`)" % (bench["title"], file_name(bench)), "", bench["archived"], "",
+                   "Its %d client-side requirements are tested in %s, Labs %s." % (
+                       len(bench["rules"]), bench["source"], "%s-%s" % (labs[0], labs[-1]) if len(labs) > 1 else labs[0]), "",
+                   "The benchmark is kept for a platform that hosts the services of this SRG, or for an assessor who wants it. "
+                   "`make-ckl.py --include-archived` adds it back to the checklist of a device.", ""]
+    with io.open(os.path.join(folder, "README.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(readme))
+    return ["EIE_%s_archive: %s, archived (not in the package)" % (product, ", ".join(file_name(b) for b in benches))]
+
+
+def overview_text(product, package, benches, archived=()):
+    """The overview of a package, as the Overview of a STIG package of DISA: what it holds, and how to load it."""
+    name = benches[0]["product"]
+    out = ["# EIE %s Lab Benchmarks: Overview" % name, "",
+           "Package %s, made by make-xccdf.py from the SRG requirement labs of the Enterprise Infrastructure Encyclopedia (%s)." % (package_name(product, package), HOME), "",
+           "**These are lab benchmarks, not STIGs. DISA has not reviewed them.** DISA publishes no STIG for %s. Each benchmark holds the requirements "
+           "of one SRG, with the steps of the lab that tests each one as its check text and its fix text." % name, "",
+           "## Benchmarks in this package", "",
+           "The package follows the STIG packages of DISA for a product that falls under several SRGs, such as the Cisco IOS XE Switch package with its "
+           "NDM, L2S, and RTR STIGs: one benchmark for each SRG, each with its own identifier, version, and release.", "",
+           "| Benchmark | SRG | Identifier | Version | Rules | CAT I | CAT II | CAT III | Lab chapter |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for bench in benches:
         count = dict((s, sum(1 for r in bench["rules"] if r["severity"] == s)) for s in ("high", "medium", "low"))
-        lines.append("%s: %d rules (CAT I %d, CAT II %d, CAT III %d), %d with CCI numbers, %d from gap labs" % (
-            name, len(bench["rules"]), count["high"], count["medium"], count["low"], sum(1 for r in bench["rules"] if r["cci"]),
-            sum(1 for r in bench["rules"] if r["kind"] in (mk.GAP, mk.NOT_APPLICABLE))))
+        out.append("| %s | %s | `%s` | V1R%d | %d | %d | %d | %d | %s |" % (bench["title"], bench["srg"], bench["id"], bench["release"], len(bench["rules"]),
+                                                                        count["high"], count["medium"], count["low"], bench["source"]))
+    for bench in archived:
+        out += ["", "%s is not in this package. %s It is archived in `EIE_%s_archive`." % (bench["srg"], bench["archived"], product)]
+    out += ["", "Total: %d rules in %d benchmark(s). A requirement that two SRGs share is a rule of each benchmark, as in the STIG packages of DISA." % (
+                sum(len(b["rules"]) for b in benches), len(benches)), "",
+            "## How to make one checklist with every benchmark", "",
+            "1. Unzip the package. In STIG Viewer 3, open the STIG Library and import each `*-xccdf.xml` file of the package.",
+            "2. Create one checklist and select every benchmark of this package for it. STIG Viewer 3 holds them as the STIGs of one checklist, "
+            "side by side, as it holds the STIGs of a Cisco switch.",
+            "3. Fill in the asset (the host name and the addresses of the device), and review each rule with its lab.", "",
+            "`make-ckl.py` writes such a checklist from the results file of the Lab Selector: one checklist for each device, with every benchmark "
+            "as a STIG of its own (`<device>_EIE_%s_%s.cklb`)." % (product, package), "",
+            "## Files", "", "- one `*-xccdf.xml` file for each benchmark above", "- `EIE_%s_Overview.md`: this file" % product,
+            "- `EIE_%s_Revision_History.md`: the releases of each benchmark" % product, ""]
+    return "\n".join(out)
+
+
+def revision_text(product, benches):
+    """The revision history of a package: the release of each benchmark, as the Revision History of a STIG package of DISA."""
+    out = ["# EIE %s Lab Benchmarks: Revision History" % benches[0]["product"], "",
+           "These are lab benchmarks, not STIGs. DISA has not reviewed them.", "",
+           "| Benchmark | Version | Date | Change |", "| --- | --- | --- | --- |"]
+    for bench in benches:
+        change = ("Initial release, from %s." % bench["source"] if bench["release"] == 1 else
+                  "Release %d, from %s. The as-built chapter (Chapter 90) of Volume %s says what changed." % (bench["release"], bench["source"], bench["volume"]))
+        out.append("| %s | V1R%d | %02d %s %d | %s |" % (bench["title"], bench["release"], bench["date"].day, MONTHS[bench["date"].month - 1], bench["date"].year, change))
+    return "\n".join(out + [""])
+
+
+def write_benchmarks(benchmarks, out, package):
+    """Write a package for each product: the folder EIE_<product>_<package>_STIG with a benchmark for each SRG, its
+    Overview, and its Revision History, and a zip of that folder beside it. package is the date tag, such as Y26M12."""
+    os.makedirs(out, exist_ok=True)
+    lines, products = [], []
+    for bench in benchmarks:
+        if bench["package_name"] not in products:
+            products.append(bench["package_name"])
+    for product in products:
+        everything = [b for b in benchmarks if b["package_name"] == product]
+        tags = [b["tag"] for b in everything]
+        if len(set(tags)) != len(tags):
+            raise Problem("Two lab chapters of %s have the same SRG tag (%s). Add their names to SRG_TAGS in make-ckl.py" % (product, ", ".join(tags)))
+        lines += write_archive(product, [b for b in everything if b["archived"]], out)
+        benches = [b for b in everything if not b["archived"]]
+        if not benches:
+            continue
+        name = package_name(product, package)
+        folder = os.path.join(out, name)
+        os.makedirs(folder, exist_ok=True)
+        clear_owned(folder, set(file_name(b) for b in benches) | {"EIE_%s_Overview.md" % product, "EIE_%s_Revision_History.md" % product})
+        files = []
+        for bench in benches:
+            text = benchmark_text(bench)
+            problems = benchmark_problems(text, len(bench["rules"]))
+            if problems:
+                raise Problem("The benchmark %s does not follow its layout: %s" % (bench["id"], "; ".join(problems[:3])))
+            files.append((file_name(bench), text))
+        files += [("EIE_%s_Overview.md" % product, overview_text(product, package, benches, [b for b in everything if b["archived"]])), ("EIE_%s_Revision_History.md" % product, revision_text(product, benches))]
+        for file, text in files:
+            with io.open(os.path.join(folder, file), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        # The zip has a fixed time on each file, so the same input gives the same zip.
+        stamp = (benches[0]["date"].year, benches[0]["date"].month, benches[0]["date"].day, 0, 0, 0)
+        with zipfile.ZipFile(os.path.join(out, name + ".zip"), "w", zipfile.ZIP_DEFLATED) as archive:
+            for file, text in files:
+                info = zipfile.ZipInfo("%s/%s" % (name, file), stamp)
+                info.compress_type, info.external_attr, info.create_system = zipfile.ZIP_DEFLATED, 0o644 << 16, 3
+                archive.writestr(info, text.encode("utf-8"))
+        lines.append("%s (and %s.zip): %d benchmark(s), an overview, and a revision history" % (name, name, len(benches)))
+        for bench in benches:
+            count = dict((s, sum(1 for r in bench["rules"] if r["severity"] == s)) for s in ("high", "medium", "low"))
+            lines.append("  %s: %d rules (CAT I %d, CAT II %d, CAT III %d), %d with CCI numbers, %d from gap labs" % (
+                file_name(bench), len(bench["rules"]), count["high"], count["medium"], count["low"], sum(1 for r in bench["rules"] if r["cci"]),
+                sum(1 for r in bench["rules"] if r["kind"] in (mk.GAP, mk.NOT_APPLICABLE))))
     return lines
 
 
@@ -381,7 +519,8 @@ def selftest():
     other = chapter.replace("Chapter 04", "Chapter 03").replace("### Lab 4.", "### Lab 3.")
     empty = "# Chapter 08: Console\n\n### Lab 8.1 — No rows\n\n**Goal.** None.\n"
     catalog = {"sets": [{"id": "testswitch", "name": "TestSwitch", "roman": "I", "prefix": "", "volume": "v1", "chapters": [
-                   {"file": "04-test-labs.md", "short": "04-test.md", "name": "Test device labs"}, {"file": "08-console.md", "short": "08-console.md", "name": "Console labs"}]},
+                   {"file": "04-test-labs.md", "short": "04-test.md", "name": "Test device labs"}, {"file": "08-console.md", "short": "08-console.md", "name": "Console labs"},
+                   {"file": "07-aaa.md", "short": "07-aaa.md", "name": "AAA services labs", "archived": "It applies to the AAA server, not the switch."}]},
                {"id": "testlog", "name": "TestLog", "roman": "II", "prefix": "tlg", "volume": "v2", "chapters": [{"file": "03-test-labs.md", "short": "tlg-03-test.md", "name": "Test device labs"}]}]}
     mk.QUIET[0] = True
     with tempfile.TemporaryDirectory() as folder:
@@ -390,7 +529,10 @@ def selftest():
         path = os.path.join(folder, "common", "lab-catalog.json")
         with io.open(path, "w", encoding="utf-8") as fh:
             json.dump(catalog, fh)
-        for name, text in (("04-test.md", chapter), ("08-console.md", empty), ("tlg-03-test.md", other)):
+        aaa = "\n".join(["# Chapter 07: AAA Services SRG Requirement Labs", "", "## Hands-On Lab", ""]
+                        + lab("7.1", "An AAA lab", ["| `SRG-APP-000001-AAA-000001` | II | Client side | Same requirement | p1 |"])
+                        + lab("7.2", "Another AAA lab", ["| `SRG-APP-000002-AAA-000002` | II | Client side too | Same requirement | p2 |"]))
+        for name, text in (("04-test.md", chapter), ("08-console.md", empty), ("07-aaa.md", aaa), ("tlg-03-test.md", other)):
             with io.open(os.path.join(folder, "walkthroughs", name), "w", encoding="utf-8") as fh:
                 fh.write(text)
         srg = ('<?xml version="1.0"?><Benchmark xmlns="%s" id="Test_SRG"><title>Test Security Requirements Guide</title><plain-text id="release-info">Release: 2 Benchmark Date: 01 Jan 2026</plain-text>'
@@ -408,17 +550,38 @@ def selftest():
             fh.write(stig)
         date = datetime.date(2026, 1, 2)
         benchmarks, notes = build(path, None, [disa], 3, date)
-        ok([b["id"] for b in benchmarks] == ["EIE_TestSwitch_Test_device_labs", "EIE_TestLog_Test_device_labs"], "one benchmark for each chapter with requirement rows, and none for a chapter without: %s" % [b["id"] for b in benchmarks])
+        ok([b["id"] for b in benchmarks] == ["EIE_TestSwitch_TD", "EIE_TestSwitch_AAA", "EIE_TestLog_TD"], "one benchmark for each chapter with requirement rows, and none for a chapter without: %s" % [b["id"] for b in benchmarks])
         out = os.path.join(folder, "out")
-        lines = write_benchmarks(benchmarks, out)
-        names = sorted(os.listdir(out))
-        ok(names == ["EIE_TestLog_Test_device_labs_V1R3_Manual-xccdf.xml", "EIE_TestSwitch_Test_device_labs_V1R3_Manual-xccdf.xml"], "a benchmark file is named after its lab set, its chapter, and its release: %s" % names)
+        lines = write_benchmarks(benchmarks, out, "Y26M01")
+        ok(sorted(os.listdir(out)) == ["EIE_TestLog_Y26M01_STIG", "EIE_TestLog_Y26M01_STIG.zip", "EIE_TestSwitch_Y26M01_STIG", "EIE_TestSwitch_Y26M01_STIG.zip", "EIE_TestSwitch_archive"],
+           "each product gets a package folder and a zip, named after the product and the date tag: %s" % sorted(os.listdir(out)))
+        package = os.path.join(out, "EIE_TestSwitch_Y26M01_STIG")
+        inside = sorted(os.listdir(package))
+        ok(inside == ["EIE_TestSwitch_Overview.md", "EIE_TestSwitch_Revision_History.md", "EIE_TestSwitch_TD_V1R3_Manual-xccdf.xml"],
+           "a package holds a benchmark for each SRG, named after the product, the SRG tag, and the release, with an overview and a revision history: %s" % inside)
+        with zipfile.ZipFile(os.path.join(out, "EIE_TestSwitch_Y26M01_STIG.zip")) as archive:
+            ok(sorted(archive.namelist()) == ["EIE_TestSwitch_Y26M01_STIG/" + n for n in inside], "the zip holds the folder of the package")
+        with io.open(os.path.join(package, "EIE_TestSwitch_Overview.md"), encoding="utf-8") as fh:
+            overview = fh.read()
+        ok("not STIGs" in overview and "DISA has not reviewed them" in overview and "| EIE TestSwitch TD Lab Benchmark | Test Device SRG | `EIE_TestSwitch_TD` | V1R3 | 4 | 1 | 2 | 1 | Volume I, Chapter 04 |" in overview
+           and "one checklist" in overview and "STIG Viewer 3" in overview, "the overview lists each benchmark with its rule counts and its lab chapter, says how to make one checklist, and says that they are no STIGs")
+        archive_dir = os.path.join(out, "EIE_TestSwitch_archive")
+        ok(sorted(os.listdir(archive_dir)) == ["EIE_TestSwitch_AAA_V1R3_Manual-xccdf.xml", "README.md"] and "AAA" not in "".join(inside)
+           and "AAA Services SRG is not in this package. It applies to the AAA server" in overview and "EIE_TestSwitch_archive" in overview,
+           "an archived SRG is left out of the package, written to the archive folder, and named in one line of the overview")
+        with io.open(os.path.join(archive_dir, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        ok("not the switch" in readme and "Labs 7.1-7.2" in readme and "--include-archived" in readme, "the README of the archive says why, where the labs are, and how to add it back")
+        with io.open(os.path.join(package, "EIE_TestSwitch_Revision_History.md"), encoding="utf-8") as fh:
+            ok("| EIE TestSwitch TD Lab Benchmark | V1R3 | 02 Jan 2026 |" in fh.read(), "the revision history has the release and the date of each benchmark")
+        names = [os.path.join("EIE_TestLog_Y26M01_STIG", "EIE_TestLog_TD_V1R3_Manual-xccdf.xml"), os.path.join("EIE_TestSwitch_Y26M01_STIG", "EIE_TestSwitch_TD_V1R3_Manual-xccdf.xml")]
         with io.open(os.path.join(out, names[1]), encoding="utf-8") as fh:
             text = fh.read()
         ok(benchmark_problems(text, 4) == [], "the benchmark has the layout of a benchmark of DISA: %s" % benchmark_problems(text, 4)[:2])
         back = mk.parse_benchmark(text.encode("utf-8"), names[1])
-        ok(back is not None and back["id"] == "EIE_TestSwitch_Test_device_labs" and back["version"] == "1" and back["release"] == "Release: 3 Benchmark Date: 02 Jan 2026"
-           and back["title"] == "TestSwitch Test Device SRG Lab Benchmark (not a DISA STIG)" and "not a Security Technical Implementation Guide" in back["description"],
+        ok(back is not None and back["id"] == "EIE_TestSwitch_TD" and back["version"] == "1" and back["release"] == "Release: 3 Benchmark Date: 02 Jan 2026"
+           and back["title"] == "EIE TestSwitch TD Lab Benchmark" and "Security Technical Implementation Guide" not in back["title"]
+           and "not a Security Technical Implementation Guide" in back["description"],
            "make-ckl.py reads the benchmark, and its title and description say that it is no STIG")
         rules = dict((r["srg"], r) for r in back["rules"]) if back else {}
         one, part, gap, na = (rules.get("SRG-NET-00000%d-TST-00000%d" % (i, i)) for i in (1, 2, 3, 4))
@@ -442,15 +605,25 @@ def selftest():
         ok("Not a part of a lab" not in text, "text after the last lab of a chapter is not taken")
         ok(benchmark_problems(text.replace("<version>1</version>", "", 1), 4) != [] and benchmark_problems(text.replace('severity="high"', 'severity="top"', 1), 4) != [] and benchmark_problems("<a", 4) != [],
            "the check of the layout finds a missing part and a wrong severity")
-        write_benchmarks(build(path, None, [disa], 3, date)[0], os.path.join(folder, "again"))
+        write_benchmarks(build(path, None, [disa], 3, date)[0], os.path.join(folder, "again"), "Y26M01")
         with io.open(os.path.join(folder, "again", names[1]), encoding="utf-8") as fh:
             ok(fh.read() == text, "the same input gives the same file")
+        with open(os.path.join(folder, "again", "EIE_TestSwitch_Y26M01_STIG.zip"), "rb") as one, open(os.path.join(out, "EIE_TestSwitch_Y26M01_STIG.zip"), "rb") as two:
+            ok(one.read() == two.read(), "the same input gives the same zip")
+        stale = os.path.join(folder, "again", "EIE_TestSwitch_Y26M01_STIG", "EIE_TestSwitch_OLD_V1R1_Manual-xccdf.xml")
+        keep = os.path.join(folder, "again", "EIE_TestSwitch_Y26M01_STIG", "notes.txt")
+        for extra in (stale, keep):
+            with io.open(extra, "w", encoding="utf-8") as fh:
+                fh.write("x")
+        write_benchmarks(build(path, None, [disa], 3, date)[0], os.path.join(folder, "again"), "Y26M01")
+        ok(not os.path.exists(stale) and os.path.exists(keep), "a new run removes an old benchmark from the package folder, and no other file")
         plain_run, plain_notes = build(path, None, None, 1, date)
         ok(all(not r["cci"] for b in plain_run for r in b["rules"]) and not plain_notes, "without the files of DISA the rules have no CCI number, and the run says nothing about it")
         # A checklist from these benchmarks: a lab set gets the benchmark of its own chapter, and no other.
         head = "SRG ID,CAT,Requirement,Lab,Lab title,Tested on,Switch model,FortiSwitchOS,Planned,Result,Result comes from,Date,Evidence,Note"
         body = ["SRG-NET-000001-TST-000001,I,Meet it,4.1,A requirement lab,Access switch,FS-A,7.6.7,yes,pass,lab steps,2026-01-02,,",
                 "SRG-NET-000003-TST-000003,II,Cannot meet it,4.2,Gaps: two things,Access switch,FS-A,7.6.7,yes,pass,lab steps,2026-01-02,,",
+                "SRG-APP-000001-AAA-000001,II,Client side,7.1,An AAA lab,Access switch,FS-A,7.6.7,yes,pass,lab steps,2026-01-02,,",
                 "SRG-NET-000001-TST-000001,I,Meet it,tlg-3.1,A requirement lab,tlg-1,,,yes,fail,lab steps,2026-01-02,,"]
         results = os.path.join(folder, "results.csv")
         with io.open(results, "w", encoding="utf-8-sig", newline="") as fh:
@@ -458,11 +631,25 @@ def selftest():
         rows = mk.read_results(results)
         chapters, _ = mk.chapter_files(path, None)
         found = mk.find_benchmarks([out], set(row["SRG ID"] for row in rows))
+        ok(sorted(b["id"] for b in found) == ["EIE_TestLog_TD", "EIE_TestSwitch_AAA", "EIE_TestSwitch_TD"],
+           "make-ckl.py reads the package and archive folders of the folder that it is given: %s" % sorted(b["id"] for b in found))
+        mixed = os.path.join(folder, "mixed")
+        os.makedirs(mixed)
+        import shutil
+        shutil.copy(os.path.join(out, "EIE_TestSwitch_Y26M01_STIG.zip"), mixed)
+        with zipfile.ZipFile(os.path.join(mixed, "U_Test_V1R2_SRG.zip"), "w") as z:
+            z.writestr("U_Test_V1R2_Manual_SRG/U_Test_SRG_V1R2_Manual-xccdf.xml", srg)
+        ids = sorted(b["id"] for b in mk.find_benchmarks([mixed], set(row["SRG ID"] for row in rows)))
+        ok(ids == ["EIE_TestSwitch_TD", "Test_SRG"], "a lab package zip is read beside an SRG zip of DISA: %s" % ids)
+        ok(mk.lab_benchmarks(path).get("EIE_TestSwitch_Test_device_labs") == "4." and mk.lab_old_identifiers(path).get("EIE_TestSwitch_Test_device_labs") == "EIE_TestSwitch_TD"
+           and mk.lab_products(path).get("EIE_TestSwitch_AAA_services_labs") == "TestSwitch" and "EIE_TestSwitch_AAA_services_labs" in mk.lab_archived(path),
+           "a benchmark with the identifier of an older release still finds its labs, product, and archive mark")
+        ok(mk.package_tag([b for b in found if b["id"] == "EIE_TestSwitch_TD"]) == "Y26M01", "the date tag of a checklist comes from the package of its benchmarks")
         lists = os.path.join(folder, "lists")
-        files, _, written = mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), lists, "", mk.FORMATS["both"], mk.lab_benchmarks(path))
+        files, _, written = mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), lists, "", mk.FORMATS["both"], mk.lab_benchmarks(path), mk.lab_products(path), archived=mk.lab_archived(path))
         made = sorted(os.listdir(lists))
-        ok(written == 4 and made == ["access-switch_EIE_TestSwitch_Test_device_labs_V1R3.ckl", "access-switch_EIE_TestSwitch_Test_device_labs_V1R3.cklb",
-                                     "tlg-1_EIE_TestLog_Test_device_labs_V1R3.ckl", "tlg-1_EIE_TestLog_Test_device_labs_V1R3.cklb"],
+        ok(written == 4 and made == ["access-switch_EIE_TestSwitch_Y26M01.ckl", "access-switch_EIE_TestSwitch_Y26M01.cklb",
+                                     "tlg-1_EIE_TestLog_Y26M01.ckl", "tlg-1_EIE_TestLog_Y26M01.cklb"],
            "a device gets a checklist from the benchmark of its own lab set only: %s" % made)
         if written == 4:
             with io.open(os.path.join(lists, made[1]), encoding="utf-8") as fh:
@@ -472,6 +659,14 @@ def selftest():
                "the statuses of a checklist from a lab benchmark are those of the lab results: %s" % status)
             with io.open(os.path.join(lists, made[3]), encoding="utf-8") as fh:
                 ok(json.loads(fh.read())["stigs"][0]["rules"][0]["status"] == "open", "the other lab set has its own result for the same SRG ID")
+            ok([s["stig_id"] for s in doc["stigs"]] == ["EIE_TestSwitch_TD"], "the results of an archived SRG are not in the checklist: %s" % [s["stig_id"] for s in doc["stigs"]])
+        again = os.path.join(folder, "with-archived")
+        mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), again, "", mk.FORMATS["cklb"], mk.lab_benchmarks(path), mk.lab_products(path), archived=None)
+        with io.open(os.path.join(again, "access-switch_EIE_TestSwitch_Y26M01.cklb"), encoding="utf-8") as fh:
+            back_in = json.loads(fh.read())
+        ok(sorted(s["stig_id"] for s in back_in["stigs"]) == ["EIE_TestSwitch_AAA", "EIE_TestSwitch_TD"]
+           and next(s for s in back_in["stigs"] if s["stig_id"] == "EIE_TestSwitch_AAA")["rules"][0]["status"] == "not_a_finding",
+           "with --include-archived the archived SRG is in the checklist, with its result")
     mk.QUIET[0] = False
     if failed:
         for text in failed:
@@ -488,6 +683,7 @@ def main(argv):
     parser.add_argument("--catalog", default=os.path.join(HERE, "lab-catalog.json"), help="the lab catalog (default: lab-catalog.json beside this script)")
     parser.add_argument("--release", type=int, default=1, help="the release number of the benchmarks (default: 1)")
     parser.add_argument("--date", help="the benchmark date as YYYY-MM-DD (default: today)")
+    parser.add_argument("--package-date", help="the date tag of the packages as YYYY-MM, such as 2026-12 for Y26M12 (default: the year and month of the benchmark date)")
     parser.add_argument("--out", default="benchmarks", help="the folder for the benchmarks (default: benchmarks)")
     parser.add_argument("--selftest", action="store_true", help="check the script with a small chapter that it carries, and stop")
     args = parser.parse_args(argv)
@@ -497,14 +693,16 @@ def main(argv):
         date = datetime.datetime.strptime(args.date, "%Y-%m-%d").date() if args.date else datetime.date.today()
         if args.release < 1:
             raise Problem("--release has to be 1 or more")
+        month = datetime.datetime.strptime(args.package_date, "%Y-%m").date() if args.package_date else date
+        package = "Y%02dM%02d" % (month.year % 100, month.month)
         benchmarks, notes = build(args.catalog, args.walkthroughs, args.disa, args.release, date)
         if not benchmarks:
             raise Problem("No lab chapter with requirement rows was found. Name the folder of the chapters with --walkthroughs")
-        lines = write_benchmarks(benchmarks, args.out)
+        lines = write_benchmarks(benchmarks, args.out, package)
     except (Problem, OSError, ValueError) as err:
         print("make-xccdf.py: %s" % err, file=sys.stderr)
         return 1
-    print("%d benchmark(s) written to %s:" % (len(lines), os.path.abspath(args.out)))
+    print("%d benchmark(s) in %d package(s) written to %s:" % (len(benchmarks), len(set(b["package_name"] for b in benchmarks)), os.path.abspath(args.out)))
     for line in lines:
         print("  " + line)
     for note in notes:

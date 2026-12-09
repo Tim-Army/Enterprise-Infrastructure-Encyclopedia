@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write DISA STIG Viewer checklists (.cklb or .ckl) from the results of the SRG requirement labs.
 
-    python make-ckl.py --results lab201-results.csv --disa <folder, zip, or xccdf file> [--format cklb|ckl|both] [--out checklists]
+    python make-ckl.py --results lab201-results.csv --disa <folder, zip, or xccdf file> [--format cklb|ckl|both]
+                       [--per-srg] [--package-date YYYY-MM] [--out checklists]
 
 It joins three things:
 
@@ -12,9 +13,21 @@ It joins three things:
 - the lab chapters: whether the product meets the requirement, meets part of it, cannot meet it,
   or does not have what the requirement is about.
 
-It writes one checklist for each device and SRG. The format is .cklb, the JSON format of STIG
-Viewer 3, unless --format asks for .ckl, the XML format of STIG Viewer 2, or for both. A checklist
-holds every rule of the SRG. A rule that no lab tests on the device stays Not Reviewed.
+It writes one checklist for each device, the way STIG Viewer holds the NDM, L2S, and RTR STIGs of a
+Cisco switch in one checklist: each SRG (each benchmark) with a requirement that a lab tests on the
+device is a STIG of its own in the checklist, with its own identifier and rules. A rule that two
+SRGs share is in each of their STIGs. The checklist of a device tested with the lab benchmarks of
+make-xccdf.py is named <device>_EIE_<product>_Y<yy>M<mm> (fortiswitch_EIE_FortiSwitch_Y26M12.cklb).
+The date tag is the newest benchmark date, or --package-date. With --per-srg, the script writes a
+checklist for each device and SRG instead, named <device>_<benchmark>_V<version>R<release>.
+
+The format is .cklb, the JSON format of STIG Viewer 3, unless --format asks for .ckl, the XML
+format of STIG Viewer 2, or for both. A .cklb file holds the STIGs in its "stigs" array; a .ckl
+file holds an iSTIG element for each one in STIGS, as checklist schema 2.5 allows. A STIG holds
+every rule of its SRG. A rule that no lab tests on the device stays Not Reviewed.
+
+A lab chapter that the catalog marks "archived" (FortiSwitch AAA Services: that SRG applies to the
+AAA server, not the switch) is left out of every checklist unless --include-archived is given.
 
 DISA publishes a schema for .ckl (checklist schema 2.5) and none for .cklb. So a .cklb file
 follows the files that STIG Viewer 3 saves: the same keys, in the same order, with the same kinds
@@ -39,6 +52,7 @@ Python 3.8 or later, with no other package.
 """
 import argparse
 import csv
+import datetime
 import io
 import json
 import os
@@ -108,6 +122,13 @@ CKLB_FIELDS = [("discussion", "Vuln_Discuss"), ("false_positives", "False_Positi
                ("documentable", "Documentable"), ("security_override_guidance", "Security_Override_Guidance"),
                ("potential_impacts", "Potential_Impact"), ("third_party_tools", "Third_Party_Tools"), ("ia_controls", "IA_Controls"),
                ("responsibility", "Responsibility"), ("mitigations", "Mitigations"), ("mitigation_control", "Mitigation_Control")]
+# The short names of the SRGs in the names of the lab benchmarks, by the name of the lab chapter in the catalog. DISA
+# writes NDM, L2S, RTR, and AAA in the names of its STIGs. It names no STIG after the Central Log Server SRG, and the
+# requirement IDs of that SRG carry AU, so CLS is a name of this encyclopedia. So are UEMS, UEMA, and VPN. A name that is
+# not here takes the first letters of its words: Console server labs (optional) gives CS, a chapter with no requirement
+# rows and so no benchmark.
+SRG_TAGS = {"layer 2 switch": "L2S", "network device management": "NDM", "router": "RTR", "aaa services": "AAA",
+            "central log server": "CLS", "uem server": "UEMS", "uem agent": "UEMA", "vpn": "VPN"}
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 # What --format can ask for, and the kinds of file that each one writes.
 FORMATS = {"cklb": ("cklb",), "ckl": ("ckl",), "both": ("cklb", "ckl")}
@@ -214,19 +235,72 @@ def lab_scope(entry, chapter):
     return "%s%d." % (entry.get("prefix", "") + "-" if entry.get("prefix") else "", int(number.group(0)) if number else 0)
 
 
+def srg_tag(chapter):
+    """The short name of the SRG of a lab chapter, as DISA writes it in the names of its STIGs (Cisco IOS XE Switch NDM
+    STIG): L2S, NDM, RTR, AAA. The catalog names the chapter (Layer 2 switch labs). A name that is not in SRG_TAGS takes
+    the first letters of its words."""
+    name = re.sub(r"\s+labs?\b.*$", "", chapter.get("name", ""), flags=re.I).strip().lower()
+    return SRG_TAGS.get(name) or "".join(w[0] for w in re.findall(r"[A-Za-z0-9]+", name)).upper() or "SRG"
+
+
+def product_name(entry):
+    """The name of the product of a lab set in a file name: FortiSwitch, FortiClient_and_EMS."""
+    return re.sub(r"[^A-Za-z0-9]+", "_", entry.get("name", "")).strip("_") or "Product"
+
+
+def lab_benchmark_sets(catalog_path):
+    """The benchmarks that make-xccdf.py writes from the lab chapters, each as (identifier, lab set, chapter).
+
+    The identifier is EIE_<product>_<SRG tag>, such as EIE_FortiSwitch_NDM. It stays the same from release to release.
+    """
+    with io.open(catalog_path, "r", encoding="utf-8") as fh:
+        catalog = json.load(fh)
+    found = [("EIE_%s_%s" % (product_name(entry), srg_tag(chapter)), entry, chapter)
+             for entry in catalog.get("sets", []) for chapter in entry.get("chapters", [])]
+    idents = [ident for ident, _, _ in found]
+    twice = sorted(set(i for i in idents if idents.count(i) > 1))
+    if twice:
+        raise Problem("Two lab chapters of the catalog have the same benchmark identifier (%s). Add their names to SRG_TAGS" % ", ".join(twice))
+    return found
+
+
+def old_identifier(entry, chapter):
+    """The identifier that make-xccdf.py gave a benchmark before the packages (EIE_FortiSwitch_Network_device_management_labs)."""
+    return re.sub(r"[^A-Za-z0-9]+", "_", "EIE %s %s" % (entry.get("name", ""), chapter.get("name", ""))).strip("_")
+
+
+def lab_old_identifiers(catalog_path):
+    """{old identifier: identifier}. A benchmark with an old identifier is from an older release of make-xccdf.py."""
+    return dict((old_identifier(entry, chapter), ident) for ident, entry, chapter in lab_benchmark_sets(catalog_path))
+
+
 def lab_benchmarks(catalog_path):
     """The benchmarks that make-xccdf.py writes from the lab chapters: {identifier: the start of the lab numbers}.
 
     Such a benchmark is for the labs of one chapter. The same SRG ID can be in the chapters of two lab sets, so
     a checklist from it takes the results of its own labs only.
     """
-    with io.open(catalog_path, "r", encoding="utf-8") as fh:
-        catalog = json.load(fh)
     names = {}
-    for entry in catalog.get("sets", []):
-        for chapter in entry.get("chapters", []):
-            ident = re.sub(r"[^A-Za-z0-9]+", "_", "EIE %s %s" % (entry.get("name", ""), chapter.get("name", ""))).strip("_")
-            names[ident] = lab_scope(entry, chapter)
+    for ident, entry, chapter in lab_benchmark_sets(catalog_path):
+        names[ident] = names[old_identifier(entry, chapter)] = lab_scope(entry, chapter)
+    return names
+
+
+def lab_archived(catalog_path):
+    """The benchmarks of make-xccdf.py that are archived: {identifier: the reason}. A chapter of the catalog with an
+    "archived" reason is left out of the package of its product and out of the checklist of a device."""
+    names = {}
+    for ident, entry, chapter in lab_benchmark_sets(catalog_path):
+        if chapter.get("archived"):
+            names[ident] = names[old_identifier(entry, chapter)] = chapter["archived"]
+    return names
+
+
+def lab_products(catalog_path):
+    """The product of each benchmark of make-xccdf.py: {identifier: FortiSwitch}. A checklist is named after it."""
+    names = {}
+    for ident, entry, chapter in lab_benchmark_sets(catalog_path):
+        names[ident] = names[old_identifier(entry, chapter)] = product_name(entry)
     return names
 
 
@@ -343,7 +417,7 @@ def members_of(archive, label, only_srg):
         low = name.lower()
         if low.endswith("xccdf.xml"):
             yield "%s!%s" % (label, name), archive.read(info)
-        elif low.endswith(".zip") and (not only_srg or "srg" in os.path.basename(low)):
+        elif low.endswith(".zip") and (not only_srg or is_srg_or_lab(os.path.basename(low))):
             try:
                 inner = zipfile.ZipFile(io.BytesIO(archive.read(info)))
             except zipfile.BadZipFile:
@@ -352,12 +426,26 @@ def members_of(archive, label, only_srg):
                 yield item
 
 
+def is_srg_or_lab(low):
+    """A zip that the first pass reads: an SRG zip of DISA, or a lab package of make-xccdf.py (EIE_FortiSwitch_Y26M12_STIG.zip)."""
+    return "srg" in low or (low.startswith("eie_") and low.endswith("_stig.zip"))
+
+
+def lab_folders(path):
+    """The package and archive folders of make-xccdf.py in a folder (EIE_FortiSwitch_Y26M12_STIG, EIE_FortiSwitch_archive)."""
+    return [os.path.join(path, n) for n in sorted(os.listdir(path))
+            if os.path.isdir(os.path.join(path, n)) and re.match(r"^EIE_.+_(Y\d{2}M\d{2}_STIG|archive)$", n)]
+
+
 def benchmark_data(paths, only_srg):
-    """Every benchmark file under the paths that were given, as (name, bytes). Nothing is unpacked to disk."""
+    """Every benchmark file under the paths that were given, as (name, bytes). Nothing is unpacked to disk. A folder
+    is read with the package and archive folders of make-xccdf.py in it."""
     for path in paths:
         if os.path.isdir(path):
             names = sorted(os.listdir(path))
             files = [os.path.join(path, n) for n in names if n.lower().endswith((".zip", ".xml"))]
+            for sub in lab_folders(path):
+                files += [os.path.join(sub, n) for n in sorted(os.listdir(sub)) if n.lower().endswith(".xml")]
         elif os.path.isfile(path):
             files = [path]
         else:
@@ -369,7 +457,7 @@ def benchmark_data(paths, only_srg):
                 if os.path.getsize(file) <= MAX_BYTES:
                     with open(file, "rb") as fh:
                         yield file, fh.read()
-            elif low.endswith(".zip") and (direct or not only_srg or "srg" in low):
+            elif low.endswith(".zip") and (direct or not only_srg or is_srg_or_lab(low)):
                 try:
                     with zipfile.ZipFile(file) as archive:
                         for item in members_of(archive, file, only_srg and not direct):
@@ -503,39 +591,51 @@ def element(tabs, name, value):
     return "%s<%s>%s</%s>" % ("\t" * tabs, name, xml_text(value), name)
 
 
-def checklist_text(device, bench, entries, marking):
-    """The text of one checklist: one device, one benchmark, and an entry for each of its rules."""
-    target_key = next((r["fields"]["TargetKey"] for r in bench["rules"] if r["fields"]["TargetKey"]), "")
+def target_comment(device, stigs):
+    """The comment on the device in a checklist: what the device is, and the SRGs that the checklist holds."""
+    return "%s SRGs in this checklist: %s." % (device["comment"], "; ".join(short_title(bench["title"]) for bench, _ in stigs))
+
+
+def target_key_of(stigs):
+    return next((r["fields"]["TargetKey"] for bench, _ in stigs for r in bench["rules"] if r["fields"]["TargetKey"]), "")
+
+
+def checklist_text(device, stigs, marking):
+    """The text of one checklist: one device, and for each benchmark of stigs, a list of (benchmark, entries), an iSTIG
+    with an entry for each of its rules. Checklist schema 2.5 allows several iSTIG elements in STIGS."""
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            "<!--Made by make-ckl.py, a lab script of the Enterprise Infrastructure Encyclopedia. STIG Viewer checklist schema 2.5.-->",
            "<CHECKLIST>", "\t<ASSET>", element(2, "ROLE", "None"), element(2, "ASSET_TYPE", "Computing")]
     if marking:
         out.append(element(2, "MARKING", marking))
     out += [element(2, "HOST_NAME", device["host"]), element(2, "HOST_IP", device["ip"]), element(2, "HOST_MAC", device["mac"]),
-            element(2, "HOST_FQDN", device["fqdn"]), element(2, "TARGET_COMMENT", device["comment"]), element(2, "TECH_AREA", ""),
-            element(2, "TARGET_KEY", target_key), element(2, "WEB_OR_DATABASE", "false"), element(2, "WEB_DB_SITE", ""),
-            element(2, "WEB_DB_INSTANCE", ""), "\t</ASSET>", "\t<STIGS>", "\t\t<iSTIG>", "\t\t\t<STIG_INFO>"]
-    info = {"version": bench["version"], "classification": "UNCLASSIFIED", "customname": None, "stigid": bench["id"],
-            "description": bench["description"], "filename": bench["filename"], "releaseinfo": bench["release"], "title": bench["title"],
-            "uuid": bench["uuid"], "notice": bench["notice"], "source": bench["source"]}
-    for name in SID_NAMES:
-        out += ["\t\t\t\t<SI_DATA>", element(5, "SID_NAME", name)]
-        if info[name] is not None:
-            out.append(element(5, "SID_DATA", info[name]))
-        out.append("\t\t\t\t</SI_DATA>")
-    out.append("\t\t\t</STIG_INFO>")
-    stig_ref = "%s :: Version %s, %s" % (bench["title"], bench["version"], bench["release"])
-    for rule, (status, details, comments, _) in zip(bench["rules"], entries):
-        fields = dict(rule["fields"], STIGRef=stig_ref, STIG_UUID=bench["uuid"])
-        out.append("\t\t\t<VULN>")
-        for name in VULN_ATTRIBUTES:
-            # STIG Viewer writes two LEGACY_ID fields also for a rule that has none.
-            values = (rule["legacy"] + ["", ""])[:max(2, len(rule["legacy"]))] if name == "LEGACY_ID" else rule["cci"] if name == "CCI_REF" else [fields.get(name, "")]
-            for value in values:
-                out += ["\t\t\t\t<STIG_DATA>", element(5, "VULN_ATTRIBUTE", name), element(5, "ATTRIBUTE_DATA", value), "\t\t\t\t</STIG_DATA>"]
-        out += [element(4, "STATUS", status), element(4, "FINDING_DETAILS", details), element(4, "COMMENTS", comments),
-                element(4, "SEVERITY_OVERRIDE", ""), element(4, "SEVERITY_JUSTIFICATION", ""), "\t\t\t</VULN>"]
-    out += ["\t\t</iSTIG>", "\t</STIGS>", "</CHECKLIST>", ""]
+            element(2, "HOST_FQDN", device["fqdn"]), element(2, "TARGET_COMMENT", target_comment(device, stigs)), element(2, "TECH_AREA", ""),
+            element(2, "TARGET_KEY", target_key_of(stigs)), element(2, "WEB_OR_DATABASE", "false"), element(2, "WEB_DB_SITE", ""),
+            element(2, "WEB_DB_INSTANCE", ""), "\t</ASSET>", "\t<STIGS>"]
+    for bench, entries in stigs:
+        out += ["\t\t<iSTIG>", "\t\t\t<STIG_INFO>"]
+        info = {"version": bench["version"], "classification": "UNCLASSIFIED", "customname": None, "stigid": bench["id"],
+                "description": bench["description"], "filename": bench["filename"], "releaseinfo": bench["release"], "title": bench["title"],
+                "uuid": bench["uuid"], "notice": bench["notice"], "source": bench["source"]}
+        for name in SID_NAMES:
+            out += ["\t\t\t\t<SI_DATA>", element(5, "SID_NAME", name)]
+            if info[name] is not None:
+                out.append(element(5, "SID_DATA", info[name]))
+            out.append("\t\t\t\t</SI_DATA>")
+        out.append("\t\t\t</STIG_INFO>")
+        stig_ref = "%s :: Version %s, %s" % (bench["title"], bench["version"], bench["release"])
+        for rule, (status, details, comments, _) in zip(bench["rules"], entries):
+            fields = dict(rule["fields"], STIGRef=stig_ref, STIG_UUID=bench["uuid"])
+            out.append("\t\t\t<VULN>")
+            for name in VULN_ATTRIBUTES:
+                # STIG Viewer writes two LEGACY_ID fields also for a rule that has none.
+                values = (rule["legacy"] + ["", ""])[:max(2, len(rule["legacy"]))] if name == "LEGACY_ID" else rule["cci"] if name == "CCI_REF" else [fields.get(name, "")]
+                for value in values:
+                    out += ["\t\t\t\t<STIG_DATA>", element(5, "VULN_ATTRIBUTE", name), element(5, "ATTRIBUTE_DATA", value), "\t\t\t\t</STIG_DATA>"]
+            out += [element(4, "STATUS", status), element(4, "FINDING_DETAILS", details), element(4, "COMMENTS", comments),
+                    element(4, "SEVERITY_OVERRIDE", ""), element(4, "SEVERITY_JUSTIFICATION", ""), "\t\t\t</VULN>"]
+        out.append("\t\t</iSTIG>")
+    out += ["\t</STIGS>", "</CHECKLIST>", ""]
     return "\n".join(out)
 
 
@@ -569,6 +669,10 @@ def checklist_problems(text):
     stigs = list(root.find("STIGS"))
     if not stigs or any(s.tag != "iSTIG" for s in stigs):
         problems.append("STIGS has to hold iSTIG elements only, and one at least")
+    # A checklist can hold several STIGs (one for each SRG of a product). Each has its own identifier.
+    ids = [next((d.findtext("SID_DATA") for d in s.iter("SI_DATA") if d.findtext("SID_NAME") == "stigid"), None) for s in stigs]
+    if len(set(ids)) != len(ids):
+        problems.append("two iSTIG elements have the same stigid")
     for stig in stigs:
         children = [c.tag for c in stig]
         if children[:1] != ["STIG_INFO"] or len(children) < 2 or any(c != "VULN" for c in children[1:]):
@@ -611,8 +715,8 @@ def short_title(title):
     return title
 
 
-def cklb_text(device, bench, entries, marking, title):
-    """The text of one checklist in the .cklb format: one device, one benchmark, and an entry for each of its rules."""
+def cklb_stig(device, bench, entries):
+    """One STIG of a .cklb checklist: one benchmark, and an entry for each of its rules."""
     # An identifier is made from the device and the benchmark. So the same input gives the same file, and two
     # checklists never share an identifier.
     seed = "lab-checklist:%s:%s:%s:%s" % (device["host"], bench["id"], bench["version"], bench["release"])
@@ -640,12 +744,20 @@ def cklb_text(device, bench, entries, marking, title):
         rules.append(dict((key, item[key]) for key in CKLB_RULE))
     stig = {"stig_name": bench["title"], "display_name": short_title(bench["title"]), "stig_id": bench["id"], "release_info": bench["release"],
             "version": bench["version"], "uuid": stig_uuid, "reference_identifier": target_key, "size": len(rules), "rules": rules}
+    return stig
+
+
+def cklb_text(device, stigs, marking, title):
+    """The text of one checklist in the .cklb format: one device, and a STIG in the "stigs" array for each benchmark of
+    stigs, a list of (benchmark, entries). The schema of STIG Viewer 3 (CKLB 1.0) allows an array of STIGs."""
+    seed = "lab-checklist:%s:%s" % (device["host"], ":".join("%s:%s:%s" % (b["id"], b["version"], b["release"]) for b, _ in stigs))
     target = {"target_type": "Computing", "host_name": device["host"], "ip_address": device["ip"], "mac_address": device["mac"],
-              "fqdn": device["fqdn"], "comments": plain_text(device["comment"]), "role": "None", "is_web_database": False,
+              "fqdn": device["fqdn"], "comments": plain_text(target_comment(device, stigs)), "role": "None", "is_web_database": False,
               "technology_area": "", "web_db_site": "", "web_db_instance": "", "classification": marking or None}
     # active, mode, and has_path belong to the window of STIG Viewer 3. Files that other programs write for it have these
     # values. What STIG Viewer 3 does with them was not tested.
-    checklist = {"title": title, "id": make("checklist"), "stigs": [stig], "active": False, "mode": 1, "has_path": True,
+    checklist = {"title": title, "id": str(uuid.uuid5(uuid.NAMESPACE_URL, seed + ":checklist")),
+                 "stigs": [cklb_stig(device, bench, entries) for bench, entries in stigs], "active": False, "mode": 1, "has_path": True,
                  "target_data": target, "cklb_version": "1.0"}
     return json.dumps(checklist, indent=2, ensure_ascii=False) + "\n"
 
@@ -676,17 +788,21 @@ def cklb_problems(text):
     stigs = doc["stigs"]
     if not isinstance(stigs, list) or not stigs:
         return problems + ["stigs has to be a list with one benchmark at least"]
+    # A checklist can hold several STIGs (one for each SRG of a product). Each keeps its own identifier and rules, and
+    # no rule identifier is used twice in the checklist.
+    seen, stig_ids, stig_uuids = set(), [], []
     for stig in stigs:
         if not isinstance(stig, dict) or list(stig) != CKLB_STIG:
             problems.append("the keys of a benchmark are not %s" % ", ".join(CKLB_STIG))
             continue
+        stig_ids.append(stig["stig_id"])
+        stig_uuids.append(stig["uuid"])
         rules = stig["rules"]
         if not isinstance(rules, list) or not rules or stig["size"] != len(rules):
             problems.append("%s: size is not the number of its rules" % stig["stig_id"])
             continue
         if not UUID.match(str(stig["uuid"])) or any(not isinstance(stig[key], str) for key in CKLB_STIG[:7]):
             problems.append("%s: a value of the benchmark is not text, or its identifier is wrong" % stig["stig_id"])
-        seen = set()
         for rule in rules:
             number = rule.get("group_id", "?") if isinstance(rule, dict) else "?"
             if not isinstance(rule, dict) or list(rule) != CKLB_RULE:
@@ -711,6 +827,8 @@ def cklb_problems(text):
                 problems.append("rule %s: %s is not text" % (number, ", ".join(wrong)))
             if rule["rule_id_src"] not in (rule["rule_id"], rule["rule_id"] + "_rule") or rule["group_id"] != rule["group_id_src"]:
                 problems.append("rule %s: rule_id and group_id do not match their sources" % number)
+    if len(set(stig_ids)) != len(stig_ids) or len(set(stig_uuids)) != len(stig_uuids):
+        problems.append("two STIGs of the checklist have the same stig_id or uuid")
     return problems
 
 
@@ -760,11 +878,42 @@ def find_devices(rows, lab_values, assets):
 
 # ------------------------------------------------------------------ the run
 
-def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMATS["cklb"], scopes=None):
-    """Write one checklist for each device and benchmark that share a requirement, in each kind of file that is asked for.
+MONTH_NUMBERS = dict((name, n) for n, name in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1))
+
+
+def package_tag(benchmarks):
+    """The date tag of the checklists of a run, as DISA dates a STIG package (Y26M12): the tag of the package that the
+    benchmarks came from (its folder or zip, EIE_FortiSwitch_Y26M12_STIG), the newest one if there are several; else
+    the newest benchmark date; else this month."""
+    tags = sorted(set(m.group(1) for bench in benchmarks for m in [re.search(r"EIE_.+?_(Y\d{2}M\d{2})_STIG", bench.get("from", ""))] if m))
+    if tags:
+        return tags[-1]
+    dates = []
+    for bench in benchmarks:
+        m = re.search(r"Benchmark Date:\s*(\d{1,2})\s+([A-Z][a-z]{2})\s+(\d{4})", bench.get("release", ""))
+        if m and m.group(2) in MONTH_NUMBERS:
+            dates.append((int(m.group(3)), MONTH_NUMBERS[m.group(2)]))
+    year, month = max(dates) if dates else (datetime.date.today().year, datetime.date.today().month)
+    return "Y%02dM%02d" % (year % 100, month)
+
+
+def checklist_label(benchmarks, products):
+    """The middle of the name of a device's checklist: EIE_<product> when every benchmark is a lab benchmark of one
+    product, and Lab_SRGs otherwise (the SRGs of DISA)."""
+    named = set((products or {}).get(bench["id"]) for bench in benchmarks)
+    return "EIE_%s" % named.pop() if len(named) == 1 and None not in named else "Lab_SRGs"
+
+
+def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMATS["cklb"], scopes=None, products=None, per_srg=False, package=None, archived=None):
+    """Write one checklist for each device, in each kind of file that is asked for. The checklist holds a STIG for each
+    benchmark that has a requirement that a lab tests on the device, the way STIG Viewer holds the NDM, L2S, and RTR
+    STIGs of a Cisco switch in one checklist. It is named <device>_EIE_<product>_Y<yy>M<mm>.
 
     scopes names the benchmarks of make-xccdf.py, each with the start of its lab numbers: such a benchmark takes
-    the results of its own labs only.
+    the results of its own labs only. products names the product of each of them (lab_products). package is the
+    date tag (Y26M12); without it, the newest benchmark date gives it. With per_srg, each device gets a checklist for
+    each benchmark instead, named <device>_<benchmark>_V<version>R<release>. archived names benchmarks that are
+    left out (lab_archived), such as the AAA Services benchmark of FortiSwitch; None keeps every one.
 
     Returns the lines of the summary about the files, the lines about what no checklist has, and the count of the files.
     """
@@ -779,30 +928,42 @@ def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMA
     in_benchmark = set(rule["srg"] for bench in benchmarks for rule in bench["rules"])
     os.makedirs(out, exist_ok=True)
     files, notes, written = [], [], 0
+    # One date tag for every checklist of the run.
+    run_tag = package or package_tag([b for b in benchmarks if not (archived and b["id"] in archived)])
     for device in devices:
+        # Each benchmark with a requirement that a lab tests on the device becomes a STIG of the device's checklist.
+        tested_stigs = []
         for bench in benchmarks:
+            if archived and bench["id"] in archived:
+                continue
             by_rule = rows_by_rule(scopes[bench["id"]]) if scopes and bench["id"] in scopes else every
             entries = [rule_entry(rule["srg"], device, by_rule, known) for rule in bench["rules"]]
-            tested = sum(1 for e in entries if e[3])
-            if not tested:
-                continue
-            base = "%s_%s_V%sR%d" % (device["file"], re.sub(r"[^A-Za-z0-9._-]+", "-", bench["id"]), bench["version"], release_number(bench["release"]))
+            if any(e[3] for e in entries):
+                tested_stigs.append((bench, entries))
+        if per_srg:
+            groups = [("%s_%s_V%sR%d" % (device["file"], re.sub(r"[^A-Za-z0-9._-]+", "-", bench["id"]), bench["version"], release_number(bench["release"])),
+                       [(bench, entries)]) for bench, entries in tested_stigs]
+        else:
+            groups = [("%s_%s_%s" % (device["file"], checklist_label([b for b, _ in tested_stigs], products), run_tag),
+                       tested_stigs)] if tested_stigs else []
+        for base, stigs in groups:
             for kind in kinds:
                 if kind == "cklb":
-                    text = cklb_text(device, bench, entries, marking, base)
+                    text = cklb_text(device, stigs, marking, base)
                     problems = cklb_problems(text)
                 else:
-                    text = checklist_text(device, bench, entries, marking)
+                    text = checklist_text(device, stigs, marking)
                     problems = checklist_problems(text)
                 if problems:
-                    raise Problem("The .%s checklist of %s for %s does not follow its format: %s" % (kind, device["key"], bench["id"], "; ".join(problems[:3])))
+                    raise Problem("The .%s checklist %s does not follow its format: %s" % (kind, base, "; ".join(problems[:3])))
                 with io.open(os.path.join(out, "%s.%s" % (base, kind)), "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(text)
                 written += 1
+            entries = [e for _, es in stigs for e in es]
             count = dict((s, sum(1 for e in entries if e[0] == s)) for s in (NOT_A_FINDING, OPEN, NA, NOT_REVIEWED))
-            files.append("%s%s: %d rules, %d with a lab on this device. %s" % (
-                base, " and ".join(".%s" % kind for kind in kinds), len(entries), tested,
-                ", ".join("%s %d" % (STATUS_TEXT[s], count[s]) for s in (NOT_A_FINDING, OPEN, NA, NOT_REVIEWED))))
+            files.append("%s%s: %d STIG(s) (%s), %d rules, %d with a lab on this device. %s" % (
+                base, " and ".join(".%s" % kind for kind in kinds), len(stigs), ", ".join(b["id"] for b, _ in stigs), len(entries),
+                sum(1 for e in entries if e[3]), ", ".join("%s %d" % (STATUS_TEXT[s], count[s]) for s in (NOT_A_FINDING, OPEN, NA, NOT_REVIEWED))))
     outside = sorted(set((row["SRG ID"], row["Lab"], row["Result"]) for row in rows if row["SRG ID"] not in in_benchmark))
     if outside:
         notes.append("%d requirement(s) of the results file are in no benchmark that was given, so no checklist has them:" % len(set(o[0] for o in outside)))
@@ -903,12 +1064,12 @@ def selftest():
             fh.write("| Role | Host name | Model |\n| --- | --- | --- |\n| Access switch | `sw-a-1` | FS-A |\n| Aggregation switch | `sw-b-1` | FS-B (the labs were written for the FS-2048F) |\n")
         devices = find_devices(rows, values, ["Access switch=sw-a-1,192.0.2.11"])
         out = os.path.join(folder, "out")
-        files, notes, written = write_checklists(rows, known, [bench], devices, out, "", FORMATS["both"])
+        files, notes, written = write_checklists(rows, known, [bench], devices, out, "", FORMATS["both"], per_srg=True)
         names = sorted(os.listdir(out))
         ok(written == 4 and names == ["sw-a-1_Test_SRG_V1R2.ckl", "sw-a-1_Test_SRG_V1R2.cklb", "sw-b-1_Test_SRG_V1R2.ckl", "sw-b-1_Test_SRG_V1R2.cklb"],
            "one checklist of each kind for each switch, named after its host: %s" % names)
         lines = files + notes
-        write_checklists(rows, known, [bench], devices, os.path.join(folder, "default"), "")
+        write_checklists(rows, known, [bench], devices, os.path.join(folder, "default"), "", per_srg=True)
         ok(sorted(os.listdir(os.path.join(folder, "default"))) == ["sw-a-1_Test_SRG_V1R2.cklb", "sw-b-1_Test_SRG_V1R2.cklb"], "the format is .cklb unless another one is asked for")
         ok(all(d["host"] for d in find_devices(rows, None, None)) and [d["host"] for d in find_devices(rows, None, None)] == ["access-switch", "aggregation-switch"],
            "a device without a host name takes the name of its file")
@@ -946,7 +1107,7 @@ def selftest():
         ok(any("SRG-NET-000099-TST-000099" in line for line in lines), "a requirement that is in no benchmark is named in the summary")
         ok(checklist_problems(text.replace("<STATUS>Open</STATUS>", "<STATUS>Closed</STATUS>", 1)) != [] and checklist_problems(text.replace("\t\t<ROLE>None</ROLE>\n", "", 1)) != []
            and checklist_problems(text.replace("<COMMENTS>", "<COMMENT>", 1).replace("</COMMENTS>", "</COMMENT>", 1)) != [], "the check of the schema finds a wrong status, a missing element, and a wrong name")
-        marked = checklist_text(devices[0], bench, [(NOT_REVIEWED, "", "", False)] * 8, "CUI")
+        marked = checklist_text(devices[0], [(bench, [(NOT_REVIEWED, "", "", False)] * 8)], "CUI")
         ok(checklist_problems(marked) == [] and "<MARKING>CUI</MARKING>" in marked, "a marking that is given is written")
         # The .cklb file of the same device: the same statuses and texts, in the keys and the words of STIG Viewer 3.
         with io.open(os.path.join(out, "sw-a-1_Test_SRG_V1R2.cklb"), encoding="utf-8") as fh:
@@ -981,12 +1142,54 @@ def selftest():
         ok(cklb_problems(jtext.replace('"status": "open"', '"status": "closed"', 1)) != [] and cklb_problems(jtext.replace('"host_name": "sw-a-1"', '"host_name": ""', 1)) != []
            and cklb_problems(json.dumps(dict(doc, extra=1))) != [] and cklb_problems(jtext.replace('"size": 8', '"size": 7', 1)) != [] and cklb_problems("{") != [],
            "the check of a .cklb file finds a wrong status, a missing host name, a key that is not of the format, and a wrong count")
-        ok(json.loads(cklb_text(devices[0], bench, [(NOT_REVIEWED, "", "", False)] * 8, "CUI", "t"))["target_data"]["classification"] == "CUI", "a marking that is given is written to a .cklb file too")
-        write_checklists(rows, known, [bench], devices, os.path.join(folder, "again"), "", FORMATS["both"])
+        ok(json.loads(cklb_text(devices[0], [(bench, [(NOT_REVIEWED, "", "", False)] * 8)], "CUI", "t"))["target_data"]["classification"] == "CUI", "a marking that is given is written to a .cklb file too")
+        write_checklists(rows, known, [bench], devices, os.path.join(folder, "again"), "", FORMATS["both"], per_srg=True)
         with io.open(os.path.join(folder, "again", "sw-a-1_Test_SRG_V1R2.ckl"), encoding="utf-8") as fh:
             same = fh.read() == text
         with io.open(os.path.join(folder, "again", "sw-a-1_Test_SRG_V1R2.cklb"), encoding="utf-8") as fh:
             ok(same and fh.read() == jtext, "the same input gives the same files")
+        # One checklist for each device, with each SRG as a STIG of its own: a second benchmark shares two requirements.
+        second = parse_benchmark(benchmark(2).replace(b'id="Test_SRG"', b'id="Test_Router_SRG"').replace(b"<title>Test Security", b"<title>Test Router Security"), "U_Test_Router_SRG_V1R2_Manual-xccdf.xml")
+        products = {"Test_SRG": "TestSwitch", "Test_Router_SRG": "TestSwitch"}
+        both = os.path.join(folder, "both")
+        files2, _, written2 = write_checklists(rows, known, [bench, second], devices, both, "", FORMATS["both"], products=products)
+        made = sorted(os.listdir(both))
+        ok(written2 == 4 and made == ["sw-a-1_EIE_TestSwitch_Y26M01.ckl", "sw-a-1_EIE_TestSwitch_Y26M01.cklb", "sw-b-1_EIE_TestSwitch_Y26M01.ckl", "sw-b-1_EIE_TestSwitch_Y26M01.cklb"],
+           "one device with two SRGs gets one checklist of each kind, named after the device, the product, and the date tag: %s" % made)
+        if written2 == 4:
+            with io.open(os.path.join(both, made[1]), encoding="utf-8") as fh:
+                jboth = fh.read()
+            dboth = json.loads(jboth)
+            ok(cklb_problems(jboth) == [] and len(dboth["stigs"]) == 2 and [s["stig_id"] for s in dboth["stigs"]] == ["Test_SRG", "Test_Router_SRG"]
+               and all(list(s) == CKLB_STIG and s["size"] == 8 and all(r["stig_uuid"] == s["uuid"] for r in s["rules"]) for s in dboth["stigs"])
+               and dboth["stigs"][0]["uuid"] != dboth["stigs"][1]["uuid"] and dboth["title"] == "sw-a-1_EIE_TestSwitch_Y26M01",
+               "the .cklb checklist holds two STIGs, each with its own identifier and its own rules: %s" % cklb_problems(jboth)[:2])
+            ok(dboth["stigs"][0]["rules"][0]["status"] == dboth["stigs"][1]["rules"][0]["status"] == "not_a_finding"
+               and "Test; Test Router" in dboth["target_data"]["comments"], "a requirement of two SRGs has its result in each STIG, and the comment on the device lists the SRGs")
+            twice = json.loads(jboth)
+            twice["stigs"][1] = twice["stigs"][0]
+            ok(cklb_problems(json.dumps(twice)) != [], "the check of a .cklb file finds two STIGs with the same identifier")
+            with io.open(os.path.join(both, made[0]), encoding="utf-8") as fh:
+                xboth = fh.read()
+            xroot = ET.fromstring(xboth.encode("utf-8"))
+            ok(checklist_problems(xboth) == [] and len(xroot.findall("STIGS/iSTIG")) == 2 and len(list(xroot.iter("VULN"))) == 16
+               and "Test; Test Router" in xroot.findtext("ASSET/TARGET_COMMENT"), "the .ckl checklist holds an iSTIG for each SRG: %s" % checklist_problems(xboth)[:2])
+            ok(checklist_problems(xboth.replace("<SID_DATA>Test_Router_SRG</SID_DATA>", "<SID_DATA>Test_SRG</SID_DATA>", 1)) != [], "the check of a .ckl file finds two STIGs with the same identifier")
+        split = os.path.join(folder, "split")
+        write_checklists(rows, known, [bench, second], devices, split, "", FORMATS["cklb"], products=products, per_srg=True)
+        ok(sorted(os.listdir(split)) == ["sw-a-1_Test_Router_SRG_V1R2.cklb", "sw-a-1_Test_SRG_V1R2.cklb", "sw-b-1_Test_Router_SRG_V1R2.cklb", "sw-b-1_Test_SRG_V1R2.cklb"],
+           "with per_srg, each device gets a checklist for each SRG: %s" % sorted(os.listdir(split)))
+        arch = os.path.join(folder, "arch")
+        write_checklists(rows, known, [bench, second], devices[:1], arch, "", products=products, archived={"Test_Router_SRG": "why"})
+        with io.open(os.path.join(arch, os.listdir(arch)[0]), encoding="utf-8") as fh:
+            ok([s["stig_id"] for s in json.loads(fh.read())["stigs"]] == ["Test_SRG"], "an archived benchmark is left out of the checklist")
+        arch2 = os.path.join(folder, "arch2")
+        write_checklists(rows, known, [bench, second], devices[:1], arch2, "", products=products, archived=None)
+        with io.open(os.path.join(arch2, os.listdir(arch2)[0]), encoding="utf-8") as fh:
+            ok(len(json.loads(fh.read())["stigs"]) == 2, "with --include-archived it is in the checklist again")
+        other_name = os.path.join(folder, "other")
+        write_checklists(rows, known, [bench, second], devices[:1], other_name, "", products=None, package="Y26M12")
+        ok(os.listdir(other_name) == ["sw-a-1_Lab_SRGs_Y26M12.cklb"], "a checklist from the SRGs of DISA has a name of its own, and the date tag that is given: %s" % os.listdir(other_name))
         try:
             read_results(values)
             ok(False, "a file that is no results file is refused")
@@ -1012,6 +1215,9 @@ def main(argv):
     parser.add_argument("--format", choices=sorted(FORMATS), default="cklb", help="cklb for STIG Viewer 3 (default), ckl for STIG Viewer 2, or both")
     parser.add_argument("--marking", default="", help="the marking of the checklists, for example CUI (default: none)")
     parser.add_argument("--out", default="checklists", help="the folder for the checklists (default: checklists)")
+    parser.add_argument("--per-srg", action="store_true", help="write a checklist for each device and SRG, as before, in place of one checklist for each device with every SRG in it")
+    parser.add_argument("--include-archived", action="store_true", help="add the archived lab benchmarks (the archived chapters of the catalog, such as FortiSwitch AAA Services) back to the checklists")
+    parser.add_argument("--package-date", help="the date tag in the names of the checklists as YYYY-MM, such as 2026-12 for Y26M12 (default: the newest benchmark date)")
     parser.add_argument("--selftest", action="store_true", help="check the script with a small benchmark that it carries, and stop")
     args = parser.parse_args(argv)
     if args.selftest:
@@ -1019,6 +1225,12 @@ def main(argv):
     if not args.results or not args.disa:
         parser.error("--results and --disa are needed")
     try:
+        package = None
+        if args.package_date:
+            m = re.match(r"^(\d{4})-(\d{2})$", args.package_date)
+            if not m or not 1 <= int(m.group(2)) <= 12:
+                raise Problem("--package-date has to be YYYY-MM, such as 2026-12")
+            package = "Y%sM%s" % (m.group(1)[2:], m.group(2))
         rows = read_results(args.results)
         chapters, missing = chapter_files(args.catalog, args.walkthroughs)
         if not chapters:
@@ -1027,8 +1239,13 @@ def main(argv):
         benchmarks = find_benchmarks(args.disa, set(row["SRG ID"] for row in rows))
         if not benchmarks:
             raise Problem("No benchmark under %s has a rule for a requirement of the results file. Give the SRG zips of DISA, or the folder that holds them" % ", ".join(args.disa))
+        old = lab_old_identifiers(args.catalog)
+        for bench in benchmarks:
+            if bench["id"] in old:
+                warn("%s is a benchmark of an older release of make-xccdf.py. It is used as %s, but make it again with make-xccdf.py" % (bench["id"], old[bench["id"]]))
         devices = find_devices(rows, args.lab_values, args.asset)
-        files, notes, written = write_checklists(rows, known, benchmarks, devices, args.out, args.marking, FORMATS[args.format], lab_benchmarks(args.catalog))
+        files, notes, written = write_checklists(rows, known, benchmarks, devices, args.out, args.marking, FORMATS[args.format], lab_benchmarks(args.catalog),
+                                                lab_products(args.catalog), args.per_srg, package, None if args.include_archived else lab_archived(args.catalog))
     except Problem as err:
         print("make-ckl.py: %s" % err, file=sys.stderr)
         return 1
