@@ -1,14 +1,14 @@
 {
-  "title": "faz-202_EIE_FortiAnalyzer_Central_log_server_labs_V1R1",
-  "id": "6c1f49ee-8307-508d-b276-a396252f68bb",
+  "title": "faz-202_EIE_FortiAnalyzer_Y26M12",
+  "id": "31b30a9b-dc2b-5efd-b111-f3b569129622",
   "stigs": [
     {
-      "stig_name": "FortiAnalyzer Central Log Server SRG Lab Benchmark (not a DISA STIG)",
-      "display_name": "FortiAnalyzer Central Log Server SRG Lab Benchmark (not a DISA STIG)",
-      "stig_id": "EIE_FortiAnalyzer_Central_log_server_labs",
+      "stig_name": "EIE FortiAnalyzer CLS Lab Benchmark",
+      "display_name": "EIE FortiAnalyzer CLS Lab Benchmark",
+      "stig_id": "EIE_FortiAnalyzer_CLS",
       "release_info": "Release: 1 Benchmark Date: 09 Dec 2026",
       "version": "1",
-      "uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+      "uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
       "reference_identifier": "0",
       "size": 60,
       "rules": [
@@ -32,7 +32,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.1 of Volume CCII, Chapter 03: Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services.\n\nUses: faz-202, admin-201, radius-201a, and ca-201 for the second step. For the negative test, a lab host outside the admin network, for example nms-201.\n\nPositive test: From admin-201, <LAB_ADMIN> logs on to the GUI over HTTPS. The administrator sees only the ADOM lab-202, can read its logs and reports, and cannot open the system settings. Then try a logon of <LAB_ADMIN> over SSH, and record the result: the CLI Reference puts CLI access under the permission system-setting, which the profile sets to none, so the unit may refuse this logon. A logon of your own account over SSH shows that the port takes SSH.\n\nNegative test: From nms-201, HTTPS and SSH to faz-202 are refused, because the address is outside the trusted host. From admin-201, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. <LAB_ADMIN> cannot change a system setting or see another ADOM.\n\nEvidence: The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from show, the refused connections from nms-201, the event log lines for the allowed and the refused logons, and the result of the logon of <LAB_ADMIN> over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -55,8 +55,8 @@
             "CCI-000213"
           ],
           "reference_identifier": "0",
-          "uuid": "72f3ab93-536e-5a16-93dc-c815fb8c41ac",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "a7114671-c8f9-50f6-a2ad-7747567e7fb9",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.1 (Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services) tests this requirement on this device.",
@@ -82,7 +82,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.1 of Volume CCII, Chapter 03: Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services.\n\nUses: faz-202, admin-201, radius-201a, and ca-201 for the second step. For the negative test, a lab host outside the admin network, for example nms-201.\n\nPositive test: From admin-201, <LAB_ADMIN> logs on to the GUI over HTTPS. The administrator sees only the ADOM lab-202, can read its logs and reports, and cannot open the system settings. Then try a logon of <LAB_ADMIN> over SSH, and record the result: the CLI Reference puts CLI access under the permission system-setting, which the profile sets to none, so the unit may refuse this logon. A logon of your own account over SSH shows that the port takes SSH.\n\nNegative test: From nms-201, HTTPS and SSH to faz-202 are refused, because the address is outside the trusted host. From admin-201, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. <LAB_ADMIN> cannot change a system setting or see another ADOM.\n\nEvidence: The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from show, the refused connections from nms-201, the event log lines for the allowed and the refused logons, and the result of the logon of <LAB_ADMIN> over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -105,8 +105,8 @@
             "CCI-000764"
           ],
           "reference_identifier": "0",
-          "uuid": "ef905d06-2250-5062-97b3-941b8988c9a0",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "49667461-99ec-52fd-b957-7fd0518290ca",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.1 (Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services) tests this requirement on this device.",
@@ -132,7 +132,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.1 of Volume CCII, Chapter 03: Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services.\n\nUses: faz-202, admin-201, radius-201a, and ca-201 for the second step. For the negative test, a lab host outside the admin network, for example nms-201.\n\nPositive test: From admin-201, <LAB_ADMIN> logs on to the GUI over HTTPS. The administrator sees only the ADOM lab-202, can read its logs and reports, and cannot open the system settings. Then try a logon of <LAB_ADMIN> over SSH, and record the result: the CLI Reference puts CLI access under the permission system-setting, which the profile sets to none, so the unit may refuse this logon. A logon of your own account over SSH shows that the port takes SSH.\n\nNegative test: From nms-201, HTTPS and SSH to faz-202 are refused, because the address is outside the trusted host. From admin-201, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. <LAB_ADMIN> cannot change a system setting or see another ADOM.\n\nEvidence: The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from show, the refused connections from nms-201, the event log lines for the allowed and the refused logons, and the result of the logon of <LAB_ADMIN> over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -155,8 +155,8 @@
             "CCI-004045"
           ],
           "reference_identifier": "0",
-          "uuid": "439c7b2a-0d59-5140-a089-9b321e4acf46",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "85b9d2bc-baa5-5748-b669-425b7cb95221",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.1 (Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services) tests this requirement on this device.",
@@ -182,7 +182,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.1 of Volume CCII, Chapter 03: Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services.\n\nUses: faz-202, admin-201, radius-201a, and ca-201 for the second step. For the negative test, a lab host outside the admin network, for example nms-201.\n\nPositive test: From admin-201, <LAB_ADMIN> logs on to the GUI over HTTPS. The administrator sees only the ADOM lab-202, can read its logs and reports, and cannot open the system settings. Then try a logon of <LAB_ADMIN> over SSH, and record the result: the CLI Reference puts CLI access under the permission system-setting, which the profile sets to none, so the unit may refuse this logon. A logon of your own account over SSH shows that the port takes SSH.\n\nNegative test: From nms-201, HTTPS and SSH to faz-202 are refused, because the address is outside the trusted host. From admin-201, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. <LAB_ADMIN> cannot change a system setting or see another ADOM.\n\nEvidence: The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from show, the refused connections from nms-201, the event log lines for the allowed and the refused logons, and the result of the logon of <LAB_ADMIN> over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -205,8 +205,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "a8876f70-d85b-50b8-9ba6-e79994014e81",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "dfb2fc1c-488c-583b-b3d7-e2b89f00c639",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.1 (Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services) tests this requirement on this device.",
@@ -232,7 +232,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.1 of Volume CCII, Chapter 03: Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services.\n\nUses: faz-202, admin-201, radius-201a, and ca-201 for the second step. For the negative test, a lab host outside the admin network, for example nms-201.\n\nPositive test: From admin-201, <LAB_ADMIN> logs on to the GUI over HTTPS. The administrator sees only the ADOM lab-202, can read its logs and reports, and cannot open the system settings. Then try a logon of <LAB_ADMIN> over SSH, and record the result: the CLI Reference puts CLI access under the permission system-setting, which the profile sets to none, so the unit may refuse this logon. A logon of your own account over SSH shows that the port takes SSH.\n\nNegative test: From nms-201, HTTPS and SSH to faz-202 are refused, because the address is outside the trusted host. From admin-201, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. <LAB_ADMIN> cannot change a system setting or see another ADOM.\n\nEvidence: The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from show, the refused connections from nms-201, the event log lines for the allowed and the refused logons, and the result of the logon of <LAB_ADMIN> over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -255,8 +255,8 @@
             "CCI-000381"
           ],
           "reference_identifier": "0",
-          "uuid": "22281419-3e36-5c4d-becf-0e5a7ef764e5",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "179feb37-33a8-5b97-b3e0-f44ed9252105",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.1 (Administrator access control: roles, ADOMs, individual accounts, trusted hosts, and services) tests this requirement on this device.",
@@ -282,7 +282,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.2 of Volume CCII, Chapter 03: Logon protections: lockout, banner, and session timeout.\n\nUses: faz-202 and admin-201. Use a local test account, so that a lockout does not block the RADIUS administrator.\n\nPositive test: Open an SSH session and the GUI logon page from admin-201: the banner appears before the password prompt. Leave a session idle for the time you set: the unit ends it.\n\nNegative test: Fail three logons for the test account: the fourth attempt, even with the right password, is refused. Read the lockout in the event log. The account stays refused for the duration you set. Record that the unit releases it by time and not by an administrator's action, which is the difference from SRG-APP-000345-AU-000400 that Chapter 01 documents.\n\nEvidence: The settings of steps 1 to 3 from show system global and show system admin setting, and from get system global the lockout threshold, because 3 is its default, the banner in the SSH client transcript and on the GUI logon page, the lockout lines of the event log with their times, the idle-timeout disconnect, and the written release procedure.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -305,8 +305,8 @@
             "CCI-000044"
           ],
           "reference_identifier": "0",
-          "uuid": "596329ce-ff76-52df-9d4f-db6fb28cc37a",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "e750cb39-7ac3-5166-bc5a-211be888cdce",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on this device.",
@@ -332,7 +332,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.2 of Volume CCII, Chapter 03: Logon protections: lockout, banner, and session timeout.\n\nUses: faz-202 and admin-201. Use a local test account, so that a lockout does not block the RADIUS administrator.\n\nPositive test: Open an SSH session and the GUI logon page from admin-201: the banner appears before the password prompt. Leave a session idle for the time you set: the unit ends it.\n\nNegative test: Fail three logons for the test account: the fourth attempt, even with the right password, is refused. Read the lockout in the event log. The account stays refused for the duration you set. Record that the unit releases it by time and not by an administrator's action, which is the difference from SRG-APP-000345-AU-000400 that Chapter 01 documents.\n\nEvidence: The settings of steps 1 to 3 from show system global and show system admin setting, and from get system global the lockout threshold, because 3 is its default, the banner in the SSH client transcript and on the GUI logon page, the lockout lines of the event log with their times, the idle-timeout disconnect, and the written release procedure.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -355,8 +355,8 @@
             "CCI-002238"
           ],
           "reference_identifier": "0",
-          "uuid": "25a1ab4e-d6b4-509b-a54e-3c7f5fc14997",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "e5984d9a-4f5e-5fad-bf1e-a88969c5d893",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on this device.",
@@ -382,7 +382,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.2 of Volume CCII, Chapter 03: Logon protections: lockout, banner, and session timeout.\n\nUses: faz-202 and admin-201. Use a local test account, so that a lockout does not block the RADIUS administrator.\n\nPositive test: Open an SSH session and the GUI logon page from admin-201: the banner appears before the password prompt. Leave a session idle for the time you set: the unit ends it.\n\nNegative test: Fail three logons for the test account: the fourth attempt, even with the right password, is refused. Read the lockout in the event log. The account stays refused for the duration you set. Record that the unit releases it by time and not by an administrator's action, which is the difference from SRG-APP-000345-AU-000400 that Chapter 01 documents.\n\nEvidence: The settings of steps 1 to 3 from show system global and show system admin setting, and from get system global the lockout threshold, because 3 is its default, the banner in the SSH client transcript and on the GUI logon page, the lockout lines of the event log with their times, the idle-timeout disconnect, and the written release procedure.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -405,8 +405,8 @@
             "CCI-000048"
           ],
           "reference_identifier": "0",
-          "uuid": "65742b88-21d3-5bb5-978c-de2963a567f3",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "e34d74ee-1b04-5255-a6bc-780dc4ae615f",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on this device.",
@@ -432,7 +432,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.2 of Volume CCII, Chapter 03: Logon protections: lockout, banner, and session timeout.\n\nUses: faz-202 and admin-201. Use a local test account, so that a lockout does not block the RADIUS administrator.\n\nPositive test: Open an SSH session and the GUI logon page from admin-201: the banner appears before the password prompt. Leave a session idle for the time you set: the unit ends it.\n\nNegative test: Fail three logons for the test account: the fourth attempt, even with the right password, is refused. Read the lockout in the event log. The account stays refused for the duration you set. Record that the unit releases it by time and not by an administrator's action, which is the difference from SRG-APP-000345-AU-000400 that Chapter 01 documents.\n\nEvidence: The settings of steps 1 to 3 from show system global and show system admin setting, and from get system global the lockout threshold, because 3 is its default, the banner in the SSH client transcript and on the GUI logon page, the lockout lines of the event log with their times, the idle-timeout disconnect, and the written release procedure.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -455,8 +455,8 @@
             "CCI-002361"
           ],
           "reference_identifier": "0",
-          "uuid": "fa4d87b6-2eb9-5c0e-a0e3-2cd4043c5545",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "b2494e7d-0e82-5083-8f0b-5cb5fe9a2fc3",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.2 (Logon protections: lockout, banner, and session timeout) tests this requirement on this device.",
@@ -482,7 +482,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.3 of Volume CCII, Chapter 03: Password policy: length, character classes, change distance, and lifetime.\n\nUses: faz-202 and admin-201, with a local test account.\n\nPositive test: Give the test account a password of 15 characters with an uppercase letter, a lowercase letter, a number, and a special character: the unit accepts it.\n\nNegative test: Try a password of 14 characters, then one with no uppercase letter, then one that changes fewer than four characters of the old password: the unit refuses each. Then try one that changes four to seven characters: the unit accepts it, although the SRG asks for eight. Record that as the finding.\n\nEvidence: The policy from show, and its status from get, because enable is the default, the refusal message for each bad password, the accepted password change that shows the finding, and the expire 180 value. The lab cannot wait 180 days, so the lifetime is shown by the setting.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -505,8 +505,8 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "49077b0b-778e-5832-834e-20df5dce8623",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "c8a0769e-14cc-57dd-ac59-c7b9fc75f9db",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.3 (Password policy: length, character classes, change distance, and lifetime) tests this requirement on this device.",
@@ -532,7 +532,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.3 of Volume CCII, Chapter 03: Password policy: length, character classes, change distance, and lifetime.\n\nUses: faz-202 and admin-201, with a local test account.\n\nPositive test: Give the test account a password of 15 characters with an uppercase letter, a lowercase letter, a number, and a special character: the unit accepts it.\n\nNegative test: Try a password of 14 characters, then one with no uppercase letter, then one that changes fewer than four characters of the old password: the unit refuses each. Then try one that changes four to seven characters: the unit accepts it, although the SRG asks for eight. Record that as the finding.\n\nEvidence: The policy from show, and its status from get, because enable is the default, the refusal message for each bad password, the accepted password change that shows the finding, and the expire 180 value. The lab cannot wait 180 days, so the lifetime is shown by the setting.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -555,8 +555,8 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "57833e2f-4545-5eb7-a0db-398cf54fba68",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "f8150f3b-63e1-5d2f-a9cc-0bcc65dcaafc",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.3 (Password policy: length, character classes, change distance, and lifetime) tests this requirement on this device.",
@@ -582,7 +582,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.3 of Volume CCII, Chapter 03: Password policy: length, character classes, change distance, and lifetime.\n\nUses: faz-202 and admin-201, with a local test account.\n\nPositive test: Give the test account a password of 15 characters with an uppercase letter, a lowercase letter, a number, and a special character: the unit accepts it.\n\nNegative test: Try a password of 14 characters, then one with no uppercase letter, then one that changes fewer than four characters of the old password: the unit refuses each. Then try one that changes four to seven characters: the unit accepts it, although the SRG asks for eight. Record that as the finding.\n\nEvidence: The policy from show, and its status from get, because enable is the default, the refusal message for each bad password, the accepted password change that shows the finding, and the expire 180 value. The lab cannot wait 180 days, so the lifetime is shown by the setting.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -605,8 +605,8 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "0b9da401-d02f-5b7c-be47-32535e71394f",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "0bdfaa1c-5841-529b-b59b-585e806cb18e",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.3 (Password policy: length, character classes, change distance, and lifetime) tests this requirement on this device.",
@@ -632,7 +632,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.3 of Volume CCII, Chapter 03: Password policy: length, character classes, change distance, and lifetime.\n\nUses: faz-202 and admin-201, with a local test account.\n\nPositive test: Give the test account a password of 15 characters with an uppercase letter, a lowercase letter, a number, and a special character: the unit accepts it.\n\nNegative test: Try a password of 14 characters, then one with no uppercase letter, then one that changes fewer than four characters of the old password: the unit refuses each. Then try one that changes four to seven characters: the unit accepts it, although the SRG asks for eight. Record that as the finding.\n\nEvidence: The policy from show, and its status from get, because enable is the default, the refusal message for each bad password, the accepted password change that shows the finding, and the expire 180 value. The lab cannot wait 180 days, so the lifetime is shown by the setting.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -655,8 +655,8 @@
             "CCI-004066"
           ],
           "reference_identifier": "0",
-          "uuid": "871c4a89-a3bc-513a-a1d0-8fe8791a93a0",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "e827bc0c-fe8b-5667-9150-51bb35278c78",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.3 (Password policy: length, character classes, change distance, and lifetime) tests this requirement on this device.",
@@ -682,7 +682,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.4 of Volume CCII, Chapter 03: Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation.\n\nUses: faz-202, ca-201, and admin-201. ca-201 stands in for the DoD PKI, and a certificate file on admin-201 stands in for the CAC.\n\nPositive test: From admin-201, open the GUI with the certificate of <LAB_PKI_ADMIN>: the logon succeeds, and the event log names the administrator.\n\nNegative test: Connect with no certificate: the unit refuses the session. Connect with a certificate that another CA issued, for example a self-signed one: refused. Revoke the administrator's certificate on ca-201, publish the list, and wait until the unit has fetched it: the logon is refused.\n\nEvidence: The CA, the revocation list, and the administrator from show, the event log lines for the successful and the refused logons, and the revocation list with the revoked serial number.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -705,8 +705,8 @@
             "CCI-000765"
           ],
           "reference_identifier": "0",
-          "uuid": "4e4230b3-609d-53fa-8057-380b48a5696d",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "0a7964c3-996c-5126-a5f7-f01422a17b97",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.4 (Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation) tests this requirement on this device.",
@@ -732,7 +732,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.4 of Volume CCII, Chapter 03: Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation.\n\nUses: faz-202, ca-201, and admin-201. ca-201 stands in for the DoD PKI, and a certificate file on admin-201 stands in for the CAC.\n\nPositive test: From admin-201, open the GUI with the certificate of <LAB_PKI_ADMIN>: the logon succeeds, and the event log names the administrator.\n\nNegative test: Connect with no certificate: the unit refuses the session. Connect with a certificate that another CA issued, for example a self-signed one: refused. Revoke the administrator's certificate on ca-201, publish the list, and wait until the unit has fetched it: the logon is refused.\n\nEvidence: The CA, the revocation list, and the administrator from show, the event log lines for the successful and the refused logons, and the revocation list with the revoked serial number.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -755,8 +755,8 @@
             "CCI-000185"
           ],
           "reference_identifier": "0",
-          "uuid": "36f838fc-9167-543b-93d6-9e5705ddc99a",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "09fd6cff-ff80-5100-931e-6db1d1350512",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.4 (Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation) tests this requirement on this device.",
@@ -782,7 +782,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.4 of Volume CCII, Chapter 03: Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation.\n\nUses: faz-202, ca-201, and admin-201. ca-201 stands in for the DoD PKI, and a certificate file on admin-201 stands in for the CAC.\n\nPositive test: From admin-201, open the GUI with the certificate of <LAB_PKI_ADMIN>: the logon succeeds, and the event log names the administrator.\n\nNegative test: Connect with no certificate: the unit refuses the session. Connect with a certificate that another CA issued, for example a self-signed one: refused. Revoke the administrator's certificate on ca-201, publish the list, and wait until the unit has fetched it: the logon is refused.\n\nEvidence: The CA, the revocation list, and the administrator from show, the event log lines for the successful and the refused logons, and the revocation list with the revoked serial number.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -805,8 +805,8 @@
             "CCI-001953"
           ],
           "reference_identifier": "0",
-          "uuid": "de147656-616f-5751-b5ae-1eec4e8b482d",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "95b71de1-c6de-50a9-b94e-8d8b153b23d3",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.4 (Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation) tests this requirement on this device.",
@@ -832,7 +832,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.4 of Volume CCII, Chapter 03: Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation.\n\nUses: faz-202, ca-201, and admin-201. ca-201 stands in for the DoD PKI, and a certificate file on admin-201 stands in for the CAC.\n\nPositive test: From admin-201, open the GUI with the certificate of <LAB_PKI_ADMIN>: the logon succeeds, and the event log names the administrator.\n\nNegative test: Connect with no certificate: the unit refuses the session. Connect with a certificate that another CA issued, for example a self-signed one: refused. Revoke the administrator's certificate on ca-201, publish the list, and wait until the unit has fetched it: the logon is refused.\n\nEvidence: The CA, the revocation list, and the administrator from show, the event log lines for the successful and the refused logons, and the revocation list with the revoked serial number.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -855,8 +855,8 @@
             "CCI-002470"
           ],
           "reference_identifier": "0",
-          "uuid": "47f8b782-004a-5420-959e-5db3bcadaf78",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "7b9d0f9d-97bb-54c5-bac7-e940c5c37a89",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.4 (Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation) tests this requirement on this device.",
@@ -882,7 +882,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.4 of Volume CCII, Chapter 03: Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation.\n\nUses: faz-202, ca-201, and admin-201. ca-201 stands in for the DoD PKI, and a certificate file on admin-201 stands in for the CAC.\n\nPositive test: From admin-201, open the GUI with the certificate of <LAB_PKI_ADMIN>: the logon succeeds, and the event log names the administrator.\n\nNegative test: Connect with no certificate: the unit refuses the session. Connect with a certificate that another CA issued, for example a self-signed one: refused. Revoke the administrator's certificate on ca-201, publish the list, and wait until the unit has fetched it: the logon is refused.\n\nEvidence: The CA, the revocation list, and the administrator from show, the event log lines for the successful and the refused logons, and the revocation list with the revoked serial number.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -905,8 +905,8 @@
             "CCI-004909"
           ],
           "reference_identifier": "0",
-          "uuid": "3043b5b0-18f4-5558-a0f9-9635f6e5ffdc",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "5f46aed0-c3f0-56e9-bc91-5879a20627c4",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.4 (Certificates and multifactor authentication: PKI administrators, trust anchors, and revocation) tests this requirement on this device.",
@@ -932,7 +932,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.5 of Volume CCII, Chapter 03: The log server's own audit records: accounts, logons, and event types.\n\nUses: faz-202 and admin-201.\n\nPositive test: Create a local test account, log on with it, and log off. The event log has a record for the account creation and one each for the logon and the logoff. Each record names the type of event, the administrator, and the time. Fail one logon with a wrong password: the event log records the failed attempt too.\n\nNegative test: Set the status of the local event log to disable, create a second test account, and confirm that no record is written. This shows that the records depend on the setting. Enable the log again.\n\nEvidence: The event log records for the account creation, the successful logon, the failed logon, and the logoff, and the setting from show, with its status from get, because enable is the default.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -955,8 +955,8 @@
             "CCI-000018"
           ],
           "reference_identifier": "0",
-          "uuid": "36894285-7504-5941-9313-f089d8f81771",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "2ab5651b-cf49-5c20-bae9-7d9071c18f5a",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.5 (The log server's own audit records: accounts, logons, and event types) tests this requirement on this device.",
@@ -982,7 +982,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.5 of Volume CCII, Chapter 03: The log server's own audit records: accounts, logons, and event types.\n\nUses: faz-202 and admin-201.\n\nPositive test: Create a local test account, log on with it, and log off. The event log has a record for the account creation and one each for the logon and the logoff. Each record names the type of event, the administrator, and the time. Fail one logon with a wrong password: the event log records the failed attempt too.\n\nNegative test: Set the status of the local event log to disable, create a second test account, and confirm that no record is written. This shows that the records depend on the setting. Enable the log again.\n\nEvidence: The event log records for the account creation, the successful logon, the failed logon, and the logoff, and the setting from show, with its status from get, because enable is the default.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1005,8 +1005,8 @@
             "CCI-000130"
           ],
           "reference_identifier": "0",
-          "uuid": "562b78ba-820c-5fc8-b56d-e72571f9a7b3",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "7bbf3f4d-f263-542e-abe2-4200b52b9e48",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.5 (The log server's own audit records: accounts, logons, and event types) tests this requirement on this device.",
@@ -1032,7 +1032,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.5 of Volume CCII, Chapter 03: The log server's own audit records: accounts, logons, and event types.\n\nUses: faz-202 and admin-201.\n\nPositive test: Create a local test account, log on with it, and log off. The event log has a record for the account creation and one each for the logon and the logoff. Each record names the type of event, the administrator, and the time. Fail one logon with a wrong password: the event log records the failed attempt too.\n\nNegative test: Set the status of the local event log to disable, create a second test account, and confirm that no record is written. This shows that the records depend on the setting. Enable the log again.\n\nEvidence: The event log records for the account creation, the successful logon, the failed logon, and the logoff, and the setting from show, with its status from get, because enable is the default.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1055,8 +1055,8 @@
             "CCI-000172"
           ],
           "reference_identifier": "0",
-          "uuid": "63b9fa64-df66-5161-8942-d90a536c6301",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "099057ea-214e-5110-a02e-208393ea7aee",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.5 (The log server's own audit records: accounts, logons, and event types) tests this requirement on this device.",
@@ -1082,7 +1082,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.6 of Volume CCII, Chapter 03: Cryptography and key protection: FIPS-CC mode, strong ciphers, and private data encryption.\n\nUses: faz-202 with its hypervisor console, and admin-201.\n\nPositive test: From admin-201, an HTTPS session with TLS 1.2 and a strong cipher succeeds, and an SSH session with a current client succeeds. After step 3, the unit reports that FIPS-CC mode is enabled.\n\nNegative test: From admin-201, try TLS 1.0 and TLS 1.1 against port 443, and then a low-strength cipher, for example with openssl s_client: the unit refuses each handshake. Try step 3 over SSH instead of the console: the unit does not offer the option.\n\nEvidence: The settings from show, and from get system global the values of global-ssl-protocol, ssl-low-encryption, and enc-algorithm, which step 1 sets to their defaults, the transcripts of the accepted and the refused handshakes, and the status output that shows FIPS-CC mode.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1105,8 +1105,8 @@
             "CCI-002450"
           ],
           "reference_identifier": "0",
-          "uuid": "aef878e9-2230-5885-8163-94b1d2a59c8c",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "805c8406-abd5-5ff5-8756-69eebf84ef08",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.6 (Cryptography and key protection: FIPS-CC mode, strong ciphers, and private data encryption) tests this requirement on this device.",
@@ -1132,7 +1132,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.6 of Volume CCII, Chapter 03: Cryptography and key protection: FIPS-CC mode, strong ciphers, and private data encryption.\n\nUses: faz-202 with its hypervisor console, and admin-201.\n\nPositive test: From admin-201, an HTTPS session with TLS 1.2 and a strong cipher succeeds, and an SSH session with a current client succeeds. After step 3, the unit reports that FIPS-CC mode is enabled.\n\nNegative test: From admin-201, try TLS 1.0 and TLS 1.1 against port 443, and then a low-strength cipher, for example with openssl s_client: the unit refuses each handshake. Try step 3 over SSH instead of the console: the unit does not offer the option.\n\nEvidence: The settings from show, and from get system global the values of global-ssl-protocol, ssl-low-encryption, and enc-algorithm, which step 1 sets to their defaults, the transcripts of the accepted and the refused handshakes, and the status output that shows FIPS-CC mode.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1155,8 +1155,8 @@
             "CCI-004910"
           ],
           "reference_identifier": "0",
-          "uuid": "8690043a-9f72-50e4-8e0c-df37c7a4cb41",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "3f772c2b-fd44-5545-a803-cbc239fda264",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.6 (Cryptography and key protection: FIPS-CC mode, strong ciphers, and private data encryption) tests this requirement on this device.",
@@ -1182,7 +1182,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.7 of Volume CCII, Chapter 03: Time: authenticated NTP and receipt time stamps.\n\nUses: faz-202, ntp-201a, ntp-201b, and fgt-202.\n\nPositive test: The time that get system status shows on faz-202 is within one second of ntp-201a. A log from fgt-202 arrives with a receipt time stamp that maps to UTC and is within one second of the time the device gave the record.\n\nNegative test: Change the key on faz-202 to a wrong value: the unit no longer takes time from that server. Record how the unit shows it. Then stop NTP on fgt-202 and set its clock several minutes off: the device time and the receipt time of its next record differ, which is why both must use the same source. Put both settings back.\n\nEvidence: The NTP settings from show, and the status from get, because enable is the default, the two time comparisons, one record with its device time and its receipt time, and the key type sha256.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1205,8 +1205,8 @@
             "CCI-004922"
           ],
           "reference_identifier": "0",
-          "uuid": "0d15fb1c-0971-5e45-b8f6-5ba2fa4733a2",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "a5c219b0-1c31-506f-b1f5-ca6a8a72c76e",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.7 (Time: authenticated NTP and receipt time stamps) tests this requirement on this device.",
@@ -1232,7 +1232,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.7 of Volume CCII, Chapter 03: Time: authenticated NTP and receipt time stamps.\n\nUses: faz-202, ntp-201a, ntp-201b, and fgt-202.\n\nPositive test: The time that get system status shows on faz-202 is within one second of ntp-201a. A log from fgt-202 arrives with a receipt time stamp that maps to UTC and is within one second of the time the device gave the record.\n\nNegative test: Change the key on faz-202 to a wrong value: the unit no longer takes time from that server. Record how the unit shows it. Then stop NTP on fgt-202 and set its clock several minutes off: the device time and the receipt time of its next record differ, which is why both must use the same source. Put both settings back.\n\nEvidence: The NTP settings from show, and the status from get, because enable is the default, the two time comparisons, one record with its device time and its receipt time, and the key type sha256.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1255,8 +1255,8 @@
             "CCI-000174"
           ],
           "reference_identifier": "0",
-          "uuid": "0c906102-915a-578b-8b25-084aacdcff92",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "2647198d-1be9-576f-a982-ed25d0b2926c",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.7 (Time: authenticated NTP and receipt time stamps) tests this requirement on this device.",
@@ -1282,7 +1282,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.7 of Volume CCII, Chapter 03: Time: authenticated NTP and receipt time stamps.\n\nUses: faz-202, ntp-201a, ntp-201b, and fgt-202.\n\nPositive test: The time that get system status shows on faz-202 is within one second of ntp-201a. A log from fgt-202 arrives with a receipt time stamp that maps to UTC and is within one second of the time the device gave the record.\n\nNegative test: Change the key on faz-202 to a wrong value: the unit no longer takes time from that server. Record how the unit shows it. Then stop NTP on fgt-202 and set its clock several minutes off: the device time and the receipt time of its next record differ, which is why both must use the same source. Put both settings back.\n\nEvidence: The NTP settings from show, and the status from get, because enable is the default, the two time comparisons, one record with its device time and its receipt time, and the key type sha256.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1305,8 +1305,8 @@
             "CCI-001890"
           ],
           "reference_identifier": "0",
-          "uuid": "583bcf35-a167-5b75-a331-0760bf306a69",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "e0b8fe2e-7f00-5ca8-a517-ed8ec9089c4b",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.7 (Time: authenticated NTP and receipt time stamps) tests this requirement on this device.",
@@ -1332,7 +1332,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.8 of Volume CCII, Chapter 03: Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes.\n\nUses: faz-202, fgt-202, admin-201 as the syslog source, and ca-201.\n\nPositive test: Cause a log on fgt-202, for example with a logon: the record appears in Log View with fgt-202 as its source. From admin-201, send a new syslog message over TLS to port 6514 with the client certificate from Lab 999.1, which the trusted-client entry names: the record is stored with admin-201 as its source and with its fields parsed.\n\nNegative test: From admin-201, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, then with a certificate of another CA, and then with the certificate from step 4, which ca-201 issued and which is valid, but which no trusted-client entry matches: the unit refuses all three. The third refusal is what separates strict mode from basic mode, the default, which the CLI Reference describes as verifying the client certificate by a trusted CA. Point a device that is not authorized at faz-202: it is listed as unauthorized, and none of its logs is stored.\n\nEvidence: The settings from show, with the CA certificate, the revocation list, and the trusted-client entry, and from get system global and get system log settings the values that the lab sets to their defaults (oftp-ssl-protocol, enc-algorithm, unencrypted-logging-tcp, and unencrypted-logging-udp), the output of diagnose dvm device list, one stored record of each source with its source and fields, and the refused attempts with their times.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1355,8 +1355,8 @@
             "CCI-000174"
           ],
           "reference_identifier": "0",
-          "uuid": "130de8a4-770f-504b-94e3-9cb9bec65389",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "d2000299-ba7f-5f90-8488-f047b2c15af8",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.8 (Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes) tests this requirement on this device.",
@@ -1382,7 +1382,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.8 of Volume CCII, Chapter 03: Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes.\n\nUses: faz-202, fgt-202, admin-201 as the syslog source, and ca-201.\n\nPositive test: Cause a log on fgt-202, for example with a logon: the record appears in Log View with fgt-202 as its source. From admin-201, send a new syslog message over TLS to port 6514 with the client certificate from Lab 999.1, which the trusted-client entry names: the record is stored with admin-201 as its source and with its fields parsed.\n\nNegative test: From admin-201, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, then with a certificate of another CA, and then with the certificate from step 4, which ca-201 issued and which is valid, but which no trusted-client entry matches: the unit refuses all three. The third refusal is what separates strict mode from basic mode, the default, which the CLI Reference describes as verifying the client certificate by a trusted CA. Point a device that is not authorized at faz-202: it is listed as unauthorized, and none of its logs is stored.\n\nEvidence: The settings from show, with the CA certificate, the revocation list, and the trusted-client entry, and from get system global and get system log settings the values that the lab sets to their defaults (oftp-ssl-protocol, enc-algorithm, unencrypted-logging-tcp, and unencrypted-logging-udp), the output of diagnose dvm device list, one stored record of each source with its source and fields, and the refused attempts with their times.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1405,8 +1405,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "fdce7ed3-a141-5063-bde5-34199a1de889",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "62b5054f-17ee-5448-ae28-5cfe0500dfa8",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.8 (Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes) tests this requirement on this device.",
@@ -1432,7 +1432,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.8 of Volume CCII, Chapter 03: Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes.\n\nUses: faz-202, fgt-202, admin-201 as the syslog source, and ca-201.\n\nPositive test: Cause a log on fgt-202, for example with a logon: the record appears in Log View with fgt-202 as its source. From admin-201, send a new syslog message over TLS to port 6514 with the client certificate from Lab 999.1, which the trusted-client entry names: the record is stored with admin-201 as its source and with its fields parsed.\n\nNegative test: From admin-201, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, then with a certificate of another CA, and then with the certificate from step 4, which ca-201 issued and which is valid, but which no trusted-client entry matches: the unit refuses all three. The third refusal is what separates strict mode from basic mode, the default, which the CLI Reference describes as verifying the client certificate by a trusted CA. Point a device that is not authorized at faz-202: it is listed as unauthorized, and none of its logs is stored.\n\nEvidence: The settings from show, with the CA certificate, the revocation list, and the trusted-client entry, and from get system global and get system log settings the values that the lab sets to their defaults (oftp-ssl-protocol, enc-algorithm, unencrypted-logging-tcp, and unencrypted-logging-udp), the output of diagnose dvm device list, one stored record of each source with its source and fields, and the refused attempts with their times.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1455,8 +1455,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "cecacef3-c1a3-5ed9-b6c4-966be4b9bbbd",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "e82442e6-212d-528a-9753-004f5845f7f4",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.8 (Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes) tests this requirement on this device.",
@@ -1482,7 +1482,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.8 of Volume CCII, Chapter 03: Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes.\n\nUses: faz-202, fgt-202, admin-201 as the syslog source, and ca-201.\n\nPositive test: Cause a log on fgt-202, for example with a logon: the record appears in Log View with fgt-202 as its source. From admin-201, send a new syslog message over TLS to port 6514 with the client certificate from Lab 999.1, which the trusted-client entry names: the record is stored with admin-201 as its source and with its fields parsed.\n\nNegative test: From admin-201, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, then with a certificate of another CA, and then with the certificate from step 4, which ca-201 issued and which is valid, but which no trusted-client entry matches: the unit refuses all three. The third refusal is what separates strict mode from basic mode, the default, which the CLI Reference describes as verifying the client certificate by a trusted CA. Point a device that is not authorized at faz-202: it is listed as unauthorized, and none of its logs is stored.\n\nEvidence: The settings from show, with the CA certificate, the revocation list, and the trusted-client entry, and from get system global and get system log settings the values that the lab sets to their defaults (oftp-ssl-protocol, enc-algorithm, unencrypted-logging-tcp, and unencrypted-logging-udp), the output of diagnose dvm device list, one stored record of each source with its source and fields, and the refused attempts with their times.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1505,8 +1505,8 @@
             "CCI-002418"
           ],
           "reference_identifier": "0",
-          "uuid": "e138efe7-b114-5084-8991-791b9569ce5e",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "ca80bd25-b2af-53cd-9f66-b4637f8ef1b8",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.8 (Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes) tests this requirement on this device.",
@@ -1532,7 +1532,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.8 of Volume CCII, Chapter 03: Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes.\n\nUses: faz-202, fgt-202, admin-201 as the syslog source, and ca-201.\n\nPositive test: Cause a log on fgt-202, for example with a logon: the record appears in Log View with fgt-202 as its source. From admin-201, send a new syslog message over TLS to port 6514 with the client certificate from Lab 999.1, which the trusted-client entry names: the record is stored with admin-201 as its source and with its fields parsed.\n\nNegative test: From admin-201, send syslog over UDP port 514 and then over plain TCP: neither message is stored. Send over TLS with no certificate, then with a certificate of another CA, and then with the certificate from step 4, which ca-201 issued and which is valid, but which no trusted-client entry matches: the unit refuses all three. The third refusal is what separates strict mode from basic mode, the default, which the CLI Reference describes as verifying the client certificate by a trusted CA. Point a device that is not authorized at faz-202: it is listed as unauthorized, and none of its logs is stored.\n\nEvidence: The settings from show, with the CA certificate, the revocation list, and the trusted-client entry, and from get system global and get system log settings the values that the lab sets to their defaults (oftp-ssl-protocol, enc-algorithm, unencrypted-logging-tcp, and unencrypted-logging-udp), the output of diagnose dvm device list, one stored record of each source with its source and fields, and the refused attempts with their times.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1555,8 +1555,8 @@
             "CCI-000169"
           ],
           "reference_identifier": "0",
-          "uuid": "124b667a-5456-5e90-a32a-4dfde46449c4",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "2e71092a-2d1a-57d2-b528-a0ff14dc0271",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.8 (Receiving logs: authorized sources, TLS, TCP, source identity, and record attributes) tests this requirement on this device.",
@@ -1582,7 +1582,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.9 of Volume CCII, Chapter 03: Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools.\n\nUses: faz-202, fgt-202, and admin-201.\n\nPositive test: After the logs of fgt-202 have rolled into a file, execute log-integrity <DEVICE> <VDOM> <LOG_FILE> reports that the file is intact. <LAB_READER>, with the profile lab-readonly, reads the logs and the reports. <LAB_MASKED>, with the profile lab-masked, sees the masked fields hidden.\n\nNegative test: <LAB_READER> cannot delete logs and cannot change a log setting. <LAB_NOLOG>, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete fgt-202 from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.\n\nEvidence: The settings from show, the output of execute log-integrity, the refused actions of each profile, and the logs of fgt-202 that remain after the device was deleted. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1605,8 +1605,8 @@
             "CCI-000166"
           ],
           "reference_identifier": "0",
-          "uuid": "66508ee9-89f6-5e19-93c0-39bcf05da507",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "671c891f-5095-5120-9d51-cde01da620a3",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.9 (Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools) tests this requirement on this device.",
@@ -1632,7 +1632,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.9 of Volume CCII, Chapter 03: Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools.\n\nUses: faz-202, fgt-202, and admin-201.\n\nPositive test: After the logs of fgt-202 have rolled into a file, execute log-integrity <DEVICE> <VDOM> <LOG_FILE> reports that the file is intact. <LAB_READER>, with the profile lab-readonly, reads the logs and the reports. <LAB_MASKED>, with the profile lab-masked, sees the masked fields hidden.\n\nNegative test: <LAB_READER> cannot delete logs and cannot change a log setting. <LAB_NOLOG>, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete fgt-202 from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.\n\nEvidence: The settings from show, the output of execute log-integrity, the refused actions of each profile, and the logs of fgt-202 that remain after the device was deleted. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1655,8 +1655,8 @@
             "CCI-000162"
           ],
           "reference_identifier": "0",
-          "uuid": "63eaa37b-712b-5eee-a36e-2c822a08f1b2",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "310873e3-a652-51ee-8998-be08f500b7fd",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.9 (Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools) tests this requirement on this device.",
@@ -1682,7 +1682,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.9 of Volume CCII, Chapter 03: Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools.\n\nUses: faz-202, fgt-202, and admin-201.\n\nPositive test: After the logs of fgt-202 have rolled into a file, execute log-integrity <DEVICE> <VDOM> <LOG_FILE> reports that the file is intact. <LAB_READER>, with the profile lab-readonly, reads the logs and the reports. <LAB_MASKED>, with the profile lab-masked, sees the masked fields hidden.\n\nNegative test: <LAB_READER> cannot delete logs and cannot change a log setting. <LAB_NOLOG>, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete fgt-202 from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.\n\nEvidence: The settings from show, the output of execute log-integrity, the refused actions of each profile, and the logs of fgt-202 that remain after the device was deleted. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1705,8 +1705,8 @@
             "CCI-000163"
           ],
           "reference_identifier": "0",
-          "uuid": "13a7d968-870f-550d-b37d-3f346f717aa0",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "d35944e5-c5ed-56a5-a232-a4a9a4ad3b14",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.9 (Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools) tests this requirement on this device.",
@@ -1732,7 +1732,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.9 of Volume CCII, Chapter 03: Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools.\n\nUses: faz-202, fgt-202, and admin-201.\n\nPositive test: After the logs of fgt-202 have rolled into a file, execute log-integrity <DEVICE> <VDOM> <LOG_FILE> reports that the file is intact. <LAB_READER>, with the profile lab-readonly, reads the logs and the reports. <LAB_MASKED>, with the profile lab-masked, sees the masked fields hidden.\n\nNegative test: <LAB_READER> cannot delete logs and cannot change a log setting. <LAB_NOLOG>, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete fgt-202 from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.\n\nEvidence: The settings from show, the output of execute log-integrity, the refused actions of each profile, and the logs of fgt-202 that remain after the device was deleted. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1755,8 +1755,8 @@
             "CCI-000164"
           ],
           "reference_identifier": "0",
-          "uuid": "9f616047-a5f4-564e-b827-40ca2b82c338",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "68880db8-f0a5-5bb1-8fac-c2da184058b8",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.9 (Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools) tests this requirement on this device.",
@@ -1782,7 +1782,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.9 of Volume CCII, Chapter 03: Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools.\n\nUses: faz-202, fgt-202, and admin-201.\n\nPositive test: After the logs of fgt-202 have rolled into a file, execute log-integrity <DEVICE> <VDOM> <LOG_FILE> reports that the file is intact. <LAB_READER>, with the profile lab-readonly, reads the logs and the reports. <LAB_MASKED>, with the profile lab-masked, sees the masked fields hidden.\n\nNegative test: <LAB_READER> cannot delete logs and cannot change a log setting. <LAB_NOLOG>, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete fgt-202 from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.\n\nEvidence: The settings from show, the output of execute log-integrity, the refused actions of each profile, and the logs of fgt-202 that remain after the device was deleted. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1805,8 +1805,8 @@
             "CCI-001493"
           ],
           "reference_identifier": "0",
-          "uuid": "6d15291d-6e9d-52ba-a3a7-4515f335a570",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "50e27d41-2a90-575d-bc9c-e9f16d5f39a7",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.9 (Protecting stored logs: integrity, reading, modification, deletion, and the analysis tools) tests this requirement on this device.",
@@ -1832,7 +1832,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.10 of Volume CCII, Chapter 03: Retention and storage: data policy, automatic deletion, and the 75 percent alert.\n\nUses: faz-202, fgt-202, mail-202, and admin-201.\n\nPositive test: Send logs from fgt-202 until the ADOM passes 75 percent of its quota: the unit writes the disk quota record, and an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on mail-202. If you did not know <DISK_ALERT_TEXT> before, set it from that record now, and wait for the next record or pass the level again. The retention periods you set are shown in the data policy.\n\nNegative test: Log on as <LAB_READER>, whose profile lab-readonly grants no system setting: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.\n\nEvidence: The data policy, the auto-delete, locallog, mail, and alert-event settings from show, the disk quota record, the alert email in each of the two mailboxes with its time, the storage level at that time, and the refused change of the read-only administrator.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1855,8 +1855,8 @@
             "CCI-000171"
           ],
           "reference_identifier": "0",
-          "uuid": "2ad3cd19-0c57-5b5d-aa4b-d755da697a21",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "00d30b6b-299e-595f-8ee5-6abf7aff37d4",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.10 (Retention and storage: data policy, automatic deletion, and the 75 percent alert) tests this requirement on this device.",
@@ -1882,7 +1882,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.10 of Volume CCII, Chapter 03: Retention and storage: data policy, automatic deletion, and the 75 percent alert.\n\nUses: faz-202, fgt-202, mail-202, and admin-201.\n\nPositive test: Send logs from fgt-202 until the ADOM passes 75 percent of its quota: the unit writes the disk quota record, and an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on mail-202. If you did not know <DISK_ALERT_TEXT> before, set it from that record now, and wait for the next record or pass the level again. The retention periods you set are shown in the data policy.\n\nNegative test: Log on as <LAB_READER>, whose profile lab-readonly grants no system setting: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.\n\nEvidence: The data policy, the auto-delete, locallog, mail, and alert-event settings from show, the disk quota record, the alert email in each of the two mailboxes with its time, the storage level at that time, and the refused change of the read-only administrator.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1906,8 +1906,8 @@
             "CCI-000130"
           ],
           "reference_identifier": "0",
-          "uuid": "95a82bcf-085f-5a2c-8815-599178691d7e",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "f9c33418-b38b-52e1-86be-fe53fc821401",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.10 (Retention and storage: data policy, automatic deletion, and the 75 percent alert) tests this requirement on this device.",
@@ -1933,7 +1933,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.10 of Volume CCII, Chapter 03: Retention and storage: data policy, automatic deletion, and the 75 percent alert.\n\nUses: faz-202, fgt-202, mail-202, and admin-201.\n\nPositive test: Send logs from fgt-202 until the ADOM passes 75 percent of its quota: the unit writes the disk quota record, and an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on mail-202. If you did not know <DISK_ALERT_TEXT> before, set it from that record now, and wait for the next record or pass the level again. The retention periods you set are shown in the data policy.\n\nNegative test: Log on as <LAB_READER>, whose profile lab-readonly grants no system setting: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.\n\nEvidence: The data policy, the auto-delete, locallog, mail, and alert-event settings from show, the disk quota record, the alert email in each of the two mailboxes with its time, the storage level at that time, and the refused change of the read-only administrator.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -1956,8 +1956,8 @@
             "CCI-001855"
           ],
           "reference_identifier": "0",
-          "uuid": "eb932df1-8b09-539a-97c9-969686e9d68a",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "6d54f825-e89d-5737-b066-c01c0e89bb91",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.10 (Retention and storage: data policy, automatic deletion, and the 75 percent alert) tests this requirement on this device.",
@@ -1983,7 +1983,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.11 of Volume CCII, Chapter 03: Off-loading and backup: log forwarding, weekly backup, and aggregation.\n\nUses: faz-202, fgt-202, syslog-201a, ca-201 for the first step, and files-201. The aggregation step also needs faz-202b, which is optional.\n\nPositive test: A log caused on fgt-202 appears on syslog-201a within seconds, received over TLS on TCP. The backup files appear in the directory on files-201. With faz-202b, logs that it collected appear on faz-202.\n\nNegative test: A capture on syslog-201a shows no log from faz-202 over UDP or in clear text. Run the backup with a wrong password: it fails, the unit reports the failure, and the earlier backup files remain.\n\nEvidence: The forwarding settings and the CA certificate from show, one record on faz-202 and the same record on syslog-201a with both times, the capture of the negative test, the list of backup files on files-201 with their dates, and the failed backup.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2006,8 +2006,8 @@
             "CCI-001851"
           ],
           "reference_identifier": "0",
-          "uuid": "7c4c5ba1-1a43-5435-b852-4de1bb5e5083",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "435b5747-41bf-5091-a40e-593e0441459c",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.11 (Off-loading and backup: log forwarding, weekly backup, and aggregation) tests this requirement on this device.",
@@ -2033,7 +2033,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.11 of Volume CCII, Chapter 03: Off-loading and backup: log forwarding, weekly backup, and aggregation.\n\nUses: faz-202, fgt-202, syslog-201a, ca-201 for the first step, and files-201. The aggregation step also needs faz-202b, which is optional.\n\nPositive test: A log caused on fgt-202 appears on syslog-201a within seconds, received over TLS on TCP. The backup files appear in the directory on files-201. With faz-202b, logs that it collected appear on faz-202.\n\nNegative test: A capture on syslog-201a shows no log from faz-202 over UDP or in clear text. Run the backup with a wrong password: it fails, the unit reports the failure, and the earlier backup files remain.\n\nEvidence: The forwarding settings and the CA certificate from show, one record on faz-202 and the same record on syslog-201a with both times, the capture of the negative test, the list of backup files on files-201 with their dates, and the failed backup.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2056,8 +2056,8 @@
             "CCI-001851"
           ],
           "reference_identifier": "0",
-          "uuid": "e6c2b45b-71f1-5b13-9b5b-4ed9f2a656a6",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "ee740041-c52a-5ef8-b622-38dc4614bed2",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.11 (Off-loading and backup: log forwarding, weekly backup, and aggregation) tests this requirement on this device.",
@@ -2083,7 +2083,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.11 of Volume CCII, Chapter 03: Off-loading and backup: log forwarding, weekly backup, and aggregation.\n\nUses: faz-202, fgt-202, syslog-201a, ca-201 for the first step, and files-201. The aggregation step also needs faz-202b, which is optional.\n\nPositive test: A log caused on fgt-202 appears on syslog-201a within seconds, received over TLS on TCP. The backup files appear in the directory on files-201. With faz-202b, logs that it collected appear on faz-202.\n\nNegative test: A capture on syslog-201a shows no log from faz-202 over UDP or in clear text. Run the backup with a wrong password: it fails, the unit reports the failure, and the earlier backup files remain.\n\nEvidence: The forwarding settings and the CA certificate from show, one record on faz-202 and the same record on syslog-201a with both times, the capture of the negative test, the list of backup files on files-201 with their dates, and the failed backup.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2106,8 +2106,8 @@
             "CCI-001348"
           ],
           "reference_identifier": "0",
-          "uuid": "e59122d4-0b4c-59c3-8755-9be1b341241b",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "2b9fd2ed-c078-574d-ab78-e050387dfe76",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.11 (Off-loading and backup: log forwarding, weekly backup, and aggregation) tests this requirement on this device.",
@@ -2133,7 +2133,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.11 of Volume CCII, Chapter 03: Off-loading and backup: log forwarding, weekly backup, and aggregation.\n\nUses: faz-202, fgt-202, syslog-201a, ca-201 for the first step, and files-201. The aggregation step also needs faz-202b, which is optional.\n\nPositive test: A log caused on fgt-202 appears on syslog-201a within seconds, received over TLS on TCP. The backup files appear in the directory on files-201. With faz-202b, logs that it collected appear on faz-202.\n\nNegative test: A capture on syslog-201a shows no log from faz-202 over UDP or in clear text. Run the backup with a wrong password: it fails, the unit reports the failure, and the earlier backup files remain.\n\nEvidence: The forwarding settings and the CA certificate from show, one record on faz-202 and the same record on syslog-201a with both times, the capture of the negative test, the list of backup files on files-201 with their dates, and the failed backup.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2156,8 +2156,8 @@
             "CCI-000174"
           ],
           "reference_identifier": "0",
-          "uuid": "c54ab54e-ab93-5667-b3a6-fcb7e379281f",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "1baaccef-d50e-5cde-ad34-43d586990fea",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.11 (Off-loading and backup: log forwarding, weekly backup, and aggregation) tests this requirement on this device.",
@@ -2183,7 +2183,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.12 of Volume CCII, Chapter 03: Alerting: silent devices, attacks on several devices, event severity, and incidents.\n\nUses: faz-202, fgt-202, admin-201 as the second log source, ca-201 for the first step, and mail-202.\n\nPositive test: Stop the logs of fgt-202 for longer than the threshold: the event log records that the device is silent. If you did not know <NO_LOG_TEXT> before, set it from that record, and keep the device silent. With the next record, an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on mail-202. Cause the test event on fgt-202 and on admin-201: the handler raises one event with the severity you set, the email arrives, and an incident exists for it.\n\nNegative test: While fgt-202 logs normally, no alert about a silent device is sent. An event that does not match the handler raises nothing. Cause the test event on one device only, if your handler requires several: no event is raised.\n\nEvidence: The locallog, mail, and alert-event settings from show, the handler, the record of the silent device, the alert emails about the silent device and about the event, in both mailboxes, with their times, the event with its severity, and the incident with its time.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2206,8 +2206,8 @@
             "CCI-001858"
           ],
           "reference_identifier": "0",
-          "uuid": "05b2dcf5-6413-52b0-928a-4e556bad481a",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "b67ea221-9462-5799-a0d4-c458bde778ec",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.12 (Alerting: silent devices, attacks on several devices, event severity, and incidents) tests this requirement on this device.",
@@ -2233,7 +2233,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.12 of Volume CCII, Chapter 03: Alerting: silent devices, attacks on several devices, event severity, and incidents.\n\nUses: faz-202, fgt-202, admin-201 as the second log source, ca-201 for the first step, and mail-202.\n\nPositive test: Stop the logs of fgt-202 for longer than the threshold: the event log records that the device is silent. If you did not know <NO_LOG_TEXT> before, set it from that record, and keep the device silent. With the next record, an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on mail-202. Cause the test event on fgt-202 and on admin-201: the handler raises one event with the severity you set, the email arrives, and an incident exists for it.\n\nNegative test: While fgt-202 logs normally, no alert about a silent device is sent. An event that does not match the handler raises nothing. Cause the test event on one device only, if your handler requires several: no event is raised.\n\nEvidence: The locallog, mail, and alert-event settings from show, the handler, the record of the silent device, the alert emails about the silent device and about the event, in both mailboxes, with their times, the event with its severity, and the incident with its time.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2256,8 +2256,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "7ba28f14-c8cf-5821-8cdf-03c9b6c5a930",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "6df02de2-84ac-58a1-af96-238c7a92f489",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.12 (Alerting: silent devices, attacks on several devices, event severity, and incidents) tests this requirement on this device.",
@@ -2283,7 +2283,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.12 of Volume CCII, Chapter 03: Alerting: silent devices, attacks on several devices, event severity, and incidents.\n\nUses: faz-202, fgt-202, admin-201 as the second log source, ca-201 for the first step, and mail-202.\n\nPositive test: Stop the logs of fgt-202 for longer than the threshold: the event log records that the device is silent. If you did not know <NO_LOG_TEXT> before, set it from that record, and keep the device silent. With the next record, an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on mail-202. Cause the test event on fgt-202 and on admin-201: the handler raises one event with the severity you set, the email arrives, and an incident exists for it.\n\nNegative test: While fgt-202 logs normally, no alert about a silent device is sent. An event that does not match the handler raises nothing. Cause the test event on one device only, if your handler requires several: no event is raised.\n\nEvidence: The locallog, mail, and alert-event settings from show, the handler, the record of the silent device, the alert emails about the silent device and about the event, in both mailboxes, with their times, the event with its severity, and the incident with its time.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2306,8 +2306,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "2b98bf50-2291-556e-b5b4-6dc3d91ccfb9",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "28b62918-80ec-571e-aa46-aed4b9634a28",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.12 (Alerting: silent devices, attacks on several devices, event severity, and incidents) tests this requirement on this device.",
@@ -2333,7 +2333,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.12 of Volume CCII, Chapter 03: Alerting: silent devices, attacks on several devices, event severity, and incidents.\n\nUses: faz-202, fgt-202, admin-201 as the second log source, ca-201 for the first step, and mail-202.\n\nPositive test: Stop the logs of fgt-202 for longer than the threshold: the event log records that the device is silent. If you did not know <NO_LOG_TEXT> before, set it from that record, and keep the device silent. With the next record, an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on mail-202. Cause the test event on fgt-202 and on admin-201: the handler raises one event with the severity you set, the email arrives, and an incident exists for it.\n\nNegative test: While fgt-202 logs normally, no alert about a silent device is sent. An event that does not match the handler raises nothing. Cause the test event on one device only, if your handler requires several: no event is raised.\n\nEvidence: The locallog, mail, and alert-event settings from show, the handler, the record of the silent device, the alert emails about the silent device and about the event, in both mailboxes, with their times, the event with its severity, and the incident with its time.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2356,8 +2356,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "6551d215-6223-56b5-861f-9307b9683571",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "6e2b2493-f1f6-540c-961c-3bc73ebc1c0b",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.12 (Alerting: silent devices, attacks on several devices, event severity, and incidents) tests this requirement on this device.",
@@ -2383,7 +2383,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2406,8 +2406,8 @@
             "CCI-000154"
           ],
           "reference_identifier": "0",
-          "uuid": "c233ea79-ba5d-5d6a-a608-14d0f7773012",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "f8b9b325-4773-5746-8bf3-0687b8f882f4",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2433,7 +2433,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2456,8 +2456,8 @@
             "CCI-000158"
           ],
           "reference_identifier": "0",
-          "uuid": "e597d5fe-adb4-53fa-bf48-27d61220e867",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "27b3a0f7-92c7-581d-adba-eac619f143d7",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2483,7 +2483,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2506,8 +2506,8 @@
             "CCI-000366"
           ],
           "reference_identifier": "0",
-          "uuid": "969bfa6a-9138-5ad0-a5c5-002b68baddb9",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "24c0b3cd-ded6-5a23-b65f-016ea70ec233",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2533,7 +2533,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2556,8 +2556,8 @@
             "CCI-003821"
           ],
           "reference_identifier": "0",
-          "uuid": "c4bad3c3-fbb4-58de-a49a-186992fdec98",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "149122a6-e8cb-5774-ae15-d7641770be31",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2583,7 +2583,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2606,8 +2606,8 @@
             "CCI-003822"
           ],
           "reference_identifier": "0",
-          "uuid": "f3bd3461-4b2d-5dd5-a8ea-566a3318ee35",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "8fd9e807-865f-5547-a37d-75908c38f18d",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2633,7 +2633,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2656,8 +2656,8 @@
             "CCI-003826"
           ],
           "reference_identifier": "0",
-          "uuid": "3965c96e-cc08-5918-b02d-6be1c69d589a",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "48f94b94-10ac-5fde-a14c-bce2f08cbd74",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2683,7 +2683,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2706,8 +2706,8 @@
             "CCI-003827"
           ],
           "reference_identifier": "0",
-          "uuid": "7632178d-c4a9-545e-936f-30b79348a958",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "cd7f2d47-8d6f-5219-9a52-40eb8e6184d5",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2733,7 +2733,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.13 of Volume CCII, Chapter 03: Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports.\n\nUses: faz-202 with the logs of fgt-202 and admin-201, ca-201 for the first step, and admin-201 as the reviewer's workstation.\n\nPositive test: In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.\n\nNegative test: A filter for an event that did not happen returns nothing. <LAB_OTHER_ADOM>, an administrator of another ADOM, sees none of these records. <LAB_NOLOG>, whose profile does not grant the report viewer, cannot run a report.\n\nEvidence: The sql setting from show, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2756,8 +2756,8 @@
             "CCI-003830"
           ],
           "reference_identifier": "0",
-          "uuid": "55324aa0-6f60-5309-9141-25a511e5f0af",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "62c0a48f-17c4-543a-b206-5dd807c58237",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.13 (Analysis and reporting: correlation, FortiView, Log View, audit reduction, and reports) tests this requirement on this device.",
@@ -2783,7 +2783,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.14 of Volume CCII, Chapter 03: Software: supported release, security updates, and signed firmware.\n\nUses: faz-202, files-201, and admin-201.\n\nPositive test: The release of faz-202 is on the vendor's list of supported releases, and the patch record shows each security update installed within 30 days. If you run step 3, the unit installs the vendor's image and starts on the new release.\n\nNegative test: Change one byte of a copy of the image and try to load the copy: the unit refuses it. If the unit accepts an altered image, record that as a finding. A release that is no longer on the vendor's list is a finding, whatever the settings are.\n\nEvidence: The output of get system status and of the two diagnose commands, the vendor's list with its date, the patch record, and the refused image.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2806,8 +2806,8 @@
             "CCI-003376"
           ],
           "reference_identifier": "0",
-          "uuid": "a78898b3-a5a1-53fa-b4e6-9def4c265015",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "abf16e3e-6ab6-5fd4-be8e-7c1da4777b99",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.14 (Software: supported release, security updates, and signed firmware) tests this requirement on this device.",
@@ -2833,7 +2833,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.14 of Volume CCII, Chapter 03: Software: supported release, security updates, and signed firmware.\n\nUses: faz-202, files-201, and admin-201.\n\nPositive test: The release of faz-202 is on the vendor's list of supported releases, and the patch record shows each security update installed within 30 days. If you run step 3, the unit installs the vendor's image and starts on the new release.\n\nNegative test: Change one byte of a copy of the image and try to load the copy: the unit refuses it. If the unit accepts an altered image, record that as a finding. A release that is no longer on the vendor's list is a finding, whatever the settings are.\n\nEvidence: The output of get system status and of the two diagnose commands, the vendor's list with its date, the patch record, and the refused image.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2856,8 +2856,8 @@
             "CCI-002605"
           ],
           "reference_identifier": "0",
-          "uuid": "bfb2616c-2f5a-5923-8cf9-8dd814b52255",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "95d4fbe7-0f5b-5c7c-97a1-488ea2b286b8",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.14 (Software: supported release, security updates, and signed firmware) tests this requirement on this device.",
@@ -2883,7 +2883,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.14 of Volume CCII, Chapter 03: Software: supported release, security updates, and signed firmware.\n\nUses: faz-202, files-201, and admin-201.\n\nPositive test: The release of faz-202 is on the vendor's list of supported releases, and the patch record shows each security update installed within 30 days. If you run step 3, the unit installs the vendor's image and starts on the new release.\n\nNegative test: Change one byte of a copy of the image and try to load the copy: the unit refuses it. If the unit accepts an altered image, record that as a finding. A release that is no longer on the vendor's list is a finding, whatever the settings are.\n\nEvidence: The output of get system status and of the two diagnose commands, the vendor's list with its date, the patch record, and the refused image.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2906,8 +2906,8 @@
             "CCI-003992"
           ],
           "reference_identifier": "0",
-          "uuid": "2bd35a47-bbb4-5c9c-9e59-e5ecfde77894",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "296696ea-7229-5bf3-92ce-cc2b71058cff",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
           "comments": "Lab faz-3.14 (Software: supported release, security updates, and signed firmware) tests this requirement on this device.",
@@ -2933,7 +2933,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.15 of Volume CCII, Chapter 03: Gap: account inactivity, and SHA-2 signatures for SAML.\n\nUses: faz-202, radius-201a, ca-201 for the second step and for <SP_CERT> in step 4, admin-201, and, for step 4 and the SAML tests, the SAML identity provider of the program (P5), if there is one.\n\nPositive test: The set ? output of the first three contexts shows no inactivity option. With status enable (step 3, and step 4 if it runs), set ? in config system saml lists signature-algorithm and digest-method. <LAB_ADMIN> logs on to the GUI. Disable that administrator on radius-201a: the next logon to faz-202 is refused, which is how the inactivity rule is enforced. With an identity provider, <SSO_ADMIN> logs on through SAML with an assertion signed with RSA-SHA256, and the identity provider records a signed request with a SHA-256 signature.\n\nNegative test: The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. With an identity provider, and after the positive test has shown that <SSO_ADMIN> logs on with a correctly signed assertion, so that a refusal shows the signature check and not a missing account, make it send an assertion without a signature: the unit refuses the logon. Then make it sign the assertion with RSA-SHA1, and record whether the unit refuses the logon: the CLI Reference has no option for the algorithm that the unit accepts on an assertion, so if it accepts the logon, the verification side of the requirement stays an open finding. Without an identity provider, the lab has no negative test for SAML: record that.\n\nEvidence: The set ? output of the four contexts and of SAML on in step 3, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, if SAML is used, the SAML settings and the account <SSO_ADMIN> from show, from get system saml the values of signature-algorithm and digest-method, which step 4 sets to their defaults, and the set ? output of step 4, and the two dispositions: an open finding with a compensating control for inactivity, and, for SAML signatures, met for the unit's requests by the settings of step 4, met for assertions only if the unit refused the SHA-1 assertion, or not applicable while SAML is off.\n\nLab faz-3.15 is a gap lab. It shows that FortiAnalyzer cannot meet this requirement, and it tests a compensating control. This is a finding also when the lab passes. Record the compensating control as the mitigation.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -2956,11 +2956,11 @@
             "CCI-003627"
           ],
           "reference_identifier": "0",
-          "uuid": "98805fd5-ee50-56a2-8154-6bedd29c4e7c",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "a6fa345d-f79b-5b2e-9961-02daa94cd8cf",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab faz-3.15 (Gaps: account inactivity, and SHA-2 signatures for SAML on release 7.6) tests this requirement on this device. It is a gap lab.",
+          "comments": "Lab faz-3.15 (Gap: account inactivity, and SHA-2 signatures for SAML) tests this requirement on this device. It is a gap lab.",
           "finding_details": ""
         },
         {
@@ -2983,7 +2983,7 @@
           "weight": "10.0",
           "check_content": "Lab faz-3.15 of Volume CCII, Chapter 03: Gap: account inactivity, and SHA-2 signatures for SAML.\n\nUses: faz-202, radius-201a, ca-201 for the second step and for <SP_CERT> in step 4, admin-201, and, for step 4 and the SAML tests, the SAML identity provider of the program (P5), if there is one.\n\nPositive test: The set ? output of the first three contexts shows no inactivity option. With status enable (step 3, and step 4 if it runs), set ? in config system saml lists signature-algorithm and digest-method. <LAB_ADMIN> logs on to the GUI. Disable that administrator on radius-201a: the next logon to faz-202 is refused, which is how the inactivity rule is enforced. With an identity provider, <SSO_ADMIN> logs on through SAML with an assertion signed with RSA-SHA256, and the identity provider records a signed request with a SHA-256 signature.\n\nNegative test: The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. With an identity provider, and after the positive test has shown that <SSO_ADMIN> logs on with a correctly signed assertion, so that a refusal shows the signature check and not a missing account, make it send an assertion without a signature: the unit refuses the logon. Then make it sign the assertion with RSA-SHA1, and record whether the unit refuses the logon: the CLI Reference has no option for the algorithm that the unit accepts on an assertion, so if it accepts the logon, the verification side of the requirement stays an open finding. Without an identity provider, the lab has no negative test for SAML: record that.\n\nEvidence: The set ? output of the four contexts and of SAML on in step 3, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, if SAML is used, the SAML settings and the account <SSO_ADMIN> from show, from get system saml the values of signature-algorithm and digest-method, which step 4 sets to their defaults, and the set ? output of step 4, and the two dispositions: an open finding with a compensating control for inactivity, and, for SAML signatures, met for the unit's requests by the settings of step 4, met for assertions only if the unit refused the SHA-1 assertion, or not applicable while SAML is off.\n\nLab faz-3.15 is a gap lab. It shows that FortiAnalyzer cannot meet this requirement, and it tests a compensating control. This is a finding also when the lab passes. Record the compensating control as the mitigation.",
           "check_content_ref": {
-            "href": "EIE_FortiAnalyzer_Central_log_server_labs.xml",
+            "href": "EIE_FortiAnalyzer_CLS.xml",
             "name": "M"
           },
           "classification": "Unclassified",
@@ -3006,11 +3006,274 @@
             "CCI-000803"
           ],
           "reference_identifier": "0",
-          "uuid": "0dac3400-e221-5b3d-948a-ddd62cf894a2",
-          "stig_uuid": "87139166-f62f-5f9c-a068-4db4563ec460",
+          "uuid": "71952fd9-7d34-5e77-bfed-a0268f6285f4",
+          "stig_uuid": "4e53e23d-3f22-5524-86f0-19ffc3cb4c79",
           "status": "not_reviewed",
           "overrides": {},
-          "comments": "Lab faz-3.15 (Gaps: account inactivity, and SHA-2 signatures for SAML on release 7.6) tests this requirement on this device. It is a gap lab.",
+          "comments": "Lab faz-3.15 (Gap: account inactivity, and SHA-2 signatures for SAML) tests this requirement on this device. It is a gap lab.",
+          "finding_details": ""
+        }
+      ]
+    },
+    {
+      "stig_name": "EIE FortiAnalyzer NDM Lab Benchmark",
+      "display_name": "EIE FortiAnalyzer NDM Lab Benchmark",
+      "stig_id": "EIE_FortiAnalyzer_NDM",
+      "release_info": "Release: 1 Benchmark Date: 09 Dec 2026",
+      "version": "1",
+      "uuid": "e64a580b-534c-5a88-bfd7-5dcaea2319f2",
+      "reference_identifier": "0",
+      "size": 5,
+      "rules": [
+        {
+          "group_id_src": "V-FAZ-APP-000395-NDM-000310",
+          "group_tree": [
+            {
+              "id": "V-FAZ-APP-000395-NDM-000310",
+              "title": "SRG-APP-000395-NDM-000310",
+              "description": "<GroupDescription></GroupDescription>"
+            }
+          ],
+          "group_id": "V-FAZ-APP-000395-NDM-000310",
+          "severity": "medium",
+          "group_title": "Authenticate SNMP messages with a FIPS-validated HMAC.",
+          "rule_id_src": "SV-FAZ-APP-000395-NDM-000310r1_rule",
+          "rule_id": "SV-FAZ-APP-000395-NDM-000310r1",
+          "rule_version": "FAZ-ND-000010",
+          "rule_title": "Authenticate SNMP messages with a FIPS-validated HMAC.",
+          "fix_text": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nConfigure:\n1. Create an SNMPv3 user with SHA-2 authentication and AES privacy, for queries and notifications from nms-201.\n\n       config system snmp user\n           edit <SNMP_USER>\n               set security-level auth-priv\n               set auth-proto sha256\n               set priv-proto aes256\n               set notify-hosts 10.200.0.49\n               set queries enable\n       end\n\n2. Authenticate both NTP sources, ntp-201a and ntp-201b, as in Lab 3.7, with the key type sha256.\n3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. set protocol tls needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificates of both servers, and the baseline holds no CA certificate of ca-201. The servers take RADIUS over TLS on TCP port 2083, and the default of set port is 1812, so set the port, and name the CA certificate with set ca-cert. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry radius-201a also names radius-201b as its secondary server, with set secondary-server and set secondary-secret (CLI Reference, admin radius). set secondary-secret takes the secret that radius-201b shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from ca-201, so the same values fit both. From 7.6.8 the TACACS+ entry takes set protocol tls, set ca-cert, and set client-cert (7.6.9 CLI Reference, What's New for 7.6.8). If tacacs-201 takes TACACS+ over TLS with a certificate from ca-201 (Lab 999.1, step 3), keep the last two lines of the entry below, add set client-cert with a local certificate of the unit from ca-201, made by the steps that Lab 3.1, step 2 (Chapter 03) names (CLI Reference, certificate local), if the server asks the client for a certificate, and set the port if its TLS listener does not use 49, the default of set port. If it does not, leave the two lines out: the TACACS+ traffic then goes over TCP with the protection of the protocol only. Keep it on the Lab-Services segment, and record the limit.\n\n       config system admin radius\n           edit radius-201a\n               set server 10.200.0.42\n               set secret <SECRET>\n               set secondary-server 10.200.0.43\n               set secondary-secret <SECRET>\n               set protocol tls\n               set port 2083\n               set ca-cert lab-ca-201\n               set message-authenticator require\n       end\n       config system admin radius\n           edit radius-201b\n               set server 10.200.0.43\n               set secret <SECRET>\n               set protocol tls\n               set port 2083\n               set ca-cert lab-ca-201\n               set message-authenticator require\n       end\n       config system admin tacacs\n           edit tacacs-201\n               set server 10.200.0.44\n               set key <KEY>\n               set authorization enable\n               set protocol tls\n               set ca-cert lab-ca-201\n       end\n\n4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under config system admin user that names its server (CLI Reference, admin user), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. <LAB_ADMIN> logs on through the entry radius-201a, which has radius-201b as its secondary server, so both servers hold that administrator (Lab 999.1, step 2). Restricted_User is a predefined access profile, so the baseline holds it.\n\n       config system admin user\n           edit <LAB_ADMIN>\n               set user_type radius\n               set radius_server radius-201a\n               set profileid Restricted_User\n               set adom lab-202\n           next\n           edit <LAB_ADMIN_B>\n               set user_type radius\n               set radius_server radius-201b\n               set profileid Restricted_User\n               set adom lab-202\n           next\n           edit <LAB_ADMIN_T>\n               set user_type tacacs-plus\n               set tacacs-plus-server tacacs-201\n               set profileid Restricted_User\n               set adom lab-202\n       end",
+          "weight": "10.0",
+          "check_content": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nUses: faz-202, nms-201, ntp-201a, ntp-201b, radius-201a, radius-201b, tacacs-201, ca-201 for the third step, and admin-201.\n\nPositive test: From nms-201, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. <LAB_ADMIN> logs on to the GUI, and the log of radius-201a shows the request. <LAB_ADMIN_B> and <LAB_ADMIN_T> log on to the GUI through radius-201b and tacacs-201. If tacacs-201 takes TLS, the log of its TLS listener shows the logon of <LAB_ADMIN_T>. Stop radius-201a: <LAB_ADMIN> still logs on, and the log of radius-201b shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too.\n\nNegative test: From nms-201, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start radius-201a again, and confirm that <LAB_ADMIN> logs on through it. A logon of <LAB_ADMIN> with a wrong password is refused. Then change set secret and set secondary-secret of the entry radius-201a on faz-202 to wrong values: a unit that uses the secrets refuses the logon of <LAB_ADMIN>. The CLI Reference does not say whether the unit uses them when the protocol is tls, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).\n\nEvidence: The snmp, ntp, radius, and tacacs settings, the three administrator accounts, and the CA certificate from show, and from get a value that equals the default, the answered and the unanswered SNMP queries, the lines of the logs of radius-201a, radius-201b, and tacacs-201 that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, whether the TACACS+ logon went over TLS (the log of the TLS listener of tacacs-201) or the recorded limit if tacacs-201 takes no TLS, and what the unit did with the wrong secrets.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
+          "check_content_ref": {
+            "href": "EIE_FortiAnalyzer_NDM.xml",
+            "name": "M"
+          },
+          "classification": "Unclassified",
+          "discussion": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nGoal of the lab: Show that SNMP, NTP, and administrator logons each authenticate against the lab's servers, and that a second authentication server takes over when the first fails.\n\nDiscussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:\nWithout authenticating devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity. Bidirectional authentication provides stronger safeguards to validate the identity of other devices for connections that are of greater risk.\n\nA local connection is any connection with a device communicating without the use of a network. A network connection is any connection with a device that communicates through a network (e.g., local area or wide area network, Internet). A remote connection is any connection with a device communicating through an external network (e.g., the Internet).\n\nBecause of the challenges of applying this requirement on a large scale, organizations are encouraged to only apply the requirement to those limited number (and type) of devices that truly need to support this capability.",
+          "false_positives": "",
+          "false_negatives": "",
+          "documentable": "false",
+          "security_override_guidance": "",
+          "potential_impacts": "",
+          "third_party_tools": "",
+          "ia_controls": "",
+          "responsibility": "",
+          "mitigations": "",
+          "mitigation_control": "",
+          "legacy_ids": [
+            "SV-202111",
+            "V-202111"
+          ],
+          "ccis": [
+            "CCI-001967"
+          ],
+          "reference_identifier": "0",
+          "uuid": "bd102aa2-77fe-563e-9309-118c0e69c0a4",
+          "stig_uuid": "e64a580b-534c-5a88-bfd7-5dcaea2319f2",
+          "status": "not_reviewed",
+          "overrides": {},
+          "comments": "Lab faz-4.1 (Management services: SNMPv3, authenticated NTP sources, and authentication servers) tests this requirement on this device.",
+          "finding_details": ""
+        },
+        {
+          "group_id_src": "V-FAZ-APP-000395-NDM-000347",
+          "group_tree": [
+            {
+              "id": "V-FAZ-APP-000395-NDM-000347",
+              "title": "SRG-APP-000395-NDM-000347",
+              "description": "<GroupDescription></GroupDescription>"
+            }
+          ],
+          "group_id": "V-FAZ-APP-000395-NDM-000347",
+          "severity": "medium",
+          "group_title": "Authenticate NTP sources cryptographically.",
+          "rule_id_src": "SV-FAZ-APP-000395-NDM-000347r1_rule",
+          "rule_id": "SV-FAZ-APP-000395-NDM-000347r1",
+          "rule_version": "FAZ-ND-000020",
+          "rule_title": "Authenticate NTP sources cryptographically.",
+          "fix_text": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nConfigure:\n1. Create an SNMPv3 user with SHA-2 authentication and AES privacy, for queries and notifications from nms-201.\n\n       config system snmp user\n           edit <SNMP_USER>\n               set security-level auth-priv\n               set auth-proto sha256\n               set priv-proto aes256\n               set notify-hosts 10.200.0.49\n               set queries enable\n       end\n\n2. Authenticate both NTP sources, ntp-201a and ntp-201b, as in Lab 3.7, with the key type sha256.\n3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. set protocol tls needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificates of both servers, and the baseline holds no CA certificate of ca-201. The servers take RADIUS over TLS on TCP port 2083, and the default of set port is 1812, so set the port, and name the CA certificate with set ca-cert. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry radius-201a also names radius-201b as its secondary server, with set secondary-server and set secondary-secret (CLI Reference, admin radius). set secondary-secret takes the secret that radius-201b shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from ca-201, so the same values fit both. From 7.6.8 the TACACS+ entry takes set protocol tls, set ca-cert, and set client-cert (7.6.9 CLI Reference, What's New for 7.6.8). If tacacs-201 takes TACACS+ over TLS with a certificate from ca-201 (Lab 999.1, step 3), keep the last two lines of the entry below, add set client-cert with a local certificate of the unit from ca-201, made by the steps that Lab 3.1, step 2 (Chapter 03) names (CLI Reference, certificate local), if the server asks the client for a certificate, and set the port if its TLS listener does not use 49, the default of set port. If it does not, leave the two lines out: the TACACS+ traffic then goes over TCP with the protection of the protocol only. Keep it on the Lab-Services segment, and record the limit.\n\n       config system admin radius\n           edit radius-201a\n               set server 10.200.0.42\n               set secret <SECRET>\n               set secondary-server 10.200.0.43\n               set secondary-secret <SECRET>\n               set protocol tls\n               set port 2083\n               set ca-cert lab-ca-201\n               set message-authenticator require\n       end\n       config system admin radius\n           edit radius-201b\n               set server 10.200.0.43\n               set secret <SECRET>\n               set protocol tls\n               set port 2083\n               set ca-cert lab-ca-201\n               set message-authenticator require\n       end\n       config system admin tacacs\n           edit tacacs-201\n               set server 10.200.0.44\n               set key <KEY>\n               set authorization enable\n               set protocol tls\n               set ca-cert lab-ca-201\n       end\n\n4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under config system admin user that names its server (CLI Reference, admin user), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. <LAB_ADMIN> logs on through the entry radius-201a, which has radius-201b as its secondary server, so both servers hold that administrator (Lab 999.1, step 2). Restricted_User is a predefined access profile, so the baseline holds it.\n\n       config system admin user\n           edit <LAB_ADMIN>\n               set user_type radius\n               set radius_server radius-201a\n               set profileid Restricted_User\n               set adom lab-202\n           next\n           edit <LAB_ADMIN_B>\n               set user_type radius\n               set radius_server radius-201b\n               set profileid Restricted_User\n               set adom lab-202\n           next\n           edit <LAB_ADMIN_T>\n               set user_type tacacs-plus\n               set tacacs-plus-server tacacs-201\n               set profileid Restricted_User\n               set adom lab-202\n       end",
+          "weight": "10.0",
+          "check_content": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nUses: faz-202, nms-201, ntp-201a, ntp-201b, radius-201a, radius-201b, tacacs-201, ca-201 for the third step, and admin-201.\n\nPositive test: From nms-201, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. <LAB_ADMIN> logs on to the GUI, and the log of radius-201a shows the request. <LAB_ADMIN_B> and <LAB_ADMIN_T> log on to the GUI through radius-201b and tacacs-201. If tacacs-201 takes TLS, the log of its TLS listener shows the logon of <LAB_ADMIN_T>. Stop radius-201a: <LAB_ADMIN> still logs on, and the log of radius-201b shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too.\n\nNegative test: From nms-201, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start radius-201a again, and confirm that <LAB_ADMIN> logs on through it. A logon of <LAB_ADMIN> with a wrong password is refused. Then change set secret and set secondary-secret of the entry radius-201a on faz-202 to wrong values: a unit that uses the secrets refuses the logon of <LAB_ADMIN>. The CLI Reference does not say whether the unit uses them when the protocol is tls, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).\n\nEvidence: The snmp, ntp, radius, and tacacs settings, the three administrator accounts, and the CA certificate from show, and from get a value that equals the default, the answered and the unanswered SNMP queries, the lines of the logs of radius-201a, radius-201b, and tacacs-201 that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, whether the TACACS+ logon went over TLS (the log of the TLS listener of tacacs-201) or the recorded limit if tacacs-201 takes no TLS, and what the unit did with the wrong secrets.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
+          "check_content_ref": {
+            "href": "EIE_FortiAnalyzer_NDM.xml",
+            "name": "M"
+          },
+          "classification": "Unclassified",
+          "discussion": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nGoal of the lab: Show that SNMP, NTP, and administrator logons each authenticate against the lab's servers, and that a second authentication server takes over when the first fails.\n\nDiscussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:\nIf Network Time Protocol is not authenticated, an attacker can introduce a rogue NTP server. This rogue server can then be used to send incorrect time information to network devices, which will make log timestamps inaccurate and affect scheduled actions. NTP authentication is used to prevent this tampering by authenticating the time source.",
+          "false_positives": "",
+          "false_negatives": "",
+          "documentable": "false",
+          "security_override_guidance": "",
+          "potential_impacts": "",
+          "third_party_tools": "",
+          "ia_controls": "",
+          "responsibility": "",
+          "mitigations": "",
+          "mitigation_control": "",
+          "legacy_ids": [
+            "SV-202112",
+            "V-202112"
+          ],
+          "ccis": [
+            "CCI-001967"
+          ],
+          "reference_identifier": "0",
+          "uuid": "57ae9a66-faa2-5f4a-844a-df483bb9094b",
+          "stig_uuid": "e64a580b-534c-5a88-bfd7-5dcaea2319f2",
+          "status": "not_reviewed",
+          "overrides": {},
+          "comments": "Lab faz-4.1 (Management services: SNMPv3, authenticated NTP sources, and authentication servers) tests this requirement on this device.",
+          "finding_details": ""
+        },
+        {
+          "group_id_src": "V-FAZ-APP-000516-NDM-000336",
+          "group_tree": [
+            {
+              "id": "V-FAZ-APP-000516-NDM-000336",
+              "title": "SRG-APP-000516-NDM-000336",
+              "description": "<GroupDescription></GroupDescription>"
+            }
+          ],
+          "group_id": "V-FAZ-APP-000516-NDM-000336",
+          "severity": "high",
+          "group_title": "Authenticate administrators through at least one authentication server (two for boundary devices).",
+          "rule_id_src": "SV-FAZ-APP-000516-NDM-000336r1_rule",
+          "rule_id": "SV-FAZ-APP-000516-NDM-000336r1",
+          "rule_version": "FAZ-ND-000030",
+          "rule_title": "Authenticate administrators through at least one authentication server (two for boundary devices).",
+          "fix_text": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nConfigure:\n1. Create an SNMPv3 user with SHA-2 authentication and AES privacy, for queries and notifications from nms-201.\n\n       config system snmp user\n           edit <SNMP_USER>\n               set security-level auth-priv\n               set auth-proto sha256\n               set priv-proto aes256\n               set notify-hosts 10.200.0.49\n               set queries enable\n       end\n\n2. Authenticate both NTP sources, ntp-201a and ntp-201b, as in Lab 3.7, with the key type sha256.\n3. Use more than one authentication server: the two RADIUS servers and the TACACS+ server. set protocol tls needs RADIUS over TLS on the RADIUS servers (Lab 999.1, step 2). First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificates of both servers, and the baseline holds no CA certificate of ca-201. The servers take RADIUS over TLS on TCP port 2083, and the default of set port is 1812, so set the port, and name the CA certificate with set ca-cert. If a listener asks the client for a certificate, give the unit one as Lab 3.1, step 2 (Chapter 03) says. The entry radius-201a also names radius-201b as its secondary server, with set secondary-server and set secondary-secret (CLI Reference, admin radius). set secondary-secret takes the secret that radius-201b shares with the unit. The positive test stops the first server, to show that a logon through this entry then reaches the second. The reference does not say when the unit asks the secondary server, nor whether the port, the protocol, and the CA certificate of the entry hold for it too. Both servers of the lab take RADIUS over TLS on TCP port 2083 with a certificate from ca-201, so the same values fit both. From 7.6.8 the TACACS+ entry takes set protocol tls, set ca-cert, and set client-cert (7.6.9 CLI Reference, What's New for 7.6.8). If tacacs-201 takes TACACS+ over TLS with a certificate from ca-201 (Lab 999.1, step 3), keep the last two lines of the entry below, add set client-cert with a local certificate of the unit from ca-201, made by the steps that Lab 3.1, step 2 (Chapter 03) names (CLI Reference, certificate local), if the server asks the client for a certificate, and set the port if its TLS listener does not use 49, the default of set port. If it does not, leave the two lines out: the TACACS+ traffic then goes over TCP with the protection of the protocol only. Keep it on the Lab-Services segment, and record the limit.\n\n       config system admin radius\n           edit radius-201a\n               set server 10.200.0.42\n               set secret <SECRET>\n               set secondary-server 10.200.0.43\n               set secondary-secret <SECRET>\n               set protocol tls\n               set port 2083\n               set ca-cert lab-ca-201\n               set message-authenticator require\n       end\n       config system admin radius\n           edit radius-201b\n               set server 10.200.0.43\n               set secret <SECRET>\n               set protocol tls\n               set port 2083\n               set ca-cert lab-ca-201\n               set message-authenticator require\n       end\n       config system admin tacacs\n           edit tacacs-201\n               set server 10.200.0.44\n               set key <KEY>\n               set authorization enable\n               set protocol tls\n               set ca-cert lab-ca-201\n       end\n\n4. Make an administrator account on the unit for each server. An administrator who logs on through RADIUS or TACACS+ is an account under config system admin user that names its server (CLI Reference, admin user), and the baseline holds none. The names are those of the test administrators of Lab 999.1, steps 2 and 3. <LAB_ADMIN> logs on through the entry radius-201a, which has radius-201b as its secondary server, so both servers hold that administrator (Lab 999.1, step 2). Restricted_User is a predefined access profile, so the baseline holds it.\n\n       config system admin user\n           edit <LAB_ADMIN>\n               set user_type radius\n               set radius_server radius-201a\n               set profileid Restricted_User\n               set adom lab-202\n           next\n           edit <LAB_ADMIN_B>\n               set user_type radius\n               set radius_server radius-201b\n               set profileid Restricted_User\n               set adom lab-202\n           next\n           edit <LAB_ADMIN_T>\n               set user_type tacacs-plus\n               set tacacs-plus-server tacacs-201\n               set profileid Restricted_User\n               set adom lab-202\n       end",
+          "weight": "10.0",
+          "check_content": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nUses: faz-202, nms-201, ntp-201a, ntp-201b, radius-201a, radius-201b, tacacs-201, ca-201 for the third step, and admin-201.\n\nPositive test: From nms-201, an SNMPv3 query with the user, SHA-256 authentication, and AES-256 privacy is answered. <LAB_ADMIN> logs on to the GUI, and the log of radius-201a shows the request. <LAB_ADMIN_B> and <LAB_ADMIN_T> log on to the GUI through radius-201b and tacacs-201. If tacacs-201 takes TLS, the log of its TLS listener shows the logon of <LAB_ADMIN_T>. Stop radius-201a: <LAB_ADMIN> still logs on, and the log of radius-201b shows the request, so the second server took over. If the event log of the unit names the server of a logon, keep those lines too.\n\nNegative test: From nms-201, a query with an SNMPv2c community, and then an SNMPv3 query with a wrong authentication key, get no answer. Start radius-201a again, and confirm that <LAB_ADMIN> logs on through it. A logon of <LAB_ADMIN> with a wrong password is refused. Then change set secret and set secondary-secret of the entry radius-201a on faz-202 to wrong values: a unit that uses the secrets refuses the logon of <LAB_ADMIN>. The CLI Reference does not say whether the unit uses them when the protocol is tls, so record what your release does. An NTP source with a wrong key is not accepted (Lab 3.7).\n\nEvidence: The snmp, ntp, radius, and tacacs settings, the three administrator accounts, and the CA certificate from show, and from get a value that equals the default, the answered and the unanswered SNMP queries, the lines of the logs of radius-201a, radius-201b, and tacacs-201 that show the request of each logon, the event log lines of the unit for the allowed and the refused logons, whether the TACACS+ logon went over TLS (the log of the TLS listener of tacacs-201) or the recorded limit if tacacs-201 takes no TLS, and what the unit did with the wrong secrets.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
+          "check_content_ref": {
+            "href": "EIE_FortiAnalyzer_NDM.xml",
+            "name": "M"
+          },
+          "classification": "Unclassified",
+          "discussion": "Lab faz-4.1 of Volume CCII, Chapter 04: Management services: SNMPv3, authenticated NTP sources, and authentication servers.\n\nGoal of the lab: Show that SNMP, NTP, and administrator logons each authenticate against the lab's servers, and that a second authentication server takes over when the first fails.\n\nDiscussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:\nCentralized management of authentication settings increases the security of remote and nonlocal access methods. This control is particularly important protection against the insider threat. With robust centralized management, audit records for administrator account access to the organization's network devices can be more readily analyzed for trends and anomalies. The alternative method of defining administrator accounts on each device exposes the device configuration to remote access authentication attacks and system administrators with multiple authenticators for each network device.\n\nA network boundary device is a piece of networking hardware that sits at the edge of a network, controlling the flow of data traffic between the internal network and external networks like the internet. It acts as a gatekeeper, enforcing security policies and protecting the internal network from unauthorized access and malicious attacks. Having a second authentication server delivers a defense in depth approach for critical boundary devices.",
+          "false_positives": "",
+          "false_negatives": "",
+          "documentable": "false",
+          "security_override_guidance": "",
+          "potential_impacts": "",
+          "third_party_tools": "",
+          "ia_controls": "",
+          "responsibility": "",
+          "mitigations": "",
+          "mitigation_control": "",
+          "legacy_ids": [
+            "SV-202132",
+            "V-202132"
+          ],
+          "ccis": [
+            "CCI-000370"
+          ],
+          "reference_identifier": "0",
+          "uuid": "13b2abb8-dfbd-5619-9b3e-3f361e40ffde",
+          "stig_uuid": "e64a580b-534c-5a88-bfd7-5dcaea2319f2",
+          "status": "not_reviewed",
+          "overrides": {},
+          "comments": "Lab faz-4.1 (Management services: SNMPv3, authenticated NTP sources, and authentication servers) tests this requirement on this device.",
+          "finding_details": ""
+        },
+        {
+          "group_id_src": "V-FAZ-APP-000516-NDM-000340",
+          "group_tree": [
+            {
+              "id": "V-FAZ-APP-000516-NDM-000340",
+              "title": "SRG-APP-000516-NDM-000340",
+              "description": "<GroupDescription></GroupDescription>"
+            }
+          ],
+          "group_id": "V-FAZ-APP-000516-NDM-000340",
+          "severity": "medium",
+          "group_title": "Back up system-level information when changes occur.",
+          "rule_id_src": "SV-FAZ-APP-000516-NDM-000340r1_rule",
+          "rule_id": "SV-FAZ-APP-000516-NDM-000340r1",
+          "rule_version": "FAZ-ND-000040",
+          "rule_title": "Back up system-level information when changes occur.",
+          "fix_text": "Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.\n\nConfigure:\n1. Schedule an encrypted backup of the configuration to files-201. The SRG asks for a backup when changes occur. Chapter 01 gives the scheduled backup, so after a change also run the backup at once with the second command. Its last argument is the password that protects the content of the file (<crptpasswd> in the CLI Reference, backup). The example of the reference leaves it out, and the content is then not protected.\n\n       config system backup all-settings\n           set status enable\n           set protocol sftp\n           set server 10.200.0.51\n           set user <USER>\n           set passwd <PASSWORD>\n           set crptpasswd <ENCRYPTION_PASSWORD>\n       end\n       execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION_PASSWORD>\n\n2. Send the unit's own event log to syslog-201a over TCP with TLS. First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificate of syslog-201a (Lab 999.1, step 5), and the baseline holds no CA certificate of ca-201. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of set port is 514, so set the port. set peer-cert-cn gives the common name of the certificate of the syslog server. The CLI Reference has both under syslog. <SYSLOG_CN> is that name in the certificate of syslog-201a. The unit sends its own messages at the level of set severity and above, and the default is notification (CLI Reference, locallog syslogd setting). The reference does not give the level of the logon and logoff records, so set information, as the example of the reference does.\n\n       config system syslog\n           edit syslog-201a\n               set ip 10.200.0.45\n               set port 6514\n               set reliable enable\n               set secure-connection enable\n               set peer-cert-cn <SYSLOG_CN>\n       end\n       config system locallog syslogd setting\n           set status enable\n           set syslog-name syslog-201a\n           set severity information\n       end\n\n3. Add syslog-201b (10.200.0.46) in the same way, with port 6514 and with the common name of its own certificate, <SYSLOG_CN_B>, for set peer-cert-cn, and send the unit's own log to it with a second setting at the same level. Chapter 01 gives one syslogd setting. The CLI Reference has three: syslogd, syslogd2, and syslogd3. That reference is for 8.0.0, so type config system locallog ? to see whether release 7.6 has the second one. If it has not, record that the unit sends its own log to one server.\n\n       config system syslog\n           edit syslog-201b\n               set ip 10.200.0.46\n               set port 6514\n               set reliable enable\n               set secure-connection enable\n               set peer-cert-cn <SYSLOG_CN_B>\n       end\n       config system locallog syslogd2 setting\n           set status enable\n           set syslog-name syslog-201b\n           set severity information\n       end",
+          "weight": "10.0",
+          "check_content": "Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.\n\nUses: faz-202, files-201, syslog-201a, syslog-201b, ca-201 for the second step, and admin-201.\n\nPositive test: Change a setting, for example add a test account, and run the backup: a dated, encrypted file appears on files-201. Log on and log off: the records appear on syslog-201a, and on syslog-201b if the release has the second setting, received over TLS on TCP, with faz-202 as their source.\n\nNegative test: Run the backup with a wrong password for the account on files-201: it fails, and the unit reports the failure. Give syslog-201a a certificate of another CA: a unit that checks the certificate of the server sends nothing, and a capture on syslog-201a shows no record from faz-202 in clear text. The CLI Reference does not say how the unit checks that certificate, so record what your release does.\n\nEvidence: The backup, syslog, and locallog settings and the CA certificate from show, the list of backup files on files-201 with their dates, one record on syslog-201a with its time, and one on syslog-201b if the unit sends to it, the failed backup, and what the unit and the capture showed while syslog-201a had the certificate of another CA.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
+          "check_content_ref": {
+            "href": "EIE_FortiAnalyzer_NDM.xml",
+            "name": "M"
+          },
+          "classification": "Unclassified",
+          "discussion": "Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.\n\nGoal of the lab: Show that the configuration is backed up to another system, and that the unit's own event log reaches a central log server over TLS.\n\nDiscussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:\nSystem-level information includes default and customized settings and security attributes, including ACLs that relate to the network device configuration, as well as software required for the execution and operation of the device. Information system backup is a critical step in ensuring system integrity and availability. If the system fails and there is no backup of the system-level information, a denial of service condition is possible for all who utilize this critical network component.\n\nThis control requires the network device to support the organizational central backup process for system-level information associated with the network device. This function may be provided by the network device itself; however, the preferred best practice is a centralized backup rather than each network device performing discrete backups.",
+          "false_positives": "",
+          "false_negatives": "",
+          "documentable": "false",
+          "security_override_guidance": "",
+          "potential_impacts": "",
+          "third_party_tools": "",
+          "ia_controls": "",
+          "responsibility": "",
+          "mitigations": "",
+          "mitigation_control": "",
+          "legacy_ids": [
+            "SV-202136",
+            "V-202136"
+          ],
+          "ccis": [
+            "CCI-000366",
+            "CCI-000537"
+          ],
+          "reference_identifier": "0",
+          "uuid": "02e7dda1-4517-572f-bf6e-e13166e085e8",
+          "stig_uuid": "e64a580b-534c-5a88-bfd7-5dcaea2319f2",
+          "status": "not_reviewed",
+          "overrides": {},
+          "comments": "Lab faz-4.2 (Configuration backup and the unit's own logs to a central log server) tests this requirement on this device.",
+          "finding_details": ""
+        },
+        {
+          "group_id_src": "V-FAZ-APP-000516-NDM-000350",
+          "group_tree": [
+            {
+              "id": "V-FAZ-APP-000516-NDM-000350",
+              "title": "SRG-APP-000516-NDM-000350",
+              "description": "<GroupDescription></GroupDescription>"
+            }
+          ],
+          "group_id": "V-FAZ-APP-000516-NDM-000350",
+          "severity": "high",
+          "group_title": "Send the device's own logs to at least one central log server (two for boundary devices).",
+          "rule_id_src": "SV-FAZ-APP-000516-NDM-000350r1_rule",
+          "rule_id": "SV-FAZ-APP-000516-NDM-000350r1",
+          "rule_version": "FAZ-ND-000050",
+          "rule_title": "Send the device's own logs to at least one central log server (two for boundary devices).",
+          "fix_text": "Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.\n\nConfigure:\n1. Schedule an encrypted backup of the configuration to files-201. The SRG asks for a backup when changes occur. Chapter 01 gives the scheduled backup, so after a change also run the backup at once with the second command. Its last argument is the password that protects the content of the file (<crptpasswd> in the CLI Reference, backup). The example of the reference leaves it out, and the content is then not protected.\n\n       config system backup all-settings\n           set status enable\n           set protocol sftp\n           set server 10.200.0.51\n           set user <USER>\n           set passwd <PASSWORD>\n           set crptpasswd <ENCRYPTION_PASSWORD>\n       end\n       execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION_PASSWORD>\n\n2. Send the unit's own event log to syslog-201a over TCP with TLS. First install the CA certificate of ca-201 with the commands of Lab 3.4, step 1 (Chapter 03): ca-201 issued the certificate of syslog-201a (Lab 999.1, step 5), and the baseline holds no CA certificate of ca-201. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of set port is 514, so set the port. set peer-cert-cn gives the common name of the certificate of the syslog server. The CLI Reference has both under syslog. <SYSLOG_CN> is that name in the certificate of syslog-201a. The unit sends its own messages at the level of set severity and above, and the default is notification (CLI Reference, locallog syslogd setting). The reference does not give the level of the logon and logoff records, so set information, as the example of the reference does.\n\n       config system syslog\n           edit syslog-201a\n               set ip 10.200.0.45\n               set port 6514\n               set reliable enable\n               set secure-connection enable\n               set peer-cert-cn <SYSLOG_CN>\n       end\n       config system locallog syslogd setting\n           set status enable\n           set syslog-name syslog-201a\n           set severity information\n       end\n\n3. Add syslog-201b (10.200.0.46) in the same way, with port 6514 and with the common name of its own certificate, <SYSLOG_CN_B>, for set peer-cert-cn, and send the unit's own log to it with a second setting at the same level. Chapter 01 gives one syslogd setting. The CLI Reference has three: syslogd, syslogd2, and syslogd3. That reference is for 8.0.0, so type config system locallog ? to see whether release 7.6 has the second one. If it has not, record that the unit sends its own log to one server.\n\n       config system syslog\n           edit syslog-201b\n               set ip 10.200.0.46\n               set port 6514\n               set reliable enable\n               set secure-connection enable\n               set peer-cert-cn <SYSLOG_CN_B>\n       end\n       config system locallog syslogd2 setting\n           set status enable\n           set syslog-name syslog-201b\n           set severity information\n       end",
+          "weight": "10.0",
+          "check_content": "Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.\n\nUses: faz-202, files-201, syslog-201a, syslog-201b, ca-201 for the second step, and admin-201.\n\nPositive test: Change a setting, for example add a test account, and run the backup: a dated, encrypted file appears on files-201. Log on and log off: the records appear on syslog-201a, and on syslog-201b if the release has the second setting, received over TLS on TCP, with faz-202 as their source.\n\nNegative test: Run the backup with a wrong password for the account on files-201: it fails, and the unit reports the failure. Give syslog-201a a certificate of another CA: a unit that checks the certificate of the server sends nothing, and a capture on syslog-201a shows no record from faz-202 in clear text. The CLI Reference does not say how the unit checks that certificate, so record what your release does.\n\nEvidence: The backup, syslog, and locallog settings and the CA certificate from show, the list of backup files on files-201 with their dates, one record on syslog-201a with its time, and one on syslog-201b if the unit sends to it, the failed backup, and what the unit and the capture showed while syslog-201a had the certificate of another CA.\n\nIf the positive test or the negative test does not give the result that is described, this is a finding.",
+          "check_content_ref": {
+            "href": "EIE_FortiAnalyzer_NDM.xml",
+            "name": "M"
+          },
+          "classification": "Unclassified",
+          "discussion": "Lab faz-4.2 of Volume CCII, Chapter 04: Configuration backup and the unit's own logs to a central log server.\n\nGoal of the lab: Show that the configuration is backed up to another system, and that the unit's own event log reaches a central log server over TLS.\n\nDiscussion of the requirement in the Network Device Management Security Requirements Guide, Version 5, Release: 5 Benchmark Date: 01 Jul 2026:\nThe aggregation of log data kept on a syslog server can be used to detect attacks and trigger an alert to the appropriate security personnel. The stored log data can be used to detect weaknesses in security that enable the network IA team to find and address these weaknesses before breaches can occur. Reviewing these logs, whether before or after a security breach, are important in showing whether someone is an internal employee or an outside threat.\n\nA network boundary device is a piece of networking hardware that sits at the edge of a network, controlling the flow of data traffic between the internal network and external networks like the internet. It acts as a gatekeeper, enforcing security policies and protecting the internal network from unauthorized access and malicious attacks. Having a second central log server delivers a defense in depth approach for critical boundary devices.",
+          "false_positives": "",
+          "false_negatives": "",
+          "documentable": "false",
+          "security_override_guidance": "",
+          "potential_impacts": "",
+          "third_party_tools": "",
+          "ia_controls": "",
+          "responsibility": "",
+          "mitigations": "",
+          "mitigation_control": "",
+          "legacy_ids": [
+            "SV-213467",
+            "V-213467"
+          ],
+          "ccis": [
+            "CCI-001851"
+          ],
+          "reference_identifier": "0",
+          "uuid": "d65d996b-a264-5d73-b6e6-8f657823c4ce",
+          "stig_uuid": "e64a580b-534c-5a88-bfd7-5dcaea2319f2",
+          "status": "not_reviewed",
+          "overrides": {},
+          "comments": "Lab faz-4.2 (Configuration backup and the unit's own logs to a central log server) tests this requirement on this device.",
           "finding_details": ""
         }
       ]
@@ -3025,7 +3288,7 @@
     "ip_address": "10.200.0.54",
     "mac_address": "",
     "fqdn": "",
-    "comments": "Lab device of the SRG requirement labs. The statuses come from the lab results.",
+    "comments": "Lab device of the SRG requirement labs. The statuses come from the lab results. SRGs in this checklist: EIE FortiAnalyzer CLS Lab Benchmark; EIE FortiAnalyzer NDM Lab Benchmark.",
     "role": "None",
     "is_web_database": false,
     "technology_area": "",

@@ -66,18 +66,18 @@ no longer exist.
 
 ## STIG Viewer checklists
 
-The `checklists/` folder holds a STIG Viewer checklist for the lab FortiManager
-(`fmg-203`) for each lab benchmark: Network Device Management SRG (Chapter 02, 79 items). Each comes in both formats, `.ckl` for STIG
-Viewer 2 and `.cklb` for STIG Viewer 3, so there are 2 files. Each item has
-the steps of its lab as its check text and fix text, a STIG ID, legacy IDs,
-and CCI numbers. Every item is Not Reviewed until the labs are run and their
-results are written in. Volume CMI's `make-ckl.py` writes them from the
-results file of the Lab Selector. They are not STIGs, and DISA has not
-reviewed them.
+The `checklists/` folder holds one STIG Viewer checklist for the lab FortiManager
+(`fmg-203`), `fmg-203_EIE_FortiManager_Y26M12`, in both formats: `.ckl` for STIG Viewer 2 and
+`.cklb` for STIG Viewer 3. As DISA's Cisco IOS XE Switch package does, it holds
+each lab benchmark as a STIG of its own: Network Device Management SRG (NDM, Chapter 02, 79 items), the one SRG of its labs. Each item has the steps of its lab
+as its check text and fix text, a STIG ID, legacy IDs, and CCI numbers. Every
+item is Not Reviewed until the labs are run and their results are written in.
+Volume CMI's `make-ckl.py` writes it from the results file of the Lab
+Selector. It is not a STIG, and DISA has not reviewed it.
 
-The folder also holds the lab benchmarks the checklists come from, as XCCDF
-files (`EIE_*_V1R1_Manual-xccdf.xml`), which STIG Viewer can import to start
-a new checklist.
+The folder also holds the benchmark package the checklist comes from,
+`EIE_FortiManager_Y26M12_STIG/` and its zip: the XCCDF benchmark `EIE_FortiManager_NDM_V1R1_Manual-xccdf.xml`, an Overview, and a Revision History.
+STIG Viewer can import the benchmarks to start a new checklist.
 
 On the published portal, the volume's page links to all of them in one zip,
 `downloads/volume-203-fortimanager-stig-and-srg-mapping/volume-203-fortimanager-stig-and-srg-mapping-checklists.zip`, and each one is also at

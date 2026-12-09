@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type='text/xsl' href='STIG_unclass.xsl'?><!--Made by make-xccdf.py, a lab script of the Enterprise Infrastructure Encyclopedia. Not a STIG, and not reviewed by DISA.--><Benchmark xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cpe="http://cpe.mitre.org/language/2.0" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xsi:schemaLocation="http://checklists.nist.gov/xccdf/1.1 http://nvd.nist.gov/schema/xccdf-1.1.4.xsd http://cpe.mitre.org/dictionary/2.0 http://cpe.mitre.org/files/cpe-dictionary_2.1.xsd" id="EIE_FortiSwitch_AAA_services_labs" xml:lang="en" xmlns="http://checklists.nist.gov/xccdf/1.1"><status date="2026-12-09">draft</status><title>FortiSwitch AAA Services SRG Lab Benchmark (not a DISA STIG)</title><description>This benchmark is the work of the Enterprise Infrastructure Encyclopedia. It is not a Security Technical Implementation Guide, and DISA has not reviewed it. DISA publishes no STIG for FortiSwitch. Each rule is a requirement of the AAA Services SRG, with the steps of the lab of Volume CCI, Chapter 07 that tests it on FortiSwitch as its check text and its fix text. The CCI numbers and the discussion of each requirement come from: AAA Services Security Requirements Guide, Version 2, Release: 3 Benchmark Date: 30 Sep 2026.</description><notice id="terms-of-use" xml:lang="en"></notice><front-matter xml:lang="en"></front-matter><rear-matter xml:lang="en"></rear-matter><reference href="https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia"><dc:publisher>Enterprise Infrastructure Encyclopedia</dc:publisher><dc:source>Volume CCI, Chapter 07</dc:source></reference><plain-text id="release-info">Release: 1 Benchmark Date: 09 Dec 2026</plain-text><plain-text id="generator">make-xccdf.py</plain-text><plain-text id="conventionsVersion">1.10.0</plain-text><version>1</version><Profile id="MAC-1_Classified"><title>I - Mission Critical Classified</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-1_Public"><title>I - Mission Critical Public</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-1_Sensitive"><title>I - Mission Critical Sensitive</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-2_Classified"><title>II - Mission Support Classified</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-2_Public"><title>II - Mission Support Public</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-2_Sensitive"><title>II - Mission Support Sensitive</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-3_Classified"><title>III - Administrative Classified</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-3_Public"><title>III - Administrative Public</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-3_Sensitive"><title>III - Administrative Sensitive</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Group id="V-FSW-APP-000172-AAA-000520"><title>SRG-APP-000172-AAA-000520</title><description>&lt;GroupDescription&gt;&lt;/GroupDescription&gt;</description><Rule id="SV-FSW-APP-000172-AAA-000520r1_rule" weight="10.0" severity="high"><version>FSW-AA-000040</version><title>AAA Services must be configured to encrypt transmitted credentials using a FIPS-validated cryptographic module.</title><description>&lt;VulnDiscussion&gt;Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type='text/xsl' href='STIG_unclass.xsl'?><!--Made by make-xccdf.py, a lab script of the Enterprise Infrastructure Encyclopedia. Not a STIG, and not reviewed by DISA.--><Benchmark xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cpe="http://cpe.mitre.org/language/2.0" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xsi:schemaLocation="http://checklists.nist.gov/xccdf/1.1 http://nvd.nist.gov/schema/xccdf-1.1.4.xsd http://cpe.mitre.org/dictionary/2.0 http://cpe.mitre.org/files/cpe-dictionary_2.1.xsd" id="EIE_FortiSwitch_AAA" xml:lang="en" xmlns="http://checklists.nist.gov/xccdf/1.1"><status date="2026-12-09">draft</status><title>EIE FortiSwitch AAA Lab Benchmark</title><description>This benchmark is the work of the Enterprise Infrastructure Encyclopedia. It is not a Security Technical Implementation Guide, and DISA has not reviewed it. DISA publishes no STIG for FortiSwitch. It is the AAA benchmark of the lab package of the product. Each rule is a requirement of the AAA Services SRG, with the steps of the lab of Volume CCI, Chapter 07 that tests it on FortiSwitch as its check text and its fix text. The CCI numbers and the discussion of each requirement come from: AAA Services Security Requirements Guide, Version 2, Release: 3 Benchmark Date: 30 Sep 2026.</description><notice id="terms-of-use" xml:lang="en"></notice><front-matter xml:lang="en"></front-matter><rear-matter xml:lang="en"></rear-matter><reference href="https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia"><dc:publisher>Enterprise Infrastructure Encyclopedia</dc:publisher><dc:source>Volume CCI, Chapter 07</dc:source></reference><plain-text id="release-info">Release: 1 Benchmark Date: 09 Dec 2026</plain-text><plain-text id="generator">make-xccdf.py</plain-text><plain-text id="conventionsVersion">1.10.0</plain-text><version>1</version><Profile id="MAC-1_Classified"><title>I - Mission Critical Classified</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-1_Public"><title>I - Mission Critical Public</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-1_Sensitive"><title>I - Mission Critical Sensitive</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-2_Classified"><title>II - Mission Support Classified</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-2_Public"><title>II - Mission Support Public</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-2_Sensitive"><title>II - Mission Support Sensitive</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-3_Classified"><title>III - Administrative Classified</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-3_Public"><title>III - Administrative Public</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Profile id="MAC-3_Sensitive"><title>III - Administrative Sensitive</title><description>&lt;ProfileDescription&gt;&lt;/ProfileDescription&gt;</description><select idref="V-FSW-APP-000172-AAA-000520" selected="true" /><select idref="V-FSW-APP-000142-AAA-000020" selected="true" /><select idref="V-FSW-APP-000158-AAA-000420" selected="true" /><select idref="V-FSW-APP-000394-AAA-000430" selected="true" /><select idref="V-FSW-APP-000516-AAA-000440" selected="true" /><select idref="V-FSW-APP-000023-AAA-000030" selected="true" /><select idref="V-FSW-APP-000516-AAA-000640" selected="true" /></Profile><Group id="V-FSW-APP-000172-AAA-000520"><title>SRG-APP-000172-AAA-000520</title><description>&lt;GroupDescription&gt;&lt;/GroupDescription&gt;</description><Rule id="SV-FSW-APP-000172-AAA-000520r1_rule" weight="10.0" severity="high"><version>FSW-AA-000040</version><title>AAA Services must be configured to encrypt transmitted credentials using a FIPS-validated cryptographic module.</title><description>&lt;VulnDiscussion&gt;Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
 
 Goal of the lab: Show that the switch sends authentication traffic to the RADIUS servers inside a TLS session with certificate validation, and refuses a server it cannot validate.
 
@@ -15,13 +15,15 @@ Configure:
 3. Point the switch at the server using TLS, validate the server certificate, and require TLS 1.2 or later. Use the RadSec port and the client certificate.
 
        config user radius
-           edit radius-201a
+           edit radius-201
                set transport-type TLS
                set radsec-tls-min-ver TLSv1-2
                set radsec-cert-validate enable
        end
 
-4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA_CERT&gt; and set radsec-client-cert &lt;CLIENT_CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000172-AAA-000520_fix" /><check system="C-FSW-APP-000172-AAA-000520_chk"><check-content-ref href="EIE_FortiSwitch_AAA_services_labs.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
+   radius-201 is the entry of Lab 999.4 step 1, with radius-201a as its primary server.
+
+4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA_CERT&gt; and set radsec-client-cert &lt;CLIENT_CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000172-AAA-000520_fix" /><check system="C-FSW-APP-000172-AAA-000520_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
 
 Uses: sw-648f-1, radius-201a with a RadSec (TLS) listener, ca-201 (P3) to issue the server and client certificates, syslog-201a for the switch log.
 
@@ -48,13 +50,15 @@ Configure:
 3. Point the switch at the server using TLS, validate the server certificate, and require TLS 1.2 or later. Use the RadSec port and the client certificate.
 
        config user radius
-           edit radius-201a
+           edit radius-201
                set transport-type TLS
                set radsec-tls-min-ver TLSv1-2
                set radsec-cert-validate enable
        end
 
-4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA_CERT&gt; and set radsec-client-cert &lt;CLIENT_CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000142-AAA-000020_fix" /><check system="C-FSW-APP-000142-AAA-000020_chk"><check-content-ref href="EIE_FortiSwitch_AAA_services_labs.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
+   radius-201 is the entry of Lab 999.4 step 1, with radius-201a as its primary server.
+
+4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA_CERT&gt; and set radsec-client-cert &lt;CLIENT_CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000142-AAA-000020_fix" /><check system="C-FSW-APP-000142-AAA-000020_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
 
 Uses: sw-648f-1, radius-201a with a RadSec (TLS) listener, ca-201 (P3) to issue the server and client certificates, syslog-201a for the switch log.
 
@@ -91,7 +95,7 @@ Configure:
 2. Enable MAC-based mode on the second port, so each endpoint is identified by its own address and a second device on the same port authenticates separately.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT_EP2&gt;
                config port-security
                    set port-security-mode 802.1X-mac-based
                end
@@ -109,7 +113,7 @@ Configure:
 
 4. On radius-201a and radius-201b, permit only secure EAP types: in /etc/freeradius/3.0/mods-enabled/eap, set default_eap_type = tls, keep the tls-config, ttls, and peap blocks, and remove or comment the md5, leap, and gtc blocks. Restart freeradius.
 
-5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it.</fixtext><fix id="F-FSW-APP-000158-AAA-000420_fix" /><check system="C-FSW-APP-000158-AAA-000420_chk"><check-content-ref href="EIE_FortiSwitch_AAA_services_labs.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
+5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it. On Windows, the Wired AutoConfig service (dot3svc) has to run, as in Lab 4.1 step 5.</fixtext><fix id="F-FSW-APP-000158-AAA-000420_fix" /><check system="C-FSW-APP-000158-AAA-000420_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
 
 Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT_EP1&gt;, and a second host on &lt;PORT_EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
@@ -148,7 +152,7 @@ Configure:
 2. Enable MAC-based mode on the second port, so each endpoint is identified by its own address and a second device on the same port authenticates separately.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT_EP2&gt;
                config port-security
                    set port-security-mode 802.1X-mac-based
                end
@@ -166,7 +170,7 @@ Configure:
 
 4. On radius-201a and radius-201b, permit only secure EAP types: in /etc/freeradius/3.0/mods-enabled/eap, set default_eap_type = tls, keep the tls-config, ttls, and peap blocks, and remove or comment the md5, leap, and gtc blocks. Restart freeradius.
 
-5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it.</fixtext><fix id="F-FSW-APP-000394-AAA-000430_fix" /><check system="C-FSW-APP-000394-AAA-000430_chk"><check-content-ref href="EIE_FortiSwitch_AAA_services_labs.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
+5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it. On Windows, the Wired AutoConfig service (dot3svc) has to run, as in Lab 4.1 step 5.</fixtext><fix id="F-FSW-APP-000394-AAA-000430_fix" /><check system="C-FSW-APP-000394-AAA-000430_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
 
 Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT_EP1&gt;, and a second host on &lt;PORT_EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
@@ -203,7 +207,7 @@ Configure:
 2. Enable MAC-based mode on the second port, so each endpoint is identified by its own address and a second device on the same port authenticates separately.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT_EP2&gt;
                config port-security
                    set port-security-mode 802.1X-mac-based
                end
@@ -221,7 +225,7 @@ Configure:
 
 4. On radius-201a and radius-201b, permit only secure EAP types: in /etc/freeradius/3.0/mods-enabled/eap, set default_eap_type = tls, keep the tls-config, ttls, and peap blocks, and remove or comment the md5, leap, and gtc blocks. Restart freeradius.
 
-5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it.</fixtext><fix id="F-FSW-APP-000516-AAA-000440_fix" /><check system="C-FSW-APP-000516-AAA-000440_chk"><check-content-ref href="EIE_FortiSwitch_AAA_services_labs.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
+5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it. On Windows, the Wired AutoConfig service (dot3svc) has to run, as in Lab 4.1 step 5.</fixtext><fix id="F-FSW-APP-000516-AAA-000440_fix" /><check system="C-FSW-APP-000516-AAA-000440_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
 
 Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT_EP1&gt;, and a second host on &lt;PORT_EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
@@ -248,16 +252,18 @@ Configure:
 1. Add the accounting server to the RADIUS entry.
 
        config user radius
-           edit radius-201a
+           edit radius-201
                config acct-server
                    edit 1
                        set status enable
                        set server 10.200.0.42
-                       set secret &lt;KEY_1&gt;
+                       set secret &lt;SECRET&gt;
                end
        end
 
-2. On radius-201a, confirm that the detail accounting file is on (/var/log/freeradius/radacct/&lt;switch-ip&gt;/detail-&lt;date&gt;).</fixtext><fix id="F-FSW-APP-000023-AAA-000030_fix" /><check system="C-FSW-APP-000023-AAA-000030_chk"><check-content-ref href="EIE_FortiSwitch_AAA_services_labs.xml" name="M" /><check-content>Lab 7.3 of Volume CCI, Chapter 07: Automated account management with RADIUS accounting.
+   FIPS-CC: type the set secret line and its confirmation by hand, as in Lab 999.4.
+
+2. On radius-201a, confirm that the detail accounting file is on (/var/log/freeradius/radacct/&lt;switch-ip&gt;/detail-&lt;date&gt;).</fixtext><fix id="F-FSW-APP-000023-AAA-000030_fix" /><check system="C-FSW-APP-000023-AAA-000030_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.3 of Volume CCI, Chapter 07: Automated account management with RADIUS accounting.
 
 Uses: sw-648f-1, radius-201a and radius-201b (P1), syslog-201a. Workbook prerequisites: P1 (P1 Reachable RADIUS or TACACS+ servers).
 
@@ -281,13 +287,19 @@ Configure:
 
        openssl rand -base64 24
 
-2. On each switch, set that switch's secret on the RADIUS entry and then use the entry for administrator logins.
+2. On each switch, set that switch's secret on the RADIUS entry and then use the entry for administrator logins. The entry radius-201 of Lab 999.4 holds both servers, so the switch's secret goes into secret and secondary-secret, and radius-201b needs the same client entry as radius-201a:
 
        config user radius
-           edit radius-201a
+           edit radius-201
                set server 10.200.0.42
-               set secret &lt;KEY_1&gt;
+               set secret &lt;SECRET&gt;
+               set secondary-server 10.200.0.43
+               set secondary-secret &lt;SECRET&gt;
+           next
        end
+       diagnose test authserver radius radius-201 pap labtest &lt;PASSWORD&gt;
+
+   FIPS-CC: type the set secret and set secondary-secret lines and their confirmations by hand. The confirmation prints the secret in the terminal, and diagnose test authserver takes the password on the command line, so treat both values as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 3. Bind remote administrator logins to the server group.
 
@@ -295,7 +307,9 @@ Configure:
            edit admin-lab
                set remote-auth enable
                set remote-group lab-radius
-       end</fixtext><fix id="F-FSW-APP-000516-AAA-000640_fix" /><check system="C-FSW-APP-000516-AAA-000640_chk"><check-content-ref href="EIE_FortiSwitch_AAA_services_labs.xml" name="M" /><check-content>Lab 7.4 of Volume CCI, Chapter 07: Unique shared secret for each RADIUS and TACACS+ client.
+       end
+
+   FIPS-CC: the build refuses an administrator without a local password even with remote-auth enable (password must be set), so type set password &lt;PASSWORD&gt; and its confirmation by hand before you leave the entry.</fixtext><fix id="F-FSW-APP-000516-AAA-000640_fix" /><check system="C-FSW-APP-000516-AAA-000640_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.4 of Volume CCI, Chapter 07: Unique shared secret for each RADIUS and TACACS+ client.
 
 Uses: sw-648f-1, sw-2048f-1, radius-201a (P1, P2), and the secret rule from Chapter 999 (one key per lab, never reused). Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 

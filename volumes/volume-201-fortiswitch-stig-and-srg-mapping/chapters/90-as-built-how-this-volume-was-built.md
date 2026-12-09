@@ -191,6 +191,21 @@ workbook were kept outside the repository before each change.
    `make-ckl.py` wrote them from the Lab Selector results file, with the
    switch rows given the one device, and no lab had a result yet, so every
    item is Not Reviewed. The lab benchmarks (XCCDF) are beside them.
+12. **One checklist per device, on the Cisco model (2026-12-09).** At the
+   owner's request the four per-SRG checklists were replaced by one checklist,
+   `fortiswitch_EIE_FortiSwitch_Y26M12` (`.ckl` and `.cklb`), that holds the
+   L2S, NDM, and RTR benchmarks as three STIGs, 178 items, as a reviewer holds
+   the STIGs of DISA's Cisco IOS XE Switch package in one checklist. The
+   benchmarks are now a package, `EIE_FortiSwitch_Y26M12_STIG/` and its zip,
+   with an Overview and a Revision History. The AAA Services SRG applies to the
+   AAA server, not to the switch, so its benchmark was archived in
+   `EIE_FortiSwitch_archive/` and Chapter 07 says so before its *Checklist
+   Items*. Volume CMI's `make-xccdf.py` rebuilt the benchmarks from the
+   current chapters and DISA's SRG zips of October 2026, `make-ckl.py` wrote
+   the checklist with every item Not Reviewed, and `make-stig-doc.py` rewrote
+   the *Checklist Items* of Chapters 04 to 07 under the new benchmark titles.
+   Every file passes the problem checks of the scripts. The old per-SRG files
+   were removed. No file was opened in STIG Viewer.
 
 ### Reference and Page columns in Chapters 01 to 03
 

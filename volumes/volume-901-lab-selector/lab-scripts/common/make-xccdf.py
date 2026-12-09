@@ -421,7 +421,7 @@ def overview_text(product, package, benches, archived=()):
     """The overview of a package, as the Overview of a STIG package of DISA: what it holds, and how to load it."""
     name = benches[0]["product"]
     out = ["# EIE %s Lab Benchmarks: Overview" % name, "",
-           "Package %s, made by make-xccdf.py from the SRG requirement labs of the Enterprise Infrastructure Encyclopedia (%s)." % (package_name(product, package), HOME), "",
+           "Package %s, made by make-xccdf.py from the SRG requirement labs of the Enterprise Infrastructure Encyclopedia (<%s>)." % (package_name(product, package), HOME), "",
            "**These are lab benchmarks, not STIGs. DISA has not reviewed them.** DISA publishes no STIG for %s. Each benchmark holds the requirements "
            "of one SRG, with the steps of the lab that tests each one as its check text and its fix text." % name, "",
            "## Benchmarks in this package", "",

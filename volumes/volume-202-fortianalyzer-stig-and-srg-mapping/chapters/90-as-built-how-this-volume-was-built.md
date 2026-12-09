@@ -906,6 +906,19 @@ results file, in which no lab had a result yet, so every item is Not
 Reviewed. The site build publishes them on the volume's page as one zip. No
 checklist was opened in STIG Viewer.
 
+### One checklist per device, on the Cisco model, 2026-12-09
+
+At the owner's request the per-SRG checklists were replaced by one checklist
+for `faz-202`, `faz-202_EIE_FortiAnalyzer_Y26M12` (`.ckl` and `.cklb`), that holds the CLS and NDM benchmarks as two STIGs, 65 items, as a
+reviewer holds the STIGs of DISA's Cisco IOS XE Switch package in one
+checklist. The benchmarks are now a package, `EIE_FortiAnalyzer_Y26M12_STIG/` and its
+zip, with an Overview and a Revision History. Volume CMI's `make-xccdf.py`
+rebuilt them from the current chapters and DISA's SRG zips of October 2026,
+`make-ckl.py` wrote the checklist with every item Not Reviewed, and
+`make-stig-doc.py` rewrote the *Checklist Items* sections under the new
+benchmark titles. Every file passes the problem checks of the scripts. The
+old per-SRG files were removed. No file was opened in STIG Viewer.
+
 ## Validation and Troubleshooting
 
 To check this volume:

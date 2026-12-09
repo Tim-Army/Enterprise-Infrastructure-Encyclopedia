@@ -67,20 +67,27 @@ and the
 
 ## STIG Viewer checklists
 
-The `checklists/` folder holds one STIG Viewer checklist for FortiSwitch for
-each of the four SRGs, in both formats: `.ckl` for STIG Viewer 2 and `.cklb`
-for STIG Viewer 3. A checklist covers every FortiSwitch model; the lab
-switches (`sw-648f-1`, FS-648F-FPOE, and `sw-2048f-1`, FS-2048F) share it, and
-a requirement that only one model supports says so in its lab. They come from the lab
-benchmarks of Chapters 04 to 07, so each item has the steps of its lab as its
-check text and fix text, a FortiSwitch STIG ID, legacy IDs, and CCI numbers.
-Every item is Not Reviewed until the labs are run and their results are
-written in. Volume CMI's `make-ckl.py` writes them from the results file of the
-Lab Selector. They are not STIGs, and DISA has not reviewed them.
+The `checklists/` folder holds one STIG Viewer checklist for FortiSwitch,
+`fortiswitch_EIE_FortiSwitch_Y26M12`, in both formats: `.ckl` for STIG Viewer 2
+and `.cklb` for STIG Viewer 3. As DISA's Cisco IOS XE Switch package does, it
+holds each SRG as a STIG of its own: Layer 2 Switch (L2S), Network Device
+Management (NDM), and Router (RTR), 178 items in all. A checklist covers every
+FortiSwitch model; the lab switches (`sw-648f-1`, FS-648F-FPOE, and
+`sw-2048f-1`, FS-2048F) share it, and a requirement that only one model
+supports says so in its lab. It comes from the lab benchmarks of Chapters 04
+to 06, so each item has the steps of its lab as its check text and fix text, a
+FortiSwitch STIG ID, legacy IDs, and CCI numbers. Every item is Not Reviewed
+until the labs are run and their results are written in. Volume CMI's
+`make-ckl.py` writes it from the results file of the Lab Selector. It is not a
+STIG, and DISA has not reviewed it.
 
-The folder also holds the lab benchmarks the checklists come from, as XCCDF
-files (`EIE_*_V1R1_Manual-xccdf.xml`), which STIG Viewer can import to start
-a new checklist.
+The folder also holds the benchmark package the checklist comes from,
+`EIE_FortiSwitch_Y26M12_STIG/` and its zip: one XCCDF benchmark for each SRG
+(`EIE_FortiSwitch_L2S_V1R1_Manual-xccdf.xml`, `_NDM_`, and `_RTR_`), an
+Overview, and a Revision History. STIG Viewer can import the benchmarks to
+start a new checklist. The AAA Services benchmark of Chapter 07 is archived in
+`EIE_FortiSwitch_archive/`, because that SRG applies to the AAA server, not to
+the switch; `make-ckl.py --include-archived` adds it back to a checklist.
 
 On the published portal, the volume's page links to all of them in one zip,
 `downloads/volume-201-fortiswitch-stig-and-srg-mapping/volume-201-fortiswitch-stig-and-srg-mapping-checklists.zip`,

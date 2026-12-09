@@ -539,17 +539,17 @@ Get-ChildItem -Path .. -Recurse -Filter *.ps1 | Unblock-File
 
 ## Make checklists for STIG Viewer
 
-`common/make-ckl.py` writes one checklist (`.cklb`) for each device under test and each SRG, in the format of DISA STIG Viewer 3. A checklist holds every rule of the SRG, with its check text and its fix text. The script takes three things:
+`common/make-ckl.py` writes one checklist (`.cklb`) for each device under test, in the format of DISA STIG Viewer 3, named `<device>_EIE_<Product>_Y<yy>M<mm>.cklb`. It follows DISA's Cisco IOS XE Switch package, whose NDM, L2S, and RTR STIGs a reviewer holds in one checklist: each SRG (each benchmark) that a lab tests on the device is a STIG of its own in the checklist, with every rule of that SRG, its check text, and its fix text. A requirement that two SRGs share is a rule of each. `--per-srg` writes one checklist for each device and SRG instead, as the script did before 2026-12-09. The script takes three things:
 
 - **The results file.** On the Lab Selector, click **Download results (CSV)**. Without a loaded `PROGRESS.md`, every requirement is *not tested* and every rule of the checklists is Not Reviewed.
-- **The benchmark files of DISA.** Get the SRG zips, or the whole SRG and STIG library, from the DoD Cyber Exchange. The script reads the zips as they are and downloads nothing. The labs use five SRGs: Layer 2 Switch, Network Device Management, Router, AAA Services, and Central Log Server.
+- **The benchmark files of DISA.** Get the SRG zips, or the whole SRG and STIG library, from the DoD Cyber Exchange. The script reads the zips as they are and downloads nothing. The labs use five SRGs: Layer 2 Switch, Network Device Management, Router, AAA Services, and Central Log Server. The AAA Services SRG applies to the AAA server, not to a FortiSwitch, so its benchmark is archived: it is in neither the FortiSwitch package nor its checklist, and `--include-archived` adds it back.
 - **The lab chapters.** They are in `walkthroughs/` beside `common/`, and `common/lab-catalog.json` names them. The script reads from them which lab is a gap lab and how the crosswalk aligns a requirement.
 
 ```text
 python common/make-ckl.py --results lab201-results.csv --disa <folder with the zips of DISA> --lab-values LAB-VALUES.md --out checklists
 ```
 
-`--lab-values` takes the `LAB-VALUES.md` of the Lab Selector zip. It gives the checklists the host names of the two switches and the addresses of the other hosts. `--asset "Access switch=sw-648f-1,10.200.0.11"` sets the host name and the address of one device. `--marking CUI` writes a marking. `--format ckl` writes `.ckl` files, the XML format of STIG Viewer 2, and `--format both` writes both kinds. The script prints each checklist with a count of its statuses, and it writes the same list to `checklists-summary.txt`.
+`--lab-values` takes the `LAB-VALUES.md` of the Lab Selector zip. It gives the checklists the host names of the two switches and the addresses of the other hosts. `--asset "Access switch=sw-648f-1,10.200.0.11"` sets the host name and the address of one device. `--marking CUI` writes a marking. `--format ckl` writes `.ckl` files, the XML format of STIG Viewer 2, and `--format both` writes both kinds. `--package-date 2026-12` sets the date tag of the names. The script prints each checklist with a count of its statuses, and it writes the same list to `checklists-summary.txt`.
 
 A lab result becomes a status in this way:
 
@@ -566,6 +566,8 @@ A gap lab passes when it shows that the setting is absent and that the compensat
 
 Read this before you use a checklist:
 
+- **One file, several STIGs.** STIG Viewer 3 shows each SRG of a `.cklb` as a STIG of its own, and a `.ckl` holds one `<iSTIG>` for each. No such file had been opened in STIG Viewer 2 or 3 when this was written.
+
 - **A status is a proposal.** It says what the lab showed on the lab device on the day of the test, and the labs return the device to its baseline afterward. Read the finding details and the lab before you sign a checklist.
 - **Two requirements have no rule.** `SRG-NET-000331-L2S-000001` and `SRG-NET-000332-L2S-000002` come from the Cisco NX-OS STIG and are no rules of the Layer 2 Switch SRG, so no checklist has them. The script names every such requirement.
 - **DISA publishes no schema for `.cklb`.** The script follows a file that STIG Viewer 3 saved: the same keys in the same order, and the same values in the fields of a rule. It checks each `.ckl` file against the checklist schema 2.5 of STIG Viewer 2. No checklist had been opened in STIG Viewer when this was written, so open one before you rely on them.
@@ -573,14 +575,19 @@ Read this before you use a checklist:
 
 ## Make benchmarks for the lab products
 
-DISA publishes no STIG for FortiSwitch, FortiAnalyzer, FortiManager, or FortiClient and EMS. So a checklist from an SRG shows the general check text and fix text of the SRG. `common/make-xccdf.py` writes a benchmark (an XCCDF file) for each lab chapter that has requirement rows, ten in all. A rule of such a benchmark is one requirement, with the steps of its lab in place of the general texts.
+DISA publishes no STIG for FortiSwitch, FortiAnalyzer, FortiManager, or FortiClient and EMS. So a checklist from an SRG shows the general check text and fix text of the SRG. `common/make-xccdf.py` writes a benchmark (an XCCDF file) for each lab chapter that has requirement rows, ten in all. A rule of such a benchmark is one requirement, with the steps of its lab in place of the general texts. The benchmarks of a product make one package, as DISA packages the STIGs of a Cisco switch:
+
+- `EIE_<Product>_Y<yy>M<mm>_STIG/` and a zip of the same name: one benchmark for each SRG tag (`EIE_FortiSwitch_NDM_V1R1_Manual-xccdf.xml`, with `L2S`, `RTR`, `CLS`, and the others), each with its own identifier, version, and release, titled like *EIE FortiSwitch NDM Lab Benchmark*, an `_Overview.md` that says how to load the package, and a `_Revision_History.md`. The date tag comes from the benchmark date, or from `--package-date`.
+- `EIE_<Product>_archive/`: the benchmarks of archived chapters, such as `EIE_FortiSwitch_AAA_V1R1_Manual-xccdf.xml`, with a `README.md` that says why. `make-ckl.py` and `make-stig-doc.py` leave them out unless `--include-archived` is given.
+
+The published `checklists/` folder of Volumes CCI, CCII, and CCIII holds the package, its zip, the archive of Volume CCI, and the `.cklb` and `.ckl` of each device.
 
 ```text
 python common/make-xccdf.py --disa <folder with the zips of DISA> <a STIG zip such as U_Cisco_NX-OS_Switch_Y26M07_STIG.zip> --out benchmarks
 python common/make-ckl.py --results lab201-results.csv --disa benchmarks --lab-values LAB-VALUES.md --out checklists
 ```
 
-The first command writes the benchmarks. The second one writes checklists from them, because `--disa` names their folder in place of the folder of DISA. A rule takes these things from its lab:
+The first command writes the benchmarks. The second one writes checklists from them, because `--disa` names their folder in place of the folder of DISA; it reads the packages in it and, with `--include-archived`, the archive folders. A rule takes these things from its lab:
 
 | Part of the rule | Where it comes from |
 | --- | --- |
@@ -616,7 +623,7 @@ python common/make-stig-doc.py --benchmarks benchmarks --cci U_CCI_List.zip --on
 
 A benchmark holds the CCI numbers but not their definitions, and STIG Viewer reads those from the CCI list of DISA. So does this script: download `U_CCI_List.zip` from the DoD Cyber Exchange and name it with `--cci`. Without it an item shows its CCI numbers only. A checklist (.ckl or .cklb) has no field for a CCI definition either; STIG Viewer shows it from its own copy of the list.
 
-With `--chapters`, the script also writes a *Checklist Items* section into each lab chapter, after *Lab Verification*. There an item gives its fields, the discussion of DISA, and its CCIs, and links to its lab for the check text and the fix text. A new run replaces the section, so run `make-xccdf.py` first.
+With `--chapters`, the script also writes a *Checklist Items* section into each lab chapter, after *Lab Verification*. There an item gives its fields, the discussion of DISA, and its CCIs, and links to its lab for the check text and the fix text. A new run replaces the section, so run `make-xccdf.py` first. The archived benchmarks are left out, so a chapter whose benchmark is archived keeps the section it has; add `--include-archived` to write it again.
 
 ## What is in `common/`
 

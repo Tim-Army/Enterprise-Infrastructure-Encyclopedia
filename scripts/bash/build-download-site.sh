@@ -142,27 +142,31 @@ for data_dir in volumes/*/data; do
   cp "$data_dir"/*.csv "$output/data/$vol/"
 done
 
-# STIG Viewer checklists (.ckl and .cklb) and their lab benchmarks (*-xccdf.xml)
-# that a volume keeps in checklists/.
-# Published at downloads/<volume>/checklists/, with all of them in
+# STIG Viewer checklists (.ckl and .cklb, one per device) and the lab benchmark
+# package of the product (EIE_<Product>_Y<yy>M<mm>_STIG/, its zip, and an
+# EIE_<Product>_archive/ folder of archived benchmarks) that a volume keeps in
+# checklists/. Published at downloads/<volume>/checklists/, with all of them in
 # downloads/<volume>/<volume>-checklists.zip.
 for ckl_dir in volumes/*/checklists; do
   [[ -d "$ckl_dir" ]] || continue
   vol="$(basename "$(dirname "$ckl_dir")")"
   mkdir -p "$output/downloads/$vol/checklists"
-  cp "$ckl_dir"/*.ckl "$ckl_dir"/*.cklb "$ckl_dir"/*-xccdf.xml "$output/downloads/$vol/checklists/"
+  cp -r "$ckl_dir"/. "$output/downloads/$vol/checklists/"
   python3 -c 'import sys, zipfile, os
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
-    for name in sorted(os.listdir(sys.argv[2])):
-        z.write(os.path.join(sys.argv[2], name), name)' "$output/downloads/$vol/$vol-checklists.zip" "$output/downloads/$vol/checklists"
+    for root, dirs, files in os.walk(sys.argv[2]):
+        dirs.sort()
+        for name in sorted(files):
+            path = os.path.join(root, name)
+            z.write(path, os.path.relpath(path, sys.argv[2]).replace(os.sep, "/"))' "$output/downloads/$vol/$vol-checklists.zip" "$output/downloads/$vol/checklists"
 done
 
-# A download page for every published checklist and XCCDF benchmark, built from the files above, so a new
+# A download page for every published checklist and benchmark package, built from the files above, so a new
 # checklist or volume needs nothing here. The portal lists it with the interactive companions.
 if compgen -G "$output/downloads/*/checklists" >/dev/null; then
   mkdir -p "$output/interactive"
   python3 - "$output" <<'PY'
-import html, json, os, re, sys
+import json, os, re, sys
 out = sys.argv[1]
 vols = []
 for vol in sorted(os.listdir(os.path.join(out, "downloads"))):
@@ -171,22 +175,35 @@ for vol in sorted(os.listdir(os.path.join(out, "downloads"))):
         continue
     title = open(os.path.join("volumes", vol, "README.md"), encoding="utf-8").readline().lstrip("# ").strip()
     files = []
+    def add(rel, kind, order):
+        files.append({"href": "../downloads/%s/checklists/%s" % (vol, rel), "name": rel.split("/")[-1], "kind": kind, "order": order})
     for name in sorted(os.listdir(d)):
-        m = re.search(r"EIE_(.+?)_labs_V\d+R\d+", name)
-        srg = m.group(1).split("_", 1)[1].replace("_", " ") if m and "_" in m.group(1) else name
-        kind = "XCCDF benchmark (.xml)" if name.endswith("-xccdf.xml") else ".cklb (STIG Viewer 3)" if name.endswith(".cklb") else ".ckl (STIG Viewer 2)" if name.endswith(".ckl") else name.rsplit(".", 1)[-1]
-        files.append({"href": "../downloads/%s/checklists/%s" % (vol, name), "name": name, "srg": srg, "kind": kind})
+        path = os.path.join(d, name)
+        if name.endswith(".cklb"):
+            add(name, "Checklist, .cklb (STIG Viewer 3), every SRG in one", 1)
+        elif name.endswith(".ckl"):
+            add(name, "Checklist, .ckl (STIG Viewer 2), every SRG in one", 2)
+        elif name.endswith("_STIG.zip"):
+            add(name, "Benchmark package (.zip)", 3)
+        elif os.path.isdir(path):
+            archived = name.endswith("_archive")
+            for inner in sorted(os.listdir(path)):
+                m = re.search(r"EIE_.+_([A-Z0-9]+)_V\d+R\d+_Manual-xccdf\.xml$", inner)
+                if m:
+                    tag = m.group(1)
+                    add(name + "/" + inner, ("Archived benchmark %s (.xml), not in the package" if archived else "Benchmark %s (.xml)") % tag, 5 if archived else 4)
+    files.sort(key=lambda f: (f["order"], f["kind"], f["name"]))
     vols.append({"title": title, "zip": "../downloads/%s/%s-checklists.zip" % (vol, vol), "files": files})
 data = json.dumps(vols).replace("</", "<\\/")
 page = """<!doctype html>
 <html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>STIG Viewer Checklists and XCCDF Benchmarks</title><link rel="stylesheet" href="../web.css" /></head><body>
 <h1>STIG Viewer checklists and XCCDF benchmarks</h1>
-<p>Lab checklists for STIG Viewer (.cklb and .ckl) and the XCCDF benchmarks (.xml) to import into STIG Viewer for a new checklist. They are lab benchmarks, not STIGs, and are not reviewed by DISA; every item starts as Not Reviewed.</p>
+<p>One lab checklist for each device, for STIG Viewer 3 (.cklb) or STIG Viewer 2 (.ckl), with every SRG of the product as a STIG of its own, as a reviewer makes one checklist for a Cisco switch from the STIGs of its package. The benchmark package (.zip) holds the XCCDF benchmarks, one for each SRG, with an overview and a revision history; import them into STIG Viewer to start a new checklist, or take one benchmark (.xml) by its SRG tag. They are lab benchmarks, not STIGs, and are not reviewed by DISA; every item starts as Not Reviewed.</p>
 <p><label for="vol">Volume</label> <select id="vol"></select>
-<label for="srg">SRG</label> <select id="srg"></select>
 <label for="kind">Format</label> <select id="kind"></select></p>
-<p><a id="file" download></a></p>
+<ul id="file"></ul>
+<p id="archived"></p>
 <p><a id="zip" download></a></p>
 <noscript><p>Turn on JavaScript to pick a file, or use the zip of each volume on its page.</p></noscript>
 <script>
@@ -196,14 +213,21 @@ function fill(el, list) { el.textContent = ''; list.forEach(function (x) { var o
 function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 function vol() { return V[$('vol').selectedIndex]; }
 function pick() {
-  var f = vol().files.filter(function (x) { return x.srg === $('srg').value && x.kind === $('kind').value; })[0];
-  $('file').textContent = f ? 'Download ' + f.name : 'No file of this format for this SRG.';
-  if (f) $('file').href = f.href; else $('file').removeAttribute('href');
+  var list = vol().files.filter(function (x) { return x.kind === $('kind').value; });
+  $('file').textContent = '';
+  list.forEach(function (f) { var li = document.createElement('li'), a = document.createElement('a'); a.href = f.href; a.download = f.name; a.textContent = 'Download ' + f.name; li.appendChild(a); $('file').appendChild(li); });
+  if (!list.length) { var li = document.createElement('li'); li.textContent = 'No file of this format for this volume.'; $('file').appendChild(li); }
 }
-function srg() { fill($('kind'), uniq(vol().files.filter(function (x) { return x.srg === $('srg').value; }).map(function (x) { return x.kind; }))); pick(); }
-function volume() { var v = vol(); fill($('srg'), uniq(v.files.map(function (x) { return x.srg; }))); $('zip').href = v.zip; $('zip').textContent = 'Download all files of ' + v.title + ' (.zip)'; srg(); }
+function volume() {
+  var v = vol();
+  fill($('kind'), uniq(v.files.map(function (x) { return x.kind; })));
+  var old = v.files.filter(function (x) { return x.order === 5; }).length;
+  $('archived').textContent = old ? 'An archived benchmark is kept apart: its SRG does not apply to the product, so it is in neither the package nor the checklist. Pick it under Format.' : '';
+  $('zip').href = v.zip; $('zip').textContent = 'Download all files of ' + v.title + ' (.zip)';
+  pick();
+}
 V.forEach(function (v) { var o = document.createElement('option'); o.textContent = v.title; $('vol').appendChild(o); });
-$('vol').addEventListener('change', volume); $('srg').addEventListener('change', srg); $('kind').addEventListener('change', pick);
+$('vol').addEventListener('change', volume); $('kind').addEventListener('change', pick);
 volume();
 </script>
 """ % data
@@ -311,7 +335,7 @@ HTML
       echo "<li><a href=\"interactive/fortiswitch-srg-crosswalk.html\">FortiSwitch SRG Crosswalk &mdash; searchable, sortable table with CSV downloads</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>)</li>"
     fi
     if [[ -f "$output/interactive/stig-checklists.html" ]]; then
-      echo "<li><a href=\"interactive/stig-checklists.html\">STIG Viewer Checklists and XCCDF Benchmarks &mdash; pick a volume, SRG, and format (.cklb, .ckl, or .xml) and download it</a> (lab benchmarks, not STIGs, and not reviewed by DISA)</li>"
+      echo "<li><a href=\"interactive/stig-checklists.html\">STIG Viewer Checklists and XCCDF Benchmarks &mdash; pick a volume and a format (one checklist per device as .cklb or .ckl, the benchmark package as .zip, or one benchmark as .xml) and download it</a> (lab benchmarks, not STIGs, and not reviewed by DISA)</li>"
     fi
     if [[ -f "$output/interactive/approved-scoping-memo.html" ]]; then
       echo "<li><a href=\"interactive/approved-scoping-memo.html\">Approved Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>, and <a href=\"html/volume-203-fortimanager-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiManager STIG and SRG Mapping, Volume CCIII</a>)</li>"
@@ -351,7 +375,7 @@ for volume_dir in volumes/*/; do
       echo "<li><a href=\"../../downloads/$slug/$slug-lab-scripts.zip\">Download the lab automation scripts (.zip)</a></li>"
     fi
     if [[ -f "$output/downloads/$slug/$slug-checklists.zip" ]]; then
-      echo "<li><a href=\"../../downloads/$slug/$slug-checklists.zip\">Download the STIG Viewer checklists and their XCCDF benchmarks (.ckl, .cklb, and .xml, .zip)</a> (not STIGs, and not reviewed by DISA)</li>"
+      echo "<li><a href=\"../../downloads/$slug/$slug-checklists.zip\">Download the STIG Viewer checklist of each device and the lab benchmark package (.ckl, .cklb, and the XCCDF package, .zip)</a> (not STIGs, and not reviewed by DISA)</li>"
     fi
     if [[ -f "$output/downloads/$slug/lab-scripts/selector/lab-selector.html" ]]; then
       echo "<li><a href=\"../../downloads/$slug/lab-scripts/selector/lab-selector.html\">Lab Selector: choose the labs, a platform, and options, and get the manifest, the commands, the checklist, and the walkthroughs</a></li>"

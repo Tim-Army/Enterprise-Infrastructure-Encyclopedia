@@ -282,11 +282,13 @@ Complete this sign-off once Labs 7.1 to 7.4 have been run end to end, including 
 - **Lab verified by:** *pending*
 - **Date:** *pending*
 
+**The benchmark of this chapter is archived (2026-12-09).** The AAA Services SRG applies to the AAA server, not to the switch, and DISA's Cisco IOS XE Switch package has NDM, L2S, and RTR STIGs only. So the *EIE FortiSwitch AAA Lab Benchmark* below is in neither the FortiSwitch benchmark package (`EIE_FortiSwitch_Y26M12_STIG`) nor the FortiSwitch checklist. It is kept in `checklists/EIE_FortiSwitch_archive/`, and `make-ckl.py --include-archived` adds it back to a checklist. The labs of this chapter still test the client side of AAA on the switch.
+
 <!-- checklist-items: written by make-stig-doc.py from the benchmark of this chapter; a new run replaces this section -->
 
 ## Checklist Items
 
-Each requirement of this chapter as an item of the benchmark *FortiSwitch AAA Services SRG Lab Benchmark (not a DISA STIG)* (Version: 1 Release: 1 Benchmark Date: 09 Dec 2026), laid out as STIG Viewer shows a STIG. These items come from a benchmark of the Enterprise Infrastructure Encyclopedia. They are not a STIG, and DISA has not reviewed them. The check text and the fix text of an item are the parts of its lab named below; the benchmark and the files `make-stig-doc.py` writes beside it hold them in full. The CCI definitions and their NIST SP 800-53 references are those of the CCI list of DISA.
+Each requirement of this chapter as an item of the benchmark *EIE FortiSwitch AAA Lab Benchmark* (Version: 1 Release: 1 Benchmark Date: 09 Dec 2026), laid out as STIG Viewer shows a STIG. These items come from a benchmark of the Enterprise Infrastructure Encyclopedia. They are not a STIG, and DISA has not reviewed them. The check text and the fix text of an item are the parts of its lab named below; the benchmark and the files `make-stig-doc.py` writes beside it hold them in full. The CCI definitions and their NIST SP 800-53 references are those of the CCI list of DISA.
 
 ### FSW-AA-000040 — SRG-APP-000172-AAA-000520
 
