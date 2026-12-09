@@ -97,7 +97,8 @@ The trunks between switches, and the switch end of each router link, allow VLANs
 a switch may log a CDP native VLAN mismatch on the router link; that log is expected.
 
 sw1 needs a fifth port, `e1/0`, which is in the second slot of an IOL node. Give each switch
-node at least eight interfaces (two slots) when you add it.
+node at least eight interfaces (two slots) in its settings when you add it, before it first
+starts.
 
 #### The wireless topology
 
@@ -171,20 +172,22 @@ The address of each device in each VLAN:
 | sw3 | `172.16.99.13` | none | none |
 | srv3 | none | none | `172.16.30.10` |
 
-r2 serves DHCP for VLANs 10 and 20 from host numbers 100 to 199. In the DHCP lab (Lab 10.7),
+r2 serves DHCP from host numbers 100 to 199: for VLAN 10 from Lab 10.7, and for VLAN 20
+in the switching labs. In the DHCP lab (Lab 10.7),
 r1 relays to r2 over the router link; once the switching labs add the SVIs, sw1 and sw2
 relay to `172.16.100.2`.
 The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30, 99, and 100 and
 the secondary of VLAN 20; sw2 the reverse.
 
-Two addresses are added on the Admin segment of the shared lab, `10.200.0.64/28` (segment
+Three addresses are added on the Admin segment of the shared lab, `10.200.0.64/28` (segment
 3). Its host numbers are 1 to 14 (`10.200.0.65` to `10.200.0.78`). gw-201 has host number 1
-and admin-201 host number 10. Packet Tracer uses neither new address.
+and admin-201 host number 10. Packet Tracer uses none of them.
 
 | Host | Role | From | IPv4 | IPv6 |
 | --- | --- | --- | --- | --- |
 | emu-003 | Emulator server: the CML, GNS3, or EVE-NG VM, or the containerlab host | This volume | `10.200.0.75` | `fd00:db8:201::30b` |
 | r1-003 | Uplink of r1 through the external connector | This volume | `10.200.0.76` | `fd00:db8:201::30c` |
+| ap-003 | A physical access point for the wireless labs on CML (Lab 10.5), if you use one | This volume | `10.200.0.77` | `fd00:db8:201::30d` |
 | gw-201 | Default gateway of the Admin segment | Volume CCI | `10.200.0.65` | See Volume CCI |
 | radius-201a | RADIUS server 1 | Volume CCI | `10.200.0.42` | `fd00:db8:201::20a` |
 | tacacs-201 | TACACS+ server | Volume CCI | `10.200.0.44` | `fd00:db8:201::20c` |
@@ -258,6 +261,42 @@ lab that needs another lab's work says so in its Uses line.
 - `<ADMIN>` is your local administrator, `<PASSWORD>` a password you generate for the run,
   `<SECRET>` a shared secret or key that Lab 999.1 sets on a reused server, and
   `<LAB_ADMIN>` the test administrator of `radius-201a` and `tacacs-201` (Lab 999.1).
+
+### Packet Tracer
+
+Packet Tracer runs the same labs with its own device models and a smaller command set. What
+this section says about Packet Tracer was not checked against its documentation.
+
+| IOL interface | r1, r2 (ISR4331) | sw1, sw2 (3650-24PS) | sw3 (2960-24TT) |
+| --- | --- | --- | --- |
+| `e0/0` | `g0/0/0` | `g1/0/1` | `g0/1` |
+| `e0/1` | `g0/0/1` | `g1/0/2` | `g0/2` |
+| `e0/2` | `g0/0/2` | `g1/0/3` | `fa0/1` |
+| `e0/3` | none | `g1/0/4` | `fa0/2` |
+| `e1/0` | none | `g1/0/5` (sw1) | none |
+
+The Linux nodes are Packet Tracer PCs (pc1, pc2) and a Server (srv3). Where a lab gives a
+Linux command, use the equivalent:
+
+| Linux | Packet Tracer PC or Server |
+| --- | --- |
+| `ip addr add`, `ip route add default` | IP Configuration: address, mask, and default gateway |
+| DNS server in `/etc/resolv.conf` | IP Configuration: DNS server |
+| `ip addr`, `ip route` | `ipconfig /all` in the Command Prompt |
+| `ip neigh` | `arp -a` |
+| `traceroute` | `tracert` |
+| `dhclient`, `udhcpc`; release | IP Configuration set to DHCP; `ipconfig /renew`, `ipconfig /release` |
+| `sysctl` for router advertisements | IPv6 Configuration set to Automatic; `ipv6config` |
+| BIND on srv3 | The Server's DNS service |
+
+Some IOS commands of the labs may be missing from Packet Tracer, for example `show ip dhcp
+server statistics`, `show ip dhcp conflict`, `debug ip dhcp server packet`, `release dhcp`,
+and `show spanning-tree inconsistentports`. Where one is rejected, use Simulation mode with
+an event filter for the protocol (DHCP, ARP, ICMP, STP) to see the same packets, and record
+the missing command as a platform limit. A Packet Tracer PC may accept a setting that Linux
+refuses, or refuse one that Linux accepts: record what it does. Packet Tracer may ask for the
+key size after `crypto key generate rsa`; answer 2048. r1's default route has no next hop
+on Packet Tracer, which is harmless.
 
 ### Scripted builds
 
@@ -374,10 +413,21 @@ do is recorded.
    `evidence/999.2/<date>/platform.txt`.
 3. Fill in the interface map: for each row of the Links table, the interface name on each
    end for your images.
-4. Start one switch node with eight interfaces. Enter `ip routing`, `ipv6
-   unicast-routing`, `router ospf 1`, `router ospfv3 1`, and, under an SVI, `standby 1 ip
-   172.16.99.254`, and, after `fhrp version vrrp v3` in global configuration, `vrrp 1
-   address-family ipv4`. Record which are accepted in `platform.txt`, then remove them.
+4. Start one switch node with eight interfaces, and enter these lines. Record which are
+   accepted in `platform.txt`, then delete the node.
+
+   ```text
+   ip routing
+   ipv6 unicast-routing
+   router ospf 1
+   router ospfv3 1
+   fhrp version vrrp v3
+   interface Vlan99
+    ip address 172.16.99.250 255.255.255.0
+    standby 1 ip 172.16.99.254
+    vrrp 1 address-family ipv4
+     address 172.16.99.253 primary
+   ```
 
 **Expected result.** The platform starts a router node and a switch node and shows their
 consoles, and `platform.txt` lists what the switch image accepted.
@@ -480,7 +530,7 @@ consoles, and `platform.txt` lists what the switch image accepted.
    If an image rejects `switchport trunk encapsulation dot1q`, it supports 802.1Q only:
    leave the line out. Once a lab enables `ip routing` on sw1 or sw2, `ip default-gateway`
    no longer applies there, and the lab adds a default route in its place. On Packet Tracer,
-   a 3650 may need its power supply module added before its ports come up.
+   add a power supply module to each 3650 before you start it, or its ports stay down.
 4. On r1 and r2, bring up the links and add the VLAN 99 subinterface. On r1, give the uplink
    its addresses and a default route. r1:
 
