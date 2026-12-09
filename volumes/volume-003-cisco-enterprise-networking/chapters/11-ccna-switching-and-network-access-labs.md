@@ -321,7 +321,7 @@ they continue from this lab's end state.
 
    `172.16.112.0/30` is a test subnet outside the address plan. While the bundle is routed,
    no VLAN crosses between sw1 and sw2, and sw2's VLAN 99 path is only through sw3. Ping
-   `172.16.112.2` from sw1, read `show etherchannel summary` (the protocol flag `RU`, routed
+   `172.16.112.2` from sw1, read `show etherchannel summary` (the port-channel flags `RU`, routed
    and in use), then undo: shut the members, `no channel-group 1` on them, `no interface
    Port-channel1`, `default interface range Ethernet0/1 - 2`, `shutdown` on both again, and
    step 2. The order above, members shut before the port-channel goes, applies to the first
@@ -498,6 +498,9 @@ before that step's undo.
     spanning-tree portfast trunk
    ```
 
+   An image that refuses `spanning-tree portfast trunk` wants `spanning-tree portfast edge
+   trunk` (Lab 11.5 step 5).
+
    On pc2, as root:
 
    ```text
@@ -555,7 +558,7 @@ before that step's undo.
    and network card you added: delete them, and put the containerlab topology file back.
 6. **Unused ports.** On sw3, put every port with no host or link in VLAN 999 and shut it:
    `e1/1` once step 5 is undone, and `e1/0` unless the east-west variant uses the direct
-   link. For example:
+   link. On Packet Tracer, use the unused `fa0/x` ports instead. For example:
 
    ```text
    interface Ethernet1/1
@@ -571,7 +574,7 @@ before that step's undo.
 **Paper part: PoE.** An emulator has no power. Answer from Cisco's documents or a real
 switch, and name the source: the power classes of 802.3af, 802.3at, and 802.3bt, and the
 watts at the switch port for each; what `power inline auto`, `power inline never`, and
-`power inline static max` do; and what `show power inline` reports. On Packet Tracer, connect
+`power inline static max <milliwatts>` do; and what `show power inline` reports. On Packet Tracer, connect
 an IP phone to a 3650 port and record `show power inline`.
 
 **Positive test.**
@@ -832,7 +835,7 @@ east-west variant, sw4 and pc3 too; on CML-Free, stop r2, which this lab does no
 
    The other port names: a **backup** port is a second port of the same switch on a shared
    segment, so it cannot appear on this lab's point-to-point links; a shut port has the
-   **disabled** role; a PortFast port shows `Edge` in its type. The legacy 802.1D states
+   **disabled** role, though `show spanning-tree vlan` leaves a shut port out; a PortFast port shows `Edge` in its type. The legacy 802.1D states
    disabled, blocking, and listening all map to the Rapid PVST+ state **discarding**.
 5. **PortFast and BPDU guard** on the edge ports of sw3 (and sw4), per port:
 
