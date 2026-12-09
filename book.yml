@@ -79,7 +79,7 @@ volumes:
     number: "III"
     slug: volume-003-cisco-enterprise-networking
     title: "Cisco Enterprise Networking"
-    chapter_count: 10
+    chapter_count: 11
     build_eligible: true
     chapters:
       - id: 01
@@ -109,6 +109,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Catalyst Center, SD-Access, Assurance, and Operations"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/09-catalyst-center-sd-access-assurance-and-operations.md
+      - id: 10
+        title: "Chapter 10: CCNA Labs — Network Infrastructure and Connectivity"
+        path: volumes/volume-003-cisco-enterprise-networking/chapters/10-ccna-network-infrastructure-and-connectivity-labs.md
       - id: 999
         title: "Chapter 999: CCNA Lab Infrastructure"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/999-ccna-lab-infrastructure.md

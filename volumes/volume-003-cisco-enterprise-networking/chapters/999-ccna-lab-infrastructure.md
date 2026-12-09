@@ -16,8 +16,9 @@
 ### What this chapter is for
 
 This volume is planned to hold labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10
-to 14, one chapter for each of the five domains of its exam topics. Those chapters are not
-written yet; this chapter comes first because every lab will start from the state it builds:
+to 14, one chapter for each of the five domains of its exam topics. Chapter 10 is written,
+and Chapters 11 to 14 are planned. This chapter comes first because every lab starts from
+the state it builds:
 the topology, its addresses, and its baseline. The lab numbers this chapter names, such as
 Lab 11.1, are the planned ones.
 
@@ -159,8 +160,9 @@ The address of each device in each VLAN:
 | sw3 | `172.16.99.13` | none | none |
 | srv3 | none | none | `172.16.30.10` |
 
-r2 serves DHCP for VLANs 10 and 20 from host numbers 100 to 199. sw1 and sw2 relay to
-`172.16.100.2`, so the DHCP relay lab (Lab 10.7) needs the SVIs and the transit VLAN first.
+r2 serves DHCP for VLANs 10 and 20 from host numbers 100 to 199. In the DHCP lab (Lab 10.7),
+r1 relays to r2 over the router link; once the switching labs add the SVIs, sw1 and sw2
+relay to `172.16.100.2`.
 The Rapid PVST+ roots (Lab 11.5): sw1 is the primary root of VLANs 10, 30, 99, and 100 and
 the secondary of VLAN 20; sw2 the reverse.
 
