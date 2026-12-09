@@ -54,8 +54,8 @@ Chapter 999 plans the routed part of the lab, and this chapter builds it:
 - **DHCP for VLAN 20.** r2 serves VLAN 20 from host numbers 100 to 199, and sw1 and sw2
   relay to it from their `Vlan20` SVIs at `172.16.100.2`, as Chapter 999 plans (Lab 12.4).
 
-Once OSPF runs, r1 has routes back to the user VLANs, which Chapter 11 lacked, and r2, sw2,
-and sw3 reach r1 by more than VLAN 99.
+Once OSPF runs, r1 has routes back to the user VLANs, which Chapter 11 lacked, and r2 and sw2
+reach r1 by more than VLAN 99. sw3 does not route: it keeps its default gateway on VLAN 99.
 
 ### Shared prerequisites
 
@@ -73,8 +73,8 @@ and sw3 reach r1 by more than VLAN 99.
 
 ## Design Considerations
 
-- **The order of the labs.** Labs 12.1 to 12.4 follow the exam topics, and each starts from
-  the baseline. Lab 12.1 reads a table that OSPF fills, so it applies Block F, which Lab
+- **The order of the labs.** Labs 12.1 to 12.4 follow the exam topics. Labs 12.1 to 12.3 start
+  from the baseline, and Lab 12.4 can continue from Lab 12.3. Lab 12.1 reads a table that OSPF fills, so it applies Block F, which Lab
   12.3 explains; read Lab 12.3's Theory first if OSPF is new to you, or run Lab 12.3 first.
 - **Static routes first, without OSPF.** Lab 12.2 runs on the routed core (Block E) with no
   dynamic routing, so that every route in the table is one you entered.
@@ -215,7 +215,7 @@ Configuration window.
 | A static route is missing from the table | Its next hop is not reachable, its exit interface is down, or a route with a lower administrative distance wins | `show ip route <PREFIX>`, `show running-config \| include ip route`, `show ip interface brief` |
 | A floating static never takes over | The primary's next hop is still resolvable through another route, so the primary stays installed | `show ip route <NEXT_HOP>`, `show ip static route` where the image has it |
 | Traffic goes one way only | The far end has no route back to the source | `show ip route <SOURCE>` on the far end, extended ping with a source |
-| An IPv6 static route with a link-local next hop is rejected | A link-local next hop needs the exit interface | `show ipv6 route static` |
+| An IPv6 static route with a link-local next hop is rejected | A link-local address is unique only on its own link, so the route must name the exit interface | `show ipv6 route static` |
 | No OSPF neighbor | Area, subnet, hello or dead timers, or authentication differ; the interface is passive; or the network types differ in a way that stops the hellos from matching | `show ip ospf interface`, `show ip ospf neighbor`, `debug ip ospf adj` briefly |
 | A neighbor stuck in `EXSTART` or `EXCHANGE` | An MTU mismatch | `show ip ospf interface`, `show interfaces` (MTU) on both ends |
 | A neighbor `FULL` but its routes missing | Network types differ (point-to-point against broadcast), so the LSAs do not agree | `show ip ospf interface`, `show ip ospf database` |
@@ -323,7 +323,8 @@ and Block F.
    (sw1 and sw2), and `172.16.10.200` to follow the `/25` static route through sw2, because
    the longest match wins before administrative distance is compared. On sw1 and r2, expect
    `192.0.2.1` to use the static default to `172.16.99.1` (`S*`, distance 1), not the OSPF
-   default that r1 originates (`O*E2`, distance 110).
+   default that r1 originates (`O*E2`, distance 110). The default distances are 0 for connected, 1 for static, 90
+   for internal EIGRP, 110 for OSPF, 120 for RIP, and 170 for external EIGRP.
 
 **Positive test.**
 
@@ -348,7 +349,7 @@ before the next:
 3. On r1, remove the `/25` static route of step 2. Predict the next hop of `172.16.10.200`
    again, and check it.
 4. On sw1, `shutdown` on `Vlan20`. Predict and read r1's route to `172.16.20.0/24`: one
-   next hop is gone. `no shutdown`.
+   next hop is gone. pc2 loses its gateway `.2` meanwhile, which does no harm here. `no shutdown`.
 
 **Evidence.** The tables of step 3 with each field named, your predictions and the outputs
 of step 4, the traceroute outputs, and for each change the route before and after.
@@ -436,7 +437,8 @@ Block E. No OSPF.
 - **Failover.** On r1, shut `Ethernet0/2.100`. The primary route's next hop is no longer
   reachable, so it leaves the table and the floating route with distance 10 takes its place:
   read `show ip route 172.16.10.0` and `traceroute 172.16.10.100 source Loopback0` (through
-  r2 and then sw1). The ping from pc1 still works. `no shutdown`, and the primary route
+  r2 and then sw1). The IPv4 ping from pc1 still works; the IPv6 ping fails, because sw1's IPv6 default
+  points at r1's `Ethernet0/2.100`. `no shutdown`, and the primary route
   returns.
 - On r2, `show ip route 0.0.0.0` shows the default through `172.16.0.1`. Shut r2's
   `Ethernet0/1`: the floating default through `172.16.99.1` takes over. `no shutdown`.
@@ -460,7 +462,7 @@ Block E. No OSPF.
 4. **Equal distance.** Change the floating route to distance 1. Both routes are now in the
    table and r1 shares the load. Read it, then set it back to 10.
 5. **Link-local next hop without an interface.** On r1, `ipv6 route fd00:db8:3:ff::2/128
-   FE80::2`, with r2's link-local address from `show ipv6 interface brief` on r2. Record
+   <R2_LINK_LOCAL>`, with r2's link-local address from `show ipv6 interface brief` on r2. Record
    what the router says or installs; then enter it again with `Ethernet0/1` before the
    address, and remove both.
 6. **Wrong next hop.** On r2, change the IPv4 host route to r1's loopback to next hop
@@ -495,10 +497,12 @@ Block E.
 
 1. Apply Block E, and Block G on pc1 and pc2.
 2. **Router ID.** Before you set one, start OSPF on r2 with `router ospf 1` alone and read
-   `show ip protocols`: with no `router-id`, OSPF takes the highest loopback address, or else
-   the highest address of an interface that is up. Then enter Block F on r2 (the router ID
-   `172.16.255.2`), and read the log: the router may say the new ID takes effect only after
-   a reload or `clear ip ospf process`. Run `clear ip ospf process` and answer `yes`.
+   `show ip protocols`: with no `router-id`, OSPF takes the highest loopback address,
+   `172.16.255.2` from Block E, or else the highest address of an interface that is up. Then
+   enter `router-id 2.2.2.2` under `router ospf 1` and read the message: the new ID takes
+   effect only after a reload or `clear ip ospf process`. Run `clear ip ospf process`, answer
+   `yes`, and read `show ip protocols` again. Then enter Block F on r2, which sets the ID back
+   to `172.16.255.2`, and clear the process again.
 3. **Point-to-point.** On r1, enter Block F. r1 and r2 now form an adjacency on the router
    link. Read on both:
 
@@ -543,7 +547,8 @@ Block E.
 - On r1, `show ip route ospf` lists `172.16.10.0/24`, `172.16.20.0/24`, `172.16.30.0/24`,
   and r2's loopback, and `show ipv6 route ospf` the IPv6 prefixes of the same.
 - From pc1, `ping 172.16.255.2` and `ping fd00:db8:3:ff::2` succeed, and `traceroute
-  172.16.255.2` from pc1 shows the path. From r2, `ping 172.16.30.10` reaches srv3.
+  172.16.255.2` from pc1 shows the path. From r2, `ping 172.16.30.10` still fails: srv3
+  routes `172.16.0.0/16` through `172.16.30.1`, which nothing answers until Lab 12.4 adds VRRP.
 - Shut r1's `Ethernet0/1`: after the dead interval or at once (the link goes down), r1
   reaches r2's loopback through VLAN 100. Read the new route, then `no shutdown`.
 
@@ -593,6 +598,10 @@ read their status, and explain each change of role when a gateway or its uplink 
 
 **Uses.** r1, r2, sw1, sw2, sw3, pc1, pc2, and srv3, continuing from Lab 12.3 (OSPF runs), or
 from the baseline with Lab 11.1 steps 2 to 4, Block E, and Block F.
+
+**States.** An HSRP group moves through Initial, Learn, Listen, Speak, and Standby to
+Active; VRRP has Initialize, Backup, and Master. VRRP preempts by default; HSRP needs
+`standby <GROUP> preempt`.
 
 **Configure.**
 
