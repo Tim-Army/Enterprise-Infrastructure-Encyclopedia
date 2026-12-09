@@ -7,7 +7,7 @@ sys.path.insert(0, ".")
 from labtopo import Canvas, Line
 
 OUT = "../../diagrams/volume-900-tims-lab-gear"
-INK = "#111827"; GREY = "#374151"; MUTE = "#6b7280"
+INK = "#111827"; GRAY = "#374151"; MUTE = "#6b7280"
 
 
 def topology():
@@ -27,14 +27,14 @@ def topology():
     # ISP modem (redacted) → UCGF edge gateway
     c.node_box(392, 70, 176, 44, "neutral", [
         Line("ISP modem", 11, 700, INK),
-        Line("internet handoff (redacted)", 8.5, 400, GREY),
+        Line("internet handoff (redacted)", 8.5, 400, GRAY),
     ])
     c.connector(480, 114, 480, 132, "mgmt")
     c.text(494, 128, "WAN1 · UCGF port 5", size=9, weight=600, color=MUTE, anchor="start")
     c.node_box(350, 132, 260, 58, "mgmt", [
         Line("UCGF — UniFi Cloud Gateway Fiber", 12, 700, INK),
-        Line("edge router · firewall · DHCP · Wi-Fi", 9, 400, GREY),
-        Line("holds .1 gateway for every VLAN", 9, 400, GREY),
+        Line("edge router · firewall · DHCP · Wi-Fi", 9, 400, GRAY),
+        Line("holds .1 gateway for every VLAN", 9, 400, GRAY),
     ])
 
     # UCGF → Nexus core switch (10 GbE SFP+ uplink)
@@ -42,8 +42,8 @@ def topology():
     c.text(494, 208, "port 6 SFP+ 10 GbE ↔ N9K1 Eth1/48", size=9, weight=600, color=MUTE, anchor="start")
     c.node_box(350, 214, 260, 58, "mgmt", [
         Line("nexus-9k-1", 13, 700, INK),
-        Line("Cisco Nexus 9000 C9396PX · NX-OS 7.0(3)I2(2d)", 9, 400, GREY),
-        Line("Layer 2 trunk (native 1611) · LACP", 9, 400, GREY),
+        Line("Cisco Nexus 9000 C9396PX · NX-OS 7.0(3)I2(2d)", 9, 400, GRAY),
+        Line("Layer 2 trunk (native 1611) · LACP", 9, 400, GRAY),
     ])
 
     # Five hosts
@@ -55,18 +55,18 @@ def topology():
         lines = [Line(ru, 12, 700, INK)]
         if name:
             lines.append(Line(name, 10, 700, "#166534"))
-            lines.append(Line("R640 · Proxmox VE · .10", 8.5, 400, GREY))
+            lines.append(Line("R640 · Proxmox VE · .10", 8.5, 400, GRAY))
         else:
-            lines.append(Line("PowerEdge (TBD)", 9, 400, GREY))
-            lines.append(Line("4×10G · vmnic0–3", 8.5, 400, GREY))
+            lines.append(Line("PowerEdge (TBD)", 9, 400, GRAY))
+            lines.append(Line("4×10G · vmnic0–3", 8.5, 400, GRAY))
         c.node_box(x, 352, 166, 58, "alt" if name else "neutral", lines)
     c.text(150, 335, "trunk · 4×10G per host", size=9.5, weight=600, color="#166534", anchor="middle")
 
     # Unraid NAS — a VLAN 1 leaf off the Nexus (Eth1/33-34)
     c.node_box(18, 452, 230, 52, "data", [
         Line("unraid-1", 12, 700, INK),
-        Line("Unraid NAS · 192.168.1.209 · VLAN 1", 9, 400, GREY),
-        Line("→ nexus-9k-1 Eth1/33-34 · bulk / ISO", 8.5, 400, GREY),
+        Line("Unraid NAS · 192.168.1.209 · VLAN 1", 9, 400, GRAY),
+        Line("→ nexus-9k-1 Eth1/33-34 · bulk / ISO", 8.5, 400, GRAY),
     ])
 
     # Out-of-band management plane
@@ -115,7 +115,7 @@ def rack():
     for plane, name, sub in rows:
         c.node_box(left, y, w, 54, plane, [
             Line(name, 12, 700, INK),
-            Line(sub, 9, 400, GREY),
+            Line(sub, 9, 400, GRAY),
         ])
         y += 62
     c.save(f"{OUT}/chapter-03-rack-elevation.svg")
