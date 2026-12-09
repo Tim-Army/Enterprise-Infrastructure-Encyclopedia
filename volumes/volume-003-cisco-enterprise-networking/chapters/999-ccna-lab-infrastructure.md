@@ -60,6 +60,8 @@ images.
 | sw3 | Access switch: edge ports, port security, Layer 2 security | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 2960-24TT |
 | pc1 | Linux client on VLAN 10 | Desktop | A Linux VM or container | PC |
 | pc2 | Linux client on VLAN 20 | Alpine | A Linux VM or container | PC |
+| sw4 | Second access switch, in the east-west variant only | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 2960-24TT |
+| pc3 | Linux client on VLAN 10 behind sw4, in the east-west variant only | Alpine | A Linux VM or container | PC |
 | srv3 | DNS server (BIND) on VLAN 30 | Ubuntu | A Linux VM or container | Server (DNS service) |
 | ext | Bridge to the Admin segment of the shared lab | External connector | Cloud node (GNS3, EVE-NG); a host bridge (containerlab) | None |
 
@@ -96,6 +98,10 @@ SVI, FHRP, and switch OSPF labs are not run on that platform.
 | srv3 internet | srv3, second interface | A NAT connector or node | Address by DHCP; used only to install BIND (Lab 999.3) |
 | pc1 | pc1 | sw3 `e0/2` | Access port, VLAN 10 |
 | pc2 | pc2 | sw3 `e0/3` | Access port, VLAN 20 |
+| sw1 to sw4 | sw1 `e1/1` | sw4 `e0/0` | 802.1Q trunk (east-west variant) |
+| sw2 to sw4 | sw2 `e1/0` | sw4 `e0/1` | 802.1Q trunk (east-west variant) |
+| sw3 to sw4 | sw3 `e1/0` | sw4 `e1/0` | 802.1Q trunk (east-west variant, with the direct link only) |
+| pc3 | pc3 | sw4 `e0/2` | Access port, VLAN 10 (east-west variant) |
 
 The trunks between switches, and the switch end of each router link, allow VLANs 10, 20,
 30, 99, 100, and 999, with native VLAN 999. The routers have no native-VLAN subinterface, so
@@ -129,6 +135,23 @@ access points through a bridged external connector. Check the node list of your 
   in Cisco's configuration guides for the 9800 and for AireOS controllers.
 
 The wireless topology has no baseline of its own: Lab 10.5 builds it from the baseline.
+
+#### The east-west variant
+
+The east-west variant adds a second access switch, sw4, with a client, pc3, on VLAN 10, so
+that traffic between two access switches can be seen: pc1 on sw3 and pc3 on sw4 are in the
+same VLAN on different switches. sw4 uplinks to sw1 and sw2, as sw3 does, so east-west
+traffic goes through the distribution layer. With the **direct link**, a trunk from sw3
+`e1/0` to sw4 `e1/0` also joins the two access switches, so east-west traffic can skip the
+distribution layer, and spanning tree blocks one port of the new loop.
+
+The variant is optional. Choose it, with or without the direct link, when you build the
+baseline (Lab 999.3), and keep that choice for the whole run: the baseline then includes sw4
+and pc3. It makes six network devices, one more than CML-Free runs, so on CML-Free stop r2
+while a lab uses sw4, and run only labs that do not need r2; on a paid CML tier, GNS3,
+EVE-NG, containerlab, or Packet Tracer, the limit does not apply. A lab that uses the
+variant says so in its Uses line. Without it, sw1 `e1/1`, sw2 `e1/0`, and sw3 `e1/0` stay
+unused.
 
 ### Topology
 
@@ -178,6 +201,7 @@ The address of each device in each VLAN:
 | sw1 | `172.16.99.11` | `172.16.100.11` | `.2` |
 | sw2 | `172.16.99.12` | `172.16.100.12` | `.3` |
 | sw3 | `172.16.99.13` | none | none |
+| sw4 (east-west variant) | `172.16.99.14` | none | none |
 | srv3 | none | none | `172.16.30.10` |
 
 r2 serves DHCP from host numbers 100 to 199: for VLAN 10 from Lab 10.7, and for VLAN 20
@@ -275,13 +299,14 @@ lab that needs another lab's work says so in its Uses line.
 Packet Tracer runs the same labs with its own device models and a smaller command set. What
 this section says about Packet Tracer was not checked against its documentation.
 
-| IOL interface | r1, r2 (ISR4331) | sw1, sw2 (3650-24PS) | sw3 (2960-24TT) |
+| IOL interface | r1, r2 (ISR4331) | sw1, sw2 (3650-24PS) | sw3, sw4 (2960-24TT) |
 | --- | --- | --- | --- |
 | `e0/0` | `g0/0/0` | `g1/0/1` | `g0/1` |
 | `e0/1` | `g0/0/1` | `g1/0/2` | `g0/2` |
 | `e0/2` | `g0/0/2` | `g1/0/3` | `fa0/1` |
 | `e0/3` | none | `g1/0/4` | `fa0/2` |
-| `e1/0` | none | `g1/0/5` (sw1) | none |
+| `e1/0` | none | `g1/0/5` | `fa0/24` (the direct link) |
+| `e1/1` | none | `g1/0/6` (sw1) | none |
 
 The Linux nodes are Packet Tracer PCs (pc1, pc2) and a Server (srv3). Where a lab gives a
 Linux command, use the equivalent:
@@ -331,6 +356,9 @@ After Lab 999.3, and after every reset:
   99, 100, and 999 allowed and VLAN 999 native.
 - From sw1, `ping 172.16.99.1` (r1), `ping 172.16.99.2` (r2), `ping 172.16.99.12` (sw2), and
   `ping 172.16.99.13` (sw3) succeed.
+- In the east-west variant, `show cdp neighbors` on sw4 lists sw1 and sw2 (and sw3 with the
+  direct link), `ping 172.16.99.14` from sw1 succeeds, and with the direct link `show
+  spanning-tree vlan 10` on sw3 and sw4 shows one blocked port on the loop.
 - From `admin-201`, SSH reaches r1 at `10.200.0.76`, and, after Lab 999.1's routes, sw1 at
   `172.16.99.11` (CML, GNS3, EVE-NG, containerlab).
 - On srv3, `ip addr` shows `172.16.30.10`, and `dig @127.0.0.1 r1.ccna.lab` answers
@@ -549,6 +577,11 @@ consoles, and `platform.txt` lists what the switch image accepted.
     no shutdown
    ip default-gateway 172.16.99.1
    ```
+
+   In the east-west variant, also make sw1 `e1/1` and sw2 `e1/0` trunks with the lines of
+   sw1's trunk ports, and configure sw4 as sw3, with `172.16.99.14` on `Vlan99`, `e0/2` in
+   VLAN 10 for pc3, and `e0/3` shut down. With the direct link, make sw3 `e1/0` and sw4
+   `e1/0` trunks too.
 
    If an image rejects `switchport trunk encapsulation dot1q`, it supports 802.1Q only:
    leave the line out. If Lab 999.2 found that the switch image routes by default, also add
