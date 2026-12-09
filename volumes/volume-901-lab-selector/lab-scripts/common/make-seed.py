@@ -355,7 +355,7 @@ def check_uplink(manifest):
         raise SystemExit("make-seed: the uplink in the manifest cannot be used: %s" % err)
 
 
-def nft_rules(uplink=None, ifname=None):
+def nft_rules(uplink=None, ifname=None, host_link=None):
     """The firewall of the gateway (Lab 999.1), with the addresses of this build.
 
     With an uplink to the external firewall, the gateway forwards to it only the traffic of the machines with
@@ -371,6 +371,11 @@ def nft_rules(uplink=None, ifname=None):
     for mark, segs in (("SVC", [SERVICES_SEGMENT]), ("MGMT", MGMT_SEGMENTS), ("ADMIN", [ADMIN_SEGMENT]), ("STATIC", [STATIC_SEGMENT])):
         text = text.replace("__%s4__" % mark, ", ".join(str(segment_block(s)) for s in segs))
         text = text.replace("__%s6__" % mark, ", ".join(segment_v6(s) for s in segs))
+    # The host link forwards like the Admin segment.
+    if host_link and host_link.get("subnet"):
+        net = ipaddress.IPv4Network(host_link["subnet"])
+        admin = "    ip saddr %s accept\n" % ", ".join(str(segment_block(s)) for s in [ADMIN_SEGMENT])
+        text = text.replace(admin, admin + "    ip saddr %s accept\n" % net, 1)
     if uplink and ifname:
         hosts = [str(ipaddress.IPv4Address(a)) for a in uplink.get("internet", [])]
         rules = ["    # The uplink to the external firewall: only the machines with internet access go out, and nothing new comes in."]
@@ -495,6 +500,11 @@ def network_config(manifest, vm_index, vm, tagging, flavor=None):
         bridges.append(["    %s:" % trunk["name"], "      interfaces: [%s]" % ", ".join(ports),
                         "      parameters:", "        stp: false", "      dhcp4: false", "      dhcp6: false",
                         "      accept-ra: false", "      link-local: []"])
+        # The host link of the Lab Selector: the computer that runs the lab reaches it over a /30, untagged on the
+        # trunk, because VMware delivers host-to-guest frames untagged (Lab 202).
+        link = manifest.get("host_link")
+        if link and link.get("address"):
+            bridges[-1] += ["      addresses:", "        - %s" % ipaddress.IPv4Interface(link["address"]).with_prefixlen]
         for vid in trunk["vlans"]:
             seg = int(manifest.get("vlan_segments", {}).get(str(vid), vid))
             v4 = segment_gateway(seg)
@@ -633,7 +643,7 @@ def user_data(manifest, vm, ssh_keys, guest_agent, password_hash, flavor=None, l
     if uplink and vm.get("forwarding"):
         files.append(("/etc/sysctl.d/61-lab201-uplink.conf", SYSCTL_UPLINK))
     if vm.get("role") == "gateway":
-        files.append(("/etc/nftables.conf", nft_rules(uplink, uplink_nic(vm))))
+        files.append(("/etc/nftables.conf", nft_rules(uplink, uplink_nic(vm), manifest.get("host_link"))))
     if takes_lab_time(manifest, vm, fam):
         files.append(("/etc/systemd/timesyncd.conf.d/lab201.conf", timesyncd_conf(manifest)))
     info = "name=%s\nrole=%s\nflavor=%s\n" % (vm["name"], vm["role"], flavor["id"])
