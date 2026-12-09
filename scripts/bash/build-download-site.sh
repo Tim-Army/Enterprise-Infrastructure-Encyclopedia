@@ -157,6 +157,61 @@ with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
         z.write(os.path.join(sys.argv[2], name), name)' "$output/downloads/$vol/$vol-checklists.zip" "$output/downloads/$vol/checklists"
 done
 
+# A download page for every published checklist and XCCDF benchmark, built from the files above, so a new
+# checklist or volume needs nothing here. The portal lists it with the interactive companions.
+if compgen -G "$output/downloads/*/checklists" >/dev/null; then
+  mkdir -p "$output/interactive"
+  python3 - "$output" <<'PY'
+import html, json, os, re, sys
+out = sys.argv[1]
+vols = []
+for vol in sorted(os.listdir(os.path.join(out, "downloads"))):
+    d = os.path.join(out, "downloads", vol, "checklists")
+    if not os.path.isdir(d):
+        continue
+    title = open(os.path.join("volumes", vol, "README.md"), encoding="utf-8").readline().lstrip("# ").strip()
+    files = []
+    for name in sorted(os.listdir(d)):
+        m = re.search(r"EIE_(.+?)_labs_V\d+R\d+", name)
+        srg = m.group(1).split("_", 1)[1].replace("_", " ") if m and "_" in m.group(1) else name
+        kind = "XCCDF benchmark (.xml)" if name.endswith("-xccdf.xml") else ".cklb (STIG Viewer 3)" if name.endswith(".cklb") else ".ckl (STIG Viewer 2)" if name.endswith(".ckl") else name.rsplit(".", 1)[-1]
+        files.append({"href": "../downloads/%s/checklists/%s" % (vol, name), "name": name, "srg": srg, "kind": kind})
+    vols.append({"title": title, "zip": "../downloads/%s/%s-checklists.zip" % (vol, vol), "files": files})
+data = json.dumps(vols).replace("</", "<\\/")
+page = """<!doctype html>
+<html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STIG Viewer Checklists and XCCDF Benchmarks</title><link rel="stylesheet" href="../web.css" /></head><body>
+<h1>STIG Viewer checklists and XCCDF benchmarks</h1>
+<p>Lab checklists for STIG Viewer (.cklb and .ckl) and the XCCDF benchmarks (.xml) to import into STIG Viewer for a new checklist. They are lab benchmarks, not STIGs, and are not reviewed by DISA; every item starts as Not Reviewed.</p>
+<p><label for="vol">Volume</label> <select id="vol"></select>
+<label for="srg">SRG</label> <select id="srg"></select>
+<label for="kind">Format</label> <select id="kind"></select></p>
+<p><a id="file" download></a></p>
+<p><a id="zip" download></a></p>
+<noscript><p>Turn on JavaScript to pick a file, or use the zip of each volume on its page.</p></noscript>
+<script>
+var V = %s;
+function $(i) { return document.getElementById(i); }
+function fill(el, list) { el.textContent = ''; list.forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x; el.appendChild(o); }); }
+function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+function vol() { return V[$('vol').selectedIndex]; }
+function pick() {
+  var f = vol().files.filter(function (x) { return x.srg === $('srg').value && x.kind === $('kind').value; })[0];
+  $('file').textContent = f ? 'Download ' + f.name : 'No file of this format for this SRG.';
+  if (f) $('file').href = f.href; else $('file').removeAttribute('href');
+}
+function srg() { fill($('kind'), uniq(vol().files.filter(function (x) { return x.srg === $('srg').value; }).map(function (x) { return x.kind; }))); pick(); }
+function volume() { var v = vol(); fill($('srg'), uniq(v.files.map(function (x) { return x.srg; }))); $('zip').href = v.zip; $('zip').textContent = 'Download all files of ' + v.title + ' (.zip)'; srg(); }
+V.forEach(function (v) { var o = document.createElement('option'); o.textContent = v.title; $('vol').appendChild(o); });
+$('vol').addEventListener('change', volume); $('srg').addEventListener('change', srg); $('kind').addEventListener('change', pick);
+volume();
+</script>
+""" % data
+page += open("publishing/repo-link.html", encoding="utf-8").read() + open("publishing/theme-toggle.html", encoding="utf-8").read() + "</body></html>\n"
+open(os.path.join(out, "interactive", "stig-checklists.html"), "w", encoding="utf-8", newline="\n").write(page)
+PY
+fi
+
 page_head() {
   # $1 = <title> text
   # $2 = relative prefix from this page back to the site root, e.g. "../../"
@@ -254,6 +309,9 @@ HTML
     fi
     if [[ -f "$output/interactive/fortiswitch-srg-crosswalk.html" ]]; then
       echo "<li><a href=\"interactive/fortiswitch-srg-crosswalk.html\">FortiSwitch SRG Crosswalk &mdash; searchable, sortable table with CSV downloads</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>)</li>"
+    fi
+    if [[ -f "$output/interactive/stig-checklists.html" ]]; then
+      echo "<li><a href=\"interactive/stig-checklists.html\">STIG Viewer Checklists and XCCDF Benchmarks &mdash; pick a volume, SRG, and format (.cklb, .ckl, or .xml) and download it</a> (lab benchmarks, not STIGs, and not reviewed by DISA)</li>"
     fi
     if [[ -f "$output/interactive/approved-scoping-memo.html" ]]; then
       echo "<li><a href=\"interactive/approved-scoping-memo.html\">Approved Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>, and <a href=\"html/volume-203-fortimanager-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiManager STIG and SRG Mapping, Volume CCIII</a>)</li>"
