@@ -32,7 +32,7 @@ a test. The labs follow version 2.0 only.
 
 | Platform | What it is | Images | Limits that shape the labs |
 | --- | --- | --- | --- |
-| Cisco Modeling Labs (CML) 2.11 | A Cisco network emulator, run as a VM or on bare metal, with a web GUI and a REST API | Included. CML-Free has IOL, IOL-L2, ASAv, Ubuntu, Alpine, and Desktop nodes. CML also supports a Catalyst 9800 WLC and access points | CML-Free runs 5 network devices and 5 auxiliary nodes at once. External connectors and unmanaged switches count toward neither. An access point counts as a network device |
+| Cisco Modeling Labs (CML) 2.11 | A Cisco network emulator, run as a VM or on bare metal, with a web GUI and a REST API | Included. CML-Free has IOL, IOL-L2, ASAv, Ubuntu, Alpine, and Desktop nodes. A Catalyst 9800-CL controller is on the supplemental image ISO. Cisco's pages disagree on access point and wireless client images (see *The wireless topology*) | CML-Free runs 5 network devices and 5 auxiliary nodes at once. External connectors and unmanaged switches count toward neither. The CML-Free page counts an access point as a network device and a wireless client as an auxiliary node |
 | GNS3 with the GNS3 VM | An open-source emulator with a desktop GUI and a server API | None included: you supply the images under your own license | The memory of the host |
 | EVE-NG or containerlab | Emulators that run the same kinds of images; containerlab builds a lab from a YAML file | None included: you supply them | The memory of the host |
 | Cisco Packet Tracer | A network simulator from the Cisco Networking Academy, free with an account | Built in | A simulator with its own command set, which cannot connect to the shared lab |
@@ -85,7 +85,7 @@ SVI, FHRP, and switch OSPF labs are not run on that platform.
 | r1 to sw1 | r1 `e0/2` | sw1 `e0/0` | Trunk on sw1; r1 has subinterface `e0/2.99` (the routing labs add `e0/2.100`) |
 | r2 to sw2 | r2 `e0/2` | sw2 `e0/0` | Trunk on sw2; r2 has subinterface `e0/2.99` (the routing labs add `e0/2.100`) |
 | sw1 to sw2, link 1 | sw1 `e0/1` | sw2 `e0/1` | 802.1Q trunk |
-| sw1 to sw2, link 2 | sw1 `e0/2` | sw2 `e0/2` | Cabled and shut down on both ends; Lab 11.1 bundles both links with LACP |
+| sw1 to sw2, link 2 | sw1 `e0/2` | sw2 `e0/2` | Cabled and shut down on both ends, so that spanning tree has one link between the two switches to reason about until Lab 11.1 bundles both links with LACP |
 | sw1 to sw3 | sw1 `e0/3` | sw3 `e0/0` | 802.1Q trunk |
 | sw2 to sw3 | sw2 `e0/3` | sw3 `e0/1` | 802.1Q trunk |
 | srv3 | srv3 | sw1 `e1/0` | Access port, VLAN 30 |
@@ -101,14 +101,25 @@ node at least eight interfaces (two slots) when you add it.
 
 #### The wireless topology
 
-Wireless needs a controller and an access point, and on CML-Free both count as network
-devices. So the wireless labs use a second topology of five network devices: r1, sw1, sw3,
-a Catalyst 9800 WLC node, and one access point, with a wireless client node, `wc1`, as an
-auxiliary node. Whether CML-Free includes the WLC image was not checked. On Packet Tracer,
-use its wireless controller, a lightweight access point, and a wireless-capable PC, if your
-release has them. If your platform has no access point image, the wireless labs are paper
-labs: they read captured outputs, and the lab records that. The wireless topology has no
-baseline of its own: the first wireless lab builds it from the baseline of r1, sw1, and sw3.
+Wireless needs a controller, an access point, and a wireless client, `wc1`. The wireless
+labs use a second topology: r1, sw1, sw3, the controller, one access point, and `wc1`,
+with pc1. r2 and sw2 are stopped, so on CML-Free the network devices stay at five.
+
+Cisco's pages disagree about CML. The CML-Free page and the CML 2.11 release notes name
+wireless access points and wireless clients among the node kinds that the limits count. The
+Catalyst 9800-CL page says that CML offers no images for access points or wireless
+clients, and that the 9800-CL, which is on the supplemental image ISO, manages *physical*
+access points through a bridged external connector. Check the node list of your release:
+
+- **Packet Tracer** has a wireless controller, lightweight access points, and laptops with a
+  wireless module, and is the first choice for the wireless labs.
+- **CML** with access point and wireless client nodes: build the topology with them.
+- **CML** without them: the 9800-CL with a physical access point and a physical client on the
+  bridged network, if you have them. A physical access point is not a CML node.
+- **Otherwise**, including GNS3, EVE-NG, and containerlab: the wireless labs are paper labs
+  that read captured outputs, and the lab records that.
+
+The wireless topology has no baseline of its own: Lab 10.5 builds it from the baseline.
 
 ### Topology
 
@@ -323,8 +334,9 @@ accept it as a client. Skip this lab on Packet Tracer.
 1. Confirm that the shared lab runs: from `admin-201`, ping `10.200.0.65` and each reused
    host of the address plan.
 2. On `gw-201` and on `admin-201`, add a static route to `172.16.0.0/16` through
-   `10.200.0.76`. If gw-201 is a FortiGate, also allow traffic between the Lab-Services
-   segment and that route in its firewall policy.
+   `10.200.0.76`. If gw-201 is a FortiGate, also allow traffic between that route and the
+   Lab-Services segment of Volume CCI (segment 2, `10.200.0.32/27`, where the reused
+   servers are) in its firewall policy.
 3. On `radius-201a` and `tacacs-201`, add `172.16.99.0/24` and `10.200.0.76` as clients
    with a shared secret, `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`.
 4. On `syslog-201a`, accept plain syslog over UDP 514 from `172.16.99.0/24` and
@@ -363,8 +375,9 @@ do is recorded.
 3. Fill in the interface map: for each row of the Links table, the interface name on each
    end for your images.
 4. Start one switch node with eight interfaces. Enter `ip routing`, `ipv6
-   unicast-routing`, `router ospf 1`, `router ospfv3 1`, and, under an SVI, `standby 1 ip`
-   and `vrrp 1 address-family ipv4`. Record which are accepted in `platform.txt`.
+   unicast-routing`, `router ospf 1`, `router ospfv3 1`, and, under an SVI, `standby 1 ip
+   172.16.99.254`, and, after `fhrp version vrrp v3` in global configuration, `vrrp 1
+   address-family ipv4`. Record which are accepted in `platform.txt`, then remove them.
 
 **Expected result.** The platform starts a router node and a switch node and shows their
 consoles, and `platform.txt` lists what the switch image accepted.
@@ -379,8 +392,10 @@ consoles, and `platform.txt` lists what the switch image accepted.
 
 1. Add the nodes and the links of the Links table, with eight interfaces on each switch. On
    CML, add an external connector in bridge mode to the Admin network; on GNS3 and EVE-NG, a
-   cloud node bridged to it; on containerlab, a host bridge to it. Install BIND on srv3's
-   image before you cut it off from the internet, or use an image that has it.
+   cloud node bridged to it; on containerlab, a host bridge to it. Install BIND on srv3
+   before it loses internet access: give it a temporary second link to a network with
+   internet access (on CML, an external connector in NAT mode), run `sudo apt install
+   bind9`, then remove the link. Or use an image that has BIND.
 2. On every network device, set the host name, a local administrator, and SSH. For sw1 (on
    r1, r2, sw2, and sw3 the same with their own host names):
 
@@ -487,8 +502,16 @@ consoles, and `platform.txt` lists what the switch image accepted.
 
    r2: the same without `e0/0`, `ipv6 unicast-routing`, and the route, with `172.16.99.2` on
    `e0/2.99`, and a default route to `172.16.99.1`.
-5. On srv3, give the VLAN 30 interface `172.16.30.10/24`. Its gateway, `172.16.30.1`,
-   answers once the VRRP lab runs.
+5. On srv3, give the VLAN 30 interface its address and a default route, and make them
+   persistent in the image's network configuration (for example netplan on Ubuntu):
+
+   ```text
+   sudo ip addr add 172.16.30.10/24 dev <IF>
+   sudo ip route add default via 172.16.30.1
+   ```
+
+   `<IF>` is the interface, from `ip link`. The gateway answers once a lab gives VLAN 30 one:
+   r1's `e0/2.30` in Lab 10.6, or the VRRP lab.
 6. Save the configuration of every device (`copy running-config startup-config`).
 7. Take the baseline:
    - **CML.** Extract the configurations of all nodes (the lab's Extract Configs action),
