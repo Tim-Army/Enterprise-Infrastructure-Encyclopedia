@@ -85,8 +85,10 @@ HOST_ADDR_ROW = re.compile(r"^\|\s*([a-z][a-z0-9-]*)?\s*\|[^|]*\|[^|]*\|[^|]*\|\
 # | faz-202 | FortiAnalyzer-VM 7.6 under test | This volume | `10.200.0.54` | `fd00:db8:201::216` |
 PLAN_ROW = re.compile(r"^\| ([a-z][a-z0-9-]*) \| ([^|]*?) \| (This volume|Volume [CDILMVX]+) \| `(\d+\.\d+\.\d+\.\d+)` \| (?:`([^`]*)`|[^|]*?) \|\s*$")
 TOKEN = re.compile(r"`([a-z][a-z0-9-]*)`")
-# The host names of the two switches under test in the lab chapters (SW_DEFAULT in the Lab Selector page).
-SWITCHES = {"sw-648f-1": "a", "sw-2048f-1": "b"}
+# The host names of the two switches under test in the lab chapters (SW_DEFAULT in the Lab Selector page), and of
+# the two optional switches that Chapter 999 describes (c and d in the page). Their addresses are switch addresses,
+# not addresses that a lab gives to something else.
+SWITCHES = {"sw-648f-1": "a", "sw-2048f-1": "b", "sw-648f-2": "c", "sw-2048f-2": "d"}
 # The lab network that holds the management interface of each switch, by its name in the Segments table. The other
 # management address of a switch is on segment 0, the out-of-band network (SW_ADDR in the Lab Selector page).
 SWITCH_MGMT = "Switch-Mgmt"

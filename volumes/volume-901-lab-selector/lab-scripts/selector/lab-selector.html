@@ -11137,12 +11137,38 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // name from NET_OS puts a network device in its place. The external firewall is always a network device.
   var NET_GW = [['linux', 'Linux router gw-201 (built by the scripts)']].concat(NET_OS), NET_FW = NET_OS;
   // The two switches under test. The labs were written for these models.
-  var SW_DEFAULT = { a: 'FS-648F-FPOE', b: 'FS-2048F' }, SW_LICENSE = { a: 'FS-SW-LIC-600', b: 'FS-SW-LIC-2000' }, SW_ROLE = { a: 'Access switch', b: 'Aggregation switch' };
+  var SW_DEFAULT = { a: 'FS-648F-FPOE', b: 'FS-2048F', c: 'FS-648F-FPOE', d: 'FS-2048F' }, SW_LICENSE = { a: 'FS-SW-LIC-600', b: 'FS-SW-LIC-2000', c: 'FS-SW-LIC-600', d: 'FS-SW-LIC-2000' };
+  var SW_ROLE = { a: 'Access switch', b: 'Aggregation switch', c: 'Second access switch', d: 'Second aggregation switch' };
   // Each switch has two management addresses: one on its management port, which is on the out-of-band network
   // (segment 0), and one on its interface in the Switch-Mgmt segment. An entry is the key of the address, the number
   // of its network, and the words that name it. In the plan of Chapter 999 the access switch is host number 11 of
-  // each of the two networks, and the aggregation switch is host number 12.
-  var SW_ADDR = [['oob', 0, 'out-of-band management address'], ['svi', NET.mgmt, 'management address']], SW_HOST = { a: 11, b: 12 };
+  // each of the two networks, and the aggregation switch is host number 12. The optional second access switch is host
+  // number 10 and the optional second aggregation switch host number 9, because og-201 of Chapter 08 has host 13 of
+  // the out-of-band network and Chapter 08 gives host 14 of Switch-Mgmt to a switch for a time.
+  var SW_ADDR = [['oob', 0, 'out-of-band management address'], ['svi', NET.mgmt, 'management address']], SW_HOST = { a: 11, b: 12, c: 10, d: 9 };
+  // The optional switches of Chapter 999 ("Optional east-west switches"): c is a second access switch, d is a second
+  // aggregation switch that makes an MCLAG pair with b, and ac is a direct link between the two access switches, which
+  // needs c. All three are off in a new build, so a build without them is the build of the chapters. They count only
+  // when a lab set of the build runs on the switches.
+  var SW_OPT = [['c', 'Second access switch', 'a second access switch that mirrors the access role and uplinks to the aggregation layer, so traffic between endpoints on the two access switches crosses east-west'],
+    ['ac', 'Direct link between the access switches', 'an 802.1Q trunk between the two access switches (needs the second access switch)'],
+    ['d', 'Second aggregation switch', 'a second aggregation switch joined to the first by an east-west link, the inter-chassis link (ICL) of an MCLAG pair. Each access switch of the build also uplinks to it']];
+  function swOptOn(k) { var o = state.swOpt || {}; return switchesOn() && (k === 'ac' ? !!o.c && !!o.ac : !!o[k]); }
+  function swExtraOn() { return swOptOn('c') || swOptOn('d'); }
+  // The switches of this build: the two of the chapters, and the optional ones that are chosen.
+  function swKeys() { return ['a', 'b'].concat(swOptOn('c') ? ['c'] : [], swOptOn('d') ? ['d'] : []); }
+  // The links that the optional switches add. A link takes one port on each end, which the labs write as the placeholder.
+  function swLinks(v) {
+    var n = v.sw.name, L = [];
+    if (swOptOn('c')) L.push({ id: 'C-B', a: 'c', b: 'b', port: 'PORT_C_B', what: 'uplink of ' + n.c + ' to ' + n.b + ', an 802.1Q trunk with the lab VLANs' + (swOptOn('d') ? ', one member of the MCLAG uplink of ' + n.c : '') });
+    if (swOptOn('c') && swOptOn('d')) L.push({ id: 'C-D', a: 'c', b: 'd', port: 'PORT_C_D', what: 'uplink of ' + n.c + ' to ' + n.d + ', the other member of the MCLAG uplink of ' + n.c });
+    if (swOptOn('d')) L.push({ id: 'A-D', a: 'a', b: 'd', port: 'PORT_A_D', what: 'uplink of ' + n.a + ' to ' + n.d + ', an 802.1Q trunk with the lab VLANs, which spanning tree blocks while ' + n.b + ' is the root bridge' });
+    if (swOptOn('d')) L.push({ id: 'B-D', a: 'b', b: 'd', port: 'PORT_B_D', what: 'east-west link between ' + n.b + ' and ' + n.d + ', the inter-chassis link (ICL) of their MCLAG pair' });
+    if (swOptOn('ac')) L.push({ id: 'A-C', a: 'a', b: 'c', port: 'PORT_A_C', what: 'direct east-west link between ' + n.a + ' and ' + n.c + ', an 802.1Q trunk with the lab VLANs' });
+    return L;
+  }
+  // The optional switches as a list for a sentence, such as "sw-648f-2 (FS-648F-FPOE, second access switch)".
+  function swExtraText(v) { return listAnd(swKeys().slice(2).map(function (k) { return v.sw.name[k] + ' (' + v.sw.model[k] + ', ' + SW_ROLE[k].toLowerCase() + ')'; })); }
   // The address that the chapters give a switch in a network. A walkthrough holds it until its copy is rewritten.
   function swBookAddr(k, id) { return ip4str(BOOK[id].at + SW_HOST[k]); }
   // The other addresses of those two networks that a lab chapter uses and the page does not build: the address of a
@@ -11331,7 +11357,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* --------------------------------------------------------------- state */
   var state = {
     platform: 'vcenter', version: '8', params: {}, defaultFlavor: DEFAULT_FLAVOR, kind: '', sets: {},
-    v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F' }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', masq: null, labDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
+    v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F', c: 'FS-648F-FPOE', d: 'FS-2048F' }, swOpt: { c: false, d: false, ac: false }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', masq: null, labDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
     labPw: DEFAULT_CONSOLE_PW, winPw: DEFAULT_CONSOLE_PW, hardPw: DEFAULT_CONSOLE_PW, keyPw: '', prompt: { console: false, key: false, windows: false, hardened: false }
   };
   // The passwords of a build. The lab password is the one every password field starts with, and a field follows it
@@ -11369,8 +11395,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function resetVms() {
     state.kind = defaultKind(); state.sets = defaultSets();
     // The management addresses of the two switches as you typed them. '' keeps the default (see swAddrCheck).
-    state.swAddr = { a: { oob: '', svi: '' }, b: { oob: '', svi: '' } };
-    state.vms = {}; state.sw = { a: SW_DEFAULT.a, b: SW_DEFAULT.b }; state.consolePw = DEFAULT_CONSOLE_PW; state.ports = {}; state.startLab = '999.1'; state.fswVersion = FSW_DEFAULT; state.labsOff = {}; state.gwOs = NET_GW[0][0]; state.fwOs = NET_OS_DEFAULT; state.rangeOn = {}; state.rangeStart = ''; state.rangeNet = ''; state.netText = ''; state.netErr = ''; state.uplink = true; state.masq = null; state.labDns = ''; state.uplinkSet = false; state.uplinkAddr = ''; state.uplinkFw = ''; state.uplinkDns = ''; state.inet = {}; state.fwEdit = ''; state.fwVars = {}; state.gwVars = {}; state.labTag = DEFAULT_TAG;
+    state.swAddr = { a: { oob: '', svi: '' }, b: { oob: '', svi: '' }, c: { oob: '', svi: '' }, d: { oob: '', svi: '' } };
+    state.swOpt = { c: false, d: false, ac: false };
+    state.vms = {}; state.sw = { a: SW_DEFAULT.a, b: SW_DEFAULT.b, c: SW_DEFAULT.c, d: SW_DEFAULT.d }; state.consolePw = DEFAULT_CONSOLE_PW; state.ports = {}; state.startLab = '999.1'; state.fswVersion = FSW_DEFAULT; state.labsOff = {}; state.gwOs = NET_GW[0][0]; state.fwOs = NET_OS_DEFAULT; state.rangeOn = {}; state.rangeStart = ''; state.rangeNet = ''; state.netText = ''; state.netErr = ''; state.uplink = true; state.masq = null; state.labDns = ''; state.uplinkSet = false; state.uplinkAddr = ''; state.uplinkFw = ''; state.uplinkDns = ''; state.inet = {}; state.fwEdit = ''; state.fwVars = {}; state.gwVars = {}; state.labTag = DEFAULT_TAG;
     state.labPw = DEFAULT_CONSOLE_PW; state.winPw = DEFAULT_CONSOLE_PW; state.hardPw = DEFAULT_CONSOLE_PW; state.keyPw = ''; state.prompt = { console: false, key: false, windows: false, hardened: false };
     BASE.vms.forEach(function (vm) {
       state.vms[vm.name] = { include: true, name: vm.name, vcpu: String(vm.vcpu), mem: String(vm.memory_mb / 1024), disk: String(vm.disk_gb), override: false, flavor: '', addr: {}, touched: {} };
@@ -11798,7 +11825,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // default never moves. The check needs the subnets, the machine addresses, the hosts, and the switch names of v.
   function swAddrCheck(v) {
     var out = { def: {}, eff: {}, err: {}, range: {}, clash: {}, changed: false }, recs = [], taken = {};
-    ['a', 'b'].forEach(function (k) {
+    swKeys().forEach(function (k) {
       out.def[k] = {}; out.eff[k] = {}; out.err[k] = {}; out.range[k] = {}; out.clash[k] = {};
       SW_ADDR.forEach(function (x) {
         var kind = x[0], id = x[1], at = v.sub.at[id], size = BOOK[id].size, def = ip4str(at + SW_HOST[k]), first = ip4str(at + 2), last = ip4str(at + size - 2), use = def, msg = '';
@@ -11935,7 +11962,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // The management addresses of the switches. An address that cannot be used is named like every other value that
     // cannot be used. A default that a machine or a host of the build has too is a warning, because nothing moves it.
     out.swAddr = swAddrCheck(out);
-    ['a', 'b'].forEach(function (k) {
+    swKeys().forEach(function (k) {
       SW_ADDR.forEach(function (x) {
         var e = out.swAddr.err[k][x[0]], c = out.swAddr.clash[k][x[0]];
         if (e) out.errors.push(SW_ROLE[k] + ', ' + x[2] + ': ' + e);
@@ -11943,10 +11970,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
       });
     });
     out.startLab = labsNow().filter(function (l) { return l.id === state.startLab; })[0] || labsNow()[0] || null;
-    ['a', 'b'].forEach(function (k) {
+    swKeys().forEach(function (k) {
       if (out.sw.err[k]) out.errors.push(SW_ROLE[k] + ' model: ' + out.sw.err[k]);
       else if (out.sw.changed[k] && switchesOn()) out.warnings.push('The ' + SW_ROLE[k].toLowerCase() + ' is an ' + out.sw.model[k] + ', not the ' + SW_DEFAULT[k] + ' the labs were written for. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9).');
     });
+    // The direct link between the access switches needs the second access switch.
+    if (switchesOn() && (state.swOpt || {}).ac && !(state.swOpt || {}).c) out.warnings.push('The direct link between the access switches needs the second access switch, so this build has no such link. Select the second access switch in section 7, or clear the direct link.');
     Object.keys(out.addr.err).forEach(function (n) { Object.keys(out.addr.err[n]).forEach(function (k) { out.errors.push(n + ' address: ' + out.addr.err[n][k]); }); });
     // The labs you plan, and the machines they use.
     out.plan = planCheck(out.included);
@@ -12056,6 +12085,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // machines at them, because Ubuntu's default server is out of reach once the build adapters are gone.
     var ntp = ntpServers(v, p4);
     if (ntp.length) m.ntp_servers = ntp; else delete m.ntp_servers;
+    // The optional switches and their links. A build without them has no such entry. No script builds a switch, so
+    // the entry is for a person and for an assistant that reads the manifest.
+    if (swExtraOn()) m.switch_options = {
+      switches: swKeys().slice(2).map(function (k) { return { role: SW_ROLE[k], name: v.sw.name[k], model: v.sw.model[k], oob: v.swAddr.eff[k].oob, svi: v.swAddr.eff[k].svi }; }),
+      links: swLinks(v).map(function (l) { return { id: l.id, ends: [v.sw.name[l.a], v.sw.name[l.b]], port: '<' + l.port + '>', use: l.what }; }),
+      mclag: swOptOn('d') ? { pair: [v.sw.name.b, v.sw.name.d], icl: 'B-D' } : null
+    };
+    else delete m.switch_options;
     m.default_flavor = state.defaultFlavor;
     if (PLATFORMS[state.platform].singleTrunk) singleTrunk(m);
     return m;
@@ -12290,10 +12327,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // changed, for the review before a download.
   function changeLines(m, v, yours) {
     var lines = [], r = v.range, on = state.rangeOn || {};
-    ['a', 'b'].forEach(function (k) { if (v.sw.changed[k]) lines.push('Switch: the ' + SW_ROLE[k].toLowerCase() + ' is an ' + v.sw.model[k] + ' named ' + v.sw.name[k] + ', not the ' + SW_DEFAULT[k] + ' (' + swCheckDefaults().name[k] + '). Check the feature matrix for the model.'); });
+    if (swExtraOn()) lines.push('Switches: this build adds the optional ' + swExtraText(v) + ' of Chapter 999, with ' + listAnd(swLinks(v).map(function (l) { return 'link ' + l.id; })) + '. LAB-VALUES.md lists their addresses and links.');
+    swKeys().forEach(function (k) { if (v.sw.changed[k]) lines.push('Switch: the ' + SW_ROLE[k].toLowerCase() + ' is an ' + v.sw.model[k] + ' named ' + v.sw.name[k] + ', not the ' + SW_DEFAULT[k] + ' (' + swCheckDefaults().name[k] + '). Check the feature matrix for the model.'); });
     // A switch address that you typed. It changes the IPv4 address only. The IPv6 address of the switch keeps the
     // host number that the chapters give it, and it changes only with the IPv6 prefix of the build, like every other.
-    ['a', 'b'].forEach(function (k) { SW_ADDR.forEach(function (x) { if (v.swAddr.eff[k][x[0]] !== v.swAddr.def[k][x[0]]) lines.push('Switch: ' + v.sw.name[k] + ' uses ' + v.swAddr.eff[k][x[0]] + ' as its ' + x[2] + ' (segment ' + x[1] + '), instead of ' + v.swAddr.def[k][x[0]] + '. Its IPv6 address does not change with it.'); }); });
+    swKeys().forEach(function (k) { SW_ADDR.forEach(function (x) { if (v.swAddr.eff[k][x[0]] !== v.swAddr.def[k][x[0]]) lines.push('Switch: ' + v.sw.name[k] + ' uses ' + v.swAddr.eff[k][x[0]] + ' as its ' + x[2] + ' (segment ' + x[1] + '), instead of ' + v.swAddr.def[k][x[0]] + '. Its IPv6 address does not change with it.'); }); });
     if (v.fsw && v.fsw.version !== FSW_BOOK) lines.push('FortiSwitchOS: this build runs ' + v.fsw.version + ', not the ' + FSW_BOOK + ' whose CLI Reference the lab chapters cite. LAB-VALUES.md lists the feature support for ' + v.fsw.version + '. Check a command against the reference for ' + v.fsw.version + ' when the switch refuses it.');
     var setsNow = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.name; }), setsDef = SETS.filter(function (s) { return s.selected; }).map(function (s) { return s.name; });
     if (setsNow.join() !== setsDef.join()) lines.push('Lab sets: this build has the labs of ' + (listAnd(setsNow) || 'no lab set, only the shared lab') + '. A new build has the labs of ' + listAnd(setsDef) + '.');
@@ -12360,6 +12398,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (state.platform !== 'wsl') L.push(consoleNone() ? '- WARNING: this build has no console password, so ' + m.admin_user + ' cannot log in at the machine console at all, which is the only way in when SSH does not work. Set LAB201_CONSOLE_PASSWORD before you run the script (RUN.txt has the line).'
       : '- A console password is required for a login at the machine console, which is the only way in when SSH does not work. ' + (state.prompt.console ? 'The script asks for it.' : 'RUN.txt sets it in LAB201_CONSOLE_PASSWORD.') + ' Without one, ' + m.admin_user + ' cannot log in at the console at all.');
     if (switchesOn()) L.push('- The hardware switches are cabled to the lab networks, and their trunks allow the lab VLANs (Chapter 999, Lab 999.3).');
+    if (swExtraOn()) L.push('- The optional ' + swExtraText(v) + ' are baselined like the others (Lab 999.3) and cabled: ' + swLinks(v).map(function (l) { return l.id + ' (' + v.sw.name[l.a] + ' to ' + v.sw.name[l.b] + ')'; }).join(', ') + '. The trunks to the gateway stay as they are. See "Optional east-west switches" in Chapter 999 and LAB-VALUES.md.');
     if ((v.hosts || []).length) L.push('- No script builds these hosts: ' + v.hosts.map(function (h) { return h.name; }).join(', ') + '. For a virtual machine of a vendor, download its image with your own account before you start. LAB-VALUES.md lists the address of each host and the walkthrough that builds it.');
     var imgs = imageFlavorsNeedingFile(m);
     if (imgs.length) L.push('- Images you must supply as OVA files (VMware imports OVAs, and these flavors publish none): ' + imgs.join(', ') + '. Convert the qcow2 image to a stream-optimized VMDK with qemu-img, then wrap it in an OVA, and give the path in -FlavorImages.');
@@ -12472,15 +12511,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* ------------------------------------------------------------- switches */
   function swHost(model) { return 'sw-' + model.replace(/^FSR?-/, '').split('-')[0].toLowerCase(); }
   function swResolve(models) {
-    var res = { model: {}, name: {}, err: {}, changed: {} };
-    ['a', 'b'].forEach(function (k) {
+    var res = { model: {}, name: {}, err: {}, changed: {} }, keys = swKeys(), count = {};
+    keys.forEach(function (k) {
       var t = String(models[k] || '').trim().toUpperCase();
       if (!t) t = SW_DEFAULT[k];
       if (!/^FSR?-[A-Z0-9]+(-[A-Z0-9]+)*$/.test(t)) { res.err[k] = 'Use a FortiSwitch model name such as ' + SW_DEFAULT[k] + '. The default is kept'; t = SW_DEFAULT[k]; }
       res.model[k] = t; res.changed[k] = t !== SW_DEFAULT[k];
     });
-    var ha = swHost(res.model.a), hb = swHost(res.model.b);
-    res.name.a = ha + '-1'; res.name.b = hb + (ha === hb ? '-2' : '-1');
+    // Switches of one model take the numbers 1, 2, and so on, in the order a, b, c, d.
+    keys.forEach(function (k) { var h = swHost(res.model[k]); count[h] = (count[h] || 0) + 1; res.name[k] = h + '-' + count[h]; });
     return res;
   }
   function swCheck() { return swResolve(state.sw); }
@@ -12613,8 +12652,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // A switch address that you typed. The text still holds the address that the chapters give the switch, and the
     // default of this build is another address when the build has other subnets, so the address of the chapters is
     // the one to replace. An address that was not changed moves with its subnet, like every other address.
-    if (uses) ['a', 'b'].forEach(function (k) { SW_ADDR.forEach(function (x) { var e = v.swAddr.eff[k][x[0]]; if (e !== v.swAddr.def[k][x[0]]) literal(swBookAddr(k, x[1]), e); }); });
+    if (uses) swKeys().forEach(function (k) { SW_ADDR.forEach(function (x) { var e = v.swAddr.eff[k][x[0]]; if (e !== v.swAddr.def[k][x[0]]) literal(swBookAddr(k, x[1]), e); }); });
     Object.keys(v.names).forEach(function (k) { literal(k, v.names[k]); });
+    if (uses) swKeys().slice(2).forEach(function (k) { literal(def.name[k], v.sw.name[k]); });
     if (uses) ['a', 'b'].forEach(function (k) {
       literal(def.name[k], v.sw.name[k]);
       if (v.sw.changed[k]) {
@@ -12682,12 +12722,19 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var rel = v.fsw ? v.fsw.version : FSW_BOOK;
     if (uses && rel !== FSW_BOOK) text = text.replace(/\ba 7\.6\.x FortiSwitchOS release\b/g, 'FortiSwitchOS ' + rel).replace(/(^|[^0-9.])7\.6\.x(?![0-9.])/g, function (all, pre) { return pre + rel; });
     text = text.replace(/\u0001(\d+)\u0002/g, function (all, i) { return tokens[+i]; });
+    // The copy of Chapter 999 says which optional switches this build has, at the top of the section that describes them.
+    var base = own ? !own.set && own.short === BASE_DOC : /^# Chapter 999\b/.test(text);
+    if (uses && base && swExtraOn()) text = text.replace(/^(### Optional east-west switches\n)/m, function (all, h) {
+      return h + '\n> **This build.** It has ' + swExtraText(v) + '. ' + swKeys().slice(2).map(function (k) { return '`' + v.sw.name[k] + '` has ' + v.swAddr.eff[k].oob + ' on its management port and ' + v.swAddr.eff[k].svi + ' in Switch-Mgmt'; }).join('; ') +
+        '. Links: ' + swLinks(v).map(function (l) { return l.id + ', the ' + l.what + ' (`<' + l.port + '>`)'; }).join('; ') + '.' + (swOptOn('d') ? ' `' + v.sw.name.b + '` and `' + v.sw.name.d + '` are an MCLAG pair.' : '') + '\n';
+    });
     var note = '> **Lab Selector copy.** ' + (!uses
       ? (anyChange(m, v) ? 'The addresses, VLAN IDs, and machine names in this copy are the ones chosen for this build. `LAB-VALUES.md` lists them, and it is right where this text and it differ.'
         : 'This build uses the defaults of the shared lab, so the lab values in this copy match the original chapter.')
       : (anyChange(m, v)
         ? 'The addresses, VLAN IDs, machine names, and switch models in this copy are the ones chosen for this build. `LAB-VALUES.md` lists them, and it is right where this text and it differ.'
         : 'This build uses the Chapter 999 defaults, so the lab values in this copy match the original chapter.') +
+      (swExtraOn() ? ' This build also has the optional ' + swExtraText(v) + ' of Chapter 999 ("Optional east-west switches"). The labs were written for two switches, so a lab that pulls a link between the switches or reads the spanning tree sees the added links too.' : '') +
       (v.sw.changed.a || v.sw.changed.b ? ' The labs were written for the ' + SW_DEFAULT.a + ' and the ' + SW_DEFAULT.b + '. A statement about what a switch supports was written for those models, so check the feature matrix for yours.' : '') +
       (rel !== FSW_BOOK ? ' This build runs FortiSwitchOS ' + rel + ', so this copy names ' + rel + ' where the chapter expects a 7.6.x release. The commands and the page numbers still come from the FortiSwitchOS ' + FSW_BOOK + ' CLI Reference. When the switch refuses a command, check it against the reference for ' + rel + '.' : '')) +
       ' Links to chapters that are not in this folder go to the repository.';
@@ -12707,7 +12754,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (sw) {
     // The two management addresses of each switch follow its model, so a reader of the first three columns finds them as before.
     L.push('## Switches under test', '', '| Role | Host name | Model |' + SW_ADDR.map(function (x) { return ' ' + x[2].charAt(0).toUpperCase() + x[2].slice(1) + ' (segment ' + x[1] + ') |'; }).join(''), '| --- | --- | --- |' + SW_ADDR.map(function () { return ' --- |'; }).join(''));
-    ['a', 'b'].forEach(function (k) { L.push('| ' + SW_ROLE[k] + ' | `' + v.sw.name[k] + '` | ' + v.sw.model[k] + (v.sw.changed[k] ? ' (the labs were written for the ' + SW_DEFAULT[k] + ')' : '') + ' |' + SW_ADDR.map(function (x) { return ' `' + v.swAddr.eff[k][x[0]] + '` |'; }).join('')); });
+    swKeys().forEach(function (k) { L.push('| ' + SW_ROLE[k] + ' | `' + v.sw.name[k] + '` | ' + v.sw.model[k] + (v.sw.changed[k] ? ' (the labs were written for the ' + SW_DEFAULT[k] + ')' : '') + ' |' + SW_ADDR.map(function (x) { return ' `' + v.swAddr.eff[k][x[0]] + '` |'; }).join('')); });
+    if (swExtraOn()) {
+      L.push('', '## Optional east-west switches', '', 'This build has the optional ' + swExtraText(v) + ' of Chapter 999. Baseline each one like the others (Lab 999.3) with the addresses above. The trunks to the gateway stay as they are: the optional switches reach it through the aggregation layer.' +
+        (swOptOn('d') ? ' `' + v.sw.name.b + '` and `' + v.sw.name.d + '` are an MCLAG pair, and link B-D is their inter-chassis link (`set mclag-icl enable` on the trunk of each end).' : ''), '', '| Link | Ends | Port placeholder | Use |', '| --- | --- | --- | --- |');
+      swLinks(v).forEach(function (l) { L.push('| ' + l.id + ' | `' + v.sw.name[l.a] + '` to `' + v.sw.name[l.b] + '` | `<' + l.port + '>` | ' + l.what.charAt(0).toUpperCase() + l.what.slice(1) + ' |'); });
+      L.push('', 'The feature support below covers the two switches of the chapters. Check the feature matrix for the model of each optional switch too.');
+    }
     L.push('', '## FortiSwitchOS and feature support', '', '- FortiSwitchOS release: ' + v.fsw.version);
     if (!v.fsw.has) L.push('- No feature data is loaded for this release.');
     else {
@@ -12728,6 +12781,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (v.plan && v.plan.off.length) L.push('## Labs planned for this build', '', '- Planned: ' + baseLabsText() + (hosts.length ? ', the labs that build the hosts of a lab set' : '') + ', and ' + (v.plan.planned.join(', ') || 'no requirement lab') + '.', '- Left out: ' + v.plan.off.join(', ') + '.', '');
     if (sw) L.push('## Switch ports', '', '| Placeholder in the labs | Meaning | Port |', '| --- | --- | --- |');
     if (sw) PORTS.forEach(function (p) { L.push('| `<' + p[0] + '>` | ' + p[1] + ' | ' + (v.ports[p[0]] ? '`' + v.ports[p[0]] + '`' : 'not chosen; read it with `get switch interface status`') + ' |'); });
+    if (swExtraOn()) swLinks(v).forEach(function (l) { L.push('| `<' + l.port + '>` | Port of link ' + l.id + ' on each of its ends (`' + v.sw.name[l.a] + '`, `' + v.sw.name[l.b] + '`) | read it on each switch with `get switch interface status` |'); });
     L.push('', '## Shared segments', '', '| Segment | Name | VLAN ID | IPv4 subnet | Gateway | Subnet in the chapters |', '| --- | --- | --- | --- | --- | --- |');
     SEGMENTS.forEach(function (g) { L.push('| ' + g + ' | ' + SEGNAMES[g] + ' | ' + v.vlan.eff[g] + ' | `' + v.sub.cidr[g] + '` | `' + v.sub.gw[g] + '` | `' + bookCidr(g) + '` |'); });
     L.push('', '## Other VLANs', '', '| VLAN | VLAN ID | VLAN ID in the chapters |', '| --- | --- | --- |');
@@ -13511,7 +13565,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var peers = BASE.vms.filter(function (q) { return q.role.indexOf('routing peer') === 0; }), mcast = BASE.vms.filter(function (q) { return q.role === 'multicast source'; });
     var special = [gwB].concat(svc, peers, mcast), SUPPORT = ['certificate authority', 'DHCP server', 'directory server', 'administrator workstation'];
     var support = BASE.vms.filter(function (q) { return special.indexOf(q) < 0 && SUPPORT.indexOf(q.role) >= 0; }), hosts = BASE.vms.filter(function (q) { return special.indexOf(q) < 0 && SUPPORT.indexOf(q.role) < 0; });
-    var swA = v.sw.name.a, swB = v.sw.name.b, defSw = swCheckDefaults(), H0 = 40 + D, Y1 = 70 + D, Y2 = 200 + D, YS = 420 + D, YE = 560 + D, YL = 700 + D;
+    var swA = v.sw.name.a, swB = v.sw.name.b, defSw = swCheckDefaults(), H0 = 40 + D, Y1 = 70 + D, Y2 = 200 + D, YS = 420 + D, YE = 560 + D, XS = swExtraOn() ? 130 : 0, YX = 700 + D, YL = 700 + D + XS;
     var inBuild = BASE.vms.filter(function (b) { return st(b.name) === 'in'; }), notIn = BASE.vms.filter(function (b) { return st(b.name) !== 'in'; });
 
     // The hosts that no script builds take a box under the legend, three in a line.
@@ -13519,7 +13573,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     out.push('<svg viewBox="0 0 960 ' + HT + '" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">');
     out.push('<title>Lab topology of this build</title>');
     out.push('<desc>' + xml('The shared lab of Chapter 999 as chosen on the Lab Selector, on ' + platName + '. Gateway: ' + (net.device ? 'a ' + net.gwName + ' device in place of ' + nm(gw) : st(gw) === 'in' ? nm(gw) + ', a Linux router' : 'none') +
-      '. External firewall: ' + net.fwName + ', with internet access for ' + (net.internet.length ? net.internet.map(function (h) { return h.name; }).join(', ') : 'no machine') + ' and the supernet ' + net.range.cidr + '. Switches under test: ' + swA + ' (' + v.sw.model.a + ') and ' + swB + ' (' + v.sw.model.b + '). Machines in this build: ' +
+      '. External firewall: ' + net.fwName + ', with internet access for ' + (net.internet.length ? net.internet.map(function (h) { return h.name; }).join(', ') : 'no machine') + ' and the supernet ' + net.range.cidr + '. Switches under test: ' + swA + ' (' + v.sw.model.a + ') and ' + swB + ' (' + v.sw.model.b + ')' + (swExtraOn() ? ', and the optional ' + swExtraText(v) + ', joined by ' + listAnd(swLinks(v).map(function (l) { return 'link ' + l.id; })) : '') + '. Machines in this build: ' +
       (inBuild.map(function (b) { return nm(b.name); }).join(', ') || 'none') + '.' + (notIn.length ? ' Not in this build: ' + notIn.map(function (b) { return b.name; }).join(', ') + '.' : '') + (hand.length ? ' Hosts that no script builds: ' + hand.map(function (h) { return h.name + ' ' + h.ipv4; }).join(', ') + '.' : '') + ' All addresses come from ' + net.range.cidr + ' and ' + p6 + '/112.') + '</desc>');
     rect(0, 0, 960, HT, '#ffffff', '#ffffff', { rx: 0, sw: 0 });
     text(480, 24, 'Shared lab topology (Chapter 999) as chosen on the Lab Selector: ' + net.range.cidr + ' and ' + p6 + '/112', { size: 15, bold: true, anchor: 'middle', max: 920 });
@@ -13617,6 +13671,25 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var oob = net.model.ifs[0].ip4, oobGw = net.device ? 'the gateway device .' + oob.split('.')[3] : st(gw) === 'in' ? nm(gw) + ' .' + oob.split('.')[3] : 'no gateway';
     tag(480, 665 + D, 560, 'Out-of-band management, segment 0 (' + (v.sub.cidr[0] || at(0, 0)) + '): ' + oobGw + ', ' + swA + ' ' + tail(v.swAddr.eff.a.oob) + ', ' + swB + ' ' + tail(v.swAddr.eff.b.oob));
 
+    // The optional switches of Chapter 999, in a row of their own under the out-of-band network, and their links: the
+    // uplinks run up the gap between the endpoint boxes, the ICL down the right side, and the direct link A-C down the left.
+    if (swExtraOn()) {
+      var xb = { c: 130, d: 540 }, ink = '#0f172a';
+      swKeys().slice(2).forEach(function (k) {
+        box('switch-' + k, 'in', 'sw', xb[k], YX + 18, 290, 82, v.sw.name[k] + '  (' + v.sw.model[k] + ')', [k === 'c' ? 'Optional second access switch: east-west' : 'Optional second aggregation switch: MCLAG with ' + swB,
+          'Mgmt port ' + v.swAddr.eff[k].oob + '; SVI ' + v.swAddr.eff[k].svi, 'Layer 2 only: no routed link, no loopback'], { center: true, ts: 13, t0: 20, l0: 36 });
+      });
+      swLinks(v).forEach(function (l) {
+        out.push('<g data-link="' + l.id + '" data-state="in">');
+        if (l.id === 'C-B') { path('M540,' + (497 + D) + ' H505 V' + (YX + 48) + ' H420', ink, 3); tag(505, YX + 8, 46, 'C-B'); }
+        if (l.id === 'A-D') { path('M420,' + (497 + D) + ' H455 V' + (YX + 78) + ' H540', ink, 3, '8 4'); tag(455, YX + 8, 46, 'A-D'); }
+        if (l.id === 'C-D') { path('M420,' + (YX + 92) + ' H540', ink, 3); tag(480, YX + 85, 46, 'C-D'); }
+        if (l.id === 'B-D') { path('M830,' + (YS + 30) + ' H875 V' + (YX + 59) + ' H830', ink, 5); tag(875, YX + 8, 90, 'B-D  ICL'); }
+        if (l.id === 'A-C') { path('M130,' + (YS + 30) + ' H60 V' + (YX + 59) + ' H130', ink, 3); tag(60, YX + 8, 46, 'A-C'); }
+        out.push('</g>');
+      });
+    }
+
     // What the lines mean, the segments, and what was changed on the page.
     rect(20, YL, 920, 66, '#ffffff', '#9ca3af', { rx: 4, sw: 1 });
     path('M34,' + (YL + 18) + ' H74', '#0f172a', 4); text(80, YL + 22, '802.1Q trunk', { size: 10 });
@@ -13662,8 +13735,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: state.subnetOn, subnets: state.subnets, vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: state.sw, switchAddresses: state.swAddr, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, supernetText: state.netText, subnetOn: state.subnetOn, subnets: state.subnets, vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
+  // The values of the switches that the file keeps: those of the two switches of the chapters, and those of an
+  // optional switch that is selected. A file without an optional switch is the file from before they existed.
+  function swSaved(o) { var r = {}; ['a', 'b', 'c', 'd'].forEach(function (k) { if (k < 'c' || (state.swOpt || {})[k]) r[k] = o[k]; }); return r; }
+  function swOptSaved() { var o = state.swOpt || {}; return o.c || o.d || o.ac ? { second_access: !!o.c, access_link: !!o.ac, second_aggregation: !!o.d } : undefined; }
   // Put a saved choices file back into the page state. Returns notes about values it could not use.
   function applyChoices(s) {
     if (!s || typeof s !== 'object' || Array.isArray(s)) throw new Error('It is not a Lab Selector choices file');
@@ -13738,8 +13815,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     state.ports = {}; PORTS.forEach(function (p) { if (s.ports && typeof s.ports[p[0]] === 'string') state.ports[p[0]] = s.ports[p[0]]; });
     state.startLab = labsNow().some(function (l) { return l.id === s.startLab; }) ? s.startLab : '999.1';
     state.fswVersion = FSW_VERSIONS.some(function (x) { return x[0] === s.fswVersion; }) ? s.fswVersion : FSW_DEFAULT;
-    if (s.switches && typeof s.switches === 'object') ['a', 'b'].forEach(function (k) { if (s.switches[k]) state.sw[k] = String(s.switches[k]); });
-    if (s.switchAddresses && typeof s.switchAddresses === 'object') ['a', 'b'].forEach(function (k) { ['oob', 'svi'].forEach(function (x) { if (s.switchAddresses[k] && typeof s.switchAddresses[k][x] === 'string') state.swAddr[k][x] = s.switchAddresses[k][x]; }); });
+    var so = s.switchOptions && typeof s.switchOptions === 'object' ? s.switchOptions : {};
+    state.swOpt = { c: so.second_access === true, d: so.second_aggregation === true, ac: so.access_link === true };
+    if (s.switches && typeof s.switches === 'object') ['a', 'b'].concat(state.swOpt.c ? ['c'] : [], state.swOpt.d ? ['d'] : []).forEach(function (k) { if (s.switches[k]) state.sw[k] = String(s.switches[k]); });
+    if (s.switchAddresses && typeof s.switchAddresses === 'object') ['a', 'b'].concat(state.swOpt.c ? ['c'] : [], state.swOpt.d ? ['d'] : []).forEach(function (k) { ['oob', 'svi'].forEach(function (x) { if (s.switchAddresses[k] && typeof s.switchAddresses[k][x] === 'string') state.swAddr[k][x] = s.switchAddresses[k][x]; }); });
     state.gwOs = netPick(NET_GW, s.gatewayOs); state.fwOs = netOs(s.firewallOs);
     state.rangeStart = typeof s.rangeStart === 'string' ? s.rangeStart : '';
     state.rangeNet = typeof s.rangeSupernet === 'string' ? s.rangeSupernet : '';
@@ -13827,7 +13906,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     choicesText: choicesText, applyChoices: applyChoices, adaptWalkthrough: adaptWalkthrough, labValuesText: tagged(labValuesText), claudeText: tagged(claudeText), startText: tagged(startText), claudeHelpText: tagged(claudeHelpText),
     fswFor: fswFor, fswCompare: fswCompare, FSW_BOOK: FSW_BOOK, FSW_DEFAULT: FSW_DEFAULT, get PLAN_LABS() { return planLabs(); }, PLAN_CHAPTERS: PLAN_CHAPTERS, BASE_MACHINES: BASE_MACHINES, labPlanned: labPlanned, planCheck: planCheck, applyPlan: applyPlan,
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
-    swCheck: swCheck, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
+    swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
     checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
@@ -14005,12 +14084,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
   function renderSwitches() {
     var h = '';
-    ['a', 'b'].forEach(function (k) {
+    // The optional switches of Chapter 999. Each one that is selected gets a model field and two address fields below.
+    h += '<label>Optional switches</label><div>' + C.SW_OPT.map(function (o) {
+      return '<label class="small" style="display:block"><input type="checkbox" id="swopt-' + o[0] + '" data-swopt="' + o[0] + '"' + (S.swOpt[o[0]] ? ' checked' : '') + '> <b>' + esc(o[1]) + '</b>: ' + esc(o[2]) + '.</label>';
+    }).join('') + '<span class="small">All three are off in a new build, which is then the lab of the chapters. Chapter 999 describes them under "Optional east-west switches".</span></div>';
+    C.swKeys().forEach(function (k) {
       h += '<label for="sw' + k + '">' + C.SW_ROLE[k] + '</label><div><input type="text" id="sw' + k + '" data-sw="' + k + '" class="wide" style="max-width:200px" list="swmodels" value="' + esc(S.sw[k]) + '"> <span class="small" data-m="sw" data-k="' + k + '"></span></div>';
     });
     // The two management addresses of each switch. The label names the segment, because its VLAN ID can be set. The
     // default of a field changes with the subnets of the build, so refresh writes it, as the placeholder and in the note.
-    ['a', 'b'].forEach(function (k) {
+    C.swKeys().forEach(function (k) {
       C.SW_ADDR.forEach(function (a) {
         var x = a[0];
         h += '<label for="swaddr-' + k + '-' + x + '">' + C.SW_ROLE[k] + ', ' + a[2] + ' (segment ' + a[1] + ', ' + esc(C.NET_NAME[a[1]]) + ')</label><div><input type="text" id="swaddr-' + k + '-' + x + '" data-swaddr="' + k + '.' + x + '" class="wide" style="max-width:200px" value="' + esc(S.swAddr[k][x]) + '"> <span class="small" data-m="swaddr" data-k="' + k + '.' + x + '"></span></div>';
@@ -14267,7 +14350,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('conpwnote').className = 'small' + (C.consoleNone() ? ' msg bad' : '');
     // The address fields of the switches. An empty field shows the default of this build, which moves with its subnet.
     // A default that a machine has too is said here only when a lab set runs on the switches, like its warning.
-    ['a', 'b'].forEach(function (k) {
+    C.swKeys().forEach(function (k) {
       C.SW_ADDR.forEach(function (a) {
         var x = a[0], ai = document.querySelector('[data-swaddr="' + k + '.' + x + '"]'), an = document.querySelector('[data-m=swaddr][data-k="' + k + '.' + x + '"]');
         if (!ai || !an) return;
@@ -14280,8 +14363,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
           : 'The default is ' + def + (eff !== def ? ', and you set ' + eff : '') + '. Allowed: a host address of ' + v.swAddr.range[k][x] + ', that nothing else in the build and no lab chapter has.';
       });
     });
-    ['a', 'b'].forEach(function (k) {
+    C.swKeys().forEach(function (k) {
       var swi = document.querySelector('[data-sw="' + k + '"]'), swn = document.querySelector('[data-m=sw][data-k="' + k + '"]'), swe = v.sw.err[k];
+      if (!swi || !swn) return;
       swi.className = 'wide' + (swe ? ' err' : v.sw.changed[k] ? ' chg' : '');
       swn.textContent = swe || ('Host name ' + v.sw.name[k] + (v.sw.changed[k] ? '. The labs were written for the ' + C.SW_DEFAULT[k] : ''));
     });
@@ -14555,6 +14639,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       else if (t.hasAttribute('data-vlan')) S.vlans[t.getAttribute('data-vlan')] = t.value;
       else if (t.hasAttribute('data-vlanon')) { var vg = t.getAttribute('data-vlanon'); S.vlanOn[vg] = t.checked; if (t.checked && !String(S.vlans[vg] || '').trim() && lastVlan) S.vlans[vg] = String(lastVlan.eff[vg]); }
       else if (t.hasAttribute('data-subon')) { var sg = t.getAttribute('data-subon'); S.subnetOn[sg] = t.checked; if (t.checked && !S.subnets[sg] && lastSub) S.subnets[sg] = lastSub.cidr[sg]; }
+      else if (t.hasAttribute('data-swopt')) { S.swOpt[t.getAttribute('data-swopt')] = t.checked; renderSwitches(); }
       else if (t.hasAttribute('data-sw')) S.sw[t.getAttribute('data-sw')] = t.value;
       else if (t.hasAttribute('data-swaddr')) { var sa = t.getAttribute('data-swaddr').split('.'); S.swAddr[sa[0]][sa[1]] = t.value; }
       else if (t.hasAttribute('data-port')) S.ports[t.getAttribute('data-port')] = t.value;
@@ -14839,6 +14924,46 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!!v.sw.err.a && v.sw.model.a === 'FS-648F-FPOE' && v.sw.name.a === 'sw-648f-1' && v.sw.name.b === 'sw-648f-2', 'a model that is not a FortiSwitch is refused, and two switches of one model get different names');
     reset(); S.sw.b = 'FS-1048E'; var swSaved = C.choicesText(); reset(); C.applyChoices(JSON.parse(swSaved));
     ok(S.sw.b === 'FS-1048E' && S.sw.a === 'FS-648F-FPOE', 'the choices file keeps the switch models');
+    // The optional switches of Chapter 999. Off, the build is the build of the chapters. On, each one is in the
+    // manifest, the picture, LAB-VALUES.md, CHANGES.md, CHECKLIST.md, the choices file, and the copy of Chapter 999.
+    reset(); v = C.validateAll(); m = C.buildManifest(v);
+    var xM = C.SW_ADDR[1][1], xA = function (id, h) { return C.ip4str(v.sub.at[id] + h); };
+    var xSrc = '# Chapter 999: Shared Lab Infrastructure\n\n### Optional east-west switches\n\nThe second access switch sw-648f-2 has 10.200.0.10, and sw-2048f-2 has 10.200.0.89.\n';
+    var xOf = function () { v = C.validateAll(); m = C.buildManifest(v); return { m: JSON.stringify(m), lv: C.labValuesText(m, v), svg: C.topologySvg(m, v), ch: C.changesText(m, v), ck: C.checklistText(m, v), cf: C.choicesText(), wt: C.adaptWalkthrough(xSrc, m, v, []) }; };
+    var xBase = xOf(), xCf = JSON.parse(xBase.cf);
+    ok(C.switchesOn() && C.swKeys().join() === 'a,b' && !m.switch_options && xCf.switchOptions === undefined && Object.keys(xCf.switches).join() === 'a,b' && Object.keys(xCf.switchAddresses).join() === 'a,b' &&
+      xBase.svg.indexOf('switch-c') < 0 && xBase.svg.indexOf('switch-d') < 0 && xBase.lv.indexOf('Optional east-west') < 0 && xBase.wt.indexOf('**This build.**') < 0 && xBase.wt.indexOf('sw-648f-2 has 10.200.0.10') > 0 && !xBase.ch && xBase.ck.indexOf('optional') < 0,
+      'with the optional switches off, the manifest, the picture, the lab values, the choices file, and the copy of Chapter 999 have no trace of them');
+    S.swOpt.c = true; var xC = xOf(), soC = m.switch_options || { switches: [], links: [] };
+    ok(C.swKeys().join() === 'a,b,c' && !v.errors.length && soC.switches.length === 1 && soC.switches[0].name === 'sw-648f-2' && soC.switches[0].model === 'FS-648F-FPOE' && soC.switches[0].oob === xA(0, 10) && soC.switches[0].svi === xA(xM, 10) &&
+      soC.links.map(function (l) { return l.id; }).join() === 'C-B' && soC.links[0].ends.join() === 'sw-648f-2,sw-2048f-1' && soC.mclag === null &&
+      xC.lv.indexOf('| Second access switch | `sw-648f-2` | FS-648F-FPOE | `' + xA(0, 10) + '` | `' + xA(xM, 10) + '` |') > 0 && xC.lv.indexOf('## Optional east-west switches') > 0 && xC.lv.indexOf('| `<PORT_C_B>` |') > 0 &&
+      xC.svg.indexOf('data-node="switch-c"') > 0 && xC.svg.indexOf('data-link="C-B"') > 0 && xC.svg.indexOf('switch-d') < 0 &&
+      xC.wt.indexOf('> **This build.** It has sw-648f-2 (FS-648F-FPOE, second access switch)') > 0 && xC.wt.indexOf('Links: C-B, the uplink of sw-648f-2 to sw-2048f-1') > 0 &&
+      xC.ch.indexOf('Switches: this build adds the optional sw-648f-2 (FS-648F-FPOE, second access switch) of Chapter 999, with link C-B.') > 0 && xC.ck.indexOf('- The optional sw-648f-2') > 0 && JSON.parse(xC.cf).switchOptions.second_access === true,
+      'the second access switch is in the manifest, the picture, the lab values, the changes, the checklist, and the copy of Chapter 999, at host number 10');
+    S.swOpt.ac = true; var xAC = xOf();
+    ok((m.switch_options.links || []).map(function (l) { return l.id; }).join() === 'C-B,A-C' && xAC.svg.indexOf('data-link="A-C"') > 0 && xAC.lv.indexOf('| A-C | `sw-648f-1` to `sw-648f-2` |') > 0,
+      'the direct link between the two access switches is in the manifest, the picture, and the lab values');
+    S.swOpt.d = true; var xD = xOf(), soD = m.switch_options;
+    ok(C.swKeys().join() === 'a,b,c,d' && !v.errors.length && soD.switches[1].name === 'sw-2048f-2' && soD.switches[1].oob === xA(0, 9) && soD.switches[1].svi === xA(xM, 9) &&
+      soD.links.map(function (l) { return l.id; }).join() === 'C-B,C-D,A-D,B-D,A-C' && soD.mclag.pair.join() === 'sw-2048f-1,sw-2048f-2' && soD.mclag.icl === 'B-D' &&
+      xD.lv.indexOf('| Second aggregation switch | `sw-2048f-2` | FS-2048F | `' + xA(0, 9) + '` | `' + xA(xM, 9) + '` |') > 0 && xD.lv.indexOf('mclag-icl enable') > 0 &&
+      xD.svg.indexOf('data-node="switch-d"') > 0 && xD.svg.indexOf('data-link="B-D"') > 0 && xD.svg.indexOf('data-link="C-D"') > 0 && xD.svg.indexOf('data-link="A-D"') > 0 &&
+      xD.wt.indexOf('`sw-2048f-1` and `sw-2048f-2` are an MCLAG pair.') > 0 && JSON.parse(xD.cf).switchOptions.second_aggregation === true,
+      'the second aggregation switch makes an MCLAG pair with the first, at host number 9, and each access switch uplinks to it');
+    var xFile = xD.cf; reset(); var xNotes = C.applyChoices(JSON.parse(xFile));
+    ok(!xNotes.length && S.swOpt.c && S.swOpt.d && S.swOpt.ac && C.choicesText() === xFile, 'the choices file keeps the optional switches');
+    reset(); S.swOpt.d = true; xOf();
+    ok(m.switch_options.links.map(function (l) { return l.id; }).join() === 'A-D,B-D' && m.switch_options.switches.length === 1, 'the second aggregation switch alone adds the links A-D and B-D');
+    reset(); S.swOpt.c = true; S.swOpt.d = true; S.sw.c = 'FS-1048E'; S.swAddr.c.oob = xA(0, 5); S.swAddr.d.oob = xA(0, 11); var xT = xOf();
+    ok(v.sw.name.c === 'sw-1048e-1' && v.swAddr.eff.c.oob === xA(0, 5) && v.swAddr.eff.d.oob === xA(0, 9) && /already used by/.test(v.swAddr.err.d.oob) && v.errors.length === 1 &&
+      xT.wt.indexOf('The second access switch sw-1048e-1 has ' + xA(0, 5)) > 0 && xT.ch.indexOf('Switch: sw-1048e-1 uses ' + xA(0, 5) + ' as its out-of-band management address') > 0,
+      'an optional switch takes a model and addresses like the others, and the page checks them');
+    reset(); S.swOpt.ac = true; v = C.validateAll(); m = C.buildManifest(v);
+    ok(!m.switch_options && v.warnings.some(function (w) { return w.indexOf('The direct link between the access switches needs the second access switch') === 0; }), 'the direct link alone is refused with a warning');
+    reset(); var xAgain = xOf();
+    ok(['m', 'lv', 'svg', 'ch', 'ck', 'cf', 'wt'].every(function (k) { return xAgain[k] === xBase[k]; }), 'with the optional switches off again, every file is as before');
     // The management addresses of the switches (section 7): each switch has one on the out-of-band network and one in
     // the Switch-Mgmt segment, M4. A field is named by its switch and its address: a.oob, a.svi, b.oob, b.svi. swTry
     // starts a new build, makes the changes of first, types the fields that it is given, and checks the build.
@@ -15011,7 +15136,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     S.swAddr.a.svi = sub4(M4, 7); C.applyChoices(swOld);
     var swNone = swKeys.every(function (key) { return swOf(S.swAddr, key) === ''; });
     swOld.switchAddresses = { a: { oob: 5, svi: null }, b: 'text', c: { oob: sub4(0, 6) } }; C.applyChoices(swOld); v = C.validateAll();
-    var swOdd = swKeys.every(function (key) { return swOf(S.swAddr, key) === ''; }) && !v.errors.length && !S.swAddr.c;
+    var swOdd = swKeys.every(function (key) { return swOf(S.swAddr, key) === ''; }) && !v.errors.length && !S.swAddr.c.oob;
     swOld.switchAddresses = [sub4(0, 6)]; C.applyChoices(swOld);
     ok(swKept && swNone && swOdd && swKeys.every(function (key) { return swOf(S.swAddr, key) === ''; }) && !C.validateAll().swAddr.changed,
       'the choices file keeps the switch addresses as you typed them, a file without them loads with empty fields, and a value that is not text is not taken');
@@ -16364,7 +16489,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       // those of the machines of the manifest, and the four that Chapter 999 gives the switches.
       var swKnown = {}, swNew = [];
       C.BASE.vms.forEach(function (b) { (b.nics || []).concat(b.dummies || []).forEach(function (p) { (p.ipv4 || []).forEach(function (a) { swKnown[String(a).split('/')[0]] = true; }); }); });
-      ['a', 'b'].forEach(function (k) { C.SW_ADDR.forEach(function (x) { swKnown[C.swBookAddr(k, x[1])] = true; }); });
+      ['a', 'b', 'c', 'd'].forEach(function (k) { C.SW_ADDR.forEach(function (x) { swKnown[C.swBookAddr(k, x[1])] = true; }); });
       // How often a text holds an address, and not a longer one that starts or ends with it.
       var count = function (text, a) { return (text.match(new RegExp('(?<![0-9.])' + a.replace(/\./g, '\\.') + '(?![0-9]|\\.[0-9])', 'g')) || []).length; };
       // A check with true as its third item is for a chapter of the lab set that runs on the switches only.

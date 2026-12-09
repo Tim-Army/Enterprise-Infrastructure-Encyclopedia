@@ -46,6 +46,49 @@ for a requirement the model cannot meet records the gap instead of a result.
 FortiSwitch has no virtual appliance, so the switches are hardware. Everything
 else in the lab can be virtual.
 
+### Optional east-west switches
+
+The labs need the two switches above and no more. A lab that wants to see
+traffic cross between switches of one layer can add one or both of these
+optional switches. The Lab Selector
+([Volume CMI, Chapter 01](../../volume-901-lab-selector/chapters/01-the-lab-selector.md))
+offers each as a check box, and both are off in a new build.
+
+| Name | Model | Role | Links (optional) |
+| --- | --- | --- | --- |
+| `sw-648f-2` | FS-648F-FPOE | Optional second access switch: the access role of `sw-648f-1` | C-B to `sw-2048f-1`; C-D to `sw-2048f-2` when that switch is in; A-C to `sw-648f-1` when the direct link is chosen |
+| `sw-2048f-2` | FS-2048F | Optional second aggregation switch: an MCLAG pair with `sw-2048f-1` | B-D to `sw-2048f-1`, the inter-chassis link (ICL) of the pair; A-D to `sw-648f-1`; C-D to `sw-648f-2` when that switch is in |
+
+- **Second access switch.** Endpoints on `sw-648f-1` and on `sw-648f-2`
+  reach each other through the aggregation layer, so their traffic crosses
+  east-west. With the direct link A-C, an 802.1Q trunk between the two access
+  switches, it can also take the short way.
+- **Second aggregation switch.** `sw-2048f-1` and `sw-2048f-2` are an MCLAG
+  pair (Chapter 01 maps MCLAG to the Layer 2 Switch SRG). Link B-D is the
+  inter-chassis link: on each end, `config switch trunk`, `edit icl-bd`,
+  `set members <PORT_B_D>`, `set mclag-icl enable`. The ports of the two
+  aggregation switches that face `sw-648f-2` are one MCLAG trunk
+  (`set mclag enable`), so its uplinks C-B and C-D form one link aggregation
+  group. Link A-D is a plain 802.1Q trunk, so the links of `sw-648f-1` stay as
+  the labs describe them, and spanning tree blocks A-D while `sw-2048f-1` is
+  the root bridge.
+- **Addresses.** An optional switch is Layer 2 only: it has the two
+  management addresses and no routed link or loopback. `sw-648f-2` is host
+  number 10 (`10.200.0.10` and `10.200.0.90`), and `sw-2048f-2` is host
+  number 9 (`10.200.0.9` and `10.200.0.89`), because `og-201` has host 13 of
+  OOB-Mgmt and [Chapter 08](08-opengear-im7216-console-server-and-optional-console-lab.md)
+  gives host 14 of Switch-Mgmt to a switch for a time.
+- **Build.** Baseline each one with Lab 999.3 and its own host number. Every
+  link is a trunk with the lab VLANs, native VLAN 99. The trunks to `gw-201`
+  stay as they are: an optional switch reaches the gateway through the
+  aggregation layer. The ports are placeholders (`<PORT_C_B>`, `<PORT_C_D>`,
+  `<PORT_A_C>`, `<PORT_A_D>`, `<PORT_B_D>`) that name the port of the link on
+  the switch you configure.
+
+The requirement labs were written for two switches. A lab that pulls the link
+between the switches or reads the spanning tree sees the added links too, so
+note them in your results.
+
 ### Topology
 
 ![Shared lab network. Two FortiSwitches, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005). Each has an 802.1Q trunk to one hypervisor that hosts the gateway gw-201, the service hosts svc-201a and svc-201b, ca-201, dhcp-201, ldap-201, admin-201, the segment 7 hosts, an optional FortiGate fgt-201, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints connect directly to the switches, and a dashed out-of-band management network joins each switch's management port to gw-201.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-999-shared-lab-topology.svg)
@@ -200,6 +243,10 @@ Selector's zip holds the values of its build, and so does `LAB-VALUES.md`.
 | sw-2048f-1 | FS-2048F under test | P8, P9, P10 | 0 (management port) | `10.200.0.12` | `fd00:db8:201::c` |
 |  |  |  | 4 (management SVI) | `10.200.0.92` | `fd00:db8:201::40c` |
 |  |  |  | 14 (loopback) | `10.200.0.220` | `fd00:db8:201::e0c` |
+| sw-648f-2 | Optional second access switch (FS-648F-FPOE) | P8, P9, P10 | 0 (management port) | `10.200.0.10` | `fd00:db8:201::a` |
+|  |  |  | 4 (management SVI) | `10.200.0.90` | `fd00:db8:201::40a` |
+| sw-2048f-2 | Optional second aggregation switch (FS-2048F) | P8, P9, P10 | 0 (management port) | `10.200.0.9` | `fd00:db8:201::9` |
+|  |  |  | 4 (management SVI) | `10.200.0.89` | `fd00:db8:201::409` |
 | fgt-201 | FortiGate for FortiLink managed mode (optional) | P7 | 15 (FortiLink interface) | `10.200.0.225` | `fd00:db8:201::f01` |
 | rtr-peer-1 | Routing peer 1 (FRR VM or FortiGate-VM), AS 65202 | P11 | 14 (loopback) | `10.200.0.221` | `fd00:db8:201::e0d` |
 | rtr-peer-2 | Routing peer 2, AS 65203 | P11 | 14 (loopback) | `10.200.0.222` | `fd00:db8:201::e0e` |
