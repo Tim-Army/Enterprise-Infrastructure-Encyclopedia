@@ -2638,6 +2638,14 @@ prefixes for the maximum-prefix test must pass the filter, and that the Volume C
 note came before the sentence on quotation marks. Step 10 now asks for a
 `show router prefix-list` check of rule 100.
 
+A third review found no error. Lab 6.6 now names the switch's own prefix
+`<LOCAL_AS_PREFIX>`, as the crosswalks do, in place of `<OWN_PREFIX>`.
+A comparison of the FortiSwitch labs with the checklists found that the 178 requirement
+rows of Chapters 04, 05, and 06 match the 178 rules of the L2S, NDM, and RTR benchmarks by
+SRG ID, title, and severity, and that the `.ckl` and `.cklb` files carry the same check
+and fix text as the benchmarks. The 7 rows of Chapter 07 are in the archived AAA benchmark,
+as the lab catalog sets out.
+
 ## Validation and Troubleshooting
 
 To check this volume:

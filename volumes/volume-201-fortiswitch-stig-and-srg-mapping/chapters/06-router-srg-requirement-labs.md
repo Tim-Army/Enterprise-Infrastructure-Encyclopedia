@@ -667,7 +667,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    end
    ```
 
-4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has `192.88.99.0/24` and not `192.0.0.0/24`, and `224.0.0.0/4` in place of `224.0.0.0/3`. Its full list is `0.0.0.0/8`, `10.0.0.0/8`, `100.64.0.0/10`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.0.2.0/24`, `192.88.99.0/24`, `192.168.0.0/16`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`, `224.0.0.0/4`, and `240.0.0.0/4` (listed twice in the STIG), each with `le 32`, and it ends with `permit 0.0.0.0/0 ge 8`, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. **In this lab, leave out `10.0.0.0/8`:** the peers advertise prefixes inside `10.200.0.0/16`, which that rule would reject; on a real edge, keep it. Rules 1 to 13 are the bogon denies. Rule 20 rejects the switch's own prefix and rule 21 a prefix that is not allocated, for the tests of step 11; `<OWN_PREFIX>` is a prefix the switch originates, and `<UNALLOCATED_PREFIX>` is one you pick from IANA's unallocated space or, in the lab, any prefix outside the plan. Rule 100 is DISA's final permit; step 10 narrows it to /24.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has `192.88.99.0/24` and not `192.0.0.0/24`, and `224.0.0.0/4` in place of `224.0.0.0/3`. Its full list is `0.0.0.0/8`, `10.0.0.0/8`, `100.64.0.0/10`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.0.2.0/24`, `192.88.99.0/24`, `192.168.0.0/16`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`, `224.0.0.0/4`, and `240.0.0.0/4` (listed twice in the STIG), each with `le 32`, and it ends with `permit 0.0.0.0/0 ge 8`, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. **In this lab, leave out `10.0.0.0/8`:** the peers advertise prefixes inside `10.200.0.0/16`, which that rule would reject; on a real edge, keep it. Rules 1 to 13 are the bogon denies. Rule 20 rejects the switch's own prefix and rule 21 a prefix that is not allocated, for the tests of step 11; `<LOCAL_AS_PREFIX>` is a prefix the switch originates, and `<UNALLOCATED_PREFIX>` is one you pick from IANA's unallocated space or, in the lab, any prefix outside the plan. Rule 100 is DISA's final permit; step 10 narrows it to /24.
 
    ```text
    config router prefix-list
@@ -740,7 +740,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
                next
                edit 20
                    set action deny
-                   set prefix <OWN_PREFIX> <MASK>
+                   set prefix <LOCAL_AS_PREFIX> <MASK>
                    set le 32
                next
                edit 21
