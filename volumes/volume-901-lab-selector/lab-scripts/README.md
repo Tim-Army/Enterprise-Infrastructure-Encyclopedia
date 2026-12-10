@@ -549,7 +549,7 @@ Get-ChildItem -Path .. -Recurse -Filter *.ps1 | Unblock-File
 python common/make-ckl.py --results lab201-results.csv --disa <folder with the zips of DISA> --lab-values LAB-VALUES.md --out checklists
 ```
 
-`--lab-values` takes the `LAB-VALUES.md` of the Lab Selector zip. It gives the checklists the host names of the two switches and the addresses of the other hosts. `--asset "Access switch=sw-648f-1,10.200.0.11"` sets the host name and the address of one device. `--marking CUI` writes a marking. `--format ckl` writes `.ckl` files, the XML format of STIG Viewer 2, and `--format both` writes both kinds. `--package-date 2026-12` sets the date tag of the names. The script prints each checklist with a count of its statuses, and it writes the same list to `checklists-summary.txt`.
+`--lab-values` takes the `LAB-VALUES.md` of the Lab Selector zip. It gives the checklists the host names of the two switches and the addresses of the other hosts. `--asset "Access switch=sw-648f-1,10.200.0.11"` sets the host name and the address of one device. The checklists are marked UNCLASSIFIED unless `--marking` gives another marking, such as `--marking CUI`, or `--marking ""` for none. `--format ckl` writes `.ckl` files, the XML format of STIG Viewer 2, and `--format both` writes both kinds. `--package-date 2026-12` sets the date tag of the names. The script prints each checklist with a count of its statuses, and it writes the same list to `checklists-summary.txt`.
 
 A lab result becomes a status in this way:
 

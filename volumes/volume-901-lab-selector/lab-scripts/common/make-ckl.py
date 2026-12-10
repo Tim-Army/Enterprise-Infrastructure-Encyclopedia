@@ -1265,7 +1265,7 @@ def main(argv):
     parser.add_argument("--lab-values", help="the LAB-VALUES.md of the Lab Selector zip, for the host names and the addresses")
     parser.add_argument("--asset", action="append", metavar="DEVICE=HOST[,IP[,MAC[,FQDN]]]", help="the host name and addresses of a device, for example \"Access switch=sw-648f-1,10.200.0.11\"")
     parser.add_argument("--format", choices=sorted(FORMATS), default="cklb", help="cklb for STIG Viewer 3 (default), ckl for STIG Viewer 2, or both")
-    parser.add_argument("--marking", default="", help="the marking of the checklists, for example CUI (default: none)")
+    parser.add_argument("--marking", default="UNCLASSIFIED", help="the marking of the checklists, for example CUI; \"\" for none (default: UNCLASSIFIED)")
     parser.add_argument("--out", default="checklists", help="the folder for the checklists (default: checklists)")
     parser.add_argument("--per-srg", action="store_true", help="write a checklist for each device and SRG, as before, in place of one checklist for each device with every SRG in it")
     parser.add_argument("--include-archived", action="store_true", help="add the archived lab benchmarks (the archived chapters of the catalog, such as FortiSwitch AAA Services) back to the checklists")

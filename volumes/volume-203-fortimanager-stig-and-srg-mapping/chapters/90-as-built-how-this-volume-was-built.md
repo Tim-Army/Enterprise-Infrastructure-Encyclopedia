@@ -1132,6 +1132,16 @@ rebuilt them from the current chapters and DISA's SRG zips of October 2026,
 benchmark titles. Every file passes the problem checks of the scripts. The
 old per-SRG files were removed. No file was opened in STIG Viewer.
 
+### The checklist marking, 2026-12-10
+
+The user asked why the checklists showed no classification. Each STIG in them was already
+UNCLASSIFIED and each rule Unclassified, but the checklist's own marking, the classification
+STIG Viewer shows for the checklist (`target_data.classification` in the .cklb, `MARKING`
+under `ASSET` in the .ckl), was empty, because `make-ckl.py` wrote one only when given
+`--marking`. At the user's choice the published checklists now carry UNCLASSIFIED there,
+and `make-ckl.py` writes it by default. The .ckl still passes the checklist schema check of
+`make-ckl.py`.
+
 ## Validation and Troubleshooting
 
 To check this volume:

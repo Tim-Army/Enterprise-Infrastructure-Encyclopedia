@@ -513,6 +513,15 @@ Not tested:
 - **A limit that a document admits is still a fault.** The first version of the repair took two addresses that the labs use, and told the reader to leave them free, because the page had no data about them. Two reviewers reported it, each on their own. When a check lacks its data, get the data: here the sync script reads it from the chapters.
 - **A check must not name what the chapters decide.** The first check of the list from the chapters named its two addresses, so the next chapter with a third would have made the self-test fail with no fault in the page. Take such data as it is, and compare it with the chapters where the chapters are at hand, which is the walkthrough test. A second review found one more check that typed a fixed address with the list in place: when a rule is set for the checks, read every check for it, and not only the new ones.
 
+### The checklist marking defaults to UNCLASSIFIED, 2026-12-10
+
+`make-ckl.py` now marks the checklists UNCLASSIFIED unless `--marking` gives another
+marking, or `--marking ""` for none; before, a checklist had no marking unless one was
+given. The user asked for it after noticing that the Fortinet checklists showed no
+classification in STIG Viewer. The lab-scripts README says so, and the published
+FortiSwitch, FortiAnalyzer, and FortiManager checklists carry the marking. The self-test
+still passes its 54 checks.
+
 ## Validation and Troubleshooting
 
 To check this volume:

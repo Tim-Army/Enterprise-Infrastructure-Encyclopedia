@@ -2579,6 +2579,16 @@ unknown user were rejected, and `labtest` was accepted again. The first version 
 script reported success after a failed `netsh` step; the published version stops on a
 failure. The profile XML was not checked against Microsoft documentation.
 
+### The checklist marking, 2026-12-10
+
+The user asked why the checklists showed no classification. Each STIG in them was already
+UNCLASSIFIED and each rule Unclassified, but the checklist's own marking, the classification
+STIG Viewer shows for the checklist (`target_data.classification` in the .cklb, `MARKING`
+under `ASSET` in the .ckl), was empty, because `make-ckl.py` wrote one only when given
+`--marking`. At the user's choice the published checklists now carry UNCLASSIFIED there,
+and `make-ckl.py` writes it by default. The .ckl still passes the checklist schema check of
+`make-ckl.py`.
+
 ## Validation and Troubleshooting
 
 To check this volume:
