@@ -525,7 +525,7 @@ still passes its 54 checks.
 ### The benchmarks open in STIG Viewer, 2026-12-10
 
 The owner opened the XCCDF benchmark files (`.xml`) of the Fortinet STIG packages in STIG
-Viewer with no issue. It is the first time a file written by `make-xccdf.py` was loaded in
+Viewer 3.8.1 with no issue. It is the first time a file written by `make-xccdf.py` was loaded in
 STIG Viewer; the `.ckl` and `.cklb` checklists of `make-ckl.py` have not been opened in it
 yet.
 
