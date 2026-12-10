@@ -239,11 +239,6 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "id": 14,
       "name": "Loopbacks",
       "ipv4": "10.200.0.208/28"
-    },
-    {
-      "id": 15,
-      "name": "FortiLink",
-      "ipv4": "10.200.0.224/30"
     }
   ],
   "networks": [
@@ -799,10 +794,6 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
   ],
   "not_automated": [
-    {
-      "name": "fgt-201",
-      "reason": "A FortiGate-VM image comes from Fortinet under a license and cannot be downloaded by a script. Chapter 999 lets gw-201 be a Linux router instead."
-    },
     {
       "name": "og-201",
       "reason": "The OpenGear console server is hardware (Chapter 08)."
@@ -3487,8 +3478,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         5,
         6,
         7,
-        8,
-        15
+        8
       ]
     },
     {
@@ -3677,56 +3667,6 @@ document.getElementById("eieBack").addEventListener("click", function () {
         2,
         4,
         14
-      ]
-    },
-    {
-      "id": "4.2",
-      "num": "4.2",
-      "title": "Managed-mode network access control, quarantine, and security attributes",
-      "file": "04-layer-2-switch-srg-requirement-labs.md",
-      "doc": "04-layer-2-labs.md",
-      "set": "fortiswitch",
-      "shared": false,
-      "features": [
-        "radius_admin"
-      ],
-      "srg": [
-        {
-          "id": "SRG-NET-000343-L2S-000016",
-          "cat": "II",
-          "text": "The layer 2 switch must authenticate all network-connected endpoint devices before establishing any connection."
-        },
-        {
-          "id": "SRG-NET-000057-L2S-000005",
-          "cat": "II",
-          "text": "The layer 2 switch must dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined."
-        },
-        {
-          "id": "SRG-NET-000520-L2S-000105",
-          "cat": "II",
-          "text": "The layer 2 switch must dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined."
-        },
-        {
-          "id": "SRG-NET-000715-L2S-000120",
-          "cat": "II",
-          "text": "The layer 2 switch must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions."
-        }
-      ],
-      "switches": [
-        "a"
-      ],
-      "machines": [
-        "svc-201a"
-      ],
-      "other": [
-        "fgt-201"
-      ],
-      "nets": [
-        0,
-        2,
-        4,
-        14,
-        15
       ]
     },
     {
@@ -5813,8 +5753,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         1,
         3,
         4,
-        14,
-        15
+        14
       ]
     },
     {
@@ -11012,13 +10951,6 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "hosts": true
     },
     {
-      "id": 15,
-      "name": "FortiLink",
-      "vlan": "FortiLink",
-      "cidr": "10.200.0.224/30",
-      "hosts": true
-    },
-    {
       "id": 60,
       "name": "Unused",
       "vlan": "60",
@@ -11097,7 +11029,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // The lab networks that the page names in its texts and its picture. They are found by their names in Chapter 999,
   // so their numbers can change there.
   function netId(name) { var n = NETS.filter(function (x) { return x.name === name; })[0]; return n ? n.id : -1; }
-  var NET = { mgmt: netId('Switch-Mgmt'), dot1x: netId('Users-8021X'), mab: netId('Users-MAB'), links: netId('Routed-Links'), vxlan: netId('VXLAN-Tenant'), mcast: netId('Mcast-Source'), oob: netId('OOB-Mgmt'), console: netId('Console-OOB'), peer1: netId('Peer1-Nets'), peer2: netId('Peer2-Nets'), loop: netId('Loopbacks'), fortilink: netId('FortiLink') };
+  var NET = { mgmt: netId('Switch-Mgmt'), dot1x: netId('Users-8021X'), mab: netId('Users-MAB'), links: netId('Routed-Links'), vxlan: netId('VXLAN-Tenant'), mcast: netId('Mcast-Source'), oob: netId('OOB-Mgmt'), console: netId('Console-OOB'), peer1: netId('Peer1-Nets'), peer2: netId('Peer2-Nets'), loop: netId('Loopbacks') };
   // The labs you can plan or leave out. A lab that builds hosts (a lab of the shared lab, or of the Chapter 999 of a
   // lab set) is always planned when its lab set is in the build.
   function isSharedLab(l) { return !!l.shared; }
@@ -11166,9 +11098,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // The other lab networks whose subnet you can set as you can that of a shared segment: the out-of-band network and
   // the console network (every address in them moves too, also those of the switches), the routed links (the page
   // carves the ends of each link from the block), the networks behind the two routing peers, the multicast source
-  // network behind rtr-peer-1, the VXLAN tenant network, the loopbacks (every loopback address moves with the block),
-  // and FortiLink. Each keeps the size of its block in Chapter 999.
-  var EXTRA_NETS = [NET.oob, NET.console, NET.links, NET.peer1, NET.peer2, NET.mcast, NET.vxlan, NET.loop, NET.fortilink].filter(function (id) { return id >= 0; });
+  // network behind rtr-peer-1, the VXLAN tenant network, and the loopbacks (every loopback address moves with the
+  // block). Each keeps the size of its block in Chapter 999.
+  var EXTRA_NETS = [NET.oob, NET.console, NET.links, NET.peer1, NET.peer2, NET.mcast, NET.vxlan, NET.loop].filter(function (id) { return id >= 0; });
   var SUBNET_KEYS = SEGMENTS.concat(EXTRA_NETS);
   // The operating systems the page writes a gateway and a firewall configuration for, in the order of the two lists.
   var NET_OS = [['asa', 'Cisco ASA'], ['nxos', 'Cisco Nexus (NX-OS)'], ['iosxe', 'Cisco IOS XE'], ['iosxr', 'Cisco IOS XR'], ['fortigate', 'FortiGate (FortiOS)'], ['junos', 'Juniper Junos OS']];
@@ -11812,7 +11744,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // and no machine of the build has an address in it. A network that no lab names stays in while the lab set that
   // runs on the switches is in the build, because nothing says that it is unused: it is a network of the switches.
   // The out-of-band network and the shared segments are always in: the gateway has an address in each. A lab of the
-  // shared lab names networks of the switches too (FortiLink), so what it names counts only with that lab set.
+  // shared lab could name networks of the switches too, so what it names counts only with that lab set.
   function netsInUse(included) {
     var named = {}, use = {};
     ALL_LABS.forEach(function (l) { (l.nets || []).forEach(function (n) { named[n] = true; if (labPlanned(l) && (l.set || switchesOn())) use[n] = true; }); });
@@ -13841,7 +13773,6 @@ document.getElementById("eieBack").addEventListener("click", function () {
       var s = st(b.name);
       return { text: nm(b.name) + '  ' + (s === 'in' ? inSeg(addr(b.name, keys(b, any)[0]), hostSeg) : s === 'na' ? 'not built' : 'left out'), node: b.name, st: s };
     }), { titleMid: true });
-    box('fgt-201', 'in', 'opt', 822, Y1, 104, 110, 'fgt-201', ['optional', 'FortiLink', 'managed mode', at(NET.fortilink, 1)], { center: true });
 
     // The routing peers, with the network behind the first one and the multicast source on it.
     peers.slice(0, 2).forEach(function (b, k) {
@@ -14201,7 +14132,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<label>Subnets</label><div><span class="sub rangeval" id="rcountv"></span><span class="msg small" id="rcountnote"></span></div>';
     h += '<label for="v6">IPv6 prefix</label><div><input type="text" id="v6" class="wide" style="max-width:220px"> <span class="small" id="v6note"></span></div>';
     h += '<label>Subnet allocation</label><div><span class="sub rangeval" id="rplanv"></span><span class="msg small" id="rplannote"></span></div></div><div id="rangewarn"></div>';
-    h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID, and every other network has a field for its subnet: so do the out-of-band and console networks, the routed links (one Override box for their five VLANs, L1 to L5), the networks behind the routing peers, the multicast source network, the VXLAN tenant network (its VNI follows its VLAN ID), the loopbacks, and FortiLink, each in its row when the build uses it. The page places every other network. The two VLANs without hosts, Unused and Native-Dead, have rows at the end of the table with no subnet. Each VLAN keeps the VLAN ID of Chapter 999 unless you select its Override box, and only VLAN 1, the default VLAN of a switch, cannot be used.</p>' +
+    h += '<div class="tscroll"><table id="vlans" style="margin-top:14px"></table></div><p class="small" id="netnote" style="margin:10px 0 0">A shared segment, ' + SEGMENTS[0] + ' to ' + SEGMENTS[SEGMENTS.length - 1] + ', has fields for its subnet and its VLAN ID, and every other network has a field for its subnet: so do the out-of-band and console networks, the routed links (one Override box for their five VLANs, L1 to L5), the networks behind the routing peers, the multicast source network, the VXLAN tenant network (its VNI follows its VLAN ID), and the loopbacks, each in its row when the build uses it. The page places every other network. The two VLANs without hosts, Unused and Native-Dead, have rows at the end of the table with no subnet. Each VLAN keeps the VLAN ID of Chapter 999 unless you select its Override box, and only VLAN 1, the default VLAN of a switch, cannot be used.</p>' +
       '<div class="field"><label><input type="checkbox" id="shareon"' + (S.shareOn ? ' checked' : '') + '> Another lab uses these switches too</label><div><input type="text" class="num" id="shareoff" value="' + esc(S.shareOff) + '" placeholder="' + C.SHARE_DEFAULT + '" aria-label="VLAN offset"> <span class="small" id="sharenote"></span></div></div>' +
       '<div class="field"><label><input type="checkbox" id="hoston"' + (S.hostOn ? ' checked' : '') + '> Host link from this computer</label><div><input type="text" id="hostnet" class="wide" style="max-width:200px" placeholder="" aria-label="Host link subnet" value="' + esc(S.hostNet) + '"> <span class="small" id="hostnote"></span></div></div>' +
       '<p class="small" id="addrpreview"></p></div>';
@@ -15191,13 +15122,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); S.subnetOn[5] = true; S.subnetOn[6] = true; S.subnets[5] = '192.168.77.0' + pl(5); S.subnets[6] = '192.168.77.0' + pl(6); v = C.validateAll();
     ok(!v.sub.err[5] && !!v.sub.err[6] && v.sub.err[6].indexOf('overlaps the subnet that you set for segment 5') > 0 && v.sub.typed.join() === '5', 'two subnets that you set cannot overlap');
     // The other networks with a Set subnet box: the routed links, the networks behind the routing peers, the multicast
-    // source network, the VXLAN tenant network, the loopbacks, and FortiLink. Each one takes a block of its size that
+    // source network, the VXLAN tenant network, and the loopbacks. Each one takes a block of its size that
     // you set, and every address in it moves with it: in the manifest (also the ends of the routed links, the
     // loopbacks, and the networks the peers advertise), CHANGES.md, LAB-VALUES.md, the picture, the gateway texts, and
     // a walkthrough. A block of another size, a public one, and one that overlaps a subnet that you set are refused.
     var exIds = C.EXTRA_NETS, exAll = function () { reset(); C.SETS.forEach(function (x) { S.sets[x.id] = true; }); };
-    ok([C.NET.oob, C.NET.console, C.NET.links, C.NET.peer1, C.NET.peer2, C.NET.mcast, C.NET.vxlan, C.NET.loop, C.NET.fortilink].join() === exIds.join() && exIds.every(function (id) { return id >= 0; }) && C.SUBNET_KEYS.length === C.SEGMENTS.length + 9 && C.NETS.every(function (n) { return C.SUBNET_KEYS.indexOf(n.id) >= 0; }),
-      'every lab network has a Set subnet box: the shared segments, the out-of-band and console networks, the routed links, the networks behind the routing peers, the multicast source network, the VXLAN tenant network, the loopbacks, and FortiLink');
+    ok([C.NET.oob, C.NET.console, C.NET.links, C.NET.peer1, C.NET.peer2, C.NET.mcast, C.NET.vxlan, C.NET.loop].join() === exIds.join() && exIds.every(function (id) { return id >= 0; }) && C.SUBNET_KEYS.length === C.SEGMENTS.length + 8 && C.NETS.every(function (n) { return C.SUBNET_KEYS.indexOf(n.id) >= 0; }),
+      'every lab network has a Set subnet box: the shared segments, the out-of-band and console networks, the routed links, the networks behind the routing peers, the multicast source network, the VXLAN tenant network, and the loopbacks');
     var baseAddrs = function (id) { var out = []; C.BASE.vms.forEach(function (b) { (b.nics || []).concat(b.dummies || []).forEach(function (p) { (p.ipv4 || []).concat(p.gateway4 ? [p.gateway4] : []).forEach(function (a) { a = String(a).split('/')[0]; if (C.bookNet(num(a)) === id) out.push(b.name + ' ' + (num(a) - book[id])); }); }); }); return out.sort(); };
     var manAddrs = function (m, at, size) { var out = []; m.vms.forEach(function (x) { (x.nics || []).concat(x.dummies || []).forEach(function (p) { (p.ipv4 || []).concat(p.gateway4 ? [p.gateway4] : []).forEach(function (a) { a = String(a).split('/')[0]; var n = num(a); if (n >= at && n < at + size) out.push(x.name + ' ' + (n - at)); }); }); }); return out.sort(); };
     exAll(); v = C.validateAll(); m = C.buildManifest(v); var exSvg0 = C.topologySvg(m, v), exGw0 = {}; ['asa', 'nxos', 'iosxe', 'iosxr', 'fortigate', 'junos'].forEach(function (o) { exGw0[o] = C.gatewayConfig(o, C.netModel(v)).text; });
@@ -16322,7 +16253,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       C.BASE.vms.every(function (b) { return b.name === gwN ? node(svg, 'gateway') === 'in:linux' && svg.indexOf('>' + b.name + '<') > 0 : node(svg, b.name) === 'in' && svg.indexOf(b.name) > 0; }) &&
       C.SERVICES.length > 0 && C.SERVICES.every(function (s) { return svg.indexOf(s.name) > 0; }) && svg.indexOf(v.range.cidr + ' and ' + C.OLD_V6 + '/112') > 0 && node(svg, 'firewall') === 'in:' + C.NET_OS_DEFAULT && svg.indexOf('>External firewall: FortiGate (FortiOS)<') > 0 && svg.indexOf('>internet for ' + ntpHosts.join(', ') + '<') > 0 && svg.indexOf('>the rest stays in ' + v.range.cidr + '<') > 0 &&
       svg.indexOf('data-link="one-trunk"') < 0 && svg.indexOf('>Trunk T1<') > 0 && svg.indexOf('>Trunk T2<') > 0 && ['L1', 'L2', 'L3', 'L4'].every(function (l) { return lnk(svg, l) === 'in'; }) && svg.indexOf('>Subnets from ' + C.OLD_V4 + '.0.0: 2 ' + cidr4(2) + ', ') > 0 &&
-      svg.indexOf('>Loopback ' + sub4(14, 11) + '<') > 0 && svg.indexOf('>' + sub4(15, 1) + '<') > 0 && svg.indexOf('>' + sub4(9, 0, '/31') + '<') > 0 && svg.indexOf('>host 1 of segments<') > 0 && svg.indexOf(', ' + C.NET.vxlan + ' ' + C.NETS[idx(C.NET.vxlan)].name + '.<') > 0 && svg.indexOf('230 ') < 0 &&
+      svg.indexOf('>Loopback ' + sub4(14, 11) + '<') > 0 && svg.indexOf('>' + sub4(9, 0, '/31') + '<') > 0 && svg.indexOf('>host 1 of segments<') > 0 && svg.indexOf(', ' + C.NET.vxlan + ' ' + C.NETS[idx(C.NET.vxlan)].name + '.<') > 0 && svg.indexOf('230 ') < 0 &&
       svg.indexOf('Out-of-band management, segment 0 (' + cidr4(0) + '): ' + gwN + ' .1, ') > 0 && svg.indexOf('>radius-201a  .' + (num(svcIp('radius-201a')) % 256) + '<') > 0 && svg.indexOf('>Advertises ' + cidr4(10) + '<') > 0,
       'the lab picture shows every machine and service name of the default build, the lab network range, the subnets of the shared segments, two trunks, and the external firewall');
     ok(svg.indexOf('>an additional firewall, not ' + gwN + '<') > 0 && svg.indexOf('>gateway and<') > 0 && svg.indexOf('>lab firewall<') > 0 && lnk(svg, 'uplink') === 'out' && svg.indexOf('>uplink of ') < 0,
@@ -16496,7 +16427,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'the first row of the table is the supernet of the lab, with its first and its last address');
     // The other networks with a Set subnet box have it in their rows of this table. The routed links have one Override
     // box for their five VLANs and a field for each, the VXLAN tenant network has its own, and a network behind a peer,
-    // the multicast source network, the loopbacks, and FortiLink keep their VLAN cells. The table under it keeps only
+    // the multicast source network and the loopbacks keep their VLAN cells. The table under it keeps only
     // the VLANs without hosts.
     var exRows = C.EXTRA_NETS.filter(function (id) { return !!document.querySelector('#vlans tr[data-net="' + id + '"]'); }), rlKey = C.ROUTED_VLANS.join(',');
     var exCells = exRows.every(function (id) { return !!document.querySelector('#vlans tr[data-net="' + id + '"] input[data-sub="' + id + '"]') && !!document.querySelector('#vlans tr[data-net="' + id + '"] input[data-subon="' + id + '"]'); });
@@ -16514,7 +16445,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var allRows = Array.prototype.every.call(document.querySelectorAll('#vlans tr[data-net]'), function (tr) { return !!tr.querySelector('input[data-sub]'); });
     ok(nhOk && allRows && exRows.length === C.EXTRA_NETS.length && exCells && rlIns === 5 && !!document.querySelector('#vlans tr[data-net="' + C.NET.vxlan + '"] input[data-vlan="' + C.NET.vxlan + '"]') && !mcRow.querySelector('input[data-vlan]') && mcRow.textContent.indexOf('behind rtr-peer-1') > 0 &&
       rlAll && rlSet && rlOff && mcFill && !$('othervlans') && C.NOHOST.every(function (n) { var tr = document.querySelector('#vlans tr[data-vlanrow="' + n.id + '"]'); return !!tr && !!tr.querySelector('input[data-vlan="' + n.id + '"]') && !!tr.querySelector('input[data-vlanon="' + n.id + '"]') && !tr.querySelector('input[data-sub]') && tr.textContent.indexOf('none') >= 0; }),
-      'the routed links, the networks behind the peers, the multicast source network, the VXLAN tenant network, the loopbacks, and FortiLink have a Set subnet box in their rows, the routed links have one Override box for their five VLAN fields, and Unused and Native-Dead have rows of their own with an Override box and no subnet');
+      'the routed links, the networks behind the peers, the multicast source network, the VXLAN tenant network, and the loopbacks have a Set subnet box in their rows, the routed links have one Override box for their five VLAN fields, and Unused and Native-Dead have rows of their own with an Override box and no subnet');
     // A subnet that you set puts its segment at the place of that address, once you have left the table.
     document.querySelector('[data-subon="3"]').click();
     var subIn = document.querySelector('input[data-sub="3"]'); subIn.focus();

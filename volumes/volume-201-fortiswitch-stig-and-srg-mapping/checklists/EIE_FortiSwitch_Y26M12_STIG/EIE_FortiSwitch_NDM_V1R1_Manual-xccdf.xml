@@ -58,7 +58,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000001-NDM-000200_fix" /><check system="C-FSW-APP-000001-NDM-000200_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000001-NDM-000200_fix" /><check system="C-FSW-APP-000001-NDM-000200_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -132,7 +132,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000033-NDM-000212_fix" /><check system="C-FSW-APP-000033-NDM-000212_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000033-NDM-000212_fix" /><check system="C-FSW-APP-000033-NDM-000212_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -204,7 +204,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000038-NDM-000213_fix" /><check system="C-FSW-APP-000038-NDM-000213_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000038-NDM-000213_fix" /><check system="C-FSW-APP-000038-NDM-000213_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -270,7 +270,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000133-NDM-000244_fix" /><check system="C-FSW-APP-000133-NDM-000244_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000133-NDM-000244_fix" /><check system="C-FSW-APP-000133-NDM-000244_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -344,7 +344,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000119-NDM-000236_fix" /><check system="C-FSW-APP-000119-NDM-000236_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000119-NDM-000236_fix" /><check system="C-FSW-APP-000119-NDM-000236_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -416,7 +416,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000120-NDM-000237_fix" /><check system="C-FSW-APP-000120-NDM-000237_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000120-NDM-000237_fix" /><check system="C-FSW-APP-000120-NDM-000237_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -486,7 +486,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000142-NDM-000245_fix" /><check system="C-FSW-APP-000142-NDM-000245_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000142-NDM-000245_fix" /><check system="C-FSW-APP-000142-NDM-000245_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -554,7 +554,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</fixtext><fix id="F-FSW-APP-000148-NDM-000346_fix" /><check system="C-FSW-APP-000148-NDM-000346_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000148-NDM-000346_fix" /><check system="C-FSW-APP-000148-NDM-000346_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
@@ -1761,15 +1761,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</fixtext><fix id="F-FSW-APP-000357-NDM-000293_fix" /><check system="C-FSW-APP-000357-NDM-000293_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</fixtext><fix id="F-FSW-APP-000357-NDM-000293_fix" /><check system="C-FSW-APP-000357-NDM-000293_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
 
 Uses: sw-648f-1, syslog-201a, syslog-201b (P4), a model with a log disk (check the Model Support sheet). Workbook prerequisites: P4, P9 (P4 Central syslog servers that accept reliable; P9 A switch model series that supports the feature).
 
@@ -1829,15 +1821,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</fixtext><fix id="F-FSW-APP-000360-NDM-000295_fix" /><check system="C-FSW-APP-000360-NDM-000295_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</fixtext><fix id="F-FSW-APP-000360-NDM-000295_fix" /><check system="C-FSW-APP-000360-NDM-000295_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
 
 Uses: sw-648f-1, syslog-201a, syslog-201b (P4), a model with a log disk (check the Model Support sheet). Workbook prerequisites: P4, P9 (P4 Central syslog servers that accept reliable; P9 A switch model series that supports the feature).
 
@@ -1895,15 +1879,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</fixtext><fix id="F-FSW-APP-000515-NDM-000325_fix" /><check system="C-FSW-APP-000515-NDM-000325_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</fixtext><fix id="F-FSW-APP-000515-NDM-000325_fix" /><check system="C-FSW-APP-000515-NDM-000325_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
 
 Uses: sw-648f-1, syslog-201a, syslog-201b (P4), a model with a log disk (check the Model Support sheet). Workbook prerequisites: P4, P9 (P4 Central syslog servers that accept reliable; P9 A switch model series that supports the feature).
 
@@ -1961,15 +1937,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</fixtext><fix id="F-FSW-APP-000516-NDM-000350_fix" /><check system="C-FSW-APP-000516-NDM-000350_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</fixtext><fix id="F-FSW-APP-000516-NDM-000350_fix" /><check system="C-FSW-APP-000516-NDM-000350_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.6 of Volume CCI, Chapter 05: Audit storage, failure alerts, and off-load to two log servers.
 
 Uses: sw-648f-1, syslog-201a, syslog-201b (P4), a model with a log disk (check the Model Support sheet). Workbook prerequisites: P4, P9 (P4 Central syslog servers that accept reliable; P9 A switch model series that supports the feature).
 
@@ -2338,7 +2306,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</fixtext><fix id="F-FSW-APP-000516-NDM-000340_fix" /><check system="C-FSW-APP-000516-NDM-000340_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</fixtext><fix id="F-FSW-APP-000516-NDM-000340_fix" /><check system="C-FSW-APP-000516-NDM-000340_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
 
 Uses: sw-648f-1, files-201 (P15, P16), the Fortinet support site, and a firmware image for an upgrade test. Workbook prerequisites: P15 (P15 An SFTP server and account for configuration backups).
 
@@ -2389,7 +2357,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</fixtext><fix id="F-FSW-APP-001035-NDM-000340_fix" /><check system="C-FSW-APP-001035-NDM-000340_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</fixtext><fix id="F-FSW-APP-001035-NDM-000340_fix" /><check system="C-FSW-APP-001035-NDM-000340_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
 
 Uses: sw-648f-1, files-201 (P15, P16), the Fortinet support site, and a firmware image for an upgrade test. Workbook prerequisites: P15 (P15 An SFTP server and account for configuration backups).
 
@@ -2436,7 +2404,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</fixtext><fix id="F-FSW-APP-000457-NDM-000352_fix" /><check system="C-FSW-APP-000457-NDM-000352_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</fixtext><fix id="F-FSW-APP-000457-NDM-000352_fix" /><check system="C-FSW-APP-000457-NDM-000352_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
 
 Uses: sw-648f-1, files-201 (P15, P16), the Fortinet support site, and a firmware image for an upgrade test. Workbook prerequisites: P15 (P15 An SFTP server and account for configuration backups).
 
@@ -2487,7 +2455,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</fixtext><fix id="F-FSW-APP-000131-NDM-000243_fix" /><check system="C-FSW-APP-000131-NDM-000243_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</fixtext><fix id="F-FSW-APP-000131-NDM-000243_fix" /><check system="C-FSW-APP-000131-NDM-000243_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.9 of Volume CCI, Chapter 05: Configuration backup, supported releases, and firmware integrity.
 
 Uses: sw-648f-1, files-201 (P15, P16), the Fortinet support site, and a firmware image for an upgrade test. Workbook prerequisites: P15 (P15 An SFTP server and account for configuration backups).
 

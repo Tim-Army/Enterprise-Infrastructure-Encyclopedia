@@ -153,7 +153,6 @@ All settings come from the 5.5.3 web UI. The Quick Start for the IM7200 names th
 | Break-glass laptop | `oob-admin-201`, `10.200.0.26`, `fd00:db8:201::10a` |
 | Serial port 1 | `sw-648f-1` console |
 | Serial port 2 | `sw-2048f-1` console |
-| Serial port 3 | `fgt-201` console, only if the FortiGate is hardware |
 | Serial port 16 | Loopback test cable |
 | Console speed | `115200` baud, 8 data bits, no parity, 1 stop bit, no flow control (FortiSwitchOS 7.6.7 default for `config system console`) |
 | Services | RADIUS `10.200.0.42` and `10.200.0.43`; syslog `10.200.0.45`; NTP `10.200.0.47` (the one NTP server field, with its key); SNMPv3 manager `10.200.0.49` |
@@ -223,7 +222,7 @@ Before each lab, check the path in this order: power and link lights, `ping 10.2
 
 **Shared prerequisites.** The infrastructure from Chapter 999 (Labs 999.1 to 999.6), including gw-201 routing between segment 0 and segment 2, the RADIUS, syslog, NTP, and SNMP hosts, and the `baseline-201` snapshot. One IM7216-2-DAC-LMV running firmware 5.5.3, RJ45 console cables for each device you connect (the FortiSwitch console cable, or the adapters in the console server kit), a spare laptop for `oob-admin-201`, and a loopback test cable. A SIM and a carrier plan are needed only for the optional cellular step. **Cost:** the console server and, if you want Lab 8.6's cellular step, a data plan.
 
-![Console access for the optional lab. The OpenGear console server og-201 connects NET1 (10.200.0.13) to segment 0, where gw-201 and the management ports of sw-648f-1 and sw-2048f-1 sit. Administrators on segment 3 reach og-201 through gw-201 and use SSH to TCP port 3000 plus the serial port number. og-201 reaches RADIUS, syslog, NTP, and SNMP on segment 2 through gw-201. NET2 (10.200.0.18) joins segment 1, an isolated break-glass network with no gateway, where oob-admin-201 (10.200.0.26) sits. Serial ports 1, 2, and 3 connect to the consoles of sw-648f-1, sw-2048f-1, and the optional fgt-201, and an optional cellular link provides failover.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-08-console-access-topology.svg)
+![Console access for the optional lab. The OpenGear console server og-201 connects NET1 (10.200.0.13) to segment 0, where gw-201 and the management ports of sw-648f-1 and sw-2048f-1 sit. Administrators on segment 3 reach og-201 through gw-201 and use SSH to TCP port 3000 plus the serial port number. og-201 reaches RADIUS, syslog, NTP, and SNMP on segment 2 through gw-201. NET2 (10.200.0.18) joins segment 1, an isolated break-glass network with no gateway, where oob-admin-201 (10.200.0.26) sits. Serial ports 1 and 2 connect to the consoles of sw-648f-1 and sw-2048f-1, and an optional cellular link provides failover.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-08-console-access-topology.svg)
 
 ### Lab 8.1 — Install the console server on segment 0
 
@@ -263,13 +262,12 @@ Before each lab, check the path in this order: power and link lights, `ping 10.2
 
 **Configure.**
 
-1. Cable serial port 1 to the console port of `sw-648f-1`, port 2 to `sw-2048f-1`, and port 3 to `fgt-201` if it is hardware. Plug the loopback cable into port 16.
+1. Cable serial port 1 to the console port of `sw-648f-1`, port 2 to `sw-2048f-1`. Plug the loopback cable into port 16.
 2. Set the port-log storage target first, under *Alerts & Logging > Port Log* (a remote server or a USB flash drive), because logging stays off without one. For this lab use the lab syslog server in Lab 8.4 and keep the 8 KB local cache for the evidence. Then, for each port, open the serial port settings and set:
 
    ```text
    Label:           sw-648f-1          (port 1)
                     sw-2048f-1         (port 2)
-                    fgt-201            (port 3)
    Mode:            Infrastructure manager (console server)
    Pinout:          X2 (Cisco Straight); use X1 if no output appears
    Baud rate:       115200

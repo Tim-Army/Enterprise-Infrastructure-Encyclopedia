@@ -82,7 +82,7 @@
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000030</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000020</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -251,710 +251,6 @@ Configure:
 			<VULN>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-FSW-NET-000343-L2S-000016</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>medium</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SRG-NET-000343-L2S-000016</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-FSW-NET-000343-L2S-000016r1_rule</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000100</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>The layer 2 switch must authenticate all network-connected endpoint devices before establishing any connection.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Goal of the lab: Show that a FortiGate managing the switch over FortiLink authenticates endpoints, attaches security attributes to them, and isolates an endpoint into a quarantine or LAN segment.
-
-Discussion of the requirement in the Layer 2 Switch Security Requirements Guide, Version 3, Release: 4 Benchmark Date: 01 Apr 2026:
-Without authenticating devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity.
-
-For distributed architectures (e.g., service-oriented architectures), the decisions regarding the validation of authentication claims may be made by services separate from the services acting on those decisions. In such situations, it is necessary to provide authentication decisions (as opposed to the actual authenticators) to the services that need to act on those decisions.
-
-This requirement applies to applications that connect either locally, remotely, or through a network to an endpoint device (including, but not limited to, workstations, printers, servers (outside a datacenter), VoIP Phones, and VTC CODECs). Gateways and SOA applications are examples of where this requirement would apply.
-
-Device authentication is a solution enabling an organization to manage devices. It is an additional layer of authentication ensuring only specific pre-authorized devices can access the system.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Uses: fgt-201 (P7) on segment 15, sw-648f-1 in FortiLink managed mode, radius-201a, and a test endpoint. This lab changes the switch from standalone to managed mode, so run it last and restore the standalone baseline afterward.
-
-Managed-mode commands run on the FortiGate, not on the switch. The workbook rows for these requirements are feature rows, so the steps below apply the FortiGate objects they name. Features that need FortiClient EMS, FortiVoice, or an IoT/OT feed are tested only if you have that product; otherwise record the row as covered by procedure.
-
-Positive test: Plug in an endpoint that matches the NAC policy. It lands in the policy's VLAN. Add its MAC address to quarantine: it moves to the quarantine VLAN and loses access to segment 2.
-
-Negative test: Plug in an endpoint that matches no policy and is not authenticated. It stays in the default (no-access) state. Try to reach another host in the same isolated VLAN: the traffic is dropped.
-
-Evidence: The FortiGate NAC policy, the managed-switch port settings, the quarantine list, and the endpoint's VLAN before and after.
-
-If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Configure:
-1. Authorize the switch under fgt-201 and set the port access mode for NAC.
-
-       FortiGate: config switch-controller managed-switch
-       edit &lt;SWITCH_SN&gt;
-           config ports
-               edit &lt;PORT_EP1&gt;
-                   set access-mode nac
-           end
-
-2. Enable host quarantine.
-
-       FortiGate: config switch-controller quarantine
-       set quarantine enable
-       config targets
-           edit &lt;MAC&gt;
-       end
-
-3. Turn on VLAN isolation inside a segment.
-
-       FortiGate: config system interface
-       edit &lt;VLAN_INTERFACE&gt;
-           set switch-controller-access-vlan enable
-       end
-
-4. Bind an endpoint tag or vulnerability category to a NAC policy.
-
-       FortiGate: config user nac-policy
-       edit &lt;POLICY&gt;
-           set category ems-tag
-           set ems-tag &lt;TAG&gt;
-       end</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>EIE FortiSwitch L2S Lab Benchmark :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>bbb6b101-9021-5d04-93ee-7a3fd54b6a70</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-206653</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-206653</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>CCI-001958</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STATUS>Not_Reviewed</STATUS>
-				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.2 (Managed-mode network access control, quarantine, and security attributes) tests this requirement on this device.</COMMENTS>
-				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
-				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
-			</VULN>
-			<VULN>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-FSW-NET-000057-L2S-000005</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>medium</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SRG-NET-000057-L2S-000005</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-FSW-NET-000057-L2S-000005r1_rule</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000010</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>The layer 2 switch must dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Goal of the lab: Show that a FortiGate managing the switch over FortiLink authenticates endpoints, attaches security attributes to them, and isolates an endpoint into a quarantine or LAN segment.
-
-Discussion of the requirement in the Layer 2 Switch Security Requirements Guide, Version 3, Release: 4 Benchmark Date: 01 Apr 2026:
-If the layer 2 switch does not dynamically reconfigure the data security attributes as data is created and combined, there is the possibility that the security attributes will not correctly reflect the data with which they are associated.
-
-Security attributes are abstractions representing the basic properties or characteristics of an entity (e.g., subjects and objects) with respect to safeguarding information. These attributes are typically associated with internal data structures (e.g., data records, buffers, files) within the application and are used to enable the implementation of access control and flow control policies, reflect special dissemination, handling or distribution instructions, or support other aspects of the information security policy. Organizations define the security attributes of their data (e.g., classified, CUI). Examples of security labels for packets include traffic flow (e.g., source, destination, and protocol combination); traffic classification based on QoS markings for preferred treatment; and VLAN identification.
-
-When data is created and/or combined, data security attributes defined by organizational policy must be dynamically created and/or updated to reflect the potential change in data sensitivity and characteristics. Dynamic association of security attributes is appropriate whenever the security characteristics of information changes over time. Security attributes may change, for example, due to information aggregation issues (i.e., the security characteristics of individual information elements are different from the combined elements), changes in individual access authorizations (i.e., privileges), and changes in the security category of information.
-
-This requirement also applies to Zero Trust initiatives.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Uses: fgt-201 (P7) on segment 15, sw-648f-1 in FortiLink managed mode, radius-201a, and a test endpoint. This lab changes the switch from standalone to managed mode, so run it last and restore the standalone baseline afterward.
-
-Managed-mode commands run on the FortiGate, not on the switch. The workbook rows for these requirements are feature rows, so the steps below apply the FortiGate objects they name. Features that need FortiClient EMS, FortiVoice, or an IoT/OT feed are tested only if you have that product; otherwise record the row as covered by procedure.
-
-Positive test: Plug in an endpoint that matches the NAC policy. It lands in the policy's VLAN. Add its MAC address to quarantine: it moves to the quarantine VLAN and loses access to segment 2.
-
-Negative test: Plug in an endpoint that matches no policy and is not authenticated. It stays in the default (no-access) state. Try to reach another host in the same isolated VLAN: the traffic is dropped.
-
-Evidence: The FortiGate NAC policy, the managed-switch port settings, the quarantine list, and the endpoint's VLAN before and after.
-
-If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Configure:
-1. Authorize the switch under fgt-201 and set the port access mode for NAC.
-
-       FortiGate: config switch-controller managed-switch
-       edit &lt;SWITCH_SN&gt;
-           config ports
-               edit &lt;PORT_EP1&gt;
-                   set access-mode nac
-           end
-
-2. Enable host quarantine.
-
-       FortiGate: config switch-controller quarantine
-       set quarantine enable
-       config targets
-           edit &lt;MAC&gt;
-       end
-
-3. Turn on VLAN isolation inside a segment.
-
-       FortiGate: config system interface
-       edit &lt;VLAN_INTERFACE&gt;
-           set switch-controller-access-vlan enable
-       end
-
-4. Bind an endpoint tag or vulnerability category to a NAC policy.
-
-       FortiGate: config user nac-policy
-       edit &lt;POLICY&gt;
-           set category ems-tag
-           set ems-tag &lt;TAG&gt;
-       end</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>EIE FortiSwitch L2S Lab Benchmark :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>bbb6b101-9021-5d04-93ee-7a3fd54b6a70</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-278980</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-278980</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>CCI-001424</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>CCI-000366</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STATUS>Not_Reviewed</STATUS>
-				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.2 (Managed-mode network access control, quarantine, and security attributes) tests this requirement on this device.</COMMENTS>
-				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
-				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
-			</VULN>
-			<VULN>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-FSW-NET-000520-L2S-000105</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>medium</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SRG-NET-000520-L2S-000105</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-FSW-NET-000520-L2S-000105r1_rule</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000310</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>The layer 2 switch must dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Goal of the lab: Show that a FortiGate managing the switch over FortiLink authenticates endpoints, attaches security attributes to them, and isolates an endpoint into a quarantine or LAN segment.
-
-Discussion of the requirement in the Layer 2 Switch Security Requirements Guide, Version 3, Release: 4 Benchmark Date: 01 Apr 2026:
-If the layer 2 switch does not dynamically reconfigure the data security attributes as data is created and combined, there is the possibility that the security attributes will not correctly reflect the data with which they are associated.
-
-Security attributes are abstractions representing the basic properties or characteristics of an entity (e.g., subjects and objects) with respect to safeguarding information. These attributes are typically associated with internal data structures (e.g., data records, buffers, and files) within the application and are used to enable the implementation of access control and flow control policies, reflect special dissemination, handling or distribution instructions, or support other aspects of the information security policy. Organizations define the security attributes of their data (e.g., classified and CUI). Security labels for packets may include traffic flow information (e.g., source, destination, protocol combination); traffic classification based on QoS markings for preferred treatment; and VLAN identification.
-
-When data is created and/or combined, data security attributes defined by organizational policy must be dynamically created and/or updated to reflect the potential change in data sensitivity and characteristics. Dynamic association of security attributes is appropriate whenever the security characteristics of information changes over time. Security attributes may change due to information aggregation issues (i.e., the security characteristics of individual information elements are different from the combined elements); changes in individual access authorizations (i.e., privileges); or changes in the security category of information.
-
-This requirement also applies to Zero Trust initiatives.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Uses: fgt-201 (P7) on segment 15, sw-648f-1 in FortiLink managed mode, radius-201a, and a test endpoint. This lab changes the switch from standalone to managed mode, so run it last and restore the standalone baseline afterward.
-
-Managed-mode commands run on the FortiGate, not on the switch. The workbook rows for these requirements are feature rows, so the steps below apply the FortiGate objects they name. Features that need FortiClient EMS, FortiVoice, or an IoT/OT feed are tested only if you have that product; otherwise record the row as covered by procedure.
-
-Positive test: Plug in an endpoint that matches the NAC policy. It lands in the policy's VLAN. Add its MAC address to quarantine: it moves to the quarantine VLAN and loses access to segment 2.
-
-Negative test: Plug in an endpoint that matches no policy and is not authenticated. It stays in the default (no-access) state. Try to reach another host in the same isolated VLAN: the traffic is dropped.
-
-Evidence: The FortiGate NAC policy, the managed-switch port settings, the quarantine list, and the endpoint's VLAN before and after.
-
-If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Configure:
-1. Authorize the switch under fgt-201 and set the port access mode for NAC.
-
-       FortiGate: config switch-controller managed-switch
-       edit &lt;SWITCH_SN&gt;
-           config ports
-               edit &lt;PORT_EP1&gt;
-                   set access-mode nac
-           end
-
-2. Enable host quarantine.
-
-       FortiGate: config switch-controller quarantine
-       set quarantine enable
-       config targets
-           edit &lt;MAC&gt;
-       end
-
-3. Turn on VLAN isolation inside a segment.
-
-       FortiGate: config system interface
-       edit &lt;VLAN_INTERFACE&gt;
-           set switch-controller-access-vlan enable
-       end
-
-4. Bind an endpoint tag or vulnerability category to a NAC policy.
-
-       FortiGate: config user nac-policy
-       edit &lt;POLICY&gt;
-           set category ems-tag
-           set ems-tag &lt;TAG&gt;
-       end</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>EIE FortiSwitch L2S Lab Benchmark :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>bbb6b101-9021-5d04-93ee-7a3fd54b6a70</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-278987</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-278987</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>CCI-002272</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>CCI-000366</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STATUS>Not_Reviewed</STATUS>
-				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.2 (Managed-mode network access control, quarantine, and security attributes) tests this requirement on this device.</COMMENTS>
-				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
-				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
-			</VULN>
-			<VULN>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-FSW-NET-000715-L2S-000120</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>medium</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Group_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SRG-NET-000715-L2S-000120</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-FSW-NET-000715-L2S-000120r1_rule</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000320</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>The layer 2 switch must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Goal of the lab: Show that a FortiGate managing the switch over FortiLink authenticates endpoints, attaches security attributes to them, and isolates an endpoint into a quarantine or LAN segment.
-
-Discussion of the requirement in the Layer 2 Switch Security Requirements Guide, Version 3, Release: 4 Benchmark Date: 01 Apr 2026:
-Separating critical system components and functions from other noncritical system components and functions through separate subnetworks may be necessary to reduce susceptibility to a catastrophic or debilitating breach or compromise that results in system failure. For example, physically separating the command and control function from the in-flight entertainment function through separate subnetworks in a commercial aircraft provides an increased level of assurance in the trustworthiness of critical system functions.
-
-This requirement also applies to Zero Trust initiatives.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>IA_Controls</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Uses: fgt-201 (P7) on segment 15, sw-648f-1 in FortiLink managed mode, radius-201a, and a test endpoint. This lab changes the switch from standalone to managed mode, so run it last and restore the standalone baseline afterward.
-
-Managed-mode commands run on the FortiGate, not on the switch. The workbook rows for these requirements are feature rows, so the steps below apply the FortiGate objects they name. Features that need FortiClient EMS, FortiVoice, or an IoT/OT feed are tested only if you have that product; otherwise record the row as covered by procedure.
-
-Positive test: Plug in an endpoint that matches the NAC policy. It lands in the policy's VLAN. Add its MAC address to quarantine: it moves to the quarantine VLAN and loses access to segment 2.
-
-Negative test: Plug in an endpoint that matches no policy and is not authenticated. It stays in the default (no-access) state. Try to reach another host in the same isolated VLAN: the traffic is dropped.
-
-Evidence: The FortiGate NAC policy, the managed-switch port settings, the quarantine list, and the endpoint's VLAN before and after.
-
-If the positive test or the negative test does not give the result that is described, this is a finding.</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Managed-mode network access control, quarantine, and security attributes.
-
-Configure:
-1. Authorize the switch under fgt-201 and set the port access mode for NAC.
-
-       FortiGate: config switch-controller managed-switch
-       edit &lt;SWITCH_SN&gt;
-           config ports
-               edit &lt;PORT_EP1&gt;
-                   set access-mode nac
-           end
-
-2. Enable host quarantine.
-
-       FortiGate: config switch-controller quarantine
-       set quarantine enable
-       config targets
-           edit &lt;MAC&gt;
-       end
-
-3. Turn on VLAN isolation inside a segment.
-
-       FortiGate: config system interface
-       edit &lt;VLAN_INTERFACE&gt;
-           set switch-controller-access-vlan enable
-       end
-
-4. Bind an endpoint tag or vulnerability category to a NAC policy.
-
-       FortiGate: config user nac-policy
-       edit &lt;POLICY&gt;
-           set category ems-tag
-           set ems-tag &lt;TAG&gt;
-       end</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>False_Negatives</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Documentable</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>false</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigations</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Potential_Impact</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Third_Party_Tools</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Mitigation_Control</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Responsibility</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Security_Override_Guidance</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA></ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Check_Content_Ref</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>M</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>10.0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Class</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Unclass</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIGRef</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>EIE FortiSwitch L2S Lab Benchmark :: Version 1, Release: 1 Benchmark Date: 09 Dec 2026</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>TargetKey</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>0</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>STIG_UUID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>bbb6b101-9021-5d04-93ee-7a3fd54b6a70</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>SV-263667</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>LEGACY_ID</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>V-263667</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>CCI_REF</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>CCI-004891</ATTRIBUTE_DATA>
-				</STIG_DATA>
-				<STATUS>Not_Reviewed</STATUS>
-				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.2 (Managed-mode network access control, quarantine, and security attributes) tests this requirement on this device.</COMMENTS>
-				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
-				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
-			</VULN>
-			<VULN>
-				<STIG_DATA>
-					<VULN_ATTRIBUTE>Vuln_Num</VULN_ATTRIBUTE>
 					<ATTRIBUTE_DATA>V-FSW-NET-000362-L2S-000021</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
@@ -971,7 +267,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000110</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000090</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -1141,7 +437,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000120</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000100</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -1309,7 +605,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000130</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000110</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -1477,7 +773,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000200</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000180</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -1645,7 +941,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000180</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000160</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -1824,7 +1120,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000140</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000120</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -2005,7 +1301,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000190</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000170</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -2184,7 +1480,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000050</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000040</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -2365,7 +1661,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000150</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000130</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -2531,7 +1827,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000170</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000150</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -2695,7 +1991,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000160</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000140</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -2859,7 +2155,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000270</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000250</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -3037,7 +2333,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000240</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000220</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -3215,7 +2511,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000290</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000270</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -3393,7 +2689,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000280</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000260</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -3571,7 +2867,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000250</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000230</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -3749,7 +3045,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000220</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000200</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -3927,7 +3223,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000230</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000210</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -4105,7 +3401,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000260</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000240</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -4283,7 +3579,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000060</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000050</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -4470,7 +3766,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000330</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000290</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -4652,7 +3948,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000020</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000010</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -4834,7 +4130,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000300</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000280</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -5018,7 +4314,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000070</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000060</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -5208,7 +4504,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000080</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000070</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -5360,7 +4656,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000090</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000080</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -5512,7 +4808,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000040</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000030</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -5676,7 +4972,7 @@ FortiSwitch has no setting that meets this requirement. The steps above set up w
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Ver</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>FSW-L2-000210</ATTRIBUTE_DATA>
+					<ATTRIBUTE_DATA>FSW-L2-000190</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Rule_Title</VULN_ATTRIBUTE>
@@ -5984,7 +5280,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -6177,7 +5473,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -6368,7 +5664,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -6553,7 +5849,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -6746,7 +6042,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -6937,7 +6233,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -7126,7 +6422,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -7313,7 +6609,7 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.</ATTRIBUTE_DATA>
+7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -11737,15 +11033,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</ATTRIBUTE_DATA>
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -11924,15 +11212,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</ATTRIBUTE_DATA>
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -12109,15 +11389,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</ATTRIBUTE_DATA>
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -12294,15 +11566,7 @@ Configure:
        end
        diagnose log test
 
-   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.
-
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-       FortiGate: config switch-controller remote-log
-       edit &lt;NAME&gt;
-           set status enable
-           set server &lt;SYSLOG_IP&gt;
-       end</ATTRIBUTE_DATA>
+   On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until set certificate was there. That build has three log server slots (syslogd to syslogd3), so on a shared switch use the free ones.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -13508,7 +12772,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</ATTRIBUTE_DATA>
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -13682,7 +12946,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</ATTRIBUTE_DATA>
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -13848,7 +13112,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</ATTRIBUTE_DATA>
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -14018,7 +13282,7 @@ Configure:
 
        diagnose sys firmware info
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (SRG-APP-000457-NDM-000352); in standalone mode use execute restore image from files-201.</ATTRIBUTE_DATA>
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with execute restore image from files-201 (SRG-APP-000457-NDM-000352).</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>

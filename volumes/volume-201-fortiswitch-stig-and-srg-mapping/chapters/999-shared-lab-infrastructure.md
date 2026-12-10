@@ -106,7 +106,7 @@ note them in your results.
 
 ### Topology
 
-![Shared lab network. Two FortiSwitches, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005). Each has an 802.1Q trunk to one hypervisor that hosts the gateway gw-201, the service hosts svc-201a and svc-201b, ca-201, dhcp-201, ldap-201, admin-201, the segment 7 hosts, an optional FortiGate fgt-201, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints connect directly to the switches, and a dashed out-of-band management network joins each switch's management port to gw-201.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-999-shared-lab-topology.svg)
+![Shared lab network. Two FortiSwitches, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005). Each has an 802.1Q trunk to one hypervisor that hosts the gateway gw-201, the service hosts svc-201a and svc-201b, ca-201, dhcp-201, ldap-201, admin-201, the segment 7 hosts, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints connect directly to the switches, and a dashed out-of-band management network joins each switch's management port to gw-201.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-999-shared-lab-topology.svg)
 
 Everything above the switches is virtual and runs on one hypervisor. Each
 switch needs one trunk to the hypervisor (T1 and T2 in the diagram), its
@@ -123,7 +123,7 @@ All lab addresses come from two blocks.
 | `fd00:db8:201::/112` | IPv6. The last 16 bits are `<segment><host>` in hexadecimal, so segment 5 (`0x05`) is `fd00:db8:201::500/120`. |
 
 An IPv4 network takes the smallest block that holds its hosts. That is a /28,
-with 14 host addresses, unless the network needs another size. Four networks
+with 14 host addresses, unless the network needs another size. Three networks
 do:
 
 - **Lab-Services is a /27.** It holds 19 addresses: the gateway, the 12
@@ -132,13 +132,10 @@ do:
 - **Peer1-Nets and Peer2-Nets are a /24 each.**
   [Lab 6.6](06-router-srg-requirement-labs.md) accepts no BGP prefix longer
   than a /24 and tests that with a /25, so a peer has to advertise a /24.
-- **FortiLink is a /30.** It holds `fgt-201` and the one switch that
-  [Lab 4.2](04-layer-2-switch-srg-requirement-labs.md) puts in managed mode.
-  The switch takes its address from `fgt-201`.
 
 Each network takes the lowest free block of its size, in the order of the
-Segments table, from `10.200.0.0`. The 14 small networks fill `10.200.0.0`
-to `10.200.0.227`, the two peer networks take the next two /24 blocks, and
+Segments table, from `10.200.0.0`. The 13 small networks fill `10.200.0.0`
+to `10.200.0.223`, the two peer networks take the next two /24 blocks, and
 the whole lab fits `10.200.0.0/22`. That block is the supernet of the lab, so
 one route to it covers every lab network. The first row of the Segments table
 gives its first and its last address.
@@ -190,7 +187,6 @@ so they can use every address of their block.
 | 12 | behind rtr-peer-1 | Mcast-Source | `10.200.0.176/28` | `fd00:db8:201::c00/120` | rtr-peer-1 | Multicast source network for PIM-SSM labs |
 | 13 | 13 (VNI 13) | VXLAN-Tenant | `10.200.0.192/28` | `fd00:db8:201::d00/120` | none | Tenant network carried over VXLAN between the two switches |
 | 14 | none (loopbacks) | Loopbacks | `10.200.0.208/28` | `fd00:db8:201::e00/120` | none | One /32 and /128 per router |
-| 15 | FortiLink | FortiLink | `10.200.0.224/30` | `fd00:db8:201::f00/120` | `10.200.0.225` fgt-201 | FortiLink interface of fgt-201 (managed-mode labs only) |
 | 60 | 60 | Unused | none | none | none | Parking VLAN for unused ports; no hosts, no gateway |
 | 99 | 99 | Native-Dead | none | none | none | Native VLAN on trunks; no hosts, no gateway |
 
@@ -227,7 +223,7 @@ Selector's zip holds the values of its build, and so does `LAB-VALUES.md`.
 
 | Host | Role | Prerequisite | Segment | IPv4 | IPv6 |
 | --- | --- | --- | --- | --- | --- |
-| gw-201 | Default gateway and firewall: FortiGate-VM or a Linux router VM | P7 (if a FortiGate) | 0 (management port) | `10.200.0.1` | `fd00:db8:201::1` |
+| gw-201 | Default gateway and firewall: a Linux router VM | — | 0 (management port) | `10.200.0.1` | `fd00:db8:201::1` |
 |  |  |  | 2 | `10.200.0.33` | `fd00:db8:201::201` |
 |  |  |  | 3 | `10.200.0.65` | `fd00:db8:201::301` |
 |  |  |  | 4 | `10.200.0.81` | `fd00:db8:201::401` |
@@ -262,8 +258,7 @@ Selector's zip holds the values of its build, and so does `LAB-VALUES.md`.
 |  |  |  | 4 (management SVI) | `10.200.0.90` | `fd00:db8:201::40a` |
 | sw-2048f-2 | Optional second aggregation switch (FS-2048F) | P8, P9, P10 | 0 (management port) | `10.200.0.9` | `fd00:db8:201::9` |
 |  |  |  | 4 (management SVI) | `10.200.0.89` | `fd00:db8:201::409` |
-| fgt-201 | FortiGate for FortiLink managed mode (optional) | P7 | 15 (FortiLink interface) | `10.200.0.225` | `fd00:db8:201::f01` |
-| rtr-peer-1 | Routing peer 1 (FRR VM or FortiGate-VM), AS 65202 | P11 | 14 (loopback) | `10.200.0.221` | `fd00:db8:201::e0d` |
+| rtr-peer-1 | Routing peer 1 (FRR VM), AS 65202 | P11 | 14 (loopback) | `10.200.0.221` | `fd00:db8:201::e0d` |
 | rtr-peer-2 | Routing peer 2, AS 65203 | P11 | 14 (loopback) | `10.200.0.222` | `fd00:db8:201::e0e` |
 | static-1 | Statically addressed host | P14 | 7 | `10.200.0.138` | `fd00:db8:201::70a` |
 | static-2 | Statically addressed host | P14 | 7 | `10.200.0.139` | `fd00:db8:201::70b` |
@@ -323,7 +318,6 @@ one with a host or a baseline setting, so a lab chapter can say "P4" and mean
 | P4: Central syslog with TLS over TCP | `syslog-201a`, `syslog-201b` |
 | P5: Authenticated NTP | `ntp-201a`, `ntp-201b` |
 | P6: SNMPv3 manager | `nms-201` |
-| P7: FortiGate managing the switch over FortiLink | `fgt-201` on segment 15, used only by managed-mode labs |
 | P8: Advanced Features License | Installed on both switches (Lab 999.3) |
 | P9: A model that supports the feature | `sw-648f-1` and `sw-2048f-1` |
 | P10: Management interface with an address | The VLAN 4 management SVI on each switch |
@@ -341,14 +335,10 @@ one with a host or a baseline setting, so a lab chapter can say "P4" and mean
   lab network was a /24 whose third octet was the segment number, so an address
   showed its VLAN. That plan spent 4,096 addresses on a lab that uses about 60
   and made the lab a /20. With a /28 for a network unless it needs another
-  size, the lab is 740 addresses in a /22, and a build without the routing
+  size, the lab is 736 addresses in a /22, and a build without the routing
   peers fits a /24. The price is that an IPv4 address no longer shows its
   segment. The segment number is still the VLAN ID, and it is still in the IPv6
   address.
-- **FortiLink is a /30 and not a /31.** A /31 has the two addresses that
-  FortiLink needs here. This lab has not tested a FortiLink interface on a /31,
-  where the switch takes its address by DHCP, so it uses the smallest subnet
-  that works like every other one.
 - **IPv4 and IPv6 are dual-stack from the start.** Several requirements name
   IPv6 (for example the Router SRG's IPv6 requirements and the IPv6 forms of the
   FortiSwitch features), and adding a second address family to a finished lab is
@@ -385,9 +375,9 @@ one with a host or a baseline setting, so a lab chapter can say "P4" and mean
 
 ### Addressing and naming rules
 
-1. Take the segment from the table above. Do not create a segment in 0 to 15
+1. Take the segment from the table above. Do not create a segment in 0 to 14
    without adding it to this chapter first.
-2. A lab that needs its own segment takes the next free number after 15, but
+2. A lab that needs its own segment takes the next free number after 14, but
    not 60 or 99, which are VLANs of the lab. It uses that number as the VLAN ID,
    takes the lowest free IPv4 block that holds its hosts (a /28 unless it needs
    another size), and records the VLAN, the IPv4 block, and the IPv6 /120 in
@@ -551,9 +541,7 @@ routes between them,
 and allows only the traffic the baseline needs.
 
 1. Create the virtual machine `gw-201` with a NIC on the lab trunk and a second
-   NIC on your internet-facing network. This procedure uses a Linux router. A
-   FortiGate-VM works equally well (and doubles as `fgt-201` for managed-mode
-   labs).
+   NIC on your internet-facing network. This procedure uses a Linux router.
 2. Give the trunk NIC VLAN subinterfaces and addresses. With netplan, save this
    as `/etc/netplan/60-lab201.yaml` (replace `eth1` with the trunk NIC):
 
@@ -1578,8 +1566,7 @@ Goal: L1 to L5 up, with each peer reachable by its loopback.
    such leftovers, and IPv6 duplicate address detection failed on the new
    interfaces until they were removed. After you add an IPv6 address, wait a
    few seconds for duplicate address detection to finish before you ping.
-3. Build `rtr-peer-1` and `rtr-peer-2` as small FRR virtual machines (or
-   FortiGate-VMs). Give each its link addresses, its loopback
+3. Build `rtr-peer-1` and `rtr-peer-2` as small FRR virtual machines. Give each its link addresses, its loopback
    (`10.200.0.221/32` and `fd00:db8:201::e0d/128` for peer 1;
    `10.200.0.222/32` and `fd00:db8:201::e0e/128` for peer 2), and the stub
    prefixes `10.200.1.0/24` (peer 1) and `10.200.2.0/24` (peer 2).

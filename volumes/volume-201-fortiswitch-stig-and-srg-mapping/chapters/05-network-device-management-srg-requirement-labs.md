@@ -176,7 +176,7 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
    end
    ```
 
-7. Assign the roles: bind `<LAB_ADMIN>` to a profile through `set accprofile`, and a second RADIUS user to the read-only profile. The roles requirement (`SRG-APP-000033-NDM-000212`) is also met through the profile assignments; in managed mode the FortiGate's administrator profiles apply the same way.
+7. Assign the roles: bind `<LAB_ADMIN>` to a profile through `set accprofile`, and a second RADIUS user to the read-only profile. The roles requirement (`SRG-APP-000033-NDM-000212`) is also met through the profile assignments.
 
 **Positive test.** Log in over SSH from `admin-201` as `<LAB_ADMIN>`: the session opens. The read-only user can run `get` and `show` but a `config` change is refused. A second login with the same name from another address is refused.
 
@@ -495,16 +495,6 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
 
    On the 7.6.0 interim FIPS-CC build, the switch did not open TCP 6514 until `set certificate` was there. That build has three log server slots (`syslogd` to `syslogd3`), so on a shared switch use the free ones.
 
-4. In managed mode, configure the FortiGate to collect the switch logs.
-
-   ```text
-   FortiGate: config switch-controller remote-log
-   edit <NAME>
-       set status enable
-       set server <SYSLOG_IP>
-   end
-   ```
-
 **Positive test.** A configuration change appears on both log servers within seconds. `get log disk setting` shows the thresholds; `get` lists settings at their default value, which `show` may leave out.
 
 **Negative test.** Stop `rsyslog` on `syslog-201a`: the switch still delivers to `syslog-201b` and logs the failed connection. Fill the local log to the warning level: an alert line is written.
@@ -684,7 +674,7 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
    diagnose sys firmware info
    ```
 
-4. Plan security updates: read the release notes and record the date you applied each security-relevant release. In managed mode the FortiGate performs the upgrade (`SRG-APP-000457-NDM-000352`); in standalone mode use `execute restore image` from `files-201`.
+4. Plan security updates: read the release notes and record the date you applied each security-relevant release. Load the release with `execute restore image` from `files-201` (`SRG-APP-000457-NDM-000352`).
 
 **Positive test.** Change any setting: within a minute a new configuration file appears on `files-201`. `get system status` shows the release, and the support-dates check shows it is current.
 

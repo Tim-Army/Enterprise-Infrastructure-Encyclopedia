@@ -2646,6 +2646,46 @@ SRG ID, title, and severity, and that the `.ckl` and `.cklb` files carry the sam
 and fix text as the benchmarks. The 7 rows of Chapter 07 are in the archived AAA benchmark,
 as the lab catalog sets out.
 
+### No FortiGate in the FortiSwitch labs, 2026-12-10
+
+The owner asked to remove every SRG requirement that needs a FortiGate from this
+volume, and every mention of a FortiGate that manages the switch. The volume now
+covers a standalone switch.
+
+- Lab 4.2 (managed-mode network access control, quarantine, and security
+  attributes) is gone. Its four requirements, `SRG-NET-000343-L2S-000016`,
+  `SRG-NET-000057-L2S-000005`, `SRG-NET-000520-L2S-000105`, and
+  `SRG-NET-000715-L2S-000120`, are out of Chapters 01 to 04, the CSV files, and
+  the SRG workbook. The other labs keep their numbers, so Chapter 04 goes from
+  Lab 4.1 to Lab 4.3.
+- Chapter 01 maps 197 features in place of 235. The Security Fabric rows that need
+  a FortiGate (prerequisite P7) are gone, and so are the 12 features whose only
+  requirements were the four above, such as private VLANs and 802.1X VLAN
+  assignment. Prerequisite P7 is gone from Chapters 01 to 03 and the workbook;
+  the other prerequisite IDs are unchanged.
+- Chapter 03 leaves out the NX-OS rule `CISC-L2-000080`, which maps to
+  `SRG-NET-000343-L2S-000016`, and says why. Its counts follow: 141 of the 142
+  NX-OS rules are aligned.
+- The FortiLink-managed sections, commands, and checks are gone from Chapters 01
+  to 03, and the managed-mode steps from Labs 5.1, 5.6, and 5.9.
+- Chapter 999 has no `fgt-201`, no FortiLink network (segment 15), and no
+  FortiGate-VM option for `gw-201` or the routing peers. The 13 small networks
+  end at `10.200.0.223`, and the lab is 736 addresses. Chapter 08 has no console
+  port for `fgt-201`, and Chapter 09 no longer lists it. Both topology diagrams
+  drop it.
+- The FortiSwitch benchmarks and checklists have 174 rules: 29 L2S, 53 NDM, and
+  92 RTR. The L2S STIG IDs are numbered again in the order of the SRG IDs, so
+  most of them changed. The 174 requirement rows of Chapters 04 to 06 match the
+  174 rules by SRG ID, title, and severity, and the `.ckl` and `.cklb` files
+  carry the check and fix text of the benchmarks.
+- The SRG workbook loses the 60 rows of the four requirements and of the
+  `FortiGate:` commands, and P7. Its Model Support sheet keeps every feature of
+  the feature matrix.
+
+The Lab Selector passed its self-test (413 checks), walkthrough test (15
+chapters), and zip test (28 files) after the change. Nothing was run on a
+switch.
+
 ## Validation and Troubleshooting
 
 To check this volume:

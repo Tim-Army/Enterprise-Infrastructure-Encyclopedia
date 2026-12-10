@@ -92,11 +92,6 @@
       "id": 14,
       "name": "Loopbacks",
       "ipv4": "10.200.0.208/28"
-    },
-    {
-      "id": 15,
-      "name": "FortiLink",
-      "ipv4": "10.200.0.224/30"
     }
   ],
   "networks": [
@@ -652,10 +647,6 @@
     }
   ],
   "not_automated": [
-    {
-      "name": "fgt-201",
-      "reason": "A FortiGate-VM image comes from Fortinet under a license and cannot be downloaded by a script. Chapter 999 lets gw-201 be a Linux router instead."
-    },
     {
       "name": "og-201",
       "reason": "The OpenGear console server is hardware (Chapter 08)."

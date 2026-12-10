@@ -13,8 +13,6 @@
   an SRG-based checklist.
 - Find the FortiSwitch requirements that no Cisco switch rule covers, so
   that the checklist covers both directions.
-- Account for FortiLink-managed switches, where the FortiSwitch side of the
-  crosswalk is configured on the FortiGate.
 
 ## Theory and Architecture
 
@@ -56,7 +54,7 @@ distinction:
   `SRG-NET-000362-L2S-000023`.
 - **The Cisco package covers only part of the SRGs.** The 152 Cisco
   rules cite 150 distinct SRG IDs. Chapter 01 maps FortiSwitch features
-  to 60 requirement IDs, of which 26 have no Cisco switch
+  to 56 requirement IDs, of which 22 have no Cisco switch
   rule at all, including all seven AAA Services SRG requirements (the Cisco
   switch STIGs do not use that SRG). The second table in this chapter lists
   them.
@@ -111,22 +109,18 @@ Two cautions apply to the alignment data:
   script was itself tested with deliberately wrong commands (a misspelled
   path, a Cisco-style option, `enable` where FortiSwitchOS wants `enabled`,
   an out-of-range threshold, an undocumented protocol) and caught all of
-  them. Commands starting with **FortiGate:** are FortiLink managed-mode
-  commands, checked the same way against the **FortiOS 8.0.1 CLI
-  Reference**.
+  them.
 - Read the command cells as in Chapter 01 and Volume CLXXII Chapter 32: each pair of backticks is
   one block, statements are separated by `;` to fit in a table cell (on the
   CLI, enter each on its own line), and values in `<ANGLE_BRACKETS>` are
   placeholders for your own names, addresses, and keys. FortiSwitchOS
-  commands are standalone switch syntax; on a FortiLink-managed switch, make
-  the change on the FortiGate instead (see *Alignment summary*).
+  commands are standalone switch syntax.
 - A dash (**—**) in the FortiSwitchOS column means the 8.0.0 CLI Reference
   has no setting for the requirement. The setting column says why.
 - The **Reference** and **Page** columns say where each FortiSwitchOS
   command is documented for FortiSwitchOS 7.6.7, as in Chapter 01: the
   *FortiSwitchOS 7.6.7 CLI Reference*, the *FortiSwitchOS 7.6.7
-  Administration Guide (Standalone Mode)*, or, for **FortiGate:**
-  commands, the *FortiLink Guide (FortiOS 7.6.7)*. Where a cell holds more
+  Administration Guide (Standalone Mode)*. Where a cell holds more
   than one command block, the columns give the first. Page numbers are
   PDF page numbers. A dash means the row has no FortiSwitchOS command, or
   its command is not in the 7.6.7 documents (most such commands first
@@ -170,11 +164,11 @@ configured *before* a row's FortiSwitch setting can meet the requirement:
 an external server (RADIUS, syslog, NTP, SNMP manager, SFTP), a certificate,
 an object on the switch that the setting refers to (a user group, a VLAN, a
 management interface, binding entries, routing neighbors), a license, a
-model that supports the feature, or a managing FortiGate. Settings that the
+model that supports the feature. Settings that the
 row's own command already creates (a loopback interface, a prefix list) are
 not listed again.
 
-The 15 prerequisites are listed once, with IDs, in *FortiSwitch
+The 14 prerequisites are listed once, with IDs, in *FortiSwitch
 prerequisites*, and the crosswalk and unmatched-requirement tables name the
 IDs each row needs in their **FortiSwitch prerequisites** column. A dash
 means the setting needs nothing beyond the switch itself, and Not supported
@@ -227,10 +221,6 @@ that Chapter 01 maps the requirement.
   session limit, idle timeout, lockout values, log servers, time sources,
   and password policy should match across vendors, so that one set of
   values satisfies the requirement everywhere.
-- **Plan for FortiLink-managed mode.** Most FortiSwitches are managed by a
-  FortiGate. The FortiSwitch side of each row is then configured under the
-  FortiGate's `config switch-controller` tree, and the evidence comes from
-  the FortiGate.
 - **Check the license.** FortiSwitch OSPF, BGP, IS-IS, VRF, and multicast
   routing need the Advanced Features license (Chapter 01). Without it, the
   routing rows describe capabilities the switch does not have, and the
@@ -248,7 +238,7 @@ meet their requirements (see *Prerequisites*). The commands were verified
 with the same script as the crosswalk; entries that are not switch settings
 are described in words.
 
-[Download the prerequisites as CSV](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/data/volume-201-fortiswitch-stig-and-srg-mapping/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk-prerequisites.csv) (15 rows).
+[Download the prerequisites as CSV](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/data/volume-201-fortiswitch-stig-and-srg-mapping/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk-prerequisites.csv) (14 rows).
 
 | ID | Prerequisite | What it enables | How to put it in place | Source |
 | --- | --- | --- | --- | --- |
@@ -258,7 +248,6 @@ are described in words.
 | P4 | Central syslog servers that accept reliable (TCP) syslog with TLS | Off-loading logs to two central servers with reliable, encrypted delivery | Two organization log servers, then `config log syslogd setting; set status enable; set server <SYSLOG_SERVER_1>; end` | FortiSwitchOS 8.0.0 CLI Reference, `config log {syslogd, syslogd2, syslogd3} setting` (`mode`, `enc-algorithm`); Chapter 01 row *Reliable syslog* |
 | P5 | Authoritative NTP servers and their authentication keys | Synchronized, authenticated time for log time stamps, and key lifetimes for routing protocol keys | Organization NTP servers, then `config system ntp; config ntpserver; edit 1; set server <NTP_SERVER_1>; set authentication enable; set key-id <ID>; set key <KEY>; end; end` | FortiSwitchOS 8.0.0 CLI Reference, `config system ntp`; Chapter 01 row *NTP server (IPv4/IPv6)* |
 | P6 | SNMPv3 manager configured with the same user, authentication, and privacy settings | SNMPv3 queries and notifications with SHA-2 authentication and AES privacy | The organization network management system, then `config system snmp user; edit <USER>; set notify-hosts <NMS_IP>; end` | FortiSwitchOS 8.0.0 CLI Reference, `config system snmp user` |
-| P7 | A FortiGate managing the switch over FortiLink | The "FortiGate:" commands and the Security Fabric features (NAC, quarantine, centralized syslog collection) | FortiGate: `config system interface; edit <FORTILINK>; set fortilink enable; end` | *Feature Matrix for FortiSwitchOS 8.0.0* (Security Fabric features are available only in managed mode); FortiOS 8.0.1 CLI Reference, `config system interface` |
 | P8 | FortiSwitch Advanced Features license | Policy-based routing, VRF, OSPF, RIP, VRRP, BGP, IS-IS, PIM-SSM, and VXLAN BGP EVPN, and router event logs | `execute license add <LICENSE_KEY>`, then check with `execute license status` | *Feature Matrix for FortiSwitchOS 8.0.0*, section "Layer 3: Requires Advanced Features License" and note 19; FortiSwitchOS 8.0.0 CLI Reference notes under `config router ospf`, `config router rip`, `config router route-map`, and `get log eventfilter` |
 | P9 | A switch model series that supports the feature | Features the feature matrix marks as not supported on some model series (for example uRPF, IP source guard, dynamic ARP inspection, FIPS-CC mode, and the licensed Layer 3 features) | Check the model series column of the feature matrix for your release; `get system status` shows the model | *Feature Matrix for FortiSwitchOS 8.0.0* (PDF), model-series columns; the first (GUI) column is not a model series |
 | P10 | A management interface with an address: the management port or a management SVI on a dedicated VLAN | Restricting management protocols to the management network, and keeping management off the default VLAN | `config system interface; edit <MGMT_SVI>; set interface internal; set vlanid <MGMT_VLAN>; set ip <IP_ADDRESS> <MASK>; end` | FortiSwitchOS 8.0.0 CLI Reference, `config system interface`; Chapter 01 row *SVI* |
@@ -349,7 +338,7 @@ prerequisite IDs refer to *FortiSwitch prerequisites*.
 | C-RTR `CISC-RT-000010` | CAT II | `SRG-NET-000018-RTR-000001` | Enforce approved information flow control on routed traffic | `ip access-list extended <ACL_NAME>; permit tcp any <DEST_SUBNET> <WILDCARD> eq <PORT>; deny ip any any log-input; exit; interface vlan <VLAN_ID>; ip access-group <ACL_NAME> out` | 17.1.1 or earlier | Ingress ACLs on ports and routed interfaces | `config switch acl ingress; edit <ID>; set ingress-interface <PORT>; config classifier; set src-ip-prefix <IP> <MASK>; end; config action; set drop enable; end; end` | 7.0.0 or earlier (ACL (IPv4 ingress)) | — | Same requirement | FortiSwitchOS 7.6.7 CLI Reference | 104 | [Lab 6.2](06-router-srg-requirement-labs.md#lab-62--acl-information-flow-control-and-logging-of-dropped-packets) |
 | C-RTR `CISC-RT-000050` | CAT II | `SRG-NET-000168-RTR-000078` | Authenticate routing protocols with FIPS 198-1 algorithms and keys with lifetimes of no more than 180 days | `key chain OSPF_KEY_CHAIN; key 1; key-string <KEY>; cryptographic-algorithm hmac-sha-256; send-lifetime <START_TIME> duration 15552000; accept-lifetime <START_TIME> duration 15552000; exit; exit; interface <L3_INTERFACE>; ip ospf authentication key-chain OSPF_KEY_CHAIN` | 17.1.1 or earlier | OSPF, RIP, and IS-IS authenticate with MD5 or plain text only, and BGP with a TCP MD5 password; none is a FIPS 198-1 algorithm; RIP and IS-IS key chains support key lifetimes (Chapter 01 maps these protocols to this requirement and records the MD5 gap) | `config router ospf; config interface; edit <INTERFACE>; set authentication md5; config md5-keys; edit 1; set key <KEY>; end; end; end` `config router key-chain; edit <KEYCHAIN>; config key; edit 1; set key-string <KEY>; set accept-lifetime <START> <END>; set send-lifetime <START> <END>; end; end` | 7.0.0 or earlier (OSPF (IPv4/IPv6)) | P5, P8, P9, P11 | Partial | FortiSwitchOS 7.6.7 CLI Reference | 70 | [Lab 6.5](06-router-srg-requirement-labs.md#lab-65--routing-protocol-and-gateway-redundancy-authentication) |
 | C-RTR `CISC-RT-000060` | CAT III | `SRG-NET-000019-RTR-000007` | Disable inactive Layer 3 interfaces | `interface <UNUSED_L3_INTERFACE>; shutdown` | 17.1.1 or earlier | Interface administrative status | `config system interface; edit <UNUSED_L3_INTERFACE>; set status down; end` | Not in the feature matrix (8.0.0 CLI Reference) | — | Equivalent setting | FortiSwitchOS 7.6.7 CLI Reference | 243 | [Lab 6.1](06-router-srg-requirement-labs.md#lab-61--interface-and-ipv6-hygiene) |
-| C-RTR `CISC-RT-000090` | CAT II | `SRG-NET-000362-RTR-000109` | Disable zero-touch deployment features on an operational network | `no boot network; no service config` | 17.1.1 or earlier | Disable FortiEdge Cloud provisioning and automatic ISL formation (auto-network) on a standalone switch; a FortiLink-managed switch is provisioned by its FortiGate | `config system flan-cloud; set status disable; end` `config switch auto-network; set status disable; end` | 7.0.0 or earlier (FortiEdge Cloud configuration) | — | Equivalent setting | FortiSwitchOS 7.6.7 CLI Reference | 230 | [Lab 6.1](06-router-srg-requirement-labs.md#lab-61--interface-and-ipv6-hygiene) |
+| C-RTR `CISC-RT-000090` | CAT II | `SRG-NET-000362-RTR-000109` | Disable zero-touch deployment features on an operational network | `no boot network; no service config` | 17.1.1 or earlier | Disable FortiEdge Cloud provisioning and automatic ISL formation (auto-network) on a standalone switch | `config system flan-cloud; set status disable; end` `config switch auto-network; set status disable; end` | 7.0.0 or earlier (FortiEdge Cloud configuration) | — | Equivalent setting | FortiSwitchOS 7.6.7 CLI Reference | 230 | [Lab 6.1](06-router-srg-requirement-labs.md#lab-61--interface-and-ipv6-hygiene) |
 | C-RTR `CISC-RT-000120` | CAT I | `SRG-NET-000362-RTR-000110` | Protect the control plane against denial-of-service attacks | `cpp system-default` `show policy-map control-plane` | 17.1.1 or earlier | FortiSwitchOS has no configurable control plane policing; OSPF database overflow protection (the setting Chapter 01 maps) and storm control limit some control-plane load | `config router ospf; set database-overflow enable; set database-overflow-max-external-lsa <LSAS>; end` | 7.0.0 or earlier (OSPF database overflow protection (IPv4)) | P8, P9 | Partial | FortiSwitchOS 7.6.7 CLI Reference | 69 | [Lab 6.4](06-router-srg-requirement-labs.md#lab-64--control-plane-protection-and-qos) |
 | C-RTR `CISC-RT-000150` | CAT II | `SRG-NET-000362-RTR-000111` | Disable gratuitous ARP on external interfaces | `no ip gratuitous-arps` | 17.1.1 or earlier | No setting stops FortiSwitch interfaces from sending gratuitous ARP; the `gratuitous-arp` security check on some models drops received gratuitous ARP packets instead | — | — | — | Not supported | — | — | [Lab 6.11](06-router-srg-requirement-labs.md#lab-611--gaps-icmp-and-arp-behavior-auxiliary-port-forwarding-architecture-and-ip-options) |
 | C-RTR `CISC-RT-000160` | CAT III | `SRG-NET-000362-RTR-000112` | Disable IP directed broadcast on all interfaces | `interface <L3_INTERFACE>; no ip directed-broadcast` | 17.1.1 or earlier | No directed-broadcast setting; an ingress ACL can drop packets sent to a subnet broadcast address | `config switch acl ingress; edit <ID>; set ingress-interface <PORT>; config classifier; set dst-ip-prefix <SUBNET_BROADCAST_IP> <HOST_MASK>; end; config action; set drop enable; end; end` | 7.0.0 or earlier (ACL (IPv4 ingress)) | — | Partial | FortiSwitchOS 7.6.7 CLI Reference | 104 | [Lab 6.1](06-router-srg-requirement-labs.md#lab-61--interface-and-ipv6-hygiene) |
@@ -437,11 +426,11 @@ prerequisite IDs refer to *FortiSwitch prerequisites*.
 
 ### FortiSwitch requirements with no Cisco switch rule
 
-The 26 SRG requirements below are mapped to FortiSwitch features
+The 22 SRG requirements below are mapped to FortiSwitch features
 in Chapter 01 but are cited by no Cisco IOS XE Switch STIG rule, so a Cisco
 rule checklist misses them. They are the AAA Services SRG requirements
 (802.1X and RADIUS behavior), the Layer 2 Switch SRG's general requirements
-(network access control, separation, alternate paths), the VRRP
+(non-essential capabilities, fail-secure operation, source authentication, alternate paths), the VRRP
 authentication requirement, and NDM requirements such as FIPS mode and
 signed firmware; two of the NDM requirements (clock synchronization and
 vendor-supported versions) are the current versions of the older SRG IDs
@@ -452,7 +441,7 @@ the version column gives the first listed release of the feature whose
 command is shown (see *Where the version columns come from*), and the
 prerequisite IDs refer to *FortiSwitch prerequisites*.
 
-[Download the unmatched requirements as CSV](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/data/volume-201-fortiswitch-stig-and-srg-mapping/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk-unmatched.csv) (26 rows).
+[Download the unmatched requirements as CSV](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/data/volume-201-fortiswitch-stig-and-srg-mapping/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk-unmatched.csv) (22 rows).
 
 | SRG | Requirement ID | Requirement | FortiSwitch setting | FortiSwitchOS command | FortiSwitchOS version | FortiSwitch prerequisites | Reference | Page | Lab |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -465,14 +454,10 @@ prerequisite IDs refer to *FortiSwitch prerequisites*.
 | NDM | `SRG-APP-000920-NDM-000320` | The network device must be configured to synchronize system clocks within and between systems or system components. | PTP version-2 transparent clock; PTP layer-2 boundary clock; Layer-3 PTP; Use PTP to synchronize system clock; and 2 more | `config system ntp; set ntpsync enable; set authentication enable; config ntpserver; edit 1; set server <NTP_IP>; set authentication enable; set key-id <ID>; set key <KEY>; end; end` | 7.6.2 and later (NTP server (IPv4/IPv6)) | P5 | FortiSwitchOS 7.6.7 CLI Reference | 261 | [Lab 5.5](05-network-device-management-srg-requirement-labs.md#lab-55--audit-record-content-and-time-time-stamps-source-and-clock) |
 | NDM | `SRG-APP-000925-NDM-000330` | The network device must be configured to compare the internal system clocks on an organization-defined frequency with organization-defined authoritative time source. | NTP synchronization interval (Chapter 01 maps automatic clock source selection) | `config system ntp; set ntpsync enable; set syncinterval <MINUTES>; end` | Not in the feature matrix (8.0.0 CLI Reference) | P5 | FortiSwitchOS 7.6.7 CLI Reference | 261 | [Lab 5.5](05-network-device-management-srg-requirement-labs.md#lab-55--audit-record-content-and-time-time-stamps-source-and-clock) |
 | NDM | `SRG-APP-001035-NDM-000340` | The network device hardware and software must be a version supported by the vendor. | A FortiSwitchOS release Fortinet supports; check the running version (Chapter 01 maps centralized firmware management) | `get system status` | Not in the feature matrix (8.0.0 CLI Reference) | — | FortiSwitchOS 7.6.7 CLI Reference | 535 | [Lab 5.9](05-network-device-management-srg-requirement-labs.md#lab-59--configuration-backup-supported-releases-and-firmware-integrity) |
-| L2S | `SRG-NET-000057-L2S-000005` | The layer 2 switch must dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined. | Host quarantine; Integrated FortiGate network access control (NAC) function; NAC LAN segments; Matching FortiClient EMS tags in NAC policies; and 12 more | FortiGate: `config switch-controller quarantine; set quarantine enable; config targets; edit <MAC>; end` | 7.0.0 or earlier (Host quarantine) | P7 | — | — | [Lab 4.2](04-layer-2-switch-srg-requirement-labs.md#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes) |
 | L2S | `SRG-NET-000131-L2S-000014` | The layer 2 switch must be configured to disable non-essential capabilities. | Disable unused ports and features (Chapter 01 marks every operational feature that falls under this requirement when unused) | `config switch physical-port; edit <PORT>; set status down; end` | Not in the feature matrix (8.0.0 CLI Reference) | — | FortiSwitchOS 7.6.7 CLI Reference | 158 | [Lab 4.7](04-layer-2-switch-srg-requirement-labs.md#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings) |
 | L2S | `SRG-NET-000235-L2S-000031` | The layer 2 switch must be configured to fail securely in the event of an operational failure. | Firmware image rotation (dual-firmware image support); Tagged VLAN support for authserver-timeout | `config system global; set image-rotation enable; end` | 7.0.0 or earlier (Firmware image rotation (dual-firmware image support)) | — | FortiSwitchOS 7.6.7 Administration Guide (Standalone Mode) | 62 | [Lab 4.7](04-layer-2-switch-srg-requirement-labs.md#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings) |
-| L2S | `SRG-NET-000325-L2S-000041` | The layer 2 switch must uniquely identify and authenticate source by organization, system, application, and/or individual for information transfer. | FortiLink Secure Fabric authentication; MACsec: PSK mode; MACsec: Dynamic-CAK mode | `config switch macsec profile; edit <PROFILE>; set macsec-mode static-cak; set cipher_suite GCM-AES-256; config mka-psk; edit <KEY>; set mka-cak <CAK>; set mka-ckn <CKN>; end; end` `config switch physical-port; edit <PORT>; set security-mode macsec; set macsec-profile <PROFILE>; end` | 7.0.0 or earlier (MACsec: PSK mode) | P9 | FortiSwitchOS 7.6.7 CLI Reference | 145 | [Lab 4.7](04-layer-2-switch-srg-requirement-labs.md#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings) |
-| L2S | `SRG-NET-000343-L2S-000016` | The layer 2 switch must authenticate all network-connected endpoint devices before establishing any connection. | Integrated FortiGate network access control (NAC) function; NAC and 802.1X on same port; 802.1X port mode; 802.1X MAC-based mode; and 4 more | `config switch interface; edit <PORT>; config port-security; set port-security-mode 802.1X; end; set security-groups <GROUP>; end` | 7.0.0 or earlier (802.1X port mode) | P1, P2 | FortiSwitchOS 7.6.7 CLI Reference | 127 | [Lab 4.2](04-layer-2-switch-srg-requirement-labs.md#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes) |
+| L2S | `SRG-NET-000325-L2S-000041` | The layer 2 switch must uniquely identify and authenticate source by organization, system, application, and/or individual for information transfer. | MACsec: PSK mode; MACsec: Dynamic-CAK mode | `config switch macsec profile; edit <PROFILE>; set macsec-mode static-cak; set cipher_suite GCM-AES-256; config mka-psk; edit <KEY>; set mka-cak <CAK>; set mka-ckn <CKN>; end; end` `config switch physical-port; edit <PORT>; set security-mode macsec; set macsec-profile <PROFILE>; end` | 7.0.0 or earlier (MACsec: PSK mode) | P9 | FortiSwitchOS 7.6.7 CLI Reference | 145 | [Lab 4.7](04-layer-2-switch-srg-requirement-labs.md#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings) |
 | L2S | `SRG-NET-000512-L2S-000100` | The layer 2 switch must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs. | Automated detection and recommendations; Automation stitches (zero-touch provisioning automation); IP conflict detection and notification; ACL (IPv4 ingress); and 3 more | `config switch acl ingress; edit <ID>; set ingress-interface <PORT>; config classifier; set src-ip-prefix <IP> <MASK>; end; config action; set drop enable; end; end` | 7.0.0 or earlier (ACL (IPv4 ingress)) | — | FortiSwitchOS 7.6.7 CLI Reference | 104 | [Lab 4.7](04-layer-2-switch-srg-requirement-labs.md#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings) |
-| L2S | `SRG-NET-000520-L2S-000105` | The layer 2 switch must dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined. | Matching FortiClient EMS tags in NAC policies; Matching IoT/OT vulnerabilities in NAC policies; Matching FortiVoice tags in NAC policies; Dynamic port policies (DPP) | FortiGate: `config user nac-policy; edit <POLICY>; set category ems-tag; set ems-tag <TAG>; end` | 7.0.0 or earlier (Matching FortiClient EMS tags in NAC policies) | P7 | FortiLink Guide (FortiOS 7.6.7) | 191 | [Lab 4.2](04-layer-2-switch-srg-requirement-labs.md#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes) |
-| L2S | `SRG-NET-000715-L2S-000120` | The layer 2 switch must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions. | Block intra-VLAN traffic; Host quarantine; NAC LAN segments; FortiSwitch VLANs over VXLAN; and 7 more | FortiGate: `config system interface; edit <VLAN_INTERFACE>; set switch-controller-access-vlan enable; end` | 7.0.0 or earlier (Block intra-VLAN traffic) | P7 | FortiLink Guide (FortiOS 7.6.7) | 262 | [Lab 4.2](04-layer-2-switch-srg-requirement-labs.md#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes) |
 | L2S | `SRG-NET-000760-L2S-000160` | The layer 2 switch must establish organization-defined alternate communications paths for system operations organizational command and control. | Link aggregation group size; LAG min-max bundle; Multi-stage load balancing; VXLAN: ECMP; and 12 more | `config switch trunk; edit <TRUNK>; set mode lacp-active; set members <PORTS>; end` | 7.0.0 or earlier (Link aggregation group size) | — | FortiSwitchOS 7.6.7 CLI Reference | 180 | [Lab 4.7](04-layer-2-switch-srg-requirement-labs.md#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings) |
 | RTR | `SRG-NET-000230-RTR-000001` | The router must be configured to implement message authentication for all control plane protocols. | VRRP (Chapter 01 maps it here); FortiSwitchOS has no VRRP authentication option, so record the gap and keep VRRP on trusted segments | — | — | P8, P9 | — | — | [Lab 6.5](06-router-srg-requirement-labs.md#lab-65--routing-protocol-and-gateway-redundancy-authentication) |
 | AAA | `SRG-APP-000023-AAA-000030` | AAA Services must be configured to provide automated account management functions. | RADIUS accounting server support | `config user radius; edit <RADIUS>; config acct-server; edit 1; set status enable; set server <IP>; set secret <SECRET>; end; end` | 7.0.0 or earlier (RADIUS accounting server support) | P1 | FortiSwitchOS 7.6.7 CLI Reference | 289 | [Lab 7.3](07-aaa-services-srg-requirement-labs.md#lab-73--automated-account-management-with-radius-accounting) |
@@ -556,34 +541,6 @@ differences:
   port are set with `native-vlan` and `allowed-vlans`, and there is no
   trunk negotiation to disable.
 
-**FortiLink-managed mode.** When a FortiGate manages the switch, the
-FortiGate owns the switch configuration and overwrites changes made on the
-switch. Make the FortiSwitch side of each row under the FortiGate's
-`config switch-controller` tree. For example, the port guards
-(`CISC-L2-000090`, `CISC-L2-000100`, `CISC-L2-000140`):
-
-FortiGate: `config switch-controller managed-switch; edit <SWITCH_SN>; config ports; edit <PORT>; set stp-bpdu-guard enabled; set stp-root-guard enabled; set ip-source-guard enable; end; end`
-
-The switch's syslog destination (`CISC-ND-001450`) and SNMPv3 user
-(`CISC-ND-001130` and `CISC-ND-001140`):
-
-FortiGate: `config switch-controller remote-log; edit <NAME>; set status enable; set server <SYSLOG_IP>; end`
-
-FortiGate: `config switch-controller snmp-user; edit <USER>; set security-level auth-priv; set auth-proto sha256; set priv-proto aes256; end`
-
-Management protocols on the switch's management and internal interfaces
-(`CISC-ND-000470`):
-
-FortiGate: `config switch-controller security-policy local-access; edit <POLICY>; set mgmt-allowaccess https ssh; end`
-
-Settings with no `switch-controller` equivalent, such as the lockout
-duration or the password policy, can be pushed as a custom command that the
-FortiGate applies to the switch:
-
-FortiGate: `config switch-controller custom-command; edit <CMD_NAME>; set command <SWITCH_CLI_TEXT>; end`
-
-FortiGate: `config switch-controller managed-switch; edit <SWITCH_SN>; config custom-command; edit 1; set command-name <CMD_NAME>; end; end`
-
 ### Collecting evidence
 
 In a mixed environment, keep one checklist row per Cisco rule for each switch,
@@ -599,9 +556,6 @@ platform's evidence:
   `get switch acl counters all` for the rows they cover, and for routed
   switches `get router info bfd neighbor` and the routing protocol outputs
   your design uses.
-- **FortiLink-managed FortiSwitches:** the FortiGate's `switch-controller`
-  configuration (the managed switch entry, its ports, and any custom
-  commands) as well as `get system status` from the switch.
 - **For every Partial and Not supported row:** the open finding, its
   mitigation, and its approval, recorded against the SRG ID.
 
@@ -619,9 +573,6 @@ describes SRG-based checklists).
   commands were checked against the 8.0.0 CLI Reference; some options exist
   only on some models (the `switch security-feature` checks, for example)
   or only with the Advanced Features license. Use `?` on the CLI.
-- **A change made on the switch disappears.** The switch is
-  FortiLink-managed; the FortiGate overwrote it. Make the change under
-  `config switch-controller` on the FortiGate, or as a custom command.
 - **An assessor asks for the FortiSwitch STIG rule.** There is none. Show
   the SRG-based checklist, the SRG ID in the table, and the Cisco rule only
   as the reference that implements the same requirement.
@@ -665,8 +616,7 @@ describes SRG-based checklists).
   (`U_Cisco_IOS-XE_Switch_Y26M04_STIG.zip`), and the Layer 2 Switch SRG
   V3R4, Network Device Management SRG V5R5, Router SRG V5R2, and AAA
   Services SRG V2R3, from the October 2026 STIG Library Compilation.
-- Fortinet, *FortiSwitchOS 8.0.0 CLI Reference*, and *FortiOS 8.0.1 CLI
-  Reference* (FortiLink managed-mode commands).
+- Fortinet, *FortiSwitchOS 8.0.0 CLI Reference*.
 - [Volume CLXXII Chapter 03](../../volume-172-disa-srgs-and-stigs/chapters/03-the-srg-catalog-how-stigs-are-built-and-what-to-do-without-one.md)
   (how STIGs are built from SRGs, and SRG-based assessment),
   [Volume CLXXII Chapter 07](../../volume-172-disa-srgs-and-stigs/chapters/07-network-device-stigs-management-routing-and-filtering.md)
@@ -693,8 +643,6 @@ describes SRG-based checklists).
    applicable?
 6. Name two SRG requirements a Cisco rule checklist would miss on a
    FortiSwitch.
-7. Where do you configure the port guards on a FortiLink-managed switch,
-   and why not on the switch itself?
 
 ## Summary and Completion Checklist
 
@@ -705,8 +653,8 @@ C-L2S, and 88 C-RTR) with the FortiSwitch setting and FortiSwitchOS
 command that meet the same SRG requirement: 31 through the feature
 Chapter 01 maps, 55 through another setting, 2 by procedure,
 16 only in part, 28 not supported, and 20 not applicable.
-It also lists the 26 FortiSwitch requirements that no Cisco rule
-covers. Every FortiSwitchOS and FortiOS command was checked by script
+It also lists the 22 FortiSwitch requirements that no Cisco rule
+covers. Every FortiSwitchOS command was checked by script
 against the vendor's CLI reference, and every Cisco command comes from
 Volume CLXXII Chapter 32.
 
@@ -716,5 +664,3 @@ Volume CLXXII Chapter 32.
   setting that meets the same requirement.
 - [ ] Can assign and record the alignment category for each rule.
 - [ ] Can add the Chapter 01-only requirements to a FortiSwitch checklist.
-- [ ] Can make the FortiSwitch changes on the FortiGate for a
-  FortiLink-managed switch, and collect evidence from both platforms.

@@ -55,7 +55,7 @@ A **requirement lab** configures the FortiSwitch setting, proves it with a posit
 
 Each lab lists commands in the order to enter them. Commands come from the crosswalk workbook (FortiSwitchOS 7.6.7 syntax) with lab values substituted: the loopbacks of the Hosts table of Chapter 999 (a /32 each, in `10.200.0.208/28`), peer links L1 to L5 from Chapter 999, and AS numbers 65201 to 65203. Where the workbook row reads "See ... Worksheet", the lab says to use the worksheet's ACL or interface rows for that ID.
 
-On the peers, use FRR (`vtysh`) or a FortiGate-VM to announce test prefixes. Save evidence in `evidence/<lab>/<date>/` on `admin-201`.
+On the peers, use FRR (`vtysh`) to announce test prefixes. Save evidence in `evidence/<lab>/<date>/` on `admin-201`.
 
 ## Validation and Troubleshooting
 

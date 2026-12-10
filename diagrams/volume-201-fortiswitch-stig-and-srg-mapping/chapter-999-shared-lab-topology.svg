@@ -1,6 +1,6 @@
 <svg viewBox="0 0 960 760" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
 <title>Chapter 999 shared lab topology: two FortiSwitches, a hypervisor of virtual machines, and two routing peers</title>
-<desc>Two FortiSwitch units under test, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005, 10.200.0.168/31 to .169/31). Each switch has an 802.1Q trunk to one hypervisor that hosts gw-201, the service hosts svc-201a and svc-201b (RADIUS, syslog, NTP, SNMP, flow, files), ca-201, dhcp-201, ldap-201, admin-201, static and attacker hosts, an optional fgt-201, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints and vx-host-a connect to sw-648f-1 and vx-host-b to sw-2048f-1. A dashed out-of-band management network, segment 0, joins the management port of each switch to gw-201. All addresses come from 10.200.0.0/16 and fd00:db8:201::/112.</desc>
+<desc>Two FortiSwitch units under test, sw-648f-1 (FS-648F-FPOE) and sw-2048f-1 (FS-2048F), are joined by routed link L5 (VLAN 2005, 10.200.0.168/31 to .169/31). Each switch has an 802.1Q trunk to one hypervisor that hosts gw-201, the service hosts svc-201a and svc-201b (RADIUS, syslog, NTP, SNMP, flow, files), ca-201, dhcp-201, ldap-201, admin-201, static and attacker hosts, and the routing peers rtr-peer-1 (AS 65202) and rtr-peer-2 (AS 65203). Routed links L1 and L2 join sw-648f-1 to the peers, and L3 and L4 join sw-2048f-1 to the peers. Test endpoints and vx-host-a connect to sw-648f-1 and vx-host-b to sw-2048f-1. A dashed out-of-band management network, segment 0, joins the management port of each switch to gw-201. All addresses come from 10.200.0.0/16 and fd00:db8:201::/112.</desc>
 <rect x="0" y="0" width="960" height="760" fill="#ffffff"/>
 <text x="480" y="24" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">Shared lab topology (Chapter 999): 10.200.0.0/16 and fd00:db8:201::/112</text>
 <rect x="20" y="40" width="920" height="270" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -37,12 +37,6 @@
 <text x="694" y="101" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">static-1  .138</text>
 <text x="694" y="115" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">static-2  .139</text>
 <text x="694" y="129" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">attacker-201  .142</text>
-<rect x="822" y="70" width="104" height="110" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="874" y="86" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">fgt-201</text>
-<text x="874" y="101" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#1f2937">optional</text>
-<text x="874" y="115" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#1f2937">FortiLink</text>
-<text x="874" y="129" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#1f2937">managed mode</text>
-<text x="874" y="143" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#1f2937">10.200.0.225</text>
 <rect x="36" y="200" width="250" height="96" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
 <text x="48" y="217" font-size="12" font-weight="bold" text-anchor="start" fill="#1f2937">rtr-peer-1  (AS 65202)</text>
 <text x="48" y="232" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">Loopback 10.200.0.221</text>

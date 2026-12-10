@@ -5,7 +5,6 @@
 - Prove each Layer 2 Switch SRG requirement in the crosswalk on the lab from Chapter 999, with a positive and a negative test.
 - Configure 802.1X and MAC authentication bypass, spanning tree guards, storm control, DHCP snooping, dynamic ARP inspection, and IP source guard on FortiSwitchOS.
 - Apply VLAN hygiene: access ports, a dedicated native VLAN, pruned trunks, parked unused ports, and a management VLAN.
-- Run the managed-mode network access control requirements from a FortiGate.
 - Show, for requirements FortiSwitch cannot meet, that the setting is absent, and apply and record a compensating control.
 - Collect and store the evidence for each lab so it can support an assessment.
 
@@ -19,12 +18,11 @@ The requirements fall into five groups. *Identification and access control* deci
 
 ### Requirements and labs
 
-The crosswalk lists 33 distinct Layer 2 Switch SRG requirements. Each one has a lab or a gap lab in this chapter, so none is left without a test.
+The crosswalk lists 29 distinct Layer 2 Switch SRG requirements. Each one has a lab or a gap lab in this chapter, so none is left without a test.
 
 | Lab | Requirements | Kind |
 | --- | --- | --- |
 | 4.1 | 1 | Requirement lab: Authenticate every endpoint (802.1X and MAC authentication bypass) |
-| 4.2 | 4 | Requirement lab: Managed-mode network access control, quarantine, and security attributes |
 | 4.3 | 4 | Requirement lab: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence |
 | 4.4 | 4 | Requirement lab: Flood control: storm control, unknown unicast, multicast snooping, and QoS |
 | 4.5 | 3 | Requirement lab: DHCP snooping, dynamic ARP inspection, and IP source guard |
@@ -40,7 +38,6 @@ A **requirement lab** configures the FortiSwitch setting, proves it with a posit
 - **One group of requirements per lab.** Requirements that share a setting or a test (for example the three spanning tree guards) share a lab, so the lab shows how the controls interact.
 - **Test the control, not only the setting.** A passing `show` command proves a setting exists. The negative test proves it blocks what it should, which is what an assessor needs.
 - **Pick the right switch.** Some features are not supported on the FS-648F-FPOE (for example dynamic ARP inspection); each lab says which switch to use, and the workbook's Model Support sheet is the reference.
-- **Managed mode is a separate lab.** The FortiLink requirements need a FortiGate and change the switch's management mode, so they run in one lab and the switch returns to standalone afterward.
 - **Rates are packets per second.** FortiSwitchOS storm control uses packet rates, not Cisco percentages, so thresholds in the labs are chosen from the lab traffic generator.
 - **Gaps are labs too.** A requirement the switch cannot meet is documented with the evidence that the setting is absent, the compensating control, and the residual risk.
 
@@ -367,71 +364,6 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 ![The Verifying your credentials prompt again, under the status No internet, action needed.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-6-verifying-again.png)
 
 ![Windows network list entry for Unidentified network with the status No internet, signed in. The network is unidentified and has no internet because the test segment had no DHCP server or gateway; signed in means 802.1X succeeded.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-7-signed-in.png)
-
-### Lab 4.2 — Managed-mode network access control, quarantine, and security attributes
-
-**Goal.** Show that a FortiGate managing the switch over FortiLink authenticates endpoints, attaches security attributes to them, and isolates an endpoint into a quarantine or LAN segment.
-
-| SRG ID | CAT | Requirement | Alignment in Chapter 02 or 03 | Workbook reference |
-| --- | --- | --- | --- | --- |
-| `SRG-NET-000343-L2S-000016` | II | The layer 2 switch must authenticate all network-connected endpoint devices before establishing any connection. | feature row (no Cisco rule) | FortiOS 7.6.7 CLI Reference p1269; FortiSwitch 7.6.7 Feature Matrix p1 |
-| `SRG-NET-000057-L2S-000005` | II | The layer 2 switch must dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined. | feature row (no Cisco rule) | FortiOS 7.6.7 CLI Reference p1226; FortiOS 7.6.7 CLI Reference p1234 |
-| `SRG-NET-000520-L2S-000105` | II | The layer 2 switch must dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined. | feature row (no Cisco rule) | FortiOS 7.6.7 CLI Reference p1226; FortiOS 7.6.7 CLI Reference p2149 |
-| `SRG-NET-000715-L2S-000120` | II | The layer 2 switch must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions. | feature row (no Cisco rule) | FortiOS 7.6.7 CLI Reference p1234; FortiOS 7.6.7 CLI Reference p1335 |
-
-**Uses.** `fgt-201` (P7) on segment 15, `sw-648f-1` in FortiLink managed mode, `radius-201a`, and a test endpoint. This lab changes the switch from standalone to managed mode, so run it last and restore the standalone baseline afterward.
-
-Managed-mode commands run on the FortiGate, not on the switch. The workbook rows for these requirements are feature rows, so the steps below apply the FortiGate objects they name. Features that need FortiClient EMS, FortiVoice, or an IoT/OT feed are tested only if you have that product; otherwise record the row as covered by procedure.
-
-**Configure.**
-
-1. Authorize the switch under `fgt-201` and set the port access mode for NAC.
-
-   ```text
-   FortiGate: config switch-controller managed-switch
-   edit <SWITCH_SN>
-       config ports
-           edit <PORT_EP1>
-               set access-mode nac
-       end
-   ```
-
-2. Enable host quarantine.
-
-   ```text
-   FortiGate: config switch-controller quarantine
-   set quarantine enable
-   config targets
-       edit <MAC>
-   end
-   ```
-
-3. Turn on VLAN isolation inside a segment.
-
-   ```text
-   FortiGate: config system interface
-   edit <VLAN_INTERFACE>
-       set switch-controller-access-vlan enable
-   end
-   ```
-
-4. Bind an endpoint tag or vulnerability category to a NAC policy.
-
-   ```text
-   FortiGate: config user nac-policy
-   edit <POLICY>
-       set category ems-tag
-       set ems-tag <TAG>
-   end
-   ```
-
-**Positive test.** Plug in an endpoint that matches the NAC policy. It lands in the policy's VLAN. Add its MAC address to quarantine: it moves to the quarantine VLAN and loses access to segment 2.
-
-**Negative test.** Plug in an endpoint that matches no policy and is not authenticated. It stays in the default (no-access) state. Try to reach another host in the same isolated VLAN: the traffic is dropped.
-
-**Evidence.** The FortiGate NAC policy, the managed-switch port settings, the quarantine list, and the endpoint's VLAN before and after.
-
-**Return to baseline.** Release the quarantine, return the switch to standalone mode, and restore the baseline.
 
 ### Lab 4.3 — Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence
 
@@ -895,13 +827,13 @@ Complete this sign-off once Labs 4.1 to 4.9 have been run end to end, including 
 
 Each requirement of this chapter as an item of the benchmark *EIE FortiSwitch L2S Lab Benchmark* (Version: 1 Release: 1 Benchmark Date: 09 Dec 2026), laid out as STIG Viewer shows a STIG. These items come from a benchmark of the Enterprise Infrastructure Encyclopedia. They are not a STIG, and DISA has not reviewed them. The check text and the fix text of an item are the parts of its lab named below; the benchmark and the files `make-stig-doc.py` writes beside it hold them in full. The CCI definitions and their NIST SP 800-53 references are those of the CCI list of DISA.
 
-### FSW-L2-000030 — SRG-NET-000148-L2S-000015
+### FSW-L2-000020 — SRG-NET-000148-L2S-000015
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000148-L2S-000015 |
 | Rule ID | SV-FSW-NET-000148-L2S-000015r1 |
-| STIG ID | FSW-L2-000030 |
+| STIG ID | FSW-L2-000020 |
 | SRG ID | SRG-NET-000148-L2S-000015 |
 | Severity | CAT I |
 | Legacy IDs | SV-206647, V-206647 |
@@ -926,164 +858,13 @@ Controlling LAN access via 802.1x authentication can assist in preventing a mali
 - NIST SP 800-53 Revision 4 :: IA-3
 - NIST SP 800-53 Revision 5 :: IA-3
 
-### FSW-L2-000100 — SRG-NET-000343-L2S-000016
-
-| Field | Value |
-| --- | --- |
-| Group ID | V-FSW-NET-000343-L2S-000016 |
-| Rule ID | SV-FSW-NET-000343-L2S-000016r1 |
-| STIG ID | FSW-L2-000100 |
-| SRG ID | SRG-NET-000343-L2S-000016 |
-| Severity | CAT II |
-| Legacy IDs | SV-206653, V-206653 |
-| Classification | Unclassified |
-
-**Rule Title:** The layer 2 switch must authenticate all network-connected endpoint devices before establishing any connection.
-
-**Discussion:**
-
-Without authenticating devices, unidentified or unknown devices may be introduced, thereby facilitating malicious activity.
-
-For distributed architectures (e.g., service-oriented architectures), the decisions regarding the validation of authentication claims may be made by services separate from the services acting on those decisions. In such situations, it is necessary to provide authentication decisions (as opposed to the actual authenticators) to the services that need to act on those decisions.
-
-This requirement applies to applications that connect either locally, remotely, or through a network to an endpoint device (including, but not limited to, workstations, printers, servers (outside a datacenter), VoIP Phones, and VTC CODECs). Gateways and SOA applications are examples of where this requirement would apply.
-
-Device authentication is a solution enabling an organization to manage devices. It is an additional layer of authentication ensuring only specific pre-authorized devices can access the system.
-
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
-
-**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
-
-**CCIs:**
-
-**CCI-001958**: Authenticate organization-defined devices and/or types of devices before establishing a local, remote, and/or network connection.
-
-- NIST SP 800-53 Revision 4 :: IA-3
-- NIST SP 800-53 Revision 5 :: IA-3
-
-### FSW-L2-000010 — SRG-NET-000057-L2S-000005
-
-| Field | Value |
-| --- | --- |
-| Group ID | V-FSW-NET-000057-L2S-000005 |
-| Rule ID | SV-FSW-NET-000057-L2S-000005r1 |
-| STIG ID | FSW-L2-000010 |
-| SRG ID | SRG-NET-000057-L2S-000005 |
-| Severity | CAT II |
-| Legacy IDs | SV-278980, V-278980 |
-| Classification | Unclassified |
-
-**Rule Title:** The layer 2 switch must dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined.
-
-**Discussion:**
-
-If the layer 2 switch does not dynamically reconfigure the data security attributes as data is created and combined, there is the possibility that the security attributes will not correctly reflect the data with which they are associated.
-
-Security attributes are abstractions representing the basic properties or characteristics of an entity (e.g., subjects and objects) with respect to safeguarding information. These attributes are typically associated with internal data structures (e.g., data records, buffers, files) within the application and are used to enable the implementation of access control and flow control policies, reflect special dissemination, handling or distribution instructions, or support other aspects of the information security policy. Organizations define the security attributes of their data (e.g., classified, CUI). Examples of security labels for packets include traffic flow (e.g., source, destination, and protocol combination); traffic classification based on QoS markings for preferred treatment; and VLAN identification.
-
-When data is created and/or combined, data security attributes defined by organizational policy must be dynamically created and/or updated to reflect the potential change in data sensitivity and characteristics. Dynamic association of security attributes is appropriate whenever the security characteristics of information changes over time. Security attributes may change, for example, due to information aggregation issues (i.e., the security characteristics of individual information elements are different from the combined elements), changes in individual access authorizations (i.e., privileges), and changes in the security category of information.
-
-This requirement also applies to Zero Trust initiatives.
-
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
-
-**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
-
-**CCIs:**
-
-**CCI-001424**: Dynamically associate security attributes with organization-defined subjects in accordance with organization-defined security policies as information is created and combined.
-
-- NIST SP 800-53 :: AC-16 (1)
-- NIST SP 800-53A :: AC-16 (1).1
-- NIST SP 800-53 Revision 4 :: AC-16 (1)
-- NIST SP 800-53 Revision 5 :: AC-16 (1)
-
-**CCI-000366**: Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-- NIST SP 800-53A :: CM-6.1 (iv)
-- NIST SP 800-53 Revision 4 :: CM-6 b
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-### FSW-L2-000310 — SRG-NET-000520-L2S-000105
-
-| Field | Value |
-| --- | --- |
-| Group ID | V-FSW-NET-000520-L2S-000105 |
-| Rule ID | SV-FSW-NET-000520-L2S-000105r1 |
-| STIG ID | FSW-L2-000310 |
-| SRG ID | SRG-NET-000520-L2S-000105 |
-| Severity | CAT II |
-| Legacy IDs | SV-278987, V-278987 |
-| Classification | Unclassified |
-
-**Rule Title:** The layer 2 switch must dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined.
-
-**Discussion:**
-
-If the layer 2 switch does not dynamically reconfigure the data security attributes as data is created and combined, there is the possibility that the security attributes will not correctly reflect the data with which they are associated.
-
-Security attributes are abstractions representing the basic properties or characteristics of an entity (e.g., subjects and objects) with respect to safeguarding information. These attributes are typically associated with internal data structures (e.g., data records, buffers, and files) within the application and are used to enable the implementation of access control and flow control policies, reflect special dissemination, handling or distribution instructions, or support other aspects of the information security policy. Organizations define the security attributes of their data (e.g., classified and CUI). Security labels for packets may include traffic flow information (e.g., source, destination, protocol combination); traffic classification based on QoS markings for preferred treatment; and VLAN identification.
-
-When data is created and/or combined, data security attributes defined by organizational policy must be dynamically created and/or updated to reflect the potential change in data sensitivity and characteristics. Dynamic association of security attributes is appropriate whenever the security characteristics of information changes over time. Security attributes may change due to information aggregation issues (i.e., the security characteristics of individual information elements are different from the combined elements); changes in individual access authorizations (i.e., privileges); or changes in the security category of information.
-
-This requirement also applies to Zero Trust initiatives.
-
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
-
-**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
-
-**CCIs:**
-
-**CCI-002272**: Dynamically associate security attributes with organization-defined objects in accordance with organization-defined security policies as information is created and combined.
-
-- NIST SP 800-53 Revision 4 :: AC-16 (1)
-- NIST SP 800-53 Revision 5 :: AC-16 (1)
-
-**CCI-000366**: Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-- NIST SP 800-53A :: CM-6.1 (iv)
-- NIST SP 800-53 Revision 4 :: CM-6 b
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-### FSW-L2-000320 — SRG-NET-000715-L2S-000120
-
-| Field | Value |
-| --- | --- |
-| Group ID | V-FSW-NET-000715-L2S-000120 |
-| Rule ID | SV-FSW-NET-000715-L2S-000120r1 |
-| STIG ID | FSW-L2-000320 |
-| SRG ID | SRG-NET-000715-L2S-000120 |
-| Severity | CAT II |
-| Legacy IDs | SV-263667, V-263667 |
-| Classification | Unclassified |
-
-**Rule Title:** The layer 2 switch must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions.
-
-**Discussion:**
-
-Separating critical system components and functions from other noncritical system components and functions through separate subnetworks may be necessary to reduce susceptibility to a catastrophic or debilitating breach or compromise that results in system failure. For example, physically separating the command and control function from the in-flight entertainment function through separate subnetworks in a commercial aircraft provides an increased level of assurance in the trustworthiness of critical system functions.
-
-This requirement also applies to Zero Trust initiatives.
-
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes). If the positive test or the negative test does not give the result that is described, this is a finding.
-
-**Fix Text:** *Configure* of [Lab 4.2](#lab-42--managed-mode-network-access-control-quarantine-and-security-attributes).
-
-**CCIs:**
-
-**CCI-004891**: Implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions.
-
-- NIST SP 800-53 Revision 5 :: SC-7 (29)
-
-### FSW-L2-000110 — SRG-NET-000362-L2S-000021
+### FSW-L2-000090 — SRG-NET-000362-L2S-000021
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000362-L2S-000021 |
 | Rule ID | SV-FSW-NET-000362-L2S-000021r1 |
-| STIG ID | FSW-L2-000110 |
+| STIG ID | FSW-L2-000090 |
 | SRG ID | SRG-NET-000362-L2S-000021 |
 | Severity | CAT III |
 | Legacy IDs | SV-206654, V-206654 |
@@ -1108,13 +889,13 @@ The root guard feature provides a way to enforce the root bridge placement in th
 - NIST SP 800-53 Revision 4 :: SC-5
 - NIST SP 800-53 Revision 5 :: SC-5 a
 
-### FSW-L2-000120 — SRG-NET-000362-L2S-000022
+### FSW-L2-000100 — SRG-NET-000362-L2S-000022
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000362-L2S-000022 |
 | Rule ID | SV-FSW-NET-000362-L2S-000022r1 |
-| STIG ID | FSW-L2-000120 |
+| STIG ID | FSW-L2-000100 |
 | SRG ID | SRG-NET-000362-L2S-000022 |
 | Severity | CAT II |
 | Legacy IDs | SV-206655, V-206655 |
@@ -1137,13 +918,13 @@ If a rogue switch is introduced into the topology and transmits a Bridge Protoco
 - NIST SP 800-53 Revision 4 :: SC-5
 - NIST SP 800-53 Revision 5 :: SC-5 a
 
-### FSW-L2-000130 — SRG-NET-000362-L2S-000023
+### FSW-L2-000110 — SRG-NET-000362-L2S-000023
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000362-L2S-000023 |
 | Rule ID | SV-FSW-NET-000362-L2S-000023r1 |
-| STIG ID | FSW-L2-000130 |
+| STIG ID | FSW-L2-000110 |
 | SRG ID | SRG-NET-000362-L2S-000023 |
 | Severity | CAT II |
 | Legacy IDs | SV-206656, V-206656 |
@@ -1166,13 +947,13 @@ The Spanning Tree Protocol (STP) loop guard feature provides additional protecti
 - NIST SP 800-53 Revision 4 :: SC-5
 - NIST SP 800-53 Revision 5 :: SC-5 a
 
-### FSW-L2-000200 — SRG-NET-000512-L2S-000003
+### FSW-L2-000180 — SRG-NET-000512-L2S-000003
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000003 |
 | Rule ID | SV-FSW-NET-000512-L2S-000003r1 |
-| STIG ID | FSW-L2-000200 |
+| STIG ID | FSW-L2-000180 |
 | SRG ID | SRG-NET-000512-L2S-000003 |
 | Severity | CAT II |
 | Legacy IDs | SV-206663, V-206663 |
@@ -1197,13 +978,13 @@ Spanning Tree Protocol (STP) is implemented on bridges and switches to prevent l
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000180 — SRG-NET-000512-L2S-000001
+### FSW-L2-000160 — SRG-NET-000512-L2S-000001
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000001 |
 | Rule ID | SV-FSW-NET-000512-L2S-000001r1 |
-| STIG ID | FSW-L2-000180 |
+| STIG ID | FSW-L2-000160 |
 | SRG ID | SRG-NET-000512-L2S-000001 |
 | Severity | CAT III |
 | Legacy IDs | SV-206661, V-206661 |
@@ -1228,13 +1009,13 @@ A traffic storm occurs when packets flood a LAN, creating excessive traffic and 
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000140 — SRG-NET-000362-L2S-000024
+### FSW-L2-000120 — SRG-NET-000362-L2S-000024
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000362-L2S-000024 |
 | Rule ID | SV-FSW-NET-000362-L2S-000024r1 |
-| STIG ID | FSW-L2-000140 |
+| STIG ID | FSW-L2-000120 |
 | SRG ID | SRG-NET-000362-L2S-000024 |
 | Severity | CAT II |
 | Legacy IDs | SV-206657, V-206657 |
@@ -1257,13 +1038,13 @@ Access layer switches use the Content Addressable Memory (CAM) table to direct t
 - NIST SP 800-53 Revision 4 :: SC-5
 - NIST SP 800-53 Revision 5 :: SC-5 a
 
-### FSW-L2-000190 — SRG-NET-000512-L2S-000002
+### FSW-L2-000170 — SRG-NET-000512-L2S-000002
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000002 |
 | Rule ID | SV-FSW-NET-000512-L2S-000002r1 |
-| STIG ID | FSW-L2-000190 |
+| STIG ID | FSW-L2-000170 |
 | SRG ID | SRG-NET-000512-L2S-000002 |
 | Severity | CAT III |
 | Legacy IDs | SV-206662, V-206662 |
@@ -1288,13 +1069,13 @@ IGMP and MLD snooping provides a way to constrain multicast traffic at Layer 2. 
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000050 — SRG-NET-000193-L2S-000020
+### FSW-L2-000040 — SRG-NET-000193-L2S-000020
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000193-L2S-000020 |
 | Rule ID | SV-FSW-NET-000193-L2S-000020r1 |
-| STIG ID | FSW-L2-000050 |
+| STIG ID | FSW-L2-000040 |
 | SRG ID | SRG-NET-000193-L2S-000020 |
 | Severity | CAT II |
 | Legacy IDs | SV-206649, V-206649 |
@@ -1321,13 +1102,13 @@ Measures to mitigate the effects of a successful volumetric attack must be taken
 - NIST SP 800-53 Revision 4 :: SC-5 (2)
 - NIST SP 800-53 Revision 5 :: SC-5 (2)
 
-### FSW-L2-000150 — SRG-NET-000362-L2S-000025
+### FSW-L2-000130 — SRG-NET-000362-L2S-000025
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000362-L2S-000025 |
 | Rule ID | SV-FSW-NET-000362-L2S-000025r1 |
-| STIG ID | FSW-L2-000150 |
+| STIG ID | FSW-L2-000130 |
 | SRG ID | SRG-NET-000362-L2S-000025 |
 | Severity | CAT II |
 | Legacy IDs | SV-206658, V-206658 |
@@ -1352,13 +1133,13 @@ The DHCP snooping feature validates DHCP messages received from untrusted source
 - NIST SP 800-53 Revision 4 :: SC-5
 - NIST SP 800-53 Revision 5 :: SC-5 a
 
-### FSW-L2-000170 — SRG-NET-000362-L2S-000027
+### FSW-L2-000150 — SRG-NET-000362-L2S-000027
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000362-L2S-000027 |
 | Rule ID | SV-FSW-NET-000362-L2S-000027r1 |
-| STIG ID | FSW-L2-000170 |
+| STIG ID | FSW-L2-000150 |
 | SRG ID | SRG-NET-000362-L2S-000027 |
 | Severity | CAT II |
 | Legacy IDs | SV-206660, V-206660 |
@@ -1381,13 +1162,13 @@ DAI intercepts Address Resolution Protocol (ARP) requests and verifies that each
 - NIST SP 800-53 Revision 4 :: SC-5
 - NIST SP 800-53 Revision 5 :: SC-5 a
 
-### FSW-L2-000160 — SRG-NET-000362-L2S-000026
+### FSW-L2-000140 — SRG-NET-000362-L2S-000026
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000362-L2S-000026 |
 | Rule ID | SV-FSW-NET-000362-L2S-000026r1 |
-| STIG ID | FSW-L2-000160 |
+| STIG ID | FSW-L2-000140 |
 | SRG ID | SRG-NET-000362-L2S-000026 |
 | Severity | CAT II |
 | Legacy IDs | SV-206659, V-206659 |
@@ -1410,13 +1191,13 @@ IP Source Guard provides source IP address filtering on a Layer 2 port to preven
 - NIST SP 800-53 Revision 4 :: SC-5
 - NIST SP 800-53 Revision 5 :: SC-5 a
 
-### FSW-L2-000270 — SRG-NET-000512-L2S-000011
+### FSW-L2-000250 — SRG-NET-000512-L2S-000011
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000011 |
 | Rule ID | SV-FSW-NET-000512-L2S-000011r1 |
-| STIG ID | FSW-L2-000270 |
+| STIG ID | FSW-L2-000250 |
 | SRG ID | SRG-NET-000512-L2S-000011 |
 | Severity | CAT II |
 | Legacy IDs | SV-206670, V-206670 |
@@ -1441,13 +1222,13 @@ Double encapsulation can be initiated by an attacker who has access to a switch 
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000240 — SRG-NET-000512-L2S-000008
+### FSW-L2-000220 — SRG-NET-000512-L2S-000008
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000008 |
 | Rule ID | SV-FSW-NET-000512-L2S-000008r1 |
-| STIG ID | FSW-L2-000240 |
+| STIG ID | FSW-L2-000220 |
 | SRG ID | SRG-NET-000512-L2S-000008 |
 | Severity | CAT II |
 | Legacy IDs | SV-206667, V-206667 |
@@ -1472,13 +1253,13 @@ In a VLAN-based network, switches use the default VLAN (i.e., VLAN 1) for in-ban
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000290 — SRG-NET-000512-L2S-000013
+### FSW-L2-000270 — SRG-NET-000512-L2S-000013
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000013 |
 | Rule ID | SV-FSW-NET-000512-L2S-000013r1 |
-| STIG ID | FSW-L2-000290 |
+| STIG ID | FSW-L2-000270 |
 | SRG ID | SRG-NET-000512-L2S-000013 |
 | Severity | CAT III |
 | Legacy IDs | SV-206672, V-206672 |
@@ -1503,13 +1284,13 @@ Double encapsulation can be initiated by an attacker who has access to a switch 
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000280 — SRG-NET-000512-L2S-000012
+### FSW-L2-000260 — SRG-NET-000512-L2S-000012
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000012 |
 | Rule ID | SV-FSW-NET-000512-L2S-000012r1 |
-| STIG ID | FSW-L2-000280 |
+| STIG ID | FSW-L2-000260 |
 | SRG ID | SRG-NET-000512-L2S-000012 |
 | Severity | CAT II |
 | Legacy IDs | SV-206671, V-206671 |
@@ -1534,13 +1315,13 @@ VLAN hopping can be initiated by an attacker who has access to a switch port bel
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000250 — SRG-NET-000512-L2S-000009
+### FSW-L2-000230 — SRG-NET-000512-L2S-000009
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000009 |
 | Rule ID | SV-FSW-NET-000512-L2S-000009r1 |
-| STIG ID | FSW-L2-000250 |
+| STIG ID | FSW-L2-000230 |
 | SRG ID | SRG-NET-000512-L2S-000009 |
 | Severity | CAT II |
 | Legacy IDs | SV-206668, V-206668 |
@@ -1565,13 +1346,13 @@ The default VLAN (i.e., VLAN 1) is a special VLAN used for control plane traffic
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000220 — SRG-NET-000512-L2S-000005
+### FSW-L2-000200 — SRG-NET-000512-L2S-000005
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000005 |
 | Rule ID | SV-FSW-NET-000512-L2S-000005r1 |
-| STIG ID | FSW-L2-000220 |
+| STIG ID | FSW-L2-000200 |
 | SRG ID | SRG-NET-000512-L2S-000005 |
 | Severity | CAT II |
 | Legacy IDs | SV-206665, V-206665 |
@@ -1596,13 +1377,13 @@ When trunk negotiation is enabled dynamically via features such as Dynamic Trunk
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000230 — SRG-NET-000512-L2S-000007
+### FSW-L2-000210 — SRG-NET-000512-L2S-000007
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000007 |
 | Rule ID | SV-FSW-NET-000512-L2S-000007r1 |
-| STIG ID | FSW-L2-000230 |
+| STIG ID | FSW-L2-000210 |
 | SRG ID | SRG-NET-000512-L2S-000007 |
 | Severity | CAT II |
 | Legacy IDs | SV-206666, V-206666 |
@@ -1627,13 +1408,13 @@ It is possible that a disabled port that is assigned to a user or management VLA
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000260 — SRG-NET-000512-L2S-000010
+### FSW-L2-000240 — SRG-NET-000512-L2S-000010
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000010 |
 | Rule ID | SV-FSW-NET-000512-L2S-000010r1 |
-| STIG ID | FSW-L2-000260 |
+| STIG ID | FSW-L2-000240 |
 | SRG ID | SRG-NET-000512-L2S-000010 |
 | Severity | CAT II |
 | Legacy IDs | SV-206669, V-206669 |
@@ -1658,13 +1439,13 @@ Switches use the default VLAN (i.e., VLAN 1) for in-band management and to commu
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000060 — SRG-NET-000235-L2S-000031
+### FSW-L2-000050 — SRG-NET-000235-L2S-000031
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000235-L2S-000031 |
 | Rule ID | SV-FSW-NET-000235-L2S-000031r1 |
-| STIG ID | FSW-L2-000060 |
+| STIG ID | FSW-L2-000050 |
 | SRG ID | SRG-NET-000235-L2S-000031 |
 | Severity | CAT II |
 | Legacy IDs | SV-206650, V-206650 |
@@ -1693,13 +1474,13 @@ An example is a firewall that blocks all traffic rather than allowing all traffi
 - NIST SP 800-53 Revision 4 :: SC-7 (18)
 - NIST SP 800-53 Revision 5 :: SC-7 (18)
 
-### FSW-L2-000330 — SRG-NET-000760-L2S-000160
+### FSW-L2-000290 — SRG-NET-000760-L2S-000160
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000760-L2S-000160 |
 | Rule ID | SV-FSW-NET-000760-L2S-000160r1 |
-| STIG ID | FSW-L2-000330 |
+| STIG ID | FSW-L2-000290 |
 | SRG ID | SRG-NET-000760-L2S-000160 |
 | Severity | CAT II |
 | Legacy IDs | SV-263668, V-263668 |
@@ -1721,13 +1502,13 @@ An incident, whether adversarial- or nonadversarial-based, can disrupt establish
 
 - NIST SP 800-53 Revision 5 :: SC-47
 
-### FSW-L2-000020 — SRG-NET-000131-L2S-000014
+### FSW-L2-000010 — SRG-NET-000131-L2S-000014
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000131-L2S-000014 |
 | Rule ID | SV-FSW-NET-000131-L2S-000014r1 |
-| STIG ID | FSW-L2-000020 |
+| STIG ID | FSW-L2-000010 |
 | SRG ID | SRG-NET-000131-L2S-000014 |
 | Severity | CAT II |
 | Legacy IDs | SV-206646, V-206646 |
@@ -1752,13 +1533,13 @@ A compromised switch introduces risk to the entire network infrastructure as wel
 - NIST SP 800-53 Revision 4 :: CM-7 a
 - NIST SP 800-53 Revision 5 :: CM-7 a
 
-### FSW-L2-000300 — SRG-NET-000512-L2S-000100
+### FSW-L2-000280 — SRG-NET-000512-L2S-000100
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000100 |
 | Rule ID | SV-FSW-NET-000512-L2S-000100r1 |
-| STIG ID | FSW-L2-000300 |
+| STIG ID | FSW-L2-000280 |
 | SRG ID | SRG-NET-000512-L2S-000100 |
 | Severity | CAT II |
 | Legacy IDs | SV-216507, V-216507 |
@@ -1785,13 +1566,13 @@ Configuration settings are the set of parameters that can be changed that affect
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000070 — SRG-NET-000325-L2S-000041
+### FSW-L2-000060 — SRG-NET-000325-L2S-000041
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000325-L2S-000041 |
 | Rule ID | SV-FSW-NET-000325-L2S-000041r1 |
-| STIG ID | FSW-L2-000070 |
+| STIG ID | FSW-L2-000060 |
 | SRG ID | SRG-NET-000325-L2S-000041 |
 | Severity | CAT II |
 | Legacy IDs | SV-278983, V-278983 |
@@ -1825,13 +1606,13 @@ This requirement also applies to Zero Trust initiatives.
 - NIST SP 800-53 Revision 4 :: CM-6 b
 - NIST SP 800-53 Revision 5 :: CM-6 b
 
-### FSW-L2-000080 — SRG-NET-000331-L2S-000001
+### FSW-L2-000070 — SRG-NET-000331-L2S-000001
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000331-L2S-000001 |
 | Rule ID | SV-FSW-NET-000331-L2S-000001r1 |
-| STIG ID | FSW-L2-000080 |
+| STIG ID | FSW-L2-000070 |
 | SRG ID | SRG-NET-000331-L2S-000001 |
 | Severity | CAT II |
 | Legacy IDs | SV-220677, V-220677 |
@@ -1854,13 +1635,13 @@ Without the capability to select a user session to capture/record or view/hear, 
 - NIST SP 800-53 Revision 4 :: AU-14
 - NIST SP 800-53 Revision 5 :: AU-14 a
 
-### FSW-L2-000090 — SRG-NET-000332-L2S-000002
+### FSW-L2-000080 — SRG-NET-000332-L2S-000002
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000332-L2S-000002 |
 | Rule ID | SV-FSW-NET-000332-L2S-000002r1 |
-| STIG ID | FSW-L2-000090 |
+| STIG ID | FSW-L2-000080 |
 | SRG ID | SRG-NET-000332-L2S-000002 |
 | Severity | CAT II |
 | Legacy IDs | SV-220678, V-220678 |
@@ -1883,13 +1664,13 @@ Without the capability to remotely view/hear all content related to a user sessi
 - NIST SP 800-53 Revision 4 :: AU-14 (3)
 - NIST SP 800-53 Revision 5 :: AU-14 (3)
 
-### FSW-L2-000040 — SRG-NET-000168-L2S-000019
+### FSW-L2-000030 — SRG-NET-000168-L2S-000019
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000168-L2S-000019 |
 | Rule ID | SV-FSW-NET-000168-L2S-000019r1 |
-| STIG ID | FSW-L2-000040 |
+| STIG ID | FSW-L2-000030 |
 | SRG ID | SRG-NET-000168-L2S-000019 |
 | Severity | CAT II |
 | Legacy IDs | SV-206648, V-206648 |
@@ -1914,13 +1695,13 @@ VTP or other similarly named vendor features, provide central management of VLAN
 - NIST SP 800-53 Revision 4 :: IA-7
 - NIST SP 800-53 Revision 5 :: IA-7
 
-### FSW-L2-000210 — SRG-NET-000512-L2S-000004
+### FSW-L2-000190 — SRG-NET-000512-L2S-000004
 
 | Field | Value |
 | --- | --- |
 | Group ID | V-FSW-NET-000512-L2S-000004 |
 | Rule ID | SV-FSW-NET-000512-L2S-000004r1 |
-| STIG ID | FSW-L2-000210 |
+| STIG ID | FSW-L2-000190 |
 | SRG ID | SRG-NET-000512-L2S-000004 |
 | Severity | CAT II |
 | Legacy IDs | SV-206664, V-206664 |

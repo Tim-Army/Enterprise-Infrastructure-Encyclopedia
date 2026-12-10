@@ -530,6 +530,17 @@ STIG Viewer. The owner then opened a `.cklb` checklist of `make-ckl.py`, with th
 UNCLASSIFIED marking, in the same version, also with no issue. The `.ckl` checklists, the
 format of STIG Viewer 2, have not been opened in STIG Viewer 2.
 
+### No FortiGate in the FortiSwitch lab, 2026-12-10
+
+Volume CCI dropped `fgt-201` and the FortiLink network (segment 15). The
+manifest has no FortiLink segment and no `fgt-201` entry among the hosts that no
+script builds. The page has no FortiLink network, no Set subnet box for it, and
+no `fgt-201` box in the lab picture; its self-test checks one network less and
+no longer looks for the address of `fgt-201`. FortiSwitch now has 40 requirement
+labs with 181 SRG requirements, and a full build uses 15 networks. Chapter 01
+and the lab-scripts README say so. The self-test (413 checks), the walkthrough
+test (15 chapters), and the zip test (28 files) passed on a local build.
+
 ## Validation and Troubleshooting
 
 To check this volume:

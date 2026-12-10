@@ -10,13 +10,13 @@ The package follows the STIG packages of DISA for a product that falls under sev
 
 | Benchmark | SRG | Identifier | Version | Rules | CAT I | CAT II | CAT III | Lab chapter |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| EIE FortiSwitch L2S Lab Benchmark | Layer 2 Switch SRG | `EIE_FortiSwitch_L2S` | V1R1 | 33 | 1 | 28 | 4 | Volume CCI, Chapter 04 |
+| EIE FortiSwitch L2S Lab Benchmark | Layer 2 Switch SRG | `EIE_FortiSwitch_L2S` | V1R1 | 29 | 1 | 24 | 4 | Volume CCI, Chapter 04 |
 | EIE FortiSwitch NDM Lab Benchmark | Network Device Management SRG | `EIE_FortiSwitch_NDM` | V1R1 | 53 | 10 | 43 | 0 | Volume CCI, Chapter 05 |
 | EIE FortiSwitch RTR Lab Benchmark | Router SRG | `EIE_FortiSwitch_RTR` | V1R1 | 92 | 8 | 57 | 27 | Volume CCI, Chapter 06 |
 
 AAA Services SRG is not in this package. The AAA Services SRG applies to the AAA server, not the switch. The Cisco IOS XE Switch package of DISA has NDM, L2S, and RTR STIGs only. It is archived in `EIE_FortiSwitch_archive`.
 
-Total: 178 rules in 3 benchmark(s). A requirement that two SRGs share is a rule of each benchmark, as in the STIG packages of DISA.
+Total: 174 rules in 3 benchmark(s). A requirement that two SRGs share is a rule of each benchmark, as in the STIG packages of DISA.
 
 ## How to make one checklist with every benchmark
 
