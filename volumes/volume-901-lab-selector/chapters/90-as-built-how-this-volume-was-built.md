@@ -522,12 +522,13 @@ classification in STIG Viewer. The lab-scripts README says so, and the published
 FortiSwitch, FortiAnalyzer, and FortiManager checklists carry the marking. The self-test
 still passes its 54 checks.
 
-### The benchmarks open in STIG Viewer, 2026-12-10
+### The benchmarks and a checklist open in STIG Viewer, 2026-12-10
 
 The owner opened the XCCDF benchmark files (`.xml`) of the Fortinet STIG packages in STIG
 Viewer 3.8.1 with no issue. It is the first time a file written by `make-xccdf.py` was loaded in
-STIG Viewer; the `.ckl` and `.cklb` checklists of `make-ckl.py` have not been opened in it
-yet.
+STIG Viewer. The owner then opened a `.cklb` checklist of `make-ckl.py`, with the
+UNCLASSIFIED marking, in the same version, also with no issue. The `.ckl` checklists, the
+format of STIG Viewer 2, have not been opened in STIG Viewer 2.
 
 ## Validation and Troubleshooting
 
