@@ -22,6 +22,8 @@
     "STATECHANGE",
     "IPACCESSLOGP",
     "udhcpd",
+    "wlansvc",
+    "blockperiod",
     "Urls"
   ],
   "words": [

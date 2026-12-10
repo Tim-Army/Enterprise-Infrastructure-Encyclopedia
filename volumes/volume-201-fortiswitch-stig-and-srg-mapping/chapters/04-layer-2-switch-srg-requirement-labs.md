@@ -62,6 +62,45 @@ Before each lab, confirm the baseline: `execute ping 10.200.0.42` from the switc
 | Storm control does not drop traffic | The generator rate is below the threshold, or the mode is not overridden on the port | Raise the generator rate and check `storm-control-mode override` |
 | A feature command is rejected | The feature is not supported on that switch | Check the Model Support sheet and use the other switch |
 | DHCP snooping blocks the real server | The server's port is not trusted | Set the server's port to trusted |
+| After one failed 802.1X attempt, the Windows endpoint sends no EAP for many minutes | Windows blocks automatic authentication after a failure, 20 minutes by default | Reset the adapter, or shorten the block period (below) |
+
+### The Windows block period after a failed authentication
+
+After an explicit EAP failure, such as a wrong identity, an untrusted server certificate,
+or a method mismatch, the Wired AutoConfig service (`dot3svc`) blocks automatic
+authentication on the adapter for 20 minutes by default. When the authenticator does not
+answer at all, the block is 1 minute, and some timeouts during an exchange cause no block.
+Check the switch too: its own quiet period after a failure can look like a Windows block.
+
+**Retry at once.** Disable and enable the adapter, or restart the service, from an
+administrator prompt. Either can go in a script for quick test loops:
+
+```text
+netsh interface set interface "Ethernet" disable
+netsh interface set interface "Ethernet" enable
+net stop dot3svc && net start dot3svc
+```
+
+**Shorten the block.** The value is in minutes, from 1 to 60, with 20 as the default.
+Either command below sets it to 1 minute; then restart `dot3svc`:
+
+```text
+netsh lan set blockperiod value=1
+netsh lan show settings
+reg add HKLM\SOFTWARE\Microsoft\dot3svc /v BlockTime /t REG_DWORD /d 1 /f
+```
+
+For Wi-Fi, the same `BlockTime` value goes under `HKLM\SOFTWARE\Microsoft\wlansvc`, and
+the service is `wlansvc`. When the endpoint gets its 802.1X settings from Group Policy or
+Intune, set **Enable block period (minutes)** in the wired profile there, because a pushed
+profile overrides a local change. Microsoft documents no value below 1; what Windows does
+with 0 is not known. To see the block that Windows used, look for event 15506 in the
+Wired-AutoConfig log: it reports the length of the block timer in seconds.
+
+The `netsh lan set blockperiod` command and event 15506 were not checked against current
+Microsoft documentation, and none of this was tested in a lab here. If the `netsh` command
+fails, use the registry value. Fixing the cause of the EAP failure (certificate trust,
+identity, method) helps more than a shorter timer.
 
 ## Security and Best Practices
 

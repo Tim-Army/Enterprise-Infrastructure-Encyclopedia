@@ -2543,6 +2543,17 @@ value again and says to check it the same way, and the Lab Selector data
 were synced with the chapters. A second review added the CA import and
 the MTU fix to Lab 5.6, which needed both in Lab 202.
 
+### The Windows block period after a failed 802.1X attempt, 2026-12-09
+
+Chapter 04's troubleshooting section gained a row and a subsection, from notes the user
+supplied: after an explicit EAP failure Windows blocks automatic authentication on a wired
+adapter for 20 minutes by default, and the subsection gives the ways to retry at once
+(reset the adapter or restart `dot3svc`) and to shorten the block (`netsh lan set
+blockperiod`, the `BlockTime` registry value, or the Group Policy or Intune profile). The
+`netsh` command and event 15506 were not checked against Microsoft documentation, and the
+chapter says so; nothing of it was tested in a lab. It sits outside the lab steps, so the
+benchmarks and checklists did not change.
+
 ## Validation and Troubleshooting
 
 To check this volume:
