@@ -2554,6 +2554,18 @@ blockperiod`, the `BlockTime` registry value, or the Group Policy or Intune prof
 chapter says so; nothing of it was tested in a lab. It sits outside the lab steps, so the
 benchmarks and checklists did not change.
 
+### Windows 11 802.1X screenshots in Lab 4.1, 2026-12-09
+
+Lab 4.1 step 5 gained seven screenshots the user took of a Windows 11 virtual machine that
+authenticated with PEAP and EAP-MSCHAPv2 to FreeRADIUS through `hostapd`, the wired
+authenticator, in VMware Workstation, and a paragraph on what they show: Windows sends the
+computer's identity unless **User authentication** is chosen with saved credentials, and
+with server validation cleared it still asks once to trust the server's certificate, so the
+exchange waits for **Connect**. The test used `hostapd` in place of a FortiSwitch, so the
+paragraph covers only the Windows side. The images are under
+`diagrams/volume-201-fortiswitch-stig-and-srg-mapping/` with the prefix
+`chapter-04-windows-8021x-`.
+
 ## Validation and Troubleshooting
 
 To check this volume:
