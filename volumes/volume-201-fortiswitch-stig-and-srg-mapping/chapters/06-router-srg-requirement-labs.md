@@ -838,17 +838,19 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-   ```text
-   config router prefix-list
-       edit PREFIX_FILTER
-           config rule
-               edit 100
-                   set le 24
-           end
-   end
-   ```
+    ```text
+    config router prefix-list
+        edit PREFIX_FILTER
+            config rule
+                edit 100
+                    set le 24
+            end
+    end
+    ```
 
-11. On the peers (FRR), announce the test prefixes: a bogon (`192.168.99.0/24`), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on `rtr-peer-1`: `router bgp 65202`, `neighbor 10.200.0.160 remote-as 65201`, `address-family ipv4 unicast`, `network 192.168.99.0/24`.
+    Then run `show router prefix-list PREFIX_FILTER` and confirm that rule 100 still has `ge 8` and `le 24`; this was not checked on a unit, and a prefix of `0.0.0.0 0.0.0.0` may display as `any`.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (`192.168.99.0/24`), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on `rtr-peer-1`: `router bgp 65202`, `neighbor 10.200.0.160 remote-as 65201`, `address-family ipv4 unicast`, `network 192.168.99.0/24`.
 
 **Positive test.** The eBGP session comes up with the same key on both ends, and `get router info bgp summary` shows Established. Allowed customer prefixes are installed. Only customer and local prefixes are advertised to the peer.
 

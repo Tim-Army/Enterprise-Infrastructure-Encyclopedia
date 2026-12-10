@@ -2630,6 +2630,14 @@ cipher shows its MAC as `<implicit>` (the Lab 5.7 test now accepts it). Whether
 FortiSwitchOS, FortiAnalyzer, and FortiManager take the multi-line banner inside quotation
 marks was not tested on a unit; the labs say so.
 
+A second review found that the Chapter 02 and Chapter 03 crosswalks, and their CSV files,
+still put the own-prefix deny in rule 2 and the /24 permit in rule 3 as `set prefix any`;
+they now use rules 20 and 100, as Lab 6.6 does. It also found that the code block of Lab 6.6
+step 10 sat outside its list item (now indented four spaces), that step 11 did not say the
+prefixes for the maximum-prefix test must pass the filter, and that the Volume CCII banner
+note came before the sentence on quotation marks. Step 10 now asks for a
+`show router prefix-list` check of rule 100.
+
 ## Validation and Troubleshooting
 
 To check this volume:

@@ -3631,15 +3631,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000362-RTR-000124_fix" /><check system="C-FSW-NET-000362-RTR-000124_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000362-RTR-000124_fix" /><check system="C-FSW-NET-000362-RTR-000124_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -3848,15 +3850,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000230-RTR-000002_fix" /><check system="C-FSW-NET-000230-RTR-000002_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000230-RTR-000002_fix" /><check system="C-FSW-NET-000230-RTR-000002_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -4067,15 +4071,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000002_fix" /><check system="C-FSW-NET-000018-RTR-000002_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000002_fix" /><check system="C-FSW-NET-000018-RTR-000002_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -4286,15 +4292,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000003_fix" /><check system="C-FSW-NET-000018-RTR-000003_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000003_fix" /><check system="C-FSW-NET-000018-RTR-000003_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -4505,15 +4513,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000004_fix" /><check system="C-FSW-NET-000018-RTR-000004_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000004_fix" /><check system="C-FSW-NET-000018-RTR-000004_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -4724,15 +4734,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000005_fix" /><check system="C-FSW-NET-000018-RTR-000005_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000005_fix" /><check system="C-FSW-NET-000018-RTR-000005_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -4941,15 +4953,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000205-RTR-000006_fix" /><check system="C-FSW-NET-000205-RTR-000006_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000205-RTR-000006_fix" /><check system="C-FSW-NET-000205-RTR-000006_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -5160,15 +5174,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000006_fix" /><check system="C-FSW-NET-000018-RTR-000006_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000006_fix" /><check system="C-FSW-NET-000018-RTR-000006_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -5379,15 +5395,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000010_fix" /><check system="C-FSW-NET-000018-RTR-000010_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000018-RTR-000010_fix" /><check system="C-FSW-NET-000018-RTR-000010_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -5600,15 +5618,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000362-RTR-000117_fix" /><check system="C-FSW-NET-000362-RTR-000117_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000362-RTR-000117_fix" /><check system="C-FSW-NET-000362-RTR-000117_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -5817,15 +5837,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000362-RTR-000118_fix" /><check system="C-FSW-NET-000362-RTR-000118_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000362-RTR-000118_fix" /><check system="C-FSW-NET-000362-RTR-000118_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
@@ -6036,15 +6058,17 @@ Configure:
 
 10. Reject prefixes longer than /24: narrow rule 100, the final permit of step 4, to /24. Leave rules 1 to 21 alone; they are the denies.
 
-       config router prefix-list
-           edit PREFIX_FILTER
-               config rule
-                   edit 100
-                       set le 24
-               end
-       end
+        config router prefix-list
+            edit PREFIX_FILTER
+                config rule
+                    edit 100
+                        set le 24
+                end
+        end
 
-11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough prefixes to exceed the maximum. For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000512-RTR-000001_fix" /><check system="C-FSW-NET-000512-RTR-000001_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
+    Then run show router prefix-list PREFIX_FILTER and confirm that rule 100 still has ge 8 and le 24; this was not checked on a unit, and a prefix of 0.0.0.0 0.0.0.0 may display as any.
+
+11. On the peers (FRR), announce the test prefixes: a bogon (192.168.99.0/24), the switch's own prefix, an unallocated prefix, a /25, and enough valid prefixes of /24 or shorter to exceed the maximum (prefixes that PREFIX_FILTER rejects may not count toward it). For example on rtr-peer-1: router bgp 65202, neighbor 10.200.0.160 remote-as 65201, address-family ipv4 unicast, network 192.168.99.0/24.</fixtext><fix id="F-FSW-NET-000512-RTR-000001_fix" /><check system="C-FSW-NET-000512-RTR-000001_chk"><check-content-ref href="EIE_FortiSwitch_RTR.xml" name="M" /><check-content>Lab 6.6 of Volume CCI, Chapter 06: BGP session and route protection.
 
 Uses: sw-648f-1 (AS 65201), rtr-peer-1 (AS 65202), rtr-peer-2 (AS 65203), the Advanced Features License (P8), loopbacks from Chapter 999. Workbook prerequisites: P8, P9, P11 (P8 FortiSwitch Advanced Features license; P9 A switch model series that supports the feature; P11 Routing protocol configured with its neighbors).
 
