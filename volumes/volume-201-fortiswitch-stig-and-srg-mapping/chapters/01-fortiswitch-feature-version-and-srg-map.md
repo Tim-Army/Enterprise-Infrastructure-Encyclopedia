@@ -178,9 +178,9 @@ does not meet the requirement, and the missing prerequisite is the finding.
 ### FortiSwitch prerequisites
 
 What must be in place before the FortiSwitch features in the feature map can
-meet their requirements (see *Prerequisites*). P1 to P15 are Chapter 02's
-table, unchanged. P7, a FortiGate managing the switch, is no longer used. The commands were verified against the FortiSwitchOS 8.0.0
-CLI Reference with the same script as Chapter 02; entries that are not switch
+meet their requirements (see *Prerequisites*). P1 to P15, without P7,
+are Chapter 02's table, unchanged. The commands were verified against the
+FortiSwitchOS 8.0.0 CLI Reference with the same script as Chapter 02; entries that are not switch
 settings are described in words.
 
 [Download the prerequisites as CSV](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/data/volume-201-fortiswitch-stig-and-srg-mapping/01-fortiswitch-feature-version-and-srg-map-prerequisites.csv) (17 rows).

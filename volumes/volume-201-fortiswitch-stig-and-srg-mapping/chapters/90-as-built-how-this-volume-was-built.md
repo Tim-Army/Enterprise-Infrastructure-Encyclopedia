@@ -2672,7 +2672,7 @@ covers a standalone switch.
   FortiGate-VM option for `gw-201` or the routing peers. The 13 small networks
   end at `10.200.0.223`, and the lab is 736 addresses. Chapter 08 has no console
   port for `fgt-201`, and Chapter 09 no longer lists it. Both topology diagrams
-  drop it.
+  drop it. Chapter 06 no longer offers a FortiGate-VM routing peer.
 - The FortiSwitch benchmarks and checklists have 174 rules: 29 L2S, 53 NDM, and
   92 RTR. The L2S STIG IDs are numbered again in the order of the SRG IDs, so
   most of them changed. The 174 requirement rows of Chapters 04 to 06 match the
@@ -2686,16 +2686,30 @@ The Lab Selector passed its self-test (413 checks), walkthrough test (15
 chapters), and zip test (28 files) after the change. Nothing was run on a
 switch.
 
+A review of the change found more to correct:
+
+- The SRG workbook still had the two "FortiLink using HTTPS" rows, which set the
+  FortiLink management mode. They are gone from the workbook, its crosswalk CSV
+  file, and the interactive crosswalk page.
+- 30 notes in the workbook said a feature needs the Advanced Features license
+  "or is managed by a Fortigate", and 15 said the managed-by-a-FortiGate case is
+  outside the memo scope. They now name only the license.
+- The shared-lab diagram still offered a FortiGate-VM on the hypervisor, the
+  Chapter 08 cabling step lost a word, the `gw-201` row of Chapter 999 had a dash
+  in an empty cell, and a Chapter 01 sentence still said P1 to P15 were Chapter
+  02's table unchanged while also saying P7 was dropped. All are corrected.
+- The row counts under *Validation and Troubleshooting* now match the change.
+
 ## Validation and Troubleshooting
 
 To check this volume:
 
-- **Row counts.** Chapter 01 has 235 feature rows, Chapter 02 has 152
+- **Row counts.** Chapter 01 has 197 feature rows, Chapter 02 has 152
   crosswalk rows, and Chapter 03 has 142. The CSV files must match: run
   `python scripts/python/export_srg_tables.py` and confirm a clean `git status`
   afterward.
 - **Workbook exports.** Run `python scripts/python/export_srg_workbook.py`. It
-  should report 438 crosswalk rows, 17 prerequisites rows, and 235
+  should report 376 crosswalk rows, 16 prerequisites rows, and 235
   model-support rows, and leave the generated page unchanged if the workbook
   has not changed.
 - **The move.** `python .claude/skills/stig-volume-for/move_product.py "FortiSwitch" --check`
@@ -2767,8 +2781,8 @@ Common problems:
 
 Chapters 01 to 03 were built in October 2026 inside Volume CLXXII by the
 `/srg-mapping-for` workflow and moved here on 2026-11-04 with their CSV files,
-the SRG mapping workbook, and the interactive table. The chapters map 235
-FortiSwitchOS features and align 152 Cisco IOS XE Switch rules and 142 Cisco
+the SRG mapping workbook, and the interactive table. The chapters mapped 235
+FortiSwitchOS features (197 since 2026-12-10) and align 152 Cisco IOS XE Switch rules and 142 Cisco
 NX-OS Switch rules with FortiSwitch settings through the SRG ID. The workbook
 adds a FortiSwitchOS 7.6.7 documentation baseline, a model-support sheet for
 two target models, and 286 migrated features, with the verification status of

@@ -223,7 +223,7 @@ Selector's zip holds the values of its build, and so does `LAB-VALUES.md`.
 
 | Host | Role | Prerequisite | Segment | IPv4 | IPv6 |
 | --- | --- | --- | --- | --- | --- |
-| gw-201 | Default gateway and firewall: a Linux router VM | — | 0 (management port) | `10.200.0.1` | `fd00:db8:201::1` |
+| gw-201 | Default gateway and firewall: a Linux router VM |  | 0 (management port) | `10.200.0.1` | `fd00:db8:201::1` |
 |  |  |  | 2 | `10.200.0.33` | `fd00:db8:201::201` |
 |  |  |  | 3 | `10.200.0.65` | `fd00:db8:201::301` |
 |  |  |  | 4 | `10.200.0.81` | `fd00:db8:201::401` |

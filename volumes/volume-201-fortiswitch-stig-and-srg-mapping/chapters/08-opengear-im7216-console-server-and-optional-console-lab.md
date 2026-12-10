@@ -262,7 +262,7 @@ Before each lab, check the path in this order: power and link lights, `ping 10.2
 
 **Configure.**
 
-1. Cable serial port 1 to the console port of `sw-648f-1`, port 2 to `sw-2048f-1`. Plug the loopback cable into port 16.
+1. Cable serial port 1 to the console port of `sw-648f-1` and port 2 to `sw-2048f-1`. Plug the loopback cable into port 16.
 2. Set the port-log storage target first, under *Alerts & Logging > Port Log* (a remote server or a USB flash drive), because logging stays off without one. For this lab use the lab syslog server in Lab 8.4 and keep the 8 KB local cache for the evidence. Then, for each port, open the serial port settings and set:
 
    ```text
