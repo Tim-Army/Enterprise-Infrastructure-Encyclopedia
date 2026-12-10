@@ -2566,6 +2566,19 @@ paragraph covers only the Windows side. The images are under
 `diagrams/volume-201-fortiswitch-stig-and-srg-mapping/` with the prefix
 `chapter-04-windows-8021x-`.
 
+### A corrupted Windows 802.1X profile and its repair script, 2026-12-10
+
+Chapter 04 gained a troubleshooting row and a subsection, "A corrupted Windows 802.1X
+profile", from the same Windows 11 test as the screenshots. After a few failed sign-ins the
+wired profile broke: **Save credentials** stayed grayed out, Windows sent no user name, and
+`netsh lan set eapuserdata` reported a corrupted profile. The subsection carries
+`Set-8021xUser.ps1`, which deletes the profile, adds a clean PEAP-MSCHAPv2 profile with
+`netsh lan add profile`, loads the credentials with `netsh lan set eapuserdata`, and resets
+the adapter. With it the endpoint completed the remaining tests: `labdisabled` and an
+unknown user were rejected, and `labtest` was accepted again. The first version of the
+script reported success after a failed `netsh` step; the published version stops on a
+failure. The profile XML was not checked against Microsoft documentation.
+
 ## Validation and Troubleshooting
 
 To check this volume:

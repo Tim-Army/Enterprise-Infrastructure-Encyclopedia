@@ -24,6 +24,12 @@
     "udhcpd",
     "wlansvc",
     "blockperiod",
+    "allusers",
+    "eapuser",
+    "eapuserdata",
+    "labdisabled",
+    "lanprofile",
+    "LASTEXITCODE",
     "Urls"
   ],
   "words": [

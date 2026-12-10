@@ -63,6 +63,7 @@ Before each lab, confirm the baseline: `execute ping 10.200.0.42` from the switc
 | A feature command is rejected | The feature is not supported on that switch | Check the Model Support sheet and use the other switch |
 | DHCP snooping blocks the real server | The server's port is not trusted | Set the server's port to trusted |
 | After one failed 802.1X attempt, the Windows endpoint sends no EAP for many minutes | Windows blocks automatic authentication after a failure, 20 minutes by default | Reset the adapter, or shorten the block period (below) |
+| **Save credentials** is grayed out, Windows sends no user name, and `netsh lan set eapuserdata` reports that the network connection profile is corrupted | The adapter's 802.1X profile is damaged | Replace the profile with the script below |
 
 ### The Windows block period after a failed authentication
 
@@ -101,6 +102,143 @@ The `netsh lan set blockperiod` command and event 15506 were not checked against
 Microsoft documentation, and none of this was tested in a lab here. If the `netsh` command
 fails, use the registry value. Fixing the cause of the EAP failure (certificate trust,
 identity, method) helps more than a shorter timer.
+
+### A corrupted Windows 802.1X profile
+
+In a Windows 11 test on 2026-12-09 (Home edition, build 26300, a VMware Workstation virtual
+machine authenticating to FreeRADIUS through `hostapd`), the wired 802.1X profile of the
+adapter broke after a few failed sign-ins and changes of the saved credentials. Three signs
+showed it:
+
+- On **Authentication → Additional Settings**, **Save credentials** stayed grayed out, even
+  with **User authentication** chosen and the windows closed and opened again.
+- The authenticator started EAP again and again, and Windows answered with no user name.
+  Restarting `dot3svc` did not help.
+- `netsh lan set eapuserdata` failed with "The network connection profile is corrupted."
+
+Deleting the profile and adding a clean one with `netsh lan` fixed it, and
+`netsh lan set eapuserdata` then loaded the credentials. The script below does both and
+resets the adapter. It stops when a `netsh` step fails, and it deletes the two XML files it
+writes, because the credentials file holds the password in clear text. The new profile
+turns off the server certificate check, as the lab does; in production, set the trusted CA
+and server names in the profile instead.
+
+```powershell
+# Set-8021xUser.ps1: replace the wired 802.1X profile of an adapter with a clean
+# PEAP-MSCHAPv2 profile (user authentication, no server certificate check) and load
+# the user's credentials. Lab use only. Run in an administrator PowerShell.
+param(
+  [Parameter(Mandatory)] [string]$User,
+  [Parameter(Mandatory)] [string]$Password,
+  [string]$Interface = "Ethernet0"
+)
+$esc = { param($s) [System.Security.SecurityElement]::Escape($s) }
+$u = & $esc $User; $p = & $esc $Password
+$xml = @"
+<?xml version="1.0"?>
+<EapHostUserCredentials xmlns="http://www.microsoft.com/provisioning/EapHostUserCredentials" xmlns:eapCommon="http://www.microsoft.com/provisioning/EapCommon" xmlns:baseEap="http://www.microsoft.com/provisioning/BaseEapMethodUserCredentials">
+  <EapMethod>
+    <eapCommon:Type>25</eapCommon:Type>
+    <eapCommon:AuthorId>0</eapCommon:AuthorId>
+  </EapMethod>
+  <Credentials xmlns:eapUser="http://www.microsoft.com/provisioning/EapUserPropertiesV1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:baseEap="http://www.microsoft.com/provisioning/BaseEapUserPropertiesV1" xmlns:MsPeap="http://www.microsoft.com/provisioning/MsPeapUserPropertiesV1" xmlns:MsChapV2="http://www.microsoft.com/provisioning/MsChapV2UserPropertiesV1">
+    <baseEap:Eap>
+      <baseEap:Type>25</baseEap:Type>
+      <MsPeap:EapType>
+        <MsPeap:RoutingIdentity>$u</MsPeap:RoutingIdentity>
+        <baseEap:Eap>
+          <baseEap:Type>26</baseEap:Type>
+          <MsChapV2:EapType>
+            <MsChapV2:Username>$u</MsChapV2:Username>
+            <MsChapV2:Password>$p</MsChapV2:Password>
+            <MsChapV2:LogonDomain></MsChapV2:LogonDomain>
+          </MsChapV2:EapType>
+        </baseEap:Eap>
+      </MsPeap:EapType>
+    </baseEap:Eap>
+  </Credentials>
+</EapHostUserCredentials>
+"@
+$profileXml = @"
+<?xml version="1.0"?>
+<LANProfile xmlns="http://www.microsoft.com/networking/LAN/profile/v1">
+  <MSM>
+    <security>
+      <OneXEnforced>false</OneXEnforced>
+      <OneXEnabled>true</OneXEnabled>
+      <OneX xmlns="http://www.microsoft.com/networking/OneX/v1">
+        <cacheUserData>true</cacheUserData>
+        <authMode>user</authMode>
+        <EAPConfig>
+          <EapHostConfig xmlns="http://www.microsoft.com/provisioning/EapHostConfig">
+            <EapMethod>
+              <Type xmlns="http://www.microsoft.com/provisioning/EapCommon">25</Type>
+              <VendorId xmlns="http://www.microsoft.com/provisioning/EapCommon">0</VendorId>
+              <VendorType xmlns="http://www.microsoft.com/provisioning/EapCommon">0</VendorType>
+              <AuthorId xmlns="http://www.microsoft.com/provisioning/EapCommon">0</AuthorId>
+            </EapMethod>
+            <Config xmlns="http://www.microsoft.com/provisioning/EapHostConfig">
+              <Eap xmlns="http://www.microsoft.com/provisioning/BaseEapConnectionPropertiesV1">
+                <Type>25</Type>
+                <EapType xmlns="http://www.microsoft.com/provisioning/MsPeapConnectionPropertiesV1">
+                  <ServerValidation>
+                    <DisableUserPromptForServerValidation>false</DisableUserPromptForServerValidation>
+                    <ServerNames></ServerNames>
+                  </ServerValidation>
+                  <FastReconnect>true</FastReconnect>
+                  <InnerEapOptional>false</InnerEapOptional>
+                  <Eap xmlns="http://www.microsoft.com/provisioning/BaseEapConnectionPropertiesV1">
+                    <Type>26</Type>
+                    <EapType xmlns="http://www.microsoft.com/provisioning/MsChapV2ConnectionPropertiesV1">
+                      <UseWinLogonCredentials>false</UseWinLogonCredentials>
+                    </EapType>
+                  </Eap>
+                  <EnableQuarantineChecks>false</EnableQuarantineChecks>
+                  <RequireCryptoBinding>false</RequireCryptoBinding>
+                  <PeapExtensions>
+                    <PerformServerValidation xmlns="http://www.microsoft.com/provisioning/MsPeapConnectionPropertiesV2">false</PerformServerValidation>
+                    <AcceptServerName xmlns="http://www.microsoft.com/provisioning/MsPeapConnectionPropertiesV2">false</AcceptServerName>
+                  </PeapExtensions>
+                </EapType>
+              </Eap>
+            </Config>
+          </EapHostConfig>
+        </EAPConfig>
+      </OneX>
+    </security>
+  </MSM>
+</LANProfile>
+"@
+function Invoke-Netsh([string]$what) {
+  $out = cmd /c "netsh $what" 2>&1
+  $out | ForEach-Object { "  netsh: $_" }
+  if ($LASTEXITCODE -ne 0 -or ($out -match 'Error|corrupt|fail')) { throw "netsh $($what.Split(' ')[0..2] -join ' ') failed" }
+}
+$pf = Join-Path $env:TEMP "lanprofile-$([guid]::NewGuid()).xml"
+$f  = Join-Path $env:TEMP "eapuser-$([guid]::NewGuid()).xml"
+Set-Content -Path $pf -Value $profileXml -Encoding UTF8
+Set-Content -Path $f -Value $xml -Encoding UTF8
+try {
+  cmd /c "netsh lan delete profile interface=""$Interface""" 2>&1 | ForEach-Object { "  netsh: $_" }
+  Invoke-Netsh "lan add profile filename=""$pf"" interface=""$Interface"""
+  Invoke-Netsh "lan set eapuserdata filename=""$f"" allusers=yes interface=""$Interface"""
+} catch { "FAILED: $_"; return } finally { Remove-Item $pf, $f -Force -ErrorAction SilentlyContinue }
+Disable-NetAdapter -Name $Interface -Confirm:$false; Start-Sleep 3; Enable-NetAdapter -Name $Interface -Confirm:$false
+"OK: new 802.1X profile and credentials for $User on $Interface; adapter reset."
+```
+
+Save it as `Set-8021xUser.ps1` on the endpoint, and run it from an administrator PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\Set-8021xUser.ps1 -User labtest -Password '<PASSWORD>' -Interface Ethernet0
+```
+
+The last line starts with `OK:` when the profile and credentials are in place. The script
+ran on the test endpoint above for one accepted and two rejected users; on that build
+Windows still asked once to trust the server's certificate. The profile XML was not checked
+against Microsoft documentation, and the script was not run on other Windows builds or with
+a switch as the authenticator.
 
 ## Security and Best Practices
 
