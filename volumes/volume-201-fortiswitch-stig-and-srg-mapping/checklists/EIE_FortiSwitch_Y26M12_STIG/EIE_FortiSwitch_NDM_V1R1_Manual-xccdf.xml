@@ -597,6 +597,8 @@ Configure:
 
        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
 
+   Whether the CLI takes this multi-line text inside the quotation marks was not tested on a unit; after setting it, log out and confirm that the whole text appears before logon.
+
        config system global
            set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
        end
@@ -650,6 +652,8 @@ Configure:
 
        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
 
+   Whether the CLI takes this multi-line text inside the quotation marks was not tested on a unit; after setting it, log out and confirm that the whole text appears before logon.
+
        config system global
            set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
        end
@@ -702,6 +706,8 @@ Configure:
        -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
 
        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+
+   Whether the CLI takes this multi-line text inside the quotation marks was not tested on a unit; after setting it, log out and confirm that the whole text appears before logon.
 
        config system global
            set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
@@ -2026,7 +2032,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MAC hmac-sha2-256 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210). The kex: lines of the output show the cipher and MAC that were agreed; with an AES-GCM cipher the MAC shows as &lt;implicit&gt;, because GCM carries its own integrity check, and that also passes. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -2079,7 +2085,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MAC hmac-sha2-256 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210). The kex: lines of the output show the cipher and MAC that were agreed; with an AES-GCM cipher the MAC shows as &lt;implicit&gt;, because GCM carries its own integrity check, and that also passes. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -2136,7 +2142,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MAC hmac-sha2-256 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210). The kex: lines of the output show the cipher and MAC that were agreed; with an AES-GCM cipher the MAC shows as &lt;implicit&gt;, because GCM carries its own integrity check, and that also passes. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -2193,7 +2199,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MAC hmac-sha2-256 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210). The kex: lines of the output show the cipher and MAC that were agreed; with an AES-GCM cipher the MAC shows as &lt;implicit&gt;, because GCM carries its own integrity check, and that also passes. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 

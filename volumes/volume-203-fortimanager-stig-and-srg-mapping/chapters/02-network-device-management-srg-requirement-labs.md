@@ -326,6 +326,8 @@ Before each lab, confirm the baseline: `get system status` on `fmg-203` shows th
    -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
    ```
 
+   Whether the CLI takes this multi-line text inside the quotation marks was not tested on a unit; after setting it, log out and confirm that the whole text appears before logon.
+
    ```text
    config system global
        set pre-login-banner enable

@@ -2599,7 +2599,7 @@ Router STIG all along, in the check and fix text of CISC-RT-000270, but Lab 6.3 
 - Lab 6.3 step 4 lists DISA's fourteen IPv4 bogon prefixes and drops each on the external
   port. The lab leaves out `10.0.0.0/8`, because every lab address is inside
   `10.200.0.0/16`, and its negative test sends `100.64.0.1` in place of `10.0.0.1`.
-- Lab 6.5 step 4 takes the BGP list of CISC-RT-000490, which differs from the ACL list
+- Lab 6.6 step 4 takes the BGP list of CISC-RT-000490, which differs from the ACL list
   (`192.88.99.0/24` in place of `192.0.0.0/24`, `224.0.0.0/4` in place of `/3`), and ends
   with DISA's `permit 0.0.0.0/0 ge 8`; it too leaves out `10.0.0.0/8` in the lab.
 - An audit against the DISA zips in `imports/` found more. Lab 5.2 step 2 now gives the DoD
@@ -2608,7 +2608,7 @@ Router STIG all along, in the check and fix text of CISC-RT-000270, but Lab 6.3 
   does not offer. Lab 6.8 step 3 blocks `239.0.0.0/8` (CISC-RT-000810). Lab 6.3 step 8 names
   the management ports of DISA's outbound example (CISC-RT-000390).
 - Values that DISA gives only as examples are in too, marked as DISA's examples: the SSH
-  MACs and ciphers in the Lab 5.7 positive test (CISC-ND-001200 and CISC-ND-001210), the
+  MAC and ciphers in the Lab 5.7 positive test (CISC-ND-001200 and CISC-ND-001210), the
   Scavenger class at DSCP CS1 and 5 percent in Lab 6.4 step 2 and Lab 6.14 step 3
   (CISC-RT-000780), and the VPLS storm-control rate and range in Lab 6.14 step 2
   (CISC-RT-000700), with a note that FortiSwitch storm control counts packets, not bits.
@@ -2620,6 +2620,15 @@ chapters with `make-xccdf.py`, and the published checklists were updated rule by
 new check and fix text; every rule of each .ckl was compared with the new benchmarks, and
 both formats pass the schema checks of `make-ckl.py`. The release stays V1R1 with the date
 of 2026-12-09.
+
+A review of the change found that Lab 6.6 step 10 edited rule 3 of the prefix list, which
+the new list made a bogon deny, so the step would have let most bogons back in; step 10 now
+narrows the final permit (rule 100) to /24. The review also found that step 11 tests an own
+prefix and an unallocated prefix that no rule rejected (rules 20 and 21 now do), that
+`hmac-sha2-512` is not in the cited Router STIG (it was dropped), and that an AES-GCM
+cipher shows its MAC as `<implicit>` (the Lab 5.7 test now accepts it). Whether
+FortiSwitchOS, FortiAnalyzer, and FortiManager take the multi-line banner inside quotation
+marks was not tested on a unit; the labs say so.
 
 ## Validation and Troubleshooting
 
