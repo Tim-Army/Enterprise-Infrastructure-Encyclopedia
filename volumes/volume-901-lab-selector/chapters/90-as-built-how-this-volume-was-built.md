@@ -522,6 +522,13 @@ classification in STIG Viewer. The lab-scripts README says so, and the published
 FortiSwitch, FortiAnalyzer, and FortiManager checklists carry the marking. The self-test
 still passes its 54 checks.
 
+### The benchmarks open in STIG Viewer, 2026-12-10
+
+The owner opened the XCCDF benchmark files (`.xml`) of the Fortinet STIG packages in STIG
+Viewer with no issue. It is the first time a file written by `make-xccdf.py` was loaded in
+STIG Viewer; the `.ckl` and `.cklb` checklists of `make-ckl.py` have not been opened in it
+yet.
+
 ## Validation and Troubleshooting
 
 To check this volume:
