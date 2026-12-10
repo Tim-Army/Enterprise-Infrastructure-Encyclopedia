@@ -2589,6 +2589,38 @@ under `ASSET` in the .ckl), was empty, because `make-ckl.py` wrote one only when
 and `make-ckl.py` writes it by default. The .ckl still passes the checklist schema check of
 `make-ckl.py`.
 
+### Values from DISA's text in the labs, 2026-12-10
+
+The user noticed that the bogon rule named no bogon addresses, and asked for the list and an
+audit for other values the labs had left out. The bogon list was in DISA's Cisco IOS-XE
+Router STIG all along, in the check and fix text of CISC-RT-000270, but Lab 6.3 wrote only
+`<BOGON_PREFIX>`. Changes in this volume:
+
+- Lab 6.3 step 4 lists DISA's fourteen IPv4 bogon prefixes and drops each on the external
+  port. The lab leaves out `10.0.0.0/8`, because every lab address is inside
+  `10.200.0.0/16`, and its negative test sends `100.64.0.1` in place of `10.0.0.1`.
+- Lab 6.5 step 4 takes the BGP list of CISC-RT-000490, which differs from the ACL list
+  (`192.88.99.0/24` in place of `192.0.0.0/24`, `224.0.0.0/4` in place of `/3`), and ends
+  with DISA's `permit 0.0.0.0/0 ge 8`; it too leaves out `10.0.0.0/8` in the lab.
+- An audit against the DISA zips in `imports/` found more. Lab 5.2 step 2 now gives the DoD
+  Notice and Consent Banner word for word (CISC-ND-000160). Lab 6.5 step 1 gives the
+  180-day key lifetime and names `hmac-sha256` (CISC-RT-000050), which FortiSwitchOS OSPF
+  does not offer. Lab 6.8 step 3 blocks `239.0.0.0/8` (CISC-RT-000810). Lab 6.3 step 8 names
+  the management ports of DISA's outbound example (CISC-RT-000390).
+- Values that DISA gives only as examples are in too, marked as DISA's examples: the SSH
+  MACs and ciphers in the Lab 5.7 positive test (CISC-ND-001200 and CISC-ND-001210), the
+  Scavenger class at DSCP CS1 and 5 percent in Lab 6.4 step 2 and Lab 6.14 step 3
+  (CISC-RT-000780), and the VPLS storm-control rate and range in Lab 6.14 step 2
+  (CISC-RT-000700), with a note that FortiSwitch storm control counts packets, not bits.
+- The Windows 11 screenshots of Lab 4.1 moved from step 5 to a heading after the lab, so the
+  benchmark's fix text for that lab does not carry image lines.
+
+The FortiSwitch, FortiAnalyzer, and FortiManager benchmarks were rebuilt from the lab
+chapters with `make-xccdf.py`, and the published checklists were updated rule by rule to the
+new check and fix text; every rule of each .ckl was compared with the new benchmarks, and
+both formats pass the schema checks of `make-ckl.py`. The release stays V1R1 with the date
+of 2026-12-09.
+
 ## Validation and Troubleshooting
 
 To check this volume:

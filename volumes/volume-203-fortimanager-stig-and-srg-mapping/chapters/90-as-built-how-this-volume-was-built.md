@@ -1142,6 +1142,20 @@ under `ASSET` in the .ckl), was empty, because `make-ckl.py` wrote one only when
 and `make-ckl.py` writes it by default. The .ckl still passes the checklist schema check of
 `make-ckl.py`.
 
+### The DoD banner text in Lab 2.3, 2026-12-10
+
+An audit of the labs against DISA's text found that Lab 2.3 step 2 wrote `<DOD_BANNER>` and
+pointed to the authorizing official, though DISA gives the Standard Mandatory DoD Notice and
+Consent Banner word for word (CISC-ND-000160). The step now carries the full text. Lab 2.2
+step 4 also notes that DISA leaves the session limit to the organization and uses
+`session-limit 2` in its example (CISC-ND-000010).
+
+The FortiSwitch, FortiAnalyzer, and FortiManager benchmarks were rebuilt from the lab
+chapters with `make-xccdf.py`, and the published checklists were updated rule by rule to the
+new check and fix text; every rule of each .ckl was compared with the new benchmarks, and
+both formats pass the schema checks of `make-ckl.py`. The release stays V1R1 with the date
+of 2026-12-09.
+
 ## Validation and Troubleshooting
 
 To check this volume:

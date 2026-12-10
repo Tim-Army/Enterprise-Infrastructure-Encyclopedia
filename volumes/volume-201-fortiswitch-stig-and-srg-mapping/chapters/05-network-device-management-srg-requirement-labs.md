@@ -209,7 +209,25 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
    end
    ```
 
-2. Set the DoD Notice and Consent Banner shown before logon (use the approved text from your authorizing official).
+2. Set the DoD Notice and Consent Banner shown before logon.
+
+   The text is DISA's Standard Mandatory DoD Notice and Consent Banner, as the Cisco STIGs give it (CISC-ND-000160, NDM V3R7), word for word. Put it in place of the placeholder, inside the quotation marks:
+
+   ```text
+   You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+   By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+   -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+   -At any time, the USG may inspect and seize data stored on this IS.
+
+   -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+   -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+   -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+   ```
 
    ```text
    config system global
@@ -551,7 +569,7 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
    end
    ```
 
-**Positive test.** `ssh -vv` from `admin-201` shows an approved cipher and MAC. `snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A <SECRET> -x AES-256 -X <SECRET> 10.200.0.92 1.3.6.1.2.1.1` returns the system group. The `snmpwalk` line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+**Positive test.** `ssh -vv` from `admin-201` shows an approved cipher and MAC. DISA's examples name the MACs `hmac-sha2-256` and `hmac-sha2-512` (CISC-ND-001200) and the ciphers `aes256-ctr`, `aes192-ctr`, and `aes128-ctr` (CISC-ND-001210); the `kex:` lines of the output should show one of each. `snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A <SECRET> -x AES-256 -X <SECRET> 10.200.0.92 1.3.6.1.2.1.1` returns the system group. The `snmpwalk` line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 **Negative test.** Connect with an old cipher (`ssh -c 3des-cbc`) or MAC (`-m hmac-md5`): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 

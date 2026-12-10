@@ -311,18 +311,146 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    end
    ```
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | `0.0.0.0` | `255.0.0.0` | 0.0.0.0/8 |
+   | 2 | `10.0.0.0` | `255.0.0.0` | 10.0.0.0/8 |
+   | 3 | `100.64.0.0` | `255.192.0.0` | 100.64.0.0/10 |
+   | 4 | `127.0.0.0` | `255.0.0.0` | 127.0.0.0/8 |
+   | 5 | `169.254.0.0` | `255.255.0.0` | 169.254.0.0/16 |
+   | 6 | `172.16.0.0` | `255.240.0.0` | 172.16.0.0/12 |
+   | 7 | `192.0.0.0` | `255.255.255.0` | 192.0.0.0/24 |
+   | 8 | `192.0.2.0` | `255.255.255.0` | 192.0.2.0/24 |
+   | 9 | `192.168.0.0` | `255.255.0.0` | 192.168.0.0/16 |
+   | 10 | `198.18.0.0` | `255.254.0.0` | 198.18.0.0/15 |
+   | 11 | `198.51.100.0` | `255.255.255.0` | 198.51.100.0/24 |
+   | 12 | `203.0.113.0` | `255.255.255.0` | 203.0.113.0/24 |
+   | 13 | `224.0.0.0` | `224.0.0.0` | 224.0.0.0/3 |
+   | 14 | `240.0.0.0` | `240.0.0.0` | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, `224.0.0.0 31.255.255.255`, already covers row 14.) Put one ACL policy per prefix on the external port. **In this lab, leave out row 2, `10.0.0.0/8`:** every lab address, including the external peer `rtr-peer-2` and its prefixes, is inside `10.200.0.0/16`, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
    ```text
    config switch acl ingress
-       edit <ID>
+       edit 101
            set ingress-interface <EXTERNAL_PORT>
            config classifier
-               set src-ip-prefix <BOGON_PREFIX> <MASK>
+               set src-ip-prefix 0.0.0.0 255.0.0.0
            end
            config action
                set drop enable
            end
+       next
+       edit 102
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 100.64.0.0 255.192.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 103
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 127.0.0.0 255.0.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 104
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 169.254.0.0 255.255.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 105
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 172.16.0.0 255.240.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 106
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 192.0.0.0 255.255.255.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 107
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 192.0.2.0 255.255.255.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 108
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 192.168.0.0 255.255.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 109
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 198.18.0.0 255.254.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 110
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 198.51.100.0 255.255.255.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 111
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 203.0.113.0 255.255.255.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 112
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 224.0.0.0 224.0.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
+       edit 113
+           set ingress-interface <EXTERNAL_PORT>
+           config classifier
+               set src-ip-prefix 240.0.0.0 240.0.0.0
+           end
+           config action
+               set drop enable
+           end
+       next
    end
    ```
 
@@ -367,11 +495,11 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    end
    ```
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.
 
 **Positive test.** An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from `admin-201` over segment 4 or the out-of-band port.
 
-**Negative test.** From `rtr-peer-2`, send packets with source addresses `10.0.0.1`, `192.168.1.1`, and `127.0.0.1`: each is dropped. From `attacker-201`, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+**Negative test.** From `rtr-peer-2`, send packets with source addresses `100.64.0.1`, `192.168.1.1`, and `127.0.0.1`: each is dropped. (`10.0.0.1` is not a test here, because the lab keeps `10.0.0.0/8` off the list.) From `attacker-201`, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 **Evidence.** The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -399,7 +527,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    end
    ```
 
-2. Apply a weighted QoS policy on the uplink.
+2. Apply a weighted QoS policy on the uplink. DISA's example for CISC-RT-000780 puts flood-prone traffic in a Scavenger class that matches DSCP CS1 (decimal 8) and gives it 5 percent of the bandwidth, with 10 percent for the default class and the rest for the classes that matter. Map DSCP CS1 to the lowest queue and give that queue the smallest weight in the policy.
 
    ```text
    config switch qos qos-policy
@@ -433,7 +561,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
 
 **Configure.**
 
-1. Authenticate OSPF with keys that have lifetimes, on L5.
+1. Authenticate OSPF with keys that have lifetimes, on L5. DISA's Cisco IOS-XE Router STIG (CISC-RT-000050) asks for a FIPS 198-1 algorithm such as `hmac-sha256` and keys with a lifetime of no more than 180 days, so set `<START>` and `<END>` at most 180 days apart, as in Lab 6.9 step 3. FortiSwitchOS OSPF offers MD5 here, not HMAC-SHA-256, which is why this row is rated Partial.
 
    ```text
    config router ospf
@@ -539,7 +667,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    end
    ```
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has `192.88.99.0/24` and not `192.0.0.0/24`, and `224.0.0.0/4` in place of `224.0.0.0/3`. Its full list is `0.0.0.0/8`, `10.0.0.0/8`, `100.64.0.0/10`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.0.2.0/24`, `192.88.99.0/24`, `192.168.0.0/16`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`, `224.0.0.0/4`, and `240.0.0.0/4` (listed twice in the STIG), each with `le 32`, and it ends with `permit 0.0.0.0/0 ge 8`, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. **In this lab, leave out `10.0.0.0/8`:** the peers advertise prefixes inside `10.200.0.0/16`, which that rule would reject; on a real edge, keep it.
 
    ```text
    config router prefix-list
@@ -547,8 +675,75 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            config rule
                edit 1
                    set action deny
-                   set prefix <BOGON_PREFIX> <MASK>
+                   set prefix 0.0.0.0 255.0.0.0
                    set le 32
+               next
+               edit 2
+                   set action deny
+                   set prefix 100.64.0.0 255.192.0.0
+                   set le 32
+               next
+               edit 3
+                   set action deny
+                   set prefix 127.0.0.0 255.0.0.0
+                   set le 32
+               next
+               edit 4
+                   set action deny
+                   set prefix 169.254.0.0 255.255.0.0
+                   set le 32
+               next
+               edit 5
+                   set action deny
+                   set prefix 172.16.0.0 255.240.0.0
+                   set le 32
+               next
+               edit 6
+                   set action deny
+                   set prefix 192.0.2.0 255.255.255.0
+                   set le 32
+               next
+               edit 7
+                   set action deny
+                   set prefix 192.88.99.0 255.255.255.0
+                   set le 32
+               next
+               edit 8
+                   set action deny
+                   set prefix 192.168.0.0 255.255.0.0
+                   set le 32
+               next
+               edit 9
+                   set action deny
+                   set prefix 198.18.0.0 255.254.0.0
+                   set le 32
+               next
+               edit 10
+                   set action deny
+                   set prefix 198.51.100.0 255.255.255.0
+                   set le 32
+               next
+               edit 11
+                   set action deny
+                   set prefix 203.0.113.0 255.255.255.0
+                   set le 32
+               next
+               edit 12
+                   set action deny
+                   set prefix 224.0.0.0 240.0.0.0
+                   set le 32
+               next
+               edit 13
+                   set action deny
+                   set prefix 240.0.0.0 240.0.0.0
+                   set le 32
+               next
+               edit 100
+                   set action permit
+                   set prefix 0.0.0.0 0.0.0.0
+                   set ge 8
+                   set le 32
+               next
            end
    end
    config router bgp
@@ -725,14 +920,14 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    end
    ```
 
-3. Block administratively scoped multicast at the boundary with an ACL.
+3. Block administratively scoped multicast at the boundary with an ACL. The range is `239.0.0.0/8`, as in DISA's example for CISC-RT-000810.
 
    ```text
    config switch acl ingress
        edit <ID>
            set ingress-interface <BOUNDARY_PORT>
            config classifier
-               set dst-ip-prefix <ADMIN_SCOPED_PREFIX> <MASK>
+               set dst-ip-prefix 239.0.0.0 255.0.0.0
            end
            config action
                set drop enable
@@ -1011,7 +1206,7 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
 
    **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets `storm-control broadcast cir 12000000` on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
    ```text
    config switch acl ingress
@@ -1026,7 +1221,7 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
    end
    ```
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 **Positive test.** The edge ACL drops traffic to the core prefix, loose source checking passes a valid source, and the QoS policy keeps critical traffic ahead of bulk.
 

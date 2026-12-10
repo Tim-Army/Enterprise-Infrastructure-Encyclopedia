@@ -342,22 +342,6 @@ a switch as the authenticator.
 
    Lab 202 did not record these Windows steps. The Wired AutoConfig service (`dot3svc`) has to run, or the adapter has no **Authentication** tab and sends no EAP. On that tab, turn on 802.1X with PEAP and EAP-MSCHAPv2, without the Windows sign-in credentials, and give `labtest` as the user. FreeRADIUS as installed by Lab 999.2 answers EAP with the default self-signed certificate of the Ubuntu `ssl-cert` package, so clear the option to verify the server's identity with its certificate. That is for the lab only: in production the supplicant validates a server certificate from a trusted CA ([Lab 7.2](07-aaa-services-srg-requirement-labs.md#lab-72--8021x-on-the-authentication-server-unique-identification-authentication-and-eap-type)). Disable and enable the adapter to start authentication.
 
-   **What Windows 11 shows.** The screenshots below come from a Windows 11 virtual machine that authenticated with PEAP and EAP-MSCHAPv2 to FreeRADIUS, through `hostapd` as the wired authenticator in place of the switch, on 2026-12-09. Two settings on the **Authentication** tab matter. Under **Additional Settings**, choose **User authentication** and save the user's credentials: without them Windows sends the computer's identity (`host/<computer name>`), which RADIUS does not know. And with **Verify the server's identity** cleared, Windows still asks the user once to trust the server's certificate (**Continue connecting?**). The exchange waits until the user clicks **Connect**, and the authenticator meanwhile times out and starts again, so an unattended endpoint never finishes. In production the supplicant validates a server certificate from a trusted CA and shows no such prompt.
-
-   ![Windows network connections window with two adapters. Ethernet0, the 802.1X adapter, shows the status Attempting to authenticate and No network access; Ethernet1 has internet access. A notification for Ethernet reads Action needed, You'll need to sign in or take other action to get full network access, with Sign in and Not now buttons.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-1-action-needed.png)
-
-   ![Windows Settings, Network and internet, Ethernet page. The details belong to the management adapter (IPv4 address 192.168.32.127, gateway 192.168.32.2). Below them the 802.1X network shows Identifying, Connecting, action needed, with a Sign in button.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-2-identifying.png)
-
-   ![Windows network prompt for Unidentified network, Connecting, action needed, asking Continue connecting? If you expect to find Unidentified network in this location, go ahead and connect. A Show certificate details link sits above Connect and Don't connect buttons.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-3-continue-connecting.png)
-
-   ![Windows network prompt for Unidentified network, Connecting, action needed, with a progress bar and the text Verifying your credentials, and a Cancel button.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-4-verifying.png)
-
-   ![The Continue connecting? prompt again, now under the status No internet, action needed, after the authenticator restarted the exchange.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-5-continue-connecting-again.png)
-
-   ![The Verifying your credentials prompt again, under the status No internet, action needed.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-6-verifying-again.png)
-
-   ![Windows network list entry for Unidentified network with the status No internet, signed in. The network is unidentified and has no internet because the test segment had no DHCP server or gateway; signed in means 802.1X succeeded.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-7-signed-in.png)
-
 **Positive test.** Connect the laptop. `diagnose switch 802-1x status` lists the port as authorized, the laptop gets a DHCP address in VLAN 5, and the FreeRADIUS log shows an Access-Accept. Connect the MAB device: it is authorized on its MAC address and lands in VLAN 6.
 
 **Negative test.** Connect a host that has no supplicant and whose MAC address is not in RADIUS. The port stays unauthorized, no DHCP address is issued, and the switch logs the failure. Repeat with a wrong password.
@@ -365,6 +349,24 @@ a switch as the authenticator.
 **Evidence.** `show full-configuration switch interface <PORT_EP1>`, the `802-1x status` output before and after, and the FreeRADIUS Access-Accept and Access-Reject lines.
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
+
+#### What Windows 11 shows in Lab 4.1
+
+The screenshots below come from a Windows 11 virtual machine that authenticated with PEAP and EAP-MSCHAPv2 to FreeRADIUS, through `hostapd` as the wired authenticator in place of the switch, on 2026-12-09. Two settings on the **Authentication** tab matter. Under **Additional Settings**, choose **User authentication** and save the user's credentials: without them Windows sends the computer's identity (`host/<computer name>`), which RADIUS does not know. And with **Verify the server's identity** cleared, Windows still asks the user once to trust the server's certificate (**Continue connecting?**). The exchange waits until the user clicks **Connect**, and the authenticator meanwhile times out and starts again, so an unattended endpoint never finishes. In production the supplicant validates a server certificate from a trusted CA and shows no such prompt.
+
+![Windows network connections window with two adapters. Ethernet0, the 802.1X adapter, shows the status Attempting to authenticate and No network access; Ethernet1 has internet access. A notification for Ethernet reads Action needed, You'll need to sign in or take other action to get full network access, with Sign in and Not now buttons.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-1-action-needed.png)
+
+![Windows Settings, Network and internet, Ethernet page. The details belong to the management adapter (IPv4 address 192.168.32.127, gateway 192.168.32.2). Below them the 802.1X network shows Identifying, Connecting, action needed, with a Sign in button.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-2-identifying.png)
+
+![Windows network prompt for Unidentified network, Connecting, action needed, asking Continue connecting? If you expect to find Unidentified network in this location, go ahead and connect. A Show certificate details link sits above Connect and Don't connect buttons.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-3-continue-connecting.png)
+
+![Windows network prompt for Unidentified network, Connecting, action needed, with a progress bar and the text Verifying your credentials, and a Cancel button.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-4-verifying.png)
+
+![The Continue connecting? prompt again, now under the status No internet, action needed, after the authenticator restarted the exchange.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-5-continue-connecting-again.png)
+
+![The Verifying your credentials prompt again, under the status No internet, action needed.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-6-verifying-again.png)
+
+![Windows network list entry for Unidentified network with the status No internet, signed in. The network is unidentified and has no internet because the test segment had no DHCP server or gateway; signed in means 802.1X succeeded.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-7-signed-in.png)
 
 ### Lab 4.2 — Managed-mode network access control, quarantine, and security attributes
 

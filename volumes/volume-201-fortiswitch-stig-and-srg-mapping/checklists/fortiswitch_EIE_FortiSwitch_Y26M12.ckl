@@ -7461,7 +7461,23 @@ Configure:
            set admin-lockout-duration 900
        end
 
-2. Set the DoD Notice and Consent Banner shown before logon (use the approved text from your authorizing official).
+2. Set the DoD Notice and Consent Banner shown before logon.
+
+   The text is DISA's Standard Mandatory DoD Notice and Consent Banner, as the Cisco STIGs give it (CISC-ND-000160, NDM V3R7), word for word. Put it in place of the placeholder, inside the quotation marks:
+
+       You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+       By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+       -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+       -At any time, the USG may inspect and seize data stored on this IS.
+
+       -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+       -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+       -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
 
        config system global
            set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
@@ -7617,7 +7633,23 @@ Configure:
            set admin-lockout-duration 900
        end
 
-2. Set the DoD Notice and Consent Banner shown before logon (use the approved text from your authorizing official).
+2. Set the DoD Notice and Consent Banner shown before logon.
+
+   The text is DISA's Standard Mandatory DoD Notice and Consent Banner, as the Cisco STIGs give it (CISC-ND-000160, NDM V3R7), word for word. Put it in place of the placeholder, inside the quotation marks:
+
+       You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+       By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+       -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+       -At any time, the USG may inspect and seize data stored on this IS.
+
+       -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+       -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+       -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
 
        config system global
            set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
@@ -7773,7 +7805,23 @@ Configure:
            set admin-lockout-duration 900
        end
 
-2. Set the DoD Notice and Consent Banner shown before logon (use the approved text from your authorizing official).
+2. Set the DoD Notice and Consent Banner shown before logon.
+
+   The text is DISA's Standard Mandatory DoD Notice and Consent Banner, as the Cisco STIGs give it (CISC-ND-000160, NDM V3R7), word for word. Put it in place of the placeholder, inside the quotation marks:
+
+       You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+       By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+       -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+       -At any time, the USG may inspect and seize data stored on this IS.
+
+       -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+       -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+       -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
 
        config system global
            set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
@@ -12380,7 +12428,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -12552,7 +12600,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -12728,7 +12776,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -12904,7 +12952,7 @@ Uses: sw-2048f-1 (FIPS-CC support depends on the model and image; check the Mode
 
 Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. Take a backup first, expect the configuration to be wiped on some releases, and run this lab last.
 
-Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
+Positive test: ssh -vv from admin-201 shows an approved cipher and MAC. DISA's examples name the MACs hmac-sha2-256 and hmac-sha2-512 (CISC-ND-001200) and the ciphers aes256-ctr, aes192-ctr, and aes128-ctr (CISC-ND-001210); the kex: lines of the output should show one of each. snmpwalk -v3 -l authPriv -u lab-snmp -a SHA-256 -A &lt;SECRET&gt; -x AES-256 -X &lt;SECRET&gt; 10.200.0.92 1.3.6.1.2.1.1 returns the system group. The snmpwalk line holds both SNMP secrets, so they show in the terminal and the shell history; treat them as seen and replace them before the baseline is taken again (Lab 999.6 step 1).
 
 Negative test: Connect with an old cipher (ssh -c 3des-cbc) or MAC (-m hmac-md5): the switch refuses. Query with SNMPv2c or with MD5 authentication: the switch refuses.
 
@@ -16904,7 +16952,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -16951,17 +16999,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -16999,7 +17175,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -17127,7 +17303,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -17174,17 +17350,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -17222,7 +17526,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -17352,7 +17656,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -17399,17 +17703,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -17447,7 +17879,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -17574,7 +18006,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -17621,17 +18053,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -17669,7 +18229,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -17795,7 +18355,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -17842,17 +18402,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -17890,7 +18578,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -18020,7 +18708,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -18067,17 +18755,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -18115,7 +18931,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -18247,7 +19063,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -18294,17 +19110,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -18342,7 +19286,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -18474,7 +19418,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -18521,17 +19465,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -18569,7 +19641,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -18695,7 +19767,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -18742,17 +19814,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -18790,7 +19990,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -18916,7 +20116,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -18963,17 +20163,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -19011,7 +20339,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -19139,7 +20467,7 @@ Uses: sw-2048f-1 with L3 to rtr-peer-2 as the external side (uRPF is not support
 
 Positive test: An authorized flow from the external peer to a segment 2 service passes. SSH to the management SVI works only from admin-201 over segment 4 or the out-of-band port.
 
-Negative test: From rtr-peer-2, send packets with source addresses 10.0.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
+Negative test: From rtr-peer-2, send packets with source addresses 100.64.0.1, 192.168.1.1, and 127.0.0.1: each is dropped. (10.0.0.1 is not a test here, because the lab keeps 10.0.0.0/8 off the list.) From attacker-201, send a packet with a spoofed source outside segment 7: the source check drops it. Try SSH to the switch from the external side and from a user VLAN: refused. Try a management connection leaving the switch toward the external side: blocked. Capture on the external link: no IPv6 router advertisements leave.
 
 Evidence: The ACL and interface configuration, counters for each dropped class, and the captures.
 
@@ -19186,17 +20514,145 @@ Configure:
                end
        end
 
-4. Drop bogon sources.
+4. Drop bogon sources. DISA's Cisco IOS-XE Router STIG (CISC-RT-000270, RTR V3R5) gives these IPv4 prefixes as the current bogons in its check and fix text:
+
+   | # | Prefix | Mask | Range |
+   | --- | --- | --- | --- |
+   | 1 | 0.0.0.0 | 255.0.0.0 | 0.0.0.0/8 |
+   | 2 | 10.0.0.0 | 255.0.0.0 | 10.0.0.0/8 |
+   | 3 | 100.64.0.0 | 255.192.0.0 | 100.64.0.0/10 |
+   | 4 | 127.0.0.0 | 255.0.0.0 | 127.0.0.0/8 |
+   | 5 | 169.254.0.0 | 255.255.0.0 | 169.254.0.0/16 |
+   | 6 | 172.16.0.0 | 255.240.0.0 | 172.16.0.0/12 |
+   | 7 | 192.0.0.0 | 255.255.255.0 | 192.0.0.0/24 |
+   | 8 | 192.0.2.0 | 255.255.255.0 | 192.0.2.0/24 |
+   | 9 | 192.168.0.0 | 255.255.0.0 | 192.168.0.0/16 |
+   | 10 | 198.18.0.0 | 255.254.0.0 | 198.18.0.0/15 |
+   | 11 | 198.51.100.0 | 255.255.255.0 | 198.51.100.0/24 |
+   | 12 | 203.0.113.0 | 255.255.255.0 | 203.0.113.0/24 |
+   | 13 | 224.0.0.0 | 224.0.0.0 | 224.0.0.0/3 |
+   | 14 | 240.0.0.0 | 240.0.0.0 | 240.0.0.0/4 |
+
+   The STIG's discussion also counts as bogons the ranges that IANA or a regional Internet registry has not allocated, so the list changes over time: keep it current from IANA's special-purpose and unallocated registries. (Row 13 as DISA writes it, 224.0.0.0 31.255.255.255, already covers row 14.) Put one ACL policy per prefix on the external port. In this lab, leave out row 2, 10.0.0.0/8: every lab address, including the external peer rtr-peer-2 and its prefixes, is inside 10.200.0.0/16, so that row would drop the authorized traffic of the positive test. On a real perimeter, keep all fourteen rows.
 
        config switch acl ingress
-           edit &lt;ID&gt;
+           edit 101
                set ingress-interface &lt;EXTERNAL_PORT&gt;
                config classifier
-                   set src-ip-prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                   set src-ip-prefix 0.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
                end
+           next
+           edit 102
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 100.64.0.0 255.192.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 103
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 127.0.0.0 255.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 104
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 169.254.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 105
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 172.16.0.0 255.240.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 106
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.0.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 107
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.0.2.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 108
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 192.168.0.0 255.255.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 109
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.18.0.0 255.254.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 110
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 198.51.100.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 111
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 203.0.113.0 255.255.255.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 112
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 224.0.0.0 224.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
+           edit 113
+               set ingress-interface &lt;EXTERNAL_PORT&gt;
+               config classifier
+                   set src-ip-prefix 240.0.0.0 240.0.0.0
+               end
+               config action
+                   set drop enable
+               end
+           next
        end
 
 5. Filter ingress traffic to the enclave by service.
@@ -19234,7 +20690,7 @@ Configure:
                set src-check strict
        end
 
-8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below.</ATTRIBUTE_DATA>
+8. For the rows that read "See ... Worksheet" in the workbook (outbound management, IPv6 router advertisements, and management only on the out-of-band interface), apply the ACL or interface setting named in the workbook's worksheet rows for those IDs and confirm with the tests below. For outbound management traffic, DISA's example for CISC-RT-000390 denies TACACS+ (TCP 49), SSH (TCP 22), SNMP (UDP 161), SNMP traps (UDP 162), and syslog (UDP 514) outbound on the external interface, permits the approved services, and denies the rest.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>False_Positives</VULN_ATTRIBUTE>
@@ -19382,7 +20838,7 @@ Configure:
            set database-overflow-max-external-lsa &lt;LSAS&gt;
        end
 
-2. Apply a weighted QoS policy on the uplink.
+2. Apply a weighted QoS policy on the uplink. DISA's example for CISC-RT-000780 puts flood-prone traffic in a Scavenger class that matches DSCP CS1 (decimal 8) and gives it 5 percent of the bandwidth, with 10 percent for the default class and the rest for the classes that matter. Map DSCP CS1 to the lowest queue and give that queue the smallest weight in the policy.
 
        config switch qos qos-policy
            edit &lt;POLICY&gt;
@@ -19537,7 +20993,7 @@ Configure:
            set database-overflow-max-external-lsa &lt;LSAS&gt;
        end
 
-2. Apply a weighted QoS policy on the uplink.
+2. Apply a weighted QoS policy on the uplink. DISA's example for CISC-RT-000780 puts flood-prone traffic in a Scavenger class that matches DSCP CS1 (decimal 8) and gives it 5 percent of the bandwidth, with 10 percent for the default class and the rest for the classes that matter. Map DSCP CS1 to the lowest queue and give that queue the smallest weight in the policy.
 
        config switch qos qos-policy
            edit &lt;POLICY&gt;
@@ -19687,7 +21143,7 @@ The crosswalk says that FortiSwitch meets only part of this requirement. This is
 					<ATTRIBUTE_DATA>Lab 6.5 of Volume CCI, Chapter 06: Routing protocol and gateway redundancy authentication.
 
 Configure:
-1. Authenticate OSPF with keys that have lifetimes, on L5.
+1. Authenticate OSPF with keys that have lifetimes, on L5. DISA's Cisco IOS-XE Router STIG (CISC-RT-000050) asks for a FIPS 198-1 algorithm such as hmac-sha256 and keys with a lifetime of no more than 180 days, so set &lt;START&gt; and &lt;END&gt; at most 180 days apart, as in Lab 6.9 step 3. FortiSwitchOS OSPF offers MD5 here, not HMAC-SHA-256, which is why this row is rated Partial.
 
        config router ospf
            config interface
@@ -19857,7 +21313,7 @@ If the positive test or the negative test does not give the result that is descr
 					<ATTRIBUTE_DATA>Lab 6.5 of Volume CCI, Chapter 06: Routing protocol and gateway redundancy authentication.
 
 Configure:
-1. Authenticate OSPF with keys that have lifetimes, on L5.
+1. Authenticate OSPF with keys that have lifetimes, on L5. DISA's Cisco IOS-XE Router STIG (CISC-RT-000050) asks for a FIPS 198-1 algorithm such as hmac-sha256 and keys with a lifetime of no more than 180 days, so set &lt;START&gt; and &lt;END&gt; at most 180 days apart, as in Lab 6.9 step 3. FortiSwitchOS OSPF offers MD5 here, not HMAC-SHA-256, which is why this row is rated Partial.
 
        config router ospf
            config interface
@@ -20059,15 +21515,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -20321,15 +21844,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -20585,15 +22175,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -20849,15 +22506,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -21113,15 +22837,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -21377,15 +23168,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -21639,15 +23497,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -21903,15 +23828,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -22167,15 +24159,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -22433,15 +24492,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -22695,15 +24821,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -22959,15 +25152,82 @@ Configure:
            end
        end
 
-4. Reject bogon and own-AS prefixes with a prefix list.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has 192.88.99.0/24 and not 192.0.0.0/24, and 224.0.0.0/4 in place of 224.0.0.0/3. Its full list is 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.18.0.0/15, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, and 240.0.0.0/4 (listed twice in the STIG), each with le 32, and it ends with permit 0.0.0.0/0 ge 8, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. In this lab, leave out 10.0.0.0/8: the peers advertise prefixes inside 10.200.0.0/16, which that rule would reject; on a real edge, keep it.
 
        config router prefix-list
            edit PREFIX_FILTER
                config rule
                    edit 1
                        set action deny
-                       set prefix &lt;BOGON_PREFIX&gt; &lt;MASK&gt;
+                       set prefix 0.0.0.0 255.0.0.0
                        set le 32
+                   next
+                   edit 2
+                       set action deny
+                       set prefix 100.64.0.0 255.192.0.0
+                       set le 32
+                   next
+                   edit 3
+                       set action deny
+                       set prefix 127.0.0.0 255.0.0.0
+                       set le 32
+                   next
+                   edit 4
+                       set action deny
+                       set prefix 169.254.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 5
+                       set action deny
+                       set prefix 172.16.0.0 255.240.0.0
+                       set le 32
+                   next
+                   edit 6
+                       set action deny
+                       set prefix 192.0.2.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 7
+                       set action deny
+                       set prefix 192.88.99.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 8
+                       set action deny
+                       set prefix 192.168.0.0 255.255.0.0
+                       set le 32
+                   next
+                   edit 9
+                       set action deny
+                       set prefix 198.18.0.0 255.254.0.0
+                       set le 32
+                   next
+                   edit 10
+                       set action deny
+                       set prefix 198.51.100.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 11
+                       set action deny
+                       set prefix 203.0.113.0 255.255.255.0
+                       set le 32
+                   next
+                   edit 12
+                       set action deny
+                       set prefix 224.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 13
+                       set action deny
+                       set prefix 240.0.0.0 240.0.0.0
+                       set le 32
+                   next
+                   edit 100
+                       set action permit
+                       set prefix 0.0.0.0 0.0.0.0
+                       set ge 8
+                       set le 32
+                   next
                end
        end
        config router bgp
@@ -23361,13 +25621,13 @@ Configure:
            end
        end
 
-3. Block administratively scoped multicast at the boundary with an ACL.
+3. Block administratively scoped multicast at the boundary with an ACL. The range is 239.0.0.0/8, as in DISA's example for CISC-RT-000810.
 
        config switch acl ingress
            edit &lt;ID&gt;
                set ingress-interface &lt;BOUNDARY_PORT&gt;
                config classifier
-                   set dst-ip-prefix &lt;ADMIN_SCOPED_PREFIX&gt; &lt;MASK&gt;
+                   set dst-ip-prefix 239.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
@@ -23531,13 +25791,13 @@ Configure:
            end
        end
 
-3. Block administratively scoped multicast at the boundary with an ACL.
+3. Block administratively scoped multicast at the boundary with an ACL. The range is 239.0.0.0/8, as in DISA's example for CISC-RT-000810.
 
        config switch acl ingress
            edit &lt;ID&gt;
                set ingress-interface &lt;BOUNDARY_PORT&gt;
                config classifier
-                   set dst-ip-prefix &lt;ADMIN_SCOPED_PREFIX&gt; &lt;MASK&gt;
+                   set dst-ip-prefix 239.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
@@ -23705,13 +25965,13 @@ Configure:
            end
        end
 
-3. Block administratively scoped multicast at the boundary with an ACL.
+3. Block administratively scoped multicast at the boundary with an ACL. The range is 239.0.0.0/8, as in DISA's example for CISC-RT-000810.
 
        config switch acl ingress
            edit &lt;ID&gt;
                set ingress-interface &lt;BOUNDARY_PORT&gt;
                config classifier
-                   set dst-ip-prefix &lt;ADMIN_SCOPED_PREFIX&gt; &lt;MASK&gt;
+                   set dst-ip-prefix 239.0.0.0 255.0.0.0
                end
                config action
                    set drop enable
@@ -27431,7 +29691,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -27444,7 +29704,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -27594,7 +29854,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -27607,7 +29867,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -27757,7 +30017,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -27770,7 +30030,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -27920,7 +30180,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -27933,7 +30193,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -28083,7 +30343,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -28096,7 +30356,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -28244,7 +30504,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -28257,7 +30517,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -28405,7 +30665,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -28418,7 +30678,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -28570,7 +30830,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -28583,7 +30843,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -28733,7 +30993,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -28746,7 +31006,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -28894,7 +31154,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -28907,7 +31167,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -29055,7 +31315,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29068,7 +31328,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -29218,7 +31478,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29231,7 +31491,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
@@ -29381,7 +31641,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29394,7 +31654,7 @@ Configure:
                end
        end
 
-3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook.
+3. Apply a QoS policy to favor mission-critical traffic, using the QoS sample in the workbook. As in Lab 6.4 step 2, DISA's example (CISC-RT-000780) keeps a Scavenger class, DSCP CS1, at 5 percent.
 
 FortiSwitch has no setting that meets this requirement. The steps above set up what the lab tests.</ATTRIBUTE_DATA>
 				</STIG_DATA>
