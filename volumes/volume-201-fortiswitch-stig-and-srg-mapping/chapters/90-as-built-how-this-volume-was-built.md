@@ -737,7 +737,7 @@ python scripts/python/export_srg_workbook.py
 writes it to `data/<chapter>-<suffix>.csv`, then inserts or refreshes the
 download link on the line before the table. `export_srg_workbook.py` reads the
 workbook with `openpyxl` and writes three CSV files, one each for the
-crosswalk (438 rows, 20 columns), prerequisites (17 rows), and model support
+crosswalk (376 rows, 22 columns), prerequisites (16 rows), and model support
 (235 rows). It also fills `scripts/python/srg_workbook_page.html.tpl` to
 produce `publishing/interactive/fortiswitch-srg-crosswalk.html`, a
 self-contained page with search, filters (severity, SRG, origin, CLI
@@ -2698,14 +2698,19 @@ A review of the change found more to correct:
   Chapter 08 cabling step lost a word, the `gw-201` row of Chapter 999 had a dash
   in an empty cell, and a Chapter 01 sentence still said P1 to P15 were Chapter
   02's table unchanged while also saying P7 was dropped. All are corrected.
-- The row counts under *Validation and Troubleshooting* now match the change.
+- The row counts under *Validation and Troubleshooting* and in the description
+  of `export_srg_workbook.py` now match the change.
+- A second review found that Chapter 04 still said `FortiGate:` commands are
+  entered on `fgt-201`, the index still listed FortiLink-managed switch
+  evidence, and a workbook note still described FortiLink Secure Fabric
+  encryption. All three are removed.
 
 ## Validation and Troubleshooting
 
 To check this volume:
 
 - **Row counts.** Chapter 01 has 197 feature rows, Chapter 02 has 152
-  crosswalk rows, and Chapter 03 has 142. The CSV files must match: run
+  crosswalk rows, and Chapter 03 has 141. The CSV files must match: run
   `python scripts/python/export_srg_tables.py` and confirm a clean `git status`
   afterward.
 - **Workbook exports.** Run `python scripts/python/export_srg_workbook.py`. It

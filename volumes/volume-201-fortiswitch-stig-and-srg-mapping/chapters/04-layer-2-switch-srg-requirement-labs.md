@@ -43,7 +43,7 @@ A **requirement lab** configures the FortiSwitch setting, proves it with a posit
 
 ## Implementation and Automation
 
-Each lab lists its commands in the order to enter them. Commands come from the crosswalk workbook (Chapter 01's FortiSwitchOS 7.6.7 syntax) with the lab's values substituted: `<PORT_EP1>`, `<PORT_EP2>`, `<PORT_TRUNK>`, and `<PORT_UNUSED>` are the port names you wrote in your lab notes in Chapter 999, VLAN 5 is the user VLAN, VLAN 99 the native VLAN, VLAN 60 the unused VLAN, and VLAN 4 the management VLAN. Commands that begin with `FortiGate:` in the workbook are entered on `fgt-201`.
+Each lab lists its commands in the order to enter them. Commands come from the crosswalk workbook (Chapter 01's FortiSwitchOS 7.6.7 syntax) with the lab's values substituted: `<PORT_EP1>`, `<PORT_EP2>`, `<PORT_TRUNK>`, and `<PORT_UNUSED>` are the port names you wrote in your lab notes in Chapter 999, VLAN 5 is the user VLAN, VLAN 99 the native VLAN, VLAN 60 the unused VLAN, and VLAN 4 the management VLAN.
 
 Save the evidence for each lab in `evidence/<lab>/<date>/` on `admin-201`, as Chapter 999 describes.
 

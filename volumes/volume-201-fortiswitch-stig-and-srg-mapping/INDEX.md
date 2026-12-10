@@ -31,7 +31,6 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **ESXi 7, 8, and 9 virtual machine automation** — [Chapter 09](chapters/09-esxi-7-8-and-9-lab-virtual-machine-automation.md)
 - **Evidence folder for a lab run** — [Chapter 999](chapters/999-shared-lab-infrastructure.md)
 - **FIPS-CC mode, strong ciphers, and SNMPv3 lab** — [Chapter 05](chapters/05-network-device-management-srg-requirement-labs.md)
-- **FortiLink-managed switch evidence** — [Chapter 01](chapters/01-fortiswitch-feature-version-and-srg-map.md)
 - **FortiSwitch and Cisco switch STIG crosswalk (SRG-based alignment)** — [Chapter 02](chapters/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk.md)
 - **FortiSwitch feature, version, and SRG map** — [Volume CLXXII Chapter 10](../volume-172-disa-srgs-and-stigs/chapters/10-fortinet-products-stigs-and-srg-mapping.md), [Chapter 01](chapters/01-fortiswitch-feature-version-and-srg-map.md)
 - **FortiSwitchOS feature matrix** — [Chapter 01](chapters/01-fortiswitch-feature-version-and-srg-map.md)
