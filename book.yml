@@ -79,7 +79,7 @@ volumes:
     number: "III"
     slug: volume-003-cisco-enterprise-networking
     title: "Cisco Enterprise Networking"
-    chapter_count: 13
+    chapter_count: 14
     build_eligible: true
     chapters:
       - id: 01
@@ -118,6 +118,9 @@ volumes:
       - id: 12
         title: "Chapter 12: CCNA Labs — IP Routing"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/12-ccna-ip-routing-labs.md
+      - id: 13
+        title: "Chapter 13: CCNA Labs — Network Services and Security"
+        path: volumes/volume-003-cisco-enterprise-networking/chapters/13-ccna-network-services-and-security-labs.md
       - id: 999
         title: "Chapter 999: CCNA Lab Infrastructure"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/999-ccna-lab-infrastructure.md

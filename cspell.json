@@ -20,6 +20,8 @@
     "RTRID",
     "DROTHER",
     "STATECHANGE",
+    "IPACCESSLOGP",
+    "udhcpd",
     "Urls"
   ],
   "words": [

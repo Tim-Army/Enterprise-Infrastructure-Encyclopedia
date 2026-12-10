@@ -16,10 +16,10 @@
 ### What this chapter is for
 
 This volume is planned to hold labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10
-to 14, one chapter for each of the five domains of its exam topics. Chapters 10 to 12 are
-written, and Chapters 13 and 14 are planned. This chapter comes first because every lab
-starts from the state it builds: the topology, its addresses, and its baseline. The lab
-numbers this chapter names from Chapter 13 on are the planned ones.
+to 14, one chapter for each of the five domains of its exam topics. Chapters 10 to 13 are
+written, and Chapter 14 is planned. This chapter comes first because every lab starts from
+the state it builds: the topology, its addresses, and its baseline. The lab numbers this
+chapter names from Chapter 14 on are the planned ones.
 
 The exam topics come from Cisco's *Implementing and Administering Cisco Solutions (200-301
 CCNA) v2.0* exam topics document. The [README](../README.md) of this volume records the
@@ -237,9 +237,9 @@ Lab 999.1 adds a route to `172.16.0.0/16` through `10.200.0.76` on gw-201 and on
 and r1 routes the management VLAN, `172.16.99.0/24`, without translation. The reused servers
 accept `172.16.99.0/24` and `10.200.0.76` as clients.
 
-PAT, from the NAT lab, translates only the user VLANs 10, 20, and 30 to `10.200.0.76`. In the
-baseline the switches reach the shared lab through r1 by their VLAN 99 addresses; r2, sw2, and
-sw3 reach r1 only on VLAN 99 until the routing labs add OSPF.
+PAT, from the NAT lab (Lab 13.3), translates only the user VLANs 10, 20, and 30 to
+`10.200.0.76`. In the baseline the switches reach the shared lab through r1 by their VLAN 99
+addresses; r2, sw2, and sw3 reach r1 only on VLAN 99 until the routing labs add OSPF.
 
 IPv6 stays inside the CCNA lab. The plan reserves `fd00:db8:201::30c` for r1's uplink, which
 Lab 999.3 sets; the shared lab has no IPv6 route to the CCNA lab.
@@ -644,7 +644,7 @@ consoles, and `platform.txt` lists what the switch image accepted.
    `172.16.0.0/16`. Its gateway answers once a lab gives VLAN 30 one: r1's `e0/2.30` in Lab
    10.6, or the VRRP lab. If the NAT link already has an address, the `dhclient` line does
    no harm; if neither client exists, bring the link up with the image's network settings.
-   Lab 10.6 queries the zone, and the DNS lab of Chapter 13 (objective 4.4) builds on it. On
+   Lab 10.6 queries the zone, and the DNS lab of Chapter 13 (Lab 13.4) builds on it. On
    Packet Tracer, srv3 is a Server with no NAT link: turn on its DNS service and add the A
    records `srv3.ccna.lab` and `r1.ccna.lab`.
 6. Save the configuration of every device (`copy running-config startup-config`).
