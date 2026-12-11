@@ -23,13 +23,13 @@ The crosswalk lists 29 distinct Layer 2 Switch SRG requirements. Each one has a 
 | Lab | Requirements | Kind |
 | --- | --- | --- |
 | 4.1 | 1 | Requirement lab: Authenticate every endpoint (802.1X and MAC authentication bypass) |
-| 4.3 | 4 | Requirement lab: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence |
-| 4.4 | 4 | Requirement lab: Flood control: storm control, unknown unicast, multicast snooping, and QoS |
-| 4.5 | 3 | Requirement lab: DHCP snooping, dynamic ARP inspection, and IP source guard |
-| 4.6 | 8 | Requirement lab: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN |
-| 4.7 | 5 | Requirement lab: Fail secure, alternate paths, non-essential capabilities, and secure settings |
-| 4.8 | 2 | Requirement lab: Session capture and real-time viewing with port mirroring (SPAN) |
-| 4.9 | 2 | Gap lab: Gaps: VTP and UDLD |
+| 4.2 | 4 | Requirement lab: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence |
+| 4.3 | 4 | Requirement lab: Flood control: storm control, unknown unicast, multicast snooping, and QoS |
+| 4.4 | 3 | Requirement lab: DHCP snooping, dynamic ARP inspection, and IP source guard |
+| 4.5 | 8 | Requirement lab: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN |
+| 4.6 | 5 | Requirement lab: Fail secure, alternate paths, non-essential capabilities, and secure settings |
+| 4.7 | 2 | Requirement lab: Session capture and real-time viewing with port mirroring (SPAN) |
+| 4.8 | 2 | Gap lab: Gaps: VTP and UDLD |
 
 A **requirement lab** configures the FortiSwitch setting, proves it with a positive test, and proves the control with a negative test. A **gap lab** covers requirements that FortiSwitch cannot meet (alignment *Not supported* or *Not applicable* in the crosswalk): it proves the setting is absent, applies the nearest compensating control, and records the disposition and residual risk.
 
@@ -365,7 +365,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
 ![Windows network list entry for Unidentified network with the status No internet, signed in. The network is unidentified and has no internet because the test segment had no DHCP server or gateway; signed in means 802.1X succeeded.](../../../diagrams/volume-201-fortiswitch-stig-and-srg-mapping/chapter-04-windows-8021x-7-signed-in.png)
 
-### Lab 4.3 — Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence
+### Lab 4.2 — Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence
 
 **Goal.** Show that spanning tree cannot be taken over from an access port or an unexpected uplink, and that loops and one-way blocking ports are contained.
 
@@ -429,7 +429,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
 
-### Lab 4.4 — Flood control: storm control, unknown unicast, multicast snooping, and QoS
+### Lab 4.3 — Flood control: storm control, unknown unicast, multicast snooping, and QoS
 
 **Goal.** Show that broadcast, unknown unicast, and multicast floods are limited at the host port, that multicast is not flooded to every port, and that excess bandwidth cannot starve other traffic.
 
@@ -504,7 +504,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
 
-### Lab 4.5 — DHCP snooping, dynamic ARP inspection, and IP source guard
+### Lab 4.4 — DHCP snooping, dynamic ARP inspection, and IP source guard
 
 **Goal.** Show that only the trusted port can serve DHCP, that forged ARP replies are dropped, and that a host cannot source traffic from an address it was not given.
 
@@ -561,7 +561,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
 
-### Lab 4.6 — VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN
+### Lab 4.5 — VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN
 
 **Goal.** Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -641,7 +641,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
 
-### Lab 4.7 — Fail secure, alternate paths, non-essential capabilities, and secure settings
+### Lab 4.6 — Fail secure, alternate paths, non-essential capabilities, and secure settings
 
 **Goal.** Show that the switch fails to a defined state, keeps working over a surviving link, runs only the services it needs, and authenticates its neighbors where the requirement asks.
 
@@ -722,7 +722,7 @@ The row for the DoD security configuration settings (`SRG-NET-000512-L2S-000100`
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
 
-### Lab 4.8 — Session capture and real-time viewing with port mirroring (SPAN)
+### Lab 4.7 — Session capture and real-time viewing with port mirroring (SPAN)
 
 **Goal.** Show that an authorized administrator can select one user's session, capture it, and watch it in real time from a separate monitoring component.
 
@@ -762,7 +762,7 @@ Both requirements come from the Cisco rules `CISC-L2-000060` and `CISC-L2-000070
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
 
-### Lab 4.9 — Gaps: VTP and UDLD
+### Lab 4.8 — Gaps: VTP and UDLD
 
 **Goal.** Confirm that FortiSwitchOS has no VTP and no UDLD, apply the nearest compensating control, and record the disposition.
 
@@ -816,7 +816,7 @@ Both requirements come from the Cisco rules `CISC-L2-000060` and `CISC-L2-000070
 
 ## Lab Verification
 
-Complete this sign-off once Labs 4.1 to 4.9 have been run end to end, including each negative test. Until then, the labs are unverified, and the commands in this chapter come from the workbook's CLI-checked syntax and have not been run in this lab.
+Complete this sign-off once Labs 4.1 to 4.8 have been run end to end, including each negative test. Until then, the labs are unverified, and the commands in this chapter come from the workbook's CLI-checked syntax and have not been run in this lab.
 
 - **Lab verified by:** *pending*
 - **Date:** *pending*
@@ -878,9 +878,9 @@ Spanning Tree Protocol (STP) does not provide any means for the network administ
 
 The root guard feature provides a way to enforce the root bridge placement in the network. If the bridge receives superior STP Bridge Protocol Data Units (BPDUs) on a root guard-enabled port, root guard moves this port to a root-inconsistent STP state and no traffic can be forwarded across this port while it is in this state. To enforce the position of the root bridge it is imperative that root guard is enabled on all ports where the root bridge should never appear.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
 
 **CCIs:**
 
@@ -907,9 +907,9 @@ The root guard feature provides a way to enforce the root bridge placement in th
 
 If a rogue switch is introduced into the topology and transmits a Bridge Protocol Data Unit (BPDU) with a lower bridge priority than the existing root bridge, it will become the new root bridge and cause a topology change, rendering the network in a suboptimal state. The STP PortFast BPDU guard enhancement allows network designers to enforce the STP domain borders and keep the active topology predictable. The devices behind the ports that have STP PortFast enabled are not able to influence the STP topology. At the reception of BPDUs, the BPDU guard operation disables the port that has PortFast configured. The BPDU guard transitions the port into errdisable state and sends a log message.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
 
 **CCIs:**
 
@@ -936,9 +936,9 @@ If a rogue switch is introduced into the topology and transmits a Bridge Protoco
 
 The Spanning Tree Protocol (STP) loop guard feature provides additional protection against STP loops. An STP loop is created when an STP blocking port in a redundant topology erroneously transitions to the forwarding state. In its operation, STP relies on continuous reception and transmission of BPDUs based on the port role. The designated port transmits BPDUs, and the non-designated port receives BPDUs. When one of the ports in a physically redundant topology no longer receives BPDUs, the STP conceives that the topology is loop free. Eventually, the blocking port from the alternate or backup port becomes a designated port and moves to a forwarding state. This situation creates a loop. The loop guard feature makes additional checks. If BPDUs are not received on a non-designated port and loop guard is enabled, that port is moved into the STP loop-inconsistent blocking state.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
 
 **CCIs:**
 
@@ -965,9 +965,9 @@ The Spanning Tree Protocol (STP) loop guard feature provides additional protecti
 
 Spanning Tree Protocol (STP) is implemented on bridges and switches to prevent layer 2 loops when a broadcast domain spans multiple bridges and switches and when redundant links are provisioned to provide high availability in case of link failures. Convergence time can be significantly reduced using Rapid STP (802.1w) instead of STP (802.1d), resulting in improved availability. Rapid STP should be deployed by implementing either Rapid Per-VLAN-Spanning-Tree (Rapid-PVST) or Multiple Spanning-Tree Protocol (MSTP), the latter scales much better when there are many VLANs.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.3](#lab-43--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
+**Fix Text:** *Configure* of [Lab 4.2](#lab-42--spanning-tree-protections-root-guard-bpdu-guard-loop-guard-and-rapid-convergence).
 
 **CCIs:**
 
@@ -996,9 +996,9 @@ Spanning Tree Protocol (STP) is implemented on bridges and switches to prevent l
 
 A traffic storm occurs when packets flood a LAN, creating excessive traffic and degrading network performance. Traffic storm control prevents network disruption by suppressing ingress traffic when the number of packets reaches a configured threshold levels. Traffic storm control monitors ingress traffic levels on a port and drops traffic when the number of packets reaches the configured threshold level during any one-second interval.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
 
 **CCIs:**
 
@@ -1027,9 +1027,9 @@ A traffic storm occurs when packets flood a LAN, creating excessive traffic and 
 
 Access layer switches use the Content Addressable Memory (CAM) table to direct traffic to specific ports based on the VLAN number and the destination MAC address of the frame. When a router has an Address Resolution Protocol (ARP) entry for a destination host and forwards it to the access layer switch and there is no entry corresponding to the frame's destination MAC address in the incoming VLAN, the frame will be sent to all forwarding ports within the respective VLAN, which causes flooding. Large amounts of flooded traffic can saturate low-bandwidth links, causing network performance issues or complete connectivity outage to the connected devices. Unknown unicast flooding has been a nagging problem in networks that have asymmetric routing and default timers. To mitigate the risk of a connectivity outage, the Unknown Unicast Flood Blocking (UUFB) feature must be implemented on all access layer switches. The UUFB feature will block unknown unicast traffic flooding and only permit egress traffic with MAC addresses that are known to exit on the port.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
 
 **CCIs:**
 
@@ -1056,9 +1056,9 @@ Access layer switches use the Content Addressable Memory (CAM) table to direct t
 
 IGMP and MLD snooping provides a way to constrain multicast traffic at Layer 2. By monitoring the IGMP or MLD membership reports sent by hosts within a VLAN, the snooping application can set up Layer 2 multicast forwarding tables to deliver specific multicast traffic only to interfaces connected to hosts interested in receiving the traffic, thereby significantly reducing the volume of multicast traffic that would otherwise flood the VLAN.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
 
 **CCIs:**
 
@@ -1089,9 +1089,9 @@ Denial of service is a condition when a resource is not available for legitimate
 
 Measures to mitigate the effects of a successful volumetric attack must be taken to ensure that sufficient capacity is available for mission-critical traffic. Managing capacity may include, for example, establishing selected network usage priorities or quotas and enforcing them using rate limiting, Quality of Service (QoS), or other resource reservation control methods. These measures may also mitigate the effects of sudden decreases in network capacity that are the result of accidental or intentional physical damage to telecommunications facilities (such as cable cuts or weather-related outages).
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.4](#lab-44--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
+**Fix Text:** *Configure* of [Lab 4.3](#lab-43--flood-control-storm-control-unknown-unicast-multicast-snooping-and-qos).
 
 **CCIs:**
 
@@ -1122,9 +1122,9 @@ In an enterprise network, devices under administrative control are trusted sourc
 
 The DHCP snooping feature validates DHCP messages received from untrusted sources and filters out invalid messages as well as rate-limits DHCP traffic from trusted and untrusted sources. DHCP snooping feature builds and maintains a binding database, which contains information about untrusted hosts with leased IP addresses, and it utilizes the database to validate subsequent requests from untrusted hosts. Other security features, such as IP Source Guard and Dynamic Address Resolution Protocol (ARP) Inspection (DAI), also use information stored in the DHCP snooping binding database. Hence, it is imperative that the DHCP snooping feature is enabled on all VLANs.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
+**Fix Text:** *Configure* of [Lab 4.4](#lab-44--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
 
 **CCIs:**
 
@@ -1151,9 +1151,9 @@ The DHCP snooping feature validates DHCP messages received from untrusted source
 
 DAI intercepts Address Resolution Protocol (ARP) requests and verifies that each of these packets has a valid IP-to-MAC address binding before updating the local ARP cache and before forwarding the packet to the appropriate destination. Invalid ARP packets are dropped and logged. DAI determines the validity of an ARP packet based on valid IP-to-MAC address bindings stored in the DHCP snooping binding database. If the ARP packet is received on a trusted interface, the switch forwards the packet without any checks. On untrusted interfaces, the switch forwards the packet only if it is valid.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
+**Fix Text:** *Configure* of [Lab 4.4](#lab-44--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
 
 **CCIs:**
 
@@ -1180,9 +1180,9 @@ DAI intercepts Address Resolution Protocol (ARP) requests and verifies that each
 
 IP Source Guard provides source IP address filtering on a Layer 2 port to prevent a malicious host from impersonating a legitimate host by assuming the legitimate host's IP address. The feature uses dynamic DHCP snooping and static IP source binding to match IP addresses to hosts on untrusted Layer 2 access ports. Initially, all IP traffic on the protected port is blocked except for DHCP packets. After a client receives an IP address from the DHCP server, or after static IP source binding is configured by the administrator, all traffic with that IP source address is permitted from that client. Traffic from other hosts is denied. This filtering limits a host's ability to attack the network by claiming a neighbor host's IP address.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.4](#lab-44--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.5](#lab-45--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
+**Fix Text:** *Configure* of [Lab 4.4](#lab-44--dhcp-snooping-dynamic-arp-inspection-and-ip-source-guard).
 
 **CCIs:**
 
@@ -1209,9 +1209,9 @@ IP Source Guard provides source IP address filtering on a Layer 2 port to preven
 
 Double encapsulation can be initiated by an attacker who has access to a switch port belonging to the native VLAN of the trunk port. Knowing the victim's MAC address and with the victim attached to a different switch belonging to the same trunk group, thereby requiring the trunk link and frame tagging, the malicious user can begin the attack by sending frames with two sets of tags. The outer tag that will have the attacker's VLAN ID (probably the well-known and omnipresent default VLAN) is stripped off by the switch, and the inner tag that will have the victim's VLAN ID is used by the switch as the next hop and sent out the trunk port.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1240,9 +1240,9 @@ Double encapsulation can be initiated by an attacker who has access to a switch 
 
 In a VLAN-based network, switches use the default VLAN (i.e., VLAN 1) for in-band management and to communicate with other networking devices using Spanning-Tree Protocol (STP), Dynamic Trunking Protocol (DTP), VLAN Trunking Protocol (VTP), and Port Aggregation Protocol (PAgP)—all untagged traffic. As a consequence, the default VLAN may unwisely span the entire network if not appropriately pruned. If its scope is large enough, the risk of compromise can increase significantly.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1271,9 +1271,9 @@ In a VLAN-based network, switches use the default VLAN (i.e., VLAN 1) for in-ban
 
 Double encapsulation can be initiated by an attacker who has access to a switch port belonging to the native VLAN of the trunk port. Knowing the victim’s MAC address and with the victim attached to a different switch belonging to the same trunk group, thereby requiring the trunk link and frame tagging, the malicious user can begin the attack by sending frames with two sets of tags. The outer tag that will have the attacker’s VLAN ID (probably the well-known and omnipresent default VLAN) is stripped off by the switch, and the inner tag that will have the victim’s VLAN ID is used by the switch as the next hop and sent out the trunk port.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1302,9 +1302,9 @@ Double encapsulation can be initiated by an attacker who has access to a switch 
 
 VLAN hopping can be initiated by an attacker who has access to a switch port belonging to the same VLAN as the native VLAN of the trunk link connecting to another switch that the victim is connected to. If the attacker knows the victim’s MAC address, it can forge a frame with two 802.1q tags and a layer 2 header with the destination address of the victim. Since the frame will ingress the switch from a port belonging to its native VLAN, the trunk port connecting to the victim’s switch will simply remove the outer tag because native VLAN traffic is to be untagged. The switch will forward the frame on to the trunk link unaware of the inner tag with a VLAN ID of which the victim’s  switch port is a member.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1333,9 +1333,9 @@ VLAN hopping can be initiated by an attacker who has access to a switch port bel
 
 The default VLAN (i.e., VLAN 1) is a special VLAN used for control plane traffic such as Spanning-Tree Protocol (STP), Dynamic Trunking Protocol (DTP), VLAN Trunking Protocol (VTP), and Port Aggregation Protocol (PAgP). VLAN 1 is enabled on all trunks and ports by default. With larger campus networks, care needs to be taken about the diameter of the STP domain for the default VLAN. Instability in one part of the network could affect the default VLAN, thereby influencing control-plane stability and therefore STP stability for all other VLANs.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1364,9 +1364,9 @@ The default VLAN (i.e., VLAN 1) is a special VLAN used for control plane traffic
 
 When trunk negotiation is enabled dynamically via features such as Dynamic Trunk Protocol (DTP) or similar, considerable time can be spent negotiating trunk settings (802.1q or ISL) when a node or interface is restored. While this negotiation is happening, traffic is dropped because the link is up from a layer 2 perspective. Packet loss can be eliminated by setting the interface statically to trunk mode, thereby avoiding dynamic trunk protocol negotiation and significantly reducing any outage when restoring a failed link or switch.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1395,9 +1395,9 @@ When trunk negotiation is enabled dynamically via features such as Dynamic Trunk
 
 It is possible that a disabled port that is assigned to a user or management VLAN becomes enabled by accident or by an attacker and as a result gains access to that VLAN as a member.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1426,9 +1426,9 @@ It is possible that a disabled port that is assigned to a user or management VLA
 
 Switches use the default VLAN (i.e., VLAN 1) for in-band management and to communicate with directly connected switches using Spanning-Tree Protocol (STP), Dynamic Trunking Protocol (DTP), VLAN Trunking Protocol (VTP), and Port Aggregation Protocol (PAgP)—all untagged traffic. As a consequence, the default VLAN may unwisely span the entire network if not appropriately pruned. If its scope is large enough, the risk of compromise can increase significantly.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.6](#lab-46--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
+**Fix Text:** *Configure* of [Lab 4.5](#lab-45--vlan-hygiene-access-ports-native-vlans-trunk-pruning-unused-ports-and-management-vlan).
 
 **CCIs:**
 
@@ -1461,9 +1461,9 @@ If the device fails, it must not fail in a manner that will allow unauthorized a
 
 An example is a firewall that blocks all traffic rather than allowing all traffic when a firewall component fails (e.g., fail closed and do not forward traffic). This prevents an attacker from forcing a failure of the system in order to obtain access. Abort refers to stopping a program or function before it has finished naturally. The term abort refers to both requested and unexpected terminations.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
 
 **CCIs:**
 
@@ -1492,9 +1492,9 @@ An example is a firewall that blocks all traffic rather than allowing all traffi
 
 An incident, whether adversarial- or nonadversarial-based, can disrupt established communications paths used for system operations and organizational command and control. Alternate communications paths reduce the risk of all communications paths being affected by the same incident. To compound the problem, the inability of organizational officials to obtain timely information about disruptions or to provide timely direction to operational elements after a communications path incident, can impact the ability of the organization to respond to such incidents in a timely manner. Establishing alternate communications paths for command and control purposes, including designating alternative decision makers if primary decision makers are unavailable and establishing the extent and limitations of their actions, can greatly facilitate the organization's ability to continue to operate and take appropriate actions during an incident.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
 
 **CCIs:**
 
@@ -1520,9 +1520,9 @@ An incident, whether adversarial- or nonadversarial-based, can disrupt establish
 
 A compromised switch introduces risk to the entire network infrastructure as well as data resources that are accessible via the network. The perimeter defense has no oversight or control of attacks by malicious users within the network. Preventing network breaches from within is dependent on implementing a comprehensive defense-in-depth strategy, including securing each device connected to the network. This is accomplished by following and implementing all security guidance applicable for each node type. A fundamental step in securing each switch is to enable only the capabilities required for operation.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
 
 **CCIs:**
 
@@ -1553,9 +1553,9 @@ Configuring the network device to implement organization-wide security implement
 
 Configuration settings are the set of parameters that can be changed that affect the security posture and/or functionality of the network device. Security-related parameters are those parameters impacting the security state of the network device, including the parameters required to satisfy other security control requirements.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
 
 **CCIs:**
 
@@ -1588,9 +1588,9 @@ This requirement applies to layer 2 switches that transfer information between d
 
 This requirement also applies to Zero Trust initiatives.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.7](#lab-47--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
+**Fix Text:** *Configure* of [Lab 4.6](#lab-46--fail-secure-alternate-paths-non-essential-capabilities-and-secure-settings).
 
 **CCIs:**
 
@@ -1624,9 +1624,9 @@ This requirement also applies to Zero Trust initiatives.
 
 Without the capability to select a user session to capture/record or view/hear, investigations into suspicious or harmful events would be hampered by the volume of information captured. The volume of information captured may also adversely impact the operation for the network. Session audits may include port mirroring, tracking websites visited, and recording information and/or file transfers.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--session-capture-and-real-time-viewing-with-port-mirroring-span). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span).
+**Fix Text:** *Configure* of [Lab 4.7](#lab-47--session-capture-and-real-time-viewing-with-port-mirroring-span).
 
 **CCIs:**
 
@@ -1653,9 +1653,9 @@ Without the capability to select a user session to capture/record or view/hear, 
 
 Without the capability to remotely view/hear all content related to a user session, investigations into suspicious user activity would be hampered. Real-time monitoring allows authorized personnel to take action before additional damage is done. The ability to observe user sessions as they are happening allows for interceding in ongoing events that after-the-fact review of captured content would not allow.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.7](#lab-47--session-capture-and-real-time-viewing-with-port-mirroring-span). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.8](#lab-48--session-capture-and-real-time-viewing-with-port-mirroring-span).
+**Fix Text:** *Configure* of [Lab 4.7](#lab-47--session-capture-and-real-time-viewing-with-port-mirroring-span).
 
 **CCIs:**
 
@@ -1682,9 +1682,9 @@ Without the capability to remotely view/hear all content related to a user sessi
 
 VTP or other similarly named vendor features, provide central management of VLAN domains, thus reducing administration in a switched network. When configuring a new VLAN on a VTP server, the VLAN is distributed through all switches in the domain. This reduces the need to configure the same VLAN everywhere. VTP pruning preserves bandwidth by preventing VLAN traffic (unknown MAC, broadcast, multicast) from being sent down trunk links when not needed; that is, there are no access switch ports in neighboring switches belonging to such VLANs. An attack can force a digest change for the VTP domain enabling a rogue device to become the VTP server, which could allow unauthorized access to previously blocked VLANs or allow the addition of unauthorized switches into the domain. Authenticating VTP messages with a cryptographic hash function can reduce the risk of the VTP domain's being compromised.
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.9](#lab-49--gaps-vtp-and-udld). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.8](#lab-48--gaps-vtp-and-udld). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.9](#lab-49--gaps-vtp-and-udld).
+**Fix Text:** *Configure* of [Lab 4.8](#lab-48--gaps-vtp-and-udld).
 
 **CCIs:**
 
@@ -1720,9 +1720,9 @@ Features such as Unidirectional Link Detection (UDLD) are layer 2 protocols that
 
 Note: UDLD is a Cisco-proprietary protocol. However, other switch vendors, such as 3Com, Extreme, and D-Link, have similar functionality in their products, respectively: Device Link Detection Protocol (DLDP), Extreme Link Status Monitoring (ELSM), and D-Link Unidirectional Link Detection (DULD).
 
-**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.9](#lab-49--gaps-vtp-and-udld). If the positive test or the negative test does not give the result that is described, this is a finding.
+**Check Text:** *Uses*, *Positive test*, *Negative test*, and *Evidence* of [Lab 4.8](#lab-48--gaps-vtp-and-udld). If the positive test or the negative test does not give the result that is described, this is a finding.
 
-**Fix Text:** *Configure* of [Lab 4.9](#lab-49--gaps-vtp-and-udld).
+**Fix Text:** *Configure* of [Lab 4.8](#lab-48--gaps-vtp-and-udld).
 
 **CCIs:**
 

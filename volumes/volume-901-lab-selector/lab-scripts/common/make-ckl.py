@@ -71,7 +71,7 @@ MAX_BYTES = 64 * 1024 * 1024
 
 SRG_ID = re.compile(r"^SRG-[A-Z]+-\d{6}-[A-Z0-9]+-\d{6}$")
 # A lab heading and a requirement row of a lab chapter:
-#   ### Lab 4.9 — Gaps: VTP and UDLD
+#   ### Lab 4.8 — Gaps: VTP and UDLD
 #   | `SRG-NET-000512-L2S-000004` | II | Enable UDLD ... | Not supported | FortiSwitchOS 7.6.7 CLI Reference p127 |
 LAB_HEADING = re.compile(r"^### Lab (\d+\.\d+) — (.+?)\s*$")
 SRG_ROW = re.compile(r"^\| `(SRG-[A-Z]+-\d{6}-[A-Z0-9]+-\d{6})` \| (I{1,3}) \| ([^|]*) \|(?: ([^|]*) \|)?")

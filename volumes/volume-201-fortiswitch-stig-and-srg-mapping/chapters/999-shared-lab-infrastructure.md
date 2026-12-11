@@ -84,9 +84,9 @@ below, and all are off in a new build.
   on the trunk and the ICL, because L5 now rides the LAG. The port of L5 is the
   one chosen because it is the Layer 2 path between the two switches that the
   labs already name, so `sw-648f-1` keeps one uplink and spanning tree blocks
-  nothing. Pulling the port of L5 (Lab 4.4) then leaves `sw-648f-1` up
+  nothing. Pulling the port of L5 (Lab 4.3) then leaves `sw-648f-1` up
   through `sw-2048f-2`; pull A-D too to see the topology change. The LAG of
-  Lab 4.7 still takes two other ports.
+  Lab 4.6 still takes two other ports.
 - **Addresses.** An optional switch is Layer 2 only: it has the two
   management addresses and no routed link or loopback. `sw-648f-2` is host
   number 10 (`10.200.0.10` and `10.200.0.90`), and `sw-2048f-2` is host

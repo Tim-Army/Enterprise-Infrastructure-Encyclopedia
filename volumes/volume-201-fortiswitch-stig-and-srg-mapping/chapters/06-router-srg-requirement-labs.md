@@ -1215,7 +1215,7 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
 
    **FIPS-CC:** type each `?` by hand. The CLI answers `?` the moment it is typed, before Enter, and a pasted `?` may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets `storm-control broadcast cir 12000000` on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets `storm-control broadcast cir 12000000` on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
    ```text
    config switch acl ingress

@@ -2705,6 +2705,19 @@ A review of the change found more to correct:
   evidence, and a workbook note still described FortiLink Secure Fabric
   encryption. All three are removed.
 
+### Chapter 04 labs numbered again, 2026-12-10
+
+The owner asked to number the labs again after Lab 4.2 was removed. Labs 4.3 to
+4.9 are now Labs 4.2 to 4.8, with their headings, anchors, and every reference
+in Chapters 01 to 04, 06, and 999, the CSV files, the Lab Selector, the
+benchmarks, and the `.ckl` and `.cklb` files. The STIG IDs and the rules are
+unchanged; only the lab numbers in the check and fix text changed. Chapter 90
+entries before this one keep the old numbers.
+
+The Lab Selector passed its self-test, walkthrough test (15 chapters), and zip
+test (28 files) after the change. A result file saved by the Lab Selector before
+this date records Labs 4.3 to 4.9 under their old numbers.
+
 ## Validation and Troubleshooting
 
 To check this volume:

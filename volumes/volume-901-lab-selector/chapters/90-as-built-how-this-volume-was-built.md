@@ -541,6 +541,13 @@ labs with 181 SRG requirements, and a full build uses 15 networks. Chapter 01
 and the lab-scripts README say so. The self-test (413 checks), the walkthrough
 test (15 chapters), and the zip test (28 files) passed on a local build.
 
+### FortiSwitch Chapter 04 labs numbered again, 2026-12-10
+
+Labs 4.3 to 4.9 of the FortiSwitch volume are now Labs 4.2 to 4.8, after Lab
+4.2 was removed. The Lab Selector data, Chapter 01 (the aggregation-switch
+note now names Lab 4.4), and an example comment in `make-ckl.py` follow. The
+self-test, walkthrough test (15 chapters), and zip test (28 files) passed.
+
 ## Validation and Troubleshooting
 
 To check this volume:

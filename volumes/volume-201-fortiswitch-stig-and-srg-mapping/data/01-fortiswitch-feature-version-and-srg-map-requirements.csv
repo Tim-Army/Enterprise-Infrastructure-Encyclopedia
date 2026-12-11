@@ -1,24 +1,24 @@
 ﻿SRG,Requirement,Severity,Requirement title,Lab
-L2S,SRG-NET-000131-L2S-000014,CAT II,The layer 2 switch must be configured to disable non-essential capabilities.,Lab 4.7
+L2S,SRG-NET-000131-L2S-000014,CAT II,The layer 2 switch must be configured to disable non-essential capabilities.,Lab 4.6
 L2S,SRG-NET-000148-L2S-000015,CAT I,The layer 2 switch must uniquely identify all network-connected endpoint devices before establishing any connection.,Lab 4.1
-L2S,SRG-NET-000193-L2S-000020,CAT II,The layer 2 switch must manage excess bandwidth to limit the effects of packet flooding types of denial of service (DoS) attacks.,Lab 4.4
-L2S,SRG-NET-000235-L2S-000031,CAT II,The layer 2 switch must be configured to fail securely in the event of an operational failure.,Lab 4.7
-L2S,SRG-NET-000325-L2S-000041,CAT II,"The layer 2 switch must uniquely identify and authenticate source by organization, system, application, and/or individual for information transfer.",Lab 4.7
-L2S,SRG-NET-000362-L2S-000021,CAT III,The layer 2 switch must have Root Guard enabled on all switch ports connecting to access layer switches and hosts.,Lab 4.3
-L2S,SRG-NET-000362-L2S-000022,CAT II,The layer 2 switch must have BPDU Guard enabled on all user-facing or untrusted access switch ports.,Lab 4.3
-L2S,SRG-NET-000362-L2S-000023,CAT II,The layer 2 switch must have STP Loop Guard enabled on all non-designated STP switch ports.,Lab 4.3
-L2S,SRG-NET-000362-L2S-000025,CAT II,The layer 2 switch must have DHCP snooping for all user VLANs to validate DHCP messages from untrusted sources.,Lab 4.5
-L2S,SRG-NET-000362-L2S-000026,CAT II,The layer 2 switch must have IP Source Guard enabled on all user-facing or untrusted access switch ports.,Lab 4.5
-L2S,SRG-NET-000362-L2S-000027,CAT II,The layer 2 switch must have Dynamic Address Resolution Protocol (ARP) Inspection (DAI) enabled on all user VLANs.,Lab 4.5
-L2S,SRG-NET-000512-L2S-000001,CAT III,The layer 2 switch must have Storm Control configured on all host-facing switch ports.,Lab 4.4
-L2S,SRG-NET-000512-L2S-000002,CAT III,The layer 2 switch must have IGMP or MLD Snooping configured on all VLANs,Lab 4.4
-L2S,SRG-NET-000512-L2S-000003,CAT II,The layer 2 switch must implement Rapid STP where VLANs span multiple switches with redundant links.,Lab 4.3
-L2S,SRG-NET-000512-L2S-000005,CAT II,The layer 2 switch must have all trunk links enabled statically.,Lab 4.6
-L2S,SRG-NET-000512-L2S-000009,CAT II,The layer 2 switch must have the default VLAN pruned from all trunk ports that do not require it.,Lab 4.6
-L2S,SRG-NET-000512-L2S-000011,CAT II,The layer 2 switch must have all user-facing or untrusted ports configured as access switch ports.,Lab 4.6
-L2S,SRG-NET-000512-L2S-000012,CAT II,The layer 2 switch must have the native VLAN assigned to an ID other than the default VLAN for all 802.1q trunk links.,Lab 4.6
-L2S,SRG-NET-000512-L2S-000100,CAT II,"The layer 2 switch must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs.",Lab 4.7
-L2S,SRG-NET-000760-L2S-000160,CAT II,The layer 2 switch must establish organization-defined alternate communications paths for system operations organizational command and control.,Lab 4.7
+L2S,SRG-NET-000193-L2S-000020,CAT II,The layer 2 switch must manage excess bandwidth to limit the effects of packet flooding types of denial of service (DoS) attacks.,Lab 4.3
+L2S,SRG-NET-000235-L2S-000031,CAT II,The layer 2 switch must be configured to fail securely in the event of an operational failure.,Lab 4.6
+L2S,SRG-NET-000325-L2S-000041,CAT II,"The layer 2 switch must uniquely identify and authenticate source by organization, system, application, and/or individual for information transfer.",Lab 4.6
+L2S,SRG-NET-000362-L2S-000021,CAT III,The layer 2 switch must have Root Guard enabled on all switch ports connecting to access layer switches and hosts.,Lab 4.2
+L2S,SRG-NET-000362-L2S-000022,CAT II,The layer 2 switch must have BPDU Guard enabled on all user-facing or untrusted access switch ports.,Lab 4.2
+L2S,SRG-NET-000362-L2S-000023,CAT II,The layer 2 switch must have STP Loop Guard enabled on all non-designated STP switch ports.,Lab 4.2
+L2S,SRG-NET-000362-L2S-000025,CAT II,The layer 2 switch must have DHCP snooping for all user VLANs to validate DHCP messages from untrusted sources.,Lab 4.4
+L2S,SRG-NET-000362-L2S-000026,CAT II,The layer 2 switch must have IP Source Guard enabled on all user-facing or untrusted access switch ports.,Lab 4.4
+L2S,SRG-NET-000362-L2S-000027,CAT II,The layer 2 switch must have Dynamic Address Resolution Protocol (ARP) Inspection (DAI) enabled on all user VLANs.,Lab 4.4
+L2S,SRG-NET-000512-L2S-000001,CAT III,The layer 2 switch must have Storm Control configured on all host-facing switch ports.,Lab 4.3
+L2S,SRG-NET-000512-L2S-000002,CAT III,The layer 2 switch must have IGMP or MLD Snooping configured on all VLANs,Lab 4.3
+L2S,SRG-NET-000512-L2S-000003,CAT II,The layer 2 switch must implement Rapid STP where VLANs span multiple switches with redundant links.,Lab 4.2
+L2S,SRG-NET-000512-L2S-000005,CAT II,The layer 2 switch must have all trunk links enabled statically.,Lab 4.5
+L2S,SRG-NET-000512-L2S-000009,CAT II,The layer 2 switch must have the default VLAN pruned from all trunk ports that do not require it.,Lab 4.5
+L2S,SRG-NET-000512-L2S-000011,CAT II,The layer 2 switch must have all user-facing or untrusted ports configured as access switch ports.,Lab 4.5
+L2S,SRG-NET-000512-L2S-000012,CAT II,The layer 2 switch must have the native VLAN assigned to an ID other than the default VLAN for all 802.1q trunk links.,Lab 4.5
+L2S,SRG-NET-000512-L2S-000100,CAT II,"The layer 2 switch must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs.",Lab 4.6
+L2S,SRG-NET-000760-L2S-000160,CAT II,The layer 2 switch must establish organization-defined alternate communications paths for system operations organizational command and control.,Lab 4.6
 NDM,SRG-APP-000033-NDM-000212,CAT I,The network device must be configured to assign appropriate user roles or access levels to authenticated users.,Lab 5.1
 NDM,SRG-APP-000038-NDM-000213,CAT II,The network device must enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies.,Lab 5.1
 NDM,SRG-APP-000131-NDM-000243,CAT II,"The network device must prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using a certificate that is recognized and approved by the organization.",Lab 5.9
