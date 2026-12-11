@@ -13086,12 +13086,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
   // Read PROGRESS.md (the table CLAUDE.md asks for) into a status for each lab.
   // It holds two tables: one row for each lab step, and one row for each SRG requirement of a finished lab.
+  var LAB_NUMBERS_LINE = 'FortiSwitch lab numbers: as of 2026-12-10';
   function parseProgress(text) {
-    var labs = {}, reqs = {}, rows = 0, reqRows = 0;
+    var labs = {}, reqs = {}, rows = 0, reqRows = 0, moved = 0;
+    // A log that a zip started before the labs were numbered again has the title of the zip and not the line with the
+    // date of the numbers. Its lab numbers are read as the numbers from before.
+    var before = /^# Lab progress\s*$/m.test(text) && String(text).indexOf(LAB_NUMBERS_LINE) < 0;
+    function labNow(id) { var n = before ? labFromOldNumber(id) : id; if (n !== id) moved++; return n; }
     String(text).split(/\r?\n/).forEach(function (line) {
       var q = /^\s*\|\s*`?(SRG-[A-Z]+-\d{6}-[A-Z0-9]+-\d{6})`?\s*\|\s*(?:Lab\s*)?((?:[a-z][a-z0-9]*-)?[\d.]*)\s*\|\s*(pass|fail|blocked|skipped)\b[^|]*\|\s*([^|]*)(?:\|\s*([^|]*))?(?:\|\s*([^|]*))?/i.exec(line);
       if (q) {
-        q[2] = q[2].toLowerCase();
+        q[2] = labNow(q[2].toLowerCase());
         // A row counts for the lab it names, because two labs can test the same requirement. A row that names no lab,
         // or a lab that does not test the requirement, counts for every lab that does. A later row replaces an
         // earlier one for the same requirement and lab, so a second test run counts.
@@ -13102,8 +13107,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
       }
       var m = /^\s*\|\s*(?:Lab\s*)?((?:[a-z][a-z0-9]*-)?\d+\.\d+)\s*\|\s*([^|]*)\|\s*(pass|fail|blocked|skipped)\b[^|]*\|\s*([^|]*)(?:\|\s*([^|]*))?(?:\|\s*([^|]*))?/i.exec(line);
       if (!m) return;
-      m[1] = m[1].toLowerCase();
+      m[1] = labNow(m[1].toLowerCase());
       rows++;
+      if (!m[1]) return; // a step of the removed lab
       // A later row for the same lab and step replaces the earlier one (a re-run, or a step redone after a role
       // changed), so a step that failed and then passed counts as passed. Rows without a step all count.
       var r = labs[m[1]] = labs[m[1]] || { pass: 0, fail: 0, blocked: 0, skipped: 0, last: '', evidence: [], steps: {} };
@@ -13116,7 +13122,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       var r = labs[id];
       Object.keys(r.steps).forEach(function (k) { r[r.steps[k]]++; });
     });
-    return { labs: labs, reqs: reqs, rows: rows, reqRows: reqRows };
+    return { labs: labs, reqs: reqs, rows: rows, reqRows: reqRows, moved: moved };
   }
   function labStatus(id, progress) {
     var r = progress && progress.labs[id];
@@ -13172,6 +13178,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function progressStartText() {
     return ['# Lab progress', '',
       'Claude keeps this log as the labs run, as CLAUDE.md says. The Lab Selector reads the two tables back (Load progress).', '',
+      LAB_NUMBERS_LINE + ' (Labs 4.1 to 4.8 in Chapter 04). Keep this line: the Lab Selector reads it.', '',
       '## Steps', '',
       '| Lab | Step | Result | Date | Note | Evidence |',
       '| --- | --- | --- | --- | --- | --- |', '',
@@ -13893,7 +13900,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 3, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, sharedSwitches: state.shareOn ? { offset: state.shareOff } : undefined, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), endpointLink: state.epLink, transitSwitch: state.transitOn ? { name: state.transitName } : undefined, hostLink: state.hostOn ? { subnet: state.hostNet } : undefined, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 4, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, sharedSwitches: state.shareOn ? { offset: state.shareOff } : undefined, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), endpointLink: state.epLink, transitSwitch: state.transitOn ? { name: state.transitName } : undefined, hostLink: state.hostOn ? { subnet: state.hostNet } : undefined, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
   // The values of the switches that the file keeps: those of the two switches of the chapters, and those of an
   // optional switch that is selected. A file without an optional switch is the file from before they existed.
@@ -13906,6 +13913,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var out = {};
     Object.keys(o).forEach(function (k) { if (SEGMENTS.indexOf(+k) >= 0 || state.subnetOn[k] || String(state.subnets[k] || '').trim()) out[k] = o[k]; });
     return out;
+  }
+  // Lab 4.2 of the FortiSwitch labs was removed on 2026-12-10, and Labs 4.3 to 4.9 became 4.2 to 4.8. This gives the
+  // number of today for a number from before, and '' for the removed lab. A lab of another set has a prefix and stays.
+  function labFromOldNumber(id) {
+    var q = /^4\.([2-9])$/.exec(String(id));
+    return !q ? String(id) : q[1] === '2' ? '' : '4.' + (Number(q[1]) - 1);
   }
   function applyChoices(s) {
     if (!s || typeof s !== 'object' || Array.isArray(s)) throw new Error('It is not a Lab Selector choices file');
@@ -13971,7 +13984,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // The lab sets of the build. A file from before the page had lab sets has the labs of the lab set a new build has.
     if (s.sets && typeof s.sets === 'object' && !Array.isArray(s.sets)) { state.sets = {}; SETS.forEach(function (x) { if (s.sets[x.id] === true) state.sets[x.id] = true; }); }
     if (typeof s.labKind === 'string' && KINDS.some(function (k) { return k.id === s.labKind; }) && SETS.some(function (x) { return x.kind === s.labKind; })) state.kind = s.labKind;
-    state.labsOff = {}; ALL_LABS.forEach(function (l) { if (!isSharedLab(l) && s.labsOff && s.labsOff[l.id]) state.labsOff[l.id] = true; });
+    // Format 4 has the lab numbers of 2026-12-10. An older file has the numbers from before.
+    var labId = s.format >= 4 ? String : labFromOldNumber, offNow = {}, startWas = String(s.startLab || ''), startNow = labId(startWas);
+    Object.keys(s.labsOff || {}).forEach(function (id) { if (s.labsOff[id] && labId(id)) offNow[labId(id)] = true; });
+    if (startNow !== startWas || Object.keys(s.labsOff || {}).some(function (id) { return s.labsOff[id] && labId(id) !== id; })) {
+      notes.push('the FortiSwitch labs 4.3 to 4.9 are now 4.2 to 4.8, so the lab plan and the start lab were changed to the new numbers');
+    }
+    state.labsOff = {}; ALL_LABS.forEach(function (l) { if (!isSharedLab(l) && offNow[l.id]) state.labsOff[l.id] = true; });
     state.licFile = s.licFile || (p.shell === 'ps' ? '.\\licenses.local.json' : './licenses.local.json'); state.licRefs = s.licRefs || {};
     // The file keeps no password, only the Prompt boxes and whether the console password is empty (key-only login).
     // A file from before has the console password itself.
@@ -13988,7 +14007,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     state.shareOn = !!(s.sharedSwitches && typeof s.sharedSwitches === 'object'); state.shareOff = state.shareOn && s.sharedSwitches.offset !== undefined ? String(s.sharedSwitches.offset) : '';
     if (state.labTag !== labTag()) notes.push('the lab name ' + state.labTag + ' is not a valid name, so ' + DEFAULT_TAG + ' is used');
     state.ports = {}; PORTS.forEach(function (p) { if (s.ports && typeof s.ports[p[0]] === 'string') state.ports[p[0]] = s.ports[p[0]]; });
-    state.startLab = labsNow().some(function (l) { return l.id === s.startLab; }) ? s.startLab : '999.1';
+    state.startLab = labsNow().some(function (l) { return l.id === startNow; }) ? startNow : '999.1';
     state.fswVersion = FSW_VERSIONS.some(function (x) { return x[0] === s.fswVersion; }) ? s.fswVersion : FSW_DEFAULT;
     var so = s.switchOptions && typeof s.switchOptions === 'object' ? s.switchOptions : {};
     state.swOpt = { c: so.second_access === true, d: so.second_aggregation === true, ac: so.access_link === true, ad: so.access_dual_home === true };
@@ -14088,7 +14107,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     choicesText: choicesText, applyChoices: applyChoices, adaptWalkthrough: adaptWalkthrough, labValuesText: tagged(labValuesText), claudeText: tagged(claudeText), startText: tagged(startText), claudeHelpText: tagged(claudeHelpText),
     fswFor: fswFor, fswCompare: fswCompare, FSW_BOOK: FSW_BOOK, FSW_DEFAULT: FSW_DEFAULT, get PLAN_LABS() { return planLabs(); }, PLAN_CHAPTERS: PLAN_CHAPTERS, BASE_MACHINES: BASE_MACHINES, labPlanned: labPlanned, planCheck: planCheck, applyPlan: applyPlan,
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
-    fswDataVersions: fswDataVersions, transitText: transitText, hostLinkText: hostLinkText, EP_LINKS: EP_LINKS, SW_NO_RJ45: SW_NO_RJ45, SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
+    fswDataVersions: fswDataVersions, transitText: transitText, hostLinkText: hostLinkText, EP_LINKS: EP_LINKS, SW_NO_RJ45: SW_NO_RJ45, SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, progressStartText: progressStartText, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
     checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, EXTRA_NETS: EXTRA_NETS, SUBNET_KEYS: SUBNET_KEYS, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
@@ -14939,7 +14958,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         var pr = C.parseProgress(txt);
         if (!pr.rows) { $('zipnote').textContent = 'No lab steps were found in ' + f.name + '. It needs the table that CLAUDE.md describes: | Lab | Step | Result | Date | Note |.'; return; }
         S.progress = pr; activeTab = 'progress'; refresh();
-        $('zipnote').textContent = 'Loaded ' + f.name + ': ' + pr.rows + ' step rows. See the Progress tab.';
+        $('zipnote').textContent = 'Loaded ' + f.name + ': ' + pr.rows + ' step rows. See the Progress tab.' + (pr.moved ? ' This log is from before 2026-12-10, so its FortiSwitch labs 4.3 to 4.9 are shown as 4.2 to 4.8, and the steps of the removed Lab 4.2 are left out.' : '');
       }).then(function () { inp.value = ''; });
     });
     $('dlzip').addEventListener('click', function () {
@@ -15635,6 +15654,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(pg.rows === 4 && C.labStatus('999.1', pg) === 'passed' && pg.labs['999.1'].last === '2026-11-21' && C.labStatus('4.1', pg) === 'failed' && C.labStatus('4.2', pg) === 'blocked' && C.labStatus('5.1', pg) === 'not started', 'PROGRESS.md is read into a status for each lab');
     var ps = C.parseProgress('| 4.1 | 2 | fail | 2026-11-20 | no auth |\n| 4.1 | 2 | pass | 2026-11-22 | supersedes 2026-11-20 |\n| 4.3 | 1 | pass | 2026-11-20 | |\n| 4.3 | 1 | fail | 2026-11-22 | supersedes 2026-11-20 |\n');
     ok(C.labStatus('4.1', ps) === 'passed' && C.labStatus('4.3', ps) === 'failed' && ps.labs['4.1'].pass === 1 && ps.labs['4.1'].fail === 0, 'a later PROGRESS.md row for the same step supersedes the earlier one');
+    var oldRows = '| 4.2 | 1 | fail | 2026-12-01 | |\n| 4.3 | 1 | pass | 2026-12-01 | |\n| 4.9 | 1 | blocked | 2026-12-01 | |\n| faz-4.3 | 1 | fail | 2026-12-01 | |\n';
+    var po = C.parseProgress('# Lab progress\n\n' + oldRows), pn = C.parseProgress(C.progressStartText() + oldRows);
+    ok(po.moved === 3 && C.labStatus('4.2', po) === 'passed' && C.labStatus('4.3', po) === 'not started' && C.labStatus('4.8', po) === 'blocked' && C.labStatus('faz-4.3', po) === 'failed' &&
+      pn.moved === 0 && C.labStatus('4.2', pn) === 'failed' && C.labStatus('4.3', pn) === 'passed', 'a log from before the labs were numbered again is read with the new numbers, and a new log as it is');
+    var keepLab = S.startLab, co = JSON.parse(C.choicesText()); co.format = 3; co.startLab = '4.9'; co.labsOff = { '4.2': true, '4.3': true, '5.1': true };
+    var coNotes = C.applyChoices(co);
+    ok(S.startLab === '4.8' && Object.keys(S.labsOff).sort().join() === '4.2,5.1' && coNotes.some(function (n) { return n.indexOf('4.2 to 4.8') > 0; }), 'a choices file from before the labs were numbered again gets the new numbers');
+    co.format = 4; co.startLab = '4.3'; C.applyChoices(co);
+    ok(S.startLab === '4.3' && Object.keys(S.labsOff).sort().join() === '4.2,4.3,5.1', 'a choices file with the new numbers loads as it is');
+    S.startLab = keepLab; S.labsOff = {};
     var pc = C.choicesText(); reset(); C.applyChoices(JSON.parse(pc));
     ok(S.ports.PORT_EP1 === 'port5' && S.startLab === '4.1', 'the choices file keeps the switch ports and the start lab');
     // Save choices and Load choices
@@ -16142,7 +16171,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // The choices file keeps the supernet text and the VLAN boxes, and takes a file from before the plan was renumbered.
     reset(); C.setSupernet('10.77.64.0/18'); S.vlanOn[5] = true; S.vlans[5] = '140'; S.subnetOn[8] = true; S.subnets[8] = '10.77.90.0' + pl(8);
     var planSaved = JSON.parse(C.choicesText()); reset(); C.clearSupernet(); C.applyChoices(planSaved); v = C.validateAll();
-    var planBack = planSaved.format === 3 && planSaved.rangeCount === undefined && planSaved.rangeOn.count === undefined && C.supernetText() === '10.77.64.0/18' && v.range.cidr === '10.77.64.0/18' && S.vlanOn[5] === true && v.vlan.eff[5] === 140 && v.vlan.eff[2] === 2 &&
+    var planBack = planSaved.format === 4 && planSaved.rangeCount === undefined && planSaved.rangeOn.count === undefined && C.supernetText() === '10.77.64.0/18' && v.range.cidr === '10.77.64.0/18' && S.vlanOn[5] === true && v.vlan.eff[5] === 140 && v.vlan.eff[2] === 2 &&
       v.sub.cidr[8] === '10.77.90.0' + pl(8) && v.vlan.eff[8] === 8 && !v.errors.length;
     var oldFile = { kind: 'lab-builder-choices', format: 1, platform: 'proxmox', version: P.proxmox.defVersion, v4: '10.77', v6: C.OLD_V6, vlans: { 10: '10', 20: '20', 30: '30', 40: '140', 41: '41', 42: '42', 50: '50' }, subnetOn: { 41: true }, subnets: { 41: '192.168.41.0/24' },
       vms: { 'svc-201a': { name: 'svc-201a', addr: { 'n1.0': '10.77.1.15/24' } } } };

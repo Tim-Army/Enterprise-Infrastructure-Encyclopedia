@@ -2715,8 +2715,24 @@ unchanged; only the lab numbers in the check and fix text changed. Chapter 90
 entries before this one keep the old numbers.
 
 The Lab Selector passed its self-test, walkthrough test (15 chapters), and zip
-test (28 files) after the change. A result file saved by the Lab Selector before
-this date records Labs 4.3 to 4.9 under their old numbers.
+test (28 files) after the change.
+
+A review of the change found four things to correct:
+
+- The `.ckl` file still had the old lab numbers, because `make-ckl.py` writes
+  only the `.cklb` file unless `--format both` is given. It is built again, and
+  only its lab numbers changed.
+- Six features of Chapter 01 had an empty Lab cell since the FortiGate removal,
+  which cleared the whole cell and not only Lab 4.2: 802.1X port mode, 802.1X
+  MAC-based mode, RADIUS CoA and disconnect messages, dynamic ACLs, VRF, and
+  VXLAN with BGP EVPN. Their labs are back.
+- Chapter 999 named the flood control lab for pulling the port of L5. That step
+  is in the spanning tree lab, Lab 4.2. The reference was wrong before the labs
+  were numbered again.
+- The Lab Selector read saved choices and progress logs with the new numbers, so
+  old results counted for the wrong lab. Chapter 90 of Volume CMI has the
+  correction. A results CSV file from before this change still has the old
+  numbers, and `make-ckl.py` counts its Chapter 04 rows as unknown.
 
 ## Validation and Troubleshooting
 

@@ -275,7 +275,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Goal of the lab: Show that spanning tree cannot be taken over from an access port or an unexpected uplink, and that loops and one-way blocking ports are contained.
 
@@ -290,7 +290,7 @@ The root guard feature provides a way to enforce the root bridge placement in th
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by a trunk, plus attacker-201 on &lt;PORT_EP1&gt; with a bridge tool that can send BPDUs (for example a Linux bridge with a low priority).
 
@@ -304,7 +304,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Configure:
 1. Enable spanning tree and the MSTP instance so every port converges rapidly.
@@ -414,7 +414,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.3 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.2 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -445,7 +445,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Goal of the lab: Show that spanning tree cannot be taken over from an access port or an unexpected uplink, and that loops and one-way blocking ports are contained.
 
@@ -458,7 +458,7 @@ If a rogue switch is introduced into the topology and transmits a Bridge Protoco
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by a trunk, plus attacker-201 on &lt;PORT_EP1&gt; with a bridge tool that can send BPDUs (for example a Linux bridge with a low priority).
 
@@ -472,7 +472,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Configure:
 1. Enable spanning tree and the MSTP instance so every port converges rapidly.
@@ -582,7 +582,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.3 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.2 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -613,7 +613,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Goal of the lab: Show that spanning tree cannot be taken over from an access port or an unexpected uplink, and that loops and one-way blocking ports are contained.
 
@@ -626,7 +626,7 @@ The Spanning Tree Protocol (STP) loop guard feature provides additional protecti
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by a trunk, plus attacker-201 on &lt;PORT_EP1&gt; with a bridge tool that can send BPDUs (for example a Linux bridge with a low priority).
 
@@ -640,7 +640,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Configure:
 1. Enable spanning tree and the MSTP instance so every port converges rapidly.
@@ -750,7 +750,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.3 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.2 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -781,7 +781,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Goal of the lab: Show that spanning tree cannot be taken over from an access port or an unexpected uplink, and that loops and one-way blocking ports are contained.
 
@@ -794,7 +794,7 @@ Spanning Tree Protocol (STP) is implemented on bridges and switches to prevent l
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by a trunk, plus attacker-201 on &lt;PORT_EP1&gt; with a bridge tool that can send BPDUs (for example a Linux bridge with a low priority).
 
@@ -808,7 +808,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
+					<ATTRIBUTE_DATA>Lab 4.2 of Volume CCI, Chapter 04: Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence.
 
 Configure:
 1. Enable spanning tree and the MSTP instance so every port converges rapidly.
@@ -918,7 +918,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.3 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.2 (Spanning tree protections: root guard, BPDU guard, loop guard, and rapid convergence) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -949,7 +949,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Goal of the lab: Show that broadcast, unknown unicast, and multicast floods are limited at the host port, that multicast is not flooded to every port, and that excess bandwidth cannot starve other traffic.
 
@@ -962,7 +962,7 @@ A traffic storm occurs when packets flood a LAN, creating excessive traffic and 
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Uses: sw-648f-1, attacker-201 with a traffic generator (for example hping3 or mausezahn) on &lt;PORT_EP1&gt;, a receiver on &lt;PORT_EP2&gt;, and flow-201 to read counters. Rates are in packets per second on FortiSwitchOS. Workbook prerequisites: P9, P13 (P9 A switch model series that supports the feature; P13 The user).
 
@@ -976,7 +976,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Configure:
 1. Set storm control on the host port.
@@ -1097,7 +1097,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.4 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.3 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -1128,7 +1128,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Goal of the lab: Show that broadcast, unknown unicast, and multicast floods are limited at the host port, that multicast is not flooded to every port, and that excess bandwidth cannot starve other traffic.
 
@@ -1143,7 +1143,7 @@ Access layer switches use the Content Addressable Memory (CAM) table to direct t
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Uses: sw-648f-1, attacker-201 with a traffic generator (for example hping3 or mausezahn) on &lt;PORT_EP1&gt;, a receiver on &lt;PORT_EP2&gt;, and flow-201 to read counters. Rates are in packets per second on FortiSwitchOS. Workbook prerequisites: P9, P13 (P9 A switch model series that supports the feature; P13 The user).
 
@@ -1157,7 +1157,7 @@ The crosswalk says that FortiSwitch meets only part of this requirement. This is
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Configure:
 1. Set storm control on the host port.
@@ -1278,7 +1278,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.4 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device. Alignment in the crosswalk: Partial.</COMMENTS>
+				<COMMENTS>Lab 4.3 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device. Alignment in the crosswalk: Partial.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -1309,7 +1309,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Goal of the lab: Show that broadcast, unknown unicast, and multicast floods are limited at the host port, that multicast is not flooded to every port, and that excess bandwidth cannot starve other traffic.
 
@@ -1322,7 +1322,7 @@ IGMP and MLD snooping provides a way to constrain multicast traffic at Layer 2. 
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Uses: sw-648f-1, attacker-201 with a traffic generator (for example hping3 or mausezahn) on &lt;PORT_EP1&gt;, a receiver on &lt;PORT_EP2&gt;, and flow-201 to read counters. Rates are in packets per second on FortiSwitchOS. Workbook prerequisites: P9, P13 (P9 A switch model series that supports the feature; P13 The user).
 
@@ -1336,7 +1336,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Configure:
 1. Set storm control on the host port.
@@ -1457,7 +1457,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.4 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.3 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -1488,7 +1488,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Goal of the lab: Show that broadcast, unknown unicast, and multicast floods are limited at the host port, that multicast is not flooded to every port, and that excess bandwidth cannot starve other traffic.
 
@@ -1503,7 +1503,7 @@ Measures to mitigate the effects of a successful volumetric attack must be taken
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Uses: sw-648f-1, attacker-201 with a traffic generator (for example hping3 or mausezahn) on &lt;PORT_EP1&gt;, a receiver on &lt;PORT_EP2&gt;, and flow-201 to read counters. Rates are in packets per second on FortiSwitchOS. Workbook prerequisites: P9, P13 (P9 A switch model series that supports the feature; P13 The user).
 
@@ -1517,7 +1517,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
+					<ATTRIBUTE_DATA>Lab 4.3 of Volume CCI, Chapter 04: Flood control: storm control, unknown unicast, multicast snooping, and QoS.
 
 Configure:
 1. Set storm control on the host port.
@@ -1638,7 +1638,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.4 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.3 (Flood control: storm control, unknown unicast, multicast snooping, and QoS) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -1669,7 +1669,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Goal of the lab: Show that only the trusted port can serve DHCP, that forged ARP replies are dropped, and that a host cannot source traffic from an address it was not given.
 
@@ -1684,7 +1684,7 @@ The DHCP snooping feature validates DHCP messages received from untrusted source
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Uses: sw-2048f-1 for dynamic ARP inspection (the FS-648F-FPOE does not support it; check the Model Support sheet before you pick a switch for IP source guard), dhcp-201 as the trusted server, static-1 and static-2 on segment 7 (P14), and attacker-201 as a rogue DHCP server and ARP spoofer. Workbook prerequisites: P9, P12, P13, P14 (P9 A switch model series that supports the feature; P12 DHCP snooping enabled on the VLAN; P13 The user; P14 IP-to-MAC binding entries for statically addressed hosts).
 
@@ -1698,7 +1698,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Configure:
 1. Enable DHCP snooping on the user VLAN and trust the uplink toward dhcp-201 (P12).
@@ -1804,7 +1804,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.4 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -1835,7 +1835,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Goal of the lab: Show that only the trusted port can serve DHCP, that forged ARP replies are dropped, and that a host cannot source traffic from an address it was not given.
 
@@ -1848,7 +1848,7 @@ DAI intercepts Address Resolution Protocol (ARP) requests and verifies that each
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Uses: sw-2048f-1 for dynamic ARP inspection (the FS-648F-FPOE does not support it; check the Model Support sheet before you pick a switch for IP source guard), dhcp-201 as the trusted server, static-1 and static-2 on segment 7 (P14), and attacker-201 as a rogue DHCP server and ARP spoofer. Workbook prerequisites: P9, P12, P13, P14 (P9 A switch model series that supports the feature; P12 DHCP snooping enabled on the VLAN; P13 The user; P14 IP-to-MAC binding entries for statically addressed hosts).
 
@@ -1862,7 +1862,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Configure:
 1. Enable DHCP snooping on the user VLAN and trust the uplink toward dhcp-201 (P12).
@@ -1968,7 +1968,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.4 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -1999,7 +1999,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Goal of the lab: Show that only the trusted port can serve DHCP, that forged ARP replies are dropped, and that a host cannot source traffic from an address it was not given.
 
@@ -2012,7 +2012,7 @@ IP Source Guard provides source IP address filtering on a Layer 2 port to preven
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Uses: sw-2048f-1 for dynamic ARP inspection (the FS-648F-FPOE does not support it; check the Model Support sheet before you pick a switch for IP source guard), dhcp-201 as the trusted server, static-1 and static-2 on segment 7 (P14), and attacker-201 as a rogue DHCP server and ARP spoofer. Workbook prerequisites: P9, P12, P13, P14 (P9 A switch model series that supports the feature; P12 DHCP snooping enabled on the VLAN; P13 The user; P14 IP-to-MAC binding entries for statically addressed hosts).
 
@@ -2026,7 +2026,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
+					<ATTRIBUTE_DATA>Lab 4.4 of Volume CCI, Chapter 04: DHCP snooping, dynamic ARP inspection, and IP source guard.
 
 Configure:
 1. Enable DHCP snooping on the user VLAN and trust the uplink toward dhcp-201 (P12).
@@ -2132,7 +2132,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.5 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.4 (DHCP snooping, dynamic ARP inspection, and IP source guard) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -2163,7 +2163,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -2176,7 +2176,7 @@ Double encapsulation can be initiated by an attacker who has access to a switch 
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -2190,7 +2190,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -2310,7 +2310,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -2341,7 +2341,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -2354,7 +2354,7 @@ In a VLAN-based network, switches use the default VLAN (i.e., VLAN 1) for in-ban
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -2368,7 +2368,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -2488,7 +2488,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -2519,7 +2519,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -2532,7 +2532,7 @@ Double encapsulation can be initiated by an attacker who has access to a switch 
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -2546,7 +2546,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -2666,7 +2666,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -2697,7 +2697,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -2710,7 +2710,7 @@ VLAN hopping can be initiated by an attacker who has access to a switch port bel
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -2724,7 +2724,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -2844,7 +2844,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -2875,7 +2875,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -2888,7 +2888,7 @@ The default VLAN (i.e., VLAN 1) is a special VLAN used for control plane traffic
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -2902,7 +2902,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -3022,7 +3022,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -3053,7 +3053,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -3066,7 +3066,7 @@ When trunk negotiation is enabled dynamically via features such as Dynamic Trunk
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -3080,7 +3080,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -3200,7 +3200,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -3231,7 +3231,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -3244,7 +3244,7 @@ It is possible that a disabled port that is assigned to a user or management VLA
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -3258,7 +3258,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -3378,7 +3378,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -3409,7 +3409,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Goal of the lab: Show that host ports carry one untagged user VLAN, trunks are static with a dedicated native VLAN and a pruned VLAN list, unused ports are parked, and management is on its own VLAN.
 
@@ -3422,7 +3422,7 @@ Switches use the default VLAN (i.e., VLAN 1) for in-band management and to commu
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Uses: Both switches with the VLANs and trunk from Lab 999.3, attacker-201 sending tagged frames, and admin-201. Workbook prerequisites: P10, P13 (P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN; P13 The user).
 
@@ -3436,7 +3436,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
+					<ATTRIBUTE_DATA>Lab 4.5 of Volume CCI, Chapter 04: VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN.
 
 Configure:
 1. Make the host port an access port: native VLAN 5 and discard tagged frames.
@@ -3556,7 +3556,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.6 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.5 (VLAN hygiene: access ports, native VLANs, trunk pruning, unused ports, and management VLAN) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -3587,7 +3587,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Goal of the lab: Show that the switch fails to a defined state, keeps working over a surviving link, runs only the services it needs, and authenticates its neighbors where the requirement asks.
 
@@ -3605,7 +3605,7 @@ An example is a firewall that blocks all traffic rather than allowing all traffi
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by two links for a link aggregation group (LAG), radius-201a, and a console cable. The MACsec part needs two ports that support it; check the Feature Matrix.
 
@@ -3621,7 +3621,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Configure:
 1. Keep a second firmware image and fall back to a guest VLAN when RADIUS is down.
@@ -3743,7 +3743,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.7 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.6 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -3774,7 +3774,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Goal of the lab: Show that the switch fails to a defined state, keeps working over a surviving link, runs only the services it needs, and authenticates its neighbors where the requirement asks.
 
@@ -3787,7 +3787,7 @@ An incident, whether adversarial- or nonadversarial-based, can disrupt establish
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by two links for a link aggregation group (LAG), radius-201a, and a console cable. The MACsec part needs two ports that support it; check the Feature Matrix.
 
@@ -3803,7 +3803,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Configure:
 1. Keep a second firmware image and fall back to a guest VLAN when RADIUS is down.
@@ -3925,7 +3925,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.7 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.6 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -3956,7 +3956,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Goal of the lab: Show that the switch fails to a defined state, keeps working over a surviving link, runs only the services it needs, and authenticates its neighbors where the requirement asks.
 
@@ -3969,7 +3969,7 @@ A compromised switch introduces risk to the entire network infrastructure as wel
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by two links for a link aggregation group (LAG), radius-201a, and a console cable. The MACsec part needs two ports that support it; check the Feature Matrix.
 
@@ -3985,7 +3985,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Configure:
 1. Keep a second firmware image and fall back to a guest VLAN when RADIUS is down.
@@ -4107,7 +4107,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.7 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.6 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -4138,7 +4138,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Goal of the lab: Show that the switch fails to a defined state, keeps working over a surviving link, runs only the services it needs, and authenticates its neighbors where the requirement asks.
 
@@ -4153,7 +4153,7 @@ Configuration settings are the set of parameters that can be changed that affect
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by two links for a link aggregation group (LAG), radius-201a, and a console cable. The MACsec part needs two ports that support it; check the Feature Matrix.
 
@@ -4169,7 +4169,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Configure:
 1. Keep a second firmware image and fall back to a guest VLAN when RADIUS is down.
@@ -4291,7 +4291,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.7 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.6 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -4322,7 +4322,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Goal of the lab: Show that the switch fails to a defined state, keeps working over a surviving link, runs only the services it needs, and authenticates its neighbors where the requirement asks.
 
@@ -4339,7 +4339,7 @@ This requirement also applies to Zero Trust initiatives.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Uses: sw-648f-1 and sw-2048f-1 joined by two links for a link aggregation group (LAG), radius-201a, and a console cable. The MACsec part needs two ports that support it; check the Feature Matrix.
 
@@ -4355,7 +4355,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
+					<ATTRIBUTE_DATA>Lab 4.6 of Volume CCI, Chapter 04: Fail secure, alternate paths, non-essential capabilities, and secure settings.
 
 Configure:
 1. Keep a second firmware image and fall back to a guest VLAN when RADIUS is down.
@@ -4481,7 +4481,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.7 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.6 (Fail secure, alternate paths, non-essential capabilities, and secure settings) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -4512,7 +4512,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
+					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
 
 Goal of the lab: Show that an authorized administrator can select one user's session, capture it, and watch it in real time from a separate monitoring component.
 
@@ -4525,7 +4525,7 @@ Without the capability to select a user session to capture/record or view/hear, 
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
+					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
 
 Uses: sw-648f-1, admin-201 as the capture host on &lt;PORT_MON&gt;, an endpoint on &lt;PORT_EP1&gt; that generates traffic, and nms-201 for the real-time view.
 
@@ -4541,7 +4541,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
+					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
 
 Configure:
 1. Mirror the user's port to the monitoring port. Use ingress and egress so the capture holds both directions.
@@ -4633,7 +4633,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.8 (Session capture and real-time viewing with port mirroring (SPAN)) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.7 (Session capture and real-time viewing with port mirroring (SPAN)) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -4664,7 +4664,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
+					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
 
 Goal of the lab: Show that an authorized administrator can select one user's session, capture it, and watch it in real time from a separate monitoring component.
 
@@ -4677,7 +4677,7 @@ Without the capability to remotely view/hear all content related to a user sessi
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
+					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
 
 Uses: sw-648f-1, admin-201 as the capture host on &lt;PORT_MON&gt;, an endpoint on &lt;PORT_EP1&gt; that generates traffic, and nms-201 for the real-time view.
 
@@ -4693,7 +4693,7 @@ If the positive test or the negative test does not give the result that is descr
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
+					<ATTRIBUTE_DATA>Lab 4.7 of Volume CCI, Chapter 04: Session capture and real-time viewing with port mirroring (SPAN).
 
 Configure:
 1. Mirror the user's port to the monitoring port. Use ingress and egress so the capture holds both directions.
@@ -4785,7 +4785,7 @@ Configure:
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.8 (Session capture and real-time viewing with port mirroring (SPAN)) tests this requirement on this device.</COMMENTS>
+				<COMMENTS>Lab 4.7 (Session capture and real-time viewing with port mirroring (SPAN)) tests this requirement on this device.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -4816,7 +4816,7 @@ Configure:
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.9 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
+					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
 
 Goal of the lab: Confirm that FortiSwitchOS has no VTP and no UDLD, apply the nearest compensating control, and record the disposition.
 
@@ -4831,7 +4831,7 @@ VTP or other similarly named vendor features, provide central management of VLAN
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.9 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
+					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
 
 Uses: sw-648f-1 and sw-2048f-1 on the L5 trunk.
 
@@ -4841,11 +4841,11 @@ Negative test: Without loop protection, break one direction of the link and obse
 
 Evidence: The CLI help output proving the settings are absent, the configuration, and the one-way-link test result.
 
-Lab 4.9 is a gap lab. It shows that FortiSwitch does not have what this requirement is about. If the tests give the results that are described, the requirement is not applicable. If they do not, this is a finding.</ATTRIBUTE_DATA>
+Lab 4.8 is a gap lab. It shows that FortiSwitch does not have what this requirement is about. If the tests give the results that are described, the requirement is not applicable. If they do not, this is a finding.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.9 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
+					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
 
 Configure:
 1. Confirm there is no VTP or UDLD setting. In the CLI, type config switch global and then set ?, and config switch interface, edit &lt;PORT&gt;, set ?, and search the output for vtp and udld. Compare with the 7.6.7 CLI Reference. Keep the output.
@@ -4949,7 +4949,7 @@ FortiSwitch has no setting that meets this requirement. The steps above set up w
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.9 (Gaps: VTP and UDLD) tests this requirement on this device. Alignment in the crosswalk: Not applicable.</COMMENTS>
+				<COMMENTS>Lab 4.8 (Gaps: VTP and UDLD) tests this requirement on this device. Alignment in the crosswalk: Not applicable.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -4980,7 +4980,7 @@ FortiSwitch has no setting that meets this requirement. The steps above set up w
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Vuln_Discuss</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.9 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
+					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
 
 Goal of the lab: Confirm that FortiSwitchOS has no VTP and no UDLD, apply the nearest compensating control, and record the disposition.
 
@@ -5002,7 +5002,7 @@ Note: UDLD is a Cisco-proprietary protocol. However, other switch vendors, such 
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Check_Content</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.9 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
+					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
 
 Uses: sw-648f-1 and sw-2048f-1 on the L5 trunk.
 
@@ -5012,11 +5012,11 @@ Negative test: Without loop protection, break one direction of the link and obse
 
 Evidence: The CLI help output proving the settings are absent, the configuration, and the one-way-link test result.
 
-Lab 4.9 is a gap lab. It shows that FortiSwitch cannot meet this requirement, and it tests a compensating control. This is a finding also when the lab passes. Record the compensating control as the mitigation.</ATTRIBUTE_DATA>
+Lab 4.8 is a gap lab. It shows that FortiSwitch cannot meet this requirement, and it tests a compensating control. This is a finding also when the lab passes. Record the compensating control as the mitigation.</ATTRIBUTE_DATA>
 				</STIG_DATA>
 				<STIG_DATA>
 					<VULN_ATTRIBUTE>Fix_Text</VULN_ATTRIBUTE>
-					<ATTRIBUTE_DATA>Lab 4.9 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
+					<ATTRIBUTE_DATA>Lab 4.8 of Volume CCI, Chapter 04: Gaps: VTP and UDLD.
 
 Configure:
 1. Confirm there is no VTP or UDLD setting. In the CLI, type config switch global and then set ?, and config switch interface, edit &lt;PORT&gt;, set ?, and search the output for vtp and udld. Compare with the 7.6.7 CLI Reference. Keep the output.
@@ -5120,7 +5120,7 @@ FortiSwitch has no setting that meets this requirement. The steps above set up w
 				</STIG_DATA>
 				<STATUS>Not_Reviewed</STATUS>
 				<FINDING_DETAILS></FINDING_DETAILS>
-				<COMMENTS>Lab 4.9 (Gaps: VTP and UDLD) tests this requirement on this device. Alignment in the crosswalk: Not supported.</COMMENTS>
+				<COMMENTS>Lab 4.8 (Gaps: VTP and UDLD) tests this requirement on this device. Alignment in the crosswalk: Not supported.</COMMENTS>
 				<SEVERITY_OVERRIDE></SEVERITY_OVERRIDE>
 				<SEVERITY_JUSTIFICATION></SEVERITY_JUSTIFICATION>
 			</VULN>
@@ -29069,7 +29069,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29232,7 +29232,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29395,7 +29395,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29558,7 +29558,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29721,7 +29721,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -29882,7 +29882,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -30043,7 +30043,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -30208,7 +30208,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -30371,7 +30371,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -30532,7 +30532,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -30693,7 +30693,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -30856,7 +30856,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;
@@ -31019,7 +31019,7 @@ Configure:
 
    FIPS-CC: type each ? by hand. The CLI answers ? the moment it is typed, before Enter, and a pasted ? may show no list.
 
-2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.4, which counts packets per second, not bits.
+2. For the intents that have an equivalent control on other roles, apply them on the lab edge: an ingress ACL that drops traffic to core prefixes, loose source checking on an edge interface, and per-port MAC learning limits. For VPLS storm control, DISA's example (CISC-RT-000700) sets storm-control broadcast cir 12000000 on a CE-facing gigabit interface, inside an acceptable range of 10 000 000 to 1 000 000 000 bits per second (100 000 000 to 10 000 000 000 on ten gigabit); the nearest FortiSwitch control is the per-port storm control of Lab 4.3, which counts packets per second, not bits.
 
        config switch acl ingress
            edit &lt;ID&gt;

@@ -78,7 +78,7 @@ def cells(line):
 
 
 def slug(heading):
-    """The anchor GitHub gives a heading: 'Lab 4.7 — Fail secure' -> 'lab-47--fail-secure'."""
+    """The anchor GitHub gives a heading: 'Lab 4.6 — Fail secure' -> 'lab-46--fail-secure'."""
     kept = "".join(c for c in heading.lower() if c.isalnum() or c in " -_")
     return kept.replace(" ", "-")
 
