@@ -2753,6 +2753,15 @@ that the FortiGate removal had left behind:
   cited pages of the FortiOS CLI Reference, for `FortiGate:` commands that are
   gone. They now cite only the FortiSwitchOS pages of the workbook.
 
+A third review found the last text of this kind:
+
+- Chapter 01 still named inter-VLAN routing offload, a feature that left the map,
+  and its requirement reference did not say that one of its 56 rows,
+  `SRG-APP-001035-NDM-000340`, has no feature.
+- "P1 to P17" in the README, the index, and Chapter 999 now says "without P7".
+- Volume CLXXII still had the old counts and an index entry for FortiLink. Its
+  Chapter 90 has the correction.
+
 ## Validation and Troubleshooting
 
 To check this volume:
@@ -2835,8 +2844,8 @@ Common problems:
 Chapters 01 to 03 were built in October 2026 inside Volume CLXXII by the
 `/srg-mapping-for` workflow and moved here on 2026-11-04 with their CSV files,
 the SRG mapping workbook, and the interactive table. The chapters mapped 235
-FortiSwitchOS features (197 since 2026-12-10) and align 152 Cisco IOS XE Switch rules and 142 Cisco
-NX-OS Switch rules with FortiSwitch settings through the SRG ID. The workbook
+FortiSwitchOS features (197 since 2026-12-10) and align 152 Cisco IOS XE Switch rules and 141 of the
+142 Cisco NX-OS Switch rules with FortiSwitch settings through the SRG ID. The workbook
 adds a FortiSwitchOS 7.6.7 documentation baseline, a model-support sheet for
 two target models, and 286 migrated features, with the verification status of
 every row recorded.

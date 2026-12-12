@@ -13089,11 +13089,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var LAB_NUMBERS_LINE = 'FortiSwitch lab numbers: as of 2026-12-10';
   function parseProgress(text) {
     var labs = {}, reqs = {}, rows = 0, reqRows = 0, moved = 0;
-    // Every log that a zip starts has the line with the date of the numbers since the labs were numbered again. A log
-    // without it, whatever its title, is read with the numbers from before. In a log with the line, a row dated before
-    // that day still has the old number, as when the rows of an older log were put into a new one.
+    // Every log that a zip starts has the line with the date of the numbers, except in the zips of the first day after
+    // the labs were numbered again (Chapter 90). A log without it, whatever its title, is read with the numbers from
+    // before. In a log with the line, a row dated before that day still has the old number, as when the rows of an older
+    // log were put into a new one.
     var before = String(text).indexOf(LAB_NUMBERS_LINE) < 0, newSince = LAB_NUMBERS_LINE.slice(-10);
-    function labNow(id, date) { date = date.trim(); var n = before || (/^\d{4}-\d{2}-\d{2}$/.test(date) && date < newSince) ? labFromOldNumber(id) : id; if (n !== id) moved++; return n; }
+    function labNow(id, date) { var d = /^[\s`*_]*(\d{4}-\d{2}-\d{2})(?!\d)/.exec(date); var n = before || (d && d[1] < newSince) ? labFromOldNumber(id) : id; if (n !== id) moved++; return n; }
     String(text).split(/\r?\n/).forEach(function (line) {
       var q = /^\s*\|\s*`?(SRG-[A-Z]+-\d{6}-[A-Z0-9]+-\d{6})`?\s*\|\s*(?:Lab\s*)?((?:[a-z][a-z0-9]*-)?[\d.]*)\s*\|\s*(pass|fail|blocked|skipped)\b[^|]*\|\s*([^|]*)(?:\|\s*([^|]*))?(?:\|\s*([^|]*))?/i.exec(line);
       if (q) {
@@ -13123,7 +13124,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
       var r = labs[id];
       Object.keys(r.steps).forEach(function (k) { r[r.steps[k]]++; });
     });
-    return { labs: labs, reqs: reqs, rows: rows, reqRows: reqRows, moved: moved };
+    return { labs: labs, reqs: reqs, rows: rows, reqRows: reqRows, moved: moved, before: before };
+  }
+  // What the page says when it has loaded a log. Only a log without the line can be put right by adding it.
+  function progressNote(name, pr) {
+    var t = 'Loaded ' + name + ', step rows: ' + pr.rows + ', requirement rows: ' + pr.reqRows + '. See the Progress tab.';
+    if (!pr.moved) return t;
+    t += ' FortiSwitch Labs 4.3 to 4.9 became Labs 4.2 to 4.8 on ' + LAB_NUMBERS_LINE.slice(-10) + '. ' + 'Rows with the old numbers: ' + pr.moved + (pr.before ? '' : ', by their dates') + '. They are shown with the new numbers, and rows of the removed Lab 4.2 are left out.';
+    return t + (pr.before ? ' If the log already had the new numbers, add this line to it and load it again: ' + LAB_NUMBERS_LINE : '');
   }
   function labStatus(id, progress) {
     var r = progress && progress.labs[id];
@@ -14108,7 +14116,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     choicesText: choicesText, applyChoices: applyChoices, adaptWalkthrough: adaptWalkthrough, labValuesText: tagged(labValuesText), claudeText: tagged(claudeText), startText: tagged(startText), claudeHelpText: tagged(claudeHelpText),
     fswFor: fswFor, fswCompare: fswCompare, FSW_BOOK: FSW_BOOK, FSW_DEFAULT: FSW_DEFAULT, get PLAN_LABS() { return planLabs(); }, PLAN_CHAPTERS: PLAN_CHAPTERS, BASE_MACHINES: BASE_MACHINES, labPlanned: labPlanned, planCheck: planCheck, applyPlan: applyPlan,
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
-    fswDataVersions: fswDataVersions, transitText: transitText, hostLinkText: hostLinkText, EP_LINKS: EP_LINKS, SW_NO_RJ45: SW_NO_RJ45, SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, LAB_NUMBERS_LINE: LAB_NUMBERS_LINE, progressStartText: progressStartText, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
+    fswDataVersions: fswDataVersions, transitText: transitText, hostLinkText: hostLinkText, EP_LINKS: EP_LINKS, SW_NO_RJ45: SW_NO_RJ45, SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, progressNote: progressNote, LAB_NUMBERS_LINE: LAB_NUMBERS_LINE, progressStartText: progressStartText, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
     checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, EXTRA_NETS: EXTRA_NETS, SUBNET_KEYS: SUBNET_KEYS, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
@@ -14959,7 +14967,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         var pr = C.parseProgress(txt);
         if (!pr.rows) { $('zipnote').textContent = 'No lab steps were found in ' + f.name + '. It needs the table that CLAUDE.md describes: | Lab | Step | Result | Date | Note |.'; return; }
         S.progress = pr; activeTab = 'progress'; refresh();
-        $('zipnote').textContent = 'Loaded ' + f.name + ': ' + pr.rows + ' step rows. See the Progress tab.' + (pr.moved ? ' ' + pr.moved + ' rows have FortiSwitch lab numbers from before 2026-12-10: Labs 4.3 to 4.9 are shown as 4.2 to 4.8, and the steps of the removed Lab 4.2 are left out. If the log already had the new numbers, add this line to it and load it again: ' + C.LAB_NUMBERS_LINE : '');
+        $('zipnote').textContent = C.progressNote(f.name, pr);
       }).then(function () { inp.value = ''; });
     });
     $('dlzip').addEventListener('click', function () {
@@ -15267,7 +15275,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!v.errors.length && m.host_link && m.host_link.address === '172.25.71.1/30' && m.host_link.subnet === '172.25.71.0/30' && C.labValuesText(m, v).indexOf('## Host link') > 0 && C.labValuesText(m, v).indexOf('-IPAddress 172.25.71.2 -PrefixLength 30') > 0,
       'a host link puts the gateway at the first address of its /30, and LAB-VALUES.md gives this computer the second');
     reset(); C.applyChoices(JSON.parse(hlF)); ok(S.hostOn && S.hostNet === '172.25.71.0/30', 'the choices file keeps the host link');
-    ['127.0.0.0/30', v.sub.cidr[v.sub.inUse[0]], '172.25.71.1/30', '172.25.71.0/31', 'x'].forEach(function (t) { S.hostNet = t; v = C.validateAll(); ok(v.errors.some(function (e) { return e.indexOf('Host link:') === 0; }) && !C.buildManifest(v).host_link, 'the host link ' + t + ' is refused'); });
+    var badLinks = [];
+    ['127.0.0.0/30', v.sub.cidr[v.sub.inUse[0]], '172.25.71.1/30', '172.25.71.0/31', 'x'].forEach(function (t) { S.hostNet = t; v = C.validateAll(); if (!v.errors.some(function (e) { return e.indexOf('Host link:') === 0; }) || C.buildManifest(v).host_link) badLinks.push(t); });
+    ok(!badLinks.length, 'a wrong host link is refused' + (badLinks.length ? ', but not ' + badLinks.join(', ') : ''));
     S.platform = 'proxmox'; S.hostNet = '172.25.71.0/30'; v = C.validateAll(); ok(v.errors.some(function (e) { return e.indexOf('Host link: Only VMware Workstation') === 0; }), 'a host link is refused on a platform other than VMware Workstation');
     reset(); v = C.validateAll(); ok(!C.buildManifest(v).host_link, 'a new build has no host link');
     reset(); S.platform = 'workstation'; S.hostOn = true; v = C.validateAll(); var hlEnd = 0; v.sub.inUse.forEach(function (id) { hlEnd = Math.max(hlEnd, v.sub.at[id] + Math.pow(2, 32 - v.sub.len[id])); });
@@ -15662,6 +15672,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var px = C.parseProgress('# My lab log\n\n' + oldRows), pm = C.parseProgress(C.progressStartText() + oldRows + '| 4.3 | 1 | fail | 2026-12-12 | |\n| SRG-NET-000512-L2S-000001 | 4.9 | pass | 2026-12-01 | | |\n');
     ok(px.moved === 3 && C.labStatus('4.2', px) === 'passed' && pm.moved === 4 && C.labStatus('4.2', pm) === 'passed' && C.labStatus('4.3', pm) === 'failed' && C.labStatus('4.8', pm) === 'blocked' &&
       Object.keys(pm.reqs).every(function (k) { return pm.reqs[k].lab === '4.8'; }), 'an older log with another title is read with the new numbers, and so are the older rows of a new log');
+    // These rows have no old date, so only the missing line can tell that their numbers are old.
+    var lateRows = '| 4.3 | 1 | pass | 2026-12-12 | |\n| 4.9 | 1 | fail | | |\n', logLate = C.parseProgress('# My lab log\n\n' + lateRows), logKeep = C.parseProgress(C.progressStartText() + lateRows);
+    ok(logLate.moved === 2 && C.labStatus('4.2', logLate) === 'passed' && C.labStatus('4.8', logLate) === 'failed' && logKeep.moved === 0 && C.labStatus('4.3', logKeep) === 'passed' && C.labStatus('4.8', logKeep) === 'not started' &&
+      C.parseProgress(C.progressStartText() + '| 4.3 | 1 | pass | `2026-12-01` 10:30 | |\n').moved === 1, 'a log without the line is old whatever its title and dates, and a row of a new log without a date keeps its number');
+    var addLine = 'add this line to it';
+    ok(C.progressNote('a', logLate).indexOf(addLine) > 0 && C.progressNote('a', pm).indexOf('old numbers: 4, by their dates') > 0 && C.progressNote('a', pm).indexOf(addLine) < 0 && C.progressNote('a', logKeep).indexOf('old numbers') < 0,
+      'the page says which rows had old numbers, and asks for the line only when the log does not have it');
     var keepLab = S.startLab, co = JSON.parse(C.choicesText()); co.format = 3; co.startLab = '4.9'; co.labsOff = { '4.2': true, '4.3': true, '5.1': true };
     var coNotes = C.applyChoices(co);
     ok(S.startLab === '4.8' && Object.keys(S.labsOff).sort().join() === '4.2,5.1' && coNotes.some(function (n) { return n.indexOf('4.2 to 4.8') > 0; }), 'a choices file from before the labs were numbered again gets the new numbers');

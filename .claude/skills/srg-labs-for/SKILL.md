@@ -8,7 +8,7 @@ argument-hint: <Fortinet product that has a volume of its own, for example "Fort
 
 Build the requirement labs for one product volume, the way Volume CCI
 (FortiSwitch) was built: Chapter 999 for the shared lab, Chapters 04 to 07
-for the labs (41 labs for 185 requirements), and a **Lab** column in
+for the labs (40 labs for 181 requirements), and a **Lab** column in
 Chapters 01 to 03. The product must already have a volume of its own; if it
 does not, run `/stig-volume-for` first. Everything happens inside this
 repository.
@@ -248,8 +248,9 @@ section in the same commit.
   full name in the title, the file name, and `book.yml`.
 - **Which lab a row links to.** The lab whose requirement table has the
   row's SRG ID. The link's anchor is the one GitHub gives the lab heading.
-- **What it checked itself against.** On Volume CCI the script finds 41
-  labs for 185 requirements, proposes the same 48 requirements for gap labs
-  that the volume's gap labs hold, and reproduces the Lab column of
+- **What it checked itself against.** On Volume CCI the script finds 40
+  labs for 181 requirements, proposes for gap labs the 48 requirements
+  that the volume's gap labs hold and `SRG-APP-001035-NDM-000340`, which no
+  feature of the map covers and Lab 5.9 tests, and reproduces the Lab column of
   Chapters 01 to 03 exactly. Its command there is
   `python SKILL/labs.py FortiSwitch --check --allow SRG-APP-000373-NDM-000298,SRG-APP-000516-NDM-000351`.

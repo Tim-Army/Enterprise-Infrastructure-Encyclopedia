@@ -142,8 +142,7 @@ the feature when it is unused, always show a dash.
 Two prerequisites depend on the exact switch. **Licensing** (P8) is given
 for the rows in the "Layer 3 (Advanced Features license)" category, which is
 the "Layer 3: Requires Advanced Features License" section of the *Feature
-Matrix for FortiSwitchOS 8.0.0*, and for inter-VLAN routing offload, which
-note 19 of that matrix says requires the license. **Model support** (P9) is
+Matrix for FortiSwitchOS 8.0.0*. **Model support** (P9) is
 given only where that matrix shows the feature as not supported (a dash) on
 at least one model series. Check the matrix for your release and model
 before you plan on a feature.
@@ -169,7 +168,7 @@ does not meet the requirement, and the missing prerequisite is the finding.
 - **Watch the Advanced Features license.** The FortiSwitchOS 8.0.0 feature
   matrix lists the Layer 3 features that require the FortiSwitch Advanced
   Features license: policy-based routing, VRF, OSPF, RIP, VRRP, BGP, IS-IS,
-  PIM-SSM, and VXLAN BGP EVPN, plus inter-VLAN routing offload. They are the
+  PIM-SSM, and VXLAN BGP EVPN. They are the
   rows in the "Layer 3 (Advanced Features license)" category below. The SRG
   requirements apply only if the feature is licensed and enabled.
 
@@ -433,8 +432,9 @@ The last column lists the IDs from *FortiSwitch prerequisites*.
 
 ### Requirement reference
 
-The SRG requirements used in the map, with their severity in the current SRG
-releases:
+The 55 SRG requirements used in the map, and `SRG-APP-001035-NDM-000340`, which a
+supported release meets and no feature of the map does, with their severity in
+the current SRG releases:
 
 [Download the requirement reference as CSV](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/data/volume-201-fortiswitch-stig-and-srg-mapping/01-fortiswitch-feature-version-and-srg-map-requirements.csv) (56 rows).
 

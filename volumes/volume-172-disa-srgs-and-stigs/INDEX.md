@@ -68,7 +68,6 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **FortiGate Firewall NDM STIG and FortiGate Firewall STIG** — [Chapter 07](chapters/07-network-device-stigs-management-routing-and-filtering.md), [Chapter 10](chapters/10-fortinet-products-stigs-and-srg-mapping.md)
 - **FortiGate MPLS support (BGP VPNv4 PE role over IPsec, no MPLS or LDP)** — [Chapter 10](chapters/10-fortinet-products-stigs-and-srg-mapping.md), [Chapter 36](chapters/36-cisco-ios-xe-router-and-fortigate-stig-crosswalk.md)
 - **FortiGate STIG rules mapped to FortiOS features and commands** — [Chapter 10](chapters/10-fortinet-products-stigs-and-srg-mapping.md), [Chapter 30](chapters/30-fortigate-feature-version-and-stig-map.md)
-- **FortiLink-managed switch evidence** — [Volume CCI Chapter 01](../volume-201-fortiswitch-stig-and-srg-mapping/chapters/01-fortiswitch-feature-version-and-srg-map.md)
 - **FortiMail feature, version, and SRG map** — [Chapter 10](chapters/10-fortinet-products-stigs-and-srg-mapping.md), [Chapter 17](chapters/17-fortimail-feature-version-and-srg-map.md)
 - **FortiMail operation modes (gateway, transparent, server)** — [Chapter 17](chapters/17-fortimail-feature-version-and-srg-map.md)
 - **FortiManager configuration-change control (workflow, workspace, revisions)** — [Volume CCIII Chapter 01](../volume-203-fortimanager-stig-and-srg-mapping/chapters/01-fortimanager-feature-version-and-srg-map.md)

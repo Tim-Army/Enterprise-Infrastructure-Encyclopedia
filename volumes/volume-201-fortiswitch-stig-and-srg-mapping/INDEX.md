@@ -73,7 +73,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Routed links (/31 and /127) and routing peers** — [Chapter 999](chapters/999-shared-lab-infrastructure.md)
 - **Router SRG requirement labs** — [Chapter 06](chapters/06-router-srg-requirement-labs.md)
 - **Serial console access over SSH (ports 3001 and up)** — [Chapter 08](chapters/08-opengear-im7216-console-server-and-optional-console-lab.md)
-- **Service hosts for prerequisites P1 to P17** — [Chapter 999](chapters/999-shared-lab-infrastructure.md)
+- **Service hosts for prerequisites P1 to P17, without P7** — [Chapter 999](chapters/999-shared-lab-infrastructure.md)
 - **SRG mapping workbook (feature map, crosswalk, prerequisites)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **STIG scoping memo and the Approved Scoping Memo Builder** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Storm control and flood control lab** — [Chapter 04](chapters/04-layer-2-switch-srg-requirement-labs.md)

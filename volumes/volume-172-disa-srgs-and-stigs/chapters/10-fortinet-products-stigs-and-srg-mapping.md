@@ -168,7 +168,7 @@ for each.
 
 | Product | Chapter | Features mapped | Requirements used | Command source | Main gaps to plan for |
 | --- | --- | --- | --- | --- | --- |
-| FortiSwitch | 11 | 235 | Layer 2 Switch, NDM, Router, AAA Services | FortiSwitchOS 8.0.0 CLI Reference | OSPF, RIP, and IS-IS authenticate with MD5 only, which is not FIPS 198-1; no VRRP authentication |
+| FortiSwitch | 11 | 197 | Layer 2 Switch, NDM, Router, AAA Services | FortiSwitchOS 8.0.0 CLI Reference | OSPF, RIP, and IS-IS authenticate with MD5 only, which is not FIPS 198-1; no VRRP authentication |
 | FortiAnalyzer | 12 | 349 | Central Log Server, NDM | FortiAnalyzer 8.0.0 CLI Reference | Password change rule of 4 characters (the SRG asks for 8); MD5 log checksums; no inactivity disable; time-based lockout; FIPS-CC mode from the console only |
 | FortiManager | 13 | 487 | NDM | FortiManager 8.0.1 CLI Reference | Password change rule of 4 characters; no compromised-password check; CRLs imported by hand; FIPS-CC mode from the console only |
 | FortiAP | 14 | 186 | Network WLAN STIGs, NDM | FortiOS 8.0.1 CLI Reference and the FortiAP CLI appendix | 5-character AP password minimum; no AP banner or NTP setting; lockout only from 7.6.2; FIPS mode only from 7.4.0 |

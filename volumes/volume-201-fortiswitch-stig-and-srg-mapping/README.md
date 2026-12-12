@@ -57,7 +57,7 @@ The volume has sixteen chapters:
 - **Chapter 999**, the **shared lab infrastructure**, defines the lab that
   every requirement lab in this volume runs in: the address plan (`10.200.0.0/16`
   for IPv4 and `fd00:db8:201::/112` for IPv6), the hosts and services that
-  satisfy the workbook's prerequisites P1 to P17, and the baseline of the two
+  satisfy the workbook's prerequisites P1 to P17, without P7, and the baseline of the two
   switches under test. It is numbered 999 so that it stays last.
 
 The Cisco side of the crosswalks lives in Volume CLXXII: the
@@ -174,7 +174,7 @@ page writes the files and how it is checked.
 13. [Automating the Lab Service Hosts in WSL](chapters/13-wsl-lab-host-automation.md) — what WSL can and cannot build for this lab: eight service hosts as distributions that share one kernel and network namespace.
 14. [Automating the Lab Virtual Machines on KVM and libvirt](chapters/14-kvm-libvirt-lab-virtual-machine-automation.md) — plain Linux bridges with guest-side VLAN tagging, a copy-on-write disk for each machine, and a `virt-install` script that builds the lab on any Linux host.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — how and when Chapters 01 to 03 and the SRG mapping workbook were built, from which sources, and what changed after the first build, including the move from Volume CLXXII, and how Chapter 08 and the lab scripts of Chapters 09 to 14 were built and tested.
-999. [Shared Lab Infrastructure](chapters/999-shared-lab-infrastructure.md) — the lab network for this volume's requirement labs: the `10.200.0.0/16` and `fd00:db8:201::/112` address plans split into segments, the routed links and routing peers, the service hosts behind prerequisites P1 to P17, and six labs that build and baseline the gateway, services, and both switches.
+999. [Shared Lab Infrastructure](chapters/999-shared-lab-infrastructure.md) — the lab network for this volume's requirement labs: the `10.200.0.0/16` and `fd00:db8:201::/112` address plans split into segments, the routed links and routing peers, the service hosts behind prerequisites P1 to P17, without P7, and six labs that build and baseline the gateway, services, and both switches.
 
 ## Volume resources
 

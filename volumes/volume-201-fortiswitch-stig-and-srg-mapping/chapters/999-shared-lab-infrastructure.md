@@ -6,7 +6,7 @@
   `fd00:db8:201::/112` for IPv6, split into the segments every lab in this
   volume shares.
 - Name the hosts, services, and links the labs depend on, and tie each one to
-  the prerequisite (P1 to P17) it satisfies.
+  the prerequisite (P1 to P17, without P7) it satisfies.
 - Build the gateway, the service hosts, and the baseline configuration of the
   two switches under test.
 - Connect a switch to RADIUS, syslog, NTP, SNMPv3, flow collectors, and a
@@ -468,7 +468,7 @@ you run a requirement lab.
 **References:**
 
 - [Chapter 01](01-fortiswitch-feature-version-and-srg-map.md) for the features,
-  commands, and prerequisites P1 to P17 this chapter satisfies, and
+  commands, and prerequisites P1 to P17, without P7, that this chapter satisfies, and
   [Chapters 02](02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk.md) and
   [03](03-cisco-nx-os-switch-and-fortiswitch-stig-crosswalk.md) for the rules
   the labs prove.
@@ -1632,12 +1632,12 @@ address plan gives each segment the smallest IPv4 block that holds it, from the
 start of `10.200.0.0/16`, and splits `fd00:db8:201::/112` into /120 segments
 with the segment numbers, which are the VLAN IDs.
 Two switches, a gateway, two service hosts, a CA, a DHCP server, an admin
-workstation, and two routing peers satisfy prerequisites P1 to P17, and a
+workstation, and two routing peers satisfy prerequisites P1 to P17, without P7, and a
 baseline snapshot lets each lab start from a known state.
 
 - [ ] Can find the segment and the VLAN of an address in the Segments table.
 - [ ] Can say why the IPv6 block uses static addresses and not SLAAC.
-- [ ] Can map each prerequisite P1 to P17 to a host.
+- [ ] Can map each prerequisite P1 to P17, without P7, to a host.
 - [ ] Has built the gateway, the service hosts, and both switch baselines.
 - [ ] Has proven RADIUS, syslog, NTP, SNMPv3, flow export, and backup from each
       switch.
