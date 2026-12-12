@@ -204,6 +204,16 @@ if ($present.Count -eq 0) {
   if (Test-Path $progress) {
     $rows = @(Get-Content $progress | Where-Object { $_ -match '^\s*\|\s*(Lab\s*)?([a-z][a-z0-9]*-)?\d+(\.\d+)?\s*\|' })
     if ($rows.Count) { $last = ($rows[-1] -split '\|' | ForEach-Object { $_.Trim() }) }
+    # FortiSwitch Labs 4.3 to 4.9 became Labs 4.2 to 4.8 on 2026-12-10, and the old Lab 4.2 was removed. As in the Lab
+    # Selector, a log without the line of the numbers has the old ones, and so has a row dated before that day.
+    if ($last -and $last[1] -match '^(?:Lab\s*)?4\.([2-9])$') {
+      $oldDigit = [int]$Matches[1]
+      $oldLog = -not (Select-String -Path $progress -SimpleMatch 'FortiSwitch lab numbers: as of 2026-12-10' -Quiet)
+      $oldRow = $last[4] -match '^[\s`*_]*(\d{4}-\d{2}-\d{2})(?!\d)' -and [string]::CompareOrdinal($Matches[1], '2026-12-10') -lt 0
+      if ($oldLog -or $oldRow) {
+        $last[1] = if ($oldDigit -eq 2) { '4.2 (the old number of a lab that was removed)' } else { "4.$($oldDigit - 1) (4.$oldDigit in the log, an old number)" }
+      }
+    }
   }
   if ($last) {
     Write-Output "progress_last=Lab $($last[1]) step $($last[2]) $($last[3]) ($($last[4]))"

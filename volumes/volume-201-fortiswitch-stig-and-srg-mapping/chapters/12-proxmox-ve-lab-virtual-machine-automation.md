@@ -180,7 +180,7 @@ The script uses `qm set ... --scsi0 <storage>:0,import-from=<image>`, which impo
 
 ## Hands-On Lab
 
-**Prerequisites.** A Proxmox VE 8.1 or later node with 22 GiB of free memory, 250 GB of storage, and four NICs for the lab (T1, T2, out-of-band, WAN), root access, `python3` (installed by default), the lab-scripts zip unpacked on the node (for example in `/root/lab201`), and an SSH key pair on your workstation. Switch-side configuration is Chapter 999, Lab 999.3 and later.
+**Prerequisites.** A Proxmox VE 8.1 or later node with 24 GiB of free memory, 270 GB of storage, and four NICs for the lab (T1, T2, out-of-band, WAN), root access, `python3` (installed by default), the lab-scripts zip unpacked on the node (for example in `/root/lab201`), and an SSH key pair on your workstation. Switch-side configuration is Chapter 999, Lab 999.3 and later.
 
 ### Lab 12.1: Create the bridges
 
@@ -202,7 +202,7 @@ The script uses `qm set ... --scsi0 <storage>:0,import-from=<image>`, which impo
 2. Read the output, then run it without `--dry-run`. Add the `--bridge-…` options if your bridge names differ.
 3. Run `./deploy-lab201-proxmox.sh --action status --wait`. It ends when every machine reports that its first boot has finished. Then check `qm cloudinit dump` and `cloud-init status --long` for three machines.
 
-**Expected result.** Twelve running machines with `ok`, the Chapter 999 addresses, and cloud-init `done`.
+**Expected result.** Thirteen running machines with `ok`, the Chapter 999 addresses, and cloud-init `done`.
 
 ### Lab 12.3: Remove the build NICs and take the baseline
 
@@ -240,7 +240,7 @@ A later run on Proxmox VE 9.2 built all twelve machines (eleven on Ubuntu 24.04,
 
 ## Summary and Completion Checklist
 
-This chapter built the lab on Proxmox VE. The bridges are a manual prerequisite, and the script then creates the twelve machines with `qm`, tags each adapter on a VLAN-aware bridge, imports the cloud image directly, and passes the shared seeds as cloud-init snippets. `gw-201` bridges the two trunks, so the host must not.
+This chapter built the lab on Proxmox VE. The bridges are a manual prerequisite, and the script then creates the thirteen machines with `qm`, tags each adapter on a VLAN-aware bridge, imports the cloud image directly, and passes the shared seeds as cloud-init snippets. `gw-201` bridges the two trunks, so the host must not.
 
 - [ ] Can create VLAN-aware trunk bridges and say why T1 and T2 stay in separate host bridges.
 - [ ] Can explain `--cicustom` and check the result with `qm cloudinit dump`.

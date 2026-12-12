@@ -2762,6 +2762,27 @@ A third review found the last text of this kind:
 - Volume CLXXII still had the old counts and an index entry for FortiLink. Its
   Chapter 90 has the correction.
 
+A fourth review, on 2026-12-12, found text in other places, and older errors:
+
+- Volume CLXXIV sent the reader to Chapter 01 for a removed requirement,
+  `SRG-NET-000715-L2S-000120`, and named prerequisite P7 in its Chapter 12. Both
+  are corrected, and its SRG rows now name Chapter 01, not Chapter 11.
+- Chapter 999 gave 15 in one place, and 14 in another, as the segment after which
+  a lab takes its own. It is 14.
+- The source of prerequisite P8 still cited note 19 of the feature matrix, which
+  is about inter-VLAN routing offload. The citation left the workbook, Chapters 01
+  to 03, and the CSV files. The workbook was changed in its XML, not with
+  `openpyxl`.
+- Chapter 999 sent the reader to Chapter 01 for its prerequisite numbers, but it
+  uses those of the workbook, which differ from P16 on. It now says so.
+- Chapter 03 named a VRRP authentication requirement among those that no NX-OS
+  rule cites. `CISC-RT-000020` cites it.
+- The README and Chapters 09 to 12 and 14 still said twelve machines, and had the
+  memory and disk of twelve. The manifest has thirteen since `ldap-201` was added:
+  23.5 GiB of memory and 270 GB of disk. Records of earlier test runs keep twelve.
+- `make-ckl.py` now stops at a results file with the lab numbers from before
+  2026-12-10. Chapter 90 of Volume CMI has the details.
+
 ## Validation and Troubleshooting
 
 To check this volume:

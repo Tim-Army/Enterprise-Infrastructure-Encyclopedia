@@ -4,7 +4,7 @@
 
 - Explain what vCenter adds to the build in [Chapter 09](09-esxi-7-8-and-9-lab-virtual-machine-automation.md): templates and clones, folders, and distributed switches.
 - Choose between standard and distributed switches for the lab trunks, and set the distributed switch version that matches vCenter 7, 8, or 9.
-- Run `Deploy-Lab201-Vcenter.ps1` against a vCenter Server, then check, adjust, and snapshot the twelve lab machines.
+- Run `Deploy-Lab201-Vcenter.ps1` against a vCenter Server, then check, adjust, and snapshot the thirteen lab machines.
 - Keep the lab machines on the one host that owns the trunk NICs, and prevent a cluster from moving them.
 - Say how vCenter 7, 8, and 9 differ for this build: distributed switch version, virtual hardware version, and support status.
 
@@ -122,7 +122,7 @@ The checks in Chapter 09 (cloud-init status, hostnames, addresses, the gateway b
 | Check | Command | Expected |
 | --- | --- | --- |
 | Template exists | `Get-Template lab201-ubuntu-template` | One template |
-| Machines are in the folder | `.\Deploy-Lab201-Vcenter.ps1 -Action Status -VcenterServer <VCENTER>` | Twelve machines in `lab201` |
+| Machines are in the folder | `.\Deploy-Lab201-Vcenter.ps1 -Action Status -VcenterServer <VCENTER>` | Thirteen machines in `lab201` |
 | The first boot finished | The same command with `-Wait` | `ok` in the Build column of every machine |
 | Distributed switch version | `Get-VDSwitch dvs-lab201-t1 \| Select Name, Version` | `7.0.3` or `8.0.0` unless you overrode it |
 | Trunk policy | `Get-VDPortgroup lab201-t1-trunk \| Get-VDSecurityPolicy` | Promiscuous, forged transmits, MAC changes all allowed |
@@ -160,7 +160,7 @@ Everything in Chapter 09's security section applies. In addition:
 
 **Knowledge checks:**
 
-1. Why must all twelve machines run on one host, even if the cluster has several?
+1. Why must all thirteen machines run on one host, even if the cluster has several?
 2. A vCenter 8 manages an ESXi 7.0 U3 host. Which version decides the distributed switch version, and which the hardware version?
 3. What does a distributed port group's VLAN trunk range do that VLAN ID 4095 on a standard port group also does?
 4. Name two actions that would silently disconnect a machine from the trunk after the build.
@@ -168,7 +168,7 @@ Everything in Chapter 09's security section applies. In addition:
 
 ## Hands-On Lab
 
-**Prerequisites.** A vCenter Server 7, 8, or 9, one ESXi host it manages with four spare physical NICs, a datastore with 250 GB free, the account and role described above, and the same client tools as Chapter 09 (PowerShell 7, PowerCLI, Python with `pycdlib`, an SSH key pair).
+**Prerequisites.** A vCenter Server 7, 8, or 9, one ESXi host it manages with four spare physical NICs, a datastore with 270 GB free, the account and role described above, and the same client tools as Chapter 09 (PowerShell 7, PowerCLI, Python with `pycdlib`, an SSH key pair).
 
 ### Lab 10.1: Preview the build
 
@@ -176,7 +176,7 @@ Everything in Chapter 09's security section applies. In addition:
 2. Run the script with `-Action Check` and the arguments of the build. It changes nothing, and it logs in to vCenter to test the version, the datacenter, the host, the datastore, and the uplinks.
 3. Run the script with `-WhatIf`, using `-NetworkType Standard`. Read every line.
 
-**Expected result.** The check ends with `Ready`, or names what to fix. In the preview, the folder, the five switches and their port groups, the template, and twelve clones are listed, and nothing is created.
+**Expected result.** The check ends with `Ready`, or names what to fix. In the preview, the folder, the five switches and their port groups, the template, and thirteen clones are listed, and nothing is created.
 
 ### Lab 10.2: Build with standard switches
 
@@ -215,7 +215,7 @@ Complete this sign-off once Labs 10.1 to 10.3 have been run end to end under a r
 
 ## Summary and Completion Checklist
 
-This chapter built the same twelve lab machines through vCenter. The script imports the cloud image once as a template, clones each machine into a `lab201` folder on the one host that owns the trunk NICs, and builds standard or distributed switches, with the distributed switch version matched to vCenter 7 or 8. The host-pinning rule matters more than the switch type, because a cluster that moves a machine breaks its trunk without an error.
+This chapter built the same thirteen lab machines through vCenter. The script imports the cloud image once as a template, clones each machine into a `lab201` folder on the one host that owns the trunk NICs, and builds standard or distributed switches, with the distributed switch version matched to vCenter 7 or 8. The host-pinning rule matters more than the switch type, because a cluster that moves a machine breaks its trunk without an error.
 
 - [ ] Can say what vCenter adds to the Chapter 09 build.
 - [ ] Can choose standard or distributed switches and set the distributed switch version for vCenter 7, 8, and 9.

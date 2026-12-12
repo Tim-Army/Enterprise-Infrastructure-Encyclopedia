@@ -2,7 +2,7 @@
 
 ## Learning Objectives
 
-- Name the twelve virtual machines of the Chapter 999 lab, the network each one attaches to, and the cloud-init seed that gives each its hostname, addresses, and packages.
+- Name the thirteen virtual machines of the Chapter 999 lab, the network each one attaches to, and the cloud-init seed that gives each its hostname, addresses, and packages.
 - Build the virtual switches and port groups the lab needs on a standalone ESXi 7, 8, or 9 host, including the trunk port groups that `gw-201` bridges.
 - Run `Deploy-Lab201-Esxi.ps1` against an ESXi host, check each machine, remove the build network adapters, and take the `baseline-201` snapshots.
 - Say which differences between ESXi 7, 8, and 9 change the script's behavior: the virtual hardware version, the license that allows API writes, and the support status.
@@ -147,7 +147,7 @@ Hardware version 22 runs only on ESXi 9.0. Pass `-HardwareVersion` to override t
 
 ## Design Considerations
 
-- **One import for each machine.** A standalone ESXi host cannot clone a virtual machine through PowerCLI (cloning is a vCenter feature), so the script imports the OVA once for each machine. It downloads the OVA once and reuses the local copy, but ESXi still receives about 600 MB twelve times. [Chapter 10](10-vcenter-7-8-and-9-lab-virtual-machine-automation.md) imports it once and clones.
+- **One import for each machine.** A standalone ESXi host cannot clone a virtual machine through PowerCLI (cloning is a vCenter feature), so the script imports the OVA once for each machine. It downloads the OVA once and reuses the local copy, but ESXi still receives about 600 MB thirteen times. [Chapter 10](10-vcenter-7-8-and-9-lab-virtual-machine-automation.md) imports it once and clones.
 - **Uplinks are yours to name.** A network without `-Trunk1Nic`, `-Trunk2Nic`, `-OobNic`, or `-WanNic` becomes an internal-only virtual switch and the script warns. That is useful for a dry run with no hardware switches, because the machines still start and cloud-init still runs on any network that has an uplink.
 - **Do not move the management uplink.** Give each network a spare physical NIC. Taking `vmnic0` away from the management virtual switch cuts off the host.
 - **Thin disks.** The script imports with thin provisioning, so the 254 GB maximum is not allocated up front. A datastore that cannot hold the maximum can still run the lab until the guests fill their disks.
@@ -193,7 +193,7 @@ After a deploy, give the machines about three minutes for cloud-init, then check
 
 | Check | Command | Expected |
 | --- | --- | --- |
-| All machines exist and run | `.\Deploy-Lab201-Esxi.ps1 -Action Status -EsxiHost <host>` | Twelve machines, `PoweredOn`, with guest addresses once VMware Tools starts |
+| All machines exist and run | `.\Deploy-Lab201-Esxi.ps1 -Action Status -EsxiHost <host>` | Thirteen machines, `PoweredOn`, with guest addresses once VMware Tools starts |
 | The first boot finished | The same command with `-Wait` | `ok` in the Build column of every machine. `failed` names a missing package or a lab service that does not run |
 | Cloud-init finished | On a machine: `lab201-status`, then `cloud-init status --long` | A line that starts `lab201 ok`, and `status: done` |
 | Hostname and addresses | `hostnamectl; ip -br addr` | The name and the Chapter 999 addresses (both families) |
@@ -244,7 +244,7 @@ After a deploy, give the machines about three minutes for cloud-init, then check
 
 ## Hands-On Lab
 
-**Prerequisites.** An ESXi 7, 8, or 9 host with a license that allows API writes, a datastore with 250 GB free (less if you accept thin disks filling slowly), up to four spare physical NICs for the uplinks (T1, T2, out-of-band, WAN), a Windows, macOS, or Linux computer with PowerShell 7, PowerCLI, Python 3.8 or later with `pip install pycdlib`, and an SSH key pair (`ssh-keygen -t ed25519`). Switch-side configuration (the trunk ports and VLANs) is Chapter 999, Lab 999.3 and later.
+**Prerequisites.** An ESXi 7, 8, or 9 host with a license that allows API writes, a datastore with 270 GB free (less if you accept thin disks filling slowly), up to four spare physical NICs for the uplinks (T1, T2, out-of-band, WAN), a Windows, macOS, or Linux computer with PowerShell 7, PowerCLI, Python 3.8 or later with `pip install pycdlib`, and an SSH key pair (`ssh-keygen -t ed25519`). Switch-side configuration (the trunk ports and VLANs) is Chapter 999, Lab 999.3 and later.
 
 ### Lab 9.1: Preview the build
 
@@ -271,7 +271,7 @@ After a deploy, give the machines about three minutes for cloud-init, then check
 2. Run `.\Deploy-Lab201-Esxi.ps1 -Action Status -Wait -EsxiHost <ESXI_HOST>`. It ends when every machine reports that its first boot has finished. Each machine hands that state to the host through VMware Tools about once a minute. If none reports within six minutes, the wait stops and says so: then check a machine by hand in the next step.
 3. On `admin-201`, run `lab201-status`, `cloud-init status --long`, and `ip -br addr`.
 
-**Expected result.** Twelve running machines, `ok` for each in the Build column, cloud-init `done`, and every address from the table in Chapter 999.
+**Expected result.** Thirteen running machines, `ok` for each in the Build column, cloud-init `done`, and every address from the table in Chapter 999.
 
 ### Lab 9.3: Remove the build adapters and take the baseline
 
@@ -306,7 +306,7 @@ Complete this sign-off once Labs 9.1 to 9.3 have been run end to end against a r
 
 ## Summary and Completion Checklist
 
-This chapter built the twelve lab machines on a standalone ESXi host from one manifest and one seed tool. The script creates a virtual switch for each trunk, bridges the trunks inside `gw-201`, gives every machine a fixed MAC address and a cloud-init seed, and handles the differences between ESXi 7, 8, and 9 in the virtual hardware version. The free license makes the API read-only, so the script needs a license that allows writes.
+This chapter built the thirteen lab machines on a standalone ESXi host from one manifest and one seed tool. The script creates a virtual switch for each trunk, bridges the trunks inside `gw-201`, gives every machine a fixed MAC address and a cloud-init seed, and handles the differences between ESXi 7, 8, and 9 in the virtual hardware version. The free license makes the API read-only, so the script needs a license that allows writes.
 
 - [ ] Can name the thirteen machines and the networks each one uses.
 - [ ] Can explain why `gw-201` bridges the two trunks and why that needs promiscuous mode.

@@ -178,7 +178,7 @@ because the feature matrix marks them standalone only (a check mark):
 | Image integrity | Switch `get system status` (`Firmware Signature`), `diagnose sys firmware info`, `execute verify image` | OS image signature verification chain in both, except the FS-224D-FPOE and FS-248D (note 17); the "CLI command reports if BIOS and firmware signatures are valid" row is a check in both, with the same two 200 Series models excluded |
 
 [Volume CCI, Chapter 01](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/01-fortiswitch-feature-version-and-srg-map.md)
-wrote its prerequisites P1–P18 for standalone FortiSwitchOS 8.0.0 and FortiOS
+wrote its prerequisites (P1 to P18, without P7) for standalone FortiSwitchOS 8.0.0 and FortiOS
 8.0.1. Lab 12.5 maps each row this chapter can meet to its FortiLink-mode
 equivalent, re-checked against the 7.6 references, and records the rows it
 cannot meet as exceptions. Lab 8.5 Part D was its rehearsal for the Layer 2
@@ -546,7 +546,7 @@ NX-OS pattern, and the host commands their manual pages.
 - FortiSwitchOS 7.6.7 feature matrix (`temp/fsw/FSW-7.6.7-Feature-Matrix.pdf`)
   — the rows in this chapter's model table; note 17.
 - [Volume CCI, Chapter 01](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/01-fortiswitch-feature-version-and-srg-map.md)
-  — prerequisites P1, P4–P7, P10, P12, P13, P18, and the feature-row commands
+  — prerequisites P1, P4–P6, P10, P12, P13, P18, and the feature-row commands
   that Lab 12.5 re-checks; [Chapter 02](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk.md)
   — the Layer 2 rules of Lab 8.5 Part D.
 - [Proxmox VE, *PCI(e) Passthrough*](https://pve.proxmox.com/wiki/PCI(e)_Passthrough)
@@ -1690,7 +1690,7 @@ entry only if Lab 2.2's third outcome applies.
    in. Record the lines exactly; the guide shows the policy but not how the
    switch prints the result.
 
-**Track 1, Part B — logging (P4, P7):**
+**Track 1, Part B — logging (P4):**
 
 4. Send the switch's logs to `ubuntu-ws` as well as to the FortiGate. `syslogd`
    is a valid name in both the guide (p. 292) and the FortiOS 7.6.0 reference:
@@ -1718,7 +1718,7 @@ entry only if Lab 2.2's third outcome applies.
    grep '<SWITCH_SN>' /var/log/syslog | tail -5
    ```
 
-   Evidence for P4 and P7: UDP 514 datagrams from `10.255.1.2` and lines that
+   Evidence for P4: UDP 514 datagrams from `10.255.1.2` and lines that
    name the switch's serial (its factory host name). `switch-log` shows export
    to the FortiGate enabled (the default). Reliable (TCP or TLS) syslog is an
    **exception**: the matrix marks it standalone only.
@@ -1894,12 +1894,12 @@ entry only if Lab 2.2's third outcome applies.
 **Track 1, Part G — the evidence table:**
 
 13. Fill in the last column from Parts A to F. The SRG IDs are those of the
-    Volume CCI, Chapter 11 rows, and the rules those of Lab 8.5 Part D:
+    Volume CCI, Chapter 01 rows, and the rules those of Lab 8.5 Part D:
 
     | Row | Requirement | FortiLink-mode setting in this lab | Your evidence |
     | --- | --- | --- | --- |
     | P1 (`SRG-APP-000516-NDM-000336`) | Remote administrator authentication | Exception (standalone only); compensating: profile password override, console login control | |
-    | P4, P7 (`SRG-APP-000516-NDM-000350`, `SRG-APP-000515-NDM-000325`) | Logs off-loaded to a central server | `remote-log` `syslogd` to `10.200.0.20`; `switch-log` to the FortiGate; reliable syslog an exception | |
+    | P4 (`SRG-APP-000516-NDM-000350`, `SRG-APP-000515-NDM-000325`) | Logs off-loaded to a central server | `remote-log` `syslogd` to `10.200.0.20`; `switch-log` to the FortiGate; reliable syslog an exception | |
     | P5 (`SRG-APP-000920-NDM-000320`) | Synchronized, authenticated time | FortiGate NTP server on the FortiLink interface; authentication an exception | |
     | P6 (`SRG-APP-000395-NDM-000310`) | SNMPv3 with SHA-2 and AES | `snmp-174`, `auth-priv`, `sha256`, AES; no community | |
     | P10 | Management on its own VLAN, limited protocols | FortiLink management VLAN 4094; `la-174` without HTTP and Telnet | |

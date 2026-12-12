@@ -191,6 +191,18 @@ def read_results(path):
     return rows
 
 
+def check_lab_numbers(rows, known):
+    """Stop for a results file from before 2026-12-10, when Labs 4.3 to 4.9 of FortiSwitch became Labs 4.2 to 4.8.
+
+    The results file has a row for each requirement of each lab, so a file from before has rows of Lab 4.9. The chapters
+    of today have no such lab, and a checklist made from both would lose the results of Chapter 04.
+    """
+    labs = set(lab for lab, _ in known)
+    if "4.8" in labs and "4.9" not in labs and any(row["Lab"] == "4.9" for row in rows):
+        raise Problem("The results file has the FortiSwitch lab numbers from before 2026-12-10, when Labs 4.3 to 4.9 became Labs 4.2 to 4.8. "
+                      "Load its PROGRESS.md in the Lab Selector of today and download the results again, or run the make-ckl.py of the older zip")
+
+
 def devices_of(row):
     """The devices that a row was tested on, each as (key, model).
 
@@ -1247,6 +1259,15 @@ def selftest():
             ok(False, "a file that is no results file is refused")
         except Problem:
             ok(True, "")
+        today, before = {("4.1", "SRG-A"): {}, ("4.8", "SRG-B"): {}}, [{"Lab": "4.1"}, {"Lab": "4.9"}]
+        check_lab_numbers([{"Lab": "4.8"}, {"Lab": "faz-4.9"}], today)
+        check_lab_numbers(before, {("4.8", "SRG-A"): {}, ("4.9", "SRG-B"): {}})
+        check_lab_numbers(before, {("faz-4.8", "SRG-A"): {}})
+        try:
+            check_lab_numbers(before, today)
+            ok(False, "a results file with the lab numbers from before 2026-12-10 is refused")
+        except Problem:
+            ok(True, "")
     QUIET[0] = False
     if failed:
         for text in failed:
@@ -1288,6 +1309,7 @@ def main(argv):
         if not chapters:
             raise Problem("No lab chapter was found (%s). The chapters say what a passed lab means for a requirement. Name their folder with --walkthroughs" % ", ".join(missing))
         known = read_requirements(chapters)
+        check_lab_numbers(rows, known)
         benchmarks = find_benchmarks(args.disa, set(row["SRG ID"] for row in rows), lab_old_identifiers(args.catalog))
         if not benchmarks:
             raise Problem("No benchmark under %s has a rule for a requirement of the results file. Give the SRG zips of DISA, or the folder that holds them" % ", ".join(args.disa))

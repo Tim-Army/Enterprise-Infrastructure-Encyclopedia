@@ -206,7 +206,7 @@ no subnet. The routed links share one block and keep VLANs 2001 to 2005.
 An IPv4 address does not show its segment: find the block that holds the
 address in the table. The IPv6 address does show it, in the digits before the
 host number. A lab that needs its own segment takes the next free number after
-15 and records it in its own chapter.
+14 and records it in its own chapter.
 
 The Lab Selector ([Volume CMI, Chapter 01](../../volume-901-lab-selector/chapters/01-the-lab-selector.md))
 builds this plan as it stands when a build uses every network of the table
@@ -468,7 +468,9 @@ you run a requirement lab.
 **References:**
 
 - [Chapter 01](01-fortiswitch-feature-version-and-srg-map.md) for the features,
-  commands, and prerequisites P1 to P17, without P7, that this chapter satisfies, and
+  commands, and prerequisites, and the [prerequisites of the workbook](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/data/volume-201-fortiswitch-stig-and-srg-mapping/01-fortiswitch-srg-workbook-prerequisites.csv)
+  for the numbers that this chapter uses, P1 to P17, without P7. The workbook's
+  P16 (file server) and P17 (flow collector) are P17 and P18 in Chapter 01, and
   [Chapters 02](02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk.md) and
   [03](03-cisco-nx-os-switch-and-fortiswitch-stig-crosswalk.md) for the rules
   the labs prove.

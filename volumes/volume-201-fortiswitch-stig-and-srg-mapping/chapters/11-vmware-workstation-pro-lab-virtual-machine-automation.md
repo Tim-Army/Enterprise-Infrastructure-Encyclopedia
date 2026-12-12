@@ -78,7 +78,7 @@ The scripts are written for Workstation Pro 26H1 U1 (build 25688693, 3 September
 
 | Check | Command | Expected |
 | --- | --- | --- |
-| Machines exist and run | `.\Deploy-Lab201-Workstation.ps1 -Action Status` | Twelve machines, `running` |
+| Machines exist and run | `.\Deploy-Lab201-Workstation.ps1 -Action Status` | Thirteen machines, `running` |
 | The first boot finished | The same command with `-Wait` | `ok` in the Build column of every machine. `failed` names a missing package or a lab service that does not run |
 | Cloud-init finished | On a machine: `lab201-status`, then `cloud-init status --long` | A line that starts `lab201 ok`, and `status: done` |
 | Guest-tagged interfaces | On `svc-201a`: `ip -d link show nic1v2` | A VLAN interface with `id 2` |
@@ -125,7 +125,7 @@ The scripts are written for Workstation Pro 26H1 U1 (build 25688693, 3 September
 
 ## Hands-On Lab
 
-**Prerequisites.** A Windows 11 or Windows 10 host with VMware Workstation Pro, about 32 GiB of memory and 250 GB free, one adapter for the bridged lab network (it can be a USB adapter), PowerShell 7 or Windows PowerShell 5.1, Python 3.8 or later with `pip install pycdlib`, and an SSH key pair. Switch-side configuration is Chapter 999, Lab 999.3 and later.
+**Prerequisites.** A Windows 11 or Windows 10 host with VMware Workstation Pro, about 32 GiB of memory and 270 GB free, one adapter for the bridged lab network (it can be a USB adapter), PowerShell 7 or Windows PowerShell 5.1, Python 3.8 or later with `pip install pycdlib`, and an SSH key pair. Switch-side configuration is Chapter 999, Lab 999.3 and later.
 
 ### Lab 11.1: Create the networks
 
@@ -147,7 +147,7 @@ The scripts are written for Workstation Pro 26H1 U1 (build 25688693, 3 September
 3. Run `.\Deploy-Lab201-Workstation.ps1 -Action Status -Wait`. It ends when every machine reports that its first boot has finished, and prints the line that logs in to each. Then check `lab201-status` and `cloud-init status --long` on three of them. If no machine reports its state, that check by hand is the one to rely on.
 4. **Tag test.** With the switch trunk configured (Lab 999.3), run `sudo tcpdump -e -n -i nic2 vlan` on `gw-201`.
 
-**Expected result.** Twelve running machines with the Chapter 999 addresses, and tagged frames in the capture. If the capture shows no tags, see the troubleshooting table before continuing.
+**Expected result.** Thirteen running machines with the Chapter 999 addresses, and tagged frames in the capture. If the capture shows no tags, see the troubleshooting table before continuing.
 
 ### Lab 11.3: Remove the build adapters and take the baseline
 
@@ -181,7 +181,7 @@ Complete this sign-off once Labs 11.1 to 11.3 have been run end to end on a real
 
 ## Summary and Completion Checklist
 
-This chapter built the lab in Workstation Pro on Windows. Because a vmnet cannot add VLAN tags, the guests create the VLAN interfaces, and whether the trunks work depends on a Windows adapter that passes 802.1Q tags, which the lab must test. The script clones twelve full machines from one imported cloud image, rewrites each `.vmx` with static MAC addresses and the seed ISO, and starts them.
+This chapter built the lab in Workstation Pro on Windows. Because a vmnet cannot add VLAN tags, the guests create the VLAN interfaces, and whether the trunks work depends on a Windows adapter that passes 802.1Q tags, which the lab must test. The script clones thirteen full machines from one imported cloud image, rewrites each `.vmx` with static MAC addresses and the seed ISO, and starts them.
 
 - [ ] Can say why Workstation needs guest tagging and what it changes in the seeds.
 - [ ] Has set up the three networks in the Virtual Network Editor.

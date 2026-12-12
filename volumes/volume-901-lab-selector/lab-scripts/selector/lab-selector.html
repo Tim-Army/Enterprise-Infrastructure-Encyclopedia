@@ -13999,6 +13999,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (startNow !== startWas || Object.keys(s.labsOff || {}).some(function (id) { return s.labsOff[id] && labId(id) !== id; })) {
       notes.push('the FortiSwitch labs 4.3 to 4.9 are now 4.2 to 4.8, so the lab plan and the start lab were changed to the new numbers');
     }
+    if (startWas && !startNow) notes.push('the start lab of the file, ' + startWas + ', was removed, so choose the start lab again');
     state.labsOff = {}; ALL_LABS.forEach(function (l) { if (!isSharedLab(l) && offNow[l.id]) state.labsOff[l.id] = true; });
     state.licFile = s.licFile || (p.shell === 'ps' ? '.\\licenses.local.json' : './licenses.local.json'); state.licRefs = s.licRefs || {};
     // The file keeps no password, only the Prompt boxes and whether the console password is empty (key-only login).
@@ -14965,7 +14966,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       var inp = ev.target, f = inp.files[0]; if (!f) return;
       f.text().then(function (txt) {
         var pr = C.parseProgress(txt);
-        if (!pr.rows) { $('zipnote').textContent = 'No lab steps were found in ' + f.name + '. It needs the table that CLAUDE.md describes: | Lab | Step | Result | Date | Note |.'; return; }
+        if (!pr.rows && !pr.reqRows) { $('zipnote').textContent = 'No lab steps and no requirement rows were found in ' + f.name + '. It needs a table that CLAUDE.md describes, such as | Lab | Step | Result | Date | Note |.'; return; }
         S.progress = pr; activeTab = 'progress'; refresh();
         $('zipnote').textContent = C.progressNote(f.name, pr);
       }).then(function () { inp.value = ''; });
@@ -15679,9 +15680,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var addLine = 'add this line to it';
     ok(C.progressNote('a', logLate).indexOf(addLine) > 0 && C.progressNote('a', pm).indexOf('old numbers: 4, by their dates') > 0 && C.progressNote('a', pm).indexOf(addLine) < 0 && C.progressNote('a', logKeep).indexOf('old numbers') < 0,
       'the page says which rows had old numbers, and asks for the line only when the log does not have it');
-    var keepLab = S.startLab, co = JSON.parse(C.choicesText()); co.format = 3; co.startLab = '4.9'; co.labsOff = { '4.2': true, '4.3': true, '5.1': true };
+    var keepLab = S.startLab, co = JSON.parse(C.choicesText()); co.format = 3; co.startLab = '4.2'; co.labsOff = { '4.2': true };
+    var goneNotes = C.applyChoices(co), goneOff = Object.keys(S.labsOff).length; co.startLab = '4.9'; co.labsOff = { '4.2': true, '4.3': true, '5.1': true };
     var coNotes = C.applyChoices(co);
     ok(S.startLab === '4.8' && Object.keys(S.labsOff).sort().join() === '4.2,5.1' && coNotes.some(function (n) { return n.indexOf('4.2 to 4.8') > 0; }), 'a choices file from before the labs were numbered again gets the new numbers');
+    ok(goneOff === 0 && goneNotes.some(function (n) { return n.indexOf('4.2, was removed') > 0; }) && !coNotes.some(function (n) { return n.indexOf('was removed') > 0; }), 'a choices file with the removed lab clears no lab, and the page says that its start lab was removed');
     co.format = 4; co.startLab = '4.3'; C.applyChoices(co);
     ok(S.startLab === '4.3' && Object.keys(S.labsOff).sort().join() === '4.2,4.3,5.1', 'a choices file with the new numbers loads as it is');
     S.startLab = keepLab; S.labsOff = {};

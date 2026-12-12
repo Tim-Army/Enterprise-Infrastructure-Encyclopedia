@@ -125,8 +125,10 @@ FortiSwitch Labs 4.3 to 4.9 became Labs 4.2 to 4.8 on 2026-12-10. Keep an older
 `PROGRESS.md` in the folder of its own zip, because the walkthroughs there have
 the same lab numbers. The page reads a log without the line
 `FortiSwitch lab numbers: as of 2026-12-10` with the old numbers and shows the
-new ones. When you make a checklist from a results file that the page saved, run
-the `make-ckl.py` of a new zip, not the one of the older folder.
+new ones. A results file has the lab numbers of the page that saved it, so run
+the `make-ckl.py` of a zip with the same numbers. For a results file that the
+page saved before that day, load the log in the page of today and download the
+results again. The `make-ckl.py` of a new zip stops at such a file and says so.
 
 `common/make-ckl.py` turns that file into checklists for DISA STIG Viewer. See
 *Make checklists for STIG Viewer* below.
@@ -600,7 +602,7 @@ The first command writes the benchmarks. The second one writes checklists from t
 | --- | --- |
 | Group title | The SRG ID of the row, as in a STIG of DISA |
 | STIG ID | The product, the SRG, and a number by tens in the order of the SRG IDs, as DISA numbers them: `FSW-L2-000010`, `FSW-ND-000010`, `FSW-RT-000010`, `FSW-AA-000010` |
-| Vuln ID and Rule ID | The product and the SRG ID (`V-FSW-NET-000057-L2S-000005`). DISA issues the numeric IDs, so a lab benchmark does not take one |
+| Vuln ID and Rule ID | The product and the SRG ID (`V-FSW-NET-000362-L2S-000025`). DISA issues the numeric IDs, so a lab benchmark does not take one |
 | Title | The *Requirement* cell of the row |
 | Severity | The *CAT* cell of the row |
 | Discussion | The goal of the lab and the alignment in the crosswalk |
@@ -634,7 +636,7 @@ With `--chapters`, the script also writes a *Checklist Items* section into each 
 
 ## What is in `common/`
 
-- `lab201-vms.json` lists the twelve machines, their sizes, networks, and IPv4
+- `lab201-vms.json` lists the thirteen machines, their sizes, networks, and IPv4
   addresses. The IPv6 addresses are derived from the IPv4 addresses.
 - `flavors.json` lists the Linux flavors (Ubuntu, Debian, Rocky, Alma, Fedora, Red Hat, and the hardened Ubuntu and Red Hat), their package names, and which machine types each can run. Windows 11, Windows Server, Linux Mint, and Tiny Core install from an ISO you supply, and are available on Proxmox VE, ESXi, vCenter, and VxRail. A flavor can set a minimum size (`min`). A disk cannot be smaller than its cloud image, so Rocky Linux, AlmaLinux, and Red Hat set a 10 GB disk and Fedora sets 5 GB, and the Lab Selector raises a smaller machine to that size. The scripts never shrink a disk: when a manifest asks for less than the image holds, the machine keeps the size of the image.
 - `resolve-image.py` finds, downloads, and checks the cloud image for a flavor.

@@ -1888,8 +1888,9 @@ read-and-predict.
     | `CISC-L2-000220`, `CISC-L2-000270` (`SRG-NET-000512-L2S-000008`, `-000013`) | No default or native VLAN on host ports | Host ports native in user VLANs (`port1`, `port2` since Chapter 04) | |
     | `CISC-L2-000250` (`SRG-NET-000512-L2S-000011`) | Host ports as access ports | `discard-mode all-tagged` (Lab 8.5 step 11) | |
 
-    Block intra-VLAN traffic itself maps to `SRG-NET-000715-L2S-000120` in
-    [Volume CCI, Chapter 01](../../volume-201-fortiswitch-stig-and-srg-mapping/chapters/01-fortiswitch-feature-version-and-srg-map.md).
+    Block intra-VLAN traffic itself maps to `SRG-NET-000715-L2S-000120` of the
+    Layer 2 Switch SRG. Volume CCI does not map that requirement, because its
+    labs have no FortiGate.
     Lab 12.5 applies the hardening set; this table is its rehearsal.
 
 **Track 2:** Run steps 2, 4 (with `10.174.41.100` in place of `<LEASE_A>`), 6,

@@ -87,7 +87,7 @@ A Linux host with hardware virtualization (check `egrep -c '(vmx|svm)' /proc/cpu
 | Check | Command | Expected |
 | --- | --- | --- |
 | The host is ready | `./deploy-lab201-kvm.sh --action check --ssh-key ~/lab201.pub` | `Ready`, or a line for each thing to fix |
-| The first boot finished | `./deploy-lab201-kvm.sh --action status --wait` | Twelve machines with `ok`. A Rocky, AlmaLinux, Fedora, or Red Hat machine shows `unknown`, because its guest agent runs no commands |
+| The first boot finished | `./deploy-lab201-kvm.sh --action status --wait` | Thirteen machines with `ok`. A Rocky, AlmaLinux, Fedora, or Red Hat machine shows `unknown`, because its guest agent runs no commands |
 | Cloud-init finished | In a guest: `lab201-status`, then `cloud-init status --long` | A line that starts `lab201 ok`, and `status: done` |
 | Guest-tagged interfaces | On `svc-201a`: `ip -d link show nic1v2` | A VLAN interface with `id 2` |
 | Addresses | `ip -br addr` | The Chapter 999 addresses, both families |
@@ -130,7 +130,7 @@ A Linux host with hardware virtualization (check `egrep -c '(vmx|svm)' /proc/cpu
 
 ## Hands-On Lab
 
-**Prerequisites.** A Linux host with KVM, libvirt, virt-install 4.0 or later, and `qemu-img`; about 22 GiB of free memory and 250 GB of disk; four NICs for the lab (T1, T2, out-of-band, and a build uplink or the default `virbr0`); the lab-scripts zip unpacked on the host; and an SSH key pair. Switch-side configuration is Chapter 999, Lab 999.3 and later.
+**Prerequisites.** A Linux host with KVM, libvirt, virt-install 4.0 or later, and `qemu-img`; about 24 GiB of free memory and 270 GB of disk; four NICs for the lab (T1, T2, out-of-band, and a build uplink or the default `virbr0`); the lab-scripts zip unpacked on the host; and an SSH key pair. Switch-side configuration is Chapter 999, Lab 999.3 and later.
 
 ### Lab 14.1: Create the bridges
 
@@ -151,7 +151,7 @@ A Linux host with hardware virtualization (check `egrep -c '(vmx|svm)' /proc/cpu
 2. Run it without `--dry-run`. Then run `./deploy-lab201-kvm.sh --action status --wait`, which ends when every machine reports that its first boot has finished, and check `cloud-init status --long` on three of them.
 3. **Tag test.** With the switch trunk configured, run `sudo tcpdump -e -n -i nic2 vlan` on `gw-201`.
 
-**Expected result.** Twelve running machines with the Chapter 999 addresses, and tagged frames in the capture.
+**Expected result.** Thirteen running machines with the Chapter 999 addresses, and tagged frames in the capture.
 
 ### Lab 14.3: Remove the build NICs and take the baseline
 
