@@ -27,7 +27,7 @@ chapter number, so earlier links still work.
 
 The volume has sixteen chapters:
 
-- **Chapter 01** is the **FortiSwitch feature, version, and SRG map**: all 235
+- **Chapter 01** is the **FortiSwitch feature, version, and SRG map**: 197
   FortiSwitchOS 8.0.0 features, the release that first lists each one, the
   Layer 2 Switch, Network Device Management, Router, or AAA Services SRG
   requirement it maps to, and the command that meets the requirement, with a
@@ -38,7 +38,7 @@ The volume has sixteen chapters:
   the SRG requirement each implements, with the FortiSwitch setting and command
   that meets it, so the Cisco rules can serve as a FortiSwitch checklist.
 - **Chapter 03** is the **Cisco NX-OS Switch and FortiSwitch STIG crosswalk**:
-  all 142 Cisco NX-OS Switch STIG rules aligned the same way, reusing Chapter
+  141 of the 142 Cisco NX-OS Switch STIG rules aligned the same way, reusing Chapter
   02's FortiSwitch side where the requirements match.
 - **Chapters 04 to 07** are the **requirement labs**, one chapter per SRG
   family, covering all 181 distinct requirements in the crosswalk. Chapter 04
@@ -71,7 +71,7 @@ The `checklists/` folder holds one STIG Viewer checklist for FortiSwitch,
 `fortiswitch_EIE_FortiSwitch_Y26M12`, in both formats: `.ckl` for STIG Viewer 2
 and `.cklb` for STIG Viewer 3. As DISA's Cisco IOS XE Switch package does, it
 holds each SRG as a STIG of its own: Layer 2 Switch (L2S), Network Device
-Management (NDM), and Router (RTR), 178 items in all. A checklist covers every
+Management (NDM), and Router (RTR), 174 items in all. A checklist covers every
 FortiSwitch model; the lab switches (`sw-648f-1`, FS-648F-FPOE, and
 `sw-2048f-1`, FS-2048F) share it, and a requirement that only one model
 supports says so in its lab. It comes from the lab benchmarks of Chapters 04
@@ -99,8 +99,8 @@ and each one is also at
 The `data/` folder holds the workbook
 `01-fortiswitch-feature-version-and-srg-map-feature-map-20261209.xlsx`, a
 working copy of the FortiSwitch SRG mapping. Its main sheets are the original
-Milestone-1 sheet, the FortiSwitch-versus-Cisco crosswalk (438 rows), the
-prerequisites list (17 entries), the references, and a FortiSwitchOS 7.6.7
+Milestone-1 sheet, the FortiSwitch-versus-Cisco crosswalk (376 rows), the
+prerequisites list (16 entries), the references, and a FortiSwitchOS 7.6.7
 model-support sheet (235 features, for the FS-648F-FPOE and FS-2048F). Each
 crosswalk row records the SRG ID, severity, the Cisco and FortiSwitch settings,
 the command, the documentation reference and page, and who verified the
@@ -159,9 +159,9 @@ page writes the files and how it is checked.
 
 ## Chapters
 
-1. [FortiSwitch Feature, Version, and SRG Map](chapters/01-fortiswitch-feature-version-and-srg-map.md) — all 235 FortiSwitchOS 8.0.0 features with the releases that list them, the Layer 2 Switch, NDM, Router, or AAA Services SRG requirement each maps to, and the command that meets it.
-2. [FortiSwitch and Cisco Catalyst Switch STIG Crosswalk](chapters/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk.md) — all 152 Cisco IOS XE Switch STIG rules aligned, through the SRG requirement each implements, with the FortiSwitch setting and verified FortiSwitchOS 8.0.0 command that meets it (31 same requirement, 55 equivalent setting, 16 partial, 28 not supported, 20 not applicable, 2 by procedure), plus the 26 FortiSwitch SRG requirements no Cisco rule covers.
-3. [Cisco NX-OS Switch and FortiSwitch STIG Crosswalk](chapters/03-cisco-nx-os-switch-and-fortiswitch-stig-crosswalk.md) — all 142 Cisco NX-OS Switch STIG rules (NDM, L2S, RTR) aligned through their SRG IDs with a corrected, script-verified Nexus 9000 NX-OS 10.5(x) command and the FortiSwitch setting and FortiSwitchOS 8.0.0 command that meet the same requirement (30 same requirement, 57 equivalent setting, 17 partial, 19 not supported, 17 not applicable, 2 by procedure; 120 rows reuse Chapter 02's FortiSwitch side), with vPC, VXLAN EVPN, and CoPP notes and the 25 FortiSwitch SRG requirements no NX-OS rule covers.
+1. [FortiSwitch Feature, Version, and SRG Map](chapters/01-fortiswitch-feature-version-and-srg-map.md) — 197 FortiSwitchOS 8.0.0 features with the releases that list them, the Layer 2 Switch, NDM, Router, or AAA Services SRG requirement each maps to, and the command that meets it.
+2. [FortiSwitch and Cisco Catalyst Switch STIG Crosswalk](chapters/02-fortiswitch-and-cisco-catalyst-switch-stig-crosswalk.md) — all 152 Cisco IOS XE Switch STIG rules aligned, through the SRG requirement each implements, with the FortiSwitch setting and verified FortiSwitchOS 8.0.0 command that meets it (31 same requirement, 55 equivalent setting, 16 partial, 28 not supported, 20 not applicable, 2 by procedure), plus the 22 FortiSwitch SRG requirements no Cisco rule covers.
+3. [Cisco NX-OS Switch and FortiSwitch STIG Crosswalk](chapters/03-cisco-nx-os-switch-and-fortiswitch-stig-crosswalk.md) — 141 of the 142 Cisco NX-OS Switch STIG rules (NDM, L2S, RTR) aligned through their SRG IDs with a corrected, script-verified Nexus 9000 NX-OS 10.5(x) command and the FortiSwitch setting and FortiSwitchOS 8.0.0 command that meet the same requirement (29 same requirement, 57 equivalent setting, 17 partial, 19 not supported, 17 not applicable, 2 by procedure; 120 rows reuse Chapter 02's FortiSwitch side), with vPC, VXLAN EVPN, and CoPP notes and the 22 FortiSwitch SRG requirements no NX-OS rule covers.
 4. [Layer 2 Switch SRG Requirement Labs](chapters/04-layer-2-switch-srg-requirement-labs.md) — eight labs for the 29 Layer 2 Switch requirements: 802.1X and MAB, spanning tree guards, flood control, DHCP snooping, DAI and IP source guard, VLAN hygiene, fail-secure and resilience, session capture with port mirroring, and a gap lab for VTP and UDLD.
 5. [Network Device Management SRG Requirement Labs](chapters/05-network-device-management-srg-requirement-labs.md) — twelve labs for the 53 Network Device Management requirements: administrator access control, logon protections, password policy, audit events, audit content and time, storage and off-load, FIPS and SNMPv3, authentication servers and certificates, backup and firmware integrity, audit of privileged functions and session times, replay-resistant access, and denial-of-service safeguards.
 6. [Router SRG Requirement Labs](chapters/06-router-srg-requirement-labs.md) — ten requirement labs for the 46 Router requirements FortiSwitch can meet (interface hygiene, ACL flow control, perimeter filtering, control plane, routing authentication, BGP protection, VRFs, multicast, hashed keys with lifetimes, call-home and fragmented ICMP) and six gap labs for the 46 it cannot (MPLS, provider edge, rendezvous point, MSDP, IPv6 extension headers, Cisco-specific behaviors).

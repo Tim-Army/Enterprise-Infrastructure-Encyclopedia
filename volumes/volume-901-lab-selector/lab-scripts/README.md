@@ -121,6 +121,13 @@ the lab, the switch model, the release, the result, where the result comes
 from, and the evidence. It is a file of its own, keyed by SRG ID and lab. The
 page never reads or writes a worksheet.
 
+FortiSwitch Labs 4.3 to 4.9 became Labs 4.2 to 4.8 on 2026-12-10. Keep an older
+`PROGRESS.md` in the folder of its own zip, because the walkthroughs there have
+the same lab numbers. The page reads a log without the line
+`FortiSwitch lab numbers: as of 2026-12-10` with the old numbers and shows the
+new ones. When you make a checklist from a results file that the page saved, run
+the `make-ckl.py` of a new zip, not the one of the older folder.
+
 `common/make-ckl.py` turns that file into checklists for DISA STIG Viewer. See
 *Make checklists for STIG Viewer* below.
 

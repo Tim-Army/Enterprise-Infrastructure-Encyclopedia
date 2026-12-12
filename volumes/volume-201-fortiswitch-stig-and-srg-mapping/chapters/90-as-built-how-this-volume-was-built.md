@@ -2731,8 +2731,27 @@ A review of the change found four things to correct:
   were numbered again.
 - The Lab Selector read saved choices and progress logs with the new numbers, so
   old results counted for the wrong lab. Chapter 90 of Volume CMI has the
-  correction. A results CSV file from before this change still has the old
-  numbers, and `make-ckl.py` counts its Chapter 04 rows as unknown.
+  correction. A results CSV file and the lab chapters that `make-ckl.py` reads
+  must have the same lab numbers. When they differ, the script lists the passed
+  rows of Labs 4.2 and later as not in the lab chapters and leaves their rules
+  Not Reviewed. A failed row stays Open, with the lab number of the file.
+
+A second review found the numbering correct in Volumes CCI and CMI, and text
+that the FortiGate removal had left behind:
+
+- The README still had the counts from before: 235 features, 142 NX-OS rules,
+  178 checklist items, 438 crosswalk rows, 17 workbook prerequisites, and 26 and
+  25 requirements that no Cisco rule covers. They are now 197, 141, 174, 376, 16,
+  and 22 for both. Chapter 999 also said 17 workbook prerequisites.
+- The second tables of Chapters 02 and 03, and their CSV files, named features
+  that Chapter 01 no longer has, such as centralized firmware management and
+  syslog collection. They now name the features that Chapter 01 maps.
+- Chapter 01 maps features to 55 requirement IDs, not 56.
+  `SRG-APP-001035-NDM-000340` lost its only feature, and a supported release
+  meets it. Chapters 02 and 03 say so.
+- The workbook references of five requirements in Labs 4.1, 5.1, 5.6, and 5.9
+  cited pages of the FortiOS CLI Reference, for `FortiGate:` commands that are
+  gone. They now cite only the FortiSwitchOS pages of the workbook.
 
 ## Validation and Troubleshooting
 

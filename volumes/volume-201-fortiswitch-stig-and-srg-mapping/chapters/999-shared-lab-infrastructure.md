@@ -307,7 +307,7 @@ protocol labs use these links and no others.
 
 ### How prerequisites map to this lab
 
-The workbook lists 17 prerequisites (P1 to P17). This chapter satisfies each
+The workbook lists 16 prerequisites (P1 to P17, without P7). This chapter satisfies each
 one with a host or a baseline setting, so a lab chapter can say "P4" and mean
 `syslog-201a` and `syslog-201b`.
 

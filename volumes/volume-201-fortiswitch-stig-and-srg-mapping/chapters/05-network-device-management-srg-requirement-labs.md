@@ -104,7 +104,7 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
 | SRG ID | CAT | Requirement | Alignment in Chapter 02 or 03 | Workbook reference |
 | --- | --- | --- | --- | --- |
 | `SRG-APP-000001-NDM-000200` | II | Limit concurrent management sessions to an organization-defined number | Partial | FortiSwitchOS 7.6.7 CLI Reference p233 |
-| `SRG-APP-000033-NDM-000212` | I | The network device must be configured to assign appropriate user roles or access levels to authenticated users. | feature row (no Cisco rule) | FortiOS 7.6.7 CLI Reference p1268; FortiSwitchOS 7.6.7 CLI Reference p193 |
+| `SRG-APP-000033-NDM-000212` | I | The network device must be configured to assign appropriate user roles or access levels to authenticated users. | feature row (no Cisco rule) | FortiSwitchOS 7.6.7 CLI Reference p193 |
 | `SRG-APP-000038-NDM-000213` | II | Allow management access only from authorized networks and over approved protocols | Same requirement | FortiSwitch 7.6.7 Feature Matrix p2; FortiSwitchOS 7.6.7 CLI Reference p198 |
 | `SRG-APP-000133-NDM-000244` | II | Limit who can change the installed software | Equivalent setting | FortiSwitchOS 7.6.7 CLI Reference p196 |
 | `SRG-APP-000119-NDM-000236` | II | Protect audit information from unauthorized modification | Equivalent setting | FortiSwitchOS 7.6.7 CLI Reference p196 |
@@ -442,8 +442,8 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
 | --- | --- | --- | --- | --- |
 | `SRG-APP-000357-NDM-000293` | II | Allocate local audit record storage as the organization requires | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p23 |
 | `SRG-APP-000360-NDM-000295` | II | Alert on audit failures | Partial | FortiSwitchOS 7.6.7 CLI Reference p23 |
-| `SRG-APP-000515-NDM-000325` | II | The network device must off-load audit records onto a different system or media than the system being audited. | feature row (no Cisco rule) | FortiOS 7.6.7 CLI Reference p1337; FortiSwitchOS 7.6.7 CLI Reference p29 |
-| `SRG-APP-000516-NDM-000350` | I | Send logs to at least two central log servers | Same requirement | FortiOS 7.6.7 CLI Reference p1337; FortiSwitchOS 7.6.7 CLI Reference p115 |
+| `SRG-APP-000515-NDM-000325` | II | The network device must off-load audit records onto a different system or media than the system being audited. | feature row (no Cisco rule) | FortiSwitchOS 7.6.7 CLI Reference p29 |
+| `SRG-APP-000516-NDM-000350` | I | Send logs to at least two central log servers | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p115 |
 
 **Uses.** `sw-648f-1`, `syslog-201a`, `syslog-201b` (P4), a model with a log disk (check the Model Support sheet). Workbook prerequisites: P4, P9 (P4 Central syslog servers that accept reliable; P9 A switch model series that supports the feature).
 
@@ -630,7 +630,7 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
 
 | SRG ID | CAT | Requirement | Alignment in Chapter 02 or 03 | Workbook reference |
 | --- | --- | --- | --- | --- |
-| `SRG-APP-000516-NDM-000340` | II | Back up the configuration whenever it changes | Same requirement | FortiOS 7.6.7 CLI Reference p1268; FortiSwitchOS 7.6.7 CLI Reference p210 |
+| `SRG-APP-000516-NDM-000340` | II | Back up the configuration whenever it changes | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p210 |
 | `SRG-APP-001035-NDM-000340` | I | Run a software release the vendor still supports | By procedure | FortiSwitch 7.6.7 Feature Matrix p1; FortiSwitchOS 7.6.7 CLI Reference p535 |
 | `SRG-APP-000457-NDM-000352` | II | The network device must install security-relevant firmware updates within 30 days unless the time period is directed by an authoritative source (e.g., IAVM, CTOs, DTMs, STIGs). | feature row (no Cisco rule) | FortiSwitch 7.6.7 Feature Matrix p1; FortiSwitchOS-7.6.7-Administration_Guide—Standalone_Mode.pdf p60 |
 | `SRG-APP-000131-NDM-000243` | II | The network device must prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using a certificate that is recognized and approved by the organization. | feature row (no Cisco rule) | FortiSwitchOS 7.6.7 CLI Reference p233; FortiSwitchOS 7.6.7 CLI Reference p389 |

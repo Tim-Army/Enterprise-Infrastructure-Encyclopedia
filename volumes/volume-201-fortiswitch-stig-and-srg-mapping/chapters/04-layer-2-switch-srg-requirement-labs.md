@@ -275,7 +275,7 @@ a switch as the authenticator.
 
 | SRG ID | CAT | Requirement | Alignment in Chapter 02 or 03 | Workbook reference |
 | --- | --- | --- | --- | --- |
-| `SRG-NET-000148-L2S-000015` | I | Identify and authenticate every endpoint before it connects | Same requirement | FortiOS 7.6.7 CLI Reference p1269; FortiOS 7.6.7 CLI Reference p1317 |
+| `SRG-NET-000148-L2S-000015` | I | Identify and authenticate every endpoint before it connects | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p127 |
 
 **Uses.** `sw-648f-1`, `radius-201a` and `radius-201b` (P1, P2), segments 5 (802.1X) and 6 (MAB), a laptop with a supplicant on `<PORT_EP1>` and a MAB device on `<PORT_EP2>`. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
