@@ -15,11 +15,9 @@
 
 ### What this chapter is for
 
-This volume is planned to hold labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10
-to 14, one chapter for each of the five domains of its exam topics. Chapters 10 to 13 are
-written, and Chapter 14 is planned. This chapter comes first because every lab starts from
-the state it builds: the topology, its addresses, and its baseline. The lab numbers this
-chapter names from Chapter 14 on are the planned ones.
+This volume holds labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10 to 14, one
+chapter for each of the five domains of its exam topics. Read this chapter first, because
+every lab starts from the state it builds: the topology, its addresses, and its baseline.
 
 The exam topics come from Cisco's *Implementing and Administering Cisco Solutions (200-301
 CCNA) v2.0* exam topics document. The [README](../README.md) of this volume records the
@@ -369,7 +367,8 @@ After Lab 999.3, and after every reset:
 | A node does not start on CML | Five network devices are already running on CML-Free, or the server is short of memory | Stop a node; give the server more memory |
 | `admin-201` cannot reach r1 | The external connector or cloud node is not bridged to the Admin network, or the hypervisor drops frames from r1's MAC address | Bridge it to the network that carries VLAN 3. On a VMware port group, allow promiscuous mode and forged transmits (or MAC learning) |
 | `admin-201` reaches r1 but not sw1 | No route to `172.16.0.0/16`, or sw1 has no default gateway | Add the routes of Lab 999.1; set `ip default-gateway 172.16.99.1` |
-| The same, and sw1 shows `ip routing` | `ip default-gateway` does not apply while a switch routes | Add `ip route 0.0.0.0 0.0.0.0 172.16.99.1` |
+| sw1 pings a server of Volume CCI, but RADIUS, syslog, or NTP fails | The policy of gw-201 drops it | Add the rules of Lab 999.1 step 2, and read `nft list ruleset` |
+| `admin-201` reaches r1 but not sw1, and sw1 shows `ip routing` | `ip default-gateway` does not apply while a switch routes | Add `ip route 0.0.0.0 0.0.0.0 172.16.99.1` |
 | srv3 has no address or no BIND after a reset | The reset erased its disk | Run srv3's script of Lab 999.3 step 5 again; on CML, check its cloud-init configuration |
 | ARP fails across an IOL-to-IOL link with an outbound ACL | A known issue of IOL in CML 2.11 | Cisco gives no workaround. This chapter suggests applying the ACL inbound on the other side; record it |
 | A command is rejected | The image or Packet Tracer does not have it | Record it as a platform limit in the lab's evidence |
@@ -415,9 +414,20 @@ accept it as a client. Skip this lab on Packet Tracer.
 1. Confirm that the shared lab runs: from `admin-201`, ping `10.200.0.65` and each reused
    host of the address plan.
 2. On `gw-201` and on `admin-201`, add a static route to `172.16.0.0/16` through
-   `10.200.0.76`. If gw-201 is a FortiGate, also allow traffic between that route and the
-   Lab-Services segment of Volume CCI (segment 2, `10.200.0.32/27`, where the reused
-   servers are) in its firewall policy.
+   `10.200.0.76`. Then let the traffic through the policy of gw-201, which drops what it does
+   not name. The Lab-Services segment of Volume CCI (segment 2, `10.200.0.32/27`) holds the
+   reused servers. On the Linux gateway of Volume CCI, as root:
+
+   ```text
+   nft add rule inet lab201 forward ip saddr 172.16.99.0/24 ip daddr 10.200.0.32/27 tcp dport { 22, 49 } accept
+   nft add rule inet lab201 forward ip saddr 172.16.99.0/24 ip daddr 10.200.0.32/27 udp dport { 123, 514, 1812, 1813 } accept
+   nft add rule inet lab201 forward ip saddr 10.200.0.32/27 ip daddr 10.200.0.76 udp dport 161 accept
+   nft list ruleset > /etc/nftables.conf
+   ```
+
+   The first two let the devices on VLAN 99 reach the servers, and the third lets the SNMP
+   manager poll r1. r1 itself is on the Admin segment, which the policy already allows. If
+   gw-201 is another firewall, such as a FortiGate, allow the same traffic there.
 3. On `radius-201a` and `tacacs-201`, add `172.16.99.0/24` and `10.200.0.76` as clients
    with a shared secret, `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`.
 4. On `syslog-201a`, accept plain syslog over UDP 514 from `172.16.99.0/24` and
@@ -425,15 +435,16 @@ accept it as a client. Skip this lab on Packet Tracer.
    they do not need TLS.
 5. On `ntp-201a`, allow `172.16.99.0/24` and `10.200.0.76` to query.
 6. On `files-201`, add an SFTP account `ccna` with a folder for configurations and images.
-7. On `nms-201`, record the SNMPv3 user name `ccna-snmp`, which the SNMP lab creates on the
-   CCNA devices.
-8. On `admin-201`, install Ansible and the `cisco.ios` collection, for Lab 14.5.
+7. On `nms-201`, record the SNMPv3 user name `ccna-snmp`, which Lab 14.4 creates on r1.
+8. On `admin-201`, install Ansible and the `cisco.ios` collection, for Labs 14.3 and
+   14.5.
 
-**Expected result.** `ip route` on `admin-201` shows the route to `172.16.0.0/16`; RADIUS,
+**Expected result.** `ip route` on `admin-201` shows the route to `172.16.0.0/16`; `nft list
+chain inet lab201 forward` on gw-201 lists the three rules; RADIUS,
 TACACS+, syslog, and NTP list the new clients; `files-201` has the account `ccna`; and
 `ansible-galaxy collection list cisco.ios` on `admin-201` lists the collection.
 
-**Rollback.** Remove the routes, the client entries, the account `ccna`, and the SNMPv3
+**Rollback.** Remove the routes, the three rules of gw-201, the client entries, the account `ccna`, and the SNMPv3
 user when the CCNA lab is retired.
 
 ### Lab 999.2 — Deploy the platform
