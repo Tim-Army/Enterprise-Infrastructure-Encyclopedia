@@ -70,8 +70,9 @@ On containerlab, the routers are kind `cisco_iol`, the switches kind `cisco_iol`
 `type: L2`, and a Cat8000v kind `cisco_c8000v`. IOSvL2 has no containerlab kind of its own,
 so use IOL-L2 there. The documentation of the kind `cisco_iol` says that containerlab keeps
 `Ethernet0/0` for management unless the node sets `mgmt-intf`. This topology uses `e0/0` on every
-device, so set `mgmt-intf` to an interface that the Links table does not use. The other kinds
-were not checked against the documentation.
+device, so set `mgmt-intf: Ethernet3/3` on every IOL node; no lab uses that port. The key needs
+containerlab 0.80.0 or later, and an IOL image built with vrnetlab of September 13, 2026
+(pull request 526) or later. The other kinds were not checked against the documentation.
 
 ### What the switch images must do
 
@@ -374,6 +375,8 @@ After Lab 999.3, and after every reset:
 | `admin-201` reaches r1 but not sw1, and sw1 shows `ip routing` | `ip default-gateway` does not apply while a switch routes | Add `ip route 0.0.0.0 0.0.0.0 172.16.99.1` |
 | srv3 has no address or no BIND after a reset | The reset erased its disk | Run srv3's script of Lab 999.3 step 5 again; on CML, check its cloud-init configuration |
 | ARP fails across an IOL-to-IOL link with an outbound ACL | A known issue of IOL in CML 2.11 | Cisco gives no workaround. This chapter suggests applying the ACL inbound on the other side; record it |
+| After a reset, the VLANs are gone and `Vlan99` is down | The switch was in VTP server mode, which keeps VLANs in `vlan.dat` and not in the configuration | Enter `vtp mode transparent` and the VLANs of Lab 999.3 step 3 again, then take the baseline again |
+| After a reset, a device refuses SSH, and `show ip ssh` says that SSH is disabled | The RSA key is not part of a configuration file | On its console, `crypto key generate rsa modulus 2048` |
 | A command is rejected | The image or Packet Tracer does not have it | Record it as a platform limit in the lab's evidence |
 
 ## Security and Best Practices
@@ -417,7 +420,16 @@ accept it as a client. Skip this lab on Packet Tracer.
 1. Confirm that the shared lab runs: from `admin-201`, ping `10.200.0.65` and each reused
    host of the address plan.
 2. On `gw-201` and on `admin-201`, add a static route to `172.16.0.0/16` through
-   `10.200.0.76`. Then let the traffic through the policy of gw-201, which drops what it does
+   `10.200.0.76`. Put it in the netplan file, under the interface that holds the host's
+   VLAN 3 address, so that it survives a restart, and run `netplan apply`:
+
+   ```yaml
+   routes:
+     - { to: 172.16.0.0/16, via: 10.200.0.76 }
+   ```
+
+   If that interface already has a `routes` list, add only the second line to it. Then let the
+   traffic through the policy of gw-201, which drops what it does
    not name. The Lab-Services segment of Volume CCI (segment 2, `10.200.0.32/27`) holds the
    reused servers. On the Linux gateway of Volume CCI, as root:
 
@@ -430,8 +442,9 @@ accept it as a client. Skip this lab on Packet Tracer.
 
    The first two let the devices on VLAN 99 reach the servers, and the third lets the SNMP
    manager poll r1. Lab 13.1 uses `172.16.98.1` as an address that is not a RADIUS client. The
-   line `flush ruleset` keeps a reload of the file from adding every rule twice. r1
-   itself is on the Admin segment, which the policy already allows. If gw-201 is another
+   line `flush ruleset` keeps a reload of the file from adding every rule twice. If you
+   repeat this step, list the chain first, and add only the rules that are missing. r1 itself is
+   on the Admin segment, which the policy already allows. If gw-201 is another
    firewall, such as a FortiGate, allow the same traffic there.
 3. On `radius-201a`, add `172.16.99.0/24` and `10.200.0.76` as clients with a shared secret,
    `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`. If you copy a client block of Volume
@@ -459,9 +472,12 @@ accept it as a client. Skip this lab on Packet Tracer.
    Check it with `rsyslogd -N1`, restart `rsyslog`, and confirm the listener with `ss -lnu`. The
    rule of Volume CCI also writes a second copy to a file named after each host. The CCNA labs
    read syslog content (objective 5.6); they do not need TLS.
-5. On `ntp-201a`, allow `172.16.99.0/24` and `10.200.0.76` to query.
-6. On `files-201`, add an SFTP account `ccna` with a password and a folder for configurations
-   and images. A service host that the scripts of Volume CCI built accepts passwords from its
+5. On `svc-201a`, which holds `ntp-201a`, add `allow 172.16.99.0/24` to
+   `/etc/chrony/chrony.conf`, and restart `chrony`. The line `allow 10.200.0.0/16` of Volume CCI
+   already covers r1.
+6. On `svc-201b`, which holds `files-201`, add an account with `adduser ccna`, which asks for
+   its password and gives it a normal shell, and make a folder for configurations and images in
+   its home. A service host that the scripts of Volume CCI built accepts passwords from its
    account `backup` only, so also write `/etc/ssh/sshd_config.d/70-ccna.conf`, check it with `sshd
    -t`, and reload `ssh`:
 
@@ -473,22 +489,28 @@ accept it as a client. Skip this lab on Packet Tracer.
    ```
 
 7. On `nms-201`, record the SNMPv3 user name `ccna-snmp`, which Lab 14.4 creates on r1.
-8. On `admin-201`, install Ansible and the `cisco.ios` collection, for Labs 14.3 and
-   14.5.
+8. On `admin-201`, install Ansible, the `cisco.ios` collection, and `ansible-pylibssh`, for
+   Labs 14.3 and 14.5. Do it before step 9, which can take away the host's internet access.
 9. If the service hosts still have the build adapter of Volume CCI, remove it: their default
    route goes out of it, so their answers to the CCNA lab would leave the wrong way. A restore
-   of Volume CCI's baseline snapshot undoes this lab, so take a new snapshot now.
+   of Volume CCI's baseline snapshot undoes this lab, so take a new snapshot
+   now. Both restart the machines: check the routes of step 2 again afterward.
 
 **Expected result.** `ip route` on `admin-201` shows the route to `172.16.0.0/16`; `nft list
-chain inet lab201 forward` on gw-201 lists the three rules; RADIUS and NTP list the new
-clients; `ss -lnu` on `svc-201a` lists `10.200.0.45:514`; `sftp ccna@10.200.0.51` from
-`admin-201` logs in with the password; and `ansible-galaxy collection list cisco.ios` on `admin-201` lists the collection.
+chain inet lab201 forward` on gw-201 lists the three rules; the client entries are in the files
+of FreeRADIUS and chrony; `ss -lnu` on `svc-201a` lists `10.200.0.45:514`; `sftp
+ccna@10.200.0.51` from
+`admin-201` logs in with the password; and `ansible-galaxy collection list cisco.ios` on
+`admin-201` lists the collection.
 
-**Rollback.** When the CCNA lab is retired, remove the routes, the client entries, the two files
-of steps 4 and 6 (then restart `rsyslog` and reload `ssh`), the account `ccna`, and the SNMPv3
-user. On gw-201, `nft -a list chain inet lab201 forward` shows the handle of each rule: delete
+**Rollback.** When the CCNA lab is retired, remove the routes from the netplan
+files, the client entries, `<LAB_ADMIN>`, the TACACS+ server if you installed one, the two files
+of steps 4 and 6, the account `ccna`, the SNMPv3 user, and, if nothing else uses it, Ansible.
+Then restart `freeradius`, `chrony`, and `rsyslog`, and reload `ssh`. On gw-201, `nft -a list
+chain inet lab201 forward` shows the handle of each rule: delete
 the three with `nft delete rule inet lab201 forward handle <NUMBER>`, and save the policy again
-as in step 2, or they return at the next boot.
+as in step 2, or they return at the next boot. Then take a new baseline snapshot of the shared
+lab, or its next restore brings these changes back.
 
 ### Lab 999.2 — Deploy the platform
 
@@ -557,6 +579,8 @@ consoles, and `platform.txt` lists what the switch image accepted.
    ```text
    hostname sw1
    username <ADMIN> privilege 15 secret <PASSWORD>
+   enable secret <PASSWORD>
+   cdp run
    ip domain name ccna.lab
    crypto key generate rsa modulus 2048
    ip ssh version 2
@@ -565,11 +589,16 @@ consoles, and `platform.txt` lists what the switch image accepted.
     transport input ssh
    ```
 
-   Packet Tracer may want `ip domain-name` in place of `ip domain name`.
+   Packet Tracer may want `ip domain-name` in place of `ip domain name`. CDP is on by default
+   on most images; `cdp run` makes sure of it.
 3. On sw1, sw2, and sw3, create the VLANs, configure the ports of the Links table, give the
-   switch its VLAN 99 address, and set its default gateway. sw1:
+   switch its VLAN 99 address, and set its default gateway. VTP transparent mode keeps the VLANs
+   in the
+   configuration, so that they are in the files that step 7 exports; in server mode, the IOS
+   default, they are only in `vlan.dat`. sw1:
 
    ```text
+   vtp mode transparent
    vlan 10
     name Users
    vlan 20
@@ -600,7 +629,7 @@ consoles, and `platform.txt` lists what the switch image accepted.
    ip default-gateway 172.16.99.1
    ```
 
-   sw2: the same VLANs and trunk ports, `e0/2` shut down, no `e1/0`, and:
+   sw2: the same VTP mode, VLANs, and trunk ports, `e0/2` shut down, no `e1/0`, and:
 
    ```text
    interface Vlan99
@@ -609,7 +638,7 @@ consoles, and `platform.txt` lists what the switch image accepted.
    ip default-gateway 172.16.99.1
    ```
 
-   sw3: the same VLANs, and:
+   sw3: the same VTP mode and VLANs, and:
 
    ```text
    interface range Ethernet0/0 - 1
@@ -701,7 +730,8 @@ consoles, and `platform.txt` lists what the switch image accepted.
    Lab 10.6 queries the zone, and the DNS lab of Chapter 13 (Lab 13.4) builds on it. On
    Packet Tracer, srv3 is a Server with no NAT link: turn on its DNS service and add the A
    records `srv3.ccna.lab` and `r1.ccna.lab`.
-6. Save the configuration of every device (`copy running-config startup-config`).
+6. On each switch, check that `show running-config | section ^vlan` lists the VLANs. Then save
+   the configuration of every device (`copy running-config startup-config`).
 7. Take the baseline:
    - **CML.** Extract the configurations of all nodes (the lab's Extract Configs action),
      then export the lab as a YAML file, which also holds srv3's cloud-init configuration.
@@ -734,10 +764,13 @@ consoles, and `platform.txt` lists what the switch image accepted.
    - **containerlab.** `containerlab destroy -t <FILE> --cleanup`, then `containerlab deploy
      -t <FILE>`, where `<FILE>` is the topology file. Run srv3's script again.
    - **Packet Tracer.** Open `ccna-baseline.pkt`.
-2. Put back by hand anything a lab changed on a reused host of Volume CCI.
+2. On each network device, read `show ip ssh`. The RSA key is not part of a configuration file,
+   so a wipe can remove it. If SSH is disabled, enter `crypto key generate rsa modulus 2048` in
+   global configuration on the console.
+3. Put back by hand anything a lab changed on a reused host of Volume CCI.
 
 **Expected result.** After a reset, the checks of *Validation and Troubleshooting* pass
-without an edit.
+with no edit other than the RSA key of step 2.
 
 **Rollback.** None: this lab changes nothing that it does not also restore.
 

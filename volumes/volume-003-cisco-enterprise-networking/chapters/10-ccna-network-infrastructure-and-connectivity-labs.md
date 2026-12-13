@@ -99,7 +99,7 @@ interface Ethernet0/2.10
 ```text
 ip addr flush dev <IF>
 ip addr add 172.16.10.100/24 dev <IF>
-ip route add default via 172.16.10.1
+ip route replace default via 172.16.10.1
 ```
 
 To give pc1 another address in a fault, run Block B with that address and prefix length
@@ -206,7 +206,9 @@ here they are read as interface symptoms.
 3. `switchport trunk native vlan 99`. Read the CDP native VLAN mismatch message and the
    spanning-tree message on both switches, and `show spanning-tree inconsistentports`. Undo
    with `switchport trunk native vlan 999`.
-4. `spanning-tree bpduguard enable`. The BPDUs from sw1 put the port in `err-disabled`. Read
+4. `spanning-tree bpduguard enable`. The BPDUs from sw1 put the port in `err-disabled`. If
+   `show spanning-tree root` on sw3 says that sw3 itself is the root, sw1 sends none on this
+   link: enter the command on sw1's `Ethernet0/3` instead. Read
    `show interfaces status err-disabled` and the log. Undo with `no spanning-tree
    bpduguard enable`, then `shutdown` and `no shutdown`.
 5. `speed 10`, then `duplex half`. If the image accepts them, read the duplex and speed
@@ -630,8 +632,8 @@ the next:
    security type and cipher on the client with the commands of step 4 and on the controller,
    then set the WLAN back.
 
-**Evidence.** The table of step 4 filled in with each client's output, the `named-checkzone`
-result, and for each fault the client output that showed it.
+**Evidence.** The table of step 4 filled in with each client's output, the answer of `dig`, and
+for each fault the client output that showed it.
 
 **Return to baseline.** Lab 999.4. If you changed any setting on your own computer, undo it.
 

@@ -437,7 +437,10 @@ Block E. No OSPF.
 - **Failover.** On r1, shut `Ethernet0/2.100`. The primary route's next hop is no longer
   reachable, so it leaves the table and the floating route with distance 10 takes its place:
   read `show ip route 172.16.10.0` and `traceroute 172.16.10.100 source Loopback0` (through
-  r2 and then sw1). The IPv4 ping from pc1 still works; the IPv6 ping fails, because sw1's IPv6 default
+  r2 and then sw1). If the primary route stays, read `show ip route 172.16.100.11`: some
+  releases may reach the next hop through r1's default route. Name the exit interface too,
+  `ip route 172.16.10.0 255.255.255.0 Ethernet0/2.100 172.16.100.11`, and repeat. The IPv4 ping
+  from pc1 still works; the IPv6 ping fails, because sw1's IPv6 default
   points at r1's `Ethernet0/2.100`. `no shutdown`, and the primary route
   returns.
 - On r2, `show ip route 0.0.0.0` shows the default through `172.16.0.1`. Shut r2's
@@ -453,7 +456,7 @@ Block E. No OSPF.
 2. **Wrong mask.** On r1, replace the VLAN 20 route with `ip route 172.16.20.0
    255.255.255.128 172.16.100.12`. pc2 at `.100` still works; a host at `.200` would not.
    Test it with Block D at `172.16.20.200/24` on pc2. Put the `/24` back, and pc2 at `.100`.
-3. **A floating route that does not float.** On r1, shut `Vlan100` on sw1 instead of r1's
+3. **A floating route that does not float.** On sw1, shut `Vlan100`, instead of r1's
    subinterface. r1's next hop `172.16.100.11` is still in a connected subnet, so the
    primary route stays in the table and traffic to VLAN 10 is lost: read `show ip route
    172.16.10.0` and `show ip arp 172.16.100.11` (incomplete). Explain why the floating route
@@ -499,8 +502,9 @@ Block E.
 2. **Router ID.** Before you set one, start OSPF on r2 with `router ospf 1` alone and read
    `show ip protocols`: with no `router-id`, OSPF takes the highest loopback address,
    `172.16.255.2` from Block E, or else the highest address of an interface that is up. Then
-   enter `router-id 2.2.2.2` under `router ospf 1` and read the message: the new ID takes
-   effect only after a reload or `clear ip ospf process`. Run `clear ip ospf process`, answer
+   enter `router-id 2.2.2.2` under `router ospf 1` and read whether a message appears: a
+   process that has neighbors keeps its old ID until a reload or `clear ip ospf process`, and one
+   without neighbors, as here, may take the new ID at once. Run `clear ip ospf process`, answer
    `yes`, and read `show ip protocols` again. Then enter Block F on r2, which sets the ID back
    to `172.16.255.2`, and clear the process again.
 3. **Point-to-point.** On r1, enter Block F. r1 and r2 now form an adjacency on the router
@@ -517,12 +521,14 @@ Block E.
    network point-to-point`, an Ethernet link is a broadcast network and elects a DR even
    with two routers on it.
 4. **Broadcast.** Enter Block F on sw1, then sw2. Watch the election on VLAN 100: read
-   `show ip ospf interface Ethernet0/2.100` on r1 and `show ip ospf neighbor` on each. Expect
-   r1 to be DR (priority 100), r2 BDR (50), and sw1 and sw2 DROTHER (0). Between sw1 and sw2
+   `show ip ospf interface Ethernet0/2.100` on r1 and `show ip ospf neighbor` on each. The
+   priorities ask for r1 as DR (100), r2 as BDR (50), and sw1 and sw2 as DROTHER (0). Expect r2
+   to be DR and r1 BDR at first: the election is not preemptive, and r2 was alone on the segment
+   when it took the role in step 2. On r2, run `clear ip ospf process` and `clear ospfv3
+   process`:
+   r1 takes over as DR, and r2 comes back as BDR. Between sw1 and sw2
    the state is `2WAY/DROTHER`: two DROTHER routers exchange hellos but no database, and
-   each is `FULL` only with the DR and BDR. The election is not preemptive: if the switches
-   came up first, a DR may already be elected, and r1 takes the role only after `clear ip
-   ospf process` on the routers of the segment. Record what you saw.
+   each is `FULL` only with the DR and BDR. Record what you saw before and after the clear.
 5. Read the result:
 
    ```text

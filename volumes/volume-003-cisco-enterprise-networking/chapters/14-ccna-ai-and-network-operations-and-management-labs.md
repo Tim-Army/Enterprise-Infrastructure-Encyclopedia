@@ -114,7 +114,8 @@ interface names. The placeholders are those of Chapter 999. This chapter adds:
    ```
 
 3. Log in to each of the five devices once with `ssh <ADMIN>@<ADDRESS>`, and accept its host
-   key. After a reset a device may have a new key: remove the old one with `ssh-keygen -R
+   key. After a reset a device may have a new key, or none (Lab 999.4 step 2): remove the old
+   one with `ssh-keygen -R
    <ADDRESS>` and log in again. If a new SSH client refuses the device's key type or key
    exchange, record the error, and allow that one algorithm for these hosts only.
 4. Test the project. The option `-k` asks for the password, so no file holds it:

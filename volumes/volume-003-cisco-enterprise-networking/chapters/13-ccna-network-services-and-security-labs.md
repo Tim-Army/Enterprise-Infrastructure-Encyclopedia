@@ -273,9 +273,13 @@ method only when one gives no answer (an *error*); a *reject* from a server ends
   sends one (for RADIUS, the Cisco attribute `shell:priv-lvl=15`), else 1. Record which.
 - `show tacacs` on r1 counts the session; `show aaa servers` on both shows the server `UP`
   with requests and accepts.
-- From the console of r1, log in as `<ADMIN>`: the console uses the local `default` list.
+- From the console of r1, log in as `<ADMIN>`: the console uses the local `default` list. The
+  prompt is `>`, though the account has level 15, because IOS does not apply exec
+  authorization to the console unless you configure `aaa authorization console`. Enter
+  `enable` with the enable secret of the baseline.
 - Log out of r1's console and log in as `helpdesk`: the prompt is `>`, and `show
-  privilege` gives level 1. Log in as `<ADMIN>` again.
+  privilege` gives level 1. Only someone who knows the enable secret gets further. Log in as
+  `<ADMIN>` again, and enter `enable`.
 
 **Negative test.** Stage each fault, test the login, and undo it before the next:
 
@@ -391,7 +395,8 @@ SCP, check them with a hash, and restore a configuration.
   `Loopback99` is gone, and `show archive config differences flash:r1-backup.cfg
   system:running-config` shows no difference other than lines the device writes itself. The file of step 2 is older than step 4, so
   the replace also removes the AAA lines and `ip scp server enable`; read them in the
-  differences before you answer.
+  differences before you answer. Afterward, enter the lines of step 4 again, and check that its
+  first `scp` works: the negative tests need them.
 
 **Negative test.** Stage each fault, read the error, and undo it before the next:
 
@@ -707,7 +712,9 @@ the two endpoints themselves, for example under GRE.
    ip route 172.16.202.0 255.255.255.0 Tunnel0
    ```
 
-4. Start a capture on the r1 to r2 link. On r1, `ping 172.16.202.1 source Loopback1
+4. Start a capture on the r1 to r2 link, then `clear crypto session` on r1: the tunnel came up
+   as soon as both ends had it, and the capture must see IKE start again. On r1, `ping
+   172.16.202.1 source Loopback1
    repeat 20`, then read:
 
    ```text
@@ -747,7 +754,8 @@ next:
 
 1. **Key mismatch.** On r2, change `<PSK>` in `KR-LAB` to another value, then `clear crypto
    session` on r1. The IKE SA does not form, and the ping fails; read the log on both.
-2. **Proposal mismatch.** On r2, `group 19` in place of `group 14` in `PROP-LAB`. Record
+2. **Proposal mismatch.** On r2, `group 19` in place of `group 14` in `PROP-LAB`, then
+   `clear crypto session` on both routers, because an SA that is up keeps its old group. Record
    what `show crypto ikev2 sa` shows, then put `group 14` back.
 3. **Traffic outside the tunnel.** On r1, `ping 172.16.0.2`, the router link. Predict
    whether it is encrypted, then read the capture (plain ICMP) and `show crypto ipsec sa`
@@ -860,9 +868,11 @@ named ACLs take a name and the same lines, and every ACL has sequence numbers to
 **Negative test.** Stage each fault, predict, test, and undo it before the next:
 
 1. **Implicit deny.** On sw2, `ip access-list extended IOT-TO-SERVERS` and `no 50`. pc2
-   reaches only srv3's DNS and ping, and its ping to `172.16.255.1` fails. Expect a DHCP
-   renewal (`udhcpc -i <IF>`) to get no lease too, because the broadcast enters `Vlan20`
-   through the ACL; record what happens. Put line 50 back.
+   reaches only srv3's DNS and ping, and its ping to `172.16.255.1` fails. Its
+   DHCP request (`udhcpc -i <IF>`) is a broadcast, which reaches `Vlan20` on both switches: sw2
+   now drops it, but sw1 still has line 50 and its own `ip helper-address`, so expect pc2 to get
+   a lease through sw1. Remove line 50 on sw1 too, and expect no lease. Put line 50 back on
+   both.
 2. **Order.** On sw2, add `5 deny ip 172.16.20.0 0.0.0.255 172.16.30.0 0.0.0.255`. DNS and
    ping to srv3 fail, though their permit lines remain: line 5 matches first. Remove it.
 3. **A mask in place of a wildcard.** On sw1, in `VTY-MGMT`, replace line 10 with `10
@@ -980,7 +990,10 @@ are access ports.
   ip source binding <PC1_MAC> vlan 10 172.16.10.100 interface Ethernet0/2
   ```
 
-  pc2 pings `172.16.20.1` throughout, by its DHCP binding.
+  If the image's DAI does not use a static binding, use an ARP ACL, the method that Cisco
+  documents for hosts with a static address: `arp access-list PC1`, `permit ip host
+  172.16.10.100 mac host <PC1_MAC>`, then `ip arp inspection filter PC1 vlan 10`. Record which
+  one worked. pc2 pings `172.16.20.1` throughout, by its DHCP binding.
 - **Storm control.** `show storm-control Ethernet0/2` shows the level. From pc1, with
   iputils `ping` as root, `ping -b -f -c 20000 172.16.10.255`, the broadcast address of
   VLAN 10 (busybox `ping` has no flood option: install iputils, or record this test as not

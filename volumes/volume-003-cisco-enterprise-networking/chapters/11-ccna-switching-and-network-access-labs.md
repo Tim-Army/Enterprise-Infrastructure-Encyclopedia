@@ -550,7 +550,10 @@ before that step's undo.
    ```
 
    If the kernel has no bonding support, record it and read sw3's side alone: the members
-   stay `(I)` or `(s)` with no partner. Run the positive test of step 5 and negative test 4,
+   stay `(I)` or `(s)` with no partner. If the bond does not form and `/proc/net/bonding/bond0`
+   shows an unknown speed or duplex, as virtual network cards can, run `ethtool -s <IF> speed
+   1000 duplex full` on both members, or give pc2 another type of card. Run the positive test of
+   step 5 and negative test 4,
    then undo: on pc2, `ip link del bond0` (which takes its members down), `ip link set <IF>
    up`, `ip link set <IF2> down`, and Block D; on sw3, shut the members, `no interface
    Port-channel2`, `default interface range Ethernet0/3 , Ethernet1/1`, and the access lines
