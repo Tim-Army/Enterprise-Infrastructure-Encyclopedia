@@ -68,7 +68,10 @@ IOSv for routers.
 
 On containerlab, the routers are kind `cisco_iol`, the switches kind `cisco_iol` with
 `type: L2`, and a Cat8000v kind `cisco_c8000v`. IOSvL2 has no containerlab kind of its own,
-so use IOL-L2 there. These kinds were not checked against the containerlab documentation.
+so use IOL-L2 there. The documentation of the kind `cisco_iol` says that containerlab keeps
+`Ethernet0/0` for management unless the node sets `mgmt-intf`. This topology uses `e0/0` on every
+device, so set `mgmt-intf` to an interface that the Links table does not use. The other kinds
+were not checked against the documentation.
 
 ### What the switch images must do
 
@@ -420,32 +423,72 @@ accept it as a client. Skip this lab on Packet Tracer.
 
    ```text
    nft add rule inet lab201 forward ip saddr 172.16.99.0/24 ip daddr 10.200.0.32/27 tcp dport { 22, 49 } accept
-   nft add rule inet lab201 forward ip saddr 172.16.99.0/24 ip daddr 10.200.0.32/27 udp dport { 123, 514, 1812, 1813 } accept
+   nft add rule inet lab201 forward ip saddr { 172.16.99.0/24, 172.16.98.1 } ip daddr 10.200.0.32/27 udp dport { 123, 514, 1812, 1813 } accept
    nft add rule inet lab201 forward ip saddr 10.200.0.32/27 ip daddr 10.200.0.76 udp dport 161 accept
-   nft list ruleset > /etc/nftables.conf
+   { echo 'flush ruleset'; nft list ruleset; } > /etc/nftables.conf
    ```
 
    The first two let the devices on VLAN 99 reach the servers, and the third lets the SNMP
-   manager poll r1. r1 itself is on the Admin segment, which the policy already allows. If
-   gw-201 is another firewall, such as a FortiGate, allow the same traffic there.
-3. On `radius-201a` and `tacacs-201`, add `172.16.99.0/24` and `10.200.0.76` as clients
-   with a shared secret, `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`.
-4. On `syslog-201a`, accept plain syslog over UDP 514 from `172.16.99.0/24` and
-   `10.200.0.76` into a file of its own. The CCNA labs read syslog content (objective 5.6);
-   they do not need TLS.
+   manager poll r1. Lab 13.1 uses `172.16.98.1` as an address that is not a RADIUS client. The
+   line `flush ruleset` keeps a reload of the file from adding every rule twice. r1
+   itself is on the Admin segment, which the policy already allows. If gw-201 is another
+   firewall, such as a FortiGate, allow the same traffic there.
+3. On `radius-201a`, add `172.16.99.0/24` and `10.200.0.76` as clients with a shared secret,
+   `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`. If you copy a client block of Volume
+   CCI, it has `require_message_authenticator = yes`: the server then drops the requests of an
+   IOS release that does not send this attribute, without an answer. For such a release, set it
+   to `no` in the CCNA client blocks only, and record it.
+
+   Volume CCI names `tacacs-201` as optional and does not install a server there. For the
+   TACACS+ half of Lab 13.1, install a TACACS+ server of your choice on `svc-201a`, listening on
+   `10.200.0.44`, TCP port 49, with the same clients, `<SECRET>`, and `<LAB_ADMIN>`. Which package
+   your release of Linux has was not checked. Without one, record that half as not run.
+4. On `syslog-201a`, accept plain syslog over UDP 514 into a file of its own. The server of
+   Volume CCI listens for syslog over TLS only, on TCP port 6514. Its step 3 (Volume CCI, Lab
+   999.2) must be done, because it makes the folder `/var/log/lab201` and lets `rsyslogd` write
+   there. Then, as root, write `/etc/rsyslog.d/30-ccna.conf`:
+
+   ```text
+   module(load="imudp")
+   input(type="imudp" address="10.200.0.45" port="514")
+   if $fromhost-ip startswith "172.16.99." or $fromhost-ip == "10.200.0.76" then {
+     action(type="omfile" file="/var/log/lab201/ccna.log")
+   }
+   ```
+
+   Check it with `rsyslogd -N1`, restart `rsyslog`, and confirm the listener with `ss -lnu`. The
+   rule of Volume CCI also writes a second copy to a file named after each host. The CCNA labs
+   read syslog content (objective 5.6); they do not need TLS.
 5. On `ntp-201a`, allow `172.16.99.0/24` and `10.200.0.76` to query.
-6. On `files-201`, add an SFTP account `ccna` with a folder for configurations and images.
+6. On `files-201`, add an SFTP account `ccna` with a password and a folder for configurations
+   and images. A service host that the scripts of Volume CCI built accepts passwords from its
+   account `backup` only, so also write `/etc/ssh/sshd_config.d/70-ccna.conf`, check it with `sshd
+   -t`, and reload `ssh`:
+
+   ```text
+   Match User ccna
+       PasswordAuthentication yes
+       AllowTcpForwarding no
+       X11Forwarding no
+   ```
+
 7. On `nms-201`, record the SNMPv3 user name `ccna-snmp`, which Lab 14.4 creates on r1.
 8. On `admin-201`, install Ansible and the `cisco.ios` collection, for Labs 14.3 and
    14.5.
+9. If the service hosts still have the build adapter of Volume CCI, remove it: their default
+   route goes out of it, so their answers to the CCNA lab would leave the wrong way. A restore
+   of Volume CCI's baseline snapshot undoes this lab, so take a new snapshot now.
 
 **Expected result.** `ip route` on `admin-201` shows the route to `172.16.0.0/16`; `nft list
-chain inet lab201 forward` on gw-201 lists the three rules; RADIUS,
-TACACS+, syslog, and NTP list the new clients; `files-201` has the account `ccna`; and
-`ansible-galaxy collection list cisco.ios` on `admin-201` lists the collection.
+chain inet lab201 forward` on gw-201 lists the three rules; RADIUS and NTP list the new
+clients; `ss -lnu` on `svc-201a` lists `10.200.0.45:514`; `sftp ccna@10.200.0.51` from
+`admin-201` logs in with the password; and `ansible-galaxy collection list cisco.ios` on `admin-201` lists the collection.
 
-**Rollback.** Remove the routes, the three rules of gw-201, the client entries, the account `ccna`, and the SNMPv3
-user when the CCNA lab is retired.
+**Rollback.** When the CCNA lab is retired, remove the routes, the client entries, the two files
+of steps 4 and 6 (then restart `rsyslog` and reload `ssh`), the account `ccna`, and the SNMPv3
+user. On gw-201, `nft -a list chain inet lab201 forward` shows the handle of each rule: delete
+the three with `nft delete rule inet lab201 forward handle <NUMBER>`, and save the policy again
+as in step 2, or they return at the next boot.
 
 ### Lab 999.2 — Deploy the platform
 

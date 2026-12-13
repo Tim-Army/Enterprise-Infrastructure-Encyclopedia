@@ -293,7 +293,8 @@ method only when one gives no answer (an *error*); a *reject* from a server ends
 4. **Not a client.** On sw1, add `interface Loopback1` with `ip address 172.16.98.1
    255.255.255.255`, and `ip radius source-interface Loopback1` under `aaa group server
    radius RAD-GRP`. The server receives a request from an address that is not one of its
-   clients, logs it, and does not answer, so sw1 falls back to `local` after the timeout.
+   clients (Lab 999.1 lets it through gw-201), logs it, and does not answer, so sw1 falls back
+   to `local` after the timeout.
    Put `Vlan99` back, and remove `Loopback1`.
 
 **Packet Tracer.** Packet Tracer cannot reach the shared lab. Add a Server, `aaa1`, at

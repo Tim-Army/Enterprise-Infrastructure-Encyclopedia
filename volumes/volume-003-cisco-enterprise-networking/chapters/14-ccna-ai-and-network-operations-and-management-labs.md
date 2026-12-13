@@ -81,7 +81,8 @@ interface names. The placeholders are those of Chapter 999. This chapter adds:
 - `<AUTH_PASS>` and `<PRIV_PASS>`, two passwords of at least eight characters that you
   generate for the SNMPv3 user.
 - `<ENGINE_ID>`, the SNMP engine ID of r1, from `show snmp engineID`.
-- `<SYSLOG_FILE>`, the file on `syslog-201a` that Lab 999.1 made for the CCNA lab.
+- `<SYSLOG_FILE>`, the file on `syslog-201a` that Lab 999.1 made for the CCNA lab,
+  `/var/log/lab201/ccna.log`.
 - `<ADDRESS>`, the management address of the device that a step names.
 
 **Block J, the Ansible project.** Labs 14.3 and 14.5 use it. On `admin-201`:
@@ -124,7 +125,8 @@ interface names. The placeholders are those of Chapter 999. This chapter adds:
    ```
 
    Every device answers with its time. If Ansible reports that it has no SSH library for
-   `network_cli`, install `paramiko` or `ansible-pylibssh` for the Python that Ansible uses.
+   `network_cli`, install `ansible-pylibssh` for the Python that Ansible uses. The older
+   `paramiko` is deprecated for this connection.
 
 ## Validation and Troubleshooting
 
@@ -488,7 +490,8 @@ has one value, and a new value replaces the old one.
    ```
 
    With `-v`, the result of each device lists under `updates` the lines that a run would send.
-   This module fills Ansible's `--diff` output only when a task also sets `diff_against`.
+   This module fills Ansible's `--diff` output only when a task also sets `diff_against`,
+   and `diff_against: running` gives none in check mode.
 
 **Positive test.**
 
@@ -616,10 +619,12 @@ encryption).
 - **Poll against trap.** Walk `ifOperStatus` before, during, and after the next `shutdown` of
   `Ethernet0/1`. Write down how long a fault could stay unseen with a poll every five minutes,
   and what happens to a trap that is lost on the way.
-- **A counter.** Query `ifHCInOctets` of `Ethernet0/0` (`1.3.6.1.2.1.31.1.1.1.6.<INDEX>`, with
-  the last number of its `ifDescr` line as `<INDEX>`) twice, 60 seconds apart. The difference
+- **A counter.** Query `ifInOctets` of `Ethernet0/0` (`1.3.6.1.2.1.2.2.1.10.<INDEX>`, with the
+  last number of its `ifDescr` line as `<INDEX>`) twice, 60 seconds apart. The difference
   times 8, divided by 60, is the average rate in bits per second. A management system draws its
-  graphs this way.
+  graphs this way. On fast links it reads the 64-bit `ifHCInOctets`
+  (`1.3.6.1.2.1.31.1.1.1.6`), because a 32-bit counter soon starts again at 0. IOS may not offer
+  that object on an interface of 10 Mb/s.
 - **What version 3 hides.** In the capture, the user name `ccna-snmp` is readable, and the
   object and its value are not. With SNMPv2c, the community and every value would be.
 
@@ -771,7 +776,8 @@ playbooks, and write the output that you expect for each device.
 **Evidence.** The playbooks and the inventory, `output/`, the recaps of the first and second
 runs, and for each fault the message and the fix. The password is in none of them.
 
-**Return to baseline.** Lab 999.4.
+**Return to baseline.** Lab 999.4. Delete `~/ccna-ansible` once its files are in the evidence
+folder.
 
 ### Lab 14.6 — Interpret syslog messages
 
@@ -891,7 +897,8 @@ the severity, what happened, and the first command that you would enter. Then re
    them. `logging trap informational` puts it back.
 2. **No time source.** On sw3, `no ntp server 10.200.0.47` and, in privileged mode, `clock set
    01:00:00 1 January 2026`. Make an event, and compare its time with the time that the server
-   adds. Say how this would mislead a search across devices. Put the NTP server back.
+   adds. Say how this would mislead a search across devices. Put the NTP server
+   back. If sw3 does not synchronize, set its clock close to the right time first.
 3. **The wrong server.** On sw3, put `logging host 10.200.0.46` in place of `10.200.0.45`, and
    make an event. Nothing on sw3 says that the message did not reach `syslog-201a`: plain
    syslog over UDP has no acknowledgment. Undo it.

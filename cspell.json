@@ -21,6 +21,8 @@
     "DROTHER",
     "STATECHANGE",
     "IPACCESSLOGP",
+    "fromhost",
+    "omfile",
     "ADJCHG",
     "clientaddr",
     "LINEPROTO",
