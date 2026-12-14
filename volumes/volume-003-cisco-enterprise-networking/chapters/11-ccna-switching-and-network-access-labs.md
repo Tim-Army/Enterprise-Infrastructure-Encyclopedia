@@ -120,7 +120,7 @@ links are `eth1` and up).
 **Block C, pc1 on VLAN 10 with sw1's SVI as gateway (Linux, as root):**
 
 ```text
-ip addr flush dev <IF>
+ip -4 addr flush dev <IF>
 ip addr add 172.16.10.100/24 dev <IF>
 ip route replace default via 172.16.10.2
 ```
@@ -128,7 +128,7 @@ ip route replace default via 172.16.10.2
 **Block D, pc2 on VLAN 20 with sw1's SVI as gateway:**
 
 ```text
-ip addr flush dev <IF>
+ip -4 addr flush dev <IF>
 ip addr add 172.16.20.100/24 dev <IF>
 ip route replace default via 172.16.20.2
 ```
@@ -549,16 +549,16 @@ before that step's undo.
    ip route replace default via 172.16.20.2
    ```
 
-   If the kernel has no bonding support, record it and read sw3's side alone: the members
-   stay `(I)` or `(s)` with no partner. If the bond does not form and `/proc/net/bonding/bond0`
+   If the kernel has no bonding support, record it and read sw3's side alone: the members stay
+   `(I)` or `(s)` with no partner. If the bond does not form and `/proc/net/bonding/bond0`
    shows an unknown speed or duplex, as virtual network cards can, run `ethtool -s <IF> speed
-   1000 duplex full` on both members, or give pc2 another type of card. Run the positive test of
-   step 5 and negative test 4,
-   then undo: on pc2, `ip link del bond0` (which takes its members down), `ip link set <IF>
+   1000 duplex full` on both members, set each down and up again so that the bond reads the new
+   values, or give pc2 another type of card. Run the positive test of step 5 and negative test
+   4, then undo: on pc2, `ip link del bond0` (which takes its members down), `ip link set <IF>
    up`, `ip link set <IF2> down`, and Block D; on sw3, shut the members, `no interface
-   Port-channel2`, `default interface range Ethernet0/3 , Ethernet1/1`, and the access lines
-   of Lab 999.3 on `e0/3`. On EVE-NG and containerlab, a reset does not remove the link
-   and network card you added: delete them, and put the containerlab topology file back.
+   Port-channel2`, `default interface range Ethernet0/3 , Ethernet1/1`, and the access lines of
+   Lab 999.3 on `e0/3`. On EVE-NG and containerlab, a reset does not remove the link and
+   network card you added: delete them, and put the containerlab topology file back.
 6. **Unused ports.** On sw3, put every port with no host or link in VLAN 999 and shut it:
    `e1/1` once step 5 is undone, and `e1/0` unless the east-west variant uses the direct
    link. On Packet Tracer, use the unused `fa0/x` ports instead. For example:
@@ -588,12 +588,14 @@ an IP phone to a 3650 port and record `show power inline`.
 - In step 4, pc2 pings `172.16.10.2` from `<IF>.10` and `172.16.20.2` from `<IF>.20`, and
   `show mac address-table interface Ethernet0/3` on sw3 shows pc2's MAC address in both
   VLANs.
-- In step 5, `show etherchannel summary` on sw3 shows `Po2(SU)` with both members `(P)`,
-  `cat /proc/net/bonding/bond0` on pc2 shows sw3's system MAC address (`Partner Mac
-  Address`, under `802.3ad info`), and pc2 pings `172.16.20.2` with either link down. Take
-  a link down on pc2 (`ip link set <IF2> down`), which `miimon` sees at once; shutting it on
-  sw3 may not take pc2's end down on an emulator, and then failover waits for LACP (about 3
-  seconds with `lacp_rate fast`). Record the loss.
+- In step 5, `show etherchannel summary` on sw3 shows `Po2(SU)` with both members `(P)`, `cat
+  /proc/net/bonding/bond0` on pc2 shows sw3's system MAC address (`Partner Mac Address`, under
+  `802.3ad info`), and pc2 pings `172.16.20.2` with either link down. Take a link down on pc2
+  (`ip link set <IF2> down`), which `miimon` sees at once; shutting it on sw3 may not take
+  pc2's end down on an emulator, and then failover waits for LACP (about 3 seconds with
+  `lacp_rate fast`). In the same way, sw3 may not see the link that you took down on pc2, and
+  may send to it until its own LACP timeout (90 seconds at the normal rate): wait that long
+  before you call the test failed. Record the loss.
 
 **Negative test.** Stage each fault, read it, and undo it before the next:
 

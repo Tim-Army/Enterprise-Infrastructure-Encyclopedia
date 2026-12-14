@@ -393,10 +393,12 @@ SCP, check them with a hash, and restore a configuration.
   because the file has no line that removes it.
 - **Restore by replace.** `configure replace flash:r1-backup.cfg` and answer its prompt:
   `Loopback99` is gone, and `show archive config differences flash:r1-backup.cfg
-  system:running-config` shows no difference other than lines the device writes itself. The file of step 2 is older than step 4, so
-  the replace also removes the AAA lines and `ip scp server enable`; read them in the
-  differences before you answer. Afterward, enter the lines of step 4 again, and check that its
-  first `scp` works: the negative tests need them.
+  system:running-config` shows no difference other than lines the device writes itself. Some
+  releases ask for confirmation, or refuse, when `aaa new-model` is removed: record it if so,
+  and take `Loopback99` as the test. The file of step 2 is older than step 4, so the replace
+  also removes the AAA lines and `ip scp server enable`; read them in the differences before
+  you answer. Afterward, enter the lines of step 4 again, and check that its first `scp` works:
+  the negative tests need them.
 
 **Negative test.** Stage each fault, read the error, and undo it before the next:
 
@@ -714,8 +716,7 @@ the two endpoints themselves, for example under GRE.
 
 4. Start a capture on the r1 to r2 link, then `clear crypto session` on r1: the tunnel came up
    as soon as both ends had it, and the capture must see IKE start again. On r1, `ping
-   172.16.202.1 source Loopback1
-   repeat 20`, then read:
+   172.16.202.1 source Loopback1 size 110 repeat 20`, then read:
 
    ```text
    show crypto ikev2 sa
@@ -735,9 +736,11 @@ the two endpoints themselves, for example under GRE.
   rising with each ping, and `in use settings ={Tunnel, }`.
 - The capture of step 4 shows IKE on UDP 500, then only ESP packets between `172.16.0.1`
   and `172.16.0.2`: the test network addresses and the ICMP inside are not visible.
-- After step 5, `in use settings ={Transport, }`, and the capture still shows ESP between
-  the same endpoints. Compare the frame length of the same ping in both captures, and
-  explain the difference from the headers each mode adds.
+- After step 5, `in use settings ={Transport, }`, and the capture still shows ESP between the
+  same endpoints. Compare the frame length of the same ping in both captures, and explain the
+  difference from the headers each mode adds: at 110 bytes, expect IP packets of about 172
+  bytes in step 4 and 188 in step 5. Repeat with `size 100`: both are then 172 bytes, because
+  ESP pads to a block of 16 bytes and the 4 bytes of GRE fit in the padding.
 - **Remote access (paper part).** Fill in this table from the theory above and Cisco's
   Secure Client documentation, and say which kind the lab built:
 
@@ -858,21 +861,23 @@ named ACLs take a name and the same lines, and every ACL has sequence numbers to
 - From pc1, `ping -c 3 172.16.255.2` fails and `ping -c 3 172.16.255.1` works; the deny
   line of ACL 110 counts the echoes.
 - From pc2, `ping -c 3 172.16.30.10` and `nslookup srv3.ccna.lab` work, and lines 10 and 30
-  count them on sw2. `nc -w 3 172.16.30.10 22` from pc2 gets no answer, line 40 counts it,
-  and sw2 logs `%SEC-6-IPACCESSLOGP`. Whether srv3 listens on port 22 does not matter: the
-  packet never reaches it. From pc1, the same `nc` is not filtered.
+  count them on sw2. `nc -w 3 172.16.30.10 22` from pc2 fails, at once with `Host is
+  unreachable` if sw2 sends its ICMP message, or else after the timeout; line 40 counts it, and
+  sw2 logs `%SEC-6-IPACCESSLOGP`. Whether srv3 listens on port 22 does not matter: the packet
+  never reaches it. From pc1, the same `nc` is not filtered.
 - **One gateway only.** Shut `Vlan10` on sw1, so that sw2 becomes HSRP active for VLAN 10:
   pc1's ping to `172.16.255.2` now works, because ACL 110 is only on sw1. `no shutdown`,
   and explain why a filter on a gateway pair must be on both.
 
 **Negative test.** Stage each fault, predict, test, and undo it before the next:
 
-1. **Implicit deny.** On sw2, `ip access-list extended IOT-TO-SERVERS` and `no 50`. pc2
-   reaches only srv3's DNS and ping, and its ping to `172.16.255.1` fails. Its
-   DHCP request (`udhcpc -i <IF>`) is a broadcast, which reaches `Vlan20` on both switches: sw2
-   now drops it, but sw1 still has line 50 and its own `ip helper-address`, so expect pc2 to get
-   a lease through sw1. Remove line 50 on sw1 too, and expect no lease. Put line 50 back on
-   both.
+1. **Implicit deny.** On sw2, `ip access-list extended IOT-TO-SERVERS` and `no 50`. pc2 reaches
+   only srv3's DNS and ping, and its ping to `172.16.255.1` fails. Its DHCP request (`udhcpc -i
+   <IF>`) is a broadcast, which reaches `Vlan20` on both switches: sw2 now drops it, but sw1
+   still has line 50 and its own `ip helper-address`, so expect pc2 to get a lease through sw1.
+   Remove line 50 on sw1 too, and expect no lease. Both switches are now HSRP active for VLAN
+   20, because each drops the hellos of the other. Put line 50 back on both, check `show
+   standby brief`, and run `udhcpc` again so that pc2 has its address for the next fault.
 2. **Order.** On sw2, add `5 deny ip 172.16.20.0 0.0.0.255 172.16.30.0 0.0.0.255`. DNS and
    ping to srv3 fail, though their permit lines remain: line 5 matches first. Remove it.
 3. **A mask in place of a wildcard.** On sw1, in `VTY-MGMT`, replace line 10 with `10
@@ -994,15 +999,16 @@ are access ports.
   documents for hosts with a static address: `arp access-list PC1`, `permit ip host
   172.16.10.100 mac host <PC1_MAC>`, then `ip arp inspection filter PC1 vlan 10`. Record which
   one worked. pc2 pings `172.16.20.1` throughout, by its DHCP binding.
-- **Storm control.** `show storm-control Ethernet0/2` shows the level. From pc1, with
-  iputils `ping` as root, `ping -b -f -c 20000 172.16.10.255`, the broadcast address of
-  VLAN 10 (busybox `ping` has no flood option: install iputils, or record this test as not
-  run). Expect `%STORM_CONTROL-3-FILTERED` and a current level above 1 percent; on an
-  emulator that does not enforce it, record that nothing happened.
-- **RA guard.** pc1 must accept router advertisements: `sysctl
-  net.ipv6.conf.<IF>.accept_ra` gives 1 or 2. On pc1, `ip -6 route show default` shows a
-  route through a link-local address of sw1 or sw2: their RAs come in on the trunk, which
-  has no policy. `show ipv6 nd raguard policy HOSTS` lists `e0/2` and `e0/3`.
+- **Storm control.** `show storm-control Ethernet0/2` shows the level. From pc1, with iputils
+  `ping` as root, `ping -b -f -l 20000 -s 1400 -c 20000 172.16.10.255`, the broadcast address
+  of VLAN 10 (busybox `ping` has no flood option: install iputils, or record this test as not
+  run). Without `-l`, a flood that gets no replies sends only 100 packets a second, which can
+  stay under the level. Expect `%STORM_CONTROL-3-FILTERED` and a current level above 1 percent;
+  on an emulator that does not enforce it, record that nothing happened.
+- **RA guard.** pc1 must accept router advertisements: `sysctl net.ipv6.conf.<IF>.accept_ra`
+  gives 1 or 2. On pc1, `ip -6 route show default` shows one route through the link-local
+  address of sw1 and one through that of sw2: their RAs come in on the trunk, which has no
+  policy. `show ipv6 nd raguard policy HOSTS` lists `e0/2` and `e0/3`.
 
 **Negative test.** Stage each fault, read the counters and the log, and undo it before the
 next:
@@ -1019,7 +1025,7 @@ next:
    as not run):
 
    ```text
-   ip addr flush dev <IF>
+   ip -4 addr flush dev <IF>
    ip addr add 172.16.20.66/24 dev <IF>
    printf 'start 172.16.20.50\nend 172.16.20.60\ninterface <IF>\n' > /tmp/udhcpd.conf
    printf 'lease_file /tmp/udhcpd.leases\nopt router 172.16.20.66\n' >> /tmp/udhcpd.conf
@@ -1028,26 +1034,28 @@ next:
    udhcpd -f /tmp/udhcpd.conf
    ```
 
-   Renew pc2 several times: it keeps getting r2's addresses (`.100` to `.199`), and `show
-   ip dhcp snooping statistics` counts the offers dropped on the untrusted port. Then trust
-   `e0/2` for a moment (`ip dhcp snooping trust`) and renew pc2: it now receives offers from both
-   servers and takes whichever answers first, so it may take an address from `.50` to `.60`
-   with the rogue gateway. Remove the trust, stop `udhcpd`, renew pc2,
-   return `e0/2` to VLAN 10, and put pc1 back on Block C with gateway `172.16.10.1`.
+   Renew pc2 several times: it keeps getting r2's addresses (`.100` to `.199`), and `show ip
+   dhcp snooping statistics` counts any offers dropped on the untrusted port. It may stay at 0:
+   snooping forwards a client's request only to trusted ports, so the rogue server may never
+   see one. Record which happened. Then trust `e0/2` for a moment (`ip dhcp snooping trust`)
+   and renew pc2: it now receives offers from both servers and takes whichever answers first,
+   so it may take an address from `.50` to `.60` with the rogue gateway. Remove the trust, stop
+   `udhcpd`, renew pc2, return `e0/2` to VLAN 10, and put pc1 back on Block C with gateway
+   `172.16.10.1`.
 3. **Option 82 inserted.** On sw3, `ip dhcp snooping information option`, and renew pc2.
    Expect no lease: the relays on sw1 and sw2 drop the request. Read `show ip dhcp
    snooping statistics` on sw3 and, on r2, `show ip dhcp server statistics` (no new
    DISCOVER). Record the result, and put `no ip dhcp snooping information option` back.
-4. **A spoofed address.** On pc1, `ip addr flush dev <IF>`, `ip addr add 172.16.10.150/24
+4. **A spoofed address.** On pc1, `ip -4 addr flush dev <IF>`, `ip addr add 172.16.10.150/24
    dev <IF>`, and `ip route replace default via 172.16.10.1`. pc1's ARP for its gateway now
    claims an address with no binding: the ping fails and DAI logs it. Put Block C back.
-5. **RA guard on the wrong port.** On sw3, `ipv6 nd raguard attach-policy HOSTS` on `e0/0`
-   and `e0/1` too. On pc1, `ip -6 route del default`, and to hasten the next RA, on sw1 and
-   sw2 `ipv6 nd ra interval 10` on `Vlan10`. Wait a minute: the default route does not
-   return, because sw3 drops the legitimate RAs. Read the drop counters (`show
-   device-tracking counters interface Ethernet0/0` on current IOS XE; `show ipv6 snooping
-   counters` on older releases). Remove the policy from the uplinks, and the default route
-   returns with the next RA; then `no ipv6 nd ra interval` on sw1 and sw2.
+5. **RA guard on the wrong port.** On sw3, `ipv6 nd raguard attach-policy HOSTS` on `e0/0` and
+   `e0/1` too. On pc1, repeat `ip -6 route del default` until `ip -6 route show default` is
+   empty, and to hasten the next RA, on sw1 and sw2 `ipv6 nd ra interval 10` on `Vlan10`. Wait
+   a minute: the default route does not return, because sw3 drops the legitimate RAs. Read the
+   drop counters (`show device-tracking counters interface Ethernet0/0` on current IOS XE;
+   `show ipv6 snooping counters` on older releases). Remove the policy from the uplinks, and
+   the default route returns with the next RA; then `no ipv6 nd ra interval` on sw1 and sw2.
 
 **Packet Tracer.** The 2960 takes port security and DHCP snooping. Whether it takes DAI,
 storm control, and RA guard was not checked: record each one it rejects as not run there.

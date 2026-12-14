@@ -249,11 +249,12 @@ Lab 999.3 sets; the shared lab has no IPv6 route to the CCNA lab.
 ### The baseline
 
 The baseline is the state after Lab 999.3: every network device has a host name, a local
-administrator, SSH, and an address on VLAN 99; the switches have their default gateway; the
-links are up as the Links table says; r1 has its uplink and its default route; and srv3 has
-its address and serves the zone `ccna.lab` with BIND. Routing protocols, FHRP, DHCP, NAT, ACLs, the EtherChannel, the
-spanning-tree roots, and the security features are not in the baseline: the labs add them. A
-lab that needs another lab's work says so in its Uses line.
+administrator, an enable secret, SSH, and an address on VLAN 99; the switches have their
+default gateway and VTP transparent mode; the links are up as the Links table says; r1 has its
+uplink and its default route; and srv3 has its address and serves the zone `ccna.lab` with
+BIND. Routing protocols, FHRP, DHCP, NAT, ACLs, the EtherChannel, the spanning-tree roots, and
+the security features are not in the baseline: the labs add them. A lab that needs another
+lab's work says so in its Uses line.
 
 ## Design Considerations
 
@@ -428,10 +429,12 @@ accept it as a client. Skip this lab on Packet Tracer.
      - { to: 172.16.0.0/16, via: 10.200.0.76 }
    ```
 
-   If that interface already has a `routes` list, add only the second line to it. Then let the
-   traffic through the policy of gw-201, which drops what it does
-   not name. The Lab-Services segment of Volume CCI (segment 2, `10.200.0.32/27`) holds the
-   reused servers. On the Linux gateway of Volume CCI, as root:
+   If that interface already has a `routes` list, add only the second line to it. The file that
+   Volume CCI gives for a gateway built by hand has each VLAN interface on one line, so there
+   add `routes: [{ to: 172.16.0.0/16, via: 10.200.0.76 }]` inside the braces of `vlan3`, after
+   a comma. Then let the traffic through the policy of gw-201, which drops what it does not
+   name. The Lab-Services segment of Volume CCI (segment 2, `10.200.0.32/27`) holds the reused
+   servers. On the Linux gateway of Volume CCI, as root:
 
    ```text
    nft add rule inet lab201 forward ip saddr 172.16.99.0/24 ip daddr 10.200.0.32/27 tcp dport { 22, 49 } accept
@@ -442,10 +445,10 @@ accept it as a client. Skip this lab on Packet Tracer.
 
    The first two let the devices on VLAN 99 reach the servers, and the third lets the SNMP
    manager poll r1. Lab 13.1 uses `172.16.98.1` as an address that is not a RADIUS client. The
-   line `flush ruleset` keeps a reload of the file from adding every rule twice. If you
-   repeat this step, list the chain first, and add only the rules that are missing. r1 itself is
-   on the Admin segment, which the policy already allows. If gw-201 is another
-   firewall, such as a FortiGate, allow the same traffic there.
+   line `flush ruleset` keeps a reload of the file from adding every rule twice. If you repeat
+   this step, list the chain first, and add only the rules that are missing. r1 itself is on
+   the Admin segment, which the policy already allows. If gw-201 is another firewall, such as a
+   FortiGate, allow the same traffic there.
 3. On `radius-201a`, add `172.16.99.0/24` and `10.200.0.76` as clients with a shared secret,
    `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`. If you copy a client block of Volume
    CCI, it has `require_message_authenticator = yes`: the server then drops the requests of an
@@ -499,18 +502,17 @@ accept it as a client. Skip this lab on Packet Tracer.
 **Expected result.** `ip route` on `admin-201` shows the route to `172.16.0.0/16`; `nft list
 chain inet lab201 forward` on gw-201 lists the three rules; the client entries are in the files
 of FreeRADIUS and chrony; `ss -lnu` on `svc-201a` lists `10.200.0.45:514`; `sftp
-ccna@10.200.0.51` from
-`admin-201` logs in with the password; and `ansible-galaxy collection list cisco.ios` on
-`admin-201` lists the collection.
+ccna@10.200.0.51` from `admin-201` logs in with the password; and `ansible-galaxy collection
+list cisco.ios` on `admin-201` lists the collection.
 
-**Rollback.** When the CCNA lab is retired, remove the routes from the netplan
-files, the client entries, `<LAB_ADMIN>`, the TACACS+ server if you installed one, the two files
-of steps 4 and 6, the account `ccna`, the SNMPv3 user, and, if nothing else uses it, Ansible.
-Then restart `freeradius`, `chrony`, and `rsyslog`, and reload `ssh`. On gw-201, `nft -a list
-chain inet lab201 forward` shows the handle of each rule: delete
-the three with `nft delete rule inet lab201 forward handle <NUMBER>`, and save the policy again
-as in step 2, or they return at the next boot. Then take a new baseline snapshot of the shared
-lab, or its next restore brings these changes back.
+**Rollback.** When the CCNA lab is retired, remove the routes from the netplan files, the
+client entries, `<LAB_ADMIN>`, the TACACS+ server if you installed one, the two files of steps
+4 and 6, the account `ccna`, the SNMPv3 user, and, if nothing else uses it, Ansible. Then
+restart `freeradius`, `chrony`, and `rsyslog`, and reload `ssh`. On gw-201, `nft -a list chain
+inet lab201 forward` shows the handle of each rule: delete the three with `nft delete rule inet
+lab201 forward handle <NUMBER>`, and save the policy again as in step 2, or they return at the
+next boot. Then take a new baseline snapshot of the shared lab, or its next restore brings
+these changes back.
 
 ### Lab 999.2 — Deploy the platform
 
@@ -730,8 +732,9 @@ consoles, and `platform.txt` lists what the switch image accepted.
    Lab 10.6 queries the zone, and the DNS lab of Chapter 13 (Lab 13.4) builds on it. On
    Packet Tracer, srv3 is a Server with no NAT link: turn on its DNS service and add the A
    records `srv3.ccna.lab` and `r1.ccna.lab`.
-6. On each switch, check that `show running-config | section ^vlan` lists the VLANs. Then save
-   the configuration of every device (`copy running-config startup-config`).
+6. On each switch, check that `show running-config | section ^vlan` lists the VLANs (on Packet
+   Tracer, whose file holds them anyway, read `show vlan brief` if the filter is rejected).
+   Then save the configuration of every device (`copy running-config startup-config`).
 7. Take the baseline:
    - **CML.** Extract the configurations of all nodes (the lab's Extract Configs action),
      then export the lab as a YAML file, which also holds srv3's cloud-init configuration.

@@ -97,7 +97,7 @@ interface Ethernet0/2.10
 **Block B, pc1 static address (Linux, as root):**
 
 ```text
-ip addr flush dev <IF>
+ip -4 addr flush dev <IF>
 ip addr add 172.16.10.100/24 dev <IF>
 ip route replace default via 172.16.10.1
 ```
@@ -382,12 +382,13 @@ address as static. Packet Tracer builds the interface ID by EUI-64 only.
    bits, so one solicited-node group serves both. Add global unicast (`2000::/3`) and
    anycast to your notes, with what each is for. Objective 1.4 names unicast addresses; the
    multicast and anycast types support this step and are not named in it.
-5. On pc1, let the kernel take router advertisements and build an address from them:
-   `sysctl -w net.ipv6.conf.<IF>.accept_ra=1` (or `2` if forwarding is on for that
-   interface) and `sysctl -w net.ipv6.conf.<IF>.autoconf=1`. Bring the interface down and
-   up (`ip link set <IF> down`, then `ip link set <IF> up`). That removes pc1's static IPv4
-   address, so run Block B again afterward. If NetworkManager or systemd-networkd manages the
-   interface, it may override these settings; set IPv6 to automatic in it instead.
+5. On pc1, let the kernel take router advertisements and build an address from them: `sysctl -w
+   net.ipv6.conf.<IF>.accept_ra=1` (or `2` if forwarding is on for that interface) and `sysctl
+   -w net.ipv6.conf.<IF>.autoconf=1`. Bring the interface down and up (`ip link set <IF> down`,
+   then `ip link set <IF> up`). That removes pc1's IPv4 default route, and a network manager
+   may remove the address too, so run Block B afterward. Its `-4` keeps the IPv6 addresses. If
+   NetworkManager or systemd-networkd manages the interface, it may override these settings;
+   set IPv6 to automatic in it instead.
 6. On paper:
    - Prefix sizing: a `/48` for a site, a `/56` for a small site, a `/64` for every LAN
      (SLAAC and EUI-64 need it), and a `/127` for a point-to-point link (RFC 6164). How many

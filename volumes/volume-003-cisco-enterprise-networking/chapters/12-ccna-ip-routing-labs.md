@@ -331,10 +331,12 @@ and Block F.
 - Every prediction of step 4 matches, or you can explain each difference from the table.
 - `traceroute 172.16.10.200 source Loopback0` on r1 shows sw2's VLAN 100 address as the
   first hop; `traceroute 172.16.10.100 source Loopback0` shows sw1 or sw2.
-- On r2, `show ip ospf database external` lists the default route from r1, and `show ip
-  route 0.0.0.0` names the static route. Remove r2's static default (`no ip route 0.0.0.0
-  0.0.0.0 172.16.99.1`): the `O*E2` route takes its place. Read the new gateway of last
-  resort, then put the static route back.
+- On r2, `show ip ospf database external` lists the default route from r1, and `show ip route
+  0.0.0.0` names the static route. Remove r2's static default (`no ip route 0.0.0.0 0.0.0.0
+  172.16.99.1`): the `O*E2` route takes its place. Read the new gateway of last resort, then
+  put the static route back. On Packet Tracer, r1 has no default route in its table, so it
+  originates none: use `default-information originate always` there, or record the limit if it
+  is rejected.
 
 **Negative test.** Change one thing, predict its effect on the table, read it, and undo it
 before the next:
@@ -436,13 +438,14 @@ Block E. No OSPF.
   distance 1; the floating route through `172.16.0.2` is not in the table.
 - **Failover.** On r1, shut `Ethernet0/2.100`. The primary route's next hop is no longer
   reachable, so it leaves the table and the floating route with distance 10 takes its place:
-  read `show ip route 172.16.10.0` and `traceroute 172.16.10.100 source Loopback0` (through
-  r2 and then sw1). If the primary route stays, read `show ip route 172.16.100.11`: some
-  releases may reach the next hop through r1's default route. Name the exit interface too,
-  `ip route 172.16.10.0 255.255.255.0 Ethernet0/2.100 172.16.100.11`, and repeat. The IPv4 ping
-  from pc1 still works; the IPv6 ping fails, because sw1's IPv6 default
-  points at r1's `Ethernet0/2.100`. `no shutdown`, and the primary route
-  returns.
+  read `show ip route 172.16.10.0` and `traceroute 172.16.10.100 source Loopback0` (through r2
+  and then sw1). If the primary route stays, read `show ip route 172.16.100.11`: some releases
+  may reach the next hop through r1's default route. In that case, bring the subinterface up,
+  enter `no ip route 172.16.10.0 255.255.255.0 172.16.100.11`, then the route with its exit
+  interface, `ip route 172.16.10.0 255.255.255.0 Ethernet0/2.100 172.16.100.11`, and repeat.
+  Keep that form for the rest of the lab. The IPv4 ping from pc1 still works; the IPv6 ping
+  fails, because sw1's IPv6 default points at r1's `Ethernet0/2.100`. `no shutdown`, and the
+  primary route returns.
 - On r2, `show ip route 0.0.0.0` shows the default through `172.16.0.1`. Shut r2's
   `Ethernet0/1`: the floating default through `172.16.99.1` takes over. `no shutdown`.
 
@@ -542,9 +545,9 @@ Block E.
    show ip protocols
    ```
 
-   In the database, the router LSAs (type 1), one for each router, and the network LSA
-   (type 2) that the DR of VLAN 100 originates; and r1's default route as a type 5 external
-   LSA.
+   In the database, the router LSAs (type 1), one for each router, and the network LSA (type 2)
+   that the DR of VLAN 100 originates; and r1's default route as a type 5 external LSA (on
+   Packet Tracer, only with `default-information originate always`).
 
 **Positive test.**
 
@@ -668,7 +671,7 @@ Active; VRRP has Initialize, Backup, and Master. VRRP preempts by default; HSRP 
     ip helper-address 172.16.100.2
    ```
 
-   On pc2, stop using Block D: `ip addr flush dev <IF>`, then `udhcpc -i <IF>` on Alpine, or
+   On pc2, stop using Block D: `ip -4 addr flush dev <IF>`, then `udhcpc -i <IF>` on Alpine, or
    `dhclient <IF>`. pc2 gets an address from `.100` to `.199` with gateway `172.16.20.1`.
 6. Read the status on sw1 and sw2:
 
