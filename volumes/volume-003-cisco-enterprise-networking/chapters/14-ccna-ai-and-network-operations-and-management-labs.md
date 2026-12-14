@@ -283,8 +283,7 @@ on sw1 and sw3. Level 1 cannot read the running configuration, but `show ip rout
 gateway. Compare its steps with yours. Do not give it the shared lab, or an account that you
 use anywhere else.
 
-**Packet Tracer.** There is no `admin-201`. Add a PC, `adm1`, at `10.200.0.65/28` with the
-gateway `10.200.0.76`, on r1 `Ethernet0/0` (`g0/0/0`), and work from it. The fault and the
+**Packet Tracer.** There is no `admin-201`: work from `adm1` of Chapter 999. The fault and the
 loop are the same.
 
 **Evidence.** The assignment, the table of steps, the proposal and its approval, the first
@@ -412,8 +411,8 @@ if you use no AI system:
    `r1-raw.txt`, and clean it with step 3. The community is still there, because no pattern
    names it. Write the missing pattern.
 
-**Packet Tracer.** Copy the configuration from r1's CLI tab into a text file, and clean it
-with the search and replace of a text editor. Test the ACL from `adm1` of Lab 14.1 in place of
+**Packet Tracer.** Copy the configuration from r1's CLI tab into a text file, and clean it with
+the search and replace of a text editor. Test the ACL from `adm1` of Chapter 999 in place of
 `admin-201`, with its address.
 
 **Evidence.** `r1-clean.txt` (never `r1-raw.txt`), your four choices with reasons, your own
@@ -908,9 +907,9 @@ the severity, what happened, and the first command that you would enter. Then re
 
 **Packet Tracer.** Add a Server at `172.16.99.50/24` on sw1 `e1/1` (`g1/0/6`) as an access port
 in VLAN 99 (with the east-west variant, take a free port), turn on its SYSLOG and NTP services,
-and use its address in place of both servers. Packet Tracer may lack `logging origin-id`,
-`logging facility`, `login on-success`, and `send log`, and may offer only `logging trap
-debugging`. Record what it takes.
+and use its address in place of both servers. Packet Tracer lists no `logging origin-id`,
+`logging facility`, or `send log`, only `debugging` as a level for `logging trap`, and `login
+on-success` on r1, r2, sw1, and sw2 but not on sw3. Record what it takes.
 
 **Evidence.** The configuration, `show logging` on one device, each event with its message, the
 two `<PRI>` values worked out, your reading of the four messages before you looked at the table,

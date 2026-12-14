@@ -91,12 +91,11 @@ from Lab 11.3 may remain; they do no harm to the later labs.
 - **No return route to the user VLANs yet.** r1 has no route to `172.16.10.0/24`,
   `172.16.20.0/24`, or `172.16.30.0/24` until the routing chapter adds OSPF. Tests in this
   chapter that leave the switches use the management VLAN, or stay inside the CCNA lab.
-- **Emulators have no PoE and no phones.** Lab 11.2 configures the voice VLAN and PoE
-  commands where the image takes them, reads `show power inline` on Packet Tracer's 3650,
-  which has PoE, and has a paper part for the rest. Neither PoE on Packet Tracer nor the IOL
-  response to `power inline` was checked. On Packet Tracer sw3 is a 2960, which has no PoE
-  and may refuse `switchport trunk encapsulation dot1q`: expect `power inline` to be
-  rejected there, and leave out the encapsulation line where it is.
+- **Emulators have no PoE and no phones.** Lab 11.2 configures the voice VLAN and PoE commands
+  where the image takes them, reads `show power inline` on Packet Tracer's 3650, which has PoE,
+  and has a paper part for the rest. The IOL response to `power inline` was not checked. On
+  Packet Tracer sw3 is a 2960, whose command list has neither `power inline` nor `switchport
+  trunk encapsulation dot1q`: leave out both there.
 - **An LACP partner for a host.** An appliance with two links in an LACP bundle needs a host
   that can bond. Lab 11.2 uses a Linux bond on pc2 with a second link; Packet Tracer's PC
   has one network card, so that step is not run there. On a container platform
@@ -156,8 +155,8 @@ the PC's IP Configuration window.
 | Late collisions on one end, CRC errors on the other | A duplex mismatch | The duplex line and counters of `show interfaces` on both ends, `%CDP-4-DUPLEX_MISMATCH` |
 | One host is unreachable while its subnet is fine | A more specific route, such as a host route to `Null0` | `show ip route <ADDRESS>`, traceroute |
 
-Packet Tracer may lack `show spanning-tree inconsistentports`: read the port's state in
-`show spanning-tree vlan <N>` and the log instead.
+Packet Tracer lists `show spanning-tree inconsistentports` on the 2960 only. On the 3650, read
+the port's state in `show spanning-tree vlan <N>` and the log instead.
 
 ## Security and Best Practices
 
@@ -919,6 +918,11 @@ east-west variant, sw4 and pc3 too; on CML-Free, stop r2, which this lab does no
 5. **Wrong root.** Change sw2's VLAN 10 priority to 4096. Read the new root, sw3's new root
    port, and how the traffic path of VLAN 10 now differs from the gateway on sw1. Undo with
    `spanning-tree vlan 10 root secondary`.
+
+**Packet Tracer.** Its command lists have root guard, BPDU guard, BPDU filter, and PortFast,
+but no loop guard and no `errdisable recovery`: step 7, negative test 3, and the automatic
+recovery of negative test 2 are paper parts. Find a disabled port with `show interfaces
+status`.
 
 **Evidence.** The default state of step 1, your prediction and the outputs of step 4, the
 positive tests, and for each fault the inconsistent ports, the logs, and the recovery.

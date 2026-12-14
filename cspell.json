@@ -22,6 +22,8 @@
     "STATECHANGE",
     "IPACCESSLOGP",
     "fromhost",
+    "vwlc",
+    "securityk",
     "omfile",
     "ADJCHG",
     "clientaddr",

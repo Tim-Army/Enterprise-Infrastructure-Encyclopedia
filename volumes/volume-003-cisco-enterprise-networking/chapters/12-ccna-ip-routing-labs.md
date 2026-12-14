@@ -88,8 +88,9 @@ reach r1 by more than VLAN 99. sw3 does not route: it keeps its default gateway 
   may not be equal in another. The labs ask you to read the costs, not to assume them. The
   bandwidth of an IOL interface was not checked.
 - **FHRP on an emulator.** HSRP and VRRP need multicast hellos between sw1 and sw2 across
-  `Port-channel1` and sw3. They should work on any emulator that forwards multicast; record
-  it if they do not. Whether Packet Tracer's 3650 supports VRRP was not checked.
+  `Port-channel1` and sw3. They should work on any emulator that forwards multicast; record it
+  if they do not. Packet Tracer's command lists have HSRP and no VRRP; Lab 12.4 says what to do
+  there.
 - **IPv6 in this chapter.** Lab 999.3 turns on `ipv6 unicast-routing` on r1 only. Block E
   turns it on for r2, sw1, and sw2. When an SVI gets an IPv6 address, the switch sends
   router advertisements on it, so pc1 and pc2 may also form SLAAC addresses with a default
@@ -192,11 +193,14 @@ interface Vlan99
 
 The user VLANs and VLAN 99 are advertised but passive: no OSPF hellos go to hosts. Where an
 image rejects `range` across VLAN interfaces, enter the lines on each SVI. An image that
-rejects `ospfv3 1 ipv6 area 0` may take the older form, `ipv6 router ospf 1` with
-`router-id` under it and `ipv6 ospf 1 area 0` on the interfaces; record which you used. An
-image that rejects `ip ospf 1 area 0` on an interface takes `network` statements under
-`router ospf 1`, for example `network 172.16.100.0 0.0.0.255 area 0`; Packet Tracer may need
-both of these older forms (not checked).
+rejects `ospfv3 1 ipv6 area 0` may take the older form, `ipv6 router ospf 1` with `router-id`
+under it and `ipv6 ospf 1 area 0` on the interfaces; record which you used. An image that
+rejects `ip ospf 1 area 0` on an interface takes `network` statements under `router ospf 1`,
+for example `network 172.16.100.0 0.0.0.255 area 0`. Packet Tracer lists `ip ospf 1 area 0` on
+an interface, but not `ospfv3`: use the older IPv6 form there, with `ipv6 ospf network
+point-to-point`, `ipv6 ospf priority`, and `show ipv6 ospf neighbor`.
+It lists no command that clears an OSPF process: where a lab clears one, save the
+configuration and reload that device.
 
 **Block G, IPv6 on pc1 and pc2 (Linux, as root):**
 
@@ -334,9 +338,8 @@ and Block F.
 - On r2, `show ip ospf database external` lists the default route from r1, and `show ip route
   0.0.0.0` names the static route. Remove r2's static default (`no ip route 0.0.0.0 0.0.0.0
   172.16.99.1`): the `O*E2` route takes its place. Read the new gateway of last resort, then
-  put the static route back. On Packet Tracer, r1 has no default route in its table, so it
-  originates none: use `default-information originate always` there, or record the limit if it
-  is rejected.
+  put the static route back. On Packet Tracer, this needs `adm1` of Chapter 999 on r1: without
+  a live uplink, r1 has no default route to originate.
 
 **Negative test.** Change one thing, predict its effect on the table, read it, and undo it
 before the next:
@@ -546,8 +549,7 @@ Block E.
    ```
 
    In the database, the router LSAs (type 1), one for each router, and the network LSA (type 2)
-   that the DR of VLAN 100 originates; and r1's default route as a type 5 external LSA (on
-   Packet Tracer, only with `default-information originate always`).
+   that the DR of VLAN 100 originates; and r1's default route as a type 5 external LSA .
 
 **Positive test.**
 
@@ -727,6 +729,13 @@ Active; VRRP has Initialize, Backup, and Master. VRRP preempts by default; HSRP 
    remove the line.
 6. **No relay.** On sw1 and sw2, remove `ip helper-address` from `Vlan20`. pc2's renewal
    (`udhcpc -i <IF>` again) gets no answer. Put the relay back.
+
+**Packet Tracer.** Its command lists have no VRRP, on switches or routers, and no `track`
+object. Use HSRP for VLAN 30 too, so that srv3 has its gateway: on `Vlan30` of sw1 and sw2,
+`standby version 2`, `standby 30 ip 172.16.30.1`, and `standby 30 preempt`, with `standby 30
+priority 110` on sw1. Read VRRP's states on paper. In step 3, try `standby 10 track Vlan100`
+on sw1's `Vlan10` without the `track 1` line, and record it if it is rejected. Block H of
+Chapter 13 uses the same changes.
 
 **Evidence.** The outputs of step 6 with each field named, the virtual MAC on pc1, the DHCP
 binding, the failover, tracking, and VRRP tests with the log lines and the loss, and for

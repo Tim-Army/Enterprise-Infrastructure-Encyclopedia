@@ -447,8 +447,9 @@ the local mode this lab uses; whether CML-Free accepts it was not checked. If no
 is available, a paper lab: this volume supplies no captured outputs, so read the sample
 outputs in Cisco's configuration guides for the 9800 and for AireOS controllers.
 
-**Configure.** None of these steps was checked against the documentation of a platform; use
-its GUI and setup wizard, and record the path you took.
+**Configure.** The commands for the 9800-CL follow Cisco's [minimum bootstrap
+guide](https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/217368-cooking-recipe-minimum-bootstrap-cli-co.html).
+No step was run; record the path you took.
 
 1. From the baseline, stop r2, sw2, and pc2. On r1, Block A, and DHCP pools for VLAN 99 (the
    access point) and VLAN 10 (`wc1`). The VLAN 10 pool starts at `.110`, so that a lease
@@ -479,6 +480,10 @@ its GUI and setup wizard, and record the path you took.
     no shutdown
    ```
 
+   On Packet Tracer, use `switchport trunk native vlan 99` on this port instead: its
+   controller's management interface takes an IP configuration only, with no VLAN, so expect
+   its traffic to be untagged.
+
    On sw3:
 
    ```text
@@ -488,19 +493,48 @@ its GUI and setup wizard, and record the path you took.
 
 3. On the controller, give the wireless management interface `172.16.99.20/24` on VLAN 99
    with the gateway `172.16.99.1`, and map the clients to VLAN 10:
-   - **Catalyst 9800-CL.** An SVI, `interface Vlan99`, with that address,
-     `wireless management interface Vlan99`, and a default route to `172.16.99.1`. The
-     clients need no interface on VLAN 10: in step 5 a policy profile maps the WLAN to VLAN
+   - **Catalyst 9800-CL.** Connect sw1 to its wireless port, normally `GigabitEthernet2`
+     (`GigabitEthernet1` is for device management). Answer `no` to the setup dialog, and enter,
+     with the country of your access point:
+
+     ```text
+     vlan 10
+      name Users
+     vlan 99
+      name Mgmt
+     interface GigabitEthernet2
+      switchport mode trunk
+      switchport trunk native vlan 999
+      switchport trunk allowed vlan 10,99
+      no shutdown
+     interface Vlan99
+      ip address 172.16.99.20 255.255.255.0
+      no shutdown
+     ip route 0.0.0.0 0.0.0.0 172.16.99.1
+     wireless management interface Vlan99
+     wireless country US
+     ```
+
+     An access point joins a 9800-CL only if the controller has a certificate. In privileged
+     EXEC mode, make a self-signed one, and check it with `show wireless management trustpoint`:
+
+     ```text
+     wireless config vwlc-ssc key-size 2048 signature-algo sha256 password 0 <PASSWORD>
+     ```
+
+     The clients need no interface on VLAN 10: in step 5 a policy profile maps the WLAN to VLAN
      10, and a policy tag on the access point joins the WLAN to that profile. r1 answers the
      clients' DHCP over the trunk.
-   - **Packet Tracer WLC (AireOS style).** The management interface as above, and a dynamic
-     interface on VLAN 10 at `172.16.10.20/24` with the gateway and the primary DHCP server
-     `172.16.10.1`.
+   - **Packet Tracer WLC (AireOS style).** Use a 2504 or 3504 controller and a 3702i access
+     point. Set the management address in the controller's Config tab, put pc1 on Block B, and
+     open the controller's address in pc1's Web Browser. Add a dynamic interface on VLAN 10 at
+     `172.16.10.20/24` with the gateway and the primary DHCP server `172.16.10.1`.
 
    The access point gets an address from r1's VLAN 99 pool and should find the controller by
-   broadcast on the same subnet. If it does not join, add DHCP option 43 with the
-   controller's address to r1's VLAN 99 pool, `option 43 hex f104ac106314` (type `f1`, length
-   4, then `172.16.99.20`), and restart the access point.
+   broadcast on the same subnet. If it does not join, add DHCP option 43 with the controller's
+   address to r1's VLAN 99 pool, `option 43 hex f104ac106314` (type `f1`, length 4, then
+   `172.16.99.20`), and restart the access point. Packet Tracer takes only the form `option 43
+   ip 172.16.99.20`.
 
    With a physical access point on CML, the access point is on the bridged Admin network,
    not on sw3. Give it the static address `10.200.0.77/28`, the gateway `10.200.0.76` (r1,
@@ -510,14 +544,32 @@ its GUI and setup wizard, and record the path you took.
 4. Record the access point's band and channel for 2.4 GHz and 5 GHz, and 6 GHz if it has
    it, from the controller's access point view.
 5. Create a WLAN mapped to VLAN 10 (on the 9800-CL, through the policy profile and tag of
-   step 3) with WPA2-Personal, and join `wc1` to it: it associates,
-   authenticates, and gets an address from r1's VLAN 10 pool. Record the SSID, the security
-   type, the client's band and channel, and its address.
+   step 3) with WPA2-Personal, and join `wc1` to it: it associates, authenticates, and gets an
+   address from r1's VLAN 10 pool. Record the SSID, the security
+   type, the client's band and channel, and its address. On the 9800-CL, with a passphrase
+   `<WLAN_PSK>` that you generate and the Ethernet MAC address of the access point:
+
+   ```text
+   wlan CCNA 1 CCNA-LAB
+    security wpa psk set-key ascii 0 <WLAN_PSK>
+    no security wpa akm dot1x
+    security wpa akm psk
+    no shutdown
+   wireless profile policy CCNA-VLAN10
+    vlan 10
+    no shutdown
+   wireless tag policy CCNA-TAG
+    wlan CCNA policy CCNA-VLAN10
+   ap <AP_MAC>
+    policy-tag CCNA-TAG
+   ```
+
+   A policy profile is shut down until you enter its `no shutdown`.
 6. Change the WLAN to WPA3-Personal (SAE), or WPA2/WPA3 transition mode if `wc1` does not
    support WPA3, and join `wc1` again. Record the setting for protected management frames
-   (PMF). Expect PMF required for WPA3-Personal, optional in transition mode, and optional
-   or off for WPA2. If the platform offers no WPA3, SAE, or PMF setting (Packet Tracer may
-   not), record that, and cover this step on paper in step 7.
+   (PMF). Expect PMF required for WPA3-Personal, optional in transition mode, and optional or
+   off for WPA2. If the platform offers no WPA3, SAE, or PMF setting (Packet Tracer's help
+   lists nothing newer than WPA2), record that, and cover this step on paper in step 7.
 7. On paper:
    - The nonoverlapping 2.4 GHz channels in the United States (1, 6, and 11), and why.
    - How 5 GHz channel width trades channels for throughput.
@@ -603,10 +655,9 @@ already has Block A); otherwise start from the baseline and leave out the wirele
 **Positive test.** pc1 pings `172.16.10.1` and `10.200.0.65` (through r1's default route and
 the return route of Lab 999.1; if gw-201 is a FortiGate, it must allow ping from
 `172.16.0.0/16`), `nslookup r1.ccna.lab 172.16.30.10` answers `172.16.10.1`, and `ping
-r1.ccna.lab` resolves and answers. Your Windows or macOS client
-pings `10.200.0.76`. `wc1`, if present, pings `172.16.10.1`. On Packet Tracer, which has no
-shared lab, pc1 pings `172.16.99.1` instead, and a Packet Tracer PC stands in for the
-Windows client.
+r1.ccna.lab` resolves and answers. Your Windows or macOS client pings `10.200.0.76`. `wc1`, if
+present, pings `172.16.10.1`. On Packet Tracer, `10.200.0.65` is `adm1`, which also stands in
+for the Windows client.
 
 **Negative test.** Stage each fault, find it with the commands of step 4, and undo it before
 the next:
@@ -702,12 +753,12 @@ SVI.
     no shutdown
    ```
 
-   To release and renew it later, `release dhcp Vlan10` and `renew dhcp Vlan10` in
-   privileged EXEC mode. If a renew stalls after the bindings are cleared, `shutdown` and
-   `no shutdown` on the SVI send a new DISCOVER. sw3 may also learn a default route from the
-   lease: record whether it replaces `ip default-gateway`, and check that SSH to
-   `172.16.99.13` from `admin-201` still works. That path crosses r1, so it needs sw3's
-   default route; skip the check on Packet Tracer.
+   To release and renew it later, `release dhcp Vlan10` and `renew dhcp Vlan10` in privileged
+   EXEC mode. If a renew stalls after the bindings are cleared, `shutdown` and `no shutdown` on
+   the SVI send a new DISCOVER. sw3 may also learn a default route from the lease: record
+   whether it replaces `ip default-gateway`, and check that SSH to `172.16.99.13` from
+   `admin-201` still works. That path crosses r1, so it needs sw3's default route. On Packet
+   Tracer, check it from `adm1`.
 
 **Positive test.** pc1 and sw3 each get an address from `172.16.10.100` to `172.16.10.199`
 with the gateway `172.16.10.1`. On r2, `show ip dhcp binding` lists both (sw3 by a client

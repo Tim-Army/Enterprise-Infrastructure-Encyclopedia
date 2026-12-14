@@ -116,8 +116,9 @@ interface, as in Chapter 11. This chapter adds:
 1. Lab 11.1 steps 2 to 4: `Port-channel1`, routing on sw1 and sw2 with their default
    route, the SVIs, and Blocks C and D on pc1 and pc2.
 2. Chapter 12's Block E and Block F: the routed core and OSPF.
-3. Lab 12.4 Configure steps 1 to 5: HSRP for VLANs 10 and 20, VRRP for VLAN 30, tracking,
-   pc1 on Block C with `172.16.10.1` as gateway, and pc2 on DHCP from r2 through the relay.
+3. Lab 12.4 Configure steps 1 to 5: HSRP for VLANs 10 and 20, VRRP for VLAN 30, tracking, pc1
+   on Block C with `172.16.10.1` as gateway, and pc2 on DHCP from r2 through the relay. On
+   Packet Tracer, use the changes that Lab 12.4 gives for it.
 
 Check: `show ip ospf neighbor` on r1 lists r2 twice, sw1, and sw2, all `FULL`; `show
 standby brief` on sw1 shows group 10 `Active`; pc1 pings `172.16.255.1`; pc2 has a lease
@@ -302,12 +303,14 @@ method only when one gives no answer (an *error*); a *reject* from a server ends
    Put `Vlan99` back, and remove `Loopback1`.
 
 **Packet Tracer.** Packet Tracer cannot reach the shared lab. Add a Server, `aaa1`, at
-`172.16.99.50/24` with the gateway `172.16.99.1`, on sw1 `e1/1` (`g1/0/6`) as an access
-port in VLAN 99 (with the east-west variant, which uses that port for sw4, take a free port). Turn on its AAA service with r1 and sw1 as clients (`172.16.99.1` and
-`172.16.99.11`), the key `<SECRET>`, and `<LAB_ADMIN>` as a user. Packet Tracer may want the
-older forms, `tacacs-server host 172.16.99.50 key <SECRET>` and `radius-server host
-172.16.99.50 key <SECRET>`, and `aaa authentication login VTY group tacacs+ local`; on r1,
-use `Ethernet0/2.99` as the source. `test aaa` may be missing. Record what it accepted.
+`172.16.99.50/24` with the gateway `172.16.99.1`, on sw1 `e1/1` (`g1/0/6`) as an access port in
+VLAN 99 (with the east-west variant, which uses that port for sw4, take a free port). Turn on
+its AAA service with r1 and sw1 as clients (`172.16.99.1` and `172.16.99.11`), the key
+`<SECRET>`, and `<LAB_ADMIN>` as a user. Packet Tracer lists the older forms, `tacacs-server
+host 172.16.99.50 key <SECRET>` and `radius-server host 172.16.99.50 key <SECRET>`, and `aaa
+authentication login VTY group tacacs+ local`. It lists no `aaa group server`, no
+`source-interface`, and no `test aaa`: leave them out, and r1 uses its VLAN 99 address by
+itself. On r1, also leave out `algorithm-type scrypt`. Record what it accepted.
 
 **Evidence.** The configuration of steps 1 to 3, the `test aaa` results, the `show
 privilege`, `show tacacs`, and `show aaa servers` outputs, and for each fault what the login
@@ -410,9 +413,10 @@ SCP, check them with a hash, and restore a configuration.
 4. **The SFTP protocol.** Repeat the first `scp` of step 4 without `-O`. Record the error
    (an OpenSSH client older than 9.0 succeeds, because it still uses SCP).
 
-**Packet Tracer.** Chapter 999 records that SSH file transfer is not part of Packet Tracer:
-record this lab as not run there. Packet Tracer's TFTP and FTP servers show the same
-`copy` workflow without encryption; that is not this objective.
+**Packet Tracer.** Its command lists have SCP between IOS devices, and no SFTP, `verify /md5`,
+or `configure replace`; its PCs have no `scp`. Do step 1 and the lines of step 4 on r1. Then,
+on r2, use `copy scp: flash:` to get the file from `172.16.99.1`, and `copy flash: scp:` to
+send one back, as `<ADMIN>`. Compare the files by size. Record the rest as not run there.
 
 **Evidence.** The `dir` and `show version` lines of step 1, every hash, the copy
 commands with their output, the merge and replace results, and each fault's error.
@@ -502,10 +506,10 @@ sees that host, the same address here, because only the inside is translated.
    the `dig` from `admin-201`: srv3 sends its answer out its NAT link, so the query times
    out. Add the route again.
 
-**Packet Tracer.** r1 has no uplink there. Make `Ethernet0/0` (`g0/0/0`) the outside
-interface on a test network: a Server at `203.0.113.10/24` on it, and r1 at
-`203.0.113.1/24`. pc1 pings the Server, and Simulation mode shows the source before and
-after r1. Record it. Packet Tracer's NAT may not take the `static udp` form with
+**Packet Tracer.** Disconnect `adm1` from r1 first, and connect it again after the lab. Make
+`Ethernet0/0` (`g0/0/0`) the outside interface on a test network: a Server at `203.0.113.10/24`
+on it, and r1 at `203.0.113.1/24`. pc1 pings the Server, and Simulation mode shows the source
+before and after r1. Record it. Packet Tracer's NAT may not take the `static udp` form with
 `interface`: use `ip nat inside source static udp 172.16.30.10 53 203.0.113.1 53`.
 
 **Evidence.** The NAT configuration, the captures with the translated and untranslated
@@ -628,10 +632,10 @@ from the symptom on a client, and undo it before the next:
    `nslookup www.cisco.com`: srv3 refuses (`REFUSED`), because BIND by default recurses
    only for its own networks, and pc1 is on VLAN 10.
 
-**Packet Tracer.** The Server's DNS service takes A, AAAA, CNAME, NS, and SOA records;
-whether it takes MX and PTR records was not checked. Its HTTP service stands in for the web
-page, and its EMAIL service for the mail server. Run the parts it supports, and record the
-rest as not run there.
+**Packet Tracer.** The help of the Server's DNS service names A, CNAME, NS, and SOA records,
+and no MX or PTR; try AAAA and record it. Its HTTP service stands in for the web page, and its
+EMAIL service for the mail server. Run the parts it supports, and record the rest as not run
+there.
 
 **Evidence.** The zone files and `named-checkzone` outputs, each `dig` answer, the pings,
 `wget`, and `nslookup` from the clients, `show hosts` on r1, and for each fault the symptom
@@ -716,7 +720,7 @@ the two endpoints themselves, for example under GRE.
 
 4. Start a capture on the r1 to r2 link, then `clear crypto session` on r1: the tunnel came up
    as soon as both ends had it, and the capture must see IKE start again. On r1, `ping
-   172.16.202.1 source Loopback1 size 110 repeat 20`, then read:
+   172.16.202.1 source Loopback1 size 110 repeat 20`, then the same with `size 100`, and read:
 
    ```text
    show crypto ikev2 sa
@@ -725,8 +729,8 @@ the two endpoints themselves, for example under GRE.
    show interfaces Tunnel0
    ```
 
-5. **Transport mode, under GRE.** On r1 and r2, change the transform set to `mode
-   transport` and the tunnel to `tunnel mode gre ip`, then `clear crypto session`. Ping and
+5. **Transport mode, under GRE.** On r1 and r2, change the transform set to `mode transport`
+   and the tunnel to `tunnel mode gre ip`, then `clear crypto session`. Send both pings and
    capture again, and read `show crypto ipsec sa`.
 
 **Positive test.**
@@ -737,10 +741,10 @@ the two endpoints themselves, for example under GRE.
 - The capture of step 4 shows IKE on UDP 500, then only ESP packets between `172.16.0.1`
   and `172.16.0.2`: the test network addresses and the ICMP inside are not visible.
 - After step 5, `in use settings ={Transport, }`, and the capture still shows ESP between the
-  same endpoints. Compare the frame length of the same ping in both captures, and explain the
+  same endpoints. Compare the length of the same ping in both captures, and explain the
   difference from the headers each mode adds: at 110 bytes, expect IP packets of about 172
-  bytes in step 4 and 188 in step 5. Repeat with `size 100`: both are then 172 bytes, because
-  ESP pads to a block of 16 bytes and the 4 bytes of GRE fit in the padding.
+  bytes in step 4 and 188 in step 5. With `size 100`, both are 172 bytes, because ESP pads to a
+  block of 16 bytes and the 4 bytes of GRE fit in the padding.
 - **Remote access (paper part).** Fill in this table from the theory above and Cisco's
   Secure Client documentation, and say which kind the lab built:
 
@@ -764,9 +768,11 @@ next:
    whether it is encrypted, then read the capture (plain ICMP) and `show crypto ipsec sa`
    (the counters do not rise): only what is routed into `Tunnel0` is protected.
 
-**Packet Tracer.** Whether Packet Tracer's ISR4331 takes IKEv2 and virtual tunnel interfaces
-was not checked. If it does not, it may take an IKEv1 crypto map; record which, and the
-outputs it gives.
+**Packet Tracer.** Its ISR4331 lists no IKEv2 and no IPsec tunnel interface, but IKEv1 with a
+crypto map. If `crypto isakmp policy` is rejected, enter `license boot level securityk9`,
+accept the license, save, and reload. Build the tunnel with a crypto map, and read `show crypto
+isakmp sa` and `show crypto ipsec sa`. The virtual tunnel interface and transport mode are
+paper parts.
 
 **Evidence.** Whether the image has crypto, the configuration, the four outputs of step 4,
 the two captures with the ESP packets, the `in use settings` lines, the remote access table,
@@ -1003,12 +1009,15 @@ are access ports.
   `ping` as root, `ping -b -f -l 20000 -s 1400 -c 20000 172.16.10.255`, the broadcast address
   of VLAN 10 (busybox `ping` has no flood option: install iputils, or record this test as not
   run). Without `-l`, a flood that gets no replies sends only 100 packets a second, which can
-  stay under the level. Expect `%STORM_CONTROL-3-FILTERED` and a current level above 1 percent;
-  on an emulator that does not enforce it, record that nothing happened.
+  stay under the level. Expect `%STORM_CONTROL-3-FILTERED` in the log. The burst can last less
+  than a second, so read `show storm-control Ethernet0/2` on sw3 while it runs, and repeat it
+  if you miss the level. On an emulator that does not enforce storm control, record that
+  nothing happened, and check `show standby brief` before you go on, because the burst also
+  reached sw1 and sw2.
 - **RA guard.** pc1 must accept router advertisements: `sysctl net.ipv6.conf.<IF>.accept_ra`
-  gives 1 or 2. On pc1, `ip -6 route show default` shows one route through the link-local
-  address of sw1 and one through that of sw2: their RAs come in on the trunk, which has no
-  policy. `show ipv6 nd raguard policy HOSTS` lists `e0/2` and `e0/3`.
+  gives 1 or 2. On pc1, `ip -6 route show default dev <IF>` shows one route through the
+  link-local address of sw1 and one through that of sw2: their RAs come in on the trunk, which
+  has no policy. `show ipv6 nd raguard policy HOSTS` lists `e0/2` and `e0/3`.
 
 **Negative test.** Stage each fault, read the counters and the log, and undo it before the
 next:
@@ -1050,15 +1059,19 @@ next:
    dev <IF>`, and `ip route replace default via 172.16.10.1`. pc1's ARP for its gateway now
    claims an address with no binding: the ping fails and DAI logs it. Put Block C back.
 5. **RA guard on the wrong port.** On sw3, `ipv6 nd raguard attach-policy HOSTS` on `e0/0` and
-   `e0/1` too. On pc1, repeat `ip -6 route del default` until `ip -6 route show default` is
-   empty, and to hasten the next RA, on sw1 and sw2 `ipv6 nd ra interval 10` on `Vlan10`. Wait
-   a minute: the default route does not return, because sw3 drops the legitimate RAs. Read the
-   drop counters (`show device-tracking counters interface Ethernet0/0` on current IOS XE;
-   `show ipv6 snooping counters` on older releases). Remove the policy from the uplinks, and
-   the default route returns with the next RA; then `no ipv6 nd ra interval` on sw1 and sw2.
+   `e0/1` too. On pc1, repeat `ip -6 route del default dev <IF>` until `ip -6 route show
+   default dev <IF>` is empty, and to hasten the next RA, on sw1 and sw2 `ipv6 nd ra interval
+   10` on `Vlan10`. Wait a minute: the default route does not return, because sw3 drops the
+   legitimate RAs. Read the drop counters (`show device-tracking counters interface
+   Ethernet0/0` on current IOS XE; `show ipv6 snooping counters` on older releases). Remove the
+   policy from the uplinks, and the default route returns with the next RA; then `no ipv6 nd ra
+   interval` on sw1 and sw2.
 
-**Packet Tracer.** The 2960 takes port security and DHCP snooping. Whether it takes DAI,
-storm control, and RA guard was not checked: record each one it rejects as not run there.
+**Packet Tracer.** The 2960 lists port security, DHCP snooping, DAI, and `storm-control
+broadcast level`. It lists no `storm-control action`, no RA guard, which is a paper part, and
+neither a static binding nor an ARP ACL for DAI. So a host with a static address cannot be
+allowed there: give pc1 a lease instead, with a VLAN 10 pool on r2 and `ip helper-address
+172.16.100.2` on `Vlan10` of sw1 and sw2, as Lab 12.4 does for VLAN 20, and its ping works.
 Packet Tracer's Server can act as the rogue DHCP server of fault 2.
 
 **Evidence.** The configuration, the outputs of the positive test for each feature, the log

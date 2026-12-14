@@ -269,7 +269,7 @@ lab's work says so in its Uses line.
   - Physical cable faults (objective 1.1) on any emulator: the labs stage logical faults,
     such as a shut port, a speed or duplex mismatch, or an error-disabled port, and read
     captured outputs for the physical ones.
-  - SSH file transfer and Ansible on Packet Tracer.
+  - SFTP and Ansible on Packet Tracer.
 - **Not every edge device exists.** Objective 2.2 names edge ports for access points, VoIP
   phones, virtualized hosts, and appliances, with PoE and LACP. The core topology has Linux
   hosts only. The edge-port labs configure those ports and say which parts are configuration
@@ -299,8 +299,10 @@ lab's work says so in its Uses line.
 
 ### Packet Tracer
 
-Packet Tracer runs the same labs with its own device models and a smaller command set. What
-this section says about Packet Tracer was not checked against its documentation.
+Packet Tracer runs the same labs with its own device models and a smaller command set. What the
+labs say about its commands comes from the command lists of Cisco's [Packet Tracer
+help](https://tutorials.ptnetacad.net/help/default/index.htm), version 9.0. Nothing was tried
+in Packet Tracer, and a command that is not listed may still work: record what yours does.
 
 | IOL interface | r1, r2 (ISR4331) | sw1, sw2 (3650-24PS) | sw3, sw4 (2960-24TT) |
 | --- | --- | --- | --- |
@@ -310,6 +312,16 @@ this section says about Packet Tracer was not checked against its documentation.
 | `e0/3` | none | `g1/0/4` | `fa0/2` |
 | `e1/0` | none | `g1/0/5` | `fa0/24` (the direct link) |
 | `e1/1` | none | `g1/0/6` (sw1) | none |
+
+The ISR4331's `g0/0/2` is an SFP slot, and takes no cable until it has a module. On r1 and r2,
+before you configure them, open the Physical tab, turn the power off, drag a `GLC-T` (copper)
+module into the empty SFP slot, and turn the power on. Then connect a copper cable. A device
+that you turn off later loses what you did not save.
+
+Packet Tracer has no link to the shared lab. Add a PC, `adm1`, at `10.200.0.65/28` with the
+gateway `10.200.0.76`, on r1 `g0/0/0`, as part of the baseline. It stands in for the Admin
+segment and for `admin-201`, and it keeps r1's uplink up, so that r1's default route is in its
+table.
 
 The Linux nodes are Packet Tracer PCs (pc1, pc2) and a Server (srv3). Where a lab gives a
 Linux command, use the equivalent:
@@ -325,14 +337,16 @@ Linux command, use the equivalent:
 | `sysctl` for router advertisements | IPv6 Configuration set to Automatic; `ipv6config` (Packet Tracer builds the interface ID by EUI-64 only) |
 | BIND on srv3 | The Server's DNS service |
 
-Some IOS commands of the labs may be missing from Packet Tracer, for example `show ip dhcp
-server statistics`, `show ip dhcp conflict`, `debug ip dhcp server packet`, `release dhcp`,
-and `show spanning-tree inconsistentports`. Where one is rejected, use Simulation mode with
-an event filter for the protocol (DHCP, ARP, ICMP, STP) to see the same packets, and record
-the missing command as a platform limit. A Packet Tracer PC may accept a setting that Linux
-refuses, or refuse one that Linux accepts: record what it does. Packet Tracer may ask for the
-key size after `crypto key generate rsa`; answer 2048. On Packet Tracer r1 has no uplink, so
-its default route stays out of the routing table; ignore that.
+Some IOS commands of the labs are not in Packet Tracer's command lists, for example `show ip
+dhcp server statistics`, `clear ip dhcp binding`, `debug ip dhcp server packet`, `release
+dhcp`, `clear counters`, `show lacp`, `show interfaces status err-disabled`, and, on the 3650,
+`show spanning-tree inconsistentports`. `ping` and `traceroute` take no options on one line:
+enter the command alone, and answer its prompts. To clear DHCP bindings, try removing the pool
+and entering it again. Where one is rejected, use Simulation mode with an event filter for the
+protocol (DHCP, ARP, ICMP, STP) to see the same packets, and record the missing command as a
+platform limit. A Packet Tracer PC may accept a setting that Linux refuses, or refuse one that
+Linux accepts: record what it does. Packet Tracer may ask for the key size after `crypto key
+generate rsa`; answer 2048.
 
 ### Scripted builds
 
@@ -363,7 +377,7 @@ After Lab 999.3, and after every reset:
   direct link), `ping 172.16.99.14` from sw1 succeeds, and with the direct link `show
   spanning-tree vlan 10` on sw3 and sw4 shows one blocked port on the loop.
 - From `admin-201`, SSH reaches r1 at `10.200.0.76`, and, after Lab 999.1's routes, sw1 at
-  `172.16.99.11` (CML, GNS3, EVE-NG, containerlab).
+  `172.16.99.11`. On Packet Tracer, SSH from `adm1` instead.
 - On srv3, `ip addr` shows `172.16.30.10`, and `dig @127.0.0.1 r1.ccna.lab` answers
   `172.16.10.1`.
 
@@ -668,13 +682,13 @@ consoles, and `platform.txt` lists what the switch image accepted.
    VLAN 10 for pc3, and `e0/3` shut down. With the direct link, make sw3 `e1/0` and sw4
    `e1/0` trunks too.
 
-   If an image rejects `switchport trunk encapsulation dot1q`, it supports 802.1Q only:
-   leave the line out. If Lab 999.2 found that the switch image routes by default, also add
-   `ip route 0.0.0.0 0.0.0.0 172.16.99.1` on each switch, because `ip default-gateway`
-   applies only while a switch does not route. Once a lab enables `ip routing` on sw1 or
-   sw2, `ip default-gateway` no longer applies there, and the lab adds a default route in
-   its place. On Packet Tracer,
-   add a power supply module to each 3650 before you start it, or its ports stay down.
+   If an image rejects `switchport trunk encapsulation dot1q`, it supports 802.1Q only: leave
+   the line out. If Lab 999.2 found that the switch image routes by default, also add `ip route
+   0.0.0.0 0.0.0.0 172.16.99.1` on each switch, because `ip default-gateway` applies only while
+   a switch does not route. Once a lab enables `ip routing` on sw1 or sw2, `ip default-gateway`
+   no longer applies there, and the lab adds a default route in its place. On Packet Tracer,
+   drag an `AC-POWER-SUPPLY` module into each 3650 in its Physical tab: without one the switch
+   has no power.
 4. On r1 and r2, bring up the links and add the VLAN 99 subinterface. On r1, give the uplink
    its addresses and a default route. r1:
 
