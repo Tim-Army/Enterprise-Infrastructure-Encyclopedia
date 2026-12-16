@@ -3163,7 +3163,7 @@ volumes:
     number: "XC"
     slug: volume-090-datadog-certifications
     title: "Datadog Certification Tracks"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -3193,6 +3193,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Certification Prep, Currency, and Career"
         path: volumes/volume-090-datadog-certifications/chapters/09-certification-prep-currency-and-career.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-090-datadog-certifications/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-091
     number: "XCI"
     slug: volume-091-puppet-certifications

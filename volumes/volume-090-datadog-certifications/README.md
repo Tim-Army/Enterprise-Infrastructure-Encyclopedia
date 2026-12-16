@@ -52,6 +52,7 @@ knowledge checks.
 7. [Log Management](chapters/07-log-management.md) — collection, pipelines and processors, indexes, facets, exclusion filters.
 8. [Database Monitoring and Cloud SIEM](chapters/08-database-monitoring-and-cloud-siem.md) — query metrics and explain plans; defensive detection rules.
 9. [Certification Prep, Currency, and Career](chapters/09-certification-prep-currency-and-career.md) — Datadog Learning Center, registration, career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

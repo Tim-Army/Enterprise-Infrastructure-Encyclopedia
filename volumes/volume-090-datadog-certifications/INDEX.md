@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Agent (datadog.yaml / conf.d)** — [Chapter 02](chapters/02-the-datadog-platform-and-agent.md)
 - **APM & Distributed Tracing** — [Chapter 06](chapters/06-apm-and-distributed-tracing.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Cloud SIEM (detection rules / signals)** — [Chapter 08](chapters/08-database-monitoring-and-cloud-siem.md)
 - **Dashboards (timeboard / screenboard)** — [Chapter 04](chapters/04-dashboards-and-visualization.md)
 - **Database Monitoring (DBM)** — [Chapter 08](chapters/08-database-monitoring-and-cloud-siem.md)
