@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume CMXCVII — Master Appendices**. See
 also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CE (Continuing Education) credits, Cisco** — [Chapter 01](chapters/01-appendix-cisco-u-learning-paths-and-continuing-education-credits.md)
 - **Cisco U. Learning Paths (catalog, exams, free vs. subscription)** — [Chapter 01](chapters/01-appendix-cisco-u-learning-paths-and-continuing-education-credits.md)
 - **IPv4 address table (R640 Proxmox lab, as built)** — [Chapter 02](chapters/02-appendix-proxmox-lab-ipv4-and-ipv6-address-tables.md)

@@ -58,6 +58,7 @@ physical Catalyst hardware, or a Cisco DevNet sandbox where the platform
 12. [CCNA Labs — IP Routing](chapters/12-ccna-ip-routing-labs.md) — CCNA v2.0 domain 3.0: one lab for each of objectives 3.1 to 3.4.
 13. [CCNA Labs — Network Services and Security](chapters/13-ccna-network-services-and-security-labs.md) — CCNA v2.0 domain 4.0: one lab for each of objectives 4.1 to 4.7.
 14. [CCNA Labs — AI, and Network Operations and Management](chapters/14-ccna-ai-and-network-operations-and-management-labs.md) — CCNA v2.0 domain 5.0: one lab for each of objectives 5.1 to 5.6.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 999. [CCNA Lab Infrastructure](chapters/999-ccna-lab-infrastructure.md) — the CCNA 200-301 v2.0 lab on CML, GNS3, EVE-NG or containerlab, or Packet Tracer: topology, addresses, baseline.
 
 ## Volume resources

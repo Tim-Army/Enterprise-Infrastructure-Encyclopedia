@@ -1,0 +1,179 @@
+# Chapter 90: As-Built — How This Volume Was Built
+
+## Learning Objectives
+
+- Say when each part of Volume III was written, and in which commit.
+- List the changes made to the volume after it was written, and tell the changes made to
+  this volume alone from those made to many volumes at once.
+- Find the full record of any change in the commit history of the repository.
+- Know what this chapter does not record, and where to look for it.
+
+## Theory and Architecture
+
+Volume III, *Cisco Enterprise Networking*, has 15 chapters besides this one, a README, an INDEX, and a GLOSSARY.
+This chapter, the as-built record, says how the volume was built: when each part was
+written, in which commit, and what changed later. It was written on 2026-12-17 from the commit
+history of the repository and from the files as they are on that date. It states what
+that record shows and nothing more: it does not say how the content was researched
+beyond what the commit messages and the README say.
+
+### How each part of the volume was built
+
+A part is a chapter or one of the files of the volume folder. *Written* is the date of
+the commit that added the file, *Commit* is that commit, and *Changes after* counts the
+later commits that changed the file, up to 2026-12-17.
+
+| Part | Written | Commit | Changes after | Last change |
+| --- | --- | --- | --- | --- |
+| [Chapter 01: Cisco Enterprise Architecture and IOS XE Foundations](01-cisco-enterprise-architecture-and-ios-xe-foundations.md) | 2026-07-18 | `3df0c7e0` | 8 | 2026-12-05 |
+| [Chapter 02: Catalyst Campus Switching and Resiliency](02-catalyst-campus-switching-and-resiliency.md) | 2026-07-18 | `3df0c7e0` | 7 | 2026-08-12 |
+| [Chapter 03: Cisco Enterprise Routing and Path Control](03-cisco-enterprise-routing-and-path-control.md) | 2026-07-18 | `3df0c7e0` | 9 | 2026-12-07 |
+| [Chapter 04: Enterprise WAN, Internet Edge, and Catalyst SD-WAN](04-enterprise-wan-internet-edge-and-catalyst-sd-wan.md) | 2026-07-18 | `3df0c7e0` | 8 | 2026-12-07 |
+| [Chapter 05: Catalyst Wireless Architecture and Operations](05-catalyst-wireless-architecture-and-operations.md) | 2026-07-18 | `f2548dd8` | 8 | 2026-12-07 |
+| [Chapter 06: Cisco Network Services, QoS, and Application Delivery](06-cisco-network-services-qos-and-application-delivery.md) | 2026-07-18 | `f2548dd8` | 8 | 2026-12-07 |
+| [Chapter 07: Cisco Identity, Access Control, and Segmentation](07-cisco-identity-access-control-and-segmentation.md) | 2026-07-18 | `f2548dd8` | 7 | 2026-08-12 |
+| [Chapter 08: IOS XE Programmability and Network Automation](08-ios-xe-programmability-and-network-automation.md) | 2026-07-18 | `f2548dd8` | 8 | 2026-12-07 |
+| [Chapter 09: Catalyst Center, SD-Access, Assurance, and Operations](09-catalyst-center-sd-access-assurance-and-operations.md) | 2026-07-18 | `f2548dd8` | 8 | 2026-12-07 |
+| [Chapter 10: CCNA Labs — Network Infrastructure and Connectivity](10-ccna-network-infrastructure-and-connectivity-labs.md) | 2026-12-08 | `90d7497b` | 7 | 2026-12-13 |
+| [Chapter 11: CCNA Labs — Switching and Network Access](11-ccna-switching-and-network-access-labs.md) | 2026-12-09 | `98606d22` | 6 | 2026-12-13 |
+| [Chapter 12: CCNA Labs — IP Routing](12-ccna-ip-routing-labs.md) | 2026-12-09 | `0ecad54a` | 4 | 2026-12-13 |
+| [Chapter 13: CCNA Labs — Network Services and Security](13-ccna-network-services-and-security-labs.md) | 2026-12-09 | `36422d1f` | 4 | 2026-12-13 |
+| [Chapter 14: CCNA Labs — AI, and Network Operations and Management](14-ccna-ai-and-network-operations-and-management-labs.md) | 2026-12-13 | `5366f173` | 4 | 2026-12-13 |
+| [Chapter 999: CCNA Lab Infrastructure](999-ccna-lab-infrastructure.md) | 2026-12-08 | `d423cd45` | 15 | 2026-12-13 |
+| [README.md](../README.md) | 2026-07-18 | `f2548dd8` | 16 | 2026-12-13 |
+| [INDEX.md](../INDEX.md) | 2026-07-18 | `f2548dd8` | 1 | 2026-07-29 |
+| [GLOSSARY.md](../GLOSSARY.md) | 2026-07-18 | `f2548dd8` | 2 | 2026-12-07 |
+| Chapter 90: As-Built — How This Volume Was Built (this chapter) | 2026-12-17 | — | — | — |
+
+### The volume today
+
+- The chapters hold 224 labs, each under a `### Lab` heading in a Hands-On Lab section.
+- 195 of the 224 labs have a **Rollback** step, which reverts what the lab changed.
+- 15 of 15 chapters have a Lab Verification section, and every sign-off is pending.
+- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13.
+
+## Design Considerations
+
+- **The structure of a chapter.** Each chapter follows
+  [templates/chapter.md](../../../templates/chapter.md), and
+  [EDITORIAL_STANDARDS.md](../../../EDITORIAL_STANDARDS.md) sets the rules. This chapter
+  has no Hands-On Lab: it is a record, not a lesson.
+- **A pending sign-off is deliberate.** A Lab Verification section says who ran a lab
+  end to end, and when. A name and a date there would claim a run, so the fields stay
+  *pending* until someone runs the lab.
+- **What this record cannot show.** The commit history keeps what changed and the
+  message of each commit. It does not keep the prompts, the notes, or the sources that
+  were read but not cited. The sources of the content are in the References section of
+  each chapter and in the [README](../README.md), which records what was checked and when.
+- **Keep this chapter current.** A change to the volume adds a line to *Changes after the
+  volume was written* and updates the table above, in the same commit.
+
+## Implementation and Automation
+
+### How the volume was written
+
+The first files of the volume were added on 2026-07-18, in 2 commits:
+
+- `3df0c7e0`: First pass of chapter content for the first 24 volumes, written by parallel authoring agents; the run stopped at a usage limit, so most volumes were left incomplete.
+- `f2548dd8`: Completed the chapters of Volumes III, IV, VII, IX, XII, XVII, XX, XXI, and XXII with their README, INDEX, and GLOSSARY, and continued the others.
+
+Read a message in full with `git show <commit>`.
+
+### Changes after the volume was written
+
+Oldest first. *Files* counts the files of this volume that the commit changed. A
+change marked *many volumes* changed ten or more volumes at once.
+
+| Date | Commit | Release | Change | Files |
+| --- | --- | --- | --- | --- |
+| 2026-07-18 | `7ca6ce85` | — | Generate pnpm-lock.yaml and get CI validation passing | 2 |
+| 2026-07-18 | `7ea645fa` | — | Turned prose mentions of chapters and volumes into links, resolved against book.yml (many volumes) | 9 |
+| 2026-07-19 | `80116c6b` | — | Linked the external citations of the References sections to their sources (many volumes) | 8 |
+| 2026-07-19 | `8b77f8e3` | — | Add lab topology/flow diagrams to Volume III (Cisco Enterprise Networking) | 9 |
+| 2026-07-20 | `fa70f174` | — | Add Cisco exam plans and study materials to Volume III | 1 |
+| 2026-07-21 | `89260cc5` | — | Correct the ENCOR study plan: v1.2 removed wireless | 1 |
+| 2026-07-21 | `e0899d67` | — | Added a Lab Verification section after each Hands-On Lab, with the sign-off left pending (many volumes) | 9 |
+| 2026-07-22 | `1c517e2b` | — | Add the CCNP Wireless track to Volume III | 1 |
+| 2026-07-22 | `83b08d0d` | — | Add CCIE lab readiness to each Cisco track volume | 1 |
+| 2026-07-24 | `ebfc576b` | — | Backfill Volume III (Cisco Enterprise) with topic-level walkthrough labs | 10 |
+| 2026-07-25 | `baa6f3ec` | — | Add Cisco CCIE AI module: AI DOO practical + Automation 350-901 v2.0 | 1 |
+| 2026-07-29 | `3a8e0820` | v1.2.100 | Widened the volume folder names to three digits (a rename of each folder) and rebuilt book.yml (many volumes) | 12 |
+| 2026-08-12 | `6ccbba0f` | v1.2.225 | Added a Rollback procedure at the end of every lab (many volumes) | 9 |
+| 2026-12-05 | `908c4967` | — | Replaced British spellings and words with American ones (many volumes) | 2 |
+| 2026-12-07 | `ebee8c54` | — | Replaced estate, expiry, one-off, and bespoke with environment, expiration, one-time, and custom (many volumes) | 8 |
+| 2026-12-08 | `d423cd45` | — | Vol III: Chapter 999, the CCNA 200-301 v2.0 lab infrastructure | 2 |
+| 2026-12-08 | `912744ce` | — | Vol III: Chapter 999, corrections from six reviews of the CCNA lab | 1 |
+| 2026-12-08 | `90d7497b` | — | Vol III: Chapter 10, CCNA v2.0 domain 1.0 labs | 3 |
+| 2026-12-08 | `fe72eadb` | — | Vol III: Chapters 10 and 999, corrections from a second review round | 2 |
+| 2026-12-08 | `384b7696` | — | Vol III: Chapters 10 and 999, corrections from a third review round | 2 |
+| 2026-12-09 | `da119193` | — | Vol III: Chapters 10 and 999, corrections from a fourth review round | 2 |
+| 2026-12-09 | `4a0d504f` | — | Vol III: Chapter 999, an optional east-west variant with a second access switch | 1 |
+| 2026-12-09 | `98606d22` | — | Vol III: Chapter 11, CCNA labs for domain 2.0 Switching and Network Access | 3 |
+| 2026-12-09 | `b444e61f` | — | Vol III: Chapter 11 review round 1 fixes | 2 |
+| 2026-12-09 | `187b508b` | — | Vol III: Chapter 11 review round 2 fixes | 2 |
+| 2026-12-09 | `7c75aea6` | — | Vol III: Chapter 11 review round 3 fixes | 1 |
+| 2026-12-09 | `0ecad54a` | — | Vol III: Chapter 12, CCNA labs for domain 3.0 IP Routing | 3 |
+| 2026-12-09 | `9c9e6fcf` | — | Vol III: Chapter 12 review round 2 fixes | 1 |
+| 2026-12-09 | `36422d1f` | — | Vol III: Chapter 13, CCNA labs for domain 4.0 Network Services and Security | 3 |
+| 2026-12-13 | `5366f173` | — | Vol III: Chapter 14, CCNA labs for domain 5.0 AI, and Network Operations and Management | 3 |
+| 2026-12-13 | `379af337` | — | Vol III: corrections from the second review of Chapter 14 | 4 |
+| 2026-12-13 | `b113cabb` | — | Vol III: corrections from the third review of the CCNA lab chapters | 6 |
+| 2026-12-13 | `bcf21bc9` | — | Vol III: corrections from the fourth review of the CCNA lab chapters | 6 |
+| 2026-12-13 | `77cd9a87` | — | Vol III: corrections from the fifth review of the CCNA lab chapters | 6 |
+
+### How this chapter was built
+
+`scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the
+history with `git log -M --name-status -- volumes/`, follows each file through its
+renames, and counts the labs in the chapter files. The descriptions of the changes that
+reached many volumes are written in the script; every other change is described by the
+subject of its commit. The script skips a volume that already has a Chapter 90, so from
+now on this chapter is kept by hand.
+
+## Validation and Troubleshooting
+
+- **Check a date or a count.** `git log --follow --format='%h %ad %s' --date=short --
+  <file>` lists the commits of one file. The oldest is the commit that wrote it.
+- **Check the volume.** `bash scripts/bash/validate.sh` checks that book.yml matches the
+  chapter files, that every internal link resolves, and the spelling.
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `git log` of a file shows only recent commits | The folder of the volume was renamed on 2026-07-29, and `git log` stops at a rename | Add `--follow` |
+| A count in the table differs from `git log` | A commit after 2026-12-17 changed the file, and this chapter was not updated | Add the commit to *Changes after the volume was written*, and update the table |
+
+## Security and Best Practices
+
+- **The record is public.** Commit messages and this chapter are published with the
+  repository. Never write a secret, a key, or a private address into either.
+- **Record facts, not intentions.** A change that is planned but not made does not belong
+  here. Write it down when its commit exists.
+
+## References and Knowledge Checks
+
+**References:**
+
+- The [README](../README.md) of this volume.
+- [templates/chapter.md](../../../templates/chapter.md) and
+  [EDITORIAL_STANDARDS.md](../../../EDITORIAL_STANDARDS.md).
+- The commit history of the repository: `git log --follow` on each chapter file.
+
+**Knowledge checks:**
+
+1. In which commit was Chapter 01 of this volume written, and on what date?
+2. Which changes in the table reached many volumes at once, and which reached this volume
+   alone?
+3. Why does `git log` without `--follow` miss the oldest commits of a chapter?
+4. What does this chapter not record, and where are the sources of the content?
+
+## Summary and Completion Checklist
+
+Volume III was first written on 2026-07-18 and last changed on 2026-12-13, before this chapter. Its
+15 chapters hold 224 labs. This chapter records each part, the commit that wrote it, and every later
+change, from the commit history.
+
+- [ ] Can find the commit that wrote each chapter.
+- [ ] Can tell a change to many volumes from a change to this volume alone.
+- [ ] Can read the full message of a commit with `git show`.
+- [ ] Knows where the sources of the content are recorded.
+- [ ] Knows to update this chapter in the same commit as a change to the volume.

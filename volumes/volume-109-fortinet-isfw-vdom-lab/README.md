@@ -38,6 +38,7 @@ traffic still need segmentation design or host controls.
 | 07 | [VDOMs for Hard Separation](chapters/07-vdoms-for-hard-separation.md) | 7.1–7.2 |
 | 08 | [Security Fabric, Automation, and the Boundary](chapters/08-security-fabric-and-boundary.md) | 8.1–8.3 |
 | 09 | [Operations, Troubleshooting, and Teardown](chapters/09-operations-troubleshooting-teardown.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

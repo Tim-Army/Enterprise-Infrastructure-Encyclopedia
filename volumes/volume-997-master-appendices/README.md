@@ -63,6 +63,7 @@ one place instead of scattered through volume READMEs.
 53. [Appendix — Datadog Certifications and Course Access](chapters/53-appendix-datadog-certifications-and-course-access.md) — the relaunched Datadog certifications (Datadog Fundamentals, APM & Distributed Tracing, Log Management, plus Database Monitoring and Cloud SIEM), with the free Datadog Learning Center (courses/labs/practice exams), a free 14-day trial and Agent, and $100/90-question exams with three attempts per 180 days; snapshot dated 29 July 2026.
 54. [Appendix — Puppet Certifications and Course Access](chapters/54-appendix-puppet-certifications-and-course-access.md) — the Puppet Certified Professional (PPT-PCP-24) across eight exam domains on the declarative configuration-management platform (a Perforce company), with free open-source Puppet 8 for hands-on practice, Puppet training courses, and the Questionmark-delivered exam ($200; 60 questions; 90 minutes); snapshot dated 29 July 2026.
 55. [Appendix — Docker Certifications and Course Access](chapters/55-appendix-docker-certifications-and-course-access.md) — the Docker Certified Associate (DCA), overseen by Mirantis, across six weighted domains on the containerization platform, with the free Docker Engine for hands-on practice, a Mirantis bootcamp, and the exam ($199; 13 MC + 42 DOMC; 90 minutes; valid 2 years); snapshot dated 29 July 2026.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Appendix catalog
 

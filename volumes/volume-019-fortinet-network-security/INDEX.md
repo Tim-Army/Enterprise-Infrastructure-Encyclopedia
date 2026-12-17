@@ -11,6 +11,7 @@ topics.
 - **Admin profile (accprofile)** — [Chapter 03, Theory and Architecture / Implementation and Automation](chapters/03-nse-3-security-fabric-and-fortigate-operator-foundations.md)
 - **Antivirus (AV) profile** — [Chapter 07, Implementation and Automation](chapters/07-fortiguard-security-profiles-ssl-inspection-and-threat-prevention.md)
 - **Application control** — [Chapter 07, Theory and Architecture / Implementation and Automation](chapters/07-fortiguard-security-profiles-ssl-inspection-and-threat-prevention.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Automation stitch (trigger/action/stitch)** — [Chapter 08, Implementation and Automation](chapters/08-sd-wan-operations-central-management-automation-and-troubleshooting.md); [Chapter 09, Implementation and Automation](chapters/09-nse-4-fortios-administrator-training-and-enterprise-capstone.md)
 - **Cyber kill chain** — [Chapter 02, Theory and Architecture](chapters/02-nse-2-threat-landscape-security-technologies-and-fortinet-portfolio.md)
 - **Central NAT** — [Chapter 05, Theory and Architecture](chapters/05-interfaces-routing-nat-virtual-domains-and-high-availability.md)

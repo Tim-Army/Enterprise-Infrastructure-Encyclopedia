@@ -12,6 +12,7 @@ introduced or covered in depth. See also the
 - **802.1X / EAP** — [Chapter 06, Theory and Architecture / Security and Best Practices](chapters/06-wireless-network-foundations.md)
 - **Administrative distance** — [Chapter 04, Theory and Architecture](chapters/04-ip-routing-fundamentals.md)
 - **Alert correlation and alert fatigue** — [Chapter 08, Design Considerations](chapters/08-network-validation-and-observability.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Authoritative vs. recursive DNS resolution** — [Chapter 05, Theory and Architecture](chapters/05-core-network-services.md)
 - **BGP fundamentals** — [Chapter 04, Theory and Architecture](chapters/04-ip-routing-fundamentals.md)
 - **Blameless post-incident review** — [Chapter 09, Theory and Architecture](chapters/09-network-troubleshooting-and-operations.md)

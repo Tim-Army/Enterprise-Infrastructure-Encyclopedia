@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Address object** — [Chapter 03](chapters/03-zones-and-address-objects.md), [Chapter 05](chapters/05-firewall-policies.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Automation stitch (containment)** — [Chapter 08](chapters/08-security-fabric-and-boundary.md)
 - **Custom service (PGSQL/MODBUS)** — [Chapter 03](chapters/03-zones-and-address-objects.md), [Chapter 05](chapters/05-firewall-policies.md)
 - **Firewall policy (ordered)** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 05](chapters/05-firewall-policies.md)

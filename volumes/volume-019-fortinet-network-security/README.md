@@ -77,6 +77,7 @@ The evaluation VM's hard limits — no forwarding until licensed, a three-interf
 14. [SASE Track — FortiSASE, SD-WAN, and the Secure Edge](chapters/14-sase-track-fortisase-sd-wan-and-the-secure-edge.md) — FortiSASE and Secure SD-WAN, ZTNA via FortiClient EMS, and the NSE 7 FortiSASE exams.
 15. [NSE 8 Expert Practical and Certification Operations](chapters/15-nse-8-expert-practical-and-certification-operations.md) — the two-module NSE 8 (Core + Specialization), fabric readiness, and portfolio/recertification operations.
 16. [FortiGate 7.6 Operator Practice Exam and Self-Check](chapters/16-fortigate-7-6-operator-practice-exam-and-self-check.md) — an eight-domain map from the operator assessment back to this volume's chapters, an original 216-item practice bank with an answer key and an interactive offline companion, and seven operator GUI/CLI walkthrough labs.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -412,6 +412,12 @@ def register(slug, book):
     k = j
     while lines[k - 1].strip() == "":
         k -= 1
+    # Chapter 90 goes before a chapter numbered above 90, such as Chapter 999.
+    for m in range(i, k):
+        mm = re.match(r"      - id: (\d+)$", lines[m])
+        if mm and int(mm.group(1)) > 90:
+            k = m
+            break
     lines[k:k] = ["      - id: 90", '        title: "%s"' % TITLE, "        path: %s" % path]
     for m in range(i, k):
         mm = re.match(r"(    chapter_count: )(\d+)", lines[m])
@@ -425,7 +431,10 @@ def register(slug, book):
         lines = open(p, encoding="utf-8").read().split("\n")
         last = None
         for n, l in enumerate(lines):
-            if re.match(r"\d+\. \[.*\]\(chapters/", l):
+            mm = re.match(r"(\d+)\. \[.*\]\(chapters/", l)
+            if mm and int(mm.group(1)) > 90:
+                break  # Chapter 90 goes before Chapter 999
+            if mm:
                 last = n
         if last is not None:
             lines.insert(last + 1, "90. [As-Built — How This Volume Was Built](chapters/%s) — when and how each part of the volume was written, and what changed later." % NAME)

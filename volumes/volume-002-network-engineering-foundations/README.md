@@ -59,6 +59,7 @@ instructions.
 7. [Enterprise Network Design and Resilience](chapters/07-enterprise-network-design-and-resilience.md) — hierarchical and spine-leaf design, first-hop redundancy protocols, ECMP, and redundant WAN edge design.
 8. [Network Validation and Observability](chapters/08-network-validation-and-observability.md) — monitoring vs. observability vs. validation, SNMP, syslog, flow telemetry, streaming telemetry, and baselines.
 9. [Network Troubleshooting and Operations](chapters/09-network-troubleshooting-and-operations.md) — structured troubleshooting methodology, the network change lifecycle, runbooks, root cause analysis, and post-incident review.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 
