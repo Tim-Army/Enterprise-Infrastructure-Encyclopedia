@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume CII — Cilium Build-It-Yourself Lab**.
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **cilium CLI** — [Chapter 02](chapters/02-host-preparation.md), [Chapter 03](chapters/03-building-the-cluster.md)
 - **CiliumClusterwideNetworkPolicy** — [Chapter 07](chapters/07-l3-l4-ciliumnetworkpolicy.md)
 - **CiliumNetworkPolicy** — [Chapter 07](chapters/07-l3-l4-ciliumnetworkpolicy.md), [Chapter 08](chapters/08-l7-aware-policy.md)

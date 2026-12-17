@@ -7,6 +7,7 @@ the [master index](../../INDEX.md) for cross-volume topics.
 - **Access reviews** — [Chapter 04](chapters/04-identity-governance-and-hybrid-identity.md)
 - **Administrative units** — [Chapter 02](chapters/02-microsoft-entra-id-identities-groups-devices-and-roles.md)
 - **App Protection Policies (MAM)** — [Chapter 07](chapters/07-application-management-and-windows-autopilot.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Authentication methods policy, passwordless, FIDO2** — [Chapter 03](chapters/03-authentication-and-access-mfa-passwordless-and-conditional-access.md)
 - **Compliance policies (Intune)** — [Chapter 06](chapters/06-compliance-policies-configuration-profiles-and-endpoint-security.md)
 - **Conditional Access** — [Chapter 03](chapters/03-authentication-and-access-mfa-passwordless-and-conditional-access.md)

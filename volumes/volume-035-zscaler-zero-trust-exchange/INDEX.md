@@ -10,6 +10,7 @@ topics.
 - **App Connector (ZPA)** — [Chapter 05, Theory and Architecture](chapters/05-zpa-zero-trust-access-to-private-applications.md)
 - **AppProtection (ZPA)** — [Chapter 06, Theory and Architecture](chapters/06-zpa-advanced-posture-browser-access-and-app-protection.md)
 - **Application segment (ZPA)** — [Chapter 05, Theory and Architecture / Hands-On Lab](chapters/05-zpa-zero-trust-access-to-private-applications.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Block page (end-user notification)** — [Chapter 02, Theory and Architecture](chapters/02-zia-secure-web-gateway-and-tls-inspection.md)
 - **Browser Access (clientless, ZPA)** — [Chapter 06, Theory and Architecture / Hands-On Lab](chapters/06-zpa-advanced-posture-browser-access-and-app-protection.md)
 - **CASB (inline and out-of-band)** — [Chapter 04, Theory and Architecture](chapters/04-zia-data-protection-dlp-casb-and-browser-isolation.md)

@@ -49,6 +49,7 @@ knowledge checks.
 7. [Helix, XDR, and SecOps](chapters/07-helix-xdr-and-secops.md) — SIEM, correlation, playbooks.
 8. [OpenDXL and Automation](chapters/08-opendxl-and-automation.md) — the DXL fabric and Python SDK.
 9. [Keeping the Program Current and Career Paths](chapters/09-keeping-current-and-career.md) — the rebrand, recert.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

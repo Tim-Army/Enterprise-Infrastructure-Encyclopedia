@@ -39,6 +39,7 @@ the scenario method itself.
 7. [Security Design](chapters/07-security-design.md)
 8. [Designing for the Electives: AI, Large-Scale, Cloud, and Mobility](chapters/08-designing-for-the-electives-ai-large-scale-cloud-and-mobility.md)
 9. [The CCDE Practical: Scenario Method, Trade-offs, and Readiness](chapters/09-the-ccde-practical-scenario-method-trade-offs-and-readiness.md)
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

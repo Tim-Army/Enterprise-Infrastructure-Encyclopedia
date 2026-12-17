@@ -55,6 +55,7 @@ knowledge checks.
 7. [Secrets Manager](chapters/07-secrets-manager.md) — Conjur, Credential Providers, secretless.
 8. [Identity and Secure Cloud Access](chapters/08-identity-and-secure-cloud-access.md) — adaptive MFA, JIT, zero standing privileges.
 9. [Guardian, Currency, and Career](chapters/09-guardian-currency-and-career.md) — enterprise architecture, PAM strategy, renewal.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -58,6 +58,7 @@ or local HTTP servers.
 8. [Automation Security, Governance, and Supply Chains](chapters/08-automation-security-governance-and-supply-chains.md) — the automation supply chain, SLSA, SBOM generation, `cosign` signing, and governed dependency updates.
 9. [Automation Observability, Reliability, and Lifecycle Operations](chapters/09-automation-observability-reliability-and-lifecycle-operations.md) — observability for the automation control plane itself, reliability indicators, backup/restore drills, and module deprecation policy.
 10. [AI in Network Automation](chapters/10-ai-in-network-automation.md) — the AUTOCOR 350-901 v2.0 "AI in Automation" domain and CCIE AI DOO readiness: AI-assisted code validation, AI security risks, an MCP server with FastMCP, a guarded LLM conversational agent, and evaluating AI recommendations.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

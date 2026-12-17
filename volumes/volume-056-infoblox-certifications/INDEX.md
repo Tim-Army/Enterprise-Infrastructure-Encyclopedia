@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Access control (admin groups)** — [Chapter 03](chapters/03-ina-nios-ddi-administrator.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **DDI Associate / Professional (DDIA/DDIP)** — [Chapter 08](chapters/08-industry-learning-ddi-and-dns-security.md)
 - **DHCP (ranges, failover)** — [Chapter 02](chapters/02-ino-nios-ddi-operator.md), [Chapter 03](chapters/03-ina-nios-ddi-administrator.md)
 - **Discovery** — [Chapter 03](chapters/03-ina-nios-ddi-administrator.md)

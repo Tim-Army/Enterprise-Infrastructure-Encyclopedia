@@ -47,6 +47,7 @@ labs and knowledge checks.
 7. [Integrations — Grafana, Oxidized, and Syslog](chapters/07-integrations-grafana-oxidized-and-syslog.md) — visualization, config backup, events, NetBox.
 8. [Scaling and Operations](chapters/08-scaling-and-operations.md) — distributed polling, rrdcached, and the dispatcher.
 9. [Maintenance and Keeping Current](chapters/09-maintenance-and-keeping-current.md) — rolling updates, validation, and backups.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

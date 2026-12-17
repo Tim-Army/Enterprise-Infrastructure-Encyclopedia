@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **ACLs** — [Chapter 03](chapters/03-installing-consul.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **connect-inject** — [Chapter 04](chapters/04-deploying-the-workloads.md)
 - **Consul Connect (mesh)** — [Chapter 03](chapters/03-installing-consul.md), [Chapter 06](chapters/06-mtls-and-identity.md)
 - **consul CLI** — [Chapter 02](chapters/02-host-preparation.md)

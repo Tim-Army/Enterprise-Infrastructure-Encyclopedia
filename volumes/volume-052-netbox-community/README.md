@@ -49,6 +49,7 @@ labs and knowledge checks.
 7. [Automation — REST, GraphQL, and Event Rules](chapters/07-automation-rest-graphql-and-event-rules.md) — the API surfaces and webhooks.
 8. [Operations — Permissions, Change Logging, and Upgrades](chapters/08-operations-permissions-change-logging-and-upgrades.md) — access, audit, lifecycle.
 9. [Integration, Plugins, and Keeping Current](chapters/09-integration-plugins-and-keeping-current.md) — Ansible, Terraform, plugins, releases.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

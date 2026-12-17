@@ -9,6 +9,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **API Management (APIM)** — Ch. 05
 - **API policies (auth / rate limit)** — Ch. 05
 - **Architect (Integration / Runtime)** — Ch. 08
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Associate → Professional levels** — Ch. 01, 09
 - **Atom** — Ch. 03
 - **Atom Cloud** — Ch. 03

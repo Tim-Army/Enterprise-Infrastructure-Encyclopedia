@@ -66,6 +66,7 @@ option chapter carries an explicit **Pros / Cons / Compatibility / Requirements*
 13. [Identity-Based and Overlay Independents](chapters/13-identity-based-and-overlay-independents.md) — Elisity, Tempered Airwall; the status of vArmour and Unisys Stealth.
 14. [OT and Cyber-Physical Segmentation](chapters/14-ot-and-cyber-physical-segmentation.md) — Xage, Claroty xDome, Nozomi, TXOne, Zscaler/Airgap.
 15. [Comparison Matrix, Compliance, and Sources](chapters/15-comparison-matrix-and-sources.md) — cost, implementation time, system requirements, FIPS 140-3, FedRAMP, air-gap, vendor links.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Compliance and currency
 

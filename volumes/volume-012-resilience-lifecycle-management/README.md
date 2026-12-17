@@ -54,6 +54,7 @@ cleanup instructions.
 7. [Technical Debt, Modernization, and Platform Renewal](chapters/07-technical-debt-modernization-and-platform-renewal.md) — the technical debt quadrant, the 6 Rs of modernization, the strangler fig pattern, and debt-register prioritization.
 8. [Sustainable Infrastructure and Resource Lifecycle](chapters/08-sustainable-infrastructure-and-resource-lifecycle.md) — PUE and efficiency metrics, embodied vs. operational carbon, the circular hardware lifecycle, and redundancy-aware right-sizing.
 9. [Retirement, Decommissioning, and Lifecycle Governance](chapters/09-retirement-decommissioning-and-lifecycle-governance.md) — the decommissioning lifecycle, NIST SP 800-88 media sanitization, dependency-gated decommission automation, and lifecycle governance.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -41,6 +41,7 @@ A theme runs through it: **the associative engine** lets users explore freely an
 | 07 | [System Administrator — Deploying and Governing](chapters/07-system-administrator.md) | 7.1 |
 | 08 | [Data Literacy and AI](chapters/08-data-literacy-and-ai.md) | 8.1 |
 | 09 | [Choosing Your Qlik Path](chapters/09-choosing-your-qlik-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The credentials
 

@@ -41,6 +41,7 @@ flagged pending official verification).
 | 07 | [The Cloud-Native and AI Tracks](chapters/07-cloud-native-and-ai-tracks.md) | 7.1–7.4 |
 | 08 | [Specialist Electives (Level 4)](chapters/08-specialist-electives.md) | 8.1–8.5 |
 | 09 | [Choosing a Track, Currency, and Career](chapters/09-choosing-currency-and-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

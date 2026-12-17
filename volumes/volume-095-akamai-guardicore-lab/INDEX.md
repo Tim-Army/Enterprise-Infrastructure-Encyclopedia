@@ -9,6 +9,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Aggregators and Collectors** — [Chapter 06](chapters/06-reveal-agents-and-labels.md)
 - **Alert-only posture** — [Chapter 06](chapters/06-reveal-agents-and-labels.md), [Chapter 07](chapters/07-policy-alert-then-enforce.md)
 - **Allow / block / alert rules** — [Chapter 07](chapters/07-policy-alert-then-enforce.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Bill of materials** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Break-glass rollback** — [Chapter 09](chapters/09-operations-troubleshooting-teardown.md)
 - **Centra architecture** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 06](chapters/06-reveal-agents-and-labels.md)

@@ -57,6 +57,7 @@ test, and cleanup instructions.
 7. [Storage, Filesystems, and Data Services](chapters/07-storage-filesystems-and-data-services.md) — filesystem selection (ext4/XFS/Btrfs/NTFS/ReFS), Windows Storage Spaces, NFS and SMB network file services, and quotas/ACLs.
 8. [Systems Security, Automation, and Compliance](chapters/08-systems-security-automation-and-compliance.md) — CIS/DISA STIG baselines as code, OpenSCAP scanning, `auditd`/Advanced Audit Policy, and the scan-remediate-rescan loop.
 9. [Monitoring, Troubleshooting, and Lifecycle Operations](chapters/09-monitoring-troubleshooting-and-lifecycle-operations.md) — platform-native performance tooling, a structured (USE-method) troubleshooting methodology, log centralization, and full-lifecycle decommissioning.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -10,6 +10,7 @@ topics.
 - **Active/active vs. active/standby (NSX gateway HA)** — [Chapter 11, Theory and Architecture](chapters/11-configuring-vmware-nsx.md)
 - **ALUA (Asymmetric Logical Unit Access)** — [Chapter 06, Theory and Architecture](chapters/06-vsphere-storage-and-vsan.md)
 - **Answer file (Host Profile)** — [Chapter 02, Theory and Architecture](chapters/02-esxi-installation-configuration-and-host-operations.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Auto Deploy** — [Chapter 02, Theory and Architecture](chapters/02-esxi-installation-configuration-and-host-operations.md); [Chapter 09, Theory and Architecture](chapters/09-vsphere-lifecycle-automation-observability-and-troubleshooting.md)
 - **Avi Load Balancer (VCP-AVI, 6V0-22.25)** — [Chapter 17, Theory and Architecture](chapters/17-completing-the-vcp-tier-dcv-vcf-architect-avi-and-private-cloud-security.md)
 - **Backup, file-based (vCenter Server)** — [Chapter 03, Theory and Architecture](chapters/03-vcenter-server-deployment-identity-and-recovery.md)

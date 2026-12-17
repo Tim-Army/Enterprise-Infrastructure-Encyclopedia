@@ -9,6 +9,7 @@ introduced or covered in depth. See also the
 - **Adaptive Packet Filtering / Application Session Filtering** — [Chapter 06, Theory and Architecture](chapters/06-gigasmart-traffic-intelligence-and-packet-transformation.md)
 - **Aggregation, N:1** — [Chapter 01, Theory and Architecture](chapters/01-visibility-architecture-traffic-acquisition-and-tool-delivery.md)
 - **Application Metadata Intelligence (AMI)** — [Chapter 06, Theory and Architecture](chapters/06-gigasmart-traffic-intelligence-and-packet-transformation.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Audit logging (GigaVUE-FM)** — [Chapter 04, Theory and Architecture](chapters/04-gigavue-fm-installation-onboarding-security-and-governance.md)
 - **Box/slot/port addressing** — [Chapter 02, Theory and Architecture](chapters/02-gigavue-appliance-first-deployment-and-fabric-foundations.md)
 - **Capacity planning (fabric)** — [Chapter 09, Theory and Architecture](chapters/09-operations-troubleshooting-training-and-enterprise-capstone.md)

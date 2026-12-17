@@ -10,6 +10,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## C
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **calculated fields** — Ch. 06
 - **certified data source** — Ch. 08
 - **chart type (choosing)** — Ch. 05

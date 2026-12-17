@@ -9,6 +9,7 @@ introduced or covered in depth. See also the
 - **Aggregating TAP** — [Chapter 02, Theory and Architecture](chapters/02-enterprise-capture-engineering-taps-mirrors-and-ring-buffers.md)
 - **ARP (Address Resolution Protocol)** — [Chapter 04, Theory and Architecture](chapters/04-ethernet-arp-ipv4-and-icmpv4-analysis.md)
 - **ARP spoofing detection** — [Chapter 04, Theory and Architecture](chapters/04-ethernet-arp-ipv4-and-icmpv4-analysis.md); [Chapter 08, Implementation and Automation](chapters/08-security-investigation-command-line-analysis-and-automation.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Bandwidth-delay product** — [Chapter 06, Theory and Architecture](chapters/06-tcp-reliability-flow-control-and-performance-analysis.md)
 - **Capture filter (BPF syntax)** — [Chapter 02, Theory and Architecture](chapters/02-enterprise-capture-engineering-taps-mirrors-and-ring-buffers.md)
 - **`capinfos`** — [Chapter 01, Implementation and Automation](chapters/01-packet-analysis-foundations-wireshark-installation-and-evidence.md); [Chapter 08, Theory and Architecture](chapters/08-security-investigation-command-line-analysis-and-automation.md)

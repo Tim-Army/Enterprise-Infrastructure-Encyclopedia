@@ -79,6 +79,7 @@ the real product is freely reproducible. See *Practicing* below.
 7. [Secure VPNs: Site-to-Site, Remote Access, and Troubleshooting](chapters/07-secure-vpns-site-to-site-remote-access-and-troubleshooting.md)
 8. [Zero-Trust Secure Cloud Access for Users and Endpoints](chapters/08-zero-trust-secure-cloud-access-for-users-and-endpoints.md)
 9. [Designing Security Infrastructure, Automation, and Capstone](chapters/09-designing-security-infrastructure-automation-and-capstone.md)
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

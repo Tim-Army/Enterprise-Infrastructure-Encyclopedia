@@ -38,6 +38,7 @@ enforced policy from one that blesses whatever happened during monitoring.
 | 07 | [Anomaly Detection and Verification](chapters/07-anomaly-detection-and-verification.md) | 7.1–7.3 |
 | 08 | [Exposure, Scale, and the Boundary](chapters/08-exposure-scale-and-boundary.md) | 8.1–8.3 |
 | 09 | [Operations, Troubleshooting, and Teardown](chapters/09-operations-troubleshooting-teardown.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

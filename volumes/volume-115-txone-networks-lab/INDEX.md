@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Application lockdown (allowlist)** — [Chapter 06](chapters/06-endpoint-lockdown.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Bump-in-the-wire (transparent inline)** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 03](chapters/03-transparent-inline-deployment.md)
 - **Command filtering** — [Chapter 05](chapters/05-trust-list-and-command-filtering.md)
 - **EdgeIPS / EdgeFire** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 03](chapters/03-transparent-inline-deployment.md)

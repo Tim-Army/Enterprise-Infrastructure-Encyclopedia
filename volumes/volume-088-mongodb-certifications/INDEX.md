@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Aggregation pipeline ($match/$group/$lookup)** — [Chapter 04](chapters/04-associate-developer-aggregation-pipeline.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Associate Atlas Administrator** — [Chapter 08](chapters/08-associate-atlas-administrator.md)
 - **Associate Data Modeler** — [Chapter 05](chapters/05-associate-data-modeler-schema-design.md)
 - **Associate Database Administrator (DBA)** — [Chapter 06](chapters/06-associate-dba-indexes-and-performance.md), [Chapter 07](chapters/07-associate-dba-replication-and-sharding.md)

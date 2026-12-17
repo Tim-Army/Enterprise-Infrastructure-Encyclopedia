@@ -7,6 +7,7 @@ definitions and the [master index](../../INDEX.md) for cross-volume
 topics.
 
 - **Abstraction layers (Kubernetes, IaC, multicloud management)** — [Chapter 07, Theory and Architecture](chapters/07-hybrid-and-multicloud-architecture.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Attribute-based access control (ABAC)** — [Chapter 03, Theory and Architecture](chapters/03-cloud-identity-access-and-cryptographic-services.md)
 - **Autoscaling models (reactive, scheduled, predictive)** — [Chapter 05, Theory and Architecture](chapters/05-cloud-compute-and-workload-placement.md)
 - **Availability zone (AZ)** — [Chapter 01, Theory and Architecture](chapters/01-cloud-operating-models-and-architecture-foundations.md)

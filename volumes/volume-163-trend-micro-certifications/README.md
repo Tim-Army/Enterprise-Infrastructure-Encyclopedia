@@ -42,6 +42,7 @@ correlation), and **reduce risk** (ASRM) — informed by global **threat intelli
 | 07 | [Email and Network Security](chapters/07-email-and-network-security.md) | 7.1 |
 | 08 | [Threat Intelligence and Zero Trust](chapters/08-threat-intelligence-and-zero-trust.md) | 8.1 |
 | 09 | [Choosing Your Trend Micro Path](chapters/09-choosing-your-trend-micro-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

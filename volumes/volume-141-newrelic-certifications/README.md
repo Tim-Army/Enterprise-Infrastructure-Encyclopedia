@@ -47,6 +47,7 @@ with a mechanics table on an open page, versus thirty-four badges behind a Unive
 | 07 | [Alerts and Incident Management](chapters/07-alerts-and-incident-management.md) | 7.1–7.3 |
 | 08 | [Service Levels and Automation](chapters/08-service-levels-and-automation.md) | 8.1–8.3 |
 | 09 | [Choosing a Certification, Currency, and Career](chapters/09-choosing-a-certification-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certification ladder
 

@@ -51,6 +51,7 @@ knowledge checks.
 7. [Observability Engineer — APM, ML, and Alerting](chapters/07-observability-apm-ml-alerting.md) — APM/RUM apps, machine-learning anomaly jobs, Kibana Alerts, dashboards.
 8. [Certified SIEM Analyst — Elastic Security](chapters/08-certified-siem-analyst-elastic-security.md) — detection rules, alerts, Timelines, threat hunting.
 9. [Cluster Management, Security, and Career](chapters/09-cluster-management-security-and-career.md) — cluster health, RBAC, snapshots, cross-cluster, prep and career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

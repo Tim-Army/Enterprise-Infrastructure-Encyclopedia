@@ -47,6 +47,7 @@ alongside [Splunk XLV](../volume-045-splunk-certifications/README.md) and
 | 07 | [Detections, Alerts, and Deception Technology](chapters/07-detections-alerts-and-deception.md) | 7.1–7.3 |
 | 08 | [InsightConnect (SOAR) and InsightAppSec](chapters/08-insightconnect-and-insightappsec.md) | 8.1–8.3 |
 | 09 | [Choosing an Exam, Currency, and Career](chapters/09-choosing-an-exam-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

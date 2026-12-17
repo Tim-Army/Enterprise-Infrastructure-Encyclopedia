@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Access Control policy / rule base** — [Chapter 03](chapters/03-ccsa-security-policy-and-nat.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CCSA (Certified Security Administrator, 156-215.82)** — [Chapter 01](chapters/01-the-check-point-certification-program.md), [Chapter 02](chapters/02-ccsa-gaia-and-deployment.md)
 - **CCSE (Certified Security Expert, 156-315.82)** — [Chapter 01](chapters/01-the-check-point-certification-program.md), [Chapter 05](chapters/05-ccse-advanced-gateway.md)
 - **CCSM / CCSM Elite** — [Chapter 08](chapters/08-cloudguard-harmony-maestro-and-isas.md), [Chapter 09](chapters/09-ccsm-elite-currency-and-career.md)

@@ -52,6 +52,7 @@ hands-on labs and knowledge checks.
 7. [Cybersecurity Defense Engineer and Architect](chapters/07-cybersecurity-defense-engineer-and-architect.md) — detection engineering, threat intel, SOAR, and security architecture.
 8. [Observability, SOAR, ITSI, and Enterprise Security](chapters/08-observability-soar-itsi-and-enterprise-security.md) — the specialist platform credentials.
 9. [Keeping the Splunk Program Current and Career Paths](chapters/09-keeping-the-splunk-program-current-and-career-paths.md) — renewal, the Cisco era, and career paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

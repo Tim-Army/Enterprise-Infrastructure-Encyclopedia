@@ -191,6 +191,7 @@ credential; they combine, rather than replace, the exams above.
 7. [Dell Networking — PowerSwitch, SONiC, and Design](chapters/07-dell-networking-powerswitch-sonic-and-design.md)
 8. [AI, Generative AI, and Data Science Certifications](chapters/08-ai-generative-ai-and-data-science-certifications.md)
 9. [Security Certifications and Certification Operations](chapters/09-security-certifications-and-certification-operations.md)
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 **Partner-certification blueprints** (the non-Dell half of each badge above), for reference:
 

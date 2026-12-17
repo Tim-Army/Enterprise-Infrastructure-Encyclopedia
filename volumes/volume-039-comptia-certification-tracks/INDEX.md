@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **A+ (220-1201 Core 1, 220-1202 Core 2)** — [Chapter 02](chapters/02-core-pathway-tech-a-network-and-security.md)
 - **AI Essentials family (Fundamentals, Prompting, Copilot 365)** — [Chapter 05](chapters/05-data-and-ai-certifications-data-datasys-and-dataai.md), [Chapter 07](chapters/07-professional-and-essentials-credentials.md)
 - **Accreditation (ISO/ANSI)** — [Chapter 01](chapters/01-the-comptia-certification-program.md), [Chapter 09](chapters/09-building-a-comptia-career-path.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CASP+ to SecurityX rename (CAS-005)** — [Chapter 04](chapters/04-cybersecurity-pathway-cysa-pentest-and-securityx.md)
 - **Cloud+ (CV0-004)** — [Chapter 03](chapters/03-infrastructure-pathway-cloud-linux-and-server.md)
 - **Cloud Essentials (course) / Cloud Essentials+ (CLO-002, retired 25 Sep 2025)** — [Chapter 07](chapters/07-professional-and-essentials-credentials.md)

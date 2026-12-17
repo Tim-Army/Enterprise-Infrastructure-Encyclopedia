@@ -41,6 +41,7 @@ axes dramatize noise, head sampling discards the traces you need, unbounded labe
 | 07 | [Dashboards and the Four Golden Signals](chapters/07-dashboards-and-the-four-golden-signals.md) | 7.1–7.3 |
 | 08 | [Recording Rules, Alerting, and SLOs](chapters/08-recording-rules-alerting-and-slos.md) | 8.1–8.3 |
 | 09 | [Badge Paths, Currency, and Career](chapters/09-badge-paths-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

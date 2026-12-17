@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **access modes (RWO/ROX/RWX)** — Ch. 08
 - **ActiveCluster / active-active** — Ch. 06
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **asynchronous replication** — Ch. 06
 
 ## B

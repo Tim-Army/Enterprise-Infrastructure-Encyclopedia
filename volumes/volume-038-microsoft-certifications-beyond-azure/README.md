@@ -57,6 +57,7 @@ exam-preparation lab and knowledge checks.
 7. [AI and Copilot Certifications](chapters/07-ai-and-copilot-certifications.md) — AI-900/AI-901, AI-102, the AI apps/agents wave (AI-103, AI-500), and Copilot and agent administration.
 8. [GitHub Certifications](chapters/08-github-certifications.md) — GitHub Foundations, Actions, Administration, Advanced Security, Copilot, and the new Agentic AI Developer.
 9. [Keeping the Microsoft Program Current](chapters/09-keeping-the-microsoft-program-current.md) — renewal, betas and retirements, the exam sandbox, and reading the program for change.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

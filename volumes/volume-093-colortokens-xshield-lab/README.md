@@ -58,6 +58,7 @@ with a model answer, not pretend clicking.
 | 07 | [Enforcement and Tag-Based Policy](chapters/07-enforcement-and-tag-based-policy.md) | 7.1–7.4 |
 | 08 | [The Gatekeeper: Agentless OT Segmentation](chapters/08-gatekeeper-agentless-ot.md) | 8.1–8.3 |
 | 09 | [Operations, Troubleshooting, and Teardown](chapters/09-operations-troubleshooting-teardown.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 Chapter 01 is orientation — topology, address plan, resource budget, and bill of materials — and
 carries no numbered lab; its completion checklist is the pre-flight gate instead.

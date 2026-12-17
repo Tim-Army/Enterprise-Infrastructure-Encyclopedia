@@ -42,6 +42,7 @@ volume flags re-verification on netskope.com before booking.
 | 07 | [NCCSA — ZTNA and Private Access](chapters/07-nccsa-ztna-private-access.md) | 7.1–7.4 |
 | 08 | [NCCSI — Integration and Operations](chapters/08-nccsi-integration-and-operations.md) | 8.1–8.4 |
 | 09 | [Choosing a Path, Currency, and Career](chapters/09-choosing-currency-and-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

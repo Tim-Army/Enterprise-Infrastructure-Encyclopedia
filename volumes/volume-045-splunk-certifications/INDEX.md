@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Acceleration (`tstats`, summary indexing, data models)** — [Chapter 03](chapters/03-core-certified-advanced-power-user.md)
 - **Advanced Power User** — [Chapter 03](chapters/03-core-certified-advanced-power-user.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Cisco acquisition of Splunk** — [Chapter 01](chapters/01-the-splunk-certification-program.md), [Chapter 09](chapters/09-keeping-the-splunk-program-current-and-career-paths.md)
 - **Cloud Certified Admin** — [Chapter 04](chapters/04-enterprise-admin-and-cloud-admin.md)
 - **Common Information Model (CIM)** — [Chapter 02](chapters/02-core-certified-user-and-power-user.md), [Chapter 06](chapters/06-cybersecurity-defense-analyst.md), [Chapter 07](chapters/07-cybersecurity-defense-engineer-and-architect.md)

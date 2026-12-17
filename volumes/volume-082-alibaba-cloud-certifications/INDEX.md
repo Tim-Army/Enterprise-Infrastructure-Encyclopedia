@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **ACA / ACP / ACE levels** — [Chapter 01](chapters/01-the-alibaba-cloud-certification-program.md)
 - **ACK (Container Service for Kubernetes)** — [Chapter 07](chapters/07-cloud-native.md)
 - **Anti-DDoS** — [Chapter 04](chapters/04-aca-cloud-security.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Auto Scaling** — [Chapter 05](chapters/05-acp-architecture-and-best-practices.md)
 - **Availability Zones / multi-AZ** — [Chapter 02](chapters/02-aca-compute-and-networking.md), [Chapter 05](chapters/05-acp-architecture-and-best-practices.md)
 - **Cost optimization** — [Chapter 05](chapters/05-acp-architecture-and-best-practices.md)

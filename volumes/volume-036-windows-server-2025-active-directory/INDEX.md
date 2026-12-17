@@ -6,6 +6,7 @@ definitions and the [master index](../../INDEX.md) for cross-volume topics.
 
 - **AD CS (Active Directory Certificate Services), templates, auto-enrollment** — [Chapter 10](chapters/10-security-and-identity-hardening-ad-cs-gmsa-laps-credential-guard-and-defender.md)
 - **AGDLP group nesting** — [Chapter 04](chapters/04-ad-ds-objects-users-groups-ous-delegation-and-trusts.md), [Chapter 07](chapters/07-storage-and-file-services-storage-spaces-direct-refs-deduplication-smb-and-dfs.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Azure Arc-enabled servers** — [Chapter 11](chapters/11-hybrid-operations-and-migration-azure-arc-entra-connect-azure-file-sync-update-manager-and-capstone.md)
 - **Azure File Sync, cloud tiering** — [Chapter 11](chapters/11-hybrid-operations-and-migration-azure-arc-entra-connect-azure-file-sync-update-manager-and-capstone.md)
 - **Azure Update Manager, hotpatching** — [Chapter 01](chapters/01-windows-server-2025-editions-installation-server-core-and-windows-admin-center.md), [Chapter 11](chapters/11-hybrid-operations-and-migration-azure-arc-entra-connect-azure-file-sync-update-manager-and-capstone.md)

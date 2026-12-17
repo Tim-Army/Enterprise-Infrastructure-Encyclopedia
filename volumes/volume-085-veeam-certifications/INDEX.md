@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **3-2-1-1-0 rule** — [Chapter 05](chapters/05-scale-out-repositories-and-cloud.md)
 - **Application-aware processing** — [Chapter 03](chapters/03-backup-jobs-configure-manage-recover.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Backup copy job** — [Chapter 05](chapters/05-scale-out-repositories-and-cloud.md)
 - **Backup job / GFS retention** — [Chapter 03](chapters/03-backup-jobs-configure-manage-recover.md)
 - **Backup proxy / repository** — [Chapter 02](chapters/02-the-veeam-data-platform.md)

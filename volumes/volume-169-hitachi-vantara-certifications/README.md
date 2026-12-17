@@ -41,6 +41,7 @@ A theme runs through it: **hold** (storage), **protect** (replication), **manage
 | 07 | [Pentaho — Data Integration and Analytics](chapters/07-pentaho-data-and-analytics.md) | 7.1 |
 | 08 | [Converged, Hyperconverged, and Hybrid Cloud](chapters/08-converged-and-cloud.md) | 8.1 |
 | 09 | [Choosing Your Hitachi Vantara Path](chapters/09-choosing-your-hitachi-vantara-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

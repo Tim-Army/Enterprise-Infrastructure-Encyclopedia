@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Ansible Vault (secrets)** — [Chapter 07](chapters/07-secrets-with-ansible-vault.md)
 - **ansible-lint** — [Chapter 08](chapters/08-testing-and-quality.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **assert module** — [Chapter 08](chapters/08-testing-and-quality.md)
 - **AWX / Automation Platform** — [Chapter 09](chapters/09-scaling-awx-and-keeping-current.md)
 - **Blocks (rescue/always)** — [Chapter 06](chapters/06-control-flow.md)

@@ -57,6 +57,7 @@ knowledge checks.
 5. [Building a Linux TFTP Server on Alpine](chapters/05-building-a-linux-tftp-server-on-alpine.md) — `tftp-hpa`/`in.tftpd`, the serving directory, permissions, firewall, and client verification.
 6. [Alpine as a Container and Appliance Base](chapters/06-alpine-as-a-container-and-appliance-base.md) — the `alpine` image, multi-stage builds, image-size discipline, and musl vs. glibc.
 7. [Operating Alpine: Updates, Storage Growth, Hardening, and Keeping Current](chapters/07-operating-alpine-updates-storage-growth-hardening-and-keeping-current.md) — release upgrades, `resize2fs`, `doas`, backups, and staying current.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

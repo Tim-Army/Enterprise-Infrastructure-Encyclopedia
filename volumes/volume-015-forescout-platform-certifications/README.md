@@ -53,6 +53,7 @@ cleanup instructions.
 7. [Expert Automation, API Governance, and Capstone](chapters/07-expert-automation-api-governance-and-capstone.md) — the Forescout Web API, API governance controls, automation patterns, and a multi-site capstone scenario synthesizing Chapters 1–6.
 8. [OT/ICS Associate Architecture, Sensors, and Asset Visibility](chapters/08-ot-ics-associate-architecture-sensors-and-asset-visibility.md) — why OT/ICS visibility is a distinct discipline, the Purdue model and eyeInspect sensor placement, and industrial protocol visibility via passive deep packet inspection.
 9. [OT/ICS Expert Design, Deployment, Curation, and Troubleshooting](chapters/09-ot-ics-expert-design-deployment-curation-and-troubleshooting.md) — multi-site sensor topology design, asset curation, OT threat detection, and the conservative staged path to OT control capability.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **agentic automation** — Ch. 01, 02
 - **AI agents** — Ch. 02
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **attended robots** — Ch. 05
 - **Automation Catalysts badge** — Ch. 01
 - **Automation Developer Associate** — Ch. 01, 09

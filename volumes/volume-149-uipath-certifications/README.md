@@ -45,6 +45,7 @@ robots for the deterministic bulk and agents for judgment, and govern the robot 
 | 07 | [Process Discovery and Mining](chapters/07-process-discovery-and-mining.md) | 7.1 |
 | 08 | [Solution Architecture, Testing, and Governance](chapters/08-solution-architecture-testing-and-governance.md) | 8.1–8.2 |
 | 09 | [Choosing Your UiPath Path](chapters/09-choosing-your-uipath-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The role-based certifications
 

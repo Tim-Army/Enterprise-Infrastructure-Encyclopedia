@@ -53,6 +53,7 @@ knowledge checks.
 7. [Orchestration with Swarm](chapters/07-orchestration-with-swarm.md) — services, stacks, nodes, replicas, rolling updates, secrets.
 8. [Orchestration with Kubernetes and Security](chapters/08-kubernetes-and-security.md) — Kubernetes basics, scanning, content trust, secrets, rootless.
 9. [Certification Prep, Currency, and Career](chapters/09-certification-prep-currency-and-career.md) — Mirantis training, the DOMC format, renewal, career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

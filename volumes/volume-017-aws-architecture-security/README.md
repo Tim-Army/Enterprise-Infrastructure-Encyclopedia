@@ -64,6 +64,7 @@ ongoing billing.
 11. [The Associate Tier — Developer, CloudOps Engineer, Data Engineer, and Machine Learning Engineer](chapters/11-the-associate-tier-developer-cloudops-data-engineer-and-machine-learning-engineer.md) — DVA-C02, SOA-C03 (the renamed SysOps Administrator), DEA-C01, and MLA-C01 with its MLA-C02 transition, each mapped to this volume's chapters.
 12. [The Professional Tier — Solutions Architect, DevOps Engineer, and Generative AI Developer](chapters/12-the-professional-tier-solutions-architect-devops-engineer-and-generative-ai-developer.md) — SAP-C02, DOP-C02, and the new AIP-C01, with what actually changes at this tier: reading load, trade-off judgment, breadth, and organizational scale.
 13. [Specialty Certifications, and Keeping the AWS Certification Program Current](chapters/13-specialty-certifications-and-keeping-the-aws-certification-program-current.md) — ANS-C01 (retiring 25 August 2026) and SCS-C03, where the four retired specialties went, and a four-step primary-source currency check.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

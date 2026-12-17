@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **Administrator (on-prem / cloud)** — Ch. 03
 - **Airflow (orchestration)** — Ch. 04
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Atlas (governance/lineage)** — Ch. 02, 06
 - **auto-scaling (cloud)** — Ch. 03
 

@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **air gap (logical and physical)** — Ch. 06
 - **anomaly detection** — Ch. 06
 - **application-consistent backup** — Ch. 08
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **auxiliary copy** — Ch. 05
 
 ## B

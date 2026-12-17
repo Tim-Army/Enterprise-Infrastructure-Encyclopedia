@@ -68,6 +68,7 @@ cleanup instructions.
 7. [Inline Bypass, TLS Decryption, and Production Safety](chapters/07-inline-bypass-tls-decryption-and-production-safety.md) — inline network and tool groups, heartbeat, fail-open/fail-closed, maintenance mode, and Precryption.
 8. [Hybrid Cloud Visibility, Automation, APIs, and Integrations](chapters/08-hybrid-cloud-visibility-automation-apis-and-integrations.md) — the GigaVUE-FM REST API, Terraform and Ansible patterns, elastic V Series scaling, and SIEM/ITSM integration.
 9. [Operations, Troubleshooting, Training, and Enterprise Capstone](chapters/09-operations-troubleshooting-training-and-enterprise-capstone.md) — day-2 operations, a structured troubleshooting methodology, the Gigamon Certified Professional path, and an integrated capstone lab.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -7,6 +7,7 @@ for term definitions and the [master index](../../INDEX.md) for
 cross-volume topics.
 
 - **Adjacency-SID** — [Chapter 04](chapters/04-mpls-and-segment-routing-transport.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **BFD (fast failure detection)** — [Chapter 05](chapters/05-traffic-engineering-and-fast-restoration.md)
 - **BGP path selection and best-path** — [Chapter 03](chapters/03-bgp-for-service-providers-design-policy-and-scale.md)
 - **Certification track structure (SPCOR + concentrations)** — [Chapter 01](chapters/01-service-provider-architecture-and-the-ios-xr-operating-model.md); [README](README.md)

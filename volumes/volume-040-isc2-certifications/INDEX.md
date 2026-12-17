@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **AI Security certification (in development)** — [Chapter 09](chapters/09-keeping-the-isc2-program-current-and-career-paths.md)
 - **ALE / SLE (Annualized / Single Loss Expectancy)** — [Chapter 04](chapters/04-certified-information-systems-security-professional-cissp.md)
 - **Annual Maintenance Fee (AMF)** — [Chapter 01](chapters/01-the-isc2-certification-program.md), [Chapter 09](chapters/09-keeping-the-isc2-program-current-and-career-paths.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Associate of ISC2** — [Chapter 01](chapters/01-the-isc2-certification-program.md), [Chapter 04](chapters/04-certified-information-systems-security-professional-cissp.md)
 - **Authorization to Operate (ATO)** — [Chapter 07](chapters/07-certified-in-governance-risk-and-compliance-cgrc.md)
 - **CAP → CGRC rename** — [Chapter 07](chapters/07-certified-in-governance-risk-and-compliance-cgrc.md), [Chapter 09](chapters/09-keeping-the-isc2-program-current-and-career-paths.md)

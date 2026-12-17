@@ -8,6 +8,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Airwall Agent** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 06](chapters/06-the-hip-overlay-and-cloaking.md)
 - **Airwall Conductor** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 07](chapters/07-overlay-microsegmentation.md)
 - **Airwall Gateway** — [Chapter 08](chapters/08-airwall-gateway-for-the-plc.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Bill of materials** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Break-glass rollback** — [Chapter 09](chapters/09-operations-troubleshooting-teardown.md)
 - **Cloaking (dark underlay)** — [Chapter 06](chapters/06-the-hip-overlay-and-cloaking.md), [Chapter 07](chapters/07-overlay-microsegmentation.md)

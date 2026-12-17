@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **anyhow / thiserror** — [Chapter 04](chapters/04-error-handling.md)
 - **Arc<Mutex> (shared state)** — [Chapter 07](chapters/07-concurrency-and-async.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **async / tokio** — [Chapter 07](chapters/07-concurrency-and-async.md)
 - **Borrowing (&, &mut)** — [Chapter 02](chapters/02-ownership-borrowing-and-lifetimes.md)
 - **Cargo / crates.io** — [Chapter 01](chapters/01-rust-for-systems-and-infrastructure-setup-and-cargo.md), [Chapter 09](chapters/09-testing-packaging-and-keeping-current.md)

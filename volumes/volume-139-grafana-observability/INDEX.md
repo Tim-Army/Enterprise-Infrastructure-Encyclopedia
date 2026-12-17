@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **Alloy (collector)** — Ch. 02
 - **alert rules / evaluation interval** — Ch. 08
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **assessment-gated badges** — Ch. 01, 09
 - **audience-driven dashboard design** — Ch. 07
 

@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Access Gateway (OAG)** — [Chapter 08](chapters/08-workflows-access-gateway-and-governance.md)
 - **Adaptive MFA** — [Chapter 04](chapters/04-administrator-security-mfa-and-policies.md)
 - **API Access Management (OAuth scopes)** — [Chapter 06](chapters/06-consultant-and-api-access-management.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Auth0 / Customer Identity Cloud (CIC)** — [Chapter 01](chapters/01-the-okta-certification-program.md), [Chapter 07](chapters/07-developer-and-auth0-customer-identity.md)
 - **Authentication / sign-on policies** — [Chapter 04](chapters/04-administrator-security-mfa-and-policies.md)
 - **Board-defense exam** — [Chapter 09](chapters/09-technical-architect-currency-and-career.md)

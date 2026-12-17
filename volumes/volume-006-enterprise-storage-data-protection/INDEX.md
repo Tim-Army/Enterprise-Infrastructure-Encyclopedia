@@ -12,6 +12,7 @@ introduced or covered in depth. See also the
 - **ANA (Asymmetric Namespace Access)** — [Chapter 04, Theory and Architecture](chapters/04-host-storage-integration-and-multipathing.md)
 - **Application-consistent vs. crash-consistent capture** — [Chapter 05, Theory and Architecture](chapters/05-backup-architecture-and-data-protection-policy.md); [Chapter 06, Theory and Architecture](chapters/06-snapshots-replication-and-continuous-data-protection.md)
 - **Array front-end/back-end architecture** — [Chapter 02, Theory and Architecture](chapters/02-block-storage-and-storage-area-networks.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Backup catalog** — [Chapter 05, Theory and Architecture](chapters/05-backup-architecture-and-data-protection-policy.md)
 - **Backup software architecture (source, proxy, catalog, target)** — [Chapter 05, Theory and Architecture](chapters/05-backup-architecture-and-data-protection-policy.md)
 - **Backup types (full, incremental, differential, incremental-forever, synthetic full)** — [Chapter 05, Theory and Architecture](chapters/05-backup-architecture-and-data-protection-policy.md)

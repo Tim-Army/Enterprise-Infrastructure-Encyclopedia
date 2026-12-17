@@ -46,6 +46,7 @@ labs and knowledge checks.
 7. [Recording and Alerting Rules](chapters/07-recording-and-alerting-rules.md) — rules, `for`, labels/annotations, unit tests.
 8. [Alertmanager](chapters/08-alertmanager.md) — routing, grouping, inhibition, silences.
 9. [Storage, Scaling, and Keeping Current](chapters/09-storage-scaling-and-keeping-current.md) — TSDB, remote write, snapshots, releases.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

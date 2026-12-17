@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **Active Directory attack paths** — Ch. 04
 - **agentic AI risk** — Ch. 08
 - **AI/LLM security** — Ch. 08
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **attack-path graph** — Ch. 04
 - **authorization / ethics** — Ch. 01, 03, 09
 

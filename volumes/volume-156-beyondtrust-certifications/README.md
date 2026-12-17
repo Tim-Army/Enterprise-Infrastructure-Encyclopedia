@@ -44,6 +44,7 @@ static passwords with brokered, monitored, time-bounded, just-in-time access.
 | 07 | [AD Bridge](chapters/07-ad-bridge.md) | 7.1 |
 | 08 | [Entitle — Cloud and SaaS Just-in-Time Access](chapters/08-entitle.md) | 8.1 |
 | 09 | [Choosing Your BeyondTrust/PAM Path](chapters/09-choosing-your-beyondtrust-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

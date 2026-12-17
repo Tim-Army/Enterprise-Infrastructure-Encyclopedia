@@ -50,6 +50,7 @@ knowledge checks.
 7. [Developer and Auth0 Customer Identity](chapters/07-developer-and-auth0-customer-identity.md) — OIDC flows, hooks, Actions, Organizations.
 8. [Workflows, Access Gateway, and Identity Governance](chapters/08-workflows-access-gateway-and-governance.md) — automation, on-prem SSO, OIG.
 9. [Technical Architect, Currency, and Career](chapters/09-technical-architect-currency-and-career.md) — design, board defense, renewal.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -10,6 +10,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## C
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **classification (data)** — Ch. 05
 - **compliance state (SLA)** — Ch. 02
 - **control plane vs data plane** — Ch. 02

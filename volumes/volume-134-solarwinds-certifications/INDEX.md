@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **agent vs agentless** — Ch. 02
 - **alert fatigue** — Ch. 07
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **availability / error budget** — Ch. 03
 - **average vs percentile** — Ch. 08
 

@@ -51,6 +51,7 @@ hands-on labs and knowledge checks.
 7. [Certified Cybersecurity Operations Analyst (CCOA)](chapters/07-certified-cybersecurity-operations-analyst-ccoa.md) — the hands-on SOC-analyst credential; five domains, hybrid exam.
 8. [Advanced in AI — AAIA, AAISM, and AAIR](chapters/08-advanced-in-ai-aaia-aaism-aair.md) — AI audit, AI security management, and AI risk.
 9. [CMMC Roles, Certificates, and Keeping Current](chapters/09-cmmc-certificates-and-keeping-current.md) — the CMMC ecosystem, certificate programs, CPE, and career paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

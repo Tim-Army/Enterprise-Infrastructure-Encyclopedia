@@ -8,6 +8,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Agentforce Specialist / AI** — [Chapter 08](chapters/08-agentforce-and-ai.md)
 - **Apex** — [Chapter 05](chapters/05-platform-developer-apex-and-lwc.md)
 - **Application Architect** — [Chapter 07](chapters/07-architect-application-and-system.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Certified Technical Architect (CTA)** — [Chapter 07](chapters/07-architect-application-and-system.md)
 - **Consultant clouds (Sales/Service/Experience)** — [Chapter 06](chapters/06-consultant-clouds.md)
 - **Data Cloud (grounding)** — [Chapter 08](chapters/08-agentforce-and-ai.md)

@@ -52,6 +52,7 @@ knowledge checks.
 7. [Web Application and Container Security](chapters/07-web-app-and-container-security.md) — TotalAppSec/WAS, Container Security, FIM.
 8. [TotalCloud and EDR](chapters/08-totalcloud-and-edr.md) — CSPM/CNAPP, toxic combinations, endpoint detection/response.
 9. [Automation, Currency, and Career](chapters/09-automation-currency-and-career.md) — QFlow, CAR, QQL/API, renewal.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

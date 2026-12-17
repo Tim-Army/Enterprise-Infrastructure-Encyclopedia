@@ -19,6 +19,7 @@ introduced or covered in depth. See also the
 - **App-ID** — [Chapter 01, Theory and Architecture](chapters/01-cybersecurity-apprentice-foundations.md); [Chapter 05, Theory and Architecture](chapters/05-application-identity-threat-and-data-security-policy.md)
 - **Application dependencies (App-ID)** — [Chapter 05, Theory and Architecture](chapters/05-application-identity-threat-and-data-security-policy.md)
 - **Application override** — [Chapter 05, Theory and Architecture / Security and Best Practices](chapters/05-application-identity-threat-and-data-security-policy.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Bootstrap package (init-cfg.txt, bootstrap.xml)** — [Chapter 03, Theory and Architecture / Implementation and Automation](chapters/03-vm-series-deployment-licensing-and-bootstrap.md)
 - **BYOL / PAYG / flexible vCPU licensing** — [Chapter 03, Theory and Architecture](chapters/03-vm-series-deployment-licensing-and-bootstrap.md)
 - **Candidate vs. running configuration** — [Chapter 01, Implementation and Automation](chapters/01-cybersecurity-apprentice-foundations.md)

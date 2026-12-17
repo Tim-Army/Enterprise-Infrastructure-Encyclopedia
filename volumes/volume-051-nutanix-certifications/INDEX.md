@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **acli (Acropolis CLI)** — [Chapter 02](chapters/02-nca-nutanix-certified-associate.md), [Chapter 03](chapters/03-ncp-mci-multicloud-infrastructure.md)
 - **AHV / AOS / Prism** — [Chapter 01](chapters/01-the-nutanix-certification-program.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Data Lens** — [Chapter 06](chapters/06-ncp-us-unified-storage.md)
 - **Data protection (async/NearSync/Metro)** — [Chapter 08](chapters/08-ncm-mci-master-multicloud-infrastructure.md)
 - **Design exercises (RCAR, logical, physical)** — [Chapter 09](chapters/09-ncx-mci-expert-design.md)

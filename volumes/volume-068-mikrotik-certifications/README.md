@@ -42,6 +42,7 @@ knowledge checks.
 7. [MTCINE — Inter-networking](chapters/07-mtcine-internetworking.md) — BGP (v7), MPLS, VPLS.
 8. [Security, Switching, and IPv6 (MTCSE, MTCSWE, MTCIPv6E)](chapters/08-mtcse-switching-and-ipv6.md) — hardening/IPsec, VLANs, IPv6.
 9. [Automation, Currency, and Career Paths](chapters/09-automation-currency-and-career.md) — REST API, scripting, Ansible, recert.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -42,6 +42,7 @@ per-project cost into a compounding organizational asset.
 | 07 | [Deploying and Managing APIs](chapters/07-deploying-and-managing.md) | 7.1 |
 | 08 | [Hyperautomation and Catalyst](chapters/08-hyperautomation-and-catalyst.md) | 8.1 |
 | 09 | [Choosing Your MuleSoft Path](chapters/09-choosing-your-mulesoft-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

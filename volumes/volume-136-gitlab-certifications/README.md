@@ -45,6 +45,7 @@ Its place on the encyclopedia's platform shelf is the **integrated** counterpart
 | 07 | [GitLab Duo and the Agent Platform](chapters/07-gitlab-duo-and-the-agent-platform.md) | 7.1–7.3 |
 | 08 | [Runners, Scaling, and Administration](chapters/08-runners-scaling-and-administration.md) | 8.1–8.3 |
 | 09 | [Choosing a Certification, Currency, and Career](chapters/09-choosing-a-certification-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

@@ -46,6 +46,7 @@ labs and knowledge checks.
 7. [Secrets with Ansible Vault](chapters/07-secrets-with-ansible-vault.md) — encrypting vars and files.
 8. [Testing and Quality](chapters/08-testing-and-quality.md) — ansible-lint, syntax-check, assert, Molecule.
 9. [Scaling, AWX, and Keeping Current](chapters/09-scaling-awx-and-keeping-current.md) — forks/strategies, AWX/AAP, execution environments.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

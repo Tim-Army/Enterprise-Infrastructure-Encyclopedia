@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **adoption (as security metric)** — Ch. 02, 04
 - **AI-generated code** — Ch. 07
 - **AI Security University Program** — Ch. 01, 09
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **ASPM (application security posture)** — Ch. 08
 - **agentic applications / excessive agency** — Ch. 07
 

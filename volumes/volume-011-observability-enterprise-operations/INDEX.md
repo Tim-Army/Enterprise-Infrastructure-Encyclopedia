@@ -11,6 +11,7 @@ the topic is introduced or covered in depth. See also the
 - **Alert fatigue (quantitative measurement)** — [Chapter 06, Theory and Architecture](chapters/06-actionable-alerting-on-call-and-operations-centers.md)
 - **Alertmanager grouping, inhibition, and silencing** — [Chapter 06, Theory and Architecture / Implementation and Automation](chapters/06-actionable-alerting-on-call-and-operations-centers.md)
 - **Anomaly detection (failure modes)** — [Chapter 09, Theory and Architecture](chapters/09-operational-automation-analytics-and-continual-improvement.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Auto-remediation guardrails (rate limiting, dry-run, audit trail)** — [Chapter 09, Theory and Architecture](chapters/09-operational-automation-analytics-and-continual-improvement.md)
 - **Autoscaler thrashing** — [Chapter 08, Theory and Architecture / Validation and Troubleshooting](chapters/08-capacity-performance-and-cost-aware-operations.md)
 - **Baggage (W3C specification)** — [Chapter 02, Theory and Architecture](chapters/02-telemetry-architecture-instrumentation-and-pipelines.md)

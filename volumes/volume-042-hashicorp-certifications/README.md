@@ -50,6 +50,7 @@ hands-on labs and knowledge checks.
 5. [Vault Operations Professional](chapters/05-vault-operations-professional.md) — production Vault operations, lab-based; eight objectives.
 6. [Consul and the Wider HashiCorp Stack](chapters/06-consul-and-the-wider-hashicorp-stack.md) — service discovery and mesh (Consul Associate retired 15 July 2026) plus Nomad, Packer, and Boundary.
 7. [Keeping the HashiCorp Program Current and Career Paths](chapters/07-keeping-the-hashicorp-program-current-and-career-paths.md) — recertification, version bumps, retirements, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

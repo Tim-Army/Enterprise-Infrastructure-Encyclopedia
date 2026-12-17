@@ -59,6 +59,7 @@ cleanup instructions.
 7. [Application Protocol, TLS, and Service-Response Analysis](chapters/07-application-protocol-tls-and-service-response-analysis.md) — HTTP/1.1 and HTTP/2 dissection, TLS 1.2/1.3 handshake analysis, TLS decryption with session-key logs, and service response-time measurement.
 8. [Security Investigation, Command-Line Analysis, and Automation](chapters/08-security-investigation-command-line-analysis-and-automation.md) — `tshark` scripting, attack-pattern detection, `editcap`/`mergecap`/`capinfos`, structured export, and capture sanitization.
 9. [WCA-101 Certification Readiness and Enterprise Capstone](chapters/09-wca-101-certification-readiness-and-enterprise-capstone.md) — certification domain mapping, a personal readiness checklist, and an integrated enterprise capstone lab spanning every prior chapter.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

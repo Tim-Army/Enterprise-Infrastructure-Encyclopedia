@@ -42,6 +42,7 @@ engineering AI-driven automation.
 | 07 | [Agentic Process Automation and AI Agent Studio](chapters/07-agentic-process-automation.md) | 7.1 |
 | 08 | [Process Discovery, Bot Insight, and the CoE](chapters/08-process-discovery-and-coe.md) | 8.1 |
 | 09 | [Choosing Your Automation Anywhere Path](chapters/09-choosing-your-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

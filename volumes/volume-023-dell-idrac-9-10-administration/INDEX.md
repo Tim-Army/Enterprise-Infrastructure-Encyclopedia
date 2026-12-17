@@ -9,6 +9,7 @@ is introduced or covered in depth. See also the
 - **Active Directory integration (standard/extended schema)** — [Chapter 04, Theory and Architecture / Implementation and Automation](chapters/04-identity-certificates-security-and-compliance.md)
 - **AC power cycle (full)** — [Chapter 02, Theory and Architecture / Implementation and Automation](chapters/02-configuration-restart-factory-reset-full-power-cycle-and-recovery.md)
 - **Alerting (SNMP, email, Redfish eventing)** — [Chapter 06, Theory and Architecture / Implementation and Automation](chapters/06-hardware-health-power-thermal-logs-and-support.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Attribute Registry** — [Chapter 01, Implementation and Automation](chapters/01-architecture-generations-licensing-and-first-access.md); [Chapter 09, Validation and Troubleshooting](chapters/09-racadm-redfish-openmanage-automation-and-capstone-operations.md)
 - **BIOS firmware update** — [Chapter 08, Theory and Architecture / Implementation and Automation](chapters/08-firmware-idrac-bios-lifecycle-controller-and-platform-updates.md)
 - **BOSS (Boot Optimized Storage Solution)** — [Chapter 07, Theory and Architecture](chapters/07-storage-arrays-boss-raid-configuration-and-maintenance.md)

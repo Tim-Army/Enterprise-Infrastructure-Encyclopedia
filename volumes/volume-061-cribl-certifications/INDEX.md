@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXI — Cribl Certification Tracks**.
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CC Admin - Edge** — [Chapter 05](chapters/05-cc-admin-edge-nodes-fleets-and-collection.md)
 - **CC Admin - Stream** — [Chapter 03](chapters/03-cc-admin-stream-sources-routes-and-pipelines.md), [Chapter 04](chapters/04-cc-admin-stream-functions-packs-and-optimization.md)
 - **CC Engineer** — [Chapter 06](chapters/06-cc-engineer-solution-design-and-optimization.md)

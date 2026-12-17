@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Aggregates / prefixes / IP addresses** — [Chapter 04](chapters/04-ipam-prefixes-addresses-vlans-and-vrfs.md)
 - **Ansible dynamic inventory** — [Chapter 09](chapters/09-integration-plugins-and-keeping-current.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Cabling and tracing** — [Chapter 03](chapters/03-dcim-interfaces-cabling-and-power.md)
 - **Change log (audit)** — [Chapter 08](chapters/08-operations-permissions-change-logging-and-upgrades.md)
 - **Circuits and providers** — [Chapter 05](chapters/05-virtualization-circuits-and-tenancy.md)

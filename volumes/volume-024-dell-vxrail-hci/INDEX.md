@@ -10,6 +10,7 @@ is introduced or covered in depth. See also the
 - **All-flash vs. hybrid node configuration** — [Chapter 01, Theory and Architecture](chapters/01-hci-architecture-vxrail-positioning-and-platform-models.md)
 - **Ansible collection for VxRail** — [Chapter 08, Theory and Architecture](chapters/08-vxrail-api-automation-and-ecosystem-integrations.md)
 - **API versioning (per-endpoint)** — [Chapter 08, Theory and Architecture / Validation and Troubleshooting](chapters/08-vxrail-api-automation-and-ecosystem-integrations.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Asynchronous write operations** — [Chapter 08, Theory and Architecture / Implementation and Automation](chapters/08-vxrail-api-automation-and-ecosystem-integrations.md)
 - **Backup, distinct from availability** — [Chapter 07, Theory and Architecture](chapters/07-availability-stretched-clusters-and-data-protection.md)
 - **Baseline, post-deployment** — [Chapter 03, Implementation and Automation](chapters/03-vxrail-manager-deployment-and-first-run-configuration.md)

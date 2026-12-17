@@ -57,6 +57,7 @@ because every lab runs against a billable Google Cloud project.
 7. [Security Professionals — Cloud Security Engineer and Security Operations Engineer](chapters/07-security-professionals-cloud-security-engineer-and-security-operations-engineer.md) — building controls versus working alerts, CMEK, and VPC Service Controls as the exfiltration control IAM cannot provide.
 8. [Data and ML Professionals — Data Engineer, Database Engineer, and Machine Learning Engineer](chapters/08-data-and-ml-professionals-data-engineer-database-engineer-and-machine-learning-engineer.md) — BigQuery's cost model, choosing a database, Spanner's distinctive combination, and MLOps over modeling.
 9. [Certification Operations and Keeping the Program Current](chapters/09-certification-operations-and-keeping-the-program-current.md) — portfolio economics, why drift is harder to detect without exam codes, and the four-step currency check.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

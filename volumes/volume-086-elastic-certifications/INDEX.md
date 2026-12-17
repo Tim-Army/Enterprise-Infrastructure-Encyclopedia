@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Aggregations (metric/bucket)** — [Chapter 04](chapters/04-certified-engineer-ingest-and-search.md)
 - **APM / RUM** — [Chapter 07](chapters/07-observability-apm-ml-alerting.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Certified Analyst** — [Chapter 05](chapters/05-certified-analyst-kibana-analysis.md)
 - **Certified Engineer** — [Chapter 03](chapters/03-certified-engineer-data-management.md), [Chapter 04](chapters/04-certified-engineer-ingest-and-search.md)
 - **Certified Observability Engineer** — [Chapter 06](chapters/06-observability-metrics-logs-uptime.md), [Chapter 07](chapters/07-observability-apm-ml-alerting.md)

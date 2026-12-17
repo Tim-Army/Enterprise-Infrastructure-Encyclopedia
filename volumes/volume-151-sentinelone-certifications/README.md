@@ -43,6 +43,7 @@ correlation, and recovery free analysts to do judgment, hunting, and oversight.
 | 07 | [Purple AI and the AI SOC](chapters/07-purple-ai-and-the-ai-soc.md) | 7.1–7.2 |
 | 08 | [Deployment, Policy, and Administration](chapters/08-deployment-policy-and-administration.md) | 8.1 |
 | 09 | [Choosing Your SentinelOne Path](chapters/09-choosing-your-sentinelone-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

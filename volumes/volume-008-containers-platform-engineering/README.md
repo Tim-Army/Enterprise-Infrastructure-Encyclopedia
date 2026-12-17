@@ -57,6 +57,7 @@ expected results, a negative test, and cleanup instructions.
 7. [Cloud-Native Delivery, GitOps, and Software Supply Chains](chapters/07-cloud-native-delivery-gitops-and-software-supply-chains.md) — Helm and Kustomize, GitOps reconciliation with Argo CD and Flux, progressive delivery with Argo Rollouts/Flagger, and SLSA-aligned supply chain provenance and enforcement.
 8. [Internal Developer Platforms and Platform Products](chapters/08-internal-developer-platforms-and-platform-products.md) — platform engineering and golden paths, CRDs and the operator pattern, Crossplane composite resources, Backstage software catalogs, and multi-tenancy models.
 9. [Platform Observability, Reliability, and Lifecycle Operations](chapters/09-platform-observability-reliability-and-lifecycle-operations.md) — the Prometheus metrics stack, OpenTelemetry tracing, platform SLOs and error-budget alerting, chaos engineering, Cluster API fleet upgrades, and Kubernetes cost attribution.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

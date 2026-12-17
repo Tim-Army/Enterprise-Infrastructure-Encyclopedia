@@ -64,6 +64,7 @@ cleanup instructions.
 7. [DNS, NTP, DHCP, Web, Database, and Common Server Services](chapters/07-dns-ntp-dhcp-web-database-and-common-server-services.md) — BIND9 and systemd-resolved, chrony, Kea DHCP, Apache2/Nginx with Let's Encrypt, and MariaDB/PostgreSQL.
 8. [Docker, LXD, Canonical Kubernetes, and OpenShift Interoperability](chapters/08-docker-lxd-canonical-kubernetes-and-openshift-interoperability.md) — Docker Engine, LXD system containers, Canonical Kubernetes, and building container images that run correctly under OpenShift's default security constraints.
 9. [Cloud-init, MAAS, Juju, Ansible, Landscape, Operations, and Capstone](chapters/09-cloud-init-maas-juju-ansible-landscape-operations-and-capstone.md) — cloud-init internals, MAAS bare-metal provisioning, Juju charms and bundles, Ansible fleet management, Landscape operations, and a capstone lab integrating the full stack.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

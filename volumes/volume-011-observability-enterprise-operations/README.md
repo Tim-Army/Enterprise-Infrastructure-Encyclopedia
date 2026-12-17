@@ -73,6 +73,7 @@ a POSIX shell without requiring production or cloud access.
 7. [Service Management, Incident, Problem, and Change Operations](chapters/07-service-management-incident-problem-and-change-operations.md) — incident versus problem versus change management, major incident command structure, blameless postmortems, root cause analysis, and change risk classification.
 8. [Capacity, Performance, and Cost-Aware Operations](chapters/08-capacity-performance-and-cost-aware-operations.md) — capacity forecasting, load/stress/soak testing, Kubernetes HPA/KEDA autoscaling, and FinOps showback/chargeback/unit economics.
 9. [Operational Automation, Analytics, and Continual Improvement](chapters/09-operational-automation-analytics-and-continual-improvement.md) — toil classification, runbook automation/ChatOps/closed-loop remediation guardrails, MTTA/MTTR trending, anomaly detection's role, and the continual improvement loop.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

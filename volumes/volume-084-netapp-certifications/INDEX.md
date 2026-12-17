@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Aggregate / RAID-DP / RAID-TEC** — [Chapter 02](chapters/02-technology-solutions-and-foundations.md)
 - **AI Expert / AI Data Infrastructure (ONTAP AI)** — [Chapter 09](chapters/09-ai-cyber-resilience-and-career.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **AutoSupport (ASUP) / Active IQ** — [Chapter 07](chapters/07-installation-and-support.md)
 - **Autonomous Ransomware Protection (ARP)** — [Chapter 09](chapters/09-ai-cyber-resilience-and-career.md)
 - **Cluster / HA pair** — [Chapter 01](chapters/01-the-netapp-certification-program.md), [Chapter 02](chapters/02-technology-solutions-and-foundations.md)

@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **argparse** — [Chapter 06](chapters/06-building-cli-tools.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **asyncio** — [Chapter 07](chapters/07-concurrency-for-io-bound-automation.md)
 - **click** — [Chapter 06](chapters/06-building-cli-tools.md)
 - **Comprehensions** — [Chapter 02](chapters/02-core-language-for-automation.md)

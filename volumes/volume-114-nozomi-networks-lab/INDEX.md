@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume CXIV — Nozomi Networks Build-It-Yourse
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Assertion (custom rule)** — [Chapter 08](chapters/08-vantage-scale-and-boundary.md)
 - **Behavioral / process baseline** — [Chapter 04](chapters/04-behavioral-baseline.md), [Chapter 06](chapters/06-process-anomaly-detection.md)
 - **Function-aware policy (read vs write)** — [Chapter 04](chapters/04-behavioral-baseline.md), [Chapter 05](chapters/05-function-aware-segmentation.md)

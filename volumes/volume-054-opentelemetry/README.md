@@ -44,6 +44,7 @@ labs and knowledge checks.
 7. [OTLP, Exporting, and Sampling](chapters/07-otlp-exporting-and-sampling.md) — transports, exporters, and head/tail sampling.
 8. [Deployment Patterns and Kubernetes](chapters/08-deployment-patterns-and-kubernetes.md) — agent/gateway and the Operator.
 9. [Profiles and Keeping Current](chapters/09-profiles-and-keeping-current.md) — the profiles signal, stability, and releases.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

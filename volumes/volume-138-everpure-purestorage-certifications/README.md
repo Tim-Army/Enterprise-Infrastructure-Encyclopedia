@@ -48,6 +48,7 @@ material converging on [Rubrik CXXX](../volume-130-rubrik-certifications/README.
 | 07 | [Cyber Resilience](chapters/07-cyber-resilience.md) | 7.1–7.3 |
 | 08 | [Portworx and Cloud-Native Storage](chapters/08-portworx-and-cloud-native-storage.md) | 8.1–8.3 |
 | 09 | [Choosing a Level, Recertification, and Career](chapters/09-choosing-a-level-recertification-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

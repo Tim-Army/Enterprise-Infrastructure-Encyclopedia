@@ -14,6 +14,7 @@ topics.
 - **`ansible-lint`** — [Chapter 03, Implementation and Automation](chapters/03-configuration-management-and-desired-state-convergence.md)
 - **`ansible-vault`** — [Chapter 06, Theory and Architecture](chapters/06-automation-identity-secrets-and-privileged-execution.md)
 - **AppRole authentication (Vault)** — [Chapter 06, Implementation and Automation](chapters/06-automation-identity-secrets-and-privileged-execution.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Automation maturity curve** — [Chapter 01, Theory and Architecture](chapters/01-automation-operating-models-and-engineering-foundations.md)
 - **Automation supply chain (stages and attack surface)** — [Chapter 08, Theory and Architecture](chapters/08-automation-security-governance-and-supply-chains.md)
 - **Backup and restore drills (Vault, Terraform state, AAP)** — [Chapter 09, Design Considerations / Hands-On Lab](chapters/09-automation-observability-reliability-and-lifecycle-operations.md)

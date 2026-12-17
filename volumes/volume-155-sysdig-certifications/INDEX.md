@@ -4,6 +4,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## C
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CDR (cloud detection and response)** — Ch. 05
 - **CIEM (cloud infrastructure entitlement management)** — Ch. 07
 - **CNAPP (unified)** — Ch. 01, 08

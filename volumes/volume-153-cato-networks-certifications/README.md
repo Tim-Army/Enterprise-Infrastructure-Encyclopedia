@@ -41,6 +41,7 @@ in a single pass, replaces the point-product stack with its gaps and its backhau
 | 07 | [ZTNA — Zero Trust Network Access](chapters/07-ztna-zero-trust-network-access.md) | 7.1 |
 | 08 | [SSE and Advanced Security](chapters/08-sse-and-advanced-security.md) | 8.1 |
 | 09 | [Choosing Your Cato/SASE Path](chapters/09-choosing-your-cato-sase-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

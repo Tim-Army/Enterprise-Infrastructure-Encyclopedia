@@ -54,6 +54,7 @@ hands-on labs and knowledge checks.
 7. [Certified in Governance, Risk and Compliance (CGRC)](chapters/07-certified-in-governance-risk-and-compliance-cgrc.md) — the RMF and authorization credential, formerly CAP; seven domains.
 8. [Certified Secure Software Lifecycle Professional (CSSLP)](chapters/08-certified-secure-software-lifecycle-professional-csslp.md) — secure software across the SDLC; eight domains including software supply chain.
 9. [Keeping the ISC2 Program Current and Career Paths](chapters/09-keeping-the-isc2-program-current-and-career-paths.md) — CPE/AMF, the Code of Ethics, outline refreshes, the AI Security certification, and DoD 8140 mapping.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXXXIX — GitHub Certification Tracks**
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Audit log** — [Chapter 07](chapters/07-github-administration.md)
 - **Branch protection / rulesets** — [Chapter 07](chapters/07-github-administration.md)
 - **CodeQL code scanning** — [Chapter 06](chapters/06-github-advanced-security.md)

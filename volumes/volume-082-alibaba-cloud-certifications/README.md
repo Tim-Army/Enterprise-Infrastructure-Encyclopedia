@@ -47,6 +47,7 @@ knowledge checks.
 7. [Cloud Native](chapters/07-cloud-native.md) — ACK, kubectl, Function Compute.
 8. [ACE Expert and Machine Learning](chapters/08-ace-expert-and-machine-learning.md) — multi-region DR, PAI, responsible AI.
 9. [Certification Prep, Currency, and Career](chapters/09-certification-prep-currency-and-career.md) — Academy prep, two-year currency.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

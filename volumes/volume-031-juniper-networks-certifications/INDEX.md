@@ -7,6 +7,7 @@ is introduced or covered in depth. See also the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **AppSecure and IDP (SRX services)** — [Chapter 04](chapters/04-juniper-security-srx-from-jncia-sec-to-jncip-sec.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Candidate configuration and commit model** — [Chapter 01](chapters/01-junos-os-foundations-and-the-jncia-junos.md)
 - **Chassis cluster (SRX high availability)** — [Chapter 04](chapters/04-juniper-security-srx-from-jncia-sec-to-jncip-sec.md)
 - **Design method and deliverables (HLD/LLD)** — [Chapter 08](chapters/08-network-design-and-the-jncia-design.md)

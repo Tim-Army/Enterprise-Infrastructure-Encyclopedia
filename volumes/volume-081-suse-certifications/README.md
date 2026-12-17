@@ -49,6 +49,7 @@ knowledge checks.
 7. [Rancher and Kubernetes](chapters/07-rancher-and-kubernetes.md) — RKE2/K3s, kubectl, Helm, RBAC.
 8. [Longhorn Storage and NeuVector Security](chapters/08-longhorn-storage-and-neuvector-security.md) — persistent volumes, defensive runtime protection.
 9. [Certification Prep, Currency, and Career](chapters/09-certification-prep-currency-and-career.md) — Questionmark prep, version currency.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

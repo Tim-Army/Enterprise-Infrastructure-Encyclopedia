@@ -49,6 +49,7 @@ knowledge checks.
 7. [Resource Management and Availability](chapters/07-resource-management-and-availability.md) — DRS, HA, vMotion unified data transport.
 8. [Lifecycle, Security, and Tanzu](chapters/08-lifecycle-security-and-tanzu.md) — image-based vLCM, TPM, availability zones.
 9. [Automation, Operations, and Keeping Current](chapters/09-automation-operations-and-keeping-current.md) — PowerCLI/govc/API, updates, VCF.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

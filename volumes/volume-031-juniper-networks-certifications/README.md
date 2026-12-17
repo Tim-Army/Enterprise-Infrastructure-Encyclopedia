@@ -66,6 +66,7 @@ that page is the authority this volume defers to.
 7. [Mist AI and the AI-Driven Enterprise](chapters/07-mist-ai-and-the-ai-driven-enterprise.md)
 8. [Network Design and the JNCIA-Design](chapters/08-network-design-and-the-jncia-design.md)
 9. [JNCIE Lab Readiness and Certification Operations](chapters/09-jncie-lab-readiness-and-certification-operations.md)
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Track-to-chapter alignment
 

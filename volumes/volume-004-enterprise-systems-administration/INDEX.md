@@ -11,6 +11,7 @@ is introduced or covered in depth. See also the
 - **Ansible (push configuration management)** — [Chapter 06, Theory and Architecture](chapters/06-configuration-software-and-patch-management.md)
 - **Ansible Vault** — [Chapter 06, Design Considerations / Security and Best Practices](chapters/06-configuration-software-and-patch-management.md)
 - **ansible-pull** — [Chapter 06, Implementation and Automation](chapters/06-configuration-software-and-patch-management.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **auditd** — [Chapter 08, Theory and Architecture / Implementation and Automation](chapters/08-systems-security-automation-and-compliance.md)
 - **Bastion / jump host** — [Chapter 01, Theory and Architecture](chapters/01-systems-administration-architecture-and-operating-model.md)
 - **Btrfs** — [Chapter 07, Theory and Architecture](chapters/07-storage-filesystems-and-data-services.md)

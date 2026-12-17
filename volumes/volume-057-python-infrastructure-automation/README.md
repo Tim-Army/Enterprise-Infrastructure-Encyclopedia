@@ -47,6 +47,7 @@ labs and knowledge checks.
 7. [Concurrency for I/O-bound Automation](chapters/07-concurrency-for-io-bound-automation.md) — threads, asyncio, bounding.
 8. [Testing and Quality](chapters/08-testing-and-quality.md) — pytest, fixtures, mocking, ruff/mypy.
 9. [Packaging, Distribution, and Keeping Current](chapters/09-packaging-distribution-and-keeping-current.md) — pyproject, wheels, pipx, versions.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

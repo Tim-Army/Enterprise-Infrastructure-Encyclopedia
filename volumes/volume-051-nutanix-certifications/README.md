@@ -51,6 +51,7 @@ hands-on labs (or design exercises) and knowledge checks.
 8. [NCM-MCI — Master Multicloud Infrastructure](chapters/08-ncm-mci-master-multicloud-infrastructure.md) — advanced admin, data protection, security, workloads.
 9. [NCX-MCI — Expert Design](chapters/09-ncx-mci-expert-design.md) — customer consultation, logical design, physical design.
 10. [Keeping the Nutanix Program Current and Career Paths](chapters/10-keeping-the-nutanix-program-current-and-career-paths.md) — renewal, versions, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

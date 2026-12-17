@@ -45,6 +45,7 @@ backups turn ransomware from a catastrophe into a recoverable event.
 | 07 | [AI-Powered Data Security](chapters/07-ai-powered-data-security.md) | 7.1 |
 | 08 | [NetBackup and the Veritas Portfolio](chapters/08-netbackup-and-veritas.md) | 8.1 |
 | 09 | [Choosing Your Cohesity Path](chapters/09-choosing-your-cohesity-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

@@ -57,6 +57,7 @@ no cloud account or credentials.
 7. [Hybrid and Multicloud Architecture](chapters/07-hybrid-and-multicloud-architecture.md) — hybrid vs. multicloud drivers, portability vs. active multi-provider redundancy, abstraction layer limits, cross-provider consistency, and edge computing as a hybrid extension.
 8. [Cloud Governance, Security, and FinOps](chapters/08-cloud-governance-security-and-finops.md) — continuous cloud security posture management, compliance control mapping to the shared responsibility model, the FinOps Inform/Optimize/Operate cycle, and cost allocation and commitment-discount management.
 9. [Cloud Automation, Observability, Resilience, and Lifecycle Operations](chapters/09-cloud-automation-observability-resilience-and-lifecycle-operations.md) — plan/apply pipeline separation, drift detection and reconciliation, monitoring vs. observability across metrics/logs/traces, chaos engineering, and resource lifecycle/decommissioning.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

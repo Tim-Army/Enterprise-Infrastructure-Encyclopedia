@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **AI track (provisional)** — Ch. 01, 07
 - **Ansible track / RHCE (EX294)** — Ch. 05
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **auditing (auditctl/ausearch)** — Ch. 04
 - **AlmaLinux / Rocky (free RHEL rebuilds)** — Ch. 01, 09
 

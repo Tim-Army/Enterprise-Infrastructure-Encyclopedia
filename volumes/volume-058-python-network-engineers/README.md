@@ -45,6 +45,7 @@ labs and knowledge checks.
 7. [Scaling with Nornir](chapters/07-scaling-with-nornir.md) — inventory, tasks, parallelism, plugins.
 8. [Testing and Validation](chapters/08-testing-and-validation.md) — pre/post checks, Genie diff, pytest.
 9. [CI/CD, Source of Truth, and Keeping Current](chapters/09-cicd-source-of-truth-and-keeping-current.md) — GitOps for networks.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -5,6 +5,7 @@ Tracks**. See also the [volume glossary](GLOSSARY.md) for term definitions and
 the [master index](../../INDEX.md) for cross-volume topics.
 
 - **Argo (Workflows, CD, Rollouts, Events) / CAPA** — [Chapter 08](chapters/08-delivery-and-policy-associates-capa-cgoa-cba-kca.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Backstage / CBA** — [Chapter 08](chapters/08-delivery-and-policy-associates-capa-cgoa-cba-kca.md)
 - **BGP and external networking (Cilium)** — [Chapter 07](chapters/07-networking-and-service-mesh-ica-and-cca.md)
 - **CKA (Certified Kubernetes Administrator)** — [Chapter 03](chapters/03-certified-kubernetes-administrator-cka.md)

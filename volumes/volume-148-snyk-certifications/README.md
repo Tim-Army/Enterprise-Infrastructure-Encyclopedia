@@ -43,6 +43,7 @@ across the whole application supply chain, beats exhaustive scanning that is ign
 | 07 | [AI and Secure Development](chapters/07-ai-and-secure-development.md) | 7.1–7.2 |
 | 08 | [Prioritization, Governance, and ASPM](chapters/08-prioritization-governance-and-aspm.md) | 8.1–8.2 |
 | 09 | [Choosing Your Snyk Path](chapters/09-choosing-your-snyk-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The program
 

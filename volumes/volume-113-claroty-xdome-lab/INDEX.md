@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Anomaly / deviation detection** — [Chapter 07](chapters/07-anomaly-detection-and-verification.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Asset inventory (passive)** — [Chapter 03](chapters/03-passive-discovery-and-baseline.md)
 - **Baseline curation / review** — [Chapter 04](chapters/04-flat-network-and-baseline-review.md)
 - **Communication baseline** — [Chapter 03](chapters/03-passive-discovery-and-baseline.md), [Chapter 05](chapters/05-virtual-zones-and-policy.md)

@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **Advanced Security** — Ch. 06
 - **Artifactory** — Ch. 01, 02
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Associate certifications** — Ch. 01, 09
 
 ## B

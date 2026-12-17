@@ -54,6 +54,7 @@ knowledge checks.
 7. [Veeam Recovery Orchestrator](chapters/07-veeam-recovery-orchestrator.md) — recovery plans, orchestrated DR testing, SureBackup.
 8. [Cyber Resilience and Security (VMCSE)](chapters/08-cyber-resilience-and-security.md) — immutability, malware/ransomware detection, Security and Compliance Analyzer, Zero Trust.
 9. [Certification Prep, Currency, and Career](chapters/09-certification-prep-currency-and-career.md) — VMCE+ and VMCSE prep, currency, career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

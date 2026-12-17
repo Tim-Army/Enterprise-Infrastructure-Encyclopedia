@@ -40,6 +40,7 @@ A theme runs through it: **model** (low-code), **orchestrate** (dynamic cases), 
 | 07 | [Pega Robotics and GenAI](chapters/07-robotics-and-genai.md) | 7.1 |
 | 08 | [The Business Architect and DCO](chapters/08-business-architect-and-dco.md) | 8.1 |
 | 09 | [Choosing Your Pega Path](chapters/09-choosing-your-pega-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

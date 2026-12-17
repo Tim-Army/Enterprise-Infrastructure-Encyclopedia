@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume XLII — HashiCorp Certification Tracks*
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Auto-unseal (KMS/HSM seal)** — [Chapter 05](chapters/05-vault-operations-professional.md)
 - **Authentication methods (Vault)** — [Chapter 04](chapters/04-vault-associate-003.md)
 - **Consul (service discovery, mesh, KV)** — [Chapter 06](chapters/06-consul-and-the-wider-hashicorp-stack.md)

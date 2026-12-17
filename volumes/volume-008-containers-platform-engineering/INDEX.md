@@ -12,6 +12,7 @@ introduced or covered in depth. See also the
 - **API aggregation** — [Chapter 02, Theory and Architecture](chapters/02-kubernetes-architecture-and-cluster-lifecycle.md)
 - **Argo CD** — [Chapter 07, Theory and Architecture / Implementation and Automation](chapters/07-cloud-native-delivery-gitops-and-software-supply-chains.md)
 - **Argo Rollouts** — [Chapter 07, Theory and Architecture / Implementation and Automation](chapters/07-cloud-native-delivery-gitops-and-software-supply-chains.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Backstage (software catalog, TechDocs, scaffolder)** — [Chapter 08, Theory and Architecture / Implementation and Automation](chapters/08-internal-developer-platforms-and-platform-products.md)
 - **Blue-green and canary rollout** — [Chapter 07, Theory and Architecture](chapters/07-cloud-native-delivery-gitops-and-software-supply-chains.md)
 - **Bound ServiceAccount tokens** — [Chapter 06, Theory and Architecture](chapters/06-kubernetes-identity-configuration-policy-and-security.md)

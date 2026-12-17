@@ -11,6 +11,7 @@ introduced or covered in depth. See also the
 - **Abort criteria (chaos experiments)** — [Chapter 05, Design Considerations / Implementation and Automation](chapters/05-resilience-testing-exercises-and-chaos-engineering.md)
 - **Active-active topology** — [Chapter 03, Theory and Architecture](chapters/03-high-availability-fault-tolerance-and-graceful-degradation.md)
 - **Active-passive topology** — [Chapter 03, Theory and Architecture](chapters/03-high-availability-fault-tolerance-and-graceful-degradation.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Asset lifecycle register** — [Chapter 08, Implementation and Automation](chapters/08-sustainable-infrastructure-and-resource-lifecycle.md)
 - **Backup types (full, incremental, differential, synthetic full)** — [Chapter 04, Theory and Architecture](chapters/04-backup-recovery-and-disaster-recovery-engineering.md)
 - **Bake time (staged rollout)** — [Chapter 06, Design Considerations](chapters/06-maintenance-patching-and-upgrade-engineering.md)

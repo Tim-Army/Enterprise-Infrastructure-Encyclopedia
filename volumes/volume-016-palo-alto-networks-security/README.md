@@ -56,6 +56,7 @@ test, and cleanup instructions.
 10. [The Cortex Platform and the Security Operations Track](chapters/10-cortex-platform-and-the-security-operations-track.md) — Cortex XSIAM/XDR/XSOAR/Xpanse and the role-based Security Operations track (Security Operations Professional and Architect; the analyst/engineer split).
 11. [Cortex XSIAM and XDR — Analyst and Engineer](chapters/11-cortex-xsiam-and-xdr-analyst-and-engineer.md) — causality-based investigation for analysts, data-source onboarding and detection engineering for engineers, and XQL across both.
 12. [XSOAR Automation and the Cloud Security Engineer](chapters/12-xsoar-automation-and-cloud-security-engineer.md) — XSOAR playbooks and the automation-trust ladder in the SOC, and the Cloud Security Engineer certification closing the Cloud Security track.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

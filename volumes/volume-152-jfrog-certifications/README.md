@@ -41,6 +41,7 @@ it becomes the point where security, reproducibility, and traceability are enfor
 | 07 | [High Availability and Disaster Recovery](chapters/07-high-availability-and-disaster-recovery.md) | 7.1 |
 | 08 | [The DevOps Pipeline and Distribution](chapters/08-the-devops-pipeline-and-distribution.md) | 8.1 |
 | 09 | [Choosing Your JFrog Path](chapters/09-choosing-your-jfrog-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

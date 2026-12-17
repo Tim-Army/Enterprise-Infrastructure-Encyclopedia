@@ -11,6 +11,7 @@ introduced or covered in depth. See also the
 - **AD-integrated DNS** — [Chapter 02, Theory and Architecture](chapters/02-integrated-identity-dns-time-and-core-services-lab.md)
 - **AD metadata cleanup** — [Chapter 09, Implementation and Automation](chapters/09-enterprise-resilience-and-lifecycle-capstone.md)
 - **Admission control (HA)** — [Chapter 04, Design Considerations](chapters/04-virtualization-storage-and-data-protection-lab.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Blameless postmortem** — [Chapter 08, Design Considerations](chapters/08-observability-operations-and-major-incident-lab.md)
 - **Burn-rate alerting (multi-window, multi-burn-rate)** — [Chapter 08, Implementation and Automation](chapters/08-observability-operations-and-major-incident-lab.md)
 - **Business impact analysis (BIA)** — [Chapter 09, Theory and Architecture](chapters/09-enterprise-resilience-and-lifecycle-capstone.md)

@@ -74,6 +74,7 @@ exam-preparation lab and knowledge checks.
 7. [Professional and Essentials Credentials](chapters/07-professional-and-essentials-credentials.md) — Project+, the Cloud Essentials course (successor to the retired Cloud Essentials+), and the AI, business, and skills Essentials microcredentials.
 8. [Continuing Education and Renewal](chapters/08-continuing-education-and-renewal.md) — the CE program, CEUs, three-year validity, accreditation, and DoD/8140 recognition.
 9. [Building a CompTIA Career Path](chapters/09-building-a-comptia-career-path.md) — stacking certifications and mapping CompTIA to the encyclopedia's vendor volumes.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

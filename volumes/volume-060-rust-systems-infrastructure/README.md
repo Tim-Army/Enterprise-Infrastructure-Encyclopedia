@@ -46,6 +46,7 @@ labs and knowledge checks.
 7. [Concurrency and Async](chapters/07-concurrency-and-async.md) — fearless concurrency and tokio.
 8. [Working with the System and Networks](chapters/08-working-with-the-system-and-networks.md) — Command, files, reqwest, serde.
 9. [Testing, Packaging, and Keeping Current](chapters/09-testing-packaging-and-keeping-current.md) — cargo test, clippy/fmt, crates.io, editions.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

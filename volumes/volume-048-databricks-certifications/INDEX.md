@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Apache Spark Developer Associate** — [Chapter 08](chapters/08-apache-spark-developer-and-platform-accreditations.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **AutoML** — [Chapter 05](chapters/05-machine-learning-associate.md)
 - **Auto Loader / Structured Streaming** — [Chapter 03](chapters/03-data-engineer-associate.md)
 - **Context Engineer Associate** — [Chapter 07](chapters/07-generative-ai-engineer-and-context-engineer.md)

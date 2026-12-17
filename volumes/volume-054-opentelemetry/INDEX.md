@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **API vs SDK** — [Chapter 01](chapters/01-introduction-and-architecture.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Attributes / events (spans)** — [Chapter 02](chapters/02-traces-and-spans.md)
 - **Collector (receivers/processors/exporters)** — [Chapter 05](chapters/05-the-collector.md)
 - **Connectors (spanmetrics)** — [Chapter 05](chapters/05-the-collector.md)

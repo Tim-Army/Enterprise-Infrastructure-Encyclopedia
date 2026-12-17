@@ -14,6 +14,7 @@ introduced or covered in depth. See also the
 - **Appliance architecture (embedded database, job engine, plugin framework)** — [Chapter 01, Theory and Architecture](chapters/01-architecture-requirements-deployment-and-first-configuration.md)
 - **Appliance backup and restore** — [Chapter 09, Theory and Architecture](chapters/09-backup-restore-upgrade-troubleshooting-and-capstone-operations.md)
 - **Appliance upgrade planning** — [Chapter 09, Theory and Architecture / Design Considerations](chapters/09-backup-restore-upgrade-troubleshooting-and-capstone-operations.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Attribute pruning (templates)** — [Chapter 08, Design Considerations / Implementation and Automation](chapters/08-templates-configuration-compliance-automation-and-apis.md)
 - **Baseline (firmware compliance)** — [Chapter 05, Theory and Architecture](chapters/05-firmware-and-driver-catalogs-baselines-compliance-and-updates.md)
 - **Canary/staged update rollout** — [Chapter 05, Implementation and Automation](chapters/05-firmware-and-driver-catalogs-baselines-compliance-and-updates.md)

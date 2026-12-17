@@ -49,6 +49,7 @@ authorized administration, detection, hunting, and response only.
 7. [CCIS — Certified Identity Specialist](chapters/07-ccis-certified-identity-specialist.md) — Zero Trust identity, risk, policy rules, connectors, GraphQL.
 8. [CCCS — Certified Cloud Specialist](chapters/08-cccs-certified-cloud-specialist.md) — CSPM/CWP/CIEM: registration, pre-runtime, runtime, remediation.
 9. [Keeping the CrowdStrike Program Current and Career Paths](chapters/09-keeping-the-crowdstrike-program-current-and-career-paths.md) — renewal, program change, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -51,6 +51,7 @@ knowledge checks.
 7. [XSIAM and XSOAR](chapters/07-xsiam-and-xsoar.md) — AI-driven SOC and playbook automation.
 8. [Cloud Security — Professional and Engineer](chapters/08-cloud-security-professional-and-engineer.md) — Prisma/Cortex Cloud CNAPP, RQL, IaC.
 9. [Keeping the Program Current and Career Paths](chapters/09-keeping-current-and-career-paths.md) — recert, the 2025 restructure, paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -42,6 +42,7 @@ stop the encryption, inspect the network — with products that **work together*
 | 07 | [Sophos MDR and XDR](chapters/07-sophos-mdr-and-xdr.md) | 7.1 |
 | 08 | [Operating Sophos — Administration and Deployment](chapters/08-operating-sophos.md) | 8.1 |
 | 09 | [Choosing Your Sophos Path](chapters/09-choosing-your-sophos-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

@@ -50,6 +50,7 @@ hands-on labs and knowledge checks.
 7. [NCP — AI Networking (NCP-AIN)](chapters/07-ncp-ai-networking.md) — InfiniBand, Spectrum-X, RDMA/GPUDirect, and NCCL.
 8. [NCP — Generative AI, Agentic AI, and OpenUSD](chapters/08-ncp-genai-agentic-ai-and-openusd.md) — advanced LLM development, AI agents, and OpenUSD.
 9. [Keeping the NVIDIA Program Current and Career Paths](chapters/09-keeping-the-nvidia-program-current-and-career-paths.md) — renewal, the expanding program, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -55,6 +55,7 @@ Edge, and switch programming at scale — are marked **Design Exercise** with a 
 | 07 | [Identity-Based Enforcement at the Network](chapters/07-enforcement-at-the-network.md) | 7.1–7.4 |
 | 08 | [The Agentless PLC, Segmented by Identity](chapters/08-agentless-ot-by-identity.md) | 8.1–8.3 |
 | 09 | [Operations, Troubleshooting, and Teardown](chapters/09-operations-troubleshooting-teardown.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

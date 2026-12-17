@@ -43,6 +43,7 @@ most directly; most chapters draw on several.
 7. [Zero Trust, Detection, and Incident Response Lab](chapters/07-zero-trust-detection-and-incident-response-lab.md) — 802.1X and default-deny microsegmentation, a SIEM with a baseline-tuned detection rule, and a full detect-contain-eradicate-recover cycle against a simulated intrusion.
 8. [Observability, Operations, and Major-Incident Lab](chapters/08-observability-operations-and-major-incident-lab.md) — full-stack metrics, tracing, and alerting; an SLO and multi-window burn-rate alert for the volume's sample application; and a complete major-incident cycle with a telemetry-driven postmortem.
 9. [Enterprise Resilience and Lifecycle Capstone](chapters/09-enterprise-resilience-and-lifecycle-capstone.md) — a business impact analysis, a full HQ site-failure chaos exercise, disaster-recovery failover and failback, and a complete, sanitized decommissioning of every system the volume built.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

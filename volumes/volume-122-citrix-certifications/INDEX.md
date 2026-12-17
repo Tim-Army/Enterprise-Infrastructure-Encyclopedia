@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **AppExpert (rewrite/responder)** — Ch. 06
 - **App Protection policies** — Ch. 04
 - **AppFlow / IPFIX** — Ch. 07
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **authentication (LDAP, nFactor)** — Ch. 06, 08
 
 ## B

@@ -8,6 +8,7 @@ and the [master index](../../INDEX.md) for cross-volume topics.
 - **802.1X (supplicant, authenticator, server)** — [Chapter 05, Theory and Architecture](chapters/05-secure-network-access-visibility-and-enforcement.md)
 - **AI in security operations** — [Chapter 09, Theory and Architecture](chapters/09-designing-security-infrastructure-automation-and-capstone.md)
 - **Application and data security** — [Chapter 08, Theory and Architecture](chapters/08-zero-trust-secure-cloud-access-for-users-and-endpoints.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **ASA (Adaptive Security Appliance)** — [Chapter 02, Theory and Architecture](chapters/02-network-security-with-cisco-secure-firewall-and-ips.md)
 - **Authentication vs. authorization (ISE policy sets)** — [Chapter 06, Theory and Architecture / Validation and Troubleshooting](chapters/06-identity-services-engine-deployment-policy-and-services.md)
 - **BYOD onboarding** — [Chapter 06, Theory and Architecture](chapters/06-identity-services-engine-deployment-policy-and-services.md)

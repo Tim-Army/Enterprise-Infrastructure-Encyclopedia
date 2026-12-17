@@ -49,6 +49,7 @@ hands-on labs and knowledge checks.
 7. [Oracle Database — SQL, DBA, and 23ai](chapters/07-oracle-database-sql-dba-and-23ai.md) — SQL, administration, multitenant, RMAN, 23ai, and Autonomous.
 8. [MySQL and Java](chapters/08-mysql-and-java.md) — MySQL administration/development and Java SE 21.
 9. [Keeping the Oracle Program Current and Career Paths](chapters/09-keeping-the-oracle-program-current-and-career-paths.md) — year-versioning, recertification, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

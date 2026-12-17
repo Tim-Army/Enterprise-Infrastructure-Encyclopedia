@@ -42,6 +42,7 @@ shared-nothing MPP engine.
 | 07 | [Workload Management and Administration](chapters/07-workload-management-and-administration.md) | 7.1 |
 | 08 | [ClearScape Analytics and the Modern Platform](chapters/08-clearscape-and-modern-platform.md) | 8.1 |
 | 09 | [Choosing Your Teradata Path](chapters/09-choosing-your-teradata-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

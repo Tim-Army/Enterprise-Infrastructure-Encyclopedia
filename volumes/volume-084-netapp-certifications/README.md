@@ -53,6 +53,7 @@ knowledge checks.
 7. [Installation and Support](chapters/07-installation-and-support.md) — cluster setup, AutoSupport, performance, E-Series.
 8. [FlexPod and Security Hardening](chapters/08-flexpod-and-security-hardening.md) — Cisco and NetApp converged infrastructure, hardening.
 9. [AI, Cyber Resilience, and Career](chapters/09-ai-cyber-resilience-and-career.md) — ONTAP AI, Autonomous Ransomware Protection, prep, currency, career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

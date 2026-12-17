@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Address plan** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Agent (Secure Workload)** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 06](chapters/06-telemetry-adm-and-auto-policy.md)
 - **Application Dependency Mapping (ADM)** — [Chapter 06](chapters/06-telemetry-adm-and-auto-policy.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Auto-generated policy** — [Chapter 06](chapters/06-telemetry-adm-and-auto-policy.md)
 - **Bill of materials** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Break-glass rollback** — [Chapter 09](chapters/09-operations-troubleshooting-teardown.md)

@@ -43,6 +43,7 @@ A theme runs through it: **connect** (integration), **expose** (APIs), **master*
 | 07 | [B2B/EDI and Flow](chapters/07-b2b-edi-and-flow.md) | 7.1 |
 | 08 | [Administration and Architecture](chapters/08-administration-and-architecture.md) | 8.1 |
 | 09 | [Choosing Your Boomi Path](chapters/09-choosing-your-boomi-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

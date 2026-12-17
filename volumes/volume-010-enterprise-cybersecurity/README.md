@@ -63,6 +63,7 @@ against its documented commands before publication.
 7. [Cybersecurity Incident Response and Digital Evidence](chapters/07-cybersecurity-incident-response-and-digital-evidence.md) — the NIST SP 800-61 incident response lifecycle, severity classification, digital forensics fundamentals, chain of custody, and tabletop exercises.
 8. [Data Security, Cryptography, Privacy, and Ransomware Resilience](chapters/08-data-security-cryptography-privacy-and-ransomware-resilience.md) — data classification, envelope encryption and key management, PKI, DLP, privacy engineering, and the 3-2-1-1-0 ransomware-resilient backup rule.
 9. [Security Automation, Assurance, Threat Hunting, and Lifecycle Operations](chapters/09-security-automation-assurance-threat-hunting-and-lifecycle-operations.md) — DevSecOps pipeline gates, continuous control validation, purple teaming, hypothesis-driven threat hunting, and security metrics and tool lifecycle management.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

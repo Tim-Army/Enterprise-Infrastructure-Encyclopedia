@@ -37,6 +37,7 @@ FAQs, never a third-party exam-dump summary.
 7. [Zscaler Client Connector and Traffic Forwarding](chapters/07-zscaler-client-connector-and-traffic-forwarding.md) — ZCC, Z-Tunnel 1.0 versus 2.0, forwarding and app profiles, and GRE/IPSec site tunnels.
 8. [Identity, Authentication, and Policy](chapters/08-identity-authentication-and-policy.md) — SAML authentication and group claims, SCIM provisioning, MFA delegation, and identity-driven policy.
 9. [Zscaler Digital Experience and Platform Operations](chapters/09-zscaler-digital-experience-and-platform-operations.md) — the ZDX Score, Cloud Path and deep tracing, admin roles, NSS/LSS log streaming, and API/Terraform automation (ZDXA).
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

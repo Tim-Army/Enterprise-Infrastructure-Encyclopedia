@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **ABAP Cloud / RAP** — Ch. 04
 - **ACDOCA (Universal Journal)** — Ch. 02
 - **AI Launchpad / generative AI hub** — Ch. 06
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Associate level** — Ch. 01, 09
 - **Autonomous Enterprise** — Ch. 06
 - **authorization objects / roles** — Ch. 08

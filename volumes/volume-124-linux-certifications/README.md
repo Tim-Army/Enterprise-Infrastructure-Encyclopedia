@@ -39,6 +39,7 @@ LFCT-inactive lesson: verify a certification against the vendor's status, not co
 | 07 | [LPIC-3 — The Four Specialties](chapters/07-lpic3-specialties.md) | 7.1–7.4 |
 | 08 | [LFCS — The Performance-Based Exam](chapters/08-lfcs-performance-based.md) | 8.1–8.5 |
 | 09 | [Open Technology Track, Choosing a Path, and Currency](chapters/09-open-technology-choosing-currency.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

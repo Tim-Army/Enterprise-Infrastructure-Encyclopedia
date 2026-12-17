@@ -4,6 +4,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## C
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **catalog (data catalog)** — Ch. 08
 - **Certified Practitioner** — Ch. 01
 - **Certified Professional** — Ch. 01

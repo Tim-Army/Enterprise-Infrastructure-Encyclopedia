@@ -24,6 +24,7 @@ introduced or covered in depth. See also the
 - **Amazon S3 (storage classes, lifecycle, versioning, Object Lock)** — [Chapter 05, Theory and Architecture](chapters/05-storage-databases-analytics-and-data-protection.md)
 - **Amazon S3 Cross-Region Replication (CRR)** — [Chapter 06, Theory and Architecture](chapters/06-reliability-migration-multi-region-and-disaster-recovery.md)
 - **Amazon VPC (public/private/isolated subnets)** — [Chapter 03, Theory and Architecture](chapters/03-secure-networking-hybrid-connectivity-and-edge.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **AWS Application Migration Service (MGN)** — [Chapter 06, Theory and Architecture](chapters/06-reliability-migration-multi-region-and-disaster-recovery.md)
 - **AWS Backup** — [Chapter 05, Implementation and Automation](chapters/05-storage-databases-analytics-and-data-protection.md)
 - **AWS Budgets** — [Chapter 01, Implementation and Automation](chapters/01-cloud-foundations-accounts-and-well-architected-design.md); [Chapter 07, Theory and Architecture](chapters/07-observability-automation-performance-and-cost-governance.md)

@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **administrator (Levels 1–3)** — Ch. 01, 08
 - **AI SIEM** — Ch. 06
 - **AI-augmented SOC** — Ch. 07
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **autonomous response** — Ch. 02
 - **behavioral AI** — Ch. 02
 

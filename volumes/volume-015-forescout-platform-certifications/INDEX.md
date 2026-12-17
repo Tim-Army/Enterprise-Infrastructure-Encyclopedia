@@ -10,6 +10,7 @@ is introduced or covered in depth. See also the
 - **Active scanning** — [Chapter 01, Theory and Architecture](chapters/01-platform-architecture-installation-and-deployment-planning.md)
 - **API governance (rate limiting, scoping, rotation)** — [Chapter 07, Theory and Architecture](chapters/07-expert-automation-api-governance-and-capstone.md)
 - **Appliance (Forescout Appliance)** — [Chapter 01, Theory and Architecture](chapters/01-platform-architecture-installation-and-deployment-planning.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Asset curation** — [Chapter 09, Theory and Architecture](chapters/09-ot-ics-expert-design-deployment-curation-and-troubleshooting.md)
 - **Audit logging (administrative and API)** — [Chapter 04, Theory and Architecture](chapters/04-host-management-administration-inventory-and-reporting.md); [Chapter 07, Theory and Architecture](chapters/07-expert-automation-api-governance-and-capstone.md)
 - **Backup and restore** — [Chapter 04, Theory and Architecture](chapters/04-host-management-administration-inventory-and-reporting.md); [Chapter 06, Theory and Architecture](chapters/06-advanced-troubleshooting-performance-and-resilience.md)

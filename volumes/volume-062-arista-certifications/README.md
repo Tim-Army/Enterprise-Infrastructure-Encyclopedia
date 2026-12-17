@@ -47,6 +47,7 @@ labs and knowledge checks.
 7. [Automation — Foundations and Advanced](chapters/07-automation-foundations-and-advanced.md) — eAPI/pyeapi, Ansible, Jinja, AVD.
 8. [CloudVision Across the Tracks](chapters/08-cloudvision-across-the-tracks.md) — Studios, telemetry, Change Control, MSS.
 9. [Keeping the Arista Program Current and Career Paths](chapters/09-keeping-the-arista-program-current-and-career-paths.md) — the 2025 revision, recert, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

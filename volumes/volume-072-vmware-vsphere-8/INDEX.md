@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXXII — VMware vSphere 8**.
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Configuration profiles** — [Chapter 08](chapters/08-lifecycle-security-and-tanzu.md)
 - **Device groups** — [Chapter 04](chapters/04-virtual-machines.md)
 - **Distributed Services Engine (DPU)** — [Chapter 01](chapters/01-vsphere-8-whats-new-and-upgrade.md), [Chapter 02](chapters/02-esxi-8-and-distributed-services-engine.md)

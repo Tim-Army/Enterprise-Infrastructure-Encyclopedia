@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Access rule / rulebase** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 05](chapters/05-segmentation-rulebase.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Cleanup rule (explicit drop)** — [Chapter 03](chapters/03-objects-and-policy-install.md), [Chapter 05](chapters/05-segmentation-rulebase.md)
 - **CloudGuard data-center / dynamic object** — [Chapter 06](chapters/06-cloudguard-dynamic-objects.md)
 - **Connections table (conntab)** — [Chapter 07](chapters/07-enforcement-and-verification.md)

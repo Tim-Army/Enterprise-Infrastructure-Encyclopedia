@@ -6,6 +6,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 - **acks** — Ch. 03
 - **ACLs** — Ch. 08
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **at-least-once / at-most-once / exactly-once** — Ch. 03
 - **Avro** — Ch. 05
 

@@ -48,6 +48,7 @@ knowledge checks.
 7. [CWDP — Design Professional](chapters/07-cwdp-design.md) — site survey, capacity, channel plan, validation.
 8. [CWISA and the IoT Track](chapters/08-cwisa-iot-track.md) — BLE/Zigbee/LoRa, connectivity, integration.
 9. [The Expert Level, Currency, and Career Paths](chapters/09-cwne-expert-currency-and-career.md) — CWNE/CWISE, recert.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

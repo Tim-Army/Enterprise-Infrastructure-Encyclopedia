@@ -12,6 +12,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## B
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **badges (TechXchange) vs certifications** — Ch. 01, 09
 - **Business Automation Workflow (BAW)** — Ch. 07
 

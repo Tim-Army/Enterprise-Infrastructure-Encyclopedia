@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Account and security administration** — [Chapter 08](chapters/08-snowpro-advanced-administrator.md)
 - **AI Data Cloud** — [Chapter 01](chapters/01-the-snowflake-certification-program.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Cloning (zero-copy)** — [Chapter 03](chapters/03-snowpro-core.md), [Chapter 04](chapters/04-snowpro-advanced-architect.md)
 - **COPY INTO / stages (data loading)** — [Chapter 03](chapters/03-snowpro-core.md)
 - **Cortex (LLM / ML functions)** — [Chapter 06](chapters/06-snowpro-advanced-data-analyst.md), [Chapter 07](chapters/07-snowpro-advanced-data-scientist.md)

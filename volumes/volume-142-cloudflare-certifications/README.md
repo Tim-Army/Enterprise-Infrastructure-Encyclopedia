@@ -45,6 +45,7 @@ failure at four layers, and the countermeasure is always an owner, a scope, and 
 | 07 | [Workers and the Developer Platform](chapters/07-workers-and-the-developer-platform.md) | 7.1–7.3 |
 | 08 | [Operating Cloudflare — API, Terraform, and Logs](chapters/08-operating-cloudflare-api-terraform-and-logs.md) | 8.1–8.3 |
 | 09 | [Choosing a Certification, Currency, and Career](chapters/09-choosing-a-certification-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The credential catalog
 

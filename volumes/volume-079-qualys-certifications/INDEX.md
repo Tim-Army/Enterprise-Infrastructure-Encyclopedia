@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXXIX — Qualys Certification Tracks**.
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Automation (QFlow / CAR)** — [Chapter 09](chapters/09-automation-currency-and-career.md)
 - **Cloud Agent** — [Chapter 02](chapters/02-qualys-cloud-platform-and-sensors.md)
 - **Container Security** — [Chapter 07](chapters/07-web-app-and-container-security.md)

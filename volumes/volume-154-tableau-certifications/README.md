@@ -42,6 +42,7 @@ governed, trusted data, so numbers become decisions.
 | 07 | [Dashboards and Interactivity](chapters/07-dashboards-and-interactivity.md) | 7.1 |
 | 08 | [Sharing, Governance, and the Server](chapters/08-sharing-governance-and-the-server.md) | 8.1 |
 | 09 | [Choosing Your Tableau Path](chapters/09-choosing-your-tableau-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certification track
 

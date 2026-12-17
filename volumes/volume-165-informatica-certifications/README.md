@@ -48,6 +48,7 @@ A theme runs through it: **integrate** (CDI/CAI), **trust** (Data Quality), **ma
 | 07 | [Master Data Management — The Golden Record](chapters/07-master-data-management.md) | 7.1 |
 | 08 | [Data Governance and Catalog](chapters/08-governance-and-catalog.md) | 8.1 |
 | 09 | [Choosing Your Informatica Path](chapters/09-choosing-your-informatica-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

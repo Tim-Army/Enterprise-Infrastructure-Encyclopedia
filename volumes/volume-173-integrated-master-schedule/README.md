@@ -65,6 +65,7 @@ hands-on labs and knowledge checks.
 8. [Statusing and Maintaining the IMS](chapters/08-statusing-and-maintaining-the-ims.md) — the status cycle, invalid dates, out-of-sequence progress, change control, and rolling wave planning.
 9. [Schedule Risk Analysis](chapters/09-schedule-risk-analysis.md) — three-point estimates, risk events, Monte Carlo simulation, merge bias, and margin sizing.
 10. [Reporting and Contract Deliverables](chapters/10-reporting-and-contract-deliverables.md) — the IPMDAR, schedule narratives, visuals, and exchanging schedules between tools.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

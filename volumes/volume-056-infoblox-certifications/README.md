@@ -47,6 +47,7 @@ labs and knowledge checks. The Threat Defense content is **defensive** DNS secur
 7. [IMA — NetMRI Administrator](chapters/07-ima-netmri-administrator.md) — discovery, config/change, compliance, automation.
 8. [Industry Learning — DDI and DNS Security](chapters/08-industry-learning-ddi-and-dns-security.md) — the vendor-agnostic DDIA/DDIP and DSA/DSP.
 9. [Keeping the Infoblox Program Current and Career Paths](chapters/09-keeping-the-infoblox-program-current-and-career-paths.md) — badges, program change, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

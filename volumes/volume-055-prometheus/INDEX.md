@@ -8,6 +8,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Alertmanager (routing/grouping)** — [Chapter 08](chapters/08-alertmanager.md)
 - **Alerting rules** — [Chapter 07](chapters/07-recording-and-alerting-rules.md)
 - **amtool** — [Chapter 08](chapters/08-alertmanager.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Blackbox exporter** — [Chapter 06](chapters/06-exporters-and-instrumentation.md)
 - **Cardinality** — [Chapter 02](chapters/02-data-model-and-metric-types.md)
 - **Client libraries (instrumentation)** — [Chapter 06](chapters/06-exporters-and-instrumentation.md)

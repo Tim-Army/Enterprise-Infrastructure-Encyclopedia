@@ -49,6 +49,7 @@ knowledge checks.
 7. [Aruba Central and Automation](chapters/07-aruba-central-and-automation.md) — REST, pyaoscx, Ansible, NetConductor.
 8. [Design and the Network Architect Tier](chapters/08-design-and-network-architect.md) — HPE7-A03/A04 design.
 9. [Keeping the Aruba Program Current and Career Paths](chapters/09-keeping-current-and-career-paths.md) — recert, rebrand, paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

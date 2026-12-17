@@ -7,6 +7,7 @@ definitions and the [master index](../../INDEX.md) for cross-volume
 topics.
 
 - **AlloyDB** — [Chapter 08](chapters/08-data-and-ml-professionals-data-engineer-database-engineer-and-machine-learning-engineer.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Associate Cloud Engineer** — [Chapter 03](chapters/03-associate-cloud-engineer.md)
 - **Associate Data Practitioner** — [Chapter 04](chapters/04-associate-workspace-administrator-and-data-practitioner.md)
 - **Associate Google Workspace Administrator** — [Chapter 04](chapters/04-associate-workspace-administrator-and-data-practitioner.md)

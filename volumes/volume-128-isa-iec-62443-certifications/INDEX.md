@@ -4,6 +4,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## A
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **asset owner (role)** — Ch. 01
 - **availability/safety-first (priority inversion)** — Ch. 02
 

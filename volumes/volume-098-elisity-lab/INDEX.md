@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Access switch (enforcement point)** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 07](chapters/07-enforcement-at-the-network.md)
 - **Address plan** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Agentless enforcement** — [Chapter 07](chapters/07-enforcement-at-the-network.md), [Chapter 08](chapters/08-agentless-ot-by-identity.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Bill of materials** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Break-glass rollback** — [Chapter 09](chapters/09-operations-troubleshooting-teardown.md)
 - **CMDB source** — [Chapter 06](chapters/06-identitygraph-and-policy-groups.md)

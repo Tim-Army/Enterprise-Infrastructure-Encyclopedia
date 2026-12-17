@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **AI Security & Management (CAIPM, COASP, CRAGE)** — [Chapter 09](chapters/09-executive-ai-security-currency-and-career.md)
 - **ANSI 17024 accreditation / DoD 8140** — [Chapter 01](chapters/01-the-ec-council-certification-program.md)
 - **Application security (CASE .NET/Java)** — [Chapter 08](chapters/08-cloud-devsecops-appsec-encryption.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CEH — Certified Ethical Hacker v13** — [Chapter 01](chapters/01-the-ec-council-certification-program.md), [Chapter 03](chapters/03-ceh-certified-ethical-hacker.md)
 - **CEH Master / practical exam (iLabs)** — [Chapter 01](chapters/01-the-ec-council-certification-program.md), [Chapter 03](chapters/03-ceh-certified-ethical-hacker.md)
 - **CCISO (executive leadership)** — [Chapter 09](chapters/09-executive-ai-security-currency-and-career.md)

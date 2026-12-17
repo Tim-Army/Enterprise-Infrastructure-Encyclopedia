@@ -50,6 +50,7 @@ knowledge checks.
 7. [Management API and Automation](chapters/07-management-api-and-automation.md) — mgmt_cli, publish/install, Ansible, policy as code.
 8. [CloudGuard, Harmony, Maestro, and ISAs](chapters/08-cloudguard-harmony-maestro-and-isas.md) — the product families and the path to CCSM.
 9. [CCSM/Elite, Currency, and Career](chapters/09-ccsm-elite-currency-and-career.md) — the ISA path, R82 currency, recertification.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

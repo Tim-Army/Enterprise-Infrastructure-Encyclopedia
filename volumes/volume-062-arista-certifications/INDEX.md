@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **802.1X** — [Chapter 05](chapters/05-campus-operations-and-engineering.md)
 - **Anycast gateway (IRB)** — [Chapter 04](chapters/04-data-center-engineering-evpn-vxlan.md)
 - **Arista Validated Designs (AVD)** — [Chapter 07](chapters/07-automation-foundations-and-advanced.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Automation track (Foundations/Advanced/Professional)** — [Chapter 07](chapters/07-automation-foundations-and-advanced.md)
 - **BGP EVPN** — [Chapter 04](chapters/04-data-center-engineering-evpn-vxlan.md)
 - **Campus track** — [Chapter 05](chapters/05-campus-operations-and-engineering.md)

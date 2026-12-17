@@ -43,6 +43,7 @@ observability.
 | 07 | [Posture, Permissions, and Compliance](chapters/07-posture-permissions-and-compliance.md) | 7.1 |
 | 08 | [The Unified CNAPP and Sysdig Monitor](chapters/08-the-unified-cnapp-and-monitor.md) | 8.1 |
 | 09 | [Choosing Your Sysdig/Falco Path](chapters/09-choosing-your-sysdig-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The program
 

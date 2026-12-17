@@ -14,6 +14,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## C
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Catalyst (methodology)** — Ch. 08
 - **C4E (Center for Enablement)** — Ch. 08
 - **CloudHub** — Ch. 07

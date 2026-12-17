@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXVII — Nokia Certification Tracks**.
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **BGP (IBGP/EBGP, route policy)** — [Chapter 04](chapters/04-nrs-ii-bgp.md)
 - **Classic CLI** — [Chapter 02](chapters/02-nrs-i-foundations.md)
 - **Composite written (4A0-C03/C04)** — [Chapter 01](chapters/01-the-nokia-service-routing-certification-program.md), [Chapter 03](chapters/03-nrs-ii-igp-ospf-and-isis.md)

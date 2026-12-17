@@ -7,6 +7,7 @@ definitions and the [master index](../../INDEX.md) for cross-volume
 topics.
 
 - **Acceptance checklist template** — [Chapter 05, Implementation and Automation](chapters/05-validation-evidence-checklists-and-acceptance.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Automation model comparison (imperative vs. declarative, agent vs. agentless)** — [Chapter 08, Theory and Architecture / Implementation and Automation](chapters/08-automation-apis-data-formats-and-integration-reference.md)
 - **AWS Amazon Resource Name (ARN)** — [Chapter 03, Implementation and Automation](chapters/03-addressing-subnetting-naming-time-and-identity-reference.md)
 - **Baseline (configuration)** — [Chapter 04, Theory and Architecture](chapters/04-configuration-templates-baselines-and-change-records.md)

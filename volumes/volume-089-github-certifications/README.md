@@ -51,6 +51,7 @@ knowledge checks.
 7. [GitHub Administration](chapters/07-github-administration.md) — organizations, enterprises, teams, policies, SSO, and audit logs.
 8. [GitHub Copilot](chapters/08-github-copilot.md) — responsible AI, plans and features, prompt engineering, and privacy.
 9. [Certification Prep, Currency, and Career](chapters/09-certification-prep-currency-and-career.md) — GitHub learning resources, registration, career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

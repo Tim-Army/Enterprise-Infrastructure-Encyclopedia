@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXXI — VMware vSphere 7**.
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Content Library** — [Chapter 04](chapters/04-virtual-machines.md)
 - **Distributed switch (vDS)** — [Chapter 05](chapters/05-vsphere-networking.md)
 - **DRS** — [Chapter 07](chapters/07-resource-management-and-availability.md)

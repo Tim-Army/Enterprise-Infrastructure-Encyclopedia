@@ -10,6 +10,7 @@ topics.
 - **Alert fatigue** — [Chapter 06, Theory and Architecture](chapters/06-security-telemetry-detection-engineering-and-soc-operations.md)
 - **AppArmor** — [Chapter 03, Theory and Architecture / Implementation and Automation](chapters/03-platform-hardening-configuration-and-endpoint-defense.md)
 - **Application allow-listing** — [Chapter 03, Theory and Architecture / Implementation and Automation](chapters/03-platform-hardening-configuration-and-endpoint-defense.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Attack surface management (ASM)** — [Chapter 05, Theory and Architecture](chapters/05-vulnerability-exposure-and-patch-risk-management.md)
 - **Break-glass account** — [Chapter 02, Theory and Architecture](chapters/02-enterprise-identity-zero-trust-and-privileged-access.md)
 - **Breach and Attack Simulation (BAS)** — [Chapter 09, Theory and Architecture](chapters/09-security-automation-assurance-threat-hunting-and-lifecycle-operations.md)

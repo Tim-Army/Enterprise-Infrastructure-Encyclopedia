@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **App-ID / User-ID / Content-ID** — [Chapter 03](chapters/03-network-security-professional-and-analyst.md)
 - **Architect level** — [Chapter 05](chapters/05-sse-engineer-and-network-security-architect.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CIEM / CNAPP / CSPM / CWPP** — [Chapter 08](chapters/08-cloud-security-professional-and-engineer.md)
 - **Cloud Security track** — [Chapter 08](chapters/08-cloud-security-professional-and-engineer.md)
 - **Cortex XDR** — [Chapter 06](chapters/06-secops-professional-and-xdr.md)

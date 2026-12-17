@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXIII — Public Sector Data Governance 
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CPD (Continuing Professional Development) recertification** — [Chapter 01](chapters/01-the-psdgp-program.md), [Chapter 09](chapters/09-keeping-current-and-career-paths.md)
 - **Data catalog / metadata** — [Chapter 03](chapters/03-deliverables.md), [Chapter 06](chapters/06-dgsp-core-body-of-knowledge.md)
 - **Data governance charter** — [Chapter 03](chapters/03-deliverables.md)

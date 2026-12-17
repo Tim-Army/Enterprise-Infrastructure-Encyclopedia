@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Agent vs agentless enforcement** — [Chapter 02](chapters/02-enforcement-models-and-selection.md)
 - **Akamai Guardicore Segmentation** — [Chapter 04](chapters/04-workload-agent-based-platforms.md)
 - **Allowlist / default-deny** — [Chapter 01](chapters/01-microsegmentation-fundamentals.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Calico** — [Chapter 08](chapters/08-cloud-native-and-kubernetes.md)
 - **Cilium / eBPF** — [Chapter 08](chapters/08-cloud-native-and-kubernetes.md)
 - **Cisco ACI (EPGs/contracts)** — [Chapter 03](chapters/03-network-and-hypervisor-based.md)

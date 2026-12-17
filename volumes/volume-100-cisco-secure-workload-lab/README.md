@@ -56,6 +56,7 @@ forensics, and vulnerability correlation — are marked **Design Exercise** with
 | 07 | [Policy Analysis and Enforcement](chapters/07-policy-analysis-and-enforcement.md) | 7.1–7.4 |
 | 08 | [Protecting the Agentless PLC](chapters/08-protecting-the-agentless-plc.md) | 8.1–8.3 |
 | 09 | [Operations, Troubleshooting, and Teardown](chapters/09-operations-troubleshooting-teardown.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

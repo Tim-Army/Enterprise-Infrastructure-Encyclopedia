@@ -53,6 +53,7 @@ knowledge checks.
 7. [Puppet Enterprise Administration](chapters/07-puppet-enterprise-administration.md) — primary server, agents, PuppetDB, reporting.
 8. [Orchestration and Tasks](chapters/08-orchestration-and-tasks.md) — Bolt, tasks, plans, the Orchestrator.
 9. [Troubleshooting, Prep, and Career](chapters/09-troubleshooting-prep-and-career.md) — debugging, exam prep, career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

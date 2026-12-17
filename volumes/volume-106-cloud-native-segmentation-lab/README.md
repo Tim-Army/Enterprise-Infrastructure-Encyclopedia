@@ -43,6 +43,7 @@ a budget alert before creating anything and run a complete teardown at the end.
 | 07 | [Advanced Native Controls](chapters/07-advanced-native-controls.md) | 7.1–7.3 |
 | 08 | [Flow Logs and Detection](chapters/08-flow-logs-and-detection.md) | 8.1–8.3 |
 | 09 | [Operations, Cost Control, and Teardown](chapters/09-operations-cost-control-and-teardown.md) | 9.1–9.4 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

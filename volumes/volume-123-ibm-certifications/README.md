@@ -41,6 +41,7 @@ plan in Chapter 09.
 | 07 | [Automation, Observability, and AIOps Certifications](chapters/07-automation-observability-aiops.md) | 7.1–7.6 |
 | 08 | [Systems and Asset Management Certifications](chapters/08-systems-and-asset-management.md) | 8.1–8.6 |
 | 09 | [Red Hat Combos, Choosing a Path, Currency, and Career](chapters/09-red-hat-combos-choosing-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

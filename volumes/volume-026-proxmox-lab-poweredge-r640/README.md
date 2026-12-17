@@ -138,6 +138,7 @@ See [Chapter 07](chapters/07-building-the-iso-library.md) and
 8. [Deploying the Virtual Machines](chapters/08-deploying-the-virtual-machines.md)
 9. [Validation, Troubleshooting, and Operations](chapters/09-validation-troubleshooting-and-operations.md)
 10. [Appendix — Virtual Machine Inventory and Access Reference](chapters/10-appendix-virtual-machine-inventory-and-access-reference.md)
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

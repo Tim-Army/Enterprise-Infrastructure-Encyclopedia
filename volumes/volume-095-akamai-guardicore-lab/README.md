@@ -58,6 +58,7 @@ answer.
 | 07 | [Policy — Allow, Block, Alert, then Enforce](chapters/07-policy-alert-then-enforce.md) | 7.1–7.4 |
 | 08 | [The Agentless PLC and Guardicore Detection](chapters/08-agentless-ot-and-detection.md) | 8.1–8.4 |
 | 09 | [Operations, Troubleshooting, and Teardown](chapters/09-operations-troubleshooting-teardown.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

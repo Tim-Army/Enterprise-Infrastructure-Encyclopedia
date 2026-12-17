@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **AD Bridge** — Ch. 07
 - **Active Directory (extending to Linux/Unix/Mac)** — Ch. 07
 - **application control (allow/deny/elevate)** — Ch. 04
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **attack path (privileged credential abuse)** — Ch. 02
 
 ## C

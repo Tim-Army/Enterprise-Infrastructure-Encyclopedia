@@ -45,6 +45,7 @@ CNI policy engine together is the standard production pattern.
 | 07 | [Server and AuthorizationPolicy](chapters/07-server-and-authorizationpolicy.md) | 7.1–7.3 |
 | 08 | [The Mesh Boundary](chapters/08-the-mesh-boundary.md) | 8.1–8.3 |
 | 09 | [Operations, Troubleshooting, and Teardown](chapters/09-operations-troubleshooting-teardown.md) | 9.1–9.3 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

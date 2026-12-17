@@ -57,6 +57,7 @@ rather than proprietary vendor consoles.
 7. [Recovery Engineering and Disaster Recovery Validation](chapters/07-recovery-engineering-and-disaster-recovery-validation.md) — DR site models, the detection/decision/execution RTO breakdown, recovery runbooks, failover/failback risk, and DR test types.
 8. [Storage Security, Ransomware Resilience, and Data Governance](chapters/08-storage-security-ransomware-resilience-and-data-governance.md) — encryption and key management, storage RBAC, immutability and object lock, the layered ransomware resilience model, and data governance.
 9. [Storage Automation, Observability, Capacity, and Lifecycle Operations](chapters/09-storage-automation-observability-capacity-and-lifecycle-operations.md) — infrastructure-as-code storage provisioning, the observability stack, trend-based capacity forecasting, and firmware/refresh/decommissioning lifecycle practices.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

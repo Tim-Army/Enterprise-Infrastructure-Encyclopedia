@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Administrator (F5-CA, F5CAB1–F5CAB5)** — [Chapter 02](chapters/02-administrator-tmos-and-data-plane-concepts.md), [Chapter 03](chapters/03-administrator-data-plane-configuration.md), [Chapter 04](chapters/04-administrator-control-plane-and-troubleshooting.md)
 - **Advanced WAF / ASM (303)** — [Chapter 07](chapters/07-cts-advanced-waf-asm.md)
 - **APM / access policy (304)** — [Chapter 08](chapters/08-cts-apm-and-solution-expert.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **AS3 / Automation Toolchain (DO/TS)** — [Chapter 09](chapters/09-automation-currency-and-career.md)
 - **Attack signatures / bot defense** — [Chapter 07](chapters/07-cts-advanced-waf-asm.md)
 - **BIG-IP / TMOS** — [Chapter 01](chapters/01-the-f5-certification-program.md), [Chapter 02](chapters/02-administrator-tmos-and-data-plane-concepts.md)

@@ -49,6 +49,7 @@ hands-on labs and knowledge checks.
 7. [Generative AI Engineer and Context Engineer](chapters/07-generative-ai-engineer-and-context-engineer.md) — RAG, Mosaic AI, evaluation, and agent context.
 8. [Apache Spark Developer and Platform Accreditations](chapters/08-apache-spark-developer-and-platform-accreditations.md) — the Spark DataFrame API and platform administration.
 9. [Keeping the Databricks Program Current and Career Paths](chapters/09-keeping-the-databricks-program-current-and-career-paths.md) — renewal, the AI additions, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

@@ -47,6 +47,7 @@ labs and knowledge checks.
 7. [Cribl Search and Lake](chapters/07-cribl-search-and-lake.md) — query-in-place and cheap storage/replay.
 8. [CCSC and Distributed Deployment](chapters/08-ccsc-and-distributed-deployment.md) — leader/workers, commit/deploy, sizing.
 9. [Keeping the Cribl Program Current and Career Paths](chapters/09-keeping-the-cribl-program-current-and-career-paths.md) — validity, change, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

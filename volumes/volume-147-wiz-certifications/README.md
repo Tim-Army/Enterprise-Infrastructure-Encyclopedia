@@ -46,6 +46,7 @@ path to a crown jewel matter, and the many that are not can wait.
 | 07 | [Wiz Defend — Detection and Response](chapters/07-wiz-defend-detection-and-response.md) | 7.1–7.2 |
 | 08 | [Operationalizing Wiz](chapters/08-operationalizing-wiz.md) | 8.1–8.2 |
 | 09 | [Choosing Your Wiz Path](chapters/09-choosing-your-wiz-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The exams
 

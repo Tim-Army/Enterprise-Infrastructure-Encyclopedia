@@ -62,6 +62,7 @@ by [EDITORIAL_STANDARDS.md](../../EDITORIAL_STANDARDS.md).
 9. [SharePoint Online, OneDrive, and Microsoft Teams](chapters/09-sharepoint-online-onedrive-and-microsoft-teams.md) — sites and sharing, OneDrive, and Teams administration, policies, and voice.
 10. [Microsoft Purview — Information Protection, DLP, Retention, and Compliance](chapters/10-microsoft-purview-information-protection-dlp-retention-and-compliance.md) — sensitivity labels, data loss prevention, retention and records, and compliance solutions.
 11. [Microsoft Defender XDR, Secure Score, Copilot Governance, and Capstone](chapters/11-microsoft-defender-xdr-secure-score-copilot-governance-and-capstone.md) — Defender for Office 365, Endpoint, and Cloud Apps, Secure Score, Microsoft 365 Copilot and agent governance, and a capstone.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

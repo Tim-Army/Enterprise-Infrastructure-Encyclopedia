@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Address plan** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **Application baseline** — [Chapter 06](chapters/06-telemetry-baseline-and-policy.md)
 - **Application-centric model** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 06](chapters/06-telemetry-baseline-and-policy.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **auditd telemetry** — [Chapter 06](chapters/06-telemetry-baseline-and-policy.md)
 - **Behavioral baselining** — [Chapter 06](chapters/06-telemetry-baseline-and-policy.md), [Chapter 07](chapters/07-enforcement-and-service-accounts.md)
 - **Bill of materials** — [Chapter 01](chapters/01-lab-overview-and-topology.md)

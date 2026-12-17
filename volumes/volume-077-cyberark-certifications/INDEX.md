@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Account onboarding** — [Chapter 03](chapters/03-defender-vault-and-account-management.md)
 - **Application control (EPM)** — [Chapter 06](chapters/06-privilege-cloud-and-endpoint-privilege-manager.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Central Policy Manager (CPM) / rotation** — [Chapter 02](chapters/02-trustee-pam-foundations.md), [Chapter 03](chapters/03-defender-vault-and-account-management.md)
 - **Conjur / policy-as-code** — [Chapter 07](chapters/07-secrets-manager.md)
 - **Credential Providers** — [Chapter 07](chapters/07-secrets-manager.md)

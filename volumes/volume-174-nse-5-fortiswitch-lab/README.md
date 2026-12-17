@@ -44,6 +44,7 @@ option runs hands-on, and every lab opens with a platform note.
 | 10 | [QoS, LLDP-MED, and Multi-Tenancy](chapters/10-qos-lldp-med-and-multi-tenancy.md) | 10.1–10.4 |
 | 11 | [Standalone FortiSwitch: Layer 2, Layer 3, and FortiEdge Cloud](chapters/11-standalone-fortiswitch-layer-2-layer-3-and-fortiedge-cloud.md) | 11.1–11.5 |
 | 12 | [Monitoring, Troubleshooting, Hardening, and Teardown](chapters/12-monitoring-troubleshooting-hardening-and-teardown.md) | 12.1–12.6 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

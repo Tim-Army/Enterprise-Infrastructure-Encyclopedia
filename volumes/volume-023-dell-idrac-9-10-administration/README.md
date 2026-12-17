@@ -83,6 +83,7 @@ you are authorized to disrupt.
 7. [Storage Arrays, BOSS, RAID Configuration, and Maintenance](chapters/07-storage-arrays-boss-raid-configuration-and-maintenance.md) — PERC and BOSS controllers, RAID level selection, RAID vs. HBA mode, hot spares, and predictive failure response.
 8. [Firmware, iDRAC, BIOS, Lifecycle Controller, and Platform Updates](chapters/08-firmware-idrac-bios-lifecycle-controller-and-platform-updates.md) — Lifecycle Controller update orchestration, staged updates, catalog sourcing, sequencing, and rollback.
 9. [RACADM, Redfish, OpenManage, Automation, and Capstone Operations](chapters/09-racadm-redfish-openmanage-automation-and-capstone-operations.md) — RACADM vs. Redfish vs. WS-Management, idempotent automation, the `dellemc.openmanage` Ansible collection, and an end-to-end provisioning capstone.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

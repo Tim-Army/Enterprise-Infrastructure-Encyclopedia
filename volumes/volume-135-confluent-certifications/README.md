@@ -48,6 +48,7 @@ Confluent's place among the encyclopedia's data-platform volumes is **data in mo
 | 07 | [Stream Processing — Kafka Streams and Flink](chapters/07-stream-processing-kafka-streams-and-flink.md) | 7.1–7.3 |
 | 08 | [Operating Clusters and Confluent Cloud](chapters/08-operating-clusters-and-confluent-cloud.md) | 8.1–8.3 |
 | 09 | [Choosing a Certification, Currency, and Career](chapters/09-choosing-a-certification-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

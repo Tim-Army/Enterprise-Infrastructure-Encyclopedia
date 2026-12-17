@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume L — CrowdStrike Certification Tracks**
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **ATT&CK Frameworks (mapping)** — [Chapter 03](chapters/03-ccfr-certified-falcon-responder.md), [Chapter 04](chapters/04-ccfh-certified-falcon-hunter.md)
 - **CCCS (Certified Cloud Specialist)** — [Chapter 08](chapters/08-cccs-certified-cloud-specialist.md)
 - **CCFA (Certified Falcon Administrator)** — [Chapter 02](chapters/02-ccfa-certified-falcon-administrator.md)

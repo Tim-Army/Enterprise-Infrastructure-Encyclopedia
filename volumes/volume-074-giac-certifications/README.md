@@ -52,6 +52,7 @@ knowledge checks.
 7. [Industrial Control Systems Security](chapters/07-industrial-control-systems-security.md) — GICSP, GRID, GCIP.
 8. [Cybersecurity Leadership](chapters/08-cybersecurity-leadership.md) — GSLC, GSTRT, GSOM, GCCC.
 9. [Artificial Intelligence, Currency, and Career](chapters/09-artificial-intelligence-currency-and-career.md) — GMLE, GAIPS, GASAE, GOAA; renewal.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

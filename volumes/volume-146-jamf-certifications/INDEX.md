@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **Apple Business Manager (ABM) / School Manager (ASM)** — Ch. 02, 05
 - **Apple MDM framework** — Ch. 02
 - **app deployment (VPP, packages)** — Ch. 05
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Automated Device Enrollment (ADE)** — Ch. 02
 
 ## C

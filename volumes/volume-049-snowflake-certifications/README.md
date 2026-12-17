@@ -48,6 +48,7 @@ hands-on labs and knowledge checks.
 7. [SnowPro Advanced: Data Scientist](chapters/07-snowpro-advanced-data-scientist.md) — feature engineering, Snowpark ML, deployment, and Cortex.
 8. [SnowPro Advanced: Administrator](chapters/08-snowpro-advanced-administrator.md) — account/security, cost, governance, monitoring, and replication.
 9. [Keeping the Snowflake Program Current and Career Paths](chapters/09-keeping-the-snowflake-program-current-and-career-paths.md) — renewal, the COF-C03 refresh, and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

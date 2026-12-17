@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Agentic AI (NCP-AAI)** — [Chapter 08](chapters/08-ncp-genai-agentic-ai-and-openusd.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Base Command Manager (BCM)** — [Chapter 05](chapters/05-ncp-ai-infrastructure.md)
 - **BlueField DPU** — [Chapter 07](chapters/07-ncp-ai-networking.md)
 - **CUDA and the GPU software stack** — [Chapter 01](chapters/01-the-nvidia-certification-program.md), [Chapter 02](chapters/02-nca-ai-infrastructure-and-operations.md)

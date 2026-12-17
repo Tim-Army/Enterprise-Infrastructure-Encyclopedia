@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume LXXVIII — Tenable Certification Tracks
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Asset Criticality Rating (ACR)** — [Chapter 04](chapters/04-vulnerability-management-analysis-and-prioritization.md)
 - **Asset discovery / coverage** — [Chapter 03](chapters/03-vulnerability-management-asset-discovery-and-scanning.md)
 - **Asset Exposure Score (AES)** — [Chapter 04](chapters/04-vulnerability-management-analysis-and-prioritization.md)

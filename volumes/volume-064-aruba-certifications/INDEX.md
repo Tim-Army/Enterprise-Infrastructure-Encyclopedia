@@ -9,6 +9,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Ansible (arubanetworks.aos_cx)** — [Chapter 07](chapters/07-aruba-central-and-automation.md)
 - **AOS-CX** — [Chapter 03](chapters/03-switching-track.md), [Chapter 07](chapters/07-aruba-central-and-automation.md)
 - **Aruba Central** — [Chapter 02](chapters/02-campus-access-track.md), [Chapter 07](chapters/07-aruba-central-and-automation.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Campus Access track (ACA-CA/ACP-CA)** — [Chapter 02](chapters/02-campus-access-track.md)
 - **ClearPass** — [Chapter 04](chapters/04-network-security-track.md)
 - **CX 10000 (Pensando DPU)** — [Chapter 06](chapters/06-data-center-track.md)

@@ -42,6 +42,7 @@ accounts — then **govern** and **detect**, because prevention is necessary but
 | 07 | [Account Lifecycle Manager — Governing Service Accounts](chapters/07-account-lifecycle-manager.md) | 7.1 |
 | 08 | [The Delinea Platform and Identity Security](chapters/08-the-delinea-platform-and-identity-security.md) | 8.1 |
 | 09 | [Choosing Your Delinea/PAM Path](chapters/09-choosing-your-delinea-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

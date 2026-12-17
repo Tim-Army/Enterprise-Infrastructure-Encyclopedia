@@ -42,6 +42,7 @@ A theme runs through it: **curate** (data), **describe** (statistics), **model**
 | 07 | [Visual Analytics and BI](chapters/07-visual-analytics-and-bi.md) | 7.1 |
 | 08 | [The Data Scientist Path and Viya Administration](chapters/08-data-scientist-and-administration.md) | 8.1 |
 | 09 | [Choosing Your SAS Path](chapters/09-choosing-your-sas-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The certifications
 

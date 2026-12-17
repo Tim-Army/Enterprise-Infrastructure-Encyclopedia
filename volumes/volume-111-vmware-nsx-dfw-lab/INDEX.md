@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Applied To (rule scope)** — [Chapter 05](chapters/05-dfw-rulebase.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Context profile (L7 App-ID/FQDN)** — [Chapter 08](chapters/08-dynamic-membership-and-boundary.md)
 - **Default rule (Drop / zero-trust)** — [Chapter 05](chapters/05-dfw-rulebase.md), [Chapter 09](chapters/09-operations-troubleshooting-teardown.md)
 - **DFW log (dfwpktlogs)** — [Chapter 07](chapters/07-enforcement-and-verification.md)

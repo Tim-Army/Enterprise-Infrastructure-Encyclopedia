@@ -68,6 +68,7 @@ core mechanics remain reproducible without requiring Dell hardware.
 7. [Isolated Offline Repositories and Air-Gapped Updates](chapters/07-isolated-offline-repositories-and-air-gapped-updates.md) — Dell Repository Manager, offline catalog export, secure transfer, and custom catalog hosting for disconnected environments.
 8. [Templates, Configuration Compliance, Automation, and APIs](chapters/08-templates-configuration-compliance-automation-and-apis.md) — configuration templates, Server Configuration Profiles, attribute pruning, configuration compliance, and fleet-scale REST API patterns.
 9. [Backup, Restore, Upgrade, Troubleshooting, and Capstone Operations](chapters/09-backup-restore-upgrade-troubleshooting-and-capstone-operations.md) — appliance backup and restore, upgrade planning, diagnostics, cross-chapter troubleshooting, and a capstone operational lab.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

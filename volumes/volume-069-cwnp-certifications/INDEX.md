@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **802.1X / EAP** — [Chapter 05](chapters/05-cwsp-security.md)
 - **802.11 frame types** — [Chapter 03](chapters/03-cwna-802-11-fundamentals.md)
 - **4-way handshake** — [Chapter 05](chapters/05-cwsp-security.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Bands and channels (2.4/5/6 GHz)** — [Chapter 03](chapters/03-cwna-802-11-fundamentals.md)
 - **CWAP (analysis)** — [Chapter 06](chapters/06-cwap-analysis.md)
 - **CWDP (design)** — [Chapter 07](chapters/07-cwdp-design.md)

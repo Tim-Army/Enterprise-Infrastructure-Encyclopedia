@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Application Security Group (ASG)** — [Chapter 04](chapters/04-azure-nsgs-and-asgs.md), [Chapter 06](chapters/06-cross-cloud-comparison.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Azure Policy (NSG guardrail)** — [Chapter 07](chapters/07-advanced-native-controls.md)
 - **Budget alert (cost guardrail)** — [Chapter 02](chapters/02-accounts-clis-and-cost-guardrails.md), [Chapter 09](chapters/09-operations-cost-control-and-teardown.md)
 - **Cross-cloud comparison** — [Chapter 06](chapters/06-cross-cloud-comparison.md)

@@ -47,6 +47,7 @@ knowledge checks.
 7. [Technology Specialist — Advanced WAF (ASM)](chapters/07-cts-advanced-waf-asm.md) — 303: WAF policy, signatures, bot defense.
 8. [Technology Specialist — APM and Solution Expert](chapters/08-cts-apm-and-solution-expert.md) — 304 access; 401 integrated security.
 9. [Automation, Currency, and Career Paths](chapters/09-automation-currency-and-career.md) — AS3/DO/TS, recert, paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

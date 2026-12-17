@@ -9,6 +9,7 @@ cross-volume topics.
 - **Addressing and summarization strategy** — [Chapter 03](chapters/03-enterprise-campus-wan-and-edge-design.md); [Chapter 04](chapters/04-routing-and-control-plane-design.md)
 - **Agile and Waterfall delivery methodologies** — [Chapter 02](chapters/02-business-strategy-design.md)
 - **AI Infrastructure elective** — [Chapter 08](chapters/08-designing-for-the-electives-ai-large-scale-cloud-and-mobility.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Availability targets (nines) as design driver** — [Chapter 02](chapters/02-business-strategy-design.md); [Chapter 03](chapters/03-enterprise-campus-wan-and-edge-design.md)
 - **Business continuity (RPO/RTO)** — [Chapter 02](chapters/02-business-strategy-design.md)
 - **CCDE exam structure (Written, Practical, electives)** — [Chapter 01](chapters/01-the-ccde-and-the-discipline-of-network-design.md); [Chapter 09](chapters/09-the-ccde-practical-scenario-method-trade-offs-and-readiness.md); [README](README.md)

@@ -57,6 +57,7 @@ hands-on labs and knowledge checks.
 7. [Networking and Service Mesh — ICA and CCA](chapters/07-networking-and-service-mesh-ica-and-cca.md) — Istio (performance-based) and Cilium (eBPF).
 8. [Delivery and Policy Associates — CAPA, CGOA, CBA, KCA](chapters/08-delivery-and-policy-associates-capa-cgoa-cba-kca.md) — Argo, GitOps, Backstage, and Kyverno.
 9. [Platform Engineering (CNPA, CNPE) and Keeping Current](chapters/09-platform-engineering-cnpa-cnpe-and-keeping-current.md) — the new platform-engineering track, IDPs and golden paths, and program currency.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

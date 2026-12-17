@@ -9,6 +9,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **Agentic Process Automation (APA)** — Ch. 07
 - **AI Agent Studio** — Ch. 07
 - **AI Automation Engineer Certification** — Ch. 01
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **attended automation** — Ch. 05
 - **audit log** — Ch. 04
 - **Automation 360** — Ch. 02

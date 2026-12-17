@@ -78,6 +78,7 @@ test, and cleanup instructions.
 18. [The VCAP Advanced Professional Tier — VCF 9.0 Role Exams, DCV Design, and NV Deploy](chapters/18-the-vcap-advanced-professional-tier-vcf-9-0-role-exams-dcv-design-and-nv-deploy.md) — the advanced tier: the eight-exam VCF 9.0 role series (3V0-11.26 through 3V0-25.25) plus VCAP-DCV Design (3V0-21.23) and VCAP-NV Deploy (3V0-41.22), prepared by format (Design vs Deploy).
 19. [VCDX — The Distinguished Expert Design-Defense Discipline](chapters/19-vcdx-the-distinguished-expert-design-defense-discipline.md) — the apex credential as a peer-juried design defense rather than a written exam: authoring, submitting, and defending a production-grade design with full requirement/constraint/assumption/risk traceability.
 20. [VMware Telco Cloud, and Keeping the Certification Program Current](chapters/20-vmware-telco-cloud-and-keeping-the-certification-program-current.md) — the Telco Cloud specialist skills exams (5V0-36.22, 5V0-37.22, 5V0-44.21) and a four-step, primary-source currency check that keeps this volume, the appendix, and the blueprint accurate as the program churns.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

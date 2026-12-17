@@ -6,6 +6,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 
 - **Alert rules** — [Chapter 04](chapters/04-alerting-rules-transports-and-templates.md)
 - **Applications (agent metrics)** — [Chapter 03](chapters/03-polling-and-data-collection.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Dashboards and widgets** — [Chapter 05](chapters/05-graphing-and-dashboards.md)
 - **Device groups (dynamic)** — [Chapter 02](chapters/02-adding-and-discovering-devices.md)
 - **Discovery** — [Chapter 02](chapters/02-adding-and-discovering-devices.md)

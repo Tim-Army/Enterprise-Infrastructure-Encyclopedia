@@ -8,6 +8,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **AAIR (Advanced in AI Risk)** — [Chapter 08](chapters/08-advanced-in-ai-aaia-aaism-aair.md)
 - **AAISM (Advanced in AI Security Management)** — [Chapter 08](chapters/08-advanced-in-ai-aaia-aaism-aair.md)
 - **Annual maintenance fee** — [Chapter 01](chapters/01-the-isaca-certification-program.md), [Chapter 09](chapters/09-cmmc-certificates-and-keeping-current.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Audit process (risk-based, evidence, sampling)** — [Chapter 02](chapters/02-certified-information-systems-auditor-cisa.md)
 - **CCOA (Certified Cybersecurity Operations Analyst)** — [Chapter 07](chapters/07-certified-cybersecurity-operations-analyst-ccoa.md)
 - **CDPSE (Certified Data Privacy Solutions Engineer)** — [Chapter 06](chapters/06-certified-data-privacy-solutions-engineer-cdpse.md)

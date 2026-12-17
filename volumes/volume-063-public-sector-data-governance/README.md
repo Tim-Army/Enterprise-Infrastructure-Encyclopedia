@@ -46,6 +46,7 @@ knowledge checks.
 7. [Exam Preparation](chapters/07-exam-preparation.md) — the 100-question, 90-minute exam.
 8. [Capstone — A Program Blueprint](chapters/08-capstone-program-blueprint.md) — maturity, roadmap, end-to-end trace.
 9. [Keeping the Program Current and Career Paths](chapters/09-keeping-current-and-career-paths.md) — CPD recert and paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

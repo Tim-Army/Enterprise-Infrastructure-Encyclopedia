@@ -6,6 +6,7 @@ and the [master index](../../INDEX.md) for cross-volume topics.
 
 - **AI and GenAI certifications (Dell/NVIDIA seam)** — [Chapter 08](chapters/08-ai-generative-ai-and-data-science-certifications.md)
 - **APEX cloud platforms (Azure, OpenShift, Azure Local)** — [Chapter 05](chapters/05-software-defined-hci-and-cloud-platforms-powerflex-vxrail-and-apex.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Cyber Recovery vault doctrine** — [Chapter 06](chapters/06-data-protection-and-cyber-resilience-powerprotect-and-friends.md)
 - **D-code exam grammar (portfolio × function × series)** — [Chapter 01](chapters/01-the-proven-professional-program-and-storage-foundations.md)
 - **Data Domain (Boost, MTrees, Retention Lock)** — [Chapter 06](chapters/06-data-protection-and-cyber-resilience-powerprotect-and-friends.md)

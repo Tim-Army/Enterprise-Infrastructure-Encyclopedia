@@ -52,6 +52,7 @@ knowledge checks.
 7. [SOC, Incident Handling, and Threat Intelligence](chapters/07-soc-incident-handling-threat-intel.md) — CSA, ECIH, CTIA.
 8. [Cloud, DevSecOps, Application Security, and Encryption](chapters/08-cloud-devsecops-appsec-encryption.md) — CCSE, ECDE, CASE, ECES.
 9. [Executive, AI Security, Currency, and Career](chapters/09-executive-ai-security-currency-and-career.md) — CCISO, CAIPM, COASP, CRAGE; renewal.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

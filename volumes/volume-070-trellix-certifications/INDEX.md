@@ -7,6 +7,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **Access protection** — [Chapter 03](chapters/03-endpoint-security-ens.md)
 - **Adaptive Threat Protection (ATP)** — [Chapter 03](chapters/03-endpoint-security-ens.md)
 - **Advanced Threat Defense (ATD, sandboxing)** — [Chapter 05](chapters/05-network-security-and-atd.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Certified Product Specialist** — [Chapter 01](chapters/01-the-trellix-certification-program.md)
 - **Data Exchange Layer (DXL) / OpenDXL** — [Chapter 01](chapters/01-the-trellix-certification-program.md), [Chapter 08](chapters/08-opendxl-and-automation.md)
 - **Data Loss Prevention (DLP)** — [Chapter 06](chapters/06-data-loss-prevention.md)

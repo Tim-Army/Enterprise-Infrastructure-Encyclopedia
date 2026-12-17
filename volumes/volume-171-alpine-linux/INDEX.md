@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **apk (Alpine Package Keeper)** — [Chapter 03](chapters/03-package-management-with-apk-and-repositories.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **BusyBox** — [Chapter 01](chapters/01-alpine-linux-architecture-philosophy-and-where-it-fits.md)
 - **Cloud image / cloud-init** — [Chapter 02](chapters/02-installing-and-provisioning-alpine-linux.md)
 - **Community repository** — [Chapter 03](chapters/03-package-management-with-apk-and-repositories.md)

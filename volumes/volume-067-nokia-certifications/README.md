@@ -41,6 +41,7 @@ knowledge checks.
 7. [NRS II — The Practical Lab](chapters/07-nrs-ii-practical-lab.md) — 4A0-N01: integration and troubleshooting.
 8. [Service Routing Architect (SRA)](chapters/08-sra-service-routing-architect.md) — 4A0-112: end-to-end design.
 9. [Automation, Currency, and Career Paths](chapters/09-automation-currency-and-career.md) — MD-CLI/NETCONF/pySROS, recert.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

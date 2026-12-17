@@ -84,6 +84,7 @@ constraint is stated rather than worked around.
 7. [Availability, Stretched Clusters, and Data Protection](chapters/07-availability-stretched-clusters-and-data-protection.md) — why availability, replication, and backup are three different things, fault domains, two-node clusters and witness placement, stretched cluster requirements and costs, and validating recovery rather than backup.
 8. [VxRail API, Automation, and Ecosystem Integrations](chapters/08-vxrail-api-automation-and-ecosystem-integrations.md) — the two APIs and which owns what, asynchronous write operations and idempotent design, REST/Ansible/PowerCLI surfaces, drift detection, and call-home and fabric integrations.
 9. [Day-2 Operations, Troubleshooting, Support, and Capstone](chapters/09-day-2-operations-troubleshooting-support-and-capstone.md) — daily, weekly, and quarterly operational cadences, the six-layer troubleshooting sequence, drive and node failure handling, engaging Dell support effectively, and a capstone spanning the whole volume.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

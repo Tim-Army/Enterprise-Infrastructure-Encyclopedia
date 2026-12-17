@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume CVII — Cisco ISE and TrustSec Build-It
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **cts role-based counters** — [Chapter 07](chapters/07-enforcement-and-verification.md), [Chapter 09](chapters/09-operations-troubleshooting-teardown.md)
 - **cts role-based enforcement** — [Chapter 03](chapters/03-enabling-trustsec.md), [Chapter 07](chapters/07-enforcement-and-verification.md)
 - **Default-deny matrix cell** — [Chapter 06](chapters/06-authoring-the-sgacl-matrix.md)

@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **aging (findings)** — Ch. 05
 - **agent vs scan coverage** — Ch. 02
 - **alert tuning** — Ch. 07
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **asset criticality** — Ch. 04
 - **attribution (IP to user)** — Ch. 06
 - **authenticated scanning** — Ch. 03, 08

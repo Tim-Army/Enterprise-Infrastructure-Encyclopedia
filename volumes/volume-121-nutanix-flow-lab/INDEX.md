@@ -11,6 +11,7 @@ Entries point to the chapter where the topic is exercised. Chapter numbers refer
 
 ## B
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **backup and restore (policy)** — Ch. 08 (export), 09 (drill)
 - **boundary (virtual switch / AHV-only)** — Ch. 08
 - **bridge family (nftables)** — Ch. 04, 05

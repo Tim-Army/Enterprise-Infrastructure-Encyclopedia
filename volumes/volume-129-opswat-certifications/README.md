@@ -43,6 +43,7 @@ suffices), and honest currency (the free-first model shifts and some certs expir
 | 07 | [Secure Data Flow into OT (OSSA, Kiosk, Vault)](chapters/07-secure-data-flow-ot.md) | 7.1–7.3 |
 | 08 | [MetaDefender Professional and OT Security Expert](chapters/08-metadefender-professional-ot-expert.md) | 8.1–8.3 |
 | 09 | [The CyberOps Track, Choosing a Path, and Currency](chapters/09-cyberops-choosing-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

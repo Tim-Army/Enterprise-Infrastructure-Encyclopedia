@@ -5,6 +5,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 ## A
 
 - **agentless scanning** — Ch. 02, 04
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **ASPM (application security posture management)** — Ch. 06
 - **attack path** — Ch. 03, 07
 - **audit-log / control-plane detection** — Ch. 07

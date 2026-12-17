@@ -52,6 +52,7 @@ knowledge checks.
 7. [Associate DBA — Replication and Sharding](chapters/07-associate-dba-replication-and-sharding.md) — replica sets, elections, shard keys.
 8. [Associate Atlas Administrator](chapters/08-associate-atlas-administrator.md) — clusters, backup, monitoring, network access, Atlas Search.
 9. [Security, Prep, and Career](chapters/09-security-prep-and-career.md) — SCRAM/RBAC/TLS/encryption, Learning Paths, currency, career.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

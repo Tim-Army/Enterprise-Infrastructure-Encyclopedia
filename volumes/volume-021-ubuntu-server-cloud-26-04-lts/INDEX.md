@@ -16,6 +16,7 @@ introduced or covered in depth. See also the
 - **`apt-mark hold`** — [Chapter 02, Implementation and Automation](chapters/02-essential-tools-shell-scripting-apt-and-snap-management.md)
 - **APT component model (main/restricted/universe/multiverse)** — [Chapter 01, Theory and Architecture](chapters/01-installation-autoinstall-ubuntu-pro-repositories-and-landscape.md)
 - **APT pocket model (release/updates/security/backports)** — [Chapter 01, Theory and Architecture](chapters/01-installation-autoinstall-ubuntu-pro-repositories-and-landscape.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Autoinstall** — [Chapter 01, Theory and Architecture / Implementation and Automation](chapters/01-installation-autoinstall-ubuntu-pro-repositories-and-landscape.md)
 - **BIND9** — [Chapter 07, Theory and Architecture](chapters/07-dns-ntp-dhcp-web-database-and-common-server-services.md)
 - **Boot sequence (GRUB2/initramfs/systemd)** — [Chapter 03, Theory and Architecture](chapters/03-boot-systemd-processes-logging-and-scheduled-work.md)

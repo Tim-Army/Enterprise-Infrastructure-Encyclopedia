@@ -21,6 +21,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 - **allow-traffic-redirect (system global)** — [Chapter 08](chapters/08-filtering-antispoofing-acls-and-vlan-security.md)
 - **Allowed DHCP server list (dhcp-server-access-list, dhcp-snooping-server-list)** — [Chapter 08](chapters/08-filtering-antispoofing-acls-and-vlan-security.md)
 - **Allowed VLANs (allowed-vlans, append)** — [Chapter 04](chapters/04-vlans-switch-ports-transceivers-and-routing.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Auth-fail VLAN (auth-fail-vlan)** — [Chapter 07](chapters/07-port-security-8021x-mab-dynamic-vlans-and-mac-limits.md)
 - **Authentication order and priority (auth-order, auth-priority)** — [Chapter 07](chapters/07-port-security-8021x-mab-dynamic-vlans-and-mac-limits.md)
 - **Authorizing a FortiSwitch (fsw-wan1-admin)** — [Chapter 02](chapters/02-lab-preparation.md), [Chapter 03](chapters/03-fortilink-provisioning-and-the-managed-switch-lifecycle.md)

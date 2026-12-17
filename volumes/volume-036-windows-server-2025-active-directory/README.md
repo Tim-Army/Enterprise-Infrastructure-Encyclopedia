@@ -68,6 +68,7 @@ completion checklist — defined in
 9. [High Availability and Disaster Recovery — Failover Clustering, Hyper-V Replica, and Backup](chapters/09-high-availability-and-disaster-recovery-failover-clustering-hyper-v-replica-and-backup.md) — Failover Clustering, quorum, Cluster Shared Volumes, clustered roles, Hyper-V Replica, and Windows Server Backup.
 10. [Security and Identity Hardening — AD CS, gMSA, LAPS, Credential Guard, and Defender](chapters/10-security-and-identity-hardening-ad-cs-gmsa-laps-credential-guard-and-defender.md) — Active Directory Certificate Services, group managed service accounts, Windows LAPS, Credential Guard and protected users, tiering, and Microsoft Defender.
 11. [Hybrid Operations and Migration — Azure Arc, Entra Connect, Azure File Sync, Update Manager, and Capstone](chapters/11-hybrid-operations-and-migration-azure-arc-entra-connect-azure-file-sync-update-manager-and-capstone.md) — Azure Arc-enabled servers, Entra Connect and hybrid identity, Azure File Sync, Storage Migration Service, Azure Update Manager, and a provisioning-to-operations capstone.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

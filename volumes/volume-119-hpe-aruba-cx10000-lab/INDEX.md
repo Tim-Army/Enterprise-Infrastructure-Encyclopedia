@@ -4,6 +4,7 @@ Alphabetized topical index for **Volume CXIX — HPE Aruba CX 10000 Build-It-You
 See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Connection tracking (conntrack)** — [Chapter 02](chapters/02-lab-preparation.md), [Chapter 04](chapters/04-stateful-microsegmentation.md), [Chapter 06](chapters/06-per-flow-telemetry.md)
 - **CX 10000 distributed services switch** — [Chapter 01](chapters/01-lab-overview-and-topology.md)
 - **DPU (AMD Pensando)** — [Chapter 01](chapters/01-lab-overview-and-topology.md), [Chapter 04](chapters/04-stateful-microsegmentation.md)

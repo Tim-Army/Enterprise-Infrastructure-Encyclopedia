@@ -48,6 +48,7 @@ and the red-and-blue span.
 | 07 | [Blue Team — Incident Response, Threat Hunting, and Forensics](chapters/07-incident-response-hunting-forensics.md) | 7.1–7.3 |
 | 08 | [AI and LLM Security — Red and Blue](chapters/08-ai-llm-security.md) | 8.1–8.3 |
 | 09 | [Choosing a Path, Ethics and Authorization, and Career](chapters/09-choosing-ethics-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

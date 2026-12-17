@@ -5,6 +5,7 @@ See also the [volume glossary](GLOSSARY.md) for term definitions and the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Artificial Intelligence focus area (GMLE, GAIPS, GASAE, GOAA)** — [Chapter 09](chapters/09-artificial-intelligence-currency-and-career.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CIS Critical Controls (GCCC)** — [Chapter 08](chapters/08-cybersecurity-leadership.md)
 - **Cloud forensics (GCFR)** — [Chapter 06](chapters/06-cloud-security.md)
 - **Cloud Security focus area (GCLD, GCSA, GWEB)** — [Chapter 06](chapters/06-cloud-security.md)
