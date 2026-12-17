@@ -11168,11 +11168,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     'FSR-108F', 'FSR-112F-POE', 'FSR-216F-POE', 'FSR-424F-POE'];
   // How the endpoint host of the 802.1X and MAB labs connects to its port (<PORT_EP1>, <PORT_EP2>) on the access switch.
   // Lab 202's endpoint had a copper NIC, and the FS-2048F it first used has no RJ-45 port. The models below have only
-  // SFP, SFP+, SFP28, or QSFP ports; every other model in SW_MODELS has RJ-45 ports and SFP uplinks. Not yet checked against each data sheet.
+  // SFP, SFP+, SFP28, or QSFP ports; every other model in SW_MODELS has RJ-45 ports and SFP uplinks. Checked against Fortinet's Data Center Series data sheet, 2026-12-17.
   var EP_LINKS = [['copper', 'Copper NIC (RJ-45)'], ['fiber', 'Fiber NIC (SFP optic)'], ['dac', 'Direct-attach cable (DAC)']];
-  var SW_NO_RJ45 = ['FS-1024E', 'FS-1048E', 'FS-2048F', 'FS-3032E'];
-  // Models whose port types the page does not know: a model you type that is not in SW_MODELS, and these.
-  var SW_PORTS_UNKNOWN = ['FS-1048G', 'FS-3032G'];
+  var SW_NO_RJ45 = ['FS-1024E', 'FS-1048E', 'FS-1048G', 'FS-2048F', 'FS-3032E', 'FS-3032G'];
+  // Models whose port types the page does not know, besides a model you type that is not in SW_MODELS.
+  var SW_PORTS_UNKNOWN = [];
   function epPortText(model, link) {
     if (SW_MODELS.indexOf(model) < 0 || SW_PORTS_UNKNOWN.indexOf(model) >= 0) return 'The page does not know the ports of the ' + model + '. Check its data sheet: a ' + (link === 'copper' ? 'copper NIC needs an RJ-45 port or a 1000BASE-T SFP module' : (link === 'dac' ? 'DAC' : 'fiber') + ' NIC needs an SFP port at the speed of the NIC');
     if (link === 'copper') return SW_NO_RJ45.indexOf(model) >= 0 ? 'The ' + model + ' has no RJ-45 port. The endpoint needs a 1000BASE-T SFP module in one of its ports, if the model takes one, or a fiber or DAC NIC; or run the 802.1X and MAB labs on a switch with RJ-45 ports' : '';
@@ -15305,7 +15305,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!v.epPort, 'a DAC endpoint on the FS-2048F needs nothing more');
     reset(); C.applyChoices(JSON.parse(epF)); ok(S.epLink === 'dac', 'the choices file keeps the endpoint connection');
     S.sw.a = 'FS-648F-FPOE'; S.epLink = 'fiber'; v = C.validateAll(); ok(/SFP uplink ports/.test(v.epPort), 'a fiber endpoint on a switch with RJ-45 access ports is told to use an SFP port');
-    S.sw.a = 'FS-3032G'; S.epLink = 'copper'; v = C.validateAll(); ok(/does not know the ports of the FS-3032G/.test(v.epPort), 'a model whose ports the page does not know is said to be unknown, not assumed to have RJ-45 ports');
+    S.sw.a = 'FS-3032G'; S.epLink = 'copper'; v = C.validateAll(); ok(/no RJ-45 port/.test(v.epPort), 'a copper endpoint on the FS-3032G, which has only SFP-type data ports, is warned');
+    S.sw.a = 'FS-9999Z'; v = C.validateAll(); ok(/does not know the ports of the FS-9999Z/.test(v.epPort), 'a typed model whose ports the page does not know is said to be unknown, not assumed to have RJ-45 ports');
     reset(); S.swAddr.a.oob = '172.25.1.14/24'; S.swAddr.b.oob = '172.25.1.14/24'; v = C.validateAll();
     ok(!v.swAddr.ext.a && !v.swAddr.ext.b && v.swAddr.eff.a.oob === v.swAddr.def.a.oob && v.swAddr.eff.b.oob === v.swAddr.def.b.oob, 'one existing address typed for both switches is refused for both, and neither keeps it');
     S.swAddr.b.oob = ''; S.swAddr.a.oob = '172.25.1.14/33'; v = C.validateAll();
