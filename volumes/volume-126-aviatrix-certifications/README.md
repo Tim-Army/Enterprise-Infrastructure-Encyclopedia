@@ -43,6 +43,7 @@ volume flags re-verification on aviatrix.ai.
 | 07 | [ACE Professional — Secure User and Site Connectivity](chapters/07-professional-user-and-site-connectivity.md) | 7.1–7.4 |
 | 08 | [ACE Automation and Operations](chapters/08-professional-automation-and-operations.md) | 8.1–8.4 |
 | 09 | [ACE Design Expert, Choosing a Path, and Currency](chapters/09-design-expert-choosing-currency-career.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## What you will be able to do
 

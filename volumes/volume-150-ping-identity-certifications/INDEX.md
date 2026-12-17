@@ -7,6 +7,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 - **access certification** — Ch. 08
 - **access management** — Ch. 04
 - **adaptive (risk-based) authentication** — Ch. 06
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **assertion (SAML)** — Ch. 03
 - **authentication vs authorization** — Ch. 02
 

@@ -44,6 +44,7 @@ access is the security boundary, and Ping owns its federation-and-access backbon
 | 07 | [Identity Orchestration — PingOne DaVinci](chapters/07-identity-orchestration-pingone-davinci.md) | 7.1 |
 | 08 | [Directory and Governance](chapters/08-directory-and-governance.md) | 8.1 |
 | 09 | [Choosing Your Ping Path](chapters/09-choosing-your-ping-path.md) | 9.1–9.2 |
+| 90 | [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) | — |
 
 ## The product-specific certifications
 

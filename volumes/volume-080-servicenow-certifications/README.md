@@ -50,6 +50,7 @@ knowledge checks.
 7. [CIS — Security Operations and GRC](chapters/07-cis-security-operations-and-grc.md) — VR, SIR, IRM (defensive).
 8. [Integration, Performance Analytics, and Now Assist](chapters/08-integration-performance-analytics-and-now-assist.md) — IntegrationHub, PA, GenAI.
 9. [Architect, Currency, and Career](chapters/09-architect-currency-and-career.md) — CTA/CMA, governance, delta exams.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

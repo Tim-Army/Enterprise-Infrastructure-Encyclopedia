@@ -57,6 +57,7 @@ hands-on labs and knowledge checks.
 7. [Defensive Security — OSDA, OSIR, and OSTH](chapters/07-defensive-security-osda-osir-osth.md) — detection (SOC-200), incident response (IR-200), and threat hunting (TH-200).
 8. [AI Security (OSAI) and the OSCE³ Expert Track](chapters/08-ai-security-osai-and-the-osce3-expert-track.md) — the new AI Red Teamer (AI-300) and the OSCE³ umbrella.
 9. [Keeping the OffSec Program Current and Career Paths](chapters/09-keeping-the-offsec-program-current-and-career-paths.md) — the "+" renewal, new tracks, and career paths.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

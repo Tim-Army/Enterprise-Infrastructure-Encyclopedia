@@ -53,6 +53,7 @@ every lab in this volume runs against a billable Azure subscription.
 7. [Data on Azure — DP-300, DP-420, and DP-750](chapters/07-data-on-azure-dp-300-dp-420-and-dp-750.md) — database administration, Cosmos DB partition design, the new Databricks data-engineering certification, and the gap DP-100's retirement leaves.
 8. [The Expert Tier — AZ-305 and AZ-400](chapters/08-the-expert-tier-az-305-and-az-400.md) — solutions architecture and DevOps engineering, both updated in 2026, with RPO/RTO-driven continuity design.
 9. [Specialty Certifications and Certification Operations](chapters/09-specialty-certifications-and-certification-operations.md) — the surviving and retired specialties, the adjacent `SC` and Windows Server families, and the four-step currency check.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

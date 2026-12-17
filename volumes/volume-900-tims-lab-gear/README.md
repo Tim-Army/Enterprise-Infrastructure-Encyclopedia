@@ -37,6 +37,8 @@ template, because its job is to *record* a lab, not to teach one.
   hypervisors: the ISP modem (redacted), the UCGF edge gateway (routing, DHCP,
   firewall, Wi-Fi), and the N9K1 Nexus switch fabric. No credentials or public
   addressing are recorded.
+- **[Chapter 90 — As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md)**
+  — when and how each part of the volume was written, and what changed later.
 
 ## Relationship to other volumes
 

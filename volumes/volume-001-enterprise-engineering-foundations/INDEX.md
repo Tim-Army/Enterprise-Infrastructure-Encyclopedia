@@ -9,6 +9,7 @@ introduced or covered in depth. See also the
 - **Architecture Decision Record (ADR)** — [Chapter 07, Theory and Architecture / Implementation and Automation](chapters/07-enterprise-architecture-fundamentals.md)
 - **Architecture Development Method (ADM)** — [Chapter 07, Theory and Architecture](chapters/07-enterprise-architecture-fundamentals.md)
 - **Architecture Review Board (ARB)** — [Chapter 07, Theory and Architecture](chapters/07-enterprise-architecture-fundamentals.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Asset lifecycle state machine** — [Chapter 08, Implementation and Automation](chapters/08-infrastructure-lifecycle-management.md)
 - **Automation stack (local/CI/CD/infrastructure)** — [Chapter 03, Theory and Architecture](chapters/03-automation-architecture.md)
 - **Availability vocabulary (SLA/SLO/SLI/error budget)** — [Chapter 06, Theory and Architecture](chapters/06-understanding-enterprise-infrastructure.md)

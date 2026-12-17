@@ -36,6 +36,7 @@ the chapter mapping recorded in the certification alignment below.
 7. [Data Center AI Infrastructure](chapters/07-data-center-ai-infrastructure.md)
 8. [Data Center Security and Segmentation](chapters/08-data-center-security-and-segmentation.md)
 9. [Design, Troubleshooting, and Certification Readiness](chapters/09-design-troubleshooting-and-certification-readiness.md)
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

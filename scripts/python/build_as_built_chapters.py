@@ -436,7 +436,39 @@ def register(slug, book):
                 break  # Chapter 90 goes before Chapter 999
             if mm:
                 last = n
-        if last is not None:
+        if last is None:
+            # A chapter table: | NN | [Title](chapters/...) | ... |
+            for n, l in enumerate(lines):
+                mm = re.match(r"\|\s*(\d+)\s*\|\s*\[.*\]\(chapters/", l)
+                if mm and int(mm.group(1)) > 90:
+                    break
+                if mm:
+                    last = n
+            if last is not None:
+                cells = lines[last].strip().strip("|").count("|") + 1
+                row = "| 90 | [As-Built — How This Volume Was Built](chapters/%s) |" % NAME + " — |" * (cells - 2)
+                lines.insert(last + 1, row)
+                open(p, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
+                last = "done"
+        if last is None:
+            # Bold bullets: - **[Chapter NN — Title](chapters/...)**, each with indented lines below.
+            for n, l in enumerate(lines):
+                mm = re.match(r"- \*\*\[Chapter (\d+)\b.*\]\(chapters/", l)
+                if mm and int(mm.group(1)) > 90:
+                    break
+                if mm:
+                    last = n
+            if last is not None:
+                end = last + 1
+                while end < len(lines) and lines[end].startswith("  "):
+                    end += 1
+                lines[end:end] = ["- **[Chapter 90 — As-Built — How This Volume Was Built](chapters/%s)**" % NAME,
+                                  "  — when and how each part of the volume was written, and what changed later."]
+                open(p, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
+                last = "done"
+        if last == "done":
+            pass
+        elif last is not None:
             lines.insert(last + 1, "90. [As-Built — How This Volume Was Built](chapters/%s) — when and how each part of the volume was written, and what changed later." % NAME)
             open(p, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
         else:

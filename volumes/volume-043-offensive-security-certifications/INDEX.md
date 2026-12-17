@@ -6,6 +6,7 @@ definitions and the [master index](../../INDEX.md) for cross-volume topics.
 
 - **Active Directory attacks (concept, defense-paired)** — [Chapter 03](chapters/03-oscp-plus-pen-200.md), [Chapter 04](chapters/04-advanced-penetration-testing-osep-and-oswp.md)
 - **Adversarial machine learning** — [Chapter 08](chapters/08-ai-security-osai-and-the-osce3-expert-track.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Authorization and scope (first control)** — [Chapter 01](chapters/01-the-offsec-certification-program.md), [Chapter 03](chapters/03-oscp-plus-pen-200.md)
 - **DEP / ASLR and ROP (concept)** — [Chapter 06](chapters/06-exploit-development-osed-and-osee.md)
 - **Enumeration-first methodology** — [Chapter 01](chapters/01-the-offsec-certification-program.md), [Chapter 03](chapters/03-oscp-plus-pen-200.md)

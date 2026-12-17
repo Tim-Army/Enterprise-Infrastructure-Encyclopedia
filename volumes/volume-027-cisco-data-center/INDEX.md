@@ -11,6 +11,7 @@ topics.
 - **AI cluster anatomy (backend, frontend, storage, management)** — [Chapter 07](chapters/07-data-center-ai-infrastructure.md)
 - **Anycast gateway (distributed)** — [Chapter 02](chapters/02-nexus-switching-vpc-and-vxlan-evpn-fabrics.md)
 - **APIC cluster and fabric discovery** — [Chapter 03](chapters/03-aci-policy-model-fabric-and-external-connectivity.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Buffer-to-buffer credits** — [Chapter 05](chapters/05-storage-networking-fibre-channel-fcoe-and-nvme.md)
 - **Certification track structure (DCCOR + concentrations)** — [Chapter 01](chapters/01-data-center-architecture-and-the-ccnp-data-center-track.md); [README](README.md)
 - **Collective operations (all-reduce) and tail latency** — [Chapter 07](chapters/07-data-center-ai-infrastructure.md)

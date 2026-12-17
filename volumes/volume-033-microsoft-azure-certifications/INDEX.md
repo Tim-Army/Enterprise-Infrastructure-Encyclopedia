@@ -11,6 +11,7 @@ introduced or covered in depth. See also the
 - **AI-103 (Azure AI Apps and Agents Developer)** — [Chapter 06](chapters/06-the-ai-centric-associate-tier-ai-103-ai-200-and-ab-620.md)
 - **AI-200 (Azure AI Cloud Developer)** — [Chapter 06](chapters/06-the-ai-centric-associate-tier-ai-103-ai-200-and-ab-620.md)
 - **AI-901 (Azure AI Fundamentals; replaced AI-900)** — [Chapter 02](chapters/02-fundamentals-az-900-ai-901-and-dp-900.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **Availability zone** — [Chapter 02](chapters/02-fundamentals-az-900-ai-901-and-dp-900.md)
 - **AZ-104 (Azure Administrator)** — [Chapter 03](chapters/03-azure-administrator-az-104.md)
 - **AZ-120 (Azure for SAP Workloads)** — [Chapter 09](chapters/09-specialty-certifications-and-certification-operations.md)

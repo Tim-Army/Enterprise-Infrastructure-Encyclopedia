@@ -6,6 +6,7 @@ to the chapter section where the topic is recorded. See also the
 [master index](../../INDEX.md) for cross-volume topics.
 
 - **Addressing plan (subnets, gateways)** — [Chapter 02, Addressing](chapters/02-current-equipment.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **BOSS boot mirror** — [Chapter 01, Compute](chapters/01-equipment-considerations.md); [Chapter 02, Storage](chapters/02-current-equipment.md)
 - **Bond (LACP 802.3ad) uplink** — [Chapter 02, Virtualization and key VMs](chapters/02-current-equipment.md); [Chapter 01, Networking](chapters/01-equipment-considerations.md)
 - **Compute considerations** — [Chapter 01, Compute](chapters/01-equipment-considerations.md)

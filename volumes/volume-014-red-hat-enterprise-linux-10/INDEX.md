@@ -13,6 +13,7 @@ introduced or covered in depth. See also the
 - **Ansible playbooks, roles, and handlers** — [Chapter 09, Theory and Architecture / Implementation and Automation](chapters/09-ansible-system-roles-operations-and-rhcsa-capstone.md)
 - **Ansible Vault** — [Chapter 09, Implementation and Automation](chapters/09-ansible-system-roles-operations-and-rhcsa-capstone.md)
 - **AppStream repository** — [Chapter 01, Theory and Architecture](chapters/01-installation-subscriptions-repositories-and-cockpit.md)
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **at / atd (one-time scheduled jobs)** — [Chapter 03, Theory and Architecture](chapters/03-boot-systemd-processes-logging-and-scheduled-work.md)
 - **audit2allow** — [Chapter 06, Implementation and Automation](chapters/06-selinux-permissions-cryptography-and-system-hardening.md)
 - **autofs** — [Chapter 05, Theory and Architecture / Implementation and Automation](chapters/05-storage-lvm-filesystems-swap-and-shared-storage-services.md)

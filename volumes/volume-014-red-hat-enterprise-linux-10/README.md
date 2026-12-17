@@ -66,6 +66,7 @@ cleanup instructions.
 7. [DNS, NTP, Web, Database, and Common Server Services](chapters/07-dns-ntp-web-database-and-common-server-services.md) — `chrony` time synchronization; BIND as a caching resolver and authoritative server; Apache virtual hosts and TLS with `mod_ssl`; MariaDB and PostgreSQL installation and hardening.
 8. [Podman, Docker Compatibility, Kubernetes, and OpenShift Foundations](chapters/08-podman-docker-compatibility-kubernetes-and-openshift-foundations.md) — Podman's daemonless, rootless, pod-native architecture; Containerfile builds; Docker CLI compatibility; Quadlet systemd integration; core Kubernetes objects; OpenShift Routes, Source-to-Image, Operators, and CRC.
 9. [Ansible, System Roles, Operations, and RHCSA Capstone](chapters/09-ansible-system-roles-operations-and-rhcsa-capstone.md) — Ansible's agentless, idempotent architecture; playbooks, roles, templates, and handlers; RHEL System Roles; Ansible Automation Platform; an integrated, RHCSA-aligned capstone lab spanning identity, storage, SELinux, firewalld, services, and scheduled work.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 

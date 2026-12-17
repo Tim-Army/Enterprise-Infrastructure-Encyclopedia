@@ -15,6 +15,7 @@ Entries point to the chapter where the topic is covered. Chapter numbers refer t
 
 ## C
 
+- **As-built record (how this volume was built)** — [Chapter 90](chapters/90-as-built-how-this-volume-was-built.md)
 - **CIDR (overlapping)** — Ch. 02, 07
 - **cloud-native constructs (VPC/VNet/VCN)** — Ch. 02
 - **Controller** — Ch. 01, 03

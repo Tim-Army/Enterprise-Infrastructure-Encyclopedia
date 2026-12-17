@@ -14,7 +14,7 @@ volumes:
     number: "I"
     slug: volume-001-enterprise-engineering-foundations
     title: "Enterprise Engineering Foundations"
-    chapter_count: 8
+    chapter_count: 9
     build_eligible: true
     chapters:
       - id: 01
@@ -41,6 +41,9 @@ volumes:
       - id: 08
         title: "Chapter 08: Infrastructure Lifecycle Management"
         path: volumes/volume-001-enterprise-engineering-foundations/chapters/08-infrastructure-lifecycle-management.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-001-enterprise-engineering-foundations/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-002
     number: "II"
     slug: volume-002-network-engineering-foundations
@@ -513,7 +516,7 @@ volumes:
     number: "XIV"
     slug: volume-014-red-hat-enterprise-linux-10
     title: "Red Hat Enterprise Linux 10"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -543,6 +546,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Ansible, System Roles, Operations, and RHCSA Capstone"
         path: volumes/volume-014-red-hat-enterprise-linux-10/chapters/09-ansible-system-roles-operations-and-rhcsa-capstone.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-014-red-hat-enterprise-linux-10/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-015
     number: "XV"
     slug: volume-015-forescout-platform-certifications
@@ -1003,7 +1009,7 @@ volumes:
     number: "XXVII"
     slug: volume-027-cisco-data-center
     title: "Cisco Data Center"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -1033,6 +1039,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Design, Troubleshooting, and Certification Readiness"
         path: volumes/volume-027-cisco-data-center/chapters/09-design-troubleshooting-and-certification-readiness.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-027-cisco-data-center/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-028
     number: "XXVIII"
     slug: volume-028-cisco-collaboration
@@ -1207,7 +1216,7 @@ volumes:
     number: "XXXIII"
     slug: volume-033-microsoft-azure-certifications
     title: "Microsoft Azure Certification Tracks"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -1237,6 +1246,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Specialty Certifications and Certification Operations"
         path: volumes/volume-033-microsoft-azure-certifications/chapters/09-specialty-certifications-and-certification-operations.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-033-microsoft-azure-certifications/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-034
     number: "XXXIV"
     slug: volume-034-google-cloud-certifications
@@ -1553,7 +1565,7 @@ volumes:
     number: "XLIII"
     slug: volume-043-offensive-security-certifications
     title: "Offensive Security (OffSec) Certification Tracks"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -1583,6 +1595,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Keeping the OffSec Program Current and Career Paths"
         path: volumes/volume-043-offensive-security-certifications/chapters/09-keeping-the-offsec-program-current-and-career-paths.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-043-offensive-security-certifications/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-044
     number: "XLIV"
     slug: volume-044-isaca-certifications
@@ -2814,7 +2829,7 @@ volumes:
     number: "LXXX"
     slug: volume-080-servicenow-certifications
     title: "ServiceNow Certification Tracks"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -2844,6 +2859,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Architect, Currency, and Career"
         path: volumes/volume-080-servicenow-certifications/chapters/09-architect-currency-and-career.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-080-servicenow-certifications/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-081
     number: "LXXXI"
     slug: volume-081-suse-certifications
@@ -4402,7 +4420,7 @@ volumes:
     number: "CXXVI"
     slug: volume-126-aviatrix-certifications
     title: "Aviatrix Certification Tracks"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -4432,6 +4450,9 @@ volumes:
       - id: 09
         title: "Chapter 09: ACE Design Expert, Choosing a Path, and Currency"
         path: volumes/volume-126-aviatrix-certifications/chapters/09-design-expert-choosing-currency-career.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-126-aviatrix-certifications/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-127
     number: "CXXVII"
     slug: volume-127-netskope-certifications
@@ -5218,7 +5239,7 @@ volumes:
     number: "CL"
     slug: volume-150-ping-identity-certifications
     title: "Ping Identity Certification Tracks"
-    chapter_count: 9
+    chapter_count: 10
     build_eligible: true
     chapters:
       - id: 01
@@ -5248,6 +5269,9 @@ volumes:
       - id: 09
         title: "Chapter 09: Choosing Your Ping Path"
         path: volumes/volume-150-ping-identity-certifications/chapters/09-choosing-your-ping-path.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-150-ping-identity-certifications/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-151
     number: "CLI"
     slug: volume-151-sentinelone-certifications
@@ -6288,7 +6312,7 @@ volumes:
     number: "CM"
     slug: volume-900-tims-lab-gear
     title: "Tim's Lab Gear"
-    chapter_count: 4
+    chapter_count: 5
     build_eligible: true
     chapters:
       - id: 01
@@ -6303,6 +6327,9 @@ volumes:
       - id: 04
         title: "Chapter 04: Current Device Configurations"
         path: volumes/volume-900-tims-lab-gear/chapters/04-current-device-configurations.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-900-tims-lab-gear/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-901
     number: "CMI"
     slug: volume-901-lab-selector
@@ -6552,7 +6579,7 @@ volumes:
     number: "CMXCVIII"
     slug: volume-998-acronyms
     title: "Acronyms"
-    chapter_count: 4
+    chapter_count: 5
     build_eligible: true
     chapters:
       - id: 01
@@ -6567,6 +6594,9 @@ volumes:
       - id: 04
         title: "Chapter 04: Acronyms S through Z"
         path: volumes/volume-998-acronyms/chapters/04-acronyms-s-through-z.md
+      - id: 90
+        title: "Chapter 90: As-Built — How This Volume Was Built"
+        path: volumes/volume-998-acronyms/chapters/90-as-built-how-this-volume-was-built.md
   - id: volume-999
     number: "CMXCIX"
     slug: volume-999-reference-library

@@ -45,6 +45,7 @@ test, and cleanup instructions.
 6. [Understanding Enterprise Infrastructure](chapters/06-understanding-enterprise-infrastructure.md) — what distinguishes enterprise infrastructure, the domain taxonomy this encyclopedia is organized around, consumption models, and availability vocabulary.
 7. [Enterprise Architecture Fundamentals](chapters/07-enterprise-architecture-fundamentals.md) — TOGAF's Architecture Development Method, the Zachman Framework, the BDAT domains, Architecture Decision Records, and architecture governance.
 8. [Infrastructure Lifecycle Management](chapters/08-infrastructure-lifecycle-management.md) — lifecycle stages mapped to the ITIL 4 service value chain, CMDB and ITAM, change management, patch and capacity management, and secure decommissioning.
+90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 
 ## Volume resources
 
