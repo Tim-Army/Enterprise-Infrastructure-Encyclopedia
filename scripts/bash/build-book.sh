@@ -434,6 +434,12 @@ build_volume_html() {
   fi
 }
 
+# A path as the native tools see it: C:/... under MSYS or Cygwin, unchanged
+# elsewhere. Needed for paths written into a file for a native program.
+native_path() {
+  if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi
+}
+
 build_series_epub() {
   local volume_dir ch rewritten_readme rewritten_body rewritten_colophon rewritten_title_page
   local manifest="$link_tmp/epub-rewrite-manifest.tsv"
@@ -466,12 +472,27 @@ build_series_epub() {
     python3 "$repo_root/scripts/bash/lib/rewrite_batch.py" "$manifest" "$link_tmp"
 
   rewritten_title_page="$(title_page_for --no-cover)"
+  # The whole series is about 2,600 input files. Passed on the command line,
+  # they and the resource path exceed the Windows limit on an argument list
+  # ("Argument list too long"), so they go to Pandoc in a defaults file. Paths
+  # inside a file are not converted by MSYS, hence native_path.
+  local defaults="$link_tmp/epub-defaults.yaml" f d
+  (
+    echo "input-files:"
+    for f in "$rewritten_title_page" "$rewritten_readme" "${rewritten_body[@]}" "$rewritten_colophon"; do
+      printf '  - "%s"\n' "$(native_path "$f")"
+    done
+    echo "resource-path:"
+    IFS=:
+    for d in $(resource_path_for "$rewritten_readme" "${rewritten_body[@]}"); do
+      printf '  - "%s"\n' "$(native_path "$d")"
+    done
+  ) > "$defaults"
   run_bounded "$pandoc_timeout" \
-    pandoc "$rewritten_title_page" "$rewritten_readme" "${rewritten_body[@]}" "$rewritten_colophon" \
+    pandoc --defaults="$defaults" \
     -f markdown-implicit_figures \
     --epub-cover-image=publishing/cover.png \
     --toc --toc-depth=2 \
-    --resource-path="$(resource_path_for "$rewritten_readme" "${rewritten_body[@]}")" \
     --css=publishing/web.css \
     --metadata "title=$series_title — Complete Edition" \
     --metadata "author=$author" \

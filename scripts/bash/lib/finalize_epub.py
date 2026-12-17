@@ -28,6 +28,7 @@ rewrite loses that and produces a file some readers reject.
 
 Usage: finalize_epub.py <book.epub>
 """
+import os
 import re
 import shutil
 import sys
@@ -181,7 +182,10 @@ def main():
                 entries[opf].decode("utf-8")
             ).encode("utf-8")
 
-    tmp = Path(tempfile.mkstemp(suffix=".epub")[1])
+    # Close the descriptor mkstemp opens: Windows cannot move an open file.
+    fd, tmp_name = tempfile.mkstemp(suffix=".epub")
+    os.close(fd)
+    tmp = Path(tmp_name)
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as out:
         # mimetype must come first and be stored, not deflated.
         if "mimetype" in entries:
