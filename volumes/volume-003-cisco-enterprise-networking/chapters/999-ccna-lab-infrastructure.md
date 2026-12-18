@@ -221,7 +221,7 @@ and admin-201 host number 10. Packet Tracer uses none of them.
 | --- | --- | --- | --- | --- |
 | emu-003 | Emulator server: the CML, GNS3, or EVE-NG VM, or the containerlab host | This volume | `10.200.0.75` | `fd00:db8:201::30b` |
 | r1-003 | Uplink of r1 through the external connector | This volume | `10.200.0.76` | `fd00:db8:201::30c` |
-| ap-003 | A physical access point for the wireless labs on CML (Lab 10.5), if you use one | This volume | `10.200.0.77` | `fd00:db8:201::30d` |
+| ap-003 | A physical access point for the wireless labs on CML, Lab 10.5 (optional) | This volume | `10.200.0.77` | `fd00:db8:201::30d` |
 | gw-201 | Default gateway of the Admin segment | Volume CCI | `10.200.0.65` | See Volume CCI |
 | radius-201a | RADIUS server 1 | Volume CCI | `10.200.0.42` | `fd00:db8:201::20a` |
 | tacacs-201 | TACACS+ server | Volume CCI | `10.200.0.44` | `fd00:db8:201::20c` |
@@ -352,8 +352,11 @@ generate rsa`; answer 2048.
 
 CML has a REST API and the `virl2_client` Python library, the GNS3 server has a REST API,
 and containerlab builds a lab from a YAML topology file. Each can build the core topology
-from a script. The Lab Selector will gain a platform choice that writes such a file; until
-then, build the topology by hand from the tables of this chapter. Build it in the Packet
+from a script. The Lab Selector of [Volume CMI](../../volume-901-lab-selector/README.md)
+plans a build for the CCNA labs: [open it with the Cisco CCNA lab set selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna),
+and it lists `emu-003`, `r1-003`, and `ap-003` with their addresses as hosts that no script
+builds. It does not write a topology file for CML, GNS3, or containerlab yet; until it
+does, build the topology by hand from the tables of this chapter. Build it in the Packet
 Tracer GUI and save the `.pkt` file.
 
 ### Evidence

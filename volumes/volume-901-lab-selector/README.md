@@ -3,7 +3,7 @@
 **Open the page:** [Lab Selector](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html) · **Lab scripts:** [all platforms (.zip)](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/volume-901-lab-selector-lab-scripts.zip)
 
 > The **Lab Selector** is one page that plans a lab build for the labs you
-> choose: SRG labs today, with certification labs and learning labs to follow.
+> choose: SRG labs and certification labs today, with learning labs to follow.
 > This volume holds the page, the data it works from, and the scripts that
 > build the lab machines on seven platforms. It explains how to use the page
 > and how to add the labs of another volume to it.
@@ -28,7 +28,7 @@ The labs come in **kinds** and **lab sets**:
 | Kind of labs | Lab sets today |
 | --- | --- |
 | SRG labs | FortiSwitch (Volume CCI), FortiAnalyzer (Volume CCII), FortiManager (Volume CCIII), and FortiClient and EMS (Volume CCIV) |
-| Certification labs | None yet |
+| Certification labs | Cisco CCNA (Volume III) |
 | Learning labs | None yet |
 
 A link can open the page with a lab set already selected:
@@ -39,11 +39,12 @@ A link can open the page with a lab set already selected:
 | FortiAnalyzer | [Lab Selector with the FortiAnalyzer labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortianalyzer) |
 | FortiManager | [Lab Selector with the FortiManager labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) |
 | FortiClient and EMS | [Lab Selector with the FortiClient and EMS labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems) |
+| Cisco CCNA | [Lab Selector with the Cisco CCNA labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna) |
 
 Every lab set runs on the **shared lab** of Volume CCI's Chapter 999: a
 gateway, VLANs, and service hosts, which the scripts of this volume build. The
-lab network is `10.200.0.0/16`. The FortiAnalyzer, FortiManager, and
-FortiClient and EMS lab sets add hosts that no script builds, such as the
+lab network is `10.200.0.0/16`. The FortiAnalyzer, FortiManager, FortiClient
+and EMS, and Cisco CCNA lab sets add hosts that no script builds, such as the
 FortiAnalyzer-VM itself, and the page lists them with their addresses.
 
 The volume has three chapters:
@@ -73,7 +74,7 @@ The folder has a `README.md` of its own, which is in the zip.
 
 ## Chapters
 
-1. [The Lab Selector](chapters/01-the-lab-selector.md) — the page that plans a lab build: the three kinds of labs, the FortiSwitch, FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets, the shared lab and the hosts that no script builds, the links that select lab sets, every option of the page, the zip for Claude, and the progress of the labs, with a lab that plans a build.
+1. [The Lab Selector](chapters/01-the-lab-selector.md) — the page that plans a lab build: the three kinds of labs, the FortiSwitch, FortiAnalyzer, FortiManager, FortiClient and EMS, and Cisco CCNA lab sets, the shared lab and the hosts that no script builds, the links that select lab sets, every option of the page, the zip for Claude, and the progress of the labs, with a lab that plans a build.
 2. [Lab Data and How to Add a Lab Set](chapters/02-lab-data-and-how-to-add-a-lab-set.md) — the catalog, the manifest, and the other data files, what the sync script reads from a lab chapter and from a Chapter 999, lab ids and prefixes, what is published where, and the steps to add a lab set or a kind of labs.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — where the page and the scripts came from, the move from Volume CCI on 2026-11-20, the choices behind the lab sets, what was tested, and what was not.
 
@@ -90,7 +91,9 @@ The folder has a `README.md` of its own, which is in the zip.
 - [Volume CCII — FortiAnalyzer STIG and SRG Mapping](../volume-202-fortianalyzer-stig-and-srg-mapping/README.md)
   [Volume CCIII — FortiManager STIG and SRG Mapping](../volume-203-fortimanager-stig-and-srg-mapping/README.md),
   and [Volume CCIV — FortiClient and EMS STIG and SRG Mapping](../volume-204-forticlient-and-ems-stig-and-srg-mapping/README.md)
-  for the labs and the hosts of the other three lab sets.
+  for the labs and the hosts of the other three Fortinet lab sets.
+- [Volume III — Cisco Enterprise Networking](../volume-003-cisco-enterprise-networking/README.md)
+  for the CCNA labs (Chapters 10 to 14) and their hosts (Chapter 999).
 - [Volume CM — Tim's Lab Gear](../volume-900-tims-lab-gear/README.md) for the
   hardware that the scripts were tested on.
 

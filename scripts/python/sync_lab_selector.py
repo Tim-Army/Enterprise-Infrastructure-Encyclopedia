@@ -518,6 +518,7 @@ STATED = [
     (HOME, "chapters/01-the-lab-selector.md", "| FortiAnalyzer | CCII | # |", "labs@fortianalyzer"),
     (HOME, "chapters/01-the-lab-selector.md", "| FortiManager | CCIII | # |", "labs@fortimanager"),
     (HOME, "chapters/01-the-lab-selector.md", "| FortiClient and EMS | CCIV | # |", "labs@forticlient-ems"),
+    (HOME, "chapters/01-the-lab-selector.md", "| Cisco CCNA | III | # |", "labs@ccna"),
     (HOME, "chapters/01-the-lab-selector.md", "The FortiSwitch labs prove # requirements", "ids@fortiswitch"),
     (HOME, "chapters/01-the-lab-selector.md", "the FortiAnalyzer labs prove # requirements", "ids@fortianalyzer"),
     (HOME, "chapters/01-the-lab-selector.md", "the FortiManager labs prove # requirements", "ids@fortimanager"),

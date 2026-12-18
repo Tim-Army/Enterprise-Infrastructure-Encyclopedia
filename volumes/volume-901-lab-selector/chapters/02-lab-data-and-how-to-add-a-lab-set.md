@@ -133,7 +133,7 @@ python scripts/python/sync_lab_selector.py --set-links
 
 ### Add a kind of labs
 
-The catalog already lists certification labs and learning labs, with no lab set. To give one of them its first lab set:
+The catalog already lists learning labs, with no lab set. The certification labs got their first lab set, the CCNA labs of Volume III, on 2026-12-17, by the steps below. To give a kind its first lab set:
 
 1. Decide which labs the set holds, and bring their chapters into the form above. A lab of a certification volume has no SRG table, so it has no requirement rows, like the console server labs of Volume CCI.
 2. Decide what the labs run on. If they run on the shared lab, add the set as above with the `kind` of the labs. The kind can then be chosen on the page.

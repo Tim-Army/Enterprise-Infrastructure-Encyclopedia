@@ -625,6 +625,25 @@ as on the FS-2048F. The page still says it does not know the ports of a model
 you type. The self-test has one more check (417 checks) and passed on a local
 build.
 
+### The first certification lab set: Cisco CCNA, 2026-12-17
+
+The CCNA labs of Volume III became the first lab set of the certification
+kind, by the steps of [Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md):
+one catalog entry with the id `ccna`, the prefix `ccna`, `show version` as the
+release command, Chapters 10 to 14 as its lab chapters, and its Chapter 999 as
+the chapter that builds its hosts. The chapters needed no change of form. The
+sync read 33 labs and three hosts that no script builds, on the Admin segment:
+`emu-003`, `r1-003`, and `ap-003`. Volume III now marks `ap-003` *(optional)*.
+The certification kind can now be chosen on the page. The table of lab sets in
+[Chapter 01](01-the-lab-selector.md) gives the CCNA set 0 requirement labs,
+because its labs have no SRG tables, and the `STATED` list checks that number.
+On a local build the self-test passed, the walkthrough test passed on 21
+chapters, and the zip test passed; a link with `?sets=ccna` selected the set,
+and its checklist named the three hosts and their walkthrough. Two reviews found sentences
+of Chapter 01, the README, and the README of the `lab-scripts` folder that
+still counted only the Fortinet lab sets or ran two clauses together, and a
+missing link to Volume III under Related volumes; they were corrected.
+
 ## Validation and Troubleshooting
 
 To check this volume:

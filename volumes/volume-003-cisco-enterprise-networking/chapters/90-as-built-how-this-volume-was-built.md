@@ -121,6 +121,18 @@ change marked *many volumes* changed ten or more volumes at once.
 | 2026-12-13 | `bcf21bc9` | — | Vol III: corrections from the fourth review of the CCNA lab chapters | 6 |
 | 2026-12-13 | `77cd9a87` | — | Vol III: corrections from the fifth review of the CCNA lab chapters | 6 |
 
+### The CCNA labs in the Lab Selector, 2026-12-17
+
+The CCNA labs of Chapters 10 to 14 and the labs of Chapter 999 became the first
+certification lab set of the Lab Selector of
+[Volume CMI](../../volume-901-lab-selector/README.md), with the id `ccna` and the
+prefix `ccna`, so a lab is `ccna-12.3` in the page, in `PROGRESS.md`, and in the
+evidence folders. The page reads the labs, their **Uses.** lines, and the
+**Address plan** table of Chapter 999 as they were; it lists `emu-003`, `r1-003`,
+and `ap-003` as hosts that no script builds. The role of `ap-003` in that table
+now says *(optional)*, the word the page reads, because only the wireless lab on
+CML uses it. Chapter 999 and the README link the page with the set selected.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

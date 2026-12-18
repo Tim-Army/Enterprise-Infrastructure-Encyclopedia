@@ -154,6 +154,50 @@
           "name": "VPN labs"
         }
       ]
+    },
+    {
+      "id": "ccna",
+      "kind": "certification",
+      "name": "Cisco CCNA",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "prefix": "ccna",
+      "release_command": "show version",
+      "selected": false,
+      "switches": false,
+      "about": "The CCNA 200-301 v2.0 labs: two routers, three switches, and clients in Cisco Packet Tracer, CML, EVE-NG, or GNS3. The emulator reaches the shared lab through r1, and the labs reuse its RADIUS, TACACS+, syslog, NTP, SNMP, and SFTP hosts and the administrator workstation.",
+      "shared": {
+        "file": "999-ccna-lab-infrastructure.md",
+        "short": "ccna-999-lab-hosts.md",
+        "name": "Build the CCNA lab"
+      },
+      "chapters": [
+        {
+          "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+          "short": "ccna-10-infrastructure.md",
+          "name": "Network infrastructure and connectivity labs"
+        },
+        {
+          "file": "11-ccna-switching-and-network-access-labs.md",
+          "short": "ccna-11-switching.md",
+          "name": "Switching and network access labs"
+        },
+        {
+          "file": "12-ccna-ip-routing-labs.md",
+          "short": "ccna-12-routing.md",
+          "name": "IP routing labs"
+        },
+        {
+          "file": "13-ccna-network-services-and-security-labs.md",
+          "short": "ccna-13-services.md",
+          "name": "Network services and security labs"
+        },
+        {
+          "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+          "short": "ccna-14-operations.md",
+          "name": "AI, operations, and management labs"
+        }
+      ]
     }
   ]
 }

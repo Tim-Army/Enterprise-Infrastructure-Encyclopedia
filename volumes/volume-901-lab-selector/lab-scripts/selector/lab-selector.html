@@ -3295,6 +3295,45 @@ document.getElementById("eieBack").addEventListener("click", function () {
           "optional": true
         }
       ]
+    },
+    {
+      "id": "ccna",
+      "kind": "certification",
+      "name": "Cisco CCNA",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "prefix": "ccna",
+      "selected": false,
+      "switches": false,
+      "about": "The CCNA 200-301 v2.0 labs: two routers, three switches, and clients in Cisco Packet Tracer, CML, EVE-NG, or GNS3. The emulator reaches the shared lab through r1, and the labs reuse its RADIUS, TACACS+, syslog, NTP, SNMP, and SFTP hosts and the administrator workstation.",
+      "release": "show version",
+      "hosts": [
+        {
+          "name": "emu-003",
+          "role": "Emulator server: the CML, GNS3, or EVE-NG VM, or the containerlab host",
+          "ipv4": "10.200.0.75",
+          "ipv6": "fd00:db8:201::30b",
+          "net": 3,
+          "optional": false
+        },
+        {
+          "name": "r1-003",
+          "role": "Uplink of r1 through the external connector",
+          "ipv4": "10.200.0.76",
+          "ipv6": "fd00:db8:201::30c",
+          "net": 3,
+          "optional": false
+        },
+        {
+          "name": "ap-003",
+          "role": "A physical access point for the wireless labs on CML, Lab 10.5",
+          "ipv4": "10.200.0.77",
+          "ipv6": "fd00:db8:201::30d",
+          "net": 3,
+          "optional": true
+        }
+      ],
+      "reuses": []
     }
   ],
   "walkthroughs": [
@@ -3446,6 +3485,66 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "roman": "CCIV",
       "name": "VPN labs",
       "chapter": "04",
+      "shared": false
+    },
+    {
+      "file": "999-ccna-lab-infrastructure.md",
+      "short": "ccna-999-lab-hosts.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "Build the CCNA lab",
+      "chapter": "999",
+      "shared": true
+    },
+    {
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "short": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "Network infrastructure and connectivity labs",
+      "chapter": "10",
+      "shared": false
+    },
+    {
+      "file": "11-ccna-switching-and-network-access-labs.md",
+      "short": "ccna-11-switching.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "Switching and network access labs",
+      "chapter": "11",
+      "shared": false
+    },
+    {
+      "file": "12-ccna-ip-routing-labs.md",
+      "short": "ccna-12-routing.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "IP routing labs",
+      "chapter": "12",
+      "shared": false
+    },
+    {
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "short": "ccna-13-services.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "Network services and security labs",
+      "chapter": "13",
+      "shared": false
+    },
+    {
+      "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+      "short": "ccna-14-operations.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "AI, operations, and management labs",
+      "chapter": "14",
       "shared": false
     }
   ],
@@ -10767,6 +10866,593 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "nets": [
         2,
         3
+      ]
+    },
+    {
+      "id": "ccna-999.1",
+      "num": "999.1",
+      "title": "Prepare the shared lab for the CCNA lab",
+      "file": "999-ccna-lab-infrastructure.md",
+      "doc": "ccna-999-lab-hosts.md",
+      "set": "ccna",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "gw-201",
+        "svc-201a",
+        "svc-201b",
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ccna-999.2",
+      "num": "999.2",
+      "title": "Deploy the platform",
+      "file": "999-ccna-lab-infrastructure.md",
+      "doc": "ccna-999-lab-hosts.md",
+      "set": "ccna",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "emu-003"
+      ],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-999.3",
+      "num": "999.3",
+      "title": "Build the core topology and the baseline",
+      "file": "999-ccna-lab-infrastructure.md",
+      "doc": "ccna-999-lab-hosts.md",
+      "set": "ccna",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-999.4",
+      "num": "999.4",
+      "title": "Reset to the baseline",
+      "file": "999-ccna-lab-infrastructure.md",
+      "doc": "ccna-999-lab-hosts.md",
+      "set": "ccna",
+      "shared": true,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "emu-003"
+      ],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-10.1",
+      "num": "10.1",
+      "title": "Interface and cable issues: status, counters, mismatches, and err-disabled",
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "doc": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-10.2",
+      "num": "10.2",
+      "title": "Hypervisors, virtual machines, and containers",
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "doc": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [
+        "emu-003"
+      ],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-10.3",
+      "num": "10.3",
+      "title": "IPv4 addressing and subnetting",
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "doc": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-10.4",
+      "num": "10.4",
+      "title": "IPv6 addressing and modified EUI-64",
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "doc": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-10.5",
+      "num": "10.5",
+      "title": "Wireless principles",
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "doc": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-10.6",
+      "num": "10.6",
+      "title": "Client connectivity on Linux, Windows, and macOS",
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "doc": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-10.7",
+      "num": "10.7",
+      "title": "DHCPv4 server, relay, and client on IOS",
+      "file": "10-ccna-network-infrastructure-and-connectivity-labs.md",
+      "doc": "ccna-10-infrastructure.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-11.1",
+      "num": "11.1",
+      "title": "Trunks, an LACP EtherChannel, routed ports, and SVIs",
+      "file": "11-ccna-switching-and-network-access-labs.md",
+      "doc": "ccna-11-switching.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-11.2",
+      "num": "11.2",
+      "title": "Edge ports: hosts, access points, phones, virtualized hosts, and appliances",
+      "file": "11-ccna-switching-and-network-access-labs.md",
+      "doc": "ccna-11-switching.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-11.3",
+      "num": "11.3",
+      "title": "Validate the documentation with CDP and LLDP",
+      "file": "11-ccna-switching-and-network-access-labs.md",
+      "doc": "ccna-11-switching.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-11.4",
+      "num": "11.4",
+      "title": "Troubleshoot with show commands, logs, ping, traceroute, and packet capture",
+      "file": "11-ccna-switching-and-network-access-labs.md",
+      "doc": "ccna-11-switching.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-11.5",
+      "num": "11.5",
+      "title": "Rapid PVST+: roots, roles, states, PortFast, and the guards",
+      "file": "11-ccna-switching-and-network-access-labs.md",
+      "doc": "ccna-11-switching.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-12.1",
+      "num": "12.1",
+      "title": "Read a routing table and name the next hop",
+      "file": "12-ccna-ip-routing-labs.md",
+      "doc": "ccna-12-routing.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-12.2",
+      "num": "12.2",
+      "title": "Static routes: default, network, host, and floating",
+      "file": "12-ccna-ip-routing-labs.md",
+      "doc": "ccna-12-routing.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-12.3",
+      "num": "12.3",
+      "title": "Single-area OSPFv2 and OSPFv3",
+      "file": "12-ccna-ip-routing-labs.md",
+      "doc": "ccna-12-routing.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-12.4",
+      "num": "12.4",
+      "title": "HSRP and VRRP: read the status of the gateways",
+      "file": "12-ccna-ip-routing-labs.md",
+      "doc": "ccna-12-routing.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-13.1",
+      "num": "13.1",
+      "title": "Local usernames and AAA with TACACS+ and RADIUS",
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "doc": "ccna-13-services.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "svc-201a",
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ccna-13.2",
+      "num": "13.2",
+      "title": "Configuration and software files with SFTP and SCP",
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "doc": "ccna-13-services.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "svc-201b",
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ccna-13.3",
+      "num": "13.3",
+      "title": "PAT and static NAT on r1",
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "doc": "ccna-13-services.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-13.4",
+      "num": "13.4",
+      "title": "DNS records for hosts, a web application, and mail",
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "doc": "ccna-13-services.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-13.5",
+      "num": "13.5",
+      "title": "IPsec VPNs: site-to-site and remote access",
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "doc": "ccna-13-services.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-13.6",
+      "num": "13.6",
+      "title": "Standard, extended, numbered, and named IPv4 ACLs",
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "doc": "ccna-13-services.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-13.7",
+      "num": "13.7",
+      "title": "Layer 2 security on the access switch",
+      "file": "13-ccna-network-services-and-security-labs.md",
+      "doc": "ccna-13-services.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-14.1",
+      "num": "14.1",
+      "title": "The role of agentic AI in network operations",
+      "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+      "doc": "ccna-14-operations.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-14.2",
+      "num": "14.2",
+      "title": "Select a prompt for a generative AI system",
+      "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+      "doc": "ccna-14-operations.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-14.3",
+      "num": "14.3",
+      "title": "Network management approaches",
+      "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+      "doc": "ccna-14-operations.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-14.4",
+      "num": "14.4",
+      "title": "The function of SNMP",
+      "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+      "doc": "ccna-14-operations.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "svc-201a"
+      ],
+      "other": [],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ccna-14.5",
+      "num": "14.5",
+      "title": "Run commands with Ansible",
+      "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+      "doc": "ccna-14-operations.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ccna-14.6",
+      "num": "14.6",
+      "title": "Interpret syslog messages",
+      "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
+      "doc": "ccna-14-operations.md",
+      "set": "ccna",
+      "shared": false,
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "svc-201a"
+      ],
+      "other": [],
+      "nets": [
+        2
       ]
     }
   ],

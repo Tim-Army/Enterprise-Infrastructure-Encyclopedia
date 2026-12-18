@@ -29,7 +29,7 @@ The page was the Lab Builder of [Volume CCI](../../volume-201-fortiswitch-stig-a
 
 The first card of the page is **Labs**. It asks two things:
 
-1. **The kind of labs.** The page has three kinds: **SRG labs**, **certification labs**, and **learning labs**. A kind can be chosen only when it has a lab set. Today the SRG labs have lab sets, and the other two kinds show *none yet*.
+1. **The kind of labs.** The page has three kinds: **SRG labs**, **certification labs**, and **learning labs**. A kind can be chosen only when it has a lab set. Today the SRG labs and the certification labs have lab sets, and the learning labs show *none yet*.
 2. **The lab sets.** A lab set is the labs of one volume. Select each lab set you want to build for. A new build has the FortiSwitch lab set, which is what the Lab Builder always built.
 
 | Lab set | Volume | Requirement labs | Runs on | Hosts that no script builds |
@@ -38,10 +38,11 @@ The first card of the page is **Labs**. It asks two things:
 | FortiAnalyzer | CCII | 17 | `faz-202`, a FortiAnalyzer-VM | `faz-202`, `fgt-202`, `mail-202`, and the optional `faz-202b` |
 | FortiManager | CCIII | 17 | `fmg-203`, a FortiManager-VM | `fmg-203`, and three hosts of the FortiAnalyzer lab set: `fgt-202`, `mail-202`, and the optional `faz-202` |
 | FortiClient and EMS | CCIV | 58 | `ems-204`, a FortiClient EMS server on one of four host operating systems, and its FortiClient endpoints | `ems-204`, `dc-204`, `ds-204`, the optional `ems-204b`, eight endpoints (`fct-204w` to `fct-204c`), and three hosts of the FortiAnalyzer lab set: `fgt-202`, `mail-202`, and the optional `faz-202` |
+| Cisco CCNA | III | 0 | Two routers, three switches, and clients in Cisco Packet Tracer, CML, EVE-NG, or GNS3 | `emu-003`, the emulator server, `r1-003`, the uplink of r1, and the optional `ap-003`, an access point for the wireless lab. Packet Tracer needs none of them |
 
-The FortiSwitch labs prove 181 requirements, the FortiAnalyzer labs prove 65 requirements, the FortiManager labs prove 79 requirements, and the FortiClient and EMS labs prove 243 requirements. The page takes these numbers from the lab chapters, so they change when a chapter does.
+The FortiSwitch labs prove 181 requirements, the FortiAnalyzer labs prove 65 requirements, the FortiManager labs prove 79 requirements, and the FortiClient and EMS labs prove 243 requirements. The CCNA labs are certification labs, which have no SRG table, so they prove no requirements. The page takes these numbers from the lab chapters, so they change when a chapter does.
 
-Certification labs and learning labs will be added as lab sets of their own kind. [Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md) describes how.
+Learning labs will be added as lab sets of their own kind. [Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md) describes how.
 
 ### The shared lab and what a lab set adds
 
@@ -49,13 +50,13 @@ Every lab set runs on the **shared lab**: the gateway, the VLANs, and the servic
 
 A lab set adds to the shared lab in three ways:
 
-- **Labs.** Its requirement labs join the lab plan, and the page keeps the machines that those labs name. The two labs that build the shared lab, Labs 999.1 and 999.2, are in every build. Labs 999.3 to 999.6 prepare the switches, so they belong to the FortiSwitch lab set.
-- **Hosts that no script builds.** The FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets need virtual machines whose images or installers come from the vendor under a license, a mail server, directory servers, and endpoints, some of which are physical devices. No script can download those images, so you build these hosts by hand, in the labs of the Chapter 999 of the lab set. The page lists each one under **Machines and sizes** with its address in your build, the lab sets that need it, and the walkthrough that builds it. A host that only one optional step needs is marked *optional*.
+- **Labs.** Its labs join the lab plan, and the page keeps the machines that those labs name. The two labs that build the shared lab, Labs 999.1 and 999.2 of Volume CCI, are in every build. Labs 999.3 to 999.6 prepare the switches, so they belong to the FortiSwitch lab set.
+- **Hosts that no script builds.** The FortiAnalyzer, FortiManager, FortiClient and EMS, and CCNA lab sets need virtual machines whose images or installers come from the vendor under a license, a mail server, directory servers, an emulator server, and endpoints, some of which are physical devices. No script can download those images, so you build these hosts by hand, in the labs of the Chapter 999 of the lab set. The page lists each one under **Machines and sizes** with its address in your build, the lab sets that need it, and the walkthrough that builds it. A host that only one optional step needs is marked *optional*.
 - **Lab chapters.** The zip holds the lab chapters of the lab sets you selected, after the chapter of the shared lab.
 
-The hosts of the FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets are on the Lab-Services segment of the shared lab, at `10.200.0.41` to `10.200.0.62`, which fills that segment. The endpoints of the FortiClient and EMS lab set are on the Users-MAB segment, at `10.200.0.115` to `10.200.0.122`. So no lab set needs a segment of its own yet. The page takes the hosts from the **Address plan** table of each Chapter 999, through the sync script. That script reports a host whose address is in no network of the shared lab, because the page could not place such a host.
+The hosts of the FortiAnalyzer, FortiManager, and FortiClient and EMS lab sets are on the Lab-Services segment of the shared lab, at `10.200.0.41` to `10.200.0.62`, which fills that segment. The endpoints of the FortiClient and EMS lab set are on the Users-MAB segment, at `10.200.0.115` to `10.200.0.122`. The three hosts of the CCNA lab set are on the Admin segment, at `10.200.0.75` to `10.200.0.77`, and the CCNA devices themselves use `172.16.0.0/16`, which r1 routes to the shared lab. So no lab set needs a segment of its own yet. The page takes the hosts from the **Address plan** table of each Chapter 999, through the sync script. That script reports a host whose address is in no network of the shared lab, because the page could not place such a host.
 
-A lab of another volume can have the number of a FortiSwitch lab: Volume CCI and Volume CCII both have a Lab 4.1. In the page, in `PROGRESS.md`, and in the evidence folders, a lab of a lab set other than FortiSwitch therefore has the prefix of its lab set before its number, such as `faz-3.1`, `fmg-2.4`, and `ems-4.2`. Its walkthrough has the same prefix in its file name.
+A lab of another volume can have the number of a FortiSwitch lab: Volume CCI and Volume CCII both have a Lab 4.1. In the page, in `PROGRESS.md`, and in the evidence folders, a lab of a lab set other than FortiSwitch therefore has the prefix of its lab set before its number, such as `faz-3.1`, `fmg-2.4`, `ems-4.2`, and `ccna-12.3`. Its walkthrough has the same prefix in its file name.
 
 ### Links that select lab sets
 
@@ -67,9 +68,10 @@ A link can name the lab sets that the page starts with. Add `?sets=` and the id 
 | [`?sets=fortianalyzer`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortianalyzer) | The FortiAnalyzer labs |
 | [`?sets=fortimanager`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortimanager) | The FortiManager labs |
 | [`?sets=forticlient-ems`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems) | The FortiClient and EMS labs |
+| [`?sets=ccna`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna) | The Cisco CCNA labs |
 | [`?sets=fortianalyzer,fortimanager`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortianalyzer,fortimanager) | The FortiAnalyzer and FortiManager labs |
 
-The ids are the ones of the catalog ([Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md)), in any case. The README and the Chapter 999 of Volumes CCII, CCIII, and CCIV have such a link, and so have the README of Volume CCI and the portal page of each of the four volumes. The **Labs** card shows the link for the lab sets of your build, so you can keep it or pass it on.
+The ids are the ones of the catalog ([Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md)), in any case. The README and the Chapter 999 of Volumes III, CCII, CCIII, and CCIV have such a link, and so have the README of Volume CCI and the portal page of each of the five volumes. The **Labs** card shows the link for the lab sets of your build, so you can keep it or pass it on.
 
 A link does this:
 
@@ -168,7 +170,7 @@ Check a build before you run it:
 | --- | --- | --- |
 | The zip has `MISSING-FILES.txt` | The page was opened from a local file, so it could not fetch the scripts and the lab chapters | Open the page from the published site |
 | A kind of labs cannot be chosen | No lab set of that kind is in the catalog yet | Choose a kind that has a lab set |
-| A link selected no lab set | The id after `?sets=` is not one of the catalog. The line under the lab sets names it | Use `fortiswitch`, `fortianalyzer`, `fortimanager`, or `forticlient-ems` |
+| A link selected no lab set | The id after `?sets=` is not one of the catalog. The line under the lab sets names it | Use `fortiswitch`, `fortianalyzer`, `fortimanager`, `forticlient-ems`, or `ccna` |
 | The page names machines that the labs do not use | A lab set or a lab was cleared | Click **Match the machines to these labs**, or keep the machines |
 | A host that no script builds has the address of a machine | The address of the machine was set to it, in an open field of section 5 or by a choices file | Give the machine another address, in the field or in the choices file, and load the file again |
 | A switch address is under **Refused changes** | The text is not one IPv4 address, or the address is outside the subnet of its field, is the first or the last address of that subnet, is the gateway's, or belongs to a machine, a host of a lab set, the other switch, or something else that a lab chapter gives it to, such as the console server `og-201` | Type a free host address of the subnet that the note beside the field names, or empty the field to keep the default |
@@ -238,7 +240,7 @@ Complete this sign-off once Lab 1.1 has been run on the published page. The self
 
 ## Summary and Completion Checklist
 
-The Lab Selector is one page that plans a lab build for the labs you choose. It offers three kinds of labs, and the SRG labs have four lab sets today: FortiSwitch, FortiAnalyzer, FortiManager, and FortiClient and EMS. Every lab set runs on the shared lab of Volume CCI, which the scripts of this volume build, and a lab set can add hosts that you build by hand. The page writes the manifest, the commands, a checklist, and the walkthroughs of the build, and it reads the progress of the labs back.
+The Lab Selector is one page that plans a lab build for the labs you choose. It offers three kinds of labs. The SRG labs have four lab sets today (FortiSwitch, FortiAnalyzer, FortiManager, and FortiClient and EMS), and the certification labs have one, Cisco CCNA. Every lab set runs on the shared lab of Volume CCI, which the scripts of this volume build, and a lab set can add hosts that you build by hand. The page writes the manifest, the commands, a checklist, and the walkthroughs of the build, and it reads the progress of the labs back.
 
 - [ ] Can choose a kind of labs and the lab sets of a build.
 - [ ] Can plan the labs of a lab set and match the machines to them.

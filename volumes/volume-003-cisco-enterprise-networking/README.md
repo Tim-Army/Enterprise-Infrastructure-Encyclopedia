@@ -1,5 +1,7 @@
 # Volume III — Cisco Enterprise Networking
 
+**Plan a lab build:** [Lab Selector with the Cisco CCNA labs selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna)
+
 > Designing, deploying, automating, securing, and operating a modern Cisco
 > enterprise campus, WAN, and wireless environment on Catalyst 9000 switching,
 > Catalyst 9800 wireless, and IOS XE 17.x.
