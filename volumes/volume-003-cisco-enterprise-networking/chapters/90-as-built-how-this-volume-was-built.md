@@ -133,6 +133,15 @@ and `ap-003` as hosts that no script builds. The role of `ap-003` in that table
 now says *(optional)*, the word the page reads, because only the wireless lab on
 CML uses it. Chapter 999 and the README link the page with the set selected.
 
+### Topology files from the Lab Selector, 2026-12-18
+
+The zip of a build with the CCNA labs now holds the core topology of Chapter 999 as a
+file for containerlab, CML, and GNS3, each also with the east-west variant. *Scripted
+builds* in Chapter 999 says so. The files carry the nodes and the cabling only. Their
+formats were checked against the containerlab documentation, the schemas of the GNS3
+server, and example CML labs that Cisco publishes; every file parses, and every link
+names a node and an interface of the file. None was loaded on an emulator.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

@@ -355,9 +355,15 @@ and containerlab builds a lab from a YAML topology file. Each can build the core
 from a script. The Lab Selector of [Volume CMI](../../volume-901-lab-selector/README.md)
 plans a build for the CCNA labs: [open it with the Cisco CCNA lab set selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna),
 and it lists `emu-003`, `r1-003`, and `ap-003` with their addresses as hosts that no script
-builds. It does not write a topology file for CML, GNS3, or containerlab yet; until it
-does, build the topology by hand from the tables of this chapter. Build it in the Packet
-Tracer GUI and save the `.pkt` file.
+builds. Its zip holds a `topology/` folder with the core topology as a file for
+containerlab (`ccna.clab.yml`), CML (`ccna-cml.yaml`), and GNS3 (`ccna.gns3`), and a second
+file of each with the east-west variant and its direct link. The files hold the nodes and
+the cabling of the Nodes and Links tables, with no configuration: Lab 999.3 still builds the
+baseline. Before you load one, set your images, and connect the uplink of r1 to the Admin
+segment as `topology/README.txt` says. The files were written from the documentation of
+each emulator and from Cisco's example labs, and none was loaded on an emulator before it
+was published; record in the evidence of Lab 999.2 what you had to change. Packet Tracer
+has no such file: build the topology in the Packet Tracer GUI and save the `.pkt` file.
 
 ### Evidence
 
