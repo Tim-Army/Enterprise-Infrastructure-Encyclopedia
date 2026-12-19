@@ -201,6 +201,41 @@ The Lab Selector now writes a third file for each emulator, `ccna-r3.clab.yml`,
 r2 `e0/3` to r3 `e0/2`, so Chapter 999 no longer says to add r3 by hand. Like the other
 topology files, none was loaded on an emulator.
 
+### ENCOR labs: Chapter 17, Infrastructure, 2026-12-19
+
+Chapter 17 covers domain 3.0 *Infrastructure* of the ENCOR v1.2 exam topics, 30 percent of
+the exam, with one lab for each of its eleven parts, worded as Cisco's exam topics PDF for
+v1.2 words them. The switching labs (17.1 to 17.3) run on sw1, sw2, and sw3: DTP modes,
+LACP, PAgP, and static channels, and MST with root guard and BPDU guard. The routing and
+service labs run on r1 and r2: EIGRP beside OSPF, a second OSPF area behind r2 with
+summarization and filtering, eBGP with r3 in the r3 variant, policy-based routing, NTP
+with PTP on paper, NAT with a pool, VRRPv3 for IPv4 and IPv6, and PIM sparse mode with the
+RPF check. The chapter reuses the blocks of Chapters 10 to 12 and adds Block O, static
+routes between the loopbacks. Whether IOL accepts EIGRP named mode, VRRPv3, `ip
+multicast-routing distributed`, and policy-based routing was not checked; each lab says
+what to do if a line is rejected. No step of Chapter 17 was run on a platform.
+A review found five tests that would not behave as written. A NAT fault sent untranslated
+replies to the shared lab, so r1 now discards the pool to `Null0`. The pool-exhaustion
+fault changed a pool in use. The RPF fault also cut the join toward the RP, so it now
+sends from an address that r2 reaches over VLAN 99. The EIGRP paths were equal, so r1 now
+gives VLAN 100 more delay. The root guard on sw1 alone let sw3 become root through sw2.
+The review also added an NTP source interface, a counter for the policy-based routing
+test, a tighter OSPF summary, and the answers of three knowledge checks.
+A second review found no faults in those fixes. A third, of the six labs that the second
+did not trace, found three more. MST left the root of instance 0 to chance, which could
+put sw3 behind its own root guard, so sw1 and sw2 now set it. The DTP faults set dynamic
+modes on ports that still had `nonegotiate`. The EtherChannel rebuilds changed the
+protocol of members still in a channel group. It also added what the OSPF network type
+mismatch does, the spanning tree message of a native VLAN mismatch, and the console for
+the root guard fault.
+A fourth review, of Labs 17.1 to 17.3, found no faults in those fixes. It moved the native
+VLAN mismatch to VLAN 30, which the trunk carries, and added the expected result of the
+MST region mismatch, a fallback for an image that keeps a port-channel's protocol, a
+spanning tree check of the bundle, and a rebuild of LACP before the EtherChannel faults.
+A fifth review, of the chapter as a whole, found no faults; it brought *Where the labs
+run* and the shared prerequisites up to date with the labs, and corrected the rule for the
+smallest EIGRP variance.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the
