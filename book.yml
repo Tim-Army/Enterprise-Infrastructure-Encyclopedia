@@ -85,7 +85,7 @@ volumes:
     number: "III"
     slug: volume-003-cisco-enterprise-networking
     title: "Cisco Enterprise Networking"
-    chapter_count: 17
+    chapter_count: 18
     build_eligible: true
     chapters:
       - id: 01
@@ -133,6 +133,9 @@ volumes:
       - id: 15
         title: "Chapter 15: ENCOR Labs — Architecture"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/15-encor-architecture-labs.md
+      - id: 16
+        title: "Chapter 16: ENCOR Labs — Virtualization"
+        path: volumes/volume-003-cisco-enterprise-networking/chapters/16-encor-virtualization-labs.md
       - id: 90
         title: "Chapter 90: As-Built — How This Volume Was Built"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/90-as-built-how-this-volume-was-built.md

@@ -174,6 +174,26 @@ Considerations the facts that three knowledge checks ask for. A fourth review fo
 15.2 still named only `gw-201` after the fallback was added, and long lines; the lab now
 names the reachability target and asks to record it.
 
+### ENCOR labs: Chapter 16, Virtualization, 2026-12-18
+
+Chapter 16 covers domain 2.0 *Virtualization* of the ENCOR v1.2 exam topics, 10 percent of
+the exam, with the objectives as Cisco's exam topics PDF for v1.2 words them. It has four
+labs: device virtualization read from the emulator that runs the lab, VRF-lite with the same
+addresses in two VRFs between r1 and r2, a GRE tunnel between their loopbacks protected by
+IKEv2 and IPsec, and LISP and VXLAN as a paper lab. Labs 16.2 and 16.3 use the router link
+and need no switch. Whether IOL-XE accepts the IPsec lines was not checked; Lab 16.3 says to
+use Cat8000v or read that part on paper if it does not. No step of Chapter 16 was run on a
+platform.
+A review found that the default routes of the baseline change three faults: a ping in the
+global table goes to `gw-201` and back rather than finding no route, and a recursive or
+wrong tunnel destination is resolved by the default route and sends GRE out to the shared
+lab. Faults 1 and 3 of Lab 16.3 now remove the default route first and put it back last.
+The review also hedged the Packet Tracer and `show platform` notes, named the IKEv2
+objects of r2, and added a check after the tag fault of Lab 16.2.
+A second review found that removing r2's default route cuts SSH to r2, so that fault now
+runs from the console or through r1, and that a wrong tunnel destination stops the IPsec
+SA rather than surely the IKEv2 SA; it also added why `vrf forwarding` clears an address.
+
 ### The r3 variant in the topology files, 2026-12-18
 
 The Lab Selector now writes a third file for each emulator, `ccna-r3.clab.yml`,
