@@ -142,6 +142,38 @@ formats were checked against the containerlab documentation, the schemas of the 
 server, and example CML labs that Cisco publishes; every file parses, and every link
 names a node and an interface of the file. None was loaded on an emulator.
 
+### ENCOR labs: Chapter 15 and the r3 variant, 2026-12-18
+
+The ENCOR labs start with Chapter 15, domain 1.0 *Architecture* of the 350-401 ENCOR v1.2
+exam topics, read from Cisco's exam topics page on 2026-12-18 (six domains: Architecture
+15 percent, Virtualization 10, Infrastructure 30, Network Assurance 10, Security 20, and
+Automation and Artificial Intelligence 15). The plan is one chapter for each domain,
+Chapters 15 to 20, on the lab of Chapter 999. Chapter 15 has five labs: design tiers, HSRP
+with tracking on r1 and r2 and a paper part on SSO, Catalyst SD-WAN and SD-Access as paper
+labs, and a QoS policy on r1 read with its counters. Chapter 999 gained *The ENCOR
+additions*: the AS numbers of the eBGP labs, an optional r3 variant with its nodes, links,
+addresses, and baseline steps, and a step of Lab 999.2 that records which ENCOR features
+the router image accepts. No step of Chapter 15 or of the additions was run on a platform.
+*Scripted builds* in Chapter 999 now also says that the Lab Selector asks whether the
+build is for CML-Free or a paid CML tier. A review found that two tests of Lab 15.2 would
+not behave as written: the failover ping went to sw2, whose replies return through r1, and
+shutting r1's interface makes HSRP resign at once instead of waiting for the hold timer.
+The ping now goes to r2, the router failure is staged on sw1, and the lab says that r2
+reaches the shared lab only through r1. The review also corrected the Packet Tracer note
+for `track`, the QoS prerequisite, and two notes of Chapter 999 (RESTCONF needs AAA, and
+r3's host name). A second review found that the pings from VLAN 10 to `gw-201` depend on a
+policy of `gw-201` that was not checked; the chapter now names r1's uplink as the target
+of Lab 15.2's reachability checks if they fail. It also corrected the wording of the
+router failure, the Uses line of Lab 15.5, and the wrapping of three paragraphs. A third
+review found that pc1, isolated from the internet, cannot install a `ping` that sets the
+TOS byte; Lab 15.5 now checks for one and otherwise sends the EF pings from r1, and its
+marking test uses unmarked pings from pc1. It also corrected the Packet Tracer interface
+names of the HSRP block, added IP SLA to the features that Chapter 999 says an image may
+lack, asked for a baseline of its own for the r3 variant, and added to Design
+Considerations the facts that three knowledge checks ask for. A fourth review found that Lab
+15.2 still named only `gw-201` after the fallback was added, and long lines; the lab now
+names the reachability target and asks to record it.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

@@ -10,6 +10,8 @@
 - Take a baseline of the lab and reset to it between labs.
 - Record what your platform cannot do, so that a lab that depends on it is marked and not
   faked.
+- Add the optional r3 variant and the AS numbers that the ENCOR labs of Chapters 15 to 20
+  use.
 
 ## Theory and Architecture
 
@@ -18,6 +20,9 @@
 This volume holds labs for the Cisco CCNA exam, 200-301 v2.0, in Chapters 10 to 14, one
 chapter for each of the five domains of its exam topics. Read this chapter first, because
 every lab starts from the state it builds: the topology, its addresses, and its baseline.
+
+The ENCOR labs of Chapters 15 to 20, one chapter for each domain of the 350-401 ENCOR v1.2
+exam topics, run on the same lab. *The ENCOR additions* below says what they add.
 
 The exam topics come from Cisco's *Implementing and Administering Cisco Solutions (200-301
 CCNA) v2.0* exam topics document. The [README](../README.md) of this volume records the
@@ -59,6 +64,7 @@ images.
 | pc2 | Linux client on VLAN 20 | Alpine | A Linux VM or container | PC |
 | sw4 | Second access switch, in the east-west variant only | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 2960-24TT |
 | pc3 | Linux client on VLAN 10 behind sw4, in the east-west variant only | Alpine | A Linux VM or container | PC |
+| r3 | External BGP peer in AS 65003, in the r3 variant only (ENCOR) | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
 | srv3 | DNS server (BIND) on VLAN 30 | Ubuntu | A Linux VM or container | Server (DNS service) |
 | ext | Bridge to the Admin segment of the shared lab | External connector | Cloud node (GNS3, EVE-NG); a host bridge (containerlab) | None |
 
@@ -103,6 +109,8 @@ SVI, FHRP, and switch OSPF labs are not run on that platform.
 | sw2 to sw4 | sw2 `e1/0` | sw4 `e0/1` | 802.1Q trunk (east-west variant) |
 | sw3 to sw4 | sw3 `e1/0` | sw4 `e1/0` | 802.1Q trunk (east-west variant, with the direct link only) |
 | pc3 | pc3 | sw4 `e0/2` | Access port, VLAN 10 (east-west variant) |
+| r1 to r3 | r1 `e0/3` | r3 `e0/1` | Up, no address (r3 variant; the ENCOR labs add `172.16.0.4/30`) |
+| r2 to r3 | r2 `e0/3` | r3 `e0/2` | Up, no address (r3 variant; the ENCOR labs add `172.16.0.8/30`) |
 
 The trunks between switches, and the switch end of each router link, allow VLANs 10, 20,
 30, 99, 100, and 999, with native VLAN 999. The routers have no native-VLAN subinterface, so
@@ -154,6 +162,30 @@ EVE-NG, containerlab, or Packet Tracer, the limit does not apply. A lab that use
 variant says so in its Uses line. Without it, sw1 `e1/1`, sw2 `e1/0`, and sw3 `e1/0` stay
 unused.
 
+#### The ENCOR additions
+
+The ENCOR labs of Chapters 15 to 20 start from the same baseline. They add two things.
+
+- **AS numbers.** The eBGP labs put r1 in AS 65001 and r2 in AS 65002, peering over the
+  router link, `172.16.0.0/30`, which the routing labs address. ENCOR asks for eBGP between
+  directly connected neighbors only (objective 3.2.c), so two routers are enough.
+- **The r3 variant.** r3 is an optional third router in AS 65003, cabled to the unused
+  `e0/3` ports of r1 and r2. With it, r1 and r2 each learn a prefix of r3 over two paths, so
+  the best-path labs have a real choice to make. Choose it when you build the baseline (Lab
+  999.3), as you would the east-west variant. It makes six network devices, one more than
+  CML-Free runs, so on CML-Free stop a switch that the lab does not name in its Uses line;
+  the BGP labs use no switch. A lab that uses r3 says so in its Uses line. Without the
+  variant, r1 `e0/3` and r2 `e0/3` stay unused. The topology files of the Lab Selector do
+  not have r3 yet: add it by hand from the Nodes and Links tables. Take the baseline of
+  the r3 variant as a file or snapshot of its own (step 7 of Lab 999.3), and restore that
+  one in Lab 999.4.
+
+Some ENCOR objectives need features an IOL image may lack: NETCONF and RESTCONF (objective
+4.6), ERSPAN (4.3), Flexible NetFlow (4.2), IP SLA (4.4), and CoPP (5.2.b). Which of them
+IOL-XE supports was not checked. Lab 999.2 has you test them on a router node and record
+the result. A lab that needs a missing feature names Cat8000v for r1 as the alternative,
+which runs them all but needs more memory, or records the lab as not run on that platform.
+
 ### Topology
 
 ```text
@@ -192,6 +224,9 @@ digits as the fourth group of IPv6 (VLAN 100 is `fd00:db8:3:100::/64`, a hexadec
 | r1–r2 | Point-to-point link | `172.16.0.0/30` | `fd00:db8:3:1::/64` | none |
 | r1 loopback | Router ID | `172.16.255.1/32` | `fd00:db8:3:ff::1/128` | none |
 | r2 loopback | Router ID | `172.16.255.2/32` | `fd00:db8:3:ff::2/128` | none |
+| r1–r3 | Point-to-point link (r3 variant) | `172.16.0.4/30` | `fd00:db8:3:2::/64` | none |
+| r2–r3 | Point-to-point link (r3 variant) | `172.16.0.8/30` | `fd00:db8:3:3::/64` | none |
+| r3 loopback | Router ID (r3 variant) | `172.16.255.3/32` | `fd00:db8:3:ff::3/128` | none |
 
 The address of each device in each VLAN:
 
@@ -362,8 +397,10 @@ the cabling of the Nodes and Links tables, with no configuration: Lab 999.3 stil
 baseline. Before you load one, set your images, and connect the uplink of r1 to the Admin
 segment as `topology/README.txt` says. The files were written from the documentation of
 each emulator and from Cisco's example labs, and none was loaded on an emulator before it
-was published; record in the evidence of Lab 999.2 what you had to change. Packet Tracer
-has no such file: build the topology in the Packet Tracer GUI and save the `.pkt` file.
+was published; record in the evidence of Lab 999.2 what you had to change. The page also
+asks whether you build on CML-Free or a paid CML tier, and its notes say which node to stop
+when a variant has more network devices than CML-Free runs. Packet Tracer has no such
+file: build the topology in the Packet Tracer GUI and save the `.pkt` file.
 
 ### Evidence
 
@@ -577,7 +614,45 @@ do is recorded.
      address 172.16.30.253 primary
    ```
 
-5. On CML, if you plan to run the wireless labs there, load the Catalyst 9800-CL from the
+5. If you plan to run the ENCOR labs, start a router node with the image you chose for r1,
+   enter these lines, and record in `platform.txt` which it accepts. Each block tests one
+   feature: NETCONF and RESTCONF, a Flexible NetFlow record, an ERSPAN source session, an IP
+   SLA operation, and a CoPP policy. Then delete the node. For a feature the image rejects,
+   test Cat8000v the same way if you can run it, and record that too.
+
+   ```text
+   netconf-yang
+   restconf
+   ip http secure-server
+   flow record ENCOR-TEST
+    match ipv4 source address
+    collect counter bytes
+    exit
+   monitor session 1 type erspan-source
+    exit
+   ip sla 1
+    icmp-echo 172.16.99.1
+    exit
+   ip access-list extended ENCOR-TEST
+    permit tcp any any eq 22
+    exit
+   class-map match-all ENCOR-TEST
+    match access-group name ENCOR-TEST
+    exit
+   policy-map ENCOR-TEST
+    class ENCOR-TEST
+     police 32000
+    exit
+    exit
+   control-plane
+    service-policy input ENCOR-TEST
+   ```
+
+   Accepted lines do not yet prove that RESTCONF works: it also needs `aaa new-model` and a
+   user with privilege 15, which the lab of objective 4.6 sets up. `monitor session 1 type
+   erspan-source` may need the router to have a source interface before it is accepted;
+   record any message.
+6. On CML, if you plan to run the wireless labs there, load the Catalyst 9800-CL from the
    supplemental image ISO, start it once, and record in `platform.txt` whether CML-Free
    accepts it and the memory it uses. Then delete it.
 
@@ -720,6 +795,22 @@ consoles, and `platform.txt` lists what the switch image accepted.
    r2: the same, but leave out `ipv6 unicast-routing`, the `Ethernet0/0` lines, and r1's
    default route. Put `172.16.99.2` on `e0/2.99`, and add `ip route 0.0.0.0 0.0.0.0
    172.16.99.1`.
+
+   In the r3 variant, also bring up `Ethernet0/3` on r1 and r2 (`no shutdown`), and give r3
+   the lines of step 2 with the host name `r3`, a loopback, and its two links. r3 `e0/0`
+   stays unused:
+
+   ```text
+   interface Loopback0
+    ip address 172.16.255.3 255.255.255.255
+   interface Ethernet0/1
+    no shutdown
+   interface Ethernet0/2
+    no shutdown
+   ```
+
+   r3 has no address on VLAN 99, so reach it from its console until a lab addresses its
+   links.
 5. Build srv3 with this script, as root. `<IF>` is the VLAN 30 interface and `<NAT_IF>` the
    NAT link, from `ip link`. On CML, put the script in the node's cloud-init configuration
    (its `runcmd` list), so that it runs again whenever a wiped srv3 starts. On the other

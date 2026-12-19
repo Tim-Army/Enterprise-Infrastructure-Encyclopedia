@@ -12088,7 +12088,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
   /* --------------------------------------------------------------- state */
   var state = {
-    platform: 'vcenter', version: '8', params: {}, defaultFlavor: DEFAULT_FLAVOR, kind: '', sets: {},
+    platform: 'vcenter', version: '8', params: {}, defaultFlavor: DEFAULT_FLAVOR, kind: '', sets: {}, cmlTier: 'free',
     v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, epLink: 'copper', transitOn: false, transitName: '', hostOn: false, hostNet: '', shareOn: false, shareOff: '', netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F', c: 'FS-648F-FPOE', d: 'FS-2048F' }, swOpt: { c: false, d: false, ac: false, ad: false }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', masq: null, labDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
     labPw: DEFAULT_CONSOLE_PW, winPw: DEFAULT_CONSOLE_PW, hardPw: DEFAULT_CONSOLE_PW, keyPw: '', prompt: { console: false, key: false, windows: false, hardened: false }
   };
@@ -12125,7 +12125,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function defaultSets() { var o = {}; SETS.forEach(function (s) { if (s.selected) o[s.id] = true; }); return o; }
   function defaultKind() { var s = SETS.filter(function (x) { return x.selected; })[0] || SETS[0]; return s ? s.kind : (KINDS[0] || {}).id || ''; }
   function resetVms() {
-    state.kind = defaultKind(); state.sets = defaultSets();
+    state.kind = defaultKind(); state.sets = defaultSets(); state.cmlTier = 'free';
     // The management addresses of the two switches as you typed them. '' keeps the default (see swAddrCheck).
     state.swAddr = { a: { oob: '', svi: '' }, b: { oob: '', svi: '' }, c: { oob: '', svi: '' }, d: { oob: '', svi: '' } };
     state.swOpt = { c: false, d: false, ac: false, ad: false };
@@ -13222,6 +13222,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       L.push('- Between labs, return the machines to the baseline with the last command in RUN.txt.');
     }
     L.push(switchesOn() ? '- Build the services and the switch baselines: Chapter 999, Labs 999.1 to 999.6.' : '- Build the services: Chapter 999, Labs 999.1 and 999.2. This build has no lab that runs on the switches, so Labs 999.3 to 999.6 are not part of it.');
+    if ((state.sets || {})[CCNA_SET]) L.push('- CCNA labs on CML: ' + cmlTierNote());
     if ((v.hosts || []).length) {
       L.push('');
       L.push('## Hosts that no script builds');
@@ -14597,7 +14598,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 4, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, sharedSwitches: state.shareOn ? { offset: state.shareOff } : undefined, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), endpointLink: state.epLink, transitSwitch: state.transitOn ? { name: state.transitName } : undefined, hostLink: state.hostOn ? { subnet: state.hostNet } : undefined, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 4, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, cmlTier: state.cmlTier, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, sharedSwitches: state.shareOn ? { offset: state.shareOff } : undefined, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), endpointLink: state.epLink, transitSwitch: state.transitOn ? { name: state.transitName } : undefined, hostLink: state.hostOn ? { subnet: state.hostNet } : undefined, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
   // The values of the switches that the file keeps: those of the two switches of the chapters, and those of an
   // optional switch that is selected. A file without an optional switch is the file from before they existed.
@@ -14725,6 +14726,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (typeof s.supernetText === 'string' && s.supernetText) setSupernet(s.supernetText);
     state.uplink = s.uplink !== false; state.uplinkSet = s.uplinkSet === true; state.uplinkAddr = typeof s.uplinkAddress === 'string' ? s.uplinkAddress : ''; state.uplinkFw = typeof s.uplinkFirewall === 'string' ? s.uplinkFirewall : ''; state.uplinkDns = typeof s.uplinkDns === 'string' ? s.uplinkDns : '';
     // A file from before the page had the choice has no masquerade and no DNS servers, so it builds as it did.
+    // The CML tier of a CCNA build. A file from before the page had the choice gets CML-Free, the tier Chapter 999 was written for.
+    state.cmlTier = s.cmlTier === 'paid' ? 'paid' : 'free';
     state.masq = s.masquerade === true; state.labDns = typeof s.internetDns === 'string' && s.internetDns.length <= 200 ? s.internetDns : '';
     state.inet = {}; BASE.vms.forEach(function (b) { if (s.internet && typeof s.internet[b.name] === 'boolean') state.inet[b.name] = s.internet[b.name]; });
     state.fwEdit = typeof s.firewallText === 'string' && s.firewallText.length <= 100000 ? s.firewallText : '';
@@ -14826,6 +14829,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return JSON.stringify({ name: ew ? 'ccna-east-west' : 'ccna', project_id: uid(ew ? 5 : 4, 1), revision: 9, version: '2.2.0', type: 'topology', auto_start: false,
       topology: { nodes: nodes, links: links, drawings: [], computes: [] } }, null, 4) + '\n';
   }
+  // What the CML tier of the build means for the CCNA topologies. CML-Free runs five network devices at once
+  // (external connectors and unmanaged switches do not count): the core topology fits, and the east-west variant and
+  // the r3 variant of Chapter 999 have six.
+  function cmlTierNote() {
+    return state.cmlTier === 'paid'
+      ? 'This build is for a paid CML tier, so the east-west variant and the r3 variant, six network devices each, run with every node started.'
+      : 'This build is for CML-Free, which runs five network devices at once. The core topology fits. The east-west variant and the r3 variant have six: stop a node that the lab does not name in its Uses line (r2 for a lab on sw4, a switch for a BGP lab on r3), as Chapter 999 says.';
+  }
   function ccnaReadme(v) {
     var h = function (n) { return (v.hosts || []).filter(function (x) { return x.name === n; })[0]; }, up = h('r1-003'), emu = h('emu-003');
     return ['The CCNA core topology of Volume III, Chapter 999, for three emulators',
@@ -14833,7 +14844,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'Each file holds the nodes and the cabling of the tables Nodes and Links of Chapter 999, with the interface names of IOL. No node has a configuration: Lab 999.3 builds the baseline. The files whose names have east-west add sw4, pc3, and the direct link from sw3 e1/0 to sw4 e1/0; delete that one link for the variant without it.',
       '',
       '- ccna.clab.yml, ccna-east-west.clab.yml: containerlab. Routers are kind cisco_iol, switches cisco_iol with type L2, and management moves to Ethernet3/3 (mgmt-intf), which needs containerlab 0.80.0 or later and an IOL image built with vrnetlab pull request 526 or later. Set the images to the ones you built. The Linux bridge br-ccna-admin must exist on the host and carry the Admin segment of the shared lab; containerlab does not create it. srv3 reaches the internet through its management interface, so the file has no NAT node.',
-      '- ccna-cml.yaml, ccna-east-west-cml.yaml: CML 2.x. Import the file, then set the external connector ext to the bridge of the Admin segment and the external connector nat to NAT. pc1 is a Desktop node, pc2 and pc3 Alpine, srv3 Ubuntu. The file names the interfaces of the Linux nodes eth0 and eth1; if your Ubuntu node names them otherwise, the links still join the first and the second interface. The east-west file has six network devices, one more than CML-Free runs (Chapter 999 says which node to stop).',
+      '- ccna-cml.yaml, ccna-east-west-cml.yaml: CML 2.x. Import the file, then set the external connector ext to the bridge of the Admin segment and the external connector nat to NAT. pc1 is a Desktop node, pc2 and pc3 Alpine, srv3 Ubuntu. The file names the interfaces of the Linux nodes eth0 and eth1; if your Ubuntu node names them otherwise, the links still join the first and the second interface. ' + cmlTierNote() + '',
       '- ccna.gns3, ccna-east-west.gns3: GNS3 2.2. Copy the file into a new project folder and open it. Set the image of each IOU node to your IOL files (IOL-XE-ROUTER.bin and IOL-L2-XE-SWITCH.bin are placeholders), the Docker images of the Linux hosts, and the host interface of the cloud ext (ADMIN-SEGMENT is a placeholder). GNS3 needs an IOU license file (iourc) for IOU nodes.',
       '',
       'Addresses of this build: r1 e0/0 is r1-003, ' + (up ? up.ipv4 : 'see LAB-VALUES.md') + (emu ? '; the emulator server emu-003 is ' + emu.ipv4 : '') + '. Lab 999.3 gives r1 that address.',
@@ -14926,7 +14937,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     isoSumOf: isoSumOf, reqStatus: reqStatus, requirementRows: requirementRows, resultsCsv: resultsCsv, csvCell: csvCell,
     fswDataVersions: fswDataVersions, transitText: transitText, hostLinkText: hostLinkText, EP_LINKS: EP_LINKS, SW_NO_RJ45: SW_NO_RJ45, SHARE_DEFAULT: SHARE_DEFAULT, SHARE_NAMES: SHARE_NAMES, NOHOST: NOHOST, swCheck: swCheck, swKeys: swKeys, swLinks: swLinks, swOptOn: swOptOn, SW_OPT: SW_OPT, swSeries: swSeries, fswCheck: fswCheck, FSW: FSW, FSW_VERSIONS: FSW_VERSIONS, parseProgress: parseProgress, progressNote: progressNote, LAB_NUMBERS_LINE: LAB_NUMBERS_LINE, progressStartText: progressStartText, labStatus: labStatus, get LABS() { return labsNow(); }, get WALKTHROUGHS() { return walkthroughsNow(); }, ALL_LABS: ALL_LABS, ALL_WALKTHROUGHS: ALL_WALKTHROUGHS, KINDS: KINDS, SETS: SETS, SET: SET, setOn: setOn, switchesOn: switchesOn, labName: labName, planKey: planKey, linkSets: linkSets, applyLinkSets: applyLinkSets, setsLink: setsLink, handHostList: handHostList, defaultSets: defaultSets, defaultKind: defaultKind, listAnd: listAnd, BASE_DOC: BASE_DOC, PORTS: PORTS, DEFAULT_CONSOLE_PW: DEFAULT_CONSOLE_PW, SW_DEFAULT: SW_DEFAULT, SW_MODELS: SW_MODELS, SW_ROLE: SW_ROLE, SW_ADDR: SW_ADDR, SW_HOST: SW_HOST, swBookAddr: swBookAddr, SW_KEPT: SW_KEPT, swKeptBy: swKeptBy, swAddrCheck: swAddrCheck, NET_NAME: NET_NAME, SEGNAMES: SEGNAMES,
     resetVms: resetVms, resetParams: resetParams, validateAll: validateAll, buildManifest: buildManifest, totals: totals, commandText: tagged(commandText), commandBlocks: commandBlocks,
-    checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, ccnaTopologyFiles: ccnaTopologyFiles, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, EXTRA_NETS: EXTRA_NETS, SUBNET_KEYS: SUBNET_KEYS, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
+    checklistText: tagged(checklistText), changesText: tagged(changesText), changeLines: tagged(changeLines), NETS: NETS, mapIp: mapIp, netsInUse: netsInUse, uplinkCheck: uplinkCheck, licensesExample: tagged(licensesExample), licenseNeeds: licenseNeeds, platformNotes: tagged(platformNotes), buildZip: buildZip, zipOwnFiles: zipOwnFiles, ccnaTopologyFiles: ccnaTopologyFiles, cmlTierNote: cmlTierNote, firewallFile: firewallFile, gatewayFile: gatewayFile, gwLeftOut: gwLeftOut, gwIsDevice: gwIsDevice, setSupernet: setSupernet, clearSupernet: clearSupernet, supernetSet: supernetSet, supernetText: supernetText, NET: NET, EXTRA_NETS: EXTRA_NETS, SUBNET_KEYS: SUBNET_KEYS, VLAN_KEYS: VLAN_KEYS, OTHER_VLANS: OTHER_VLANS, NOHOST: NOHOST, ROUTED_VLANS: ROUTED_VLANS, vlanLabel: vlanLabel, vlanName: vlanName, NATIVE_VLAN: NATIVE_VLAN, BOOK: BOOK, BOOK_RANGE: BOOK_RANGE, bookCidr: bookCidr, bookNet: bookNet, subNet: subNet, ip6of: ip6of, ip4num: ip4num, ip4str: ip4str, maskOf: maskOf, makeZip: makeZip, crc32: crc32,
     vmRows: vmRows, rowIncluded: rowIncluded, rowAvailable: rowAvailable, addrSlots: addrSlots, addrOpen: addrOpen, swapPrefix: swapPrefix, mapDef: mapDef, subnetCheck: subnetCheck, offered: offered, ratingOf: ratingOf, flavorOnPlatform: flavorOnPlatform,
     imageFlavorId: imageFlavorId, imageFlavorsNeedingFile: imageFlavorsNeedingFile, validIpv4Prefix: validIpv4Prefix, validIpv6Prefix: validIpv6Prefix, effectiveFlavor: effectiveFlavor,
     usedFlavors: usedFlavors, roleKey: roleKey, isoFlavorsNeeded: isoFlavorsNeeded, needsRhelImage: needsRhelImage, isIso: isIso,
@@ -15083,7 +15094,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
       var hosts = (s.hosts || []).map(function (x) { return x.name; }).concat((s.reuses || []).map(function (x) { return x.name; })), reqs = Object.keys(ids).length;
       return '<label class="setopt' + (S.sets[s.id] ? ' sel' : '') + '"><input type="checkbox" data-labset="' + s.id + '"' + (S.sets[s.id] ? ' checked' : '') + ' aria-label="Labs of ' + esc(s.name) + '"> <b>' + esc(s.name) + '</b> <i>Volume ' + esc(s.roman) + '</i>' +
         '<span>' + labs.length + ' labs' + (reqs ? ' for ' + reqs + ' SRG requirements' : '') + '. ' + esc(s.about) + '</span>' +
-        '<span>' + (s.switches ? 'Runs on the two switches under test (section 7).' : hosts.length ? 'Hosts that no script builds: ' + esc(hosts.join(', ')) + '.' : '') + '</span></label>';
+        '<span>' + (s.switches ? 'Runs on the two switches under test (section 7).' : hosts.length ? 'Hosts that no script builds: ' + esc(hosts.join(', ')) + '.' : '') + '</span></label>' +
+        (s.id === 'ccna' ? '<div class="small" style="margin:4px 0 8px 12px"><label>CML tier, if you build on CML: <select id="cmltier" aria-label="CML tier">' +
+          '<option value="free"' + (S.cmlTier !== 'paid' ? ' selected' : '') + '>CML-Free: 5 network devices at once</option>' +
+          '<option value="paid"' + (S.cmlTier === 'paid' ? ' selected' : '') + '>A paid CML tier: no such limit</option></select></label> ' +
+          esc(C.cmlTierNote()) + '</div>' : '');
     }).join('');
   }
 
@@ -15707,6 +15722,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         C.PLAN_LABS.forEach(function (l) { if (C.planKey(l) === pch) { if (t.checked) delete S.labsOff[l.id]; else S.labsOff[l.id] = true; } });
       }
       else if (t.id === 'eplink') S.epLink = t.value;
+      else if (t.id === 'cmltier') { S.cmlTier = t.value === 'paid' ? 'paid' : 'free'; renderLabs(); }
       else if (t.id === 'transiton') S.transitOn = t.checked;
       else if (t.id === 'hoston') S.hostOn = t.checked;
       else if (t.id === 'hostnet') S.hostNet = t.value;
@@ -17199,6 +17215,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
       (tfP('ccna-cml.yaml').match(/^  - id: l/mg) || []).length === 12 && (tfP('ccna-east-west-cml.yaml').match(/^  - id: l/mg) || []).length === 16 && tfP('ccna-cml.yaml').indexOf('label: srv3-eth0<->sw1-Ethernet1/0') > 0 && tfP('ccna-cml.yaml').indexOf('node_definition: ioll2-xe') > 0 &&
       !!r1h && tfP('README.txt').indexOf('r1-003, ' + r1h.ipv4) > 0,
       'a build with the CCNA labs has the topology files of Volume III, Chapter 999 for containerlab, CML, and GNS3, with the cabling of its Links table and the uplink address of the build, and a build without them has none');
+    // The CML tier: CML-Free by default, written into the topology README and the checklist, and kept in the choices file.
+    var freeNote = C.cmlTierNote(), tierCkl = C.checklistText(C.buildManifest(v), v), tierRm = tfP('README.txt');
+    S.cmlTier = 'paid'; var paidNote = C.cmlTierNote(), paidRm = C.ccnaTopologyFiles(v)[0].text, paidCkl = C.checklistText(C.buildManifest(v), v), tierSaved = JSON.parse(C.choicesText()).cmlTier;
+    ok(freeNote.indexOf('CML-Free') > 0 && freeNote.indexOf('five network devices') > 0 && paidNote.indexOf('paid CML tier') > 0 && freeNote !== paidNote &&
+      tierRm.indexOf(freeNote) > 0 && paidRm.indexOf(paidNote) > 0 && paidRm.indexOf(freeNote) < 0 && tierCkl.indexOf('- CCNA labs on CML: ' + freeNote) >= 0 && paidCkl.indexOf('- CCNA labs on CML: ' + paidNote) >= 0 &&
+      tierSaved === 'paid' && C.checklistText(C.buildManifest(C.validateAll()), C.validateAll()).indexOf('CCNA labs on CML') >= 0,
+      'the CML tier of a CCNA build starts as CML-Free, changes the note of the topology README and of the checklist, and is kept in the choices file');
     reset(); S.sets[setA.id] = true; v = C.validateAll();
     var hB = v.hosts[0], svcB = C.BASE.vms.filter(function (b) { return b.role === 'services'; })[0], slotB = C.addrSlots(svcB)[0];
     S.vms[svcB.name].addr[slotB.key] = hB.ipv4 + pl(hB.net); v = C.validateAll();
