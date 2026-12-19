@@ -175,8 +175,8 @@ The ENCOR labs of Chapters 15 to 20 start from the same baseline. They add two t
   999.3), as you would the east-west variant. It makes six network devices, one more than
   CML-Free runs, so on CML-Free stop a switch that the lab does not name in its Uses line;
   the BGP labs use no switch. A lab that uses r3 says so in its Uses line. Without the
-  variant, r1 `e0/3` and r2 `e0/3` stay unused. The topology files of the Lab Selector do
-  not have r3 yet: add it by hand from the Nodes and Links tables. Take the baseline of
+  variant, r1 `e0/3` and r2 `e0/3` stay unused. The Lab Selector writes a topology file of
+  the r3 variant for each emulator (see *Scripted builds*). Take the baseline of
   the r3 variant as a file or snapshot of its own (step 7 of Lab 999.3), and restore that
   one in Lab 999.4.
 
@@ -389,18 +389,20 @@ CML has a REST API and the `virl2_client` Python library, the GNS3 server has a 
 and containerlab builds a lab from a YAML topology file. Each can build the core topology
 from a script. The Lab Selector of [Volume CMI](../../volume-901-lab-selector/README.md)
 plans a build for the CCNA labs: [open it with the Cisco CCNA lab set selected](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna),
-and it lists `emu-003`, `r1-003`, and `ap-003` with their addresses as hosts that no script
-builds. Its zip holds a `topology/` folder with the core topology as a file for
-containerlab (`ccna.clab.yml`), CML (`ccna-cml.yaml`), and GNS3 (`ccna.gns3`), and a second
-file of each with the east-west variant and its direct link. The files hold the nodes and
-the cabling of the Nodes and Links tables, with no configuration: Lab 999.3 still builds the
-baseline. Before you load one, set your images, and connect the uplink of r1 to the Admin
-segment as `topology/README.txt` says. The files were written from the documentation of
-each emulator and from Cisco's example labs, and none was loaded on an emulator before it
-was published; record in the evidence of Lab 999.2 what you had to change. The page also
-asks whether you build on CML-Free or a paid CML tier, and its notes say which node to stop
-when a variant has more network devices than CML-Free runs. Packet Tracer has no such
-file: build the topology in the Packet Tracer GUI and save the `.pkt` file.
+and it lists `emu-003`, `r1-003`, and `ap-003` with their addresses as hosts that no
+script builds. Its zip holds a `topology/` folder with the core topology as a file for
+containerlab (`ccna.clab.yml`), CML (`ccna-cml.yaml`), and GNS3 (`ccna.gns3`), and a
+second file of each with the east-west variant and its direct link, and a third with the
+r3 variant (`ccna-r3.clab.yml`, `ccna-r3-cml.yaml`, `ccna-r3.gns3`). The files hold the
+nodes and the cabling of the Nodes and Links tables, with no configuration: Lab 999.3
+still builds the baseline. Before you load one, set your images, and connect the uplink of
+r1 to the Admin segment as `topology/README.txt` says. The files were written from the
+documentation of each emulator and from Cisco's example labs, and none was loaded on an
+emulator before it was published; record in the evidence of Lab 999.2 what you had to
+change. The page also asks whether you build on CML-Free or a paid CML tier, and its notes
+say which node to stop when a variant has more network devices than CML-Free runs. Packet
+Tracer has no such file: build the topology in the Packet Tracer GUI and save the `.pkt`
+file.
 
 ### Evidence
 

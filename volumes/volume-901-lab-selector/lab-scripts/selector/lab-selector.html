@@ -14739,28 +14739,38 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
   // The CCNA core topology of Volume III, Chapter 999 (its tables Nodes and Links), as files for three emulators.
   // The files hold the nodes and the cabling only: Lab 999.3 builds the baseline by hand, so no node has a configuration.
-  // The east-west variant adds sw4, pc3, and the direct link from sw3 to sw4.
+  // The east-west variant adds sw4, pc3, and the direct link from sw3 to sw4. The r3 variant of the ENCOR additions adds
+  // r3, cabled to r1 e0/3 and r2 e0/3.
   var CCNA_SET = 'ccna';
+  // Each variant: its key (the fifth field of a node or link that only it has), its file name, a GNS3 id digit for
+  // nodes, links, and project, and the words of its titles.
+  var CCNA_VARIANTS = [
+    { key: '', base: 'ccna', g: [0, 2, 4], title: '', what: '' },
+    { key: 'ew', base: 'ccna-east-west', g: [1, 3, 5], title: ', east-west variant', what: ', with the east-west variant (sw4, pc3, and the direct link from sw3 to sw4)' },
+    { key: 'r3', base: 'ccna-r3', g: [6, 7, 8], title: ', r3 variant', what: ', with the r3 variant of the ENCOR additions (r3, cabled to r1 e0/3 and r2 e0/3)' }
+  ];
   var CCNA_NODES = [
     ['r1', 'rtr', 300, 100], ['r2', 'rtr', 600, 100], ['sw1', 'sw', 300, 250], ['sw2', 'sw', 600, 250], ['sw3', 'sw', 450, 400],
     ['pc1', 'pc', 350, 550], ['pc2', 'pc', 550, 550], ['srv3', 'srv', 100, 250], ['ext', 'ext', 300, -50], ['nat', 'nat', 100, 100],
-    ['sw4', 'sw', 750, 400, 1], ['pc3', 'pc', 750, 550, 1]
+    ['sw4', 'sw', 750, 400, 'ew'], ['pc3', 'pc', 750, 550, 'ew'], ['r3', 'rtr', 450, 0, 'r3']
   ];
   // Each link: node, port, node, port. A port of an IOL node is slot/port (0/1 is Ethernet0/1); a port of a Linux host is its interface number.
   var CCNA_LINKS = [
     ['r1', '0/0', 'ext', 0], ['r1', '0/1', 'r2', '0/1'], ['r1', '0/2', 'sw1', '0/0'], ['r2', '0/2', 'sw2', '0/0'],
     ['sw1', '0/1', 'sw2', '0/1'], ['sw1', '0/2', 'sw2', '0/2'], ['sw1', '0/3', 'sw3', '0/0'], ['sw2', '0/3', 'sw3', '0/1'],
     ['srv3', 0, 'sw1', '1/0'], ['srv3', 1, 'nat', 0], ['pc1', 0, 'sw3', '0/2'], ['pc2', 0, 'sw3', '0/3'],
-    ['sw1', '1/1', 'sw4', '0/0', 1], ['sw2', '1/0', 'sw4', '0/1', 1], ['sw3', '1/0', 'sw4', '1/0', 1], ['pc3', 0, 'sw4', '0/2', 1]
+    ['sw1', '1/1', 'sw4', '0/0', 'ew'], ['sw2', '1/0', 'sw4', '0/1', 'ew'], ['sw3', '1/0', 'sw4', '1/0', 'ew'], ['pc3', 0, 'sw4', '0/2', 'ew'],
+    ['r1', '0/3', 'r3', '0/1', 'r3'], ['r2', '0/3', 'r3', '0/2', 'r3']
   ];
-  function ccnaParts(ew) {
-    return { nodes: CCNA_NODES.filter(function (n) { return ew || !n[4]; }), links: CCNA_LINKS.filter(function (l) { return ew || !l[4]; }) };
+  function ccnaParts(va) {
+    var mine = function (x) { return !x[4] || x[4] === va.key; };
+    return { nodes: CCNA_NODES.filter(mine), links: CCNA_LINKS.filter(mine) };
   }
   function ccnaIol(kind) { return kind === 'rtr' || kind === 'sw'; }
   // containerlab: kind cisco_iol, with management moved to Ethernet3/3 so that Ethernet0/0 is cabled as the book has it.
-  function ccnaClab(ew) {
-    var p = ccnaParts(ew), name = ew ? 'ccna-east-west' : 'ccna';
-    var L = ['# The CCNA core topology of Volume III, Chapter 999' + (ew ? ', with the east-west variant (sw4, pc3, and the direct link from sw3 to sw4)' : '') + '.',
+  function ccnaClab(va) {
+    var p = ccnaParts(va), name = va.base;
+    var L = ['# The CCNA core topology of Volume III, Chapter 999' + va.what + '.',
       '# Nodes and cabling only: Lab 999.3 builds the baseline. Set the images to the ones you built with vrnetlab.',
       '# The bridge br-ccna-admin must exist on the host and reach the Admin segment of the shared lab. See topology/README.txt.',
       'name: ' + name, '', 'topology:', '  kinds:', '    cisco_iol:', '      mgmt-intf: Ethernet3/3', '  nodes:'];
@@ -14781,9 +14791,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return L.join('\n') + '\n';
   }
   // CML: the lab YAML that CML imports. IOL ports as CML lists them: Loopback0, then EthernetS/P at slot 4*S+P.
-  function ccnaCml(ew) {
-    var p = ccnaParts(ew), ids = {}, ifs = {};
-    var L = ['lab:', '  title: CCNA core topology' + (ew ? ', east-west variant' : ''), '  description: Volume III, Chapter 999 of the Enterprise Infrastructure Encyclopedia. Nodes and cabling only; Lab 999.3 builds the baseline.', '  notes: Set ext to the bridge of the Admin segment of the shared lab, and nat to NAT. See topology/README.txt.', '  version: 0.2.2', 'nodes:'];
+  function ccnaCml(va) {
+    var p = ccnaParts(va), ids = {}, ifs = {};
+    var L = ['lab:', '  title: CCNA core topology' + va.title, '  description: Volume III, Chapter 999 of the Enterprise Infrastructure Encyclopedia. Nodes and cabling only; Lab 999.3 builds the baseline.', '  notes: Set ext to the bridge of the Admin segment of the shared lab, and nat to NAT. See topology/README.txt.', '  version: 0.2.2', 'nodes:'];
     p.nodes.forEach(function (n, i) {
       var id = 'n' + i, def = { rtr: 'iol-xe', sw: 'ioll2-xe', pc: n[0] === 'pc1' ? 'desktop' : 'alpine', srv: 'ubuntu', ext: 'external_connector', nat: 'external_connector' }[n[1]];
       ids[n[0]] = id; ifs[n[0]] = {};
@@ -14804,10 +14814,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     return L.join('\n') + '\n';
   }
   // GNS3 2.2: a project file of revision 9. IOU nodes for IOL, Docker nodes for the Linux hosts, a Cloud for the Admin segment, and a NAT node.
-  function ccnaGns3(ew) {
-    var p = ccnaParts(ew), uid = function (a, b) { return 'c0a80003-0000-4000-8' + a + '00-' + ('000000000000' + b.toString(16)).slice(-12); }, ids = {};
+  function ccnaGns3(va) {
+    var p = ccnaParts(va), uid = function (a, b) { return 'c0a80003-0000-4000-8' + a + '00-' + ('000000000000' + b.toString(16)).slice(-12); }, ids = {};
     var nodes = p.nodes.map(function (n, i) {
-      var id = uid(ew ? 1 : 0, i + 1), o = { node_id: id, name: n[0], compute_id: 'local', x: n[2] - 400, y: n[3] - 250, z: 1 };
+      var id = uid(va.g[0], i + 1), o = { node_id: id, name: n[0], compute_id: 'local', x: n[2] - 400, y: n[3] - 250, z: 1 };
       ids[n[0]] = id;
       if (ccnaIol(n[1])) {
         o.node_type = 'iou'; o.console_type = 'telnet'; o.symbol = n[1] === 'rtr' ? ':/symbols/router.svg' : ':/symbols/multilayer_switch.svg';
@@ -14825,8 +14835,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
       return o;
     });
     var port = function (node, pt) { if (typeof pt === 'number') return { node_id: ids[node], adapter_number: node === 'ext' || node === 'nat' ? 0 : pt, port_number: 0 }; var sp = pt.split('/'); return { node_id: ids[node], adapter_number: +sp[0], port_number: +sp[1] }; };
-    var links = p.links.map(function (l, i) { return { link_id: uid(ew ? 3 : 2, i + 1), link_type: 'ethernet', nodes: [port(l[0], l[1]), port(l[2], l[3])] }; });
-    return JSON.stringify({ name: ew ? 'ccna-east-west' : 'ccna', project_id: uid(ew ? 5 : 4, 1), revision: 9, version: '2.2.0', type: 'topology', auto_start: false,
+    var links = p.links.map(function (l, i) { return { link_id: uid(va.g[1], i + 1), link_type: 'ethernet', nodes: [port(l[0], l[1]), port(l[2], l[3])] }; });
+    return JSON.stringify({ name: va.base, project_id: uid(va.g[2], 1), revision: 9, version: '2.2.0', type: 'topology', auto_start: false,
       topology: { nodes: nodes, links: links, drawings: [], computes: [] } }, null, 4) + '\n';
   }
   // What the CML tier of the build means for the CCNA topologies. CML-Free runs five network devices at once
@@ -14841,11 +14851,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var h = function (n) { return (v.hosts || []).filter(function (x) { return x.name === n; })[0]; }, up = h('r1-003'), emu = h('emu-003');
     return ['The CCNA core topology of Volume III, Chapter 999, for three emulators',
       '',
-      'Each file holds the nodes and the cabling of the tables Nodes and Links of Chapter 999, with the interface names of IOL. No node has a configuration: Lab 999.3 builds the baseline. The files whose names have east-west add sw4, pc3, and the direct link from sw3 e1/0 to sw4 e1/0; delete that one link for the variant without it.',
+      'Each file holds the nodes and the cabling of the tables Nodes and Links of Chapter 999, with the interface names of IOL. No node has a configuration: Lab 999.3 builds the baseline. The files whose names have east-west add sw4, pc3, and the direct link from sw3 e1/0 to sw4 e1/0; delete that one link for the variant without it. The files whose names have r3 add r3, the third router of the ENCOR additions, cabled from r1 e0/3 to r3 e0/1 and from r2 e0/3 to r3 e0/2.',
       '',
-      '- ccna.clab.yml, ccna-east-west.clab.yml: containerlab. Routers are kind cisco_iol, switches cisco_iol with type L2, and management moves to Ethernet3/3 (mgmt-intf), which needs containerlab 0.80.0 or later and an IOL image built with vrnetlab pull request 526 or later. Set the images to the ones you built. The Linux bridge br-ccna-admin must exist on the host and carry the Admin segment of the shared lab; containerlab does not create it. srv3 reaches the internet through its management interface, so the file has no NAT node.',
-      '- ccna-cml.yaml, ccna-east-west-cml.yaml: CML 2.x. Import the file, then set the external connector ext to the bridge of the Admin segment and the external connector nat to NAT. pc1 is a Desktop node, pc2 and pc3 Alpine, srv3 Ubuntu. The file names the interfaces of the Linux nodes eth0 and eth1; if your Ubuntu node names them otherwise, the links still join the first and the second interface. ' + cmlTierNote() + '',
-      '- ccna.gns3, ccna-east-west.gns3: GNS3 2.2. Copy the file into a new project folder and open it. Set the image of each IOU node to your IOL files (IOL-XE-ROUTER.bin and IOL-L2-XE-SWITCH.bin are placeholders), the Docker images of the Linux hosts, and the host interface of the cloud ext (ADMIN-SEGMENT is a placeholder). GNS3 needs an IOU license file (iourc) for IOU nodes.',
+      '- ccna.clab.yml, ccna-east-west.clab.yml, ccna-r3.clab.yml: containerlab. Routers are kind cisco_iol, switches cisco_iol with type L2, and management moves to Ethernet3/3 (mgmt-intf), which needs containerlab 0.80.0 or later and an IOL image built with vrnetlab pull request 526 or later. Set the images to the ones you built. The Linux bridge br-ccna-admin must exist on the host and carry the Admin segment of the shared lab; containerlab does not create it. srv3 reaches the internet through its management interface, so the file has no NAT node.',
+      '- ccna-cml.yaml, ccna-east-west-cml.yaml, ccna-r3-cml.yaml: CML 2.x. Import the file, then set the external connector ext to the bridge of the Admin segment and the external connector nat to NAT. pc1 is a Desktop node, pc2 and pc3 Alpine, srv3 Ubuntu. The file names the interfaces of the Linux nodes eth0 and eth1; if your Ubuntu node names them otherwise, the links still join the first and the second interface. ' + cmlTierNote() + '',
+      '- ccna.gns3, ccna-east-west.gns3, ccna-r3.gns3: GNS3 2.2. Copy the file into a new project folder and open it. Set the image of each IOU node to your IOL files (IOL-XE-ROUTER.bin and IOL-L2-XE-SWITCH.bin are placeholders), the Docker images of the Linux hosts, and the host interface of the cloud ext (ADMIN-SEGMENT is a placeholder). GNS3 needs an IOU license file (iourc) for IOU nodes.',
       '',
       'Addresses of this build: r1 e0/0 is r1-003, ' + (up ? up.ipv4 : 'see LAB-VALUES.md') + (emu ? '; the emulator server emu-003 is ' + emu.ipv4 : '') + '. Lab 999.3 gives r1 that address.',
       '',
@@ -14855,9 +14865,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function ccnaTopologyFiles(v) {
     if (!(state.sets || {})[CCNA_SET]) return [];
     var f = [{ path: 'topology/README.txt', text: ccnaReadme(v) }];
-    [false, true].forEach(function (ew) {
-      var b = ew ? 'ccna-east-west' : 'ccna';
-      f.push({ path: 'topology/' + b + '.clab.yml', text: ccnaClab(ew) }, { path: 'topology/' + b + '-cml.yaml', text: ccnaCml(ew) }, { path: 'topology/' + b + '.gns3', text: ccnaGns3(ew) });
+    CCNA_VARIANTS.forEach(function (va) {
+      var b = va.base;
+      f.push({ path: 'topology/' + b + '.clab.yml', text: ccnaClab(va) }, { path: 'topology/' + b + '-cml.yaml', text: ccnaCml(va) }, { path: 'topology/' + b + '.gns3', text: ccnaGns3(va) });
     });
     return f;
   }
@@ -17205,16 +17215,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // The CCNA lab set adds its topology files to the zip, and a build without it has none.
     reset(); v = C.validateAll(); var tfNone = C.ccnaTopologyFiles(v), ownNone = C.zipOwnFiles(C.buildManifest(v), v);
     S.sets.ccna = true; v = C.validateAll(); var tf = C.ccnaTopologyFiles(v), tfP = function (q) { return (tf.filter(function (x) { return x.path === 'topology/' + q; })[0] || {}).text || ''; };
-    var g0 = JSON.parse(tfP('ccna.gns3') || '{}'), g1 = JSON.parse(tfP('ccna-east-west.gns3') || '{}'), gOk = function (g, n, k) { var t = g.topology || { nodes: [], links: [] }, ids = t.nodes.map(function (x) { return x.node_id; }), ends = [];
+    var g0 = JSON.parse(tfP('ccna.gns3') || '{}'), g1 = JSON.parse(tfP('ccna-east-west.gns3') || '{}'), g2 = JSON.parse(tfP('ccna-r3.gns3') || '{}'), gOk = function (g, n, k) { var t = g.topology || { nodes: [], links: [] }, ids = t.nodes.map(function (x) { return x.node_id; }), ends = [];
       t.links.forEach(function (l) { l.nodes.forEach(function (e) { ends.push(e.node_id + ':' + e.adapter_number + '/' + e.port_number); }); });
       return g.revision === 9 && g.type === 'topology' && t.nodes.length === n && t.links.length === k && t.links.every(function (l) { return l.nodes.length === 2 && l.nodes.every(function (e) { return ids.indexOf(e.node_id) >= 0; }); }) && ends.every(function (e, i) { return ends.indexOf(e) === i; }); };
     var r1h = v.hosts.filter(function (h) { return h.name === 'r1-003'; })[0];
-    ok(tfNone.length === 0 && !ownNone.some(function (x) { return x.path.indexOf('topology/') === 0; }) && tf.length === 7 && C.zipOwnFiles(C.buildManifest(v), v).filter(function (x) { return x.path.indexOf('topology/') === 0; }).length === 7 &&
-      gOk(g0, 10, 12) && gOk(g1, 12, 16) && (tfP('ccna.clab.yml').match(/- endpoints:/g) || []).length === 11 && (tfP('ccna-east-west.clab.yml').match(/- endpoints:/g) || []).length === 15 &&
+    ok(tfNone.length === 0 && !ownNone.some(function (x) { return x.path.indexOf('topology/') === 0; }) && tf.length === 10 && C.zipOwnFiles(C.buildManifest(v), v).filter(function (x) { return x.path.indexOf('topology/') === 0; }).length === 10 &&
+      gOk(g0, 10, 12) && gOk(g1, 12, 16) && gOk(g2, 11, 14) && (tfP('ccna-r3.clab.yml').match(/- endpoints:/g) || []).length === 13 && tfP('ccna-r3.clab.yml').indexOf('"r2:Ethernet0/3", "r3:Ethernet0/2"') > 0 &&
+      (tfP('ccna-r3-cml.yaml').match(/^  - id: l/mg) || []).length === 14 && tfP('ccna-r3-cml.yaml').indexOf('label: r1-Ethernet0/3<->r3-Ethernet0/1') > 0 && g2.project_id !== g0.project_id && g2.project_id !== g1.project_id && (tfP('ccna.clab.yml').match(/- endpoints:/g) || []).length === 11 && (tfP('ccna-east-west.clab.yml').match(/- endpoints:/g) || []).length === 15 &&
       tfP('ccna.clab.yml').indexOf('mgmt-intf: Ethernet3/3') > 0 && tfP('ccna.clab.yml').indexOf('"srv3:eth1", "sw1:Ethernet1/0"') > 0 && tfP('ccna-east-west.clab.yml').indexOf('"sw3:Ethernet1/0", "sw4:Ethernet1/0"') > 0 &&
       (tfP('ccna-cml.yaml').match(/^  - id: l/mg) || []).length === 12 && (tfP('ccna-east-west-cml.yaml').match(/^  - id: l/mg) || []).length === 16 && tfP('ccna-cml.yaml').indexOf('label: srv3-eth0<->sw1-Ethernet1/0') > 0 && tfP('ccna-cml.yaml').indexOf('node_definition: ioll2-xe') > 0 &&
       !!r1h && tfP('README.txt').indexOf('r1-003, ' + r1h.ipv4) > 0,
-      'a build with the CCNA labs has the topology files of Volume III, Chapter 999 for containerlab, CML, and GNS3, with the cabling of its Links table and the uplink address of the build, and a build without them has none');
+      'a build with the CCNA labs has the topology files of Volume III, Chapter 999 for containerlab, CML, and GNS3, with the cabling of its Links table, the east-west and r3 variants, and the uplink address of the build, and a build without them has none');
     // The CML tier: CML-Free by default, written into the topology README and the checklist, and kept in the choices file.
     var freeNote = C.cmlTierNote(), tierCkl = C.checklistText(C.buildManifest(v), v), tierRm = tfP('README.txt');
     S.cmlTier = 'paid'; var paidNote = C.cmlTierNote(), paidRm = C.ccnaTopologyFiles(v)[0].text, paidCkl = C.checklistText(C.buildManifest(v), v), tierSaved = JSON.parse(C.choicesText()).cmlTier;

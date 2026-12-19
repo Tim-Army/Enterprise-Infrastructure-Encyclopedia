@@ -174,6 +174,13 @@ Considerations the facts that three knowledge checks ask for. A fourth review fo
 15.2 still named only `gw-201` after the fallback was added, and long lines; the lab now
 names the reachability target and asks to record it.
 
+### The r3 variant in the topology files, 2026-12-18
+
+The Lab Selector now writes a third file for each emulator, `ccna-r3.clab.yml`,
+`ccna-r3-cml.yaml`, and `ccna-r3.gns3`, with r3 cabled from r1 `e0/3` to r3 `e0/1` and from
+r2 `e0/3` to r3 `e0/2`, so Chapter 999 no longer says to add r3 by hand. Like the other
+topology files, none was loaded on an emulator.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

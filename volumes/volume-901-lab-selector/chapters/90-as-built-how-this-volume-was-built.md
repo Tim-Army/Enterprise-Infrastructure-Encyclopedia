@@ -679,6 +679,17 @@ choices file, and the self-test (419 checks), the walkthrough test, and the zip
 test passed on a local build; changing the choice on the page changed the note
 and the checklist at once.
 
+### The r3 variant in the CCNA topology files, 2026-12-18
+
+`topology/` now holds a third file for each emulator, `ccna-r3.clab.yml`,
+`ccna-r3-cml.yaml`, and `ccna-r3.gns3`: the core topology with r3 of the ENCOR
+additions of Volume III, Chapter 999, cabled from r1 `e0/3` to r3 `e0/1` and
+from r2 `e0/3` to r3 `e0/2`. The README names them. The self-test check of the
+topology files now also counts the nodes and links of the r3 files (11 and 14);
+the self-test (419 checks), the walkthrough test, and the zip test passed on a
+local build, and the three r3 files parsed, with every link on a node and
+interface of the file. None was loaded on an emulator.
+
 ## Validation and Troubleshooting
 
 To check this volume:
