@@ -397,8 +397,13 @@ def walkthrough_list(catalog):
             items.append({"file": shared["file"], "short": shared["short"], "set": entry["id"], "volume": entry["volume"], "roman": entry["roman"],
                           "name": shared["name"], "shared": True})
         for chapter in entry["chapters"]:
-            items.append({"file": chapter["file"], "short": chapter["short"], "set": entry["id"], "volume": entry["volume"], "roman": entry["roman"],
-                          "name": chapter["name"], "shared": False})
+            item = {"file": chapter["file"], "short": chapter["short"], "set": entry["id"], "volume": entry["volume"], "roman": entry["roman"],
+                    "name": chapter["name"], "shared": False}
+            # A chapter with an option is in a build only when that option of its lab set is chosen (the ENCOR labs
+            # of the CCNA lab set).
+            if chapter.get("option"):
+                item["option"] = chapter["option"]
+            items.append(item)
     shorts = [w["short"] for w in items]
     for short in sorted(set(s for s in shorts if shorts.count(s) > 1)):
         raise SystemExit("sync_lab_selector.py: lab-catalog.json gives the short name %s to more than one chapter" % short)
@@ -438,8 +443,11 @@ def load_labs():
     for item in walkthrough_list(catalog):
         entry = by_id[item["set"] or base["set"]]
         prefix = by_id[item["set"]]["prefix"] if item["set"] else ""
-        walkthroughs.append({"file": item["file"], "short": item["short"], "set": item["set"], "volume": item["volume"], "roman": item["roman"],
-                             "name": item["name"], "chapter": item["file"].split("-")[0], "shared": item["shared"]})
+        walk = {"file": item["file"], "short": item["short"], "set": item["set"], "volume": item["volume"], "roman": item["roman"],
+                "name": item["name"], "chapter": item["file"].split("-")[0], "shared": item["shared"]}
+        if item.get("option"):
+            walk["option"] = item["option"]
+        walkthroughs.append(walk)
         lab, body = None, []
 
         def close():
@@ -459,6 +467,8 @@ def load_labs():
                             owner = base["set"]
                         lab = {"id": (prefix + "-" if prefix else "") + m.group(1), "num": m.group(1), "title": m.group(2), "file": item["file"],
                                "doc": item["short"], "set": owner, "shared": item["shared"]}
+                        if item.get("option"):
+                            lab["option"] = item["option"]
                         body = [text]
                     else:
                         lab, body = None, []

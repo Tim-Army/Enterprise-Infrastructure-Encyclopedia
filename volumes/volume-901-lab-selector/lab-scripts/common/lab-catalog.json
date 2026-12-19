@@ -196,6 +196,24 @@
           "file": "14-ccna-ai-and-network-operations-and-management-labs.md",
           "short": "ccna-14-operations.md",
           "name": "AI, operations, and management labs"
+        },
+        {
+          "file": "15-encor-architecture-labs.md",
+          "short": "ccna-15-encor-architecture.md",
+          "name": "ENCOR architecture labs",
+          "option": "encor"
+        },
+        {
+          "file": "16-encor-virtualization-labs.md",
+          "short": "ccna-16-encor-virtualization.md",
+          "name": "ENCOR virtualization labs",
+          "option": "encor"
+        },
+        {
+          "file": "17-encor-infrastructure-labs.md",
+          "short": "ccna-17-encor-infrastructure.md",
+          "name": "ENCOR infrastructure labs",
+          "option": "encor"
         }
       ]
     }

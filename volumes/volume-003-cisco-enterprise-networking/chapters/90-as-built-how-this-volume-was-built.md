@@ -236,6 +236,12 @@ A fifth review, of the chapter as a whole, found no faults; it brought *Where th
 run* and the shared prerequisites up to date with the labs, and corrected the rule for the
 smallest EIGRP variance.
 
+### The ENCOR labs on the Lab Selector, 2026-12-19
+
+The Lab Selector now offers the ENCOR labs of Chapters 15 to 17 as an option of the CCNA
+lab set, **Include the ENCOR labs**, since they run on the same lab. Chapter 999 says so
+where it describes the page.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

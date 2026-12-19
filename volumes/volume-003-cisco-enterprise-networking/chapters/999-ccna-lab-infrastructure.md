@@ -400,7 +400,9 @@ r1 to the Admin segment as `topology/README.txt` says. The files were written fr
 documentation of each emulator and from Cisco's example labs, and none was loaded on an
 emulator before it was published; record in the evidence of Lab 999.2 what you had to
 change. The page also asks whether you build on CML-Free or a paid CML tier, and its notes
-say which node to stop when a variant has more network devices than CML-Free runs. Packet
+say which node to stop when a variant has more network devices than CML-Free runs, and
+whether to include the ENCOR labs of Chapters 15 to 17, whose walkthroughs then join the
+zip. Packet
 Tracer has no such file: build the topology in the Packet Tracer GUI and save the `.pkt`
 file.
 
