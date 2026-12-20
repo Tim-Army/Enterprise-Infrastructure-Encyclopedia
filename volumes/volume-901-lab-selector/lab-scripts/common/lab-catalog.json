@@ -220,6 +220,12 @@
           "short": "ccna-18-encor-assurance.md",
           "name": "ENCOR network assurance labs",
           "option": "encor"
+        },
+        {
+          "file": "19-encor-security-labs.md",
+          "short": "ccna-19-encor-security.md",
+          "name": "ENCOR security labs",
+          "option": "encor"
         }
       ]
     }

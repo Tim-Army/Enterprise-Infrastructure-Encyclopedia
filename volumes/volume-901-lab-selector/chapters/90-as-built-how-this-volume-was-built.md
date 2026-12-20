@@ -712,6 +712,9 @@ On 2026-12-19, Chapter 18 of Volume III, *Network Assurance*, joined the option 
 self-test check of the option now compares the chapters that it adds with the catalog
 instead of a fixed count;
 the self-test, the walkthrough test (25 chapters), and the zip test passed on a local build.
+Chapter 19 of Volume III, *Security*, joined the option the same day as
+`ccna-19-encor-security.md`; the page and Chapter 01 now say Chapters 15 to 19, and the
+self-test check accepts four or more ENCOR chapters.
 
 ## Validation and Troubleshooting
 

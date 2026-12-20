@@ -289,6 +289,41 @@ A seventh review, of the change as a whole, found that Lab 999.2 step 5 of Chapt
 said the lab of objective 4.6 sets up a user with privilege 15; it now names Lab 18.6 for
 `aaa new-model` and Lab 999.3 for the user.
 
+### ENCOR labs: Chapter 19, Security, 2026-12-19
+
+Chapter 19 covers domain 5.0 of the ENCOR v1.2 exam topics, *Security*, with one lab for
+each objective or part: lines, local users, privilege levels, and login blocking on r1
+(19.1); a privilege level that `radius-201a` returns, and command authorization and
+accounting with TACACS+ where a server runs (19.2); an IPv4 ACL edited by sequence number,
+the same policy with object groups, and an IPv6 ACL whose implicit neighbor discovery
+permits an explicit deny removes (19.3); CoPP that polices ICMP to r1 and leaves SSH alone
+(19.4); REST API security on r1's RESTCONF, with Basic authentication, the certificate, and
+an ACL, and a paper part on tokens (19.5); and security design on paper (19.6). It builds
+on Lab 13.1 and reuses Lab 18.6 step 1. Chapter 19 joins the ENCOR option of the Lab
+Selector. No step was run on a platform.
+
+A first review traced every lab. It found that a user at level 5 gets the `#` prompt, not
+`>`; that an outbound ACL does not filter r1's own replies, so only the ping to r2 fails in
+fault 3 of Lab 19.3; that copying all of Lab 13.1 step 2 would replace the RADIUS lists of
+Lab 19.2, and that its command authorization test needs a level 15 session; that the IPv6
+fault denies pc1's solicitations as well as its advertisements; and smaller points (the
+minimum length of the lab passwords, the full quiet-mode log names, an unused Block E, and
+a miscount in Lab 19.5). Each is corrected.
+
+A second review found that the vty ACL fault of Lab 19.1 could put the restored entry after
+`deny any log` and lock SSH out, so the ACL now has sequence numbers and the fault uses
+them; that Lab 19.2 did not warn that the console asks for a username after `aaa
+new-model`; that `curl -s` without `-k` hides the certificate error; that the restore of
+the CoPP order fault left an SSH entry behind; that the plain HTTP fault of Lab 19.5 was
+stated too firmly; and that the checklist claimed an untested timeout. Each is corrected.
+
+A third review found that the `grep` of Lab 19.5 hid the `401` status line; that r1's
+router advertisements on VLAN 10 could give pc1 a second address outside the IPv6 ACL, so
+Lab 19.3 now suppresses them; that the ordering fault of Lab 19.3 named entry 5 where the
+student's ACL is already renumbered; that `show aaa sessions` counts nothing and the
+FreeRADIUS log needs `auth = yes`; and that two references to Lab 999.1 step 3 promised a
+users-file entry it does not show. Each is corrected.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the
