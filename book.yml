@@ -85,7 +85,7 @@ volumes:
     number: "III"
     slug: volume-003-cisco-enterprise-networking
     title: "Cisco Enterprise Networking"
-    chapter_count: 21
+    chapter_count: 22
     build_eligible: true
     chapters:
       - id: 01
@@ -145,6 +145,9 @@ volumes:
       - id: 19
         title: "Chapter 19: ENCOR Labs — Security"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/19-encor-security-labs.md
+      - id: 20
+        title: "Chapter 20: ENCOR Labs — Automation and AI"
+        path: volumes/volume-003-cisco-enterprise-networking/chapters/20-encor-automation-and-ai-labs.md
       - id: 90
         title: "Chapter 90: As-Built — How This Volume Was Built"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/90-as-built-how-this-volume-was-built.md

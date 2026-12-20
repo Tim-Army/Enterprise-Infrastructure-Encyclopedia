@@ -715,6 +715,8 @@ the self-test, the walkthrough test (25 chapters), and the zip test passed on a 
 Chapter 19 of Volume III, *Security*, joined the option the same day as
 `ccna-19-encor-security.md`; the page and Chapter 01 now say Chapters 15 to 19, and the
 self-test check accepts four or more ENCOR chapters.
+Chapter 20, *Automation and AI*, joined on 2026-12-20 as `ccna-20-encor-automation.md`,
+which completes the option: Chapters 15 to 20.
 
 ## Validation and Troubleshooting
 

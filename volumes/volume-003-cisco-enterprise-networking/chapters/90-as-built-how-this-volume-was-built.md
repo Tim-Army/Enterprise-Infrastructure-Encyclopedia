@@ -324,6 +324,44 @@ student's ACL is already renumbered; that `show aaa sessions` counts nothing and
 FreeRADIUS log needs `auth = yes`; and that two references to Lab 999.1 step 3 promised a
 users-file entry it does not show. Each is corrected.
 
+### ENCOR labs: Chapter 20, Automation and AI, 2026-12-20
+
+Chapter 20 covers domain 6.0 of the ENCOR v1.2 exam topics, *Automation and AI*, and
+completes the ENCOR labs of this volume. A Python script reads r1's interfaces over
+RESTCONF and writes JSON, and a JSON file is built and broken by hand (20.1, objectives 6.1
+and 6.2); the module `ietf-interfaces` is fetched with NETCONF `get-schema` and mapped to
+the data (20.2); the Catalyst Center and SD-WAN Manager APIs are described on paper (20.3);
+RESTCONF returns each common code on purpose, from `201` for a new loopback to `409` for a
+second one (20.4); one EEM applet undoes a shutdown and one collects data on demand (20.5);
+and the Ansible project of Lab 14.5 runs again to compare agentless and agent-based tools
+(20.6). It reuses Lab 18.6 step 1. Chapter 20 joins the ENCOR option of the Lab Selector.
+No step was run on a platform.
+
+A first review traced every lab. It found that shutting r1's `Ethernet0/0` makes the
+script of Lab 20.1 fail at once with `No route to host`, not wait, so the timeout fault now
+drops the requests silently with an ACL and `no ip unreachables`; that r1's `Ethernet0/1`
+is the link to r2, not to sw1; that `maxrun` does not stop an EEM loop and `ratelimit`
+does; that r1's log shows Ansible's login, not its commands; and smaller points (catching
+the short SSH session, and the XML entities of `get-schema`). Each is corrected.
+
+A second review found that Lab 20.6 read a login line that only Lab 14.6 configures, so
+the lab now sets `login on-success log` itself; that three knowledge checks (the order of
+EEM actions, `get` with a default, and what `PATCH` does on a second create) had no answer
+in the chapter; that the title names AI though no objective of the domain does, which the
+chapter now says, pointing to Labs 14.1 and 14.2; that IOL may have `unix:` in place of
+`flash:`; and smaller points (the shell variables of Lab 20.4, a wider `grep`, the native
+fallback of Lab 20.2, and how to remove an EEM action). Each is corrected.
+
+A third review found that the wrong-type fault of the native fallback could be accepted,
+so it now sends a string for the number leaf `mtu`; that the Validation table sent the
+reader to Lab 19.5 for `verify=False`, which that lab does not name; and that `show file
+systems` finds the default file system more plainly than `dir ?`. Each is corrected.
+
+A fourth review, of the change as a whole, found that the design note on controller APIs
+described SD-WAN Manager as sending a token with each request, where Lab 20.3 rightly says
+a session cookie and an XSRF token; it also corrected the error tags of a missing key and
+two wordings. Each is corrected.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

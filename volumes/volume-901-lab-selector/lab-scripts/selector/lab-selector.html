@@ -3601,6 +3601,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "chapter": "19",
       "shared": false,
       "option": "encor"
+    },
+    {
+      "file": "20-encor-automation-and-ai-labs.md",
+      "short": "ccna-20-encor-automation.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "ENCOR automation and AI labs",
+      "chapter": "20",
+      "shared": false,
+      "option": "encor"
     }
   ],
   "labs": [
@@ -12152,6 +12163,118 @@ document.getElementById("eieBack").addEventListener("click", function () {
         7,
         8
       ]
+    },
+    {
+      "id": "ccna-20.1",
+      "num": "20.1",
+      "title": "Python and JSON against RESTCONF",
+      "file": "20-encor-automation-and-ai-labs.md",
+      "doc": "ccna-20-encor-automation.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "encor",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-20.2",
+      "num": "20.2",
+      "title": "YANG: read a module and map it to the data",
+      "file": "20-encor-automation-and-ai-labs.md",
+      "doc": "ccna-20-encor-automation.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "encor",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-20.3",
+      "num": "20.3",
+      "title": "The Catalyst Center and SD-WAN Manager APIs on paper",
+      "file": "20-encor-automation-and-ai-labs.md",
+      "doc": "ccna-20-encor-automation.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "encor",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-20.4",
+      "num": "20.4",
+      "title": "REST API response codes and payloads",
+      "file": "20-encor-automation-and-ai-labs.md",
+      "doc": "ccna-20-encor-automation.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "encor",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
+    },
+    {
+      "id": "ccna-20.5",
+      "num": "20.5",
+      "title": "EEM applets",
+      "file": "20-encor-automation-and-ai-labs.md",
+      "doc": "ccna-20-encor-automation.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "encor",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-20.6",
+      "num": "20.6",
+      "title": "Agent and agentless orchestration",
+      "file": "20-encor-automation-and-ai-labs.md",
+      "doc": "ccna-20-encor-automation.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "encor",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "admin-201"
+      ],
+      "other": [],
+      "nets": [
+        3
+      ]
     }
   ],
   "services": [
@@ -13923,7 +14046,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
     L.push(switchesOn() ? '- Build the services and the switch baselines: Chapter 999, Labs 999.1 to 999.6.' : '- Build the services: Chapter 999, Labs 999.1 and 999.2. This build has no lab that runs on the switches, so Labs 999.3 to 999.6 are not part of it.');
     if ((state.sets || {})[CCNA_SET]) L.push('- CCNA labs on CML: ' + cmlTierNote());
-    if ((state.sets || {})[CCNA_SET] && state.encor) L.push('- ENCOR labs: Chapters 15 to 19 of Volume III run on the same lab. The eBGP lab (17.6) needs the r3 variant; without it, run its r1 and r2 part only.');
+    if ((state.sets || {})[CCNA_SET] && state.encor) L.push('- ENCOR labs: Chapters 15 to 20 of Volume III run on the same lab. The eBGP lab (17.6) needs the r3 variant; without it, run its r1 and r2 part only.');
     if ((v.hosts || []).length) {
       L.push('');
       L.push('## Hosts that no script builds');
@@ -15813,7 +15936,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
           '<option value="free"' + (S.cmlTier !== 'paid' ? ' selected' : '') + '>CML-Free: 5 network devices at once</option>' +
           '<option value="paid"' + (S.cmlTier === 'paid' ? ' selected' : '') + '>A paid CML tier: no such limit</option></select></label> ' +
           esc(C.cmlTierNote()) + '</div>' +
-          (encorN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="encoron"' + (S.encor ? ' checked' : '') + ' aria-label="Include the ENCOR labs"> Include the ENCOR labs (' + encorN + ' labs, Chapters 15 to 19 of Volume III, CCNP ENCOR 350-401 v1.2).</label> They build on this lab and its baseline; the eBGP lab uses the r3 variant.</div>' : '') : '');
+          (encorN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="encoron"' + (S.encor ? ' checked' : '') + ' aria-label="Include the ENCOR labs"> Include the ENCOR labs (' + encorN + ' labs, Chapters 15 to 20 of Volume III, CCNP ENCOR 350-401 v1.2).</label> They build on this lab and its baseline; the eBGP lab uses the r3 variant.</div>' : '') : '');
     }).join('');
   }
 

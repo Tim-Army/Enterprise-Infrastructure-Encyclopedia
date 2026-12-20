@@ -226,6 +226,12 @@
           "short": "ccna-19-encor-security.md",
           "name": "ENCOR security labs",
           "option": "encor"
+        },
+        {
+          "file": "20-encor-automation-and-ai-labs.md",
+          "short": "ccna-20-encor-automation.md",
+          "name": "ENCOR automation and AI labs",
+          "option": "encor"
         }
       ]
     }
