@@ -242,6 +242,53 @@ The Lab Selector now offers the ENCOR labs of Chapters 15 to 17 as an option of 
 lab set, **Include the ENCOR labs**, since they run on the same lab. Chapter 999 says so
 where it describes the page.
 
+### ENCOR labs: Chapter 18, Network Assurance, 2026-12-19
+
+Chapter 18 covers domain 4.0 of the ENCOR v1.2 exam topics, *Network Assurance*, read from
+Cisco's exam topics document, with one lab for each of its six objectives: diagnosis with
+ping, traceroute, SNMP, syslog, and a conditional debug (18.1), Flexible NetFlow exported to
+`admin-201` (18.2), local SPAN, RSPAN over VLAN 901, and ERSPAN to `admin-201` (18.3), IP
+SLA with a tracked default route on r2 and a UDP jitter operation (18.4), Catalyst Center on
+paper (18.5), and NETCONF and RESTCONF on r1 (18.6). Lab 18.1 enters the SNMP and syslog
+steps of Labs 14.4 and 14.6 again. The collectors are on the Admin segment with r1's uplink,
+so the new traffic does not cross the policy of `gw-201`. Chapter 18 joins the ENCOR option
+of the Lab Selector. No step was run on a platform.
+A review found four steps that would not behave as written: a Linux `traceroute` sends UDP
+probes, which the ICMP fault of Lab 18.1 let through, so it now uses `-I`; `debug ip
+packet` takes only a numbered ACL; an ERSPAN session comes up only after its destination is
+complete, so `no shutdown` is last; and a SPAN fault reused a destination port that the
+RSPAN session still held. It also corrected what r1 does with an ERSPAN destination that
+does not answer ARP, made the failover of Lab 18.4 ping r1's uplink instead of `gw-201`,
+whose own ICMP policy was not checked, added a fallback to the native model in Lab 18.6,
+and made the knowledge checks match the chapter.
+A second review found no faults in those fixes. It added the request body of the native
+model to the fallback of Lab 18.6, said that IOS limits unreachables so that some
+traceroute probes show `*`, gave a fallback for a `traceroute` without `-I`, corrected what
+goes on the wire for an ERSPAN destination with no host, and named the policy of Volume CCI
+that lets r1's traps, syslog, and NTP through `gw-201`.
+A third review, of the chapter as a whole, found no faults. It completed the Return to
+baseline steps (the debug condition, the `tcpdump` captures, which are now saved as files
+for the evidence, and the logs followed on `svc-201a`), named the interfaces and devices
+that some steps left implicit, made the order of the route change of Lab 18.4 explicit,
+and kept each inline command on one line.
+A fourth review, a fresh trace of every lab, found that the Uses lines of Labs 18.1, 18.2,
+and 18.4 left out sw2, which carries VLAN 99 between r1 and r2, so r2 would be unreachable
+if sw2 were stopped; they now name it. It also made the ERSPAN step ping r1 (Lab 18.3 does
+not use r2), proved the backup path of Lab 18.4 with `show ip cef` instead of a one-hop
+`traceroute`, and wrote the RESTCONF bodies with the list entry as an array, as RFC 8040
+encodes it.
+A fifth review found that Lab 18.1 left the trap receiver of Lab 14.4 on `svc-201a`,
+which its Return to baseline now removes, and that `tcpdump -w` shows nothing while it
+runs, so the captures now add `--print` and are written in the evidence folder. It also
+gave the RSPAN trunk block for each switch, a command to find the interface of
+`admin-201`, and a note on what Packet Tracer cannot run.
+A sixth review found that this cleanup still left out the saved `usmUser` line and the
+restart of `snmptrapd`; Lab 18.1 now lists every step of the Return to baseline of Lab
+14.4. It also said that Packet Tracer runs none of the SNMPv3 part.
+A seventh review, of the change as a whole, found that Lab 999.2 step 5 of Chapter 999
+said the lab of objective 4.6 sets up a user with privilege 15; it now names Lab 18.6 for
+`aaa new-model` and Lab 999.3 for the user.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

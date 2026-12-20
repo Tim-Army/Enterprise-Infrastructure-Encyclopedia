@@ -63,6 +63,7 @@ physical Catalyst hardware, or a Cisco DevNet sandbox where the platform
 15. [ENCOR Labs — Architecture](chapters/15-encor-architecture-labs.md) — ENCOR v1.2 domain 1.0: design tiers, HSRP with tracking and SSO, Catalyst SD-WAN, SD-Access, and QoS interpretation.
 16. [ENCOR Labs — Virtualization](chapters/16-encor-virtualization-labs.md) — ENCOR v1.2 domain 2.0: hypervisors and virtual switching, VRF-lite, GRE with IPsec, and LISP and VXLAN.
 17. [ENCOR Labs — Infrastructure](chapters/17-encor-infrastructure-labs.md) — ENCOR v1.2 domain 3.0: DTP, EtherChannel, MST and the guards, EIGRP and OSPF, multi-area OSPF, eBGP, policy-based routing, NTP and PTP, NAT, VRRPv3, and multicast.
+18. [ENCOR Labs — Network Assurance](chapters/18-encor-network-assurance-labs.md) — ENCOR v1.2 domain 4.0: diagnosis with debugs, SNMP, and syslog, Flexible NetFlow, SPAN, RSPAN, and ERSPAN, IP SLA, Catalyst Center on paper, and NETCONF and RESTCONF.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 999. [CCNA Lab Infrastructure](chapters/999-ccna-lab-infrastructure.md) — the CCNA 200-301 v2.0 lab on CML, GNS3, EVE-NG or containerlab, or Packet Tracer: topology, addresses, baseline.
 

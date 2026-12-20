@@ -401,7 +401,7 @@ documentation of each emulator and from Cisco's example labs, and none was loade
 emulator before it was published; record in the evidence of Lab 999.2 what you had to
 change. The page also asks whether you build on CML-Free or a paid CML tier, and its notes
 say which node to stop when a variant has more network devices than CML-Free runs, and
-whether to include the ENCOR labs of Chapters 15 to 17, whose walkthroughs then join the
+whether to include the ENCOR labs of Chapters 15 to 18, whose walkthroughs then join the
 zip. Packet
 Tracer has no such file: build the topology in the Packet Tracer GUI and save the `.pkt`
 file.
@@ -652,8 +652,8 @@ do is recorded.
     service-policy input ENCOR-TEST
    ```
 
-   Accepted lines do not yet prove that RESTCONF works: it also needs `aaa new-model` and a
-   user with privilege 15, which the lab of objective 4.6 sets up. `monitor session 1 type
+   Accepted lines do not yet prove that RESTCONF works: it also needs `aaa new-model`,
+   which Lab 18.6 adds, and a user with privilege 15, which `<ADMIN>` has from Lab 999.3. `monitor session 1 type
    erspan-source` may need the router to have a source interface before it is accepted;
    record any message.
 6. On CML, if you plan to run the wireless labs there, load the Catalyst 9800-CL from the

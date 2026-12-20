@@ -707,6 +707,11 @@ labs of a build without them. Both were corrected, and the self-test check now l
 choices file with an ENCOR start lab, and one without the option, whose start lab falls
 back to Lab 999.1. A second review found no faults; the page now also sets the check box
 whenever it refreshes.
+On 2026-12-19, Chapter 18 of Volume III, *Network Assurance*, joined the option as
+`ccna-18-encor-assurance.md`, and the page and Chapter 01 now say Chapters 15 to 18. The
+self-test check of the option now compares the chapters that it adds with the catalog
+instead of a fixed count;
+the self-test, the walkthrough test (25 chapters), and the zip test passed on a local build.
 
 ## Validation and Troubleshooting
 

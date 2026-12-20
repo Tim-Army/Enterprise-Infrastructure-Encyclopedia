@@ -214,6 +214,12 @@
           "short": "ccna-17-encor-infrastructure.md",
           "name": "ENCOR infrastructure labs",
           "option": "encor"
+        },
+        {
+          "file": "18-encor-network-assurance-labs.md",
+          "short": "ccna-18-encor-assurance.md",
+          "name": "ENCOR network assurance labs",
+          "option": "encor"
         }
       ]
     }
