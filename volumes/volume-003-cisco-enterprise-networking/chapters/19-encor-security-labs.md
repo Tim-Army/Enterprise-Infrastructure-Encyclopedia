@@ -557,8 +557,8 @@ mechanisms that the lab cannot show.
 
 **Uses.** r1 and `admin-201`, from the baseline. r1 needs RESTCONF (Lab 999.2 step 5).
 
-**Configure.** On r1, enter Lab 18.6 step 1 (AAA, the HTTPS server, and RESTCONF), with the
-precautions of Lab 18.6 about the console.
+**Configure.** On r1, enter Lab 18.6 step 1 (AAA, the HTTPS server, NETCONF, and
+RESTCONF), with the precautions of Lab 18.6 about the console.
 
 **Positive test.** From `admin-201`:
 
@@ -654,8 +654,8 @@ sits, and what it needs from the network:
 would go: for example a next-generation firewall in place of `gw-201`, MACsec on the
 trunks between sw1, sw2, and sw3, SGTs for the VLANs of users, voice, and servers, and
 endpoint security on pc1 and pc2. For each, name one attack from the labs of this book
-that it would stop or reveal, such as the rogue trunk of Lab 17.1 or the guessing of Lab
-19.1.
+that it would stop or reveal, such as a trunk that DTP forms on an access port (Lab 17.1)
+or the guessing of Lab 19.1.
 
 **Negative test.** For each component, name one thing it cannot do alone (for example,
 MACsec does not stop a compromised endpoint, and an ACL does not see the application), and
@@ -671,6 +671,9 @@ Each lab is complete when its positive test passed, each fault of its negative t
 the result written there or a result that you recorded and explained, its evidence is in
 `evidence/<lab>/<date>/` on `admin-201`, and the devices and servers are back at the
 baseline.
+
+- **Lab verified by:** *pending*
+- **Date:** *pending*
 
 ## Summary and Completion Checklist
 

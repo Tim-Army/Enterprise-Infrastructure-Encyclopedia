@@ -181,10 +181,14 @@ The ENCOR labs of Chapters 15 to 20 start from the same baseline. They add two t
   one in Lab 999.4.
 
 Some ENCOR objectives need features an IOL image may lack: NETCONF and RESTCONF (objective
-4.6), ERSPAN (4.3), Flexible NetFlow (4.2), IP SLA (4.4), and CoPP (5.2.b). Which of them
-IOL-XE supports was not checked. Lab 999.2 has you test them on a router node and record
-the result. A lab that needs a missing feature names Cat8000v for r1 as the alternative,
-which runs them all but needs more memory, or records the lab as not run on that platform.
+4.6), ERSPAN (4.3), Flexible NetFlow (4.2), IP SLA (4.4), CoPP (5.2.b), and EEM (6.6).
+Which of them IOL-XE supports was not checked. Lab 999.2 has you test them on a router node
+and record the result. A few other features are tested in the lab that uses them, as its
+chapter's Shared prerequisites say: MQC queuing (Lab 15.5), IKEv2 and IPsec (Lab 16.3),
+and EIGRP named mode, VRRPv3, distributed multicast routing, and policy-based routing
+(Chapter 17). A lab that needs a missing feature names Cat8000v for r1 as the
+alternative, which runs them all but needs more memory, or records the lab as not run on
+that platform.
 
 ### Topology
 
@@ -621,8 +625,8 @@ do is recorded.
 5. If you plan to run the ENCOR labs, start a router node with the image you chose for r1,
    enter these lines, and record in `platform.txt` which it accepts. Each block tests one
    feature: NETCONF and RESTCONF, a Flexible NetFlow record, an ERSPAN source session, an IP
-   SLA operation, and a CoPP policy. Then delete the node. For a feature the image rejects,
-   test Cat8000v the same way if you can run it, and record that too.
+   SLA operation, a CoPP policy, and an EEM applet. Then delete the node. For a feature the
+   image rejects, test Cat8000v the same way if you can run it, and record that too.
 
    ```text
    netconf-yang
@@ -650,12 +654,17 @@ do is recorded.
     exit
    control-plane
     service-policy input ENCOR-TEST
+    exit
+   event manager applet ENCOR-TEST
+    event none
+    action 1.0 syslog msg "ENCOR-TEST"
+    exit
    ```
 
    Accepted lines do not yet prove that RESTCONF works: it also needs `aaa new-model`,
-   which Lab 18.6 adds, and a user with privilege 15, which `<ADMIN>` has from Lab 999.3. `monitor session 1 type
-   erspan-source` may need the router to have a source interface before it is accepted;
-   record any message.
+   which Lab 18.6 adds, and a user with privilege 15, which `<ADMIN>` has from Lab 999.3.
+   `monitor session 1 type erspan-source` may need the router to have a source interface
+   before it is accepted; record any message.
 6. On CML, if you plan to run the wireless labs there, load the Catalyst 9800-CL from the
    supplemental image ISO, start it once, and record in `platform.txt` whether CML-Free
    accepts it and the memory it uses. Then delete it.

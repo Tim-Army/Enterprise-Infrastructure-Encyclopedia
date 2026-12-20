@@ -46,7 +46,7 @@ Ansible project of Block J (Chapter 14) again to compare it with tools that need
 
 ### Where the labs run
 
-- **Labs 20.1, 20.2, and 20.4** run on r1 and `admin-201`. Labs 20.5 and 20.6 use r1, and
+- **Labs 20.1, 20.2, and 20.4** run on r1 and `admin-201`. Lab 20.5 uses r1 and r2, and
   Lab 20.6 all five network devices, as Lab 14.5 does. They fit on CML-Free with the core
   topology.
 - **`admin-201`** runs Ubuntu 24.04 (Volume CCI). Lab 20.1 needs `python3` and the package
@@ -63,7 +63,9 @@ Ansible project of Block J (Chapter 14) again to compare it with tools that need
 - Each lab starts from the baseline of Chapter 999 (Lab 999.3), and its Return to baseline
   step puts the lab back there (Lab 999.4).
 - Lab 999.2's record of the image: Labs 20.1, 20.2, and 20.4 need r1 to accept NETCONF and
-  RESTCONF (Lab 999.2 step 5).
+  RESTCONF, and Lab 20.5 needs EEM applets (Lab 999.2 step 5). If the image rejects
+  `event manager applet`, run Lab 20.5 on Cat8000v for r1, or read it as a paper lab, and
+  record which you did.
 - **Keep the console.** Lab 18.6 step 1 adds `aaa new-model`, which makes r1's console ask
   for a username; log in there as `<ADMIN>`.
 - **No password in a file or on a command line.** The scripts ask for the password with
@@ -107,7 +109,8 @@ Ansible project of Block J (Chapter 14) again to compare it with tools that need
 Each lab lists its commands in the order to enter them, with the addresses of Chapter 999
 and IOL interface names; translate them with the interface map of Lab 999.2. The scripts go
 in `~/encor-py/` on `admin-201`. This chapter adds one address, `172.16.98.20/32`, on r1's
-`Loopback20` in Lab 20.4; Lab 999.4 removes it.
+`Loopback20` in Lab 20.4. It lies in `172.16.98.0/24`, where Lab 13.1 puts a test loopback
+on sw1 (`172.16.98.1`), and nothing else uses it; Lab 999.4 removes it.
 
 ## Validation and Troubleshooting
 
@@ -557,6 +560,9 @@ why.
 Each lab is complete when its positive test passed, each fault of its negative test showed
 the result written there or a result that you recorded and explained, its evidence is in
 `evidence/<lab>/<date>/` on `admin-201`, and the devices are back at the baseline.
+
+- **Lab verified by:** *pending*
+- **Date:** *pending*
 
 ## Summary and Completion Checklist
 

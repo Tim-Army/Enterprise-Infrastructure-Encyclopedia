@@ -704,6 +704,9 @@ Each lab is complete when its positive test passed, each fault of its negative t
 the result written there or a result that you recorded and explained, its evidence is in
 `evidence/<lab>/<date>/` on `admin-201`, and the devices are back at the baseline.
 
+- **Lab verified by:** *pending*
+- **Date:** *pending*
+
 ## Summary and Completion Checklist
 
 - [ ] Lab 18.1: three faults found with ping, traceroute, SNMP, syslog, and a conditional

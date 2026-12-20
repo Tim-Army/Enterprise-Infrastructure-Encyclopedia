@@ -374,7 +374,7 @@ vManage / Meraki / ThousandEyes REST APIs; each carries
 | Certification | Exam | Coverage |
 | --- | --- | --- |
 | CCNA | 200-301 | v1.1: domains 1–6 across Chapters 01–03, 05–08 (see alignment tables). v2.0: one lab chapter for each domain, Chapters 10–14 |
-| CCNP Ent. Core / CCIE written | 350-401 ENCOR | Domains 1–6 across Chapters 01–09 |
+| CCNP Ent. Core / CCIE written | 350-401 ENCOR | Domains 1–6 across Chapters 01–09; v1.2: one lab chapter for each domain, Chapters 15–20 |
 | CCNP Ent. concentration | 300-410 ENARSI | Ch. 03 (L3), 04 (VPN), 06–07 (services, security) |
 | CCNP Ent. concentration | 300-415 ENSDWI | Chapter 04, Labs 4.4–4.29 |
 | CCNP Ent. concentration | 300-420 ENSLD | Chapter 08 **Design Exercise** |

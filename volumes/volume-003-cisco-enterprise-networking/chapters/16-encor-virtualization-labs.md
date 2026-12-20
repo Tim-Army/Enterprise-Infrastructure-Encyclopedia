@@ -38,12 +38,28 @@ Labs 16.2 and 16.3 run between r1 and r2 over their direct link, r1 `e0/1` to r2
 which the baseline leaves up with no address. The labs give it addresses of their own, so
 they need no switch, and they fit on CML-Free with the core topology.
 
+### How this chapter uses the CCNA labs
+
+The CCNA labs of Chapter 10 describe hypervisors, virtual machines, and containers (Lab
+10.2), and those of Chapter 13 build IPsec VPNs (Lab 13.5). The labs of this chapter add
+what ENCOR asks for beyond them: virtual switching, VRF-lite, a GRE tunnel protected with
+IPsec, and the LISP and VXLAN concepts of the fabric.
+
+### Where the labs run
+
+- **Labs 16.2 and 16.3** run between r1 and r2 on the core topology of Chapter 999 and fit
+  on CML-Free.
+- **Lab 16.1** reads the emulator server `emu-003`, or the documentation of the emulator
+  that you use; **Lab 16.4** is a paper lab.
+- **On Packet Tracer,** an ISR4331 may accept the VRF and GRE lines;
+  record which it rejects, and read the rest as a paper lab.
+
 ### Shared prerequisites
 
 - Each lab starts from the baseline of Chapter 999 (Lab 999.3), and its Return to baseline
   step puts the lab back there (Lab 999.4).
 - For Lab 16.3, a router image that accepts IKEv2 and IPsec. Whether IOL-XE does was not
-  checked, and the feature test of Lab 999.2 does not test it; step 4 of that lab is the
+  checked, and the feature test of Lab 999.2 does not test it; step 4 of Lab 16.3 is the
   test. If the image rejects the crypto lines, run the IPsec part on Cat8000v for r1 and r2,
   or read it as a paper lab, and record which you did.
 - For Lab 16.1, access to the emulator server, `emu-003`, or to the documentation of the
@@ -429,6 +445,10 @@ this lab could not stretch across a routed core without an overlay.
 **Return to baseline.** None.
 
 ## Lab Verification
+
+Each lab is complete when its positive test passed, each fault of its negative test showed
+the result written there or a result that you recorded and explained, its evidence is in
+`evidence/<lab>/<date>/` on `admin-201`, and the devices are back at the baseline.
 
 - **Lab verified by:** *pending*
 - **Date:** *pending*

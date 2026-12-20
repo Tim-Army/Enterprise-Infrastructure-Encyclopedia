@@ -43,6 +43,23 @@ works whatever Lab 999.2 found about the switch image, and so that a router upli
 tracked. r1 connects to sw1 and r2 to sw2, and both trunks carry VLAN 10, so pc1 on sw3
 reaches both routers.
 
+### How this chapter uses the CCNA labs
+
+The CCNA labs of Chapter 12 already run an FHRP (Lab 12.4, HSRP on sw1 and sw2), and those
+of Chapter 10 give pc1 its address (Block B). The labs of this chapter add what ENCOR asks
+for beyond them: the design models, HSRP with tracking on the routers, the SD-WAN and
+SD-Access architectures, and the reading of a QoS policy with queuing.
+
+### Where the labs run
+
+- **Labs 15.1, 15.2, and 15.5** run on the core topology of Chapter 999 and fit on
+  CML-Free. Labs 15.2 and 15.5 also reach `gw-201` on the shared lab.
+- **Labs 15.3 and 15.4** are paper labs: neither SD-WAN nor SD-Access fits on CML-Free, and
+  their controllers need licenses and resources that this lab does not assume.
+- **On Packet Tracer,** Lab 15.2 runs with the changes that Block K names (no `track`
+  command), and there is no shared lab, so a step that reaches `gw-201` names an
+  alternative. Record what Packet Tracer accepts of the queuing of Lab 15.5.
+
 ### Shared prerequisites
 
 - Each lab starts from the baseline of Chapter 999 (Lab 999.3), and its Return to baseline
@@ -440,6 +457,10 @@ Ethernet0/0` after each test, any rejected line or message, and your answer to f
 **Return to baseline.** Lab 999.4.
 
 ## Lab Verification
+
+Each lab is complete when its positive test passed, each fault of its negative test showed
+the result written there or a result that you recorded and explained, its evidence is in
+`evidence/<lab>/<date>/` on `admin-201`, and the devices are back at the baseline.
 
 - **Lab verified by:** *pending*
 - **Date:** *pending*

@@ -47,10 +47,12 @@ later commits that changed the file, up to 2026-12-17.
 
 ### The volume today
 
-- The chapters hold 224 labs, each under a `### Lab` heading in a Hands-On Lab section.
-- 195 of the 224 labs have a **Rollback** step, which reverts what the lab changed.
-- 15 of 15 chapters have a Lab Verification section, and every sign-off is pending.
-- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13.
+- The chapters hold 262 labs, each under a `### Lab` heading in a Hands-On Lab section.
+- The 195 labs of Chapters 01 to 09 and 999 have a **Rollback** step, which reverts what
+  the lab changed; the 67 labs of the CCNA and ENCOR chapters (10 to 20) end with
+  **Return to baseline** (Lab 999.4) instead.
+- 21 of 21 chapters have a Lab Verification section, and every sign-off is pending.
+- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-20, after the ENCOR labs.
 
 ## Design Considerations
 
@@ -361,6 +363,22 @@ A fourth review, of the change as a whole, found that the design note on control
 described SD-WAN Manager as sending a token with each request, where Lab 20.3 rightly says
 a session cookie and an XSRF token; it also corrected the error tags of a missing key and
 two wordings. Each is corrected.
+
+### ENCOR labs: a review of Chapters 15 to 20 as a set, 2026-12-20
+
+A review of the six ENCOR lab chapters together found no clash of addresses, VLANs, or
+names between them and no two labs that teach one thing in conflicting ways. It found that
+Lab 999.2 step 5 did not test EEM, which Lab 20.5 needs, so step 5 now has an EEM applet
+and Chapter 20 names the alternative; that Chapter 999 named only the features of step 5
+as risks of the image, and now points to the labs that test the others; that Chapter 16
+sent the reader to step 4 of Lab 999.2 instead of Lab 16.3; that Chapter 19 cited a rogue
+trunk that Lab 17.1 does not have; that Chapter 20 disagreed with itself on the devices of
+Lab 20.5 and did not say where the address of `Loopback20` (Lab 20.4) lies; and that Lab 19.5 did not say that Lab 18.6 step 1 also turns on NETCONF. It
+evened out the structure: Chapters 15 and 16 now have the sections *How this chapter uses
+the CCNA labs* and *Where the labs run*, and every ENCOR chapter's Lab Verification has
+both the completion rule with its evidence folder and the pending sign-off. The README's
+certification table now names the ENCOR lab chapters, and *The volume today* above is
+recounted.
 
 ### How this chapter was built
 
