@@ -72,15 +72,16 @@ A link can name the lab sets that the page starts with. Add `?sets=` and the id 
 | [`?sets=forticlient-ems`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=forticlient-ems) | The FortiClient and EMS labs |
 | [`?sets=ccna`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna) | The Cisco CCNA labs |
 | [`?sets=fortianalyzer,fortimanager`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=fortianalyzer,fortimanager) | The FortiAnalyzer and FortiManager labs |
+| [`?sets=ccna&encor=1`](https://tim-army.github.io/Enterprise-Infrastructure-Encyclopedia/downloads/volume-901-lab-selector/lab-scripts/selector/lab-selector.html?sets=ccna&encor=1) | The Cisco CCNA labs with the ENCOR labs |
 
-The ids are the ones of the catalog ([Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md)), in any case. The README and the Chapter 999 of Volumes III, CCII, CCIII, and CCIV have such a link, and so have the README of Volume CCI and the portal page of each of the five volumes. The **Labs** card shows the link for the lab sets of your build, so you can keep it or pass it on.
+The ids are the ones of the catalog ([Chapter 02](02-lab-data-and-how-to-add-a-lab-set.md)), in any case. The README and the Chapter 999 of Volumes III, CCII, CCIII, and CCIV have such a link, and so have the README of Volume CCI and the portal page of each of the five volumes. The **Labs** card shows the link for the lab sets of your build, so you can keep it or pass it on. With the CCNA lab set, the link also carries its two choices: `&encor=1` for the ENCOR labs, and `&cml=paid` for the paid CML tier. The page ignores them without `ccna`, and a link only turns them on: one without them leaves your kept choices as they are.
 
 A link does this:
 
 - **On a build with no kept choices,** it selects exactly the lab sets it names, and it matches the machines to the labs of those sets, as the button in section 5 does.
-- **On top of choices that the browser kept,** it changes the lab sets only. Your machines stay, and the note in section 5 says whether they match the new labs.
+- **On top of choices that the browser kept,** it changes the lab sets, and turns on the CCNA choices it carries, only. Your machines stay, and the note in section 5 says whether they match the new labs.
 - **It says what it did,** in a line under the lab sets. A name that the page does not know is named there and left out, and a link with no known name changes nothing.
-- **It counts once.** The page keeps the result like any other choice, and takes the `sets` part out of its address. A reload therefore shows what the link set, and it does not undo what you chose afterward.
+- **It counts once.** The page keeps the result like any other choice, and takes the `sets`, `encor`, and `cml` parts out of its address. A reload therefore shows what the link set, and it does not undo what you chose afterward.
 
 ### The plan of the lab network
 
@@ -154,7 +155,7 @@ The right side shows the result in tabs: the commands, the manifest, the checkli
 
 ### How the page stays in step with the book
 
-The page keeps its own copy of the manifest, the flavor catalog, and the lab data, so that it works with no server. After you change `lab201-vms.json`, `flavors.json`, `lab-catalog.json`, or a lab chapter, run `python scripts/python/sync_lab_selector.py` to copy them into the page. `validate.sh` fails if the copies differ. The page also has a self-test: add `?selftest=1` to its address, and it runs 420 checks of its logic and its controls, and shows the results at the bottom. What those checks expect about the labs, such as the number of requirements, the machines that only the router labs use, or the hosts that a lab set adds, is worked out from the lab data in the page. A chapter edit followed by the sync therefore does not make them fail.
+The page keeps its own copy of the manifest, the flavor catalog, and the lab data, so that it works with no server. After you change `lab201-vms.json`, `flavors.json`, `lab-catalog.json`, or a lab chapter, run `python scripts/python/sync_lab_selector.py` to copy them into the page. `validate.sh` fails if the copies differ. The page also has a self-test: add `?selftest=1` to its address, and it runs 421 checks of its logic and its controls, and shows the results at the bottom. What those checks expect about the labs, such as the number of requirements, the machines that only the router labs use, or the hosts that a lab set adds, is worked out from the lab data in the page. A chapter edit followed by the sync therefore does not make them fail.
 
 The same script compares the numbers that the documents state in their text with the lab chapters and the page. Those numbers are the count of SRG requirements in the README files and in the lab chapters of Volume CCI, the counts in this chapter, and the count of self-test checks above. The script does not change the text. It names the document, the line, and both numbers, and `validate.sh` fails until they agree.
 

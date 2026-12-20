@@ -13144,13 +13144,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (!names.length) return null;
     var ids = [], unknown = [];
     names.forEach(function (n) { if (Object.prototype.hasOwnProperty.call(SET, n)) { if (ids.indexOf(n) < 0) ids.push(n); } else if (unknown.indexOf(n) < 0) unknown.push(n); });
-    return { ids: ids, unknown: unknown };
+    // The CCNA lab set can carry its two choices: encor=1 for the ENCOR labs, and cml=paid for the paid CML tier.
+    var q = String(query || ''), ccna = ids.indexOf(CCNA_SET) >= 0;
+    return { ids: ids, unknown: unknown, encor: ccna && /[?&]encor=1(&|#|$)/i.test(q), cml: ccna && /[?&]cml=paid(&|#|$)/i.test(q) ? 'paid' : '' };
   }
   // Start with the lab sets of a link: exactly those sets, and the kind of labs of the first one. With match, the
   // machines follow the labs of those sets too, which is what a link does on a build that has no kept choices.
-  function applyLinkSets(ids, match) {
+  function applyLinkSets(ids, match, opts) {
     if (!ids.length) return false;
     state.sets = {}; ids.forEach(function (id) { state.sets[id] = true; });
+    if (opts && opts.encor) state.encor = true;
+    if (opts && opts.cml === 'paid') state.cmlTier = 'paid';
     state.kind = SET[ids[0]].kind;
     if (!labsNow().some(function (l) { return l.id === state.startLab; })) state.startLab = '999.1';
     if (match) applyPlan();
@@ -13159,8 +13163,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // What a link has after the address of the page to start with the lab sets of this build. A build with no lab set
   // has no such link.
   function setsLink() {
-    var ids = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.id; });
-    return ids.length ? '?sets=' + ids.join(',') : '';
+    var ids = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.id; }), ccna = ids.indexOf(CCNA_SET) >= 0;
+    return ids.length ? '?sets=' + ids.join(',') + (ccna && state.encor ? '&encor=1' : '') + (ccna && state.cmlTier === 'paid' ? '&cml=paid' : '') : '';
   }
 
   // A checksum you typed for an install ISO, if it has the form of one. Its length names the algorithm.
@@ -16475,6 +16479,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function linkText(link, linked, kept) {
     var names = link.ids.map(function (id) { return C.SET[id].name; }), one = names.length === 1;
     return (linked ? 'The link you followed selected the lab set' + (one ? ' ' : 's ') + C.listAnd(names) + (kept ? '. Your other choices from last time stayed, and the note in section 5 says whether the machines match these labs.' : ' and matched the machines to ' + (one ? 'its' : 'their') + ' labs.')
+      + (linked && (link.encor || link.cml) ? ' It also turned on ' + C.listAnd([link.encor ? 'the ENCOR labs' : '', link.cml ? 'the paid CML tier' : ''].filter(function (x) { return x; })) + '.' : '')
       + (link.unknown.length ? ' It also names ' + (link.unknown.length === 1 ? 'a lab set' : 'lab sets') + ' that this page does not have: ' + link.unknown.join(', ') + '.' : '')
       : 'The link you followed names no lab set that this page has (' + link.unknown.join(', ') + '), so nothing changed.');
   }
@@ -18138,6 +18143,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(C.applyLinkSets([setA.id, setR.id], false) && (v = C.validateAll()) && Object.keys(S.sets).sort().join() === [setA.id, setR.id].sort().join() && S.vms[svcB.name].include === false && v.plan.missing.indexOf(svcB.name) >= 0 && S.startLab === '999.1' &&
       C.setsLink() === '?sets=' + C.SETS.filter(function (s) { return C.setOn(s.id); }).map(function (s) { return s.id; }).join(',') && !C.applyLinkSets([], true) && Object.keys(S.sets).length === 2 && (function () { S.sets = {}; return C.setsLink() === ''; })(),
       'a link on top of kept choices changes the lab sets only, the page then names a machine that is missing, and a link with no lab set changes nothing');
+    reset();
+    var lkE = C.linkSets('?sets=' + 'ccna' + '&encor=1&cml=paid'), lkN = C.linkSets('?sets=' + setA.id + '&encor=1&cml=paid');
+    ok(lkE.encor === true && lkE.cml === 'paid' && lkN.encor === false && lkN.cml === '' && C.linkSets('?sets=' + 'ccna').encor === false &&
+      C.applyLinkSets(lkE.ids, true, lkE) && S.encor === true && S.cmlTier === 'paid' && C.setsLink() === '?sets=' + 'ccna' + '&encor=1&cml=paid' &&
+      C.LABS.some(function (l) { return l.option === 'encor'; }) && (function () { S.encor = false; S.cmlTier = 'free'; return C.setsLink() === '?sets=' + 'ccna'; })(),
+      'a link carries the ENCOR option and the paid CML tier of the CCNA lab set, and only of that set');
     reset(); return { fails: fails, text: out.join('\n') };
   }
 
@@ -18569,7 +18580,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       // A link can name the lab sets to start with (?sets=...). On a build with no kept choices, the machines follow
       // the labs of those sets. On top of kept choices, only the lab sets change. The link counts once: the page keeps
       // what it set like any other choice, and the address loses it, so that a reload keeps what you chose afterward.
-      var link = C.linkSets(q), linked = !!link && C.applyLinkSets(link.ids, !kept);
+      var link = C.linkSets(q), linked = !!link && C.applyLinkSets(link.ids, !kept, link);
       if (kept || linked) {
         sigDeps = ''; renderLabs(); renderPlan(); renderPlatforms(); renderFlavors(); renderMachines(); renderVlans(); renderSwitches(); $('v6').value = S.v6; $('licfile').value = S.licFile; refresh();
       }
@@ -18578,7 +18589,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       $('keptnote').textContent = keptText(kept);
       if (link) {
         $('linknote').hidden = false; $('linknote').textContent = linkText(link, linked, !!kept);
-        try { window.history.replaceState(null, '', location.pathname + q.replace(/([?&])sets=[^&#]*(&|$)/, function (all, pre, post) { return post ? pre : ''; }) + location.hash); } catch (e) { /* the address stays as it is */ }
+        try { window.history.replaceState(null, '', location.pathname + q.replace(/([?&])(sets|encor|cml)=[^&#]*(?=&|#|$)/gi, '').replace(/^&/, '?').replace(/^\?$/, '') + location.hash); } catch (e) { /* the address stays as it is */ }
       }
     }
     if (/[?&]selftest=1/.test(q)) {
