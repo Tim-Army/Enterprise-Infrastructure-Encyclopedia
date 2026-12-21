@@ -3612,6 +3612,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "chapter": "20",
       "shared": false,
       "option": "encor"
+    },
+    {
+      "file": "21-enarsi-layer-3-policy-labs.md",
+      "short": "ccna-21-enarsi-layer-3-policy.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "ENARSI Layer 3 policy labs",
+      "chapter": "21",
+      "shared": false,
+      "option": "enarsi"
     }
   ],
   "labs": [
@@ -12275,6 +12286,97 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "nets": [
         3
       ]
+    },
+    {
+      "id": "ccna-21.1",
+      "num": "21.1",
+      "title": "Administrative distance and route maps",
+      "file": "21-enarsi-layer-3-policy-labs.md",
+      "doc": "ccna-21-enarsi-layer-3-policy.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-21.2",
+      "num": "21.2",
+      "title": "Mutual redistribution at two points, and loop prevention",
+      "file": "21-enarsi-layer-3-policy-labs.md",
+      "doc": "ccna-21-enarsi-layer-3-policy.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-21.3",
+      "num": "21.3",
+      "title": "Summarization in EIGRP and OSPF",
+      "file": "21-enarsi-layer-3-policy-labs.md",
+      "doc": "ccna-21-enarsi-layer-3-policy.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-21.4",
+      "num": "21.4",
+      "title": "Policy-based routing and VRF-Lite: find the fault",
+      "file": "21-enarsi-layer-3-policy-labs.md",
+      "doc": "ccna-21-enarsi-layer-3-policy.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [
+        "gw-201"
+      ],
+      "other": [],
+      "nets": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ccna-21.5",
+      "num": "21.5",
+      "title": "Bidirectional Forwarding Detection",
+      "file": "21-enarsi-layer-3-policy-labs.md",
+      "doc": "ccna-21-enarsi-layer-3-policy.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
     }
   ],
   "services": [
@@ -12517,8 +12619,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var SWITCH_SET = (SETS.filter(function (s) { return s.switches; })[0] || {}).id || '';
   // A walkthrough or a lab of the shared lab has no lab set, so it is in every build.
   function setOn(id) { return !id || !!(state.sets || {})[id]; }
-  // A chapter with an option (the ENCOR labs of the CCNA lab set) is in a build only when that option is chosen too.
-  function optOn(x) { return !x.option || (x.option === 'encor' && !!state.encor); }
+  // A chapter with an option (the ENCOR or the ENARSI labs of the CCNA lab set) is in a build only when that option is chosen too.
+  function optOn(x) { return !x.option || (x.option === 'encor' && !!state.encor) || (x.option === 'enarsi' && !!state.enarsi); }
   function walkthroughsNow() { return ALL_WALKTHROUGHS.filter(function (w) { return setOn(w.set) && optOn(w); }); }
   function labsNow() { return ALL_LABS.filter(function (l) { return setOn(l.set) && optOn(l); }); }
   function switchesOn() { return !SWITCH_SET || setOn(SWITCH_SET); }
@@ -12911,7 +13013,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
   /* --------------------------------------------------------------- state */
   var state = {
-    platform: 'vcenter', version: '8', params: {}, defaultFlavor: DEFAULT_FLAVOR, kind: '', sets: {}, cmlTier: 'free', encor: false,
+    platform: 'vcenter', version: '8', params: {}, defaultFlavor: DEFAULT_FLAVOR, kind: '', sets: {}, cmlTier: 'free', encor: false, enarsi: false,
     v4: OLD_V4, v6: OLD_V6, vlans: {}, vlanOn: {}, epLink: 'copper', transitOn: false, transitName: '', hostOn: false, hostNet: '', shareOn: false, shareOff: '', netText: '', netErr: '', subnetOn: {}, subnets: {}, sw: { a: 'FS-648F-FPOE', b: 'FS-2048F', c: 'FS-648F-FPOE', d: 'FS-2048F' }, swOpt: { c: false, d: false, ac: false, ad: false }, consolePw: 'ISEisC00L123!', ports: {}, startLab: '999.1', fswVersion: '7.6.7', labsOff: {}, progress: null, vms: {}, images: {}, isos: {}, isoSums: {}, rhelImage: '', licFile: '.\\licenses.local.json', licRefs: {}, gwOs: NET_GW[0][0], fwOs: NET_OS_DEFAULT, rangeOn: {}, rangeStart: '', rangeNet: '', uplink: true, uplinkSet: false, uplinkAddr: '', uplinkFw: '', uplinkDns: '', masq: null, labDns: '', inet: {}, fwEdit: '', fwVars: {}, gwVars: {}, labTag: DEFAULT_TAG,
     labPw: DEFAULT_CONSOLE_PW, winPw: DEFAULT_CONSOLE_PW, hardPw: DEFAULT_CONSOLE_PW, keyPw: '', prompt: { console: false, key: false, windows: false, hardened: false }
   };
@@ -12948,7 +13050,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function defaultSets() { var o = {}; SETS.forEach(function (s) { if (s.selected) o[s.id] = true; }); return o; }
   function defaultKind() { var s = SETS.filter(function (x) { return x.selected; })[0] || SETS[0]; return s ? s.kind : (KINDS[0] || {}).id || ''; }
   function resetVms() {
-    state.kind = defaultKind(); state.sets = defaultSets(); state.cmlTier = 'free'; state.encor = false;
+    state.kind = defaultKind(); state.sets = defaultSets(); state.cmlTier = 'free'; state.encor = false; state.enarsi = false;
     // The management addresses of the two switches as you typed them. '' keeps the default (see swAddrCheck).
     state.swAddr = { a: { oob: '', svi: '' }, b: { oob: '', svi: '' }, c: { oob: '', svi: '' }, d: { oob: '', svi: '' } };
     state.swOpt = { c: false, d: false, ac: false, ad: false };
@@ -13144,9 +13246,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (!names.length) return null;
     var ids = [], unknown = [];
     names.forEach(function (n) { if (Object.prototype.hasOwnProperty.call(SET, n)) { if (ids.indexOf(n) < 0) ids.push(n); } else if (unknown.indexOf(n) < 0) unknown.push(n); });
-    // The CCNA lab set can carry its two choices: encor=1 for the ENCOR labs, and cml=paid for the paid CML tier.
+    // The CCNA lab set can carry its three choices: encor=1 for the ENCOR labs, enarsi=1 for the ENARSI labs, and cml=paid for
+    // the paid CML tier.
     var q = String(query || ''), ccna = ids.indexOf(CCNA_SET) >= 0;
-    return { ids: ids, unknown: unknown, encor: ccna && /[?&]encor=1(&|#|$)/i.test(q), cml: ccna && /[?&]cml=paid(&|#|$)/i.test(q) ? 'paid' : '' };
+    return { ids: ids, unknown: unknown, encor: ccna && /[?&]encor=1(&|#|$)/i.test(q), enarsi: ccna && /[?&]enarsi=1(&|#|$)/i.test(q), cml: ccna && /[?&]cml=paid(&|#|$)/i.test(q) ? 'paid' : '' };
   }
   // Start with the lab sets of a link: exactly those sets, and the kind of labs of the first one. With match, the
   // machines follow the labs of those sets too, which is what a link does on a build that has no kept choices.
@@ -13154,6 +13257,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (!ids.length) return false;
     state.sets = {}; ids.forEach(function (id) { state.sets[id] = true; });
     if (opts && opts.encor) state.encor = true;
+    if (opts && opts.enarsi) state.enarsi = true;
     if (opts && opts.cml === 'paid') state.cmlTier = 'paid';
     state.kind = SET[ids[0]].kind;
     if (!labsNow().some(function (l) { return l.id === state.startLab; })) state.startLab = '999.1';
@@ -13164,7 +13268,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // has no such link.
   function setsLink() {
     var ids = SETS.filter(function (s) { return setOn(s.id); }).map(function (s) { return s.id; }), ccna = ids.indexOf(CCNA_SET) >= 0;
-    return ids.length ? '?sets=' + ids.join(',') + (ccna && state.encor ? '&encor=1' : '') + (ccna && state.cmlTier === 'paid' ? '&cml=paid' : '') : '';
+    return ids.length ? '?sets=' + ids.join(',') + (ccna && state.encor ? '&encor=1' : '') + (ccna && state.enarsi ? '&enarsi=1' : '') + (ccna && state.cmlTier === 'paid' ? '&cml=paid' : '') : '';
   }
 
   // A checksum you typed for an install ISO, if it has the form of one. Its length names the algorithm.
@@ -14051,6 +14155,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     L.push(switchesOn() ? '- Build the services and the switch baselines: Chapter 999, Labs 999.1 to 999.6.' : '- Build the services: Chapter 999, Labs 999.1 and 999.2. This build has no lab that runs on the switches, so Labs 999.3 to 999.6 are not part of it.');
     if ((state.sets || {})[CCNA_SET]) L.push('- CCNA labs on CML: ' + cmlTierNote());
     if ((state.sets || {})[CCNA_SET] && state.encor) L.push('- ENCOR labs: Chapters 15 to 20 of Volume III run on the same lab. The eBGP lab (17.6) needs the r3 variant; without it, run its r1 and r2 part only.');
+    if ((state.sets || {})[CCNA_SET] && state.enarsi) L.push('- ENARSI labs: Chapter 21 of Volume III runs on the same lab. Labs 21.1 to 21.3 need the r3 variant; without it, read them as paper labs.');
     if ((v.hosts || []).length) {
       L.push('');
       L.push('## Hosts that no script builds');
@@ -15426,7 +15531,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   /* -------------------------------------------------------------- choices */
   // Everything you chose on the page, as the file that Load choices reads back.
   function choicesText() {
-    return JSON.stringify({ kind: 'lab-selector-choices', format: 4, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, cmlTier: state.cmlTier, encor: !!state.encor, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, sharedSwitches: state.shareOn ? { offset: state.shareOff } : undefined, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), endpointLink: state.epLink, transitSwitch: state.transitOn ? { name: state.transitName } : undefined, hostLink: state.hostOn ? { subnet: state.hostNet } : undefined, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
+    return JSON.stringify({ kind: 'lab-selector-choices', format: 4, labName: state.labTag, passwords: { console: state.consolePw === '' ? 'none' : 'set', prompt: state.prompt, typed: passwordsTyped() }, labKind: state.kind, sets: state.sets, cmlTier: state.cmlTier, encor: !!state.encor, enarsi: !!state.enarsi, platform: state.platform, version: state.version, params: state.params, defaultFlavor: state.defaultFlavor, v4: state.v4, v6: state.v6, vlans: state.vlans, vlanOn: state.vlanOn, sharedSwitches: state.shareOn ? { offset: state.shareOff } : undefined, supernetText: state.netText, subnetOn: subnetsSaved(state.subnetOn), subnets: subnetsSaved(state.subnets), vms: state.vms, images: state.images, isos: state.isos, rhelImage: state.rhelImage, licFile: state.licFile, licRefs: state.licRefs, switches: swSaved(state.sw), switchAddresses: swSaved(state.swAddr), switchOptions: swOptSaved(), endpointLink: state.epLink, transitSwitch: state.transitOn ? { name: state.transitName } : undefined, hostLink: state.hostOn ? { subnet: state.hostNet } : undefined, ports: state.ports, startLab: state.startLab, fswVersion: state.fswVersion, labsOff: state.labsOff, isoSums: state.isoSums, gatewayOs: state.gwOs, firewallOs: state.fwOs, rangeOn: { start: !!state.rangeOn.start, net: !!state.rangeOn.net }, rangeStart: state.rangeStart, rangeSupernet: state.rangeNet, uplink: state.uplink, uplinkSet: state.uplinkSet, uplinkAddress: state.uplinkAddr, uplinkFirewall: state.uplinkFw, uplinkDns: state.uplinkDns, masquerade: masqOn(), internetDns: state.labDns, internet: state.inet, firewallText: state.fwEdit, firewallValues: state.fwVars, gatewayValues: state.gwVars }, null, 2) + '\n';
   }
   // The values of the switches that the file keeps: those of the two switches of the chapters, and those of an
   // optional switch that is selected. A file without an optional switch is the file from before they existed.
@@ -15534,8 +15639,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     state.shareOn = !!(s.sharedSwitches && typeof s.sharedSwitches === 'object'); state.shareOff = state.shareOn && s.sharedSwitches.offset !== undefined ? String(s.sharedSwitches.offset) : '';
     if (state.labTag !== labTag()) notes.push('the lab name ' + state.labTag + ' is not a valid name, so ' + DEFAULT_TAG + ' is used');
     state.ports = {}; PORTS.forEach(function (p) { if (s.ports && typeof s.ports[p[0]] === 'string') state.ports[p[0]] = s.ports[p[0]]; });
-    // The ENCOR option comes before the start lab, which can be one of its labs.
-    state.encor = s.encor === true;
+    // The ENCOR and ENARSI options come before the start lab, which can be one of their labs.
+    state.encor = s.encor === true; state.enarsi = s.enarsi === true;
     state.startLab = labsNow().some(function (l) { return l.id === startNow; }) ? startNow : '999.1';
     state.fswVersion = FSW_VERSIONS.some(function (x) { return x[0] === s.fswVersion; }) ? s.fswVersion : FSW_DEFAULT;
     var so = s.switchOptions && typeof s.switchOptions === 'object' ? s.switchOptions : {};
@@ -15569,7 +15674,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
 
   // The CCNA core topology of Volume III, Chapter 999 (its tables Nodes and Links), as files for three emulators.
   // The files hold the nodes and the cabling only: Lab 999.3 builds the baseline by hand, so no node has a configuration.
-  // The east-west variant adds sw4, pc3, and the direct link from sw3 to sw4. The r3 variant of the ENCOR additions adds
+  // The east-west variant adds sw4, pc3, and the direct link from sw3 to sw4. The r3 variant of the ENCOR and ENARSI additions adds
   // r3, cabled to r1 e0/3 and r2 e0/3.
   var CCNA_SET = 'ccna';
   // Each variant: its key (the fifth field of a node or link that only it has), its file name, a GNS3 id digit for
@@ -15577,7 +15682,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   var CCNA_VARIANTS = [
     { key: '', base: 'ccna', g: [0, 2, 4], title: '', what: '' },
     { key: 'ew', base: 'ccna-east-west', g: [1, 3, 5], title: ', east-west variant', what: ', with the east-west variant (sw4, pc3, and the direct link from sw3 to sw4)' },
-    { key: 'r3', base: 'ccna-r3', g: [6, 7, 8], title: ', r3 variant', what: ', with the r3 variant of the ENCOR additions (r3, cabled to r1 e0/3 and r2 e0/3)' }
+    { key: 'r3', base: 'ccna-r3', g: [6, 7, 8], title: ', r3 variant', what: ', with the r3 variant of the ENCOR and ENARSI additions (r3, cabled to r1 e0/3 and r2 e0/3)' }
   ];
   var CCNA_NODES = [
     ['r1', 'rtr', 300, 100], ['r2', 'rtr', 600, 100], ['sw1', 'sw', 300, 250], ['sw2', 'sw', 600, 250], ['sw3', 'sw', 450, 400],
@@ -15675,7 +15780,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function cmlTierNote() {
     return state.cmlTier === 'paid'
       ? 'This build is for a paid CML tier, so the east-west variant and the r3 variant, six network devices each, run with every node started.'
-      : 'This build is for CML-Free, which runs five network devices at once. The core topology fits. The east-west variant and the r3 variant have six: stop a node that the lab does not name in its Uses line (r2 for a lab on sw4, a switch for a BGP lab on r3), as Chapter 999 says.';
+      : 'This build is for CML-Free, which runs five network devices at once. The core topology fits. The east-west variant and the r3 variant have six: stop a node that the lab does not name in its Uses line (r2 for a lab on sw4, a switch for a BGP or redistribution lab on r3), as Chapter 999 says.';
   }
   function ccnaReadme(v) {
     var h = function (n) { return (v.hosts || []).filter(function (x) { return x.name === n; })[0]; }, up = h('r1-003'), emu = h('emu-003');
@@ -15931,6 +16036,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('sets').innerHTML = C.SETS.filter(function (s) { return s.kind === S.kind; }).map(function (s) {
       var labs = C.ALL_LABS.filter(function (l) { return l.set === s.id && !l.shared && !l.option; }), ids = {};
       var encorN = C.ALL_LABS.filter(function (l) { return l.set === s.id && l.option === 'encor'; }).length;
+      var enarsiN = C.ALL_LABS.filter(function (l) { return l.set === s.id && l.option === 'enarsi'; }).length;
       labs.forEach(function (l) { (l.srg || []).forEach(function (r) { ids[r.id] = true; }); });
       var hosts = (s.hosts || []).map(function (x) { return x.name; }).concat((s.reuses || []).map(function (x) { return x.name; })), reqs = Object.keys(ids).length;
       return '<label class="setopt' + (S.sets[s.id] ? ' sel' : '') + '"><input type="checkbox" data-labset="' + s.id + '"' + (S.sets[s.id] ? ' checked' : '') + ' aria-label="Labs of ' + esc(s.name) + '"> <b>' + esc(s.name) + '</b> <i>Volume ' + esc(s.roman) + '</i>' +
@@ -15940,7 +16046,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
           '<option value="free"' + (S.cmlTier !== 'paid' ? ' selected' : '') + '>CML-Free: 5 network devices at once</option>' +
           '<option value="paid"' + (S.cmlTier === 'paid' ? ' selected' : '') + '>A paid CML tier: no such limit</option></select></label> ' +
           esc(C.cmlTierNote()) + '</div>' +
-          (encorN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="encoron"' + (S.encor ? ' checked' : '') + ' aria-label="Include the ENCOR labs"> Include the ENCOR labs (' + encorN + ' labs, Chapters 15 to 20 of Volume III, CCNP ENCOR 350-401 v1.2).</label> They build on this lab and its baseline; the eBGP lab uses the r3 variant.</div>' : '') : '');
+          (encorN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="encoron"' + (S.encor ? ' checked' : '') + ' aria-label="Include the ENCOR labs"> Include the ENCOR labs (' + encorN + ' labs, Chapters 15 to 20 of Volume III, CCNP ENCOR 350-401 v1.2).</label> They build on this lab and its baseline; the eBGP lab uses the r3 variant.</div>' : '') +
+          (enarsiN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="enarsion"' + (S.enarsi ? ' checked' : '') + ' aria-label="Include the ENARSI labs"> Include the ENARSI labs (' + enarsiN + ' labs, Chapter 21 of Volume III, CCNP ENARSI 300-410 v1.1).</label> They build on this lab and its baseline; Labs 21.1 to 21.3 use the r3 variant.</div>' : '') : '');
     }).join('');
   }
 
@@ -16182,6 +16289,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('setlinkbox').hidden = !setsUrl; $('setlink').href = setsUrl || '#'; $('setlink').textContent = setsUrl;
     Array.prototype.forEach.call(document.querySelectorAll('[data-labkind]'), function (b) { b.className = 'opt' + (b.getAttribute('data-labkind') === S.kind ? ' sel' : ''); });
     var encBox = $('encoron'); if (encBox) encBox.checked = !!S.encor;
+    var enaBox = $('enarsion'); if (enaBox) enaBox.checked = !!S.enarsi;
     Array.prototype.forEach.call(document.querySelectorAll('[data-labset]'), function (cb) { var on = !!S.sets[cb.getAttribute('data-labset')]; cb.checked = on; cb.parentNode.className = 'setopt' + (on ? ' sel' : ''); });
     var hh = '';
     if (v.hosts.length) {
@@ -16479,7 +16587,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
   function linkText(link, linked, kept) {
     var names = link.ids.map(function (id) { return C.SET[id].name; }), one = names.length === 1;
     return (linked ? 'The link you followed selected the lab set' + (one ? ' ' : 's ') + C.listAnd(names) + (kept ? '. Your other choices from last time stayed, and the note in section 5 says whether the machines match these labs.' : ' and matched the machines to ' + (one ? 'its' : 'their') + ' labs.')
-      + (linked && (link.encor || link.cml) ? ' It also turned on ' + C.listAnd([link.encor ? 'the ENCOR labs' : '', link.cml ? 'the paid CML tier' : ''].filter(function (x) { return x; })) + '.' : '')
+      + (linked && (link.encor || link.enarsi || link.cml) ? ' It also turned on ' + C.listAnd([link.encor ? 'the ENCOR labs' : '', link.enarsi ? 'the ENARSI labs' : '', link.cml ? 'the paid CML tier' : ''].filter(function (x) { return x; })) + '.' : '')
       + (link.unknown.length ? ' It also names ' + (link.unknown.length === 1 ? 'a lab set' : 'lab sets') + ' that this page does not have: ' + link.unknown.join(', ') + '.' : '')
       : 'The link you followed names no lab set that this page has (' + link.unknown.join(', ') + '), so nothing changed.');
   }
@@ -16570,6 +16678,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
       else if (t.id === 'encoron') {
         // The ENCOR labs join or leave the build with their walkthroughs, like a lab set.
         S.encor = t.checked;
+        if (!C.LABS.some(function (l) { return l.id === S.startLab; })) S.startLab = '999.1';
+        renderPlan(); renderSwitches();
+      }
+      else if (t.id === 'enarsion') {
+        // The ENARSI labs join or leave the build in the same way.
+        S.enarsi = t.checked;
         if (!C.LABS.some(function (l) { return l.id === S.startLab; })) S.startLab = '999.1';
         renderPlan(); renderSwitches();
       }
@@ -18083,6 +18197,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
     S.encor = false; S.startLab = '999.1';
     ok(encBack && encW.length >= 4 && encOff === 0 && encLabsOff === 0 && encOn === encW.length && encLabs >= 20 && encSaved === true && encCkl.indexOf('- ENCOR labs: ') >= 0 && JSON.parse(C.choicesText()).encor === false,
       'the ENCOR labs are off in a CCNA build until chosen, then bring their chapters and their labs, and the choices file keeps the choice and an ENCOR start lab');
+    // The ENARSI labs: the same, and independent of the ENCOR labs.
+    var enaW = C.ALL_WALKTHROUGHS.filter(function (w) { return w.option === 'enarsi'; });
+    S.enarsi = true; var enaOn = C.WALKTHROUGHS.filter(function (w) { return w.option === 'enarsi'; }).length, enaLabs = C.LABS.filter(function (l) { return l.option === 'enarsi'; }), enaEnc = C.LABS.filter(function (l) { return l.option === 'encor'; }).length,
+      enaCkl = C.checklistText(C.buildManifest(C.validateAll()), C.validateAll());
+    var enaStart = enaLabs.length ? enaLabs[0].id : ''; S.startLab = enaStart; var enaFile = C.choicesText();
+    S.enarsi = false; S.startLab = '999.1'; var enaOff = C.LABS.filter(function (l) { return l.option === 'enarsi'; }).length;
+    C.applyChoices(JSON.parse(enaFile)); var enaBack = S.enarsi === true && S.encor === false && S.startLab === enaStart;
+    var enaNo = JSON.parse(enaFile); delete enaNo.enarsi; S.startLab = '999.1'; C.applyChoices(enaNo); enaBack = enaBack && S.enarsi === false && S.startLab === '999.1';
+    S.enarsi = false; S.startLab = '999.1';
+    ok(enaBack && enaW.length >= 1 && enaOn === enaW.length && enaLabs.length >= 5 && enaEnc === 0 && enaOff === 0 && enaCkl.indexOf('- ENARSI labs: ') >= 0 && JSON.parse(enaFile).enarsi === true && JSON.parse(C.choicesText()).enarsi === false,
+      'the ENARSI labs are off in a CCNA build until chosen, then bring their chapters and labs without the ENCOR labs, and the choices file keeps the choice and an ENARSI start lab');
     reset(); S.sets[setA.id] = true; v = C.validateAll();
     var hB = v.hosts[0], svcB = C.BASE.vms.filter(function (b) { return b.role === 'services'; })[0], slotB = C.addrSlots(svcB)[0];
     S.vms[svcB.name].addr[slotB.key] = hB.ipv4 + pl(hB.net); v = C.validateAll();
@@ -18144,11 +18269,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
       C.setsLink() === '?sets=' + C.SETS.filter(function (s) { return C.setOn(s.id); }).map(function (s) { return s.id; }).join(',') && !C.applyLinkSets([], true) && Object.keys(S.sets).length === 2 && (function () { S.sets = {}; return C.setsLink() === ''; })(),
       'a link on top of kept choices changes the lab sets only, the page then names a machine that is missing, and a link with no lab set changes nothing');
     reset();
-    var lkE = C.linkSets('?sets=' + 'ccna' + '&encor=1&cml=paid'), lkN = C.linkSets('?sets=' + setA.id + '&encor=1&cml=paid');
-    ok(lkE.encor === true && lkE.cml === 'paid' && lkN.encor === false && lkN.cml === '' && C.linkSets('?sets=' + 'ccna').encor === false &&
-      C.applyLinkSets(lkE.ids, true, lkE) && S.encor === true && S.cmlTier === 'paid' && C.setsLink() === '?sets=' + 'ccna' + '&encor=1&cml=paid' &&
-      C.LABS.some(function (l) { return l.option === 'encor'; }) && (function () { S.encor = false; S.cmlTier = 'free'; return C.setsLink() === '?sets=' + 'ccna'; })(),
-      'a link carries the ENCOR option and the paid CML tier of the CCNA lab set, and only of that set');
+    var lkE = C.linkSets('?sets=' + 'ccna' + '&encor=1&enarsi=1&cml=paid'), lkN = C.linkSets('?sets=' + setA.id + '&encor=1&enarsi=1&cml=paid');
+    ok(lkE.encor === true && lkE.enarsi === true && lkE.cml === 'paid' && lkN.encor === false && lkN.enarsi === false && lkN.cml === '' && C.linkSets('?sets=' + 'ccna').encor === false && C.linkSets('?sets=' + 'ccna').enarsi === false &&
+      C.applyLinkSets(lkE.ids, true, lkE) && S.encor === true && S.enarsi === true && S.cmlTier === 'paid' && C.setsLink() === '?sets=' + 'ccna' + '&encor=1&enarsi=1&cml=paid' &&
+      C.LABS.some(function (l) { return l.option === 'encor'; }) && C.LABS.some(function (l) { return l.option === 'enarsi'; }) && (function () { S.encor = false; S.enarsi = false; S.cmlTier = 'free'; return C.setsLink() === '?sets=' + 'ccna'; })(),
+      'a link carries the ENCOR and ENARSI options and the paid CML tier of the CCNA lab set, and only of that set');
     reset(); return { fails: fails, text: out.join('\n') };
   }
 
@@ -18589,7 +18714,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       $('keptnote').textContent = keptText(kept);
       if (link) {
         $('linknote').hidden = false; $('linknote').textContent = linkText(link, linked, !!kept);
-        try { window.history.replaceState(null, '', location.pathname + q.replace(/([?&])(sets|encor|cml)=[^&#]*(?=&|#|$)/gi, '').replace(/^&/, '?').replace(/^\?$/, '') + location.hash); } catch (e) { /* the address stays as it is */ }
+        try { window.history.replaceState(null, '', location.pathname + q.replace(/([?&])(sets|encor|enarsi|cml)=[^&#]*(?=&|#|$)/gi, '').replace(/^&/, '?').replace(/^\?$/, '') + location.hash); } catch (e) { /* the address stays as it is */ }
       }
     }
     if (/[?&]selftest=1/.test(q)) {
@@ -18621,7 +18746,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (/[?&]walktest=1/.test(q)) {
       // Rewrite every real lab chapter with a changed build and report anything left from the book values.
       C.resetVms(); S.platform = 'proxmox'; S.version = '8'; C.resetParams();
-      C.SETS.forEach(function (s) { S.sets[s.id] = true; }); S.encor = true;
+      C.SETS.forEach(function (s) { S.sets[s.id] = true; }); S.encor = true; S.enarsi = true;
       // A VLAN ID is the number of its segment unless it is set, so every shared segment gets one that is set, and so
       // does every other VLAN of the lab: the VXLAN tenant network, the VLANs without hosts, and the routed links, whose
       // VLAN IDs do not follow each other, so a range in the chapters has to become a list.

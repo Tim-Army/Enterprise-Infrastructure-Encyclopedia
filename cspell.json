@@ -53,6 +53,8 @@
     "IPACCESSLOGS",
     "identityref",
     "NOSHUT",
+    "traceroutes",
+    "classful",
     "maxrun",
     "resequence",
     "Vtbzpk",

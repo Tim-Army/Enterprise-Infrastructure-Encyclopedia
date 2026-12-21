@@ -11,7 +11,7 @@
 - Record what your platform cannot do, so that a lab that depends on it is marked and not
   faked.
 - Add the optional r3 variant and the AS numbers that the ENCOR labs of Chapters 15 to 20
-  use.
+  and the ENARSI labs of Chapter 21 use.
 
 ## Theory and Architecture
 
@@ -64,7 +64,7 @@ images.
 | pc2 | Linux client on VLAN 20 | Alpine | A Linux VM or container | PC |
 | sw4 | Second access switch, in the east-west variant only | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 2960-24TT |
 | pc3 | Linux client on VLAN 10 behind sw4, in the east-west variant only | Alpine | A Linux VM or container | PC |
-| r3 | External BGP peer in AS 65003, in the r3 variant only (ENCOR) | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
+| r3 | External BGP peer in AS 65003 (ENCOR) and the EIGRP side of the redistribution labs (ENARSI), in the r3 variant only | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
 | srv3 | DNS server (BIND) on VLAN 30 | Ubuntu | A Linux VM or container | Server (DNS service) |
 | ext | Bridge to the Admin segment of the shared lab | External connector | Cloud node (GNS3, EVE-NG); a host bridge (containerlab) | None |
 
@@ -109,8 +109,8 @@ SVI, FHRP, and switch OSPF labs are not run on that platform.
 | sw2 to sw4 | sw2 `e1/0` | sw4 `e0/1` | 802.1Q trunk (east-west variant) |
 | sw3 to sw4 | sw3 `e1/0` | sw4 `e1/0` | 802.1Q trunk (east-west variant, with the direct link only) |
 | pc3 | pc3 | sw4 `e0/2` | Access port, VLAN 10 (east-west variant) |
-| r1 to r3 | r1 `e0/3` | r3 `e0/1` | Up, no address (r3 variant; the ENCOR labs add `172.16.0.4/30`) |
-| r2 to r3 | r2 `e0/3` | r3 `e0/2` | Up, no address (r3 variant; the ENCOR labs add `172.16.0.8/30`) |
+| r1 to r3 | r1 `e0/3` | r3 `e0/1` | Up, no address (r3 variant; the ENCOR and ENARSI labs add `172.16.0.4/30`) |
+| r2 to r3 | r2 `e0/3` | r3 `e0/2` | Up, no address (r3 variant; the ENCOR and ENARSI labs add `172.16.0.8/30`) |
 
 The trunks between switches, and the switch end of each router link, allow VLANs 10, 20,
 30, 99, 100, and 999, with native VLAN 999. The routers have no native-VLAN subinterface, so
@@ -170,14 +170,15 @@ The ENCOR labs of Chapters 15 to 20 start from the same baseline. They add two t
   router link, `172.16.0.0/30`, which the routing labs address. ENCOR asks for eBGP between
   directly connected neighbors only (objective 3.2.c), so two routers are enough.
 - **The r3 variant.** r3 is an optional third router in AS 65003, cabled to the unused
-  `e0/3` ports of r1 and r2. With it, r1 and r2 each learn a prefix of r3 over two paths, so
-  the best-path labs have a real choice to make. Choose it when you build the baseline (Lab
-  999.3), as you would the east-west variant. It makes six network devices, one more than
-  CML-Free runs, so on CML-Free stop a switch that the lab does not name in its Uses line;
-  the BGP labs use no switch. A lab that uses r3 says so in its Uses line. Without the
-  variant, r1 `e0/3` and r2 `e0/3` stay unused. The Lab Selector writes a topology file of
-  the r3 variant for each emulator (see *Scripted builds*). Take the baseline of
-  the r3 variant as a file or snapshot of its own (step 7 of Lab 999.3), and restore that
+  `e0/3` ports of r1 and r2. With it, r1 and r2 each learn a prefix of r3 over two paths,
+  so the best-path labs have a real choice to make. Choose it when you build the baseline
+  (Lab 999.3), as you would the east-west variant. It makes six network devices, one more
+  than CML-Free runs, so on CML-Free stop a switch that the lab does not name in its Uses
+  line; the BGP labs and the redistribution labs of Chapter 21 use no switch. A lab that
+  uses r3 says so in its Uses line. Without the variant, r1 `e0/3` and r2 `e0/3` stay
+  unused. The Lab Selector writes a topology file of the r3 variant for each emulator (see
+  *Scripted builds*). Take the baseline of the r3 variant as a file or snapshot of its own
+  (step 7 of Lab 999.3), and restore that
   one in Lab 999.4.
 
 Some ENCOR objectives need features an IOL image may lack: NETCONF and RESTCONF (objective

@@ -47,12 +47,12 @@ later commits that changed the file, up to 2026-12-17.
 
 ### The volume today
 
-- The chapters hold 262 labs, each under a `### Lab` heading in a Hands-On Lab section.
+- The chapters hold 267 labs, each under a `### Lab` heading in a Hands-On Lab section.
 - The 195 labs of Chapters 01 to 09 and 999 have a **Rollback** step, which reverts what
-  the lab changed; the 67 labs of the CCNA and ENCOR chapters (10 to 20) end with
+  the lab changed; the 72 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 21) end with
   **Return to baseline** (Lab 999.4) instead.
-- 21 of 21 chapters have a Lab Verification section, and every sign-off is pending.
-- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-20, after the ENCOR labs.
+- 22 of 22 chapters have a Lab Verification section, and every sign-off is pending.
+- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-20, with the ENCOR labs and Chapter 21.
 
 ## Design Considerations
 
@@ -379,6 +379,44 @@ the CCNA labs* and *Where the labs run*, and every ENCOR chapter's Lab Verificat
 both the completion rule with its evidence folder and the pending sign-off. The README's
 certification table now names the ENCOR lab chapters, and *The volume today* above is
 recounted.
+
+### ENARSI labs: Chapter 21, Layer 3 Policy, 2026-12-20
+
+The ENARSI labs follow the 300-410 ENARSI v1.1 exam topics, read from Cisco's exam topics
+page, in five chapters: two for domain 1.0 (Layer 3, 35 percent), and one each for VPN,
+infrastructure security, and infrastructure services. Chapter 21 covers objectives 1.1 to
+1.8. Block P runs OSPF between r1 and r2 and EIGRP from each to r3 of the r3 variant, whose
+four loopbacks (`172.16.232.0/22`, outside the address plan) are the routes to redistribute.
+On it, Lab 21.1 redistributes through a route map that filters, tags, and sets the metric,
+and changes the installed source by distance; Lab 21.2 shows the suboptimal path of two
+redistribution points and fixes it with distances and tags, and reads split horizon and
+poisoning; Lab 21.3 summarizes in EIGRP and on the OSPF ASBR. Lab 21.4 finds six faults in
+the policy-based routing of Lab 17.7 and the VRF-Lite of Lab 16.2, and Lab 21.5 compares
+the failure time of OSPF with and without BFD. No step was run on a platform.
+
+A first review found that Lab 21.3 summarized in EIGRP before OSPF, so the OSPF summary
+and its `area range` fault showed nothing; the lab now does the OSPF summary first, on the
+four `/24` routes, and the EIGRP summary after it, and its too-wide summary is a `/20` that
+leaves r3's loopback alone. It found that the distance fix of Lab 21.2 came before the
+tags, which hid the feedback that tags stop; the tags now come first, after a step that
+shows the feedback on r3. It also found that `show route-map` counts only policy-based
+routing, that the poisoning needs `debug ip eigrp`, that the global route of the VRF fault
+resolves through r1's default route, and that BFD on one side lists a session that never
+comes up; each is corrected, and two knowledge checks gained their answers.
+A second review found that the global table of r1 has its default route to `gw-201`, so
+the global ping of Lab 21.4 times out instead of failing at once; that r2 takes the long
+path in the first fault of Lab 21.2 whichever router redistributed first; and that part B
+of Lab 21.3 did not say that the OSPF summary stays. Each is corrected, and Lab 21.5 now
+says that OSPF stays up when BFD runs on one side only. A third review, with the Lab
+Selector option, found that Chapter 999 still described r3 as for ENCOR only, now for
+ENCOR and ENARSI; that Lab 21.5 asked for a log line of the ACL, which IOS does not write,
+and now takes the start time from `end`; and that the local-policy fault of Lab 21.4 named
+a counter line that matches only pc1. Each is corrected.
+A fourth review found that Lab 21.5 compared times from two routers whose clocks are not
+synchronized; the lab now reads all its times on r2, which drops r1's packets and logs the
+same failure.
+A fifth review found that a start time typed by hand could fall after the failure; the
+lab now has the block pasted at once, and names the log messages to record.
 
 ### How this chapter was built
 
