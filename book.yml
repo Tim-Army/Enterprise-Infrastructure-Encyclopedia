@@ -85,7 +85,7 @@ volumes:
     number: "III"
     slug: volume-003-cisco-enterprise-networking
     title: "Cisco Enterprise Networking"
-    chapter_count: 23
+    chapter_count: 24
     build_eligible: true
     chapters:
       - id: 01
@@ -151,6 +151,9 @@ volumes:
       - id: 21
         title: "Chapter 21: ENARSI Labs — Layer 3 Policy"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/21-enarsi-layer-3-policy-labs.md
+      - id: 22
+        title: "Chapter 22: ENARSI Labs — EIGRP, OSPF, and BGP"
+        path: volumes/volume-003-cisco-enterprise-networking/chapters/22-enarsi-eigrp-ospf-and-bgp-labs.md
       - id: 90
         title: "Chapter 90: As-Built — How This Volume Was Built"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/90-as-built-how-this-volume-was-built.md

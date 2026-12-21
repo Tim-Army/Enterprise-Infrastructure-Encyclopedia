@@ -238,6 +238,12 @@
           "short": "ccna-21-enarsi-layer-3-policy.md",
           "name": "ENARSI Layer 3 policy labs",
           "option": "enarsi"
+        },
+        {
+          "file": "22-enarsi-eigrp-ospf-and-bgp-labs.md",
+          "short": "ccna-22-enarsi-eigrp-ospf-bgp.md",
+          "name": "ENARSI EIGRP, OSPF, and BGP labs",
+          "option": "enarsi"
         }
       ]
     }

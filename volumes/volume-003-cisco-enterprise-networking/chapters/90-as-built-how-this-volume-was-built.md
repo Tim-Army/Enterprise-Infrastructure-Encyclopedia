@@ -47,12 +47,12 @@ later commits that changed the file, up to 2026-12-17.
 
 ### The volume today
 
-- The chapters hold 267 labs, each under a `### Lab` heading in a Hands-On Lab section.
+- The chapters hold 274 labs, each under a `### Lab` heading in a Hands-On Lab section.
 - The 195 labs of Chapters 01 to 09 and 999 have a **Rollback** step, which reverts what
-  the lab changed; the 72 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 21) end with
+  the lab changed; the 79 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 22) end with
   **Return to baseline** (Lab 999.4) instead.
-- 22 of 22 chapters have a Lab Verification section, and every sign-off is pending.
-- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-20, with the ENCOR labs and Chapter 21.
+- 23 of 23 chapters have a Lab Verification section, and every sign-off is pending.
+- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-21, with the ENCOR labs and Chapters 21 and 22.
 
 ## Design Considerations
 
@@ -417,6 +417,36 @@ synchronized; the lab now reads all its times on r2, which drops r1's packets an
 same failure.
 A fifth review found that a start time typed by hand could fall after the failure; the
 lab now has the block pasted at once, and names the log messages to record.
+
+### ENARSI labs: Chapter 22, EIGRP, OSPF, and BGP, 2026-12-21
+
+Chapter 22 covers objectives 1.9 to 1.11 in seven labs, without repeating Labs 17.4 to
+17.6. Lab 22.1 authenticates named-mode EIGRP for IPv4 and IPv6 between r1 and r2 and
+breaks the neighbor five ways; Lab 22.2 reads the feasibility condition on the triangle of
+the r3 variant, makes a feasible successor with a delay, balances over unequal paths, and
+breaks transit with a stub. Block Q runs OSPF on the router link and loopbacks; on it, Lab
+22.3 steps the link through four network types and authenticates OSPFv2 and OSPFv3, and
+Lab 22.4 joins an area behind r3 through a virtual link and changes area 1 through stub,
+totally stubby, and NSSA. Labs 22.5 to 22.7 peer r1 and r2 by iBGP and r3 by eBGP from
+a private 4-byte AS, change the best path with MED and local preference, filter both ways,
+and build a route reflector and BGP for VRF-Lite. No step was run on a platform.
+
+A first review found steps that would not behave as written. r2's baseline default route
+reached every next hop, so the next-hop faults of Labs 22.5 and 22.7 now remove it first,
+and the fault of Lab 22.7 filters r3's loopback on r2 rather than breaking r3's session.
+The `^$` filter of Lab 22.6 passed r2's loopback too, and is now a prefix list; removing
+one route reflector client changes nothing, so the fault now removes both; one side with
+`update-source` is enough, so that fault removes both; and the wrong AS is refused by r1,
+not r3. Lab 22.3 mismatched a network type that sends no hellos, Lab 22.2 did not say that
+the link you shut goes active itself, and Lab 22.1 did not say that removing an address
+family removes its authentication. Each is corrected.
+A second review found that the wrong AS fault of Lab 22.5 needs r1's password to stay in
+place, and that r3 has no intra-area route to read in Lab 22.4; both are corrected, and
+Lab 22.1 gained a paper part on classic mode and EIGRP in a VRF.
+A third review found no step that fails. A fourth, read as a learner and against the exam
+topics, found that the timers fault of Lab 22.5 read the wrong neighbor on r3 and that
+Lab 22.1 did not say to return from HMAC to MD5; both are corrected, and Lab 22.2 now
+reads an equal-cost route.
 
 ### How this chapter was built
 

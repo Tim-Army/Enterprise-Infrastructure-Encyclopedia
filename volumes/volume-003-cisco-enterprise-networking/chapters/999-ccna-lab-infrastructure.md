@@ -11,7 +11,7 @@
 - Record what your platform cannot do, so that a lab that depends on it is marked and not
   faked.
 - Add the optional r3 variant and the AS numbers that the ENCOR labs of Chapters 15 to 20
-  and the ENARSI labs of Chapter 21 use.
+  and the ENARSI labs of Chapters 21 and 22 use.
 
 ## Theory and Architecture
 
@@ -64,7 +64,7 @@ images.
 | pc2 | Linux client on VLAN 20 | Alpine | A Linux VM or container | PC |
 | sw4 | Second access switch, in the east-west variant only | IOL-L2-XE | An IOS XE Layer 2 image (IOL-L2) or IOSvL2 | 2960-24TT |
 | pc3 | Linux client on VLAN 10 behind sw4, in the east-west variant only | Alpine | A Linux VM or container | PC |
-| r3 | External BGP peer in AS 65003 (ENCOR) and the EIGRP side of the redistribution labs (ENARSI), in the r3 variant only | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
+| r3 | External BGP peer in AS 65003 (ENCOR) and the third router of the ENARSI labs, in the r3 variant only | IOL-XE | An IOS XE image: IOL-XE or Cat8000v | ISR4331 |
 | srv3 | DNS server (BIND) on VLAN 30 | Ubuntu | A Linux VM or container | Server (DNS service) |
 | ext | Bridge to the Admin segment of the shared lab | External connector | Cloud node (GNS3, EVE-NG); a host bridge (containerlab) | None |
 
@@ -174,7 +174,7 @@ The ENCOR labs of Chapters 15 to 20 start from the same baseline. They add two t
   so the best-path labs have a real choice to make. Choose it when you build the baseline
   (Lab 999.3), as you would the east-west variant. It makes six network devices, one more
   than CML-Free runs, so on CML-Free stop a switch that the lab does not name in its Uses
-  line; the BGP labs and the redistribution labs of Chapter 21 use no switch. A lab that
+  line; the BGP labs and the ENARSI labs on r3 use no switch. A lab that
   uses r3 says so in its Uses line. Without the variant, r1 `e0/3` and r2 `e0/3` stay
   unused. The Lab Selector writes a topology file of the r3 variant for each emulator (see
   *Scripted builds*). Take the baseline of the r3 variant as a file or snapshot of its own

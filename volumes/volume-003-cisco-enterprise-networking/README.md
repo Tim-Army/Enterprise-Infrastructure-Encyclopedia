@@ -67,6 +67,7 @@ physical Catalyst hardware, or a Cisco DevNet sandbox where the platform
 19. [ENCOR Labs — Security](chapters/19-encor-security-labs.md) — ENCOR v1.2 domain 5.0: lines, local users, and privilege levels, AAA with a privilege level from RADIUS and command authorization, IPv4 and IPv6 ACLs, CoPP, REST API security, and security design on paper.
 20. [ENCOR Labs — Automation and AI](chapters/20-encor-automation-and-ai-labs.md) — ENCOR v1.2 domain 6.0: Python and JSON against RESTCONF, YANG, the Catalyst Center and SD-WAN Manager APIs, REST response codes, EEM applets, and agent and agentless orchestration.
 21. [ENARSI Labs — Layer 3 Policy](chapters/21-enarsi-layer-3-policy-labs.md) — ENARSI v1.1 objectives 1.1 to 1.8: administrative distance, route maps, redistribution at one and two points with loop prevention, summarization, policy-based routing and VRF-Lite faults, and BFD.
+22. [ENARSI Labs — EIGRP, OSPF, and BGP](chapters/22-enarsi-eigrp-ospf-and-bgp-labs.md) — ENARSI v1.1 objectives 1.9 to 1.11: EIGRP neighbors, authentication, feasible successors, stubs, and unequal-cost balancing; OSPF network types, authentication, area types, and a virtual link; and iBGP and eBGP neighbors, path preference, policies, a route reflector, and BGP for VRF-Lite.
 90. [As-Built — How This Volume Was Built](chapters/90-as-built-how-this-volume-was-built.md) — when and how each part of the volume was written, and what changed later.
 999. [CCNA Lab Infrastructure](chapters/999-ccna-lab-infrastructure.md) — the CCNA 200-301 v2.0 lab on CML, GNS3, EVE-NG or containerlab, or Packet Tracer: topology, addresses, baseline.
 
@@ -376,7 +377,7 @@ vManage / Meraki / ThousandEyes REST APIs; each carries
 | --- | --- | --- |
 | CCNA | 200-301 | v1.1: domains 1–6 across Chapters 01–03, 05–08 (see alignment tables). v2.0: one lab chapter for each domain, Chapters 10–14 |
 | CCNP Ent. Core / CCIE written | 350-401 ENCOR | Domains 1–6 across Chapters 01–09; v1.2: one lab chapter for each domain, Chapters 15–20 |
-| CCNP Ent. concentration | 300-410 ENARSI | Ch. 03 (L3), 04 (VPN), 06–07 (services, security); v1.1 labs: Chapter 21 |
+| CCNP Ent. concentration | 300-410 ENARSI | Ch. 03 (L3), 04 (VPN), 06–07 (services, security); v1.1 labs: Chapters 21 and 22 |
 | CCNP Ent. concentration | 300-415 ENSDWI | Chapter 04, Labs 4.4–4.29 |
 | CCNP Ent. concentration | 300-420 ENSLD | Chapter 08 **Design Exercise** |
 | CCNP Ent. concentration | 300-435 ENAUTO | Chapter 08, Labs 8.1–8.35 |

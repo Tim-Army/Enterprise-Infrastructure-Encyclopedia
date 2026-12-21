@@ -740,6 +740,10 @@ found that the new check did not load a choices file without the option, as the 
 check does, and that the page still called r3 a variant of the ENCOR additions; the check
 now does, and the page names both.
 
+On 2026-12-21 Chapter 22, *EIGRP, OSPF, and BGP*, joined the ENARSI option as
+`ccna-22-enarsi-eigrp-ospf-bgp.md`, and the page's ENARSI text now names Chapters 21 and
+22 and points to the Uses line of each lab for the r3 variant.
+
 ## Validation and Troubleshooting
 
 To check this volume:
