@@ -250,6 +250,12 @@
           "short": "ccna-23-enarsi-vpn.md",
           "name": "ENARSI VPN labs",
           "option": "enarsi"
+        },
+        {
+          "file": "24-enarsi-infrastructure-security-labs.md",
+          "short": "ccna-24-enarsi-infrastructure-security.md",
+          "name": "ENARSI infrastructure security labs",
+          "option": "enarsi"
         }
       ]
     }

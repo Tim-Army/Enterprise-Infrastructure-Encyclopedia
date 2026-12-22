@@ -747,6 +747,8 @@ Chapter 23, *VPN Technologies*, joined the same day as `ccna-23-enarsi-vpn.md`, 
 page's text now says Chapters 21 to 23. Its name has the first letters of the ENCOR
 virtualization labs, so `make-xccdf.py` stopped on two equal benchmark identifiers;
 `SRG_TAGS` in `make-ckl.py` now gives it a tag of its own.
+On 2026-12-21 Chapter 24, *Infrastructure Security*, joined as
+`ccna-24-enarsi-infrastructure-security.md`, and the page's text says Chapters 21 to 24.
 
 ## Validation and Troubleshooting
 

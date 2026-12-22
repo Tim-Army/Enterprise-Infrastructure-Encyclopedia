@@ -47,12 +47,12 @@ later commits that changed the file, up to 2026-12-17.
 
 ### The volume today
 
-- The chapters hold 279 labs, each under a `### Lab` heading in a Hands-On Lab section.
+- The chapters hold 284 labs, each under a `### Lab` heading in a Hands-On Lab section.
 - The 195 labs of Chapters 01 to 09 and 999 have a **Rollback** step, which reverts what
-  the lab changed; the 84 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 23) end with
+  the lab changed; the 89 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 24) end with
   **Return to baseline** (Lab 999.4) instead.
-- 24 of 24 chapters have a Lab Verification section, and every sign-off is pending.
-- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-21, with the ENCOR labs and Chapters 21 to 23.
+- 25 of 25 chapters have a Lab Verification section, and every sign-off is pending.
+- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-21, with the ENCOR labs and Chapters 21 to 24.
 
 ## Design Considerations
 
@@ -486,6 +486,30 @@ interface, which the hub does not have, completed the rollback, named the interf
 step 8 a longer wait, and corrected the prompt of `mode transport`. A last review of the
 whole change added `ip tcp adjust-mss 1360` to the DMVPN examples of Chapter 04, as
 Chapter 23 has it.
+
+### ENARSI labs: Chapter 24, Infrastructure Security, 2026-12-21
+
+Chapter 24 covers domain 3.0 in five labs. Three of its objectives say *troubleshoot*, so
+Labs 24.1 to 24.4 each build a working state and then plant faults as tickets: the
+symptom a user reports, then the expected cause. Lab 24.1 runs logins through TACACS+,
+RADIUS, and the local database (Block T); Lab 24.2 restricts the lines with a standard ACL
+and pc1 with an extended, time-based one; Lab 24.3 filters IPv6 and checks spoofed sources
+with uRPF in strict and loose mode; Lab 24.4 protects r1 with a CoPP policy while OSPF and
+eBGP run to r2. Lab 24.5 describes IPv6 first-hop security on paper. The chapter builds on
+Labs 13.1, 13.6, 13.7, 19.2, 19.3, and 19.4, and does not repeat them. No step was run on a
+platform.
+
+A review corrected the following. In ticket 3 of Lab 24.1, gw-201 drops the requests from the
+new source, so no server logs them. Two faults moved a filter from `in` to `out`, but IOS keeps
+both directions, so each now removes the `in` one first. Ticket 3 of Lab 24.3 got its expected
+answer, ticket 3 of Lab 24.4 a symptom that the counters can show, and Lab 24.3 an ordinary ping
+before each spoofed one, without which pc1 cannot resolve r1 from a spoofed address. Smaller
+corrections concern the AAA timeouts, the SNMP host name, and the IPv6 fragment row of Lab 24.5.
+
+A second review found that pc1's SSH to r1 was refused by the lines from the start, so two
+tickets of Lab 24.2 now describe the change from a refusal to a timeout, and Lab 24.3 no longer
+says that the SSH works. A line with a sequence number that exists is refused, not replaced, so
+the tickets that change an ACL line now remove it first.
 
 ### How this chapter was built
 
