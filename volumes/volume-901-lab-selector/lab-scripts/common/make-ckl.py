@@ -128,9 +128,11 @@ CKLB_FIELDS = [("discussion", "Vuln_Discuss"), ("false_positives", "False_Positi
 # writes NDM, L2S, RTR, and AAA in the names of its STIGs. It names no STIG after the Central Log Server SRG, and the
 # requirement IDs of that SRG carry AU, so CLS is a name of this encyclopedia. So are UEMS, UEMA, and VPN. A name that is
 # not here takes the first letters of its words: Console server labs (optional) gives CS, a chapter with no requirement
-# rows and so no benchmark.
+# rows and so no benchmark. The ENARSI VPN labs have no requirement rows either, and are here only because their first
+# letters are those of the ENCOR virtualization labs.
 SRG_TAGS = {"layer 2 switch": "L2S", "network device management": "NDM", "router": "RTR", "aaa services": "AAA",
-            "central log server": "CLS", "uem server": "UEMS", "uem agent": "UEMA", "vpn": "VPN"}
+            "central log server": "CLS", "uem server": "UEMS", "uem agent": "UEMA", "vpn": "VPN",
+            "enarsi vpn": "ENARSIVPN"}
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 # What --format can ask for, and the kinds of file that each one writes.
 FORMATS = {"cklb": ("cklb",), "ckl": ("ckl",), "both": ("cklb", "ckl")}

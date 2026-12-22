@@ -743,6 +743,10 @@ now does, and the page names both.
 On 2026-12-21 Chapter 22, *EIGRP, OSPF, and BGP*, joined the ENARSI option as
 `ccna-22-enarsi-eigrp-ospf-bgp.md`, and the page's ENARSI text now names Chapters 21 and
 22 and points to the Uses line of each lab for the r3 variant.
+Chapter 23, *VPN Technologies*, joined the same day as `ccna-23-enarsi-vpn.md`, and the
+page's text now says Chapters 21 to 23. Its name has the first letters of the ENCOR
+virtualization labs, so `make-xccdf.py` stopped on two equal benchmark identifiers;
+`SRG_TAGS` in `make-ckl.py` now gives it a tag of its own.
 
 ## Validation and Troubleshooting
 

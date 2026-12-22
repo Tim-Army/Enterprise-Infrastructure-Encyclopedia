@@ -174,7 +174,7 @@ def ch04():
     ])
     c.node_box(390, 460, 260, 110, "warn", [
         Line("Negative Test", 11.5, 700, "#7f1d1d"),
-        Line("ISP-A shut down → track 1 Down", 10.5, 400, "#7f1d1d"),
+        Line("ISP-A fails → track 1 Down", 10.5, 400, "#7f1d1d"),
         Line("floating static via ISP-B becomes", 10.5, 400, "#7f1d1d"),
         Line("the active default route", 10.5, 400, "#7f1d1d"),
     ])

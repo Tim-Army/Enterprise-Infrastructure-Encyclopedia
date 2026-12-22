@@ -244,6 +244,12 @@
           "short": "ccna-22-enarsi-eigrp-ospf-bgp.md",
           "name": "ENARSI EIGRP, OSPF, and BGP labs",
           "option": "enarsi"
+        },
+        {
+          "file": "23-enarsi-vpn-labs.md",
+          "short": "ccna-23-enarsi-vpn.md",
+          "name": "ENARSI VPN labs",
+          "option": "enarsi"
         }
       ]
     }

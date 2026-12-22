@@ -3634,6 +3634,17 @@ document.getElementById("eieBack").addEventListener("click", function () {
       "chapter": "22",
       "shared": false,
       "option": "enarsi"
+    },
+    {
+      "file": "23-enarsi-vpn-labs.md",
+      "short": "ccna-23-enarsi-vpn.md",
+      "set": "ccna",
+      "volume": "volume-003-cisco-enterprise-networking",
+      "roman": "III",
+      "name": "ENARSI VPN labs",
+      "chapter": "23",
+      "shared": false,
+      "option": "enarsi"
     }
   ],
   "labs": [
@@ -12511,6 +12522,86 @@ document.getElementById("eieBack").addEventListener("click", function () {
         7,
         8
       ]
+    },
+    {
+      "id": "ccna-23.1",
+      "num": "23.1",
+      "title": "MPLS operations: follow a packet by its labels",
+      "file": "23-enarsi-vpn-labs.md",
+      "doc": "ccna-23-enarsi-vpn.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-23.2",
+      "num": "23.2",
+      "title": "MPLS Layer 3 VPN: two customers, one provider",
+      "file": "23-enarsi-vpn-labs.md",
+      "doc": "ccna-23-enarsi-vpn.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-23.3",
+      "num": "23.3",
+      "title": "DMVPN with one hub: mGRE and NHRP",
+      "file": "23-enarsi-vpn-labs.md",
+      "doc": "ccna-23-enarsi-vpn.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-23.4",
+      "num": "23.4",
+      "title": "DMVPN protected with IPsec",
+      "file": "23-enarsi-vpn-labs.md",
+      "doc": "ccna-23-enarsi-vpn.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
+    },
+    {
+      "id": "ccna-23.5",
+      "num": "23.5",
+      "title": "Spoke-to-spoke tunnels: phases 1, 2, and 3",
+      "file": "23-enarsi-vpn-labs.md",
+      "doc": "ccna-23-enarsi-vpn.md",
+      "set": "ccna",
+      "shared": false,
+      "option": "enarsi",
+      "features": [],
+      "srg": [],
+      "switches": [],
+      "machines": [],
+      "other": [],
+      "nets": []
     }
   ],
   "services": [
@@ -14289,7 +14380,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     L.push(switchesOn() ? '- Build the services and the switch baselines: Chapter 999, Labs 999.1 to 999.6.' : '- Build the services: Chapter 999, Labs 999.1 and 999.2. This build has no lab that runs on the switches, so Labs 999.3 to 999.6 are not part of it.');
     if ((state.sets || {})[CCNA_SET]) L.push('- CCNA labs on CML: ' + cmlTierNote());
     if ((state.sets || {})[CCNA_SET] && state.encor) L.push('- ENCOR labs: Chapters 15 to 20 of Volume III run on the same lab. The eBGP lab (17.6) needs the r3 variant; without it, run its r1 and r2 part only.');
-    if ((state.sets || {})[CCNA_SET] && state.enarsi) L.push('- ENARSI labs: Chapters 21 and 22 of Volume III run on the same lab. The labs that name r3 in their Uses line need the r3 variant; without it, read them as paper labs.');
+    if ((state.sets || {})[CCNA_SET] && state.enarsi) L.push('- ENARSI labs: Chapters 21 to 23 of Volume III run on the same lab. The labs that name r3 in their Uses line need the r3 variant; without it, read them as paper labs.');
     if ((v.hosts || []).length) {
       L.push('');
       L.push('## Hosts that no script builds');
@@ -16181,7 +16272,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
           '<option value="paid"' + (S.cmlTier === 'paid' ? ' selected' : '') + '>A paid CML tier: no such limit</option></select></label> ' +
           esc(C.cmlTierNote()) + '</div>' +
           (encorN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="encoron"' + (S.encor ? ' checked' : '') + ' aria-label="Include the ENCOR labs"> Include the ENCOR labs (' + encorN + ' labs, Chapters 15 to 20 of Volume III, CCNP ENCOR 350-401 v1.2).</label> They build on this lab and its baseline; the eBGP lab uses the r3 variant.</div>' : '') +
-          (enarsiN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="enarsion"' + (S.enarsi ? ' checked' : '') + ' aria-label="Include the ENARSI labs"> Include the ENARSI labs (' + enarsiN + ' labs, Chapters 21 and 22 of Volume III, CCNP ENARSI 300-410 v1.1).</label> They build on this lab and its baseline; the labs that name r3 in their Uses line need the r3 variant.</div>' : '') : '');
+          (enarsiN ? '<div class="small" style="margin:4px 0 8px 12px"><label><input type="checkbox" id="enarsion"' + (S.enarsi ? ' checked' : '') + ' aria-label="Include the ENARSI labs"> Include the ENARSI labs (' + enarsiN + ' labs, Chapters 21 to 23 of Volume III, CCNP ENARSI 300-410 v1.1).</label> They build on this lab and its baseline; the labs that name r3 in their Uses line need the r3 variant.</div>' : '') : '');
     }).join('');
   }
 

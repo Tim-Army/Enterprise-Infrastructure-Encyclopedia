@@ -85,7 +85,7 @@ volumes:
     number: "III"
     slug: volume-003-cisco-enterprise-networking
     title: "Cisco Enterprise Networking"
-    chapter_count: 24
+    chapter_count: 25
     build_eligible: true
     chapters:
       - id: 01
@@ -154,6 +154,9 @@ volumes:
       - id: 22
         title: "Chapter 22: ENARSI Labs — EIGRP, OSPF, and BGP"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/22-enarsi-eigrp-ospf-and-bgp-labs.md
+      - id: 23
+        title: "Chapter 23: ENARSI Labs — VPN Technologies"
+        path: volumes/volume-003-cisco-enterprise-networking/chapters/23-enarsi-vpn-labs.md
       - id: 90
         title: "Chapter 90: As-Built — How This Volume Was Built"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/90-as-built-how-this-volume-was-built.md

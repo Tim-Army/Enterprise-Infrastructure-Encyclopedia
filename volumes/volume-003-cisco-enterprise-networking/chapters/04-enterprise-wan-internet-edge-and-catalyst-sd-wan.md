@@ -1,6 +1,6 @@
 # Chapter 04: Enterprise WAN, Internet Edge, and Catalyst SD-WAN
 
-![Lab topology for this chapter: HUB-01 runs a multipoint GRE Tunnel0 (NHRP network-id 100) over IPsec, with SPOKE-01 (tunnel 172.16.0.11) and SPOKE-02 (tunnel 172.16.0.12) registered as NHRP peers and EIGRP neighbors; traffic between the spokes is initially hub-relayed, then NHRP shortcut resolves a dynamic spoke-to-spoke tunnel directly between them. Separately, HUB-01's internet edge uses IP SLA-tracked dual paths (ISP-A primary, ISP-B floating static). As a negative test, shutting down the ISP-A transport interface transitions the tracked object to Down and the floating static route through ISP-B becomes the active default route.](../../../diagrams/volume-003-cisco-enterprise-networking/chapter-04-dmvpn-phase3-hub-spoke-topology.svg)
+![Lab topology for this chapter: HUB-01 runs a multipoint GRE Tunnel0 (NHRP network-id 100) over IPsec, with SPOKE-01 (tunnel 172.16.0.11) and SPOKE-02 (tunnel 172.16.0.12) registered as NHRP peers and EIGRP neighbors; traffic between the spokes is initially hub-relayed, then NHRP shortcut resolves a dynamic spoke-to-spoke tunnel directly between them. Separately, HUB-01's internet edge uses IP SLA-tracked dual paths (ISP-A primary, ISP-B floating static). As a negative test, an outage of ISP-A transitions the tracked object to Down and the floating static route through ISP-B becomes the active default route.](../../../diagrams/volume-003-cisco-enterprise-networking/chapter-04-dmvpn-phase3-hub-spoke-topology.svg)
 
 *Figure 4-1. Topology used throughout this chapter's Hands-On Lab: a DMVPN Phase 3 hub-and-spoke overlay with dynamic spoke-to-spoke tunneling and a dual-ISP, IP SLA-tracked internet edge on the hub.*
 
@@ -169,7 +169,7 @@ HUB-01(config-ikev2-profile)# authentication remote pre-share
 HUB-01(config-ikev2-profile)# keyring local DMVPN-KEYRING
 HUB-01(config-ikev2-profile)# exit
 HUB-01(config)# crypto ipsec transform-set DMVPN-TS esp-aes 256 esp-sha256-hmac
-HUB-01(config)# mode transport
+HUB-01(cfg-crypto-trans)# mode transport
 HUB-01(cfg-crypto-trans)# exit
 HUB-01(config)# crypto ipsec profile DMVPN-IPSEC-PROFILE
 HUB-01(ipsec-profile)# set transform-set DMVPN-TS
@@ -178,8 +178,10 @@ HUB-01(ipsec-profile)# exit
 HUB-01(config)# interface Tunnel0
 HUB-01(config-if)# ip address 172.16.0.1 255.255.255.0
 HUB-01(config-if)# ip mtu 1400
+HUB-01(config-if)# ip tcp adjust-mss 1360
 HUB-01(config-if)# ip nhrp network-id 100
 HUB-01(config-if)# ip nhrp map multicast dynamic
+HUB-01(config-if)# ip nhrp redirect
 HUB-01(config-if)# tunnel source GigabitEthernet0/0/0
 HUB-01(config-if)# tunnel mode gre multipoint
 HUB-01(config-if)# tunnel protection ipsec profile DMVPN-IPSEC-PROFILE
@@ -200,6 +202,7 @@ HUB-01(config-router-af)# exit-address-family
 SPOKE-01(config)# interface Tunnel0
 SPOKE-01(config-if)# ip address 172.16.0.11 255.255.255.0
 SPOKE-01(config-if)# ip mtu 1400
+SPOKE-01(config-if)# ip tcp adjust-mss 1360
 SPOKE-01(config-if)# ip nhrp network-id 100
 SPOKE-01(config-if)# ip nhrp nhs 172.16.0.1 nbma <HUB_PUBLIC_IP> multicast
 SPOKE-01(config-if)# ip nhrp shortcut
@@ -224,12 +227,17 @@ EDGE-01(config)# interface GigabitEthernet0/0/1
 EDGE-01(config-if)# description Inside
 EDGE-01(config-if)# ip nat inside
 EDGE-01(config-if)# exit
+EDGE-01(config)# interface GigabitEthernet0/0/2
+EDGE-01(config-if)# description ISP-B
+EDGE-01(config-if)# ip address 198.51.100.2 255.255.255.252
+EDGE-01(config-if)# ip nat outside
+EDGE-01(config-if)# exit
 EDGE-01(config)# ip access-list standard NAT-INSIDE
 EDGE-01(config-std-nacl)# permit 10.0.0.0 0.255.255.255
 EDGE-01(config-std-nacl)# exit
 EDGE-01(config)# ip nat inside source list NAT-INSIDE interface GigabitEthernet0/0/0 overload
 EDGE-01(config)# ip sla 1
-EDGE-01(config-ip-sla)# icmp-echo 203.0.113.1
+EDGE-01(config-ip-sla)# icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/0
 EDGE-01(config-ip-sla-echo)# frequency 5
 EDGE-01(config-ip-sla-echo)# exit
 EDGE-01(config)# ip sla schedule 1 life forever start-time now
@@ -239,7 +247,11 @@ EDGE-01(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1 210
 ```
 
 The floating static route to the ISP-B next hop (administrative distance
-210) only becomes active if the tracked ISP-A default route is withdrawn.
+210) only becomes active if the tracked ISP-A default route is withdrawn. The NAT
+rule above translates to the ISP-A address only. To translate on ISP-B as well,
+use one `ip nat inside source route-map` rule for each ISP, with a route map
+that matches the outgoing interface. After a failover, existing translations
+stay on ISP-A until they time out or `clear ip nat translation *` removes them.
 
 ### Catalyst SD-WAN cEdge device-level bring-up
 
@@ -855,22 +867,35 @@ dual-path failover on the hub's internet edge.
 
 - Three IOS XE routers (or CML nodes) with crypto support: `HUB-01`,
   `SPOKE-01`, `SPOKE-02`, each with a routable (lab-simulated public)
-  transport interface.
-- Basic IP addressing across the simulated transport network and a
-  loopback on each spoke representing a LAN subnet to advertise over
-  DMVPN.
+  transport interface. - Two more routers that act as the ISPs. ISP-A
+  (`203.0.113.1/30`) connects to the hub's `GigabitEthernet0/0/0`
+  (`203.0.113.2/30`), which is also the source of `Tunnel0`, so
+  `<HUB_PUBLIC_IP>` is `203.0.113.2`; it connects to the spokes as well, on
+  `192.0.2.0/30` (`SPOKE-01` is `.2`) and `192.0.2.4/30` (`SPOKE-02` is `.6`),
+  each on the spoke's `GigabitEthernet0/0/0`. ISP-B (`198.51.100.1/30`)
+  connects to the hub's `GigabitEthernet0/0/2` only. - Underlay routes: on
+  each spoke, a default route to its ISP-A address (`192.0.2.1` or
+  `192.0.2.5`); on the hub, `ip route 0.0.0.0 0.0.0.0 203.0.113.1`, which step
+  6 replaces with the tracked route. Keep the transport subnets out of EIGRP,
+  or the tunnel routes over itself and flaps. - Basic IP addressing across the
+  simulated transport network and a loopback (`Loopback1`) on each spoke
+  representing a LAN subnet to advertise over DMVPN.
 
 **Procedure**
 
 1. Configure IKEv2 proposal, policy, keyring, profile, and the IPsec
    profile identically on all three routers, as shown in Implementation.
 
-2. Configure the hub's `Tunnel0` as mGRE with NHRP network-id 100 and
-   apply the IPsec profile; configure each spoke's `Tunnel0` pointing at
-   the hub as NHS, with `ip nhrp shortcut` enabled.
+2. Configure the hub's `Tunnel0` as mGRE with NHRP network-id 100 and `ip nhrp
+   redirect`, and apply the IPsec profile; configure each spoke's `Tunnel0`
+   pointing at the hub as NHS, with `ip nhrp shortcut` enabled (`SPOKE-02`'s
+   tunnel address is `172.16.0.12`).
 
-3. Bring up EIGRP (or OSPF, per [Chapter 3](03-cisco-enterprise-routing-and-path-control.md)) over the tunnel interface on
-   hub and both spokes, advertising each spoke's loopback LAN subnet.
+3. Bring up EIGRP over the tunnel interface on hub and both spokes,
+   advertising each spoke's loopback LAN subnet. (The result of step 5 is that
+   of EIGRP; OSPF, per
+   [Chapter 3](03-cisco-enterprise-routing-and-path-control.md), shows other
+   routes.)
 
 4. Verify NHRP registration and routing convergence:
 
@@ -887,52 +912,76 @@ dual-path failover on the hub's internet edge.
    spoke-to-spoke tunnel:
 
    ```text
-   SPOKE-01# ping 172.16.0.12 source 172.16.0.11 repeat 20
+   SPOKE-01# ping <SPOKE-02-LOOPBACK> source Loopback1 repeat 20
    SPOKE-01# show ip nhrp
+   SPOKE-01# show ip route next-hop-override
+   SPOKE-01# traceroute <SPOKE-02-LOOPBACK> source Loopback1
    SPOKE-01# show dmvpn detail
    ```
 
    **Expected result:** after the initial hub-relayed packets, `show ip
-   nhrp` shows a dynamic (shortcut) entry for `SPOKE-02`'s tunnel address,
-   confirming Phase 3 spoke-to-spoke tunnel formation.
+   nhrp` shows a dynamic (shortcut) entry for `SPOKE-02`'s loopback subnet,
+   the EIGRP route to that subnet carries an NHRP next-hop override (`%`)
+   through `SPOKE-02`'s tunnel address, and the traceroute reaches `SPOKE-02`
+   in one hop, confirming Phase 3 spoke-to-spoke tunnel formation. If the hub
+   sent only a summary, you would see an NHRP route (`H`) instead. (Use the
+   loopbacks, not the tunnel addresses: the tunnel subnet is directly connected,
+   so a ping between tunnel addresses builds a spoke-to-spoke tunnel without
+   the redirect and proves nothing about Phase 3.)
 
-6. On `HUB-01`, configure the dual-path internet-edge NAT and IP
-   SLA–tracked default route pair from Implementation, using a second,
-   lab-simulated ISP path.
+6. On `HUB-01`, configure the internet edge from Implementation (there on
+   `EDGE-01`): the ISP-B interface, NAT (skip the inside interface: the hub in
+   this lab has no inside LAN, so NAT is configured but not exercised), IP SLA
+   1, and `track 1`. Then remove the untracked default route of the
+   prerequisites, and enter both default routes at once, so that the overlay
+   loses its path for as short a time as possible. Confirm that `show track 1`
+   reports `Up`, and that `show ip route 0.0.0.0` gives `203.0.113.1`.
 
-7. **Negative test:** administratively shut down the primary (ISP-A)
-   transport interface on `HUB-01` and confirm failover:
+7. **Negative test:** make ISP-A fail behind the link. On the ISP-A router,
+   enter `no ip address` on the interface to `HUB-01`: the hub's port stays up,
+   so only the tracking can notice. Wait about 15 seconds, then read the hub:
 
    ```text
-   HUB-01(config)# interface GigabitEthernet0/0/0
-   HUB-01(config-if)# shutdown
+   HUB-01# show ip interface brief
    HUB-01# show track 1
    HUB-01# show ip route 0.0.0.0
    ```
 
-   **Expected result:** the tracked object transitions to `Down`, the
-   primary default route is withdrawn, and the floating static route
-   through ISP-B becomes the active default route in the routing table.
+   **Expected result:** `GigabitEthernet0/0/0` is still up, the tracked object
+   is `Down`, the primary default route is withdrawn, and the floating static
+   route through ISP-B is the active default route in the routing table. The
+   DMVPN fails too, because its tunnel source is the ISP-A address: this lab
+   protects internet access, not the overlay. A second hub or a second tunnel
+   through ISP-B would protect the overlay.
 
-8. Restore the primary interface and confirm the preferred route returns:
+8. Put `203.0.113.1/30` back on the ISP-A router, wait until `show track 1`
+   reports `Up`, allow up to two minutes for the spokes to register again and
+   for the EIGRP neighbors (if they do not return, enter `shutdown` and `no
+   shutdown` on each spoke's `Tunnel0`), and confirm that the preferred route
+   and the DMVPN return:
 
    ```text
-   HUB-01(config)# interface GigabitEthernet0/0/0
-   HUB-01(config-if)# no shutdown
    HUB-01# show ip route 0.0.0.0
+   HUB-01# show dmvpn
+   HUB-01# show ip eigrp neighbors
    ```
 
 **Rollback**
 
-- Remove the crypto, tunnel, NHRP, and routing configuration from all
-  three routers if the lab devices are shared.
-- Remove the NAT, IP SLA, tracking object, and floating static route
-  configuration from `HUB-01`.
-- Confirm no lingering IPsec security associations remain:
+- Remove the crypto, tunnel, NHRP, and routing configuration from all three
+  routers if the lab devices are shared. - Remove the NAT, IP SLA, tracking
+  object, both default routes, and the ISP-B interface configuration from
+  `HUB-01`, the `NAT-INSIDE` access list, and `ip nat outside` and the
+  transport address from its `GigabitEthernet0/0/0`. - Remove `Loopback1`, the
+  default routes, and the transport addresses from the spokes, and remove the
+  ISP routers or put them back as they were. - Clear the IPsec security
+  associations, and confirm that none remain:
 
   ```text
   HUB-01# clear crypto ikev2 sa
-  HUB-01# clear crypto ipsec sa
+  HUB-01# clear crypto sa
+  HUB-01# show crypto ikev2 sa
+  HUB-01# show crypto ipsec sa
   ```
 
 ## Lab Verification

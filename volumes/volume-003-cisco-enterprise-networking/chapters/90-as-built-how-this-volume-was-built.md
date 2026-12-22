@@ -47,12 +47,12 @@ later commits that changed the file, up to 2026-12-17.
 
 ### The volume today
 
-- The chapters hold 274 labs, each under a `### Lab` heading in a Hands-On Lab section.
+- The chapters hold 279 labs, each under a `### Lab` heading in a Hands-On Lab section.
 - The 195 labs of Chapters 01 to 09 and 999 have a **Rollback** step, which reverts what
-  the lab changed; the 79 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 22) end with
+  the lab changed; the 84 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 23) end with
   **Return to baseline** (Lab 999.4) instead.
-- 23 of 23 chapters have a Lab Verification section, and every sign-off is pending.
-- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-21, with the ENCOR labs and Chapters 21 and 22.
+- 24 of 24 chapters have a Lab Verification section, and every sign-off is pending.
+- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-21, with the ENCOR labs and Chapters 21 to 23.
 
 ## Design Considerations
 
@@ -447,6 +447,45 @@ A third review found no step that fails. A fourth, read as a learner and against
 topics, found that the timers fault of Lab 22.5 read the wrong neighbor on r3 and that
 Lab 22.1 did not say to return from HMAC to MD5; both are corrected, and Lab 22.2 now
 reads an equal-cost route.
+
+### ENARSI labs: Chapter 23, VPN Technologies, 2026-12-21
+
+Chapter 23 covers domain 2.0 in five labs. The exam topics say *describe* for MPLS, so Labs
+23.1 and 23.2 are paper labs with their expected answers: a packet followed by its labels
+through four routers, and a route and a packet of a Layer 3 VPN between two sites, each with
+faults. Block R builds a DMVPN with r1 as hub and r2 and r3 as spokes, over static routes
+between the loopbacks, with EIGRP on the tunnel; Block S protects it with IKEv2 and IPsec.
+Lab 23.3 shows that the hub learns its spokes, Lab 23.4 breaks the protection four ways, and
+Lab 23.5 takes the DMVPN through phases 1, 2, and 3. Chapter 04 has a phase 3 design, and
+Lab 16.3 a point-to-point tunnel; the chapter points to both. No step was run on a platform.
+
+A review corrected the following. Fault 4 of Lab 23.4 clears the sessions of both spokes, so
+it now restarts both tunnels. The expected answers of Labs 23.1 and 23.2 were too absolute
+about large packets, and did not name the table that shows each fault. In Chapter 04, the
+hub of the DMVPN phase 3 example had no `ip nhrp redirect`, which phase 3 needs; it now
+does.
+
+A second review completed the undo of the last fault of Lab 23.5, and added what the reader
+sees on r1 when EIGRP comes up and resets, when it appears, and how to see log messages over
+SSH. It also carried the redirect into Lab 4.30, whose test pinged the tunnel addresses and
+so could not tell phase 3 from phase 2; the test now uses the loopbacks.
+
+A third review corrected the command and the expected result of that test, which show a
+next-hop override, and the remedy for large labeled packets in Lab 23.1, a larger interface MTU.
+
+A fourth review gave the expected answers of two questions in Labs 23.3 and 23.5 and turned
+off the debugs. It also found that steps 6 to 8 of Lab 4.30 could not be done as printed:
+ISP-B had no interface, and the failover test shut the port that is also the tunnel source,
+which withdraws the route without the tracking. The lab now names its two ISP routers, the
+example has the ISP-B interface and a probe with a source interface, and the test makes
+ISP-A fail behind a port that stays up. A review of that rewrite added the transport
+addresses and underlay routes of the spokes, without which the overlay never came up, and
+changed the negative-test box of Figure 4-1 to match.
+A second review of it put the default routes of step 6 in order, left out the NAT inside
+interface, which the hub does not have, completed the rollback, named the interfaces, gave
+step 8 a longer wait, and corrected the prompt of `mode transport`. A last review of the
+whole change added `ip tcp adjust-mss 1360` to the DMVPN examples of Chapter 04, as
+Chapter 23 has it.
 
 ### How this chapter was built
 

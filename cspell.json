@@ -57,6 +57,7 @@
     "nonbroadcast",
     "asnotation",
     "BADAUTH",
+    "RECVD",
     "classful",
     "maxrun",
     "resequence",
