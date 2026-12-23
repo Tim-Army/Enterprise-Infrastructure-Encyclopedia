@@ -58,6 +58,8 @@
     "asnotation",
     "BADAUTH",
     "RECVD",
+    "zeroize",
+    "autoconfig",
     "classful",
     "maxrun",
     "resequence",

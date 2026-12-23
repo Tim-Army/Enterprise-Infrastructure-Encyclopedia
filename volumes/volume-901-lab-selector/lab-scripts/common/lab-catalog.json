@@ -256,6 +256,12 @@
           "short": "ccna-24-enarsi-infrastructure-security.md",
           "name": "ENARSI infrastructure security labs",
           "option": "enarsi"
+        },
+        {
+          "file": "25-enarsi-infrastructure-services-labs.md",
+          "short": "ccna-25-enarsi-infrastructure-services.md",
+          "name": "ENARSI infrastructure services labs",
+          "option": "enarsi"
         }
       ]
     }

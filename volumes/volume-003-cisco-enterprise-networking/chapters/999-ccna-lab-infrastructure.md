@@ -11,7 +11,7 @@
 - Record what your platform cannot do, so that a lab that depends on it is marked and not
   faked.
 - Add the optional r3 variant and the AS numbers that the ENCOR labs of Chapters 15 to 20
-  and the ENARSI labs of Chapters 21 to 24 use.
+  and the ENARSI labs of Chapters 21 to 25 use.
 
 ## Theory and Architecture
 

@@ -47,12 +47,12 @@ later commits that changed the file, up to 2026-12-17.
 
 ### The volume today
 
-- The chapters hold 284 labs, each under a `### Lab` heading in a Hands-On Lab section.
+- The chapters hold 291 labs, each under a `### Lab` heading in a Hands-On Lab section.
 - The 195 labs of Chapters 01 to 09 and 999 have a **Rollback** step, which reverts what
-  the lab changed; the 89 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 24) end with
+  the lab changed; the 96 labs of the CCNA, ENCOR, and ENARSI chapters (10 to 25) end with
   **Return to baseline** (Lab 999.4) instead.
-- 25 of 25 chapters have a Lab Verification section, and every sign-off is pending.
-- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-21, with the ENCOR labs and Chapters 21 to 24.
+- 26 of 26 chapters have a Lab Verification section, and every sign-off is pending.
+- The volume was first written on 2026-07-18, and its last change before this chapter was on 2026-12-13. The counts above were brought up to date on 2026-12-21, with the ENCOR labs and Chapters 21 to 25.
 
 ## Design Considerations
 
@@ -510,6 +510,38 @@ A second review found that pc1's SSH to r1 was refused by the lines from the sta
 tickets of Lab 24.2 now describe the change from a refusal to a timeout, and Lab 24.3 no longer
 says that the SSH works. A line with a sequence number that exists is refused, not replaced, so
 the tickets that change an ACL line now remove it first.
+
+### ENARSI labs: Chapter 25, Infrastructure Services, 2026-12-21
+
+Chapter 25 covers domain 4.0 in seven labs, and completes the ENARSI lab chapters. Every
+objective says *troubleshoot*, so Labs 25.1 to 25.6 each build a working state and plant
+faults as tickets, as Chapter 24 does: device management by SSH, HTTPS, SCP, and TFTP;
+SNMPv2c and SNMPv3 with traps; logging, a conditional debug, and a telemetry subscription;
+DHCP for IPv4 and IPv6 from r2 through a relay on r1; IP SLA with echo, TCP, and jitter
+operations and two tracks; and Flexible NetFlow exported as v9 and as IPFIX. Lab 25.7 reads
+Catalyst Center Assurance health scores on paper. The chapter builds on Labs 10.7, 13.2,
+14.4, 14.6, 18.1, 18.2, 18.4, and 18.5. No step was run on a platform.
+
+Four reviews of the chapter as a reader would run it found these, all corrected:
+
+- Lab 25.3: the console logs warnings only, so a debug ticket could not show on it. The
+  link messages include `%LINK-3-UPDOWN`, which a trap level of errors still sends. The
+  conditional debug now uses `debug ip packet` with an ACL, as Lab 18.1 does.
+- Lab 25.5: the TCP operation takes `control disable`, so it needs no responder, and a
+  change of port deletes and enters the operation again.
+- Lab 25.1: the new RSA key needs the old host key removed on `admin-201`, and may need a
+  new HTTPS certificate.
+- Lab 25.6: the NetFlow version sits at offset `0x001c` of a `tcpdump -X` dump. Ticket 1
+  now clears the cache before the test, and Ticket 3 was reworded to what the reader can
+  see.
+- Lab 25.3: Ticket 3 adds the new condition before it removes the old one; Lab 25.4 names
+  the DHCP events debug; Lab 25.1 removes an old HTTPS trustpoint if needed, and accepts a
+  WebUI answer from HTTPS; Lab 25.4 says why its static route is there.
+- Lab 25.2: the trap receiver's cleanup now removes the saved user, as Lab 14.4 does.
+- Lab 25.1: the TFTP ticket's ACL logs UDP with its ports, the SCP ticket says that SSH
+  lands at privilege 1, and the Return to baseline removes the host key that Ticket 1
+  made.
+- Smaller wording in Labs 25.4 and 25.7.
 
 ### How this chapter was built
 

@@ -85,7 +85,7 @@ volumes:
     number: "III"
     slug: volume-003-cisco-enterprise-networking
     title: "Cisco Enterprise Networking"
-    chapter_count: 26
+    chapter_count: 27
     build_eligible: true
     chapters:
       - id: 01
@@ -160,6 +160,9 @@ volumes:
       - id: 24
         title: "Chapter 24: ENARSI Labs — Infrastructure Security"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/24-enarsi-infrastructure-security-labs.md
+      - id: 25
+        title: "Chapter 25: ENARSI Labs — Infrastructure Services"
+        path: volumes/volume-003-cisco-enterprise-networking/chapters/25-enarsi-infrastructure-services-labs.md
       - id: 90
         title: "Chapter 90: As-Built — How This Volume Was Built"
         path: volumes/volume-003-cisco-enterprise-networking/chapters/90-as-built-how-this-volume-was-built.md

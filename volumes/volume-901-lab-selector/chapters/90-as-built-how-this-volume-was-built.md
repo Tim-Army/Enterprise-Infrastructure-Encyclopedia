@@ -749,6 +749,10 @@ virtualization labs, so `make-xccdf.py` stopped on two equal benchmark identifie
 `SRG_TAGS` in `make-ckl.py` now gives it a tag of its own.
 On 2026-12-21 Chapter 24, *Infrastructure Security*, joined as
 `ccna-24-enarsi-infrastructure-security.md`, and the page's text says Chapters 21 to 24.
+On 2026-12-21 Chapter 25, *Infrastructure Services*, joined as
+`ccna-25-enarsi-infrastructure-services.md`, which completes the ENARSI option; the page's
+text says Chapters 21 to 25. Its name has the first letters of the infrastructure security
+labs, so it too has a tag of its own in `SRG_TAGS`.
 
 ## Validation and Troubleshooting
 
