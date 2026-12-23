@@ -15,11 +15,14 @@
 
 ## Theory and Architecture
 
-Chapter 21 covered the first eight objectives of domain 1.0 of the 300-410 ENARSI v1.1 exam
-topics, *Layer 3 Technologies*. This chapter covers the other three, one routing protocol
-each: 1.9 EIGRP, 1.10 OSPF, and 1.11 BGP. Each is a *troubleshoot* objective, so each lab
-builds a working state, proves it, and then breaks it on purpose. All labs run on the lab of
-[Chapter 999](999-ccna-lab-infrastructure.md) and start from its baseline.
+Chapter 21 covered the first eight objectives of domain 1.0 of the 300-410 ENARSI v1.1
+exam topics, *Layer 3 Technologies*. This chapter covers the other three, one routing
+protocol each: 1.9 EIGRP, 1.10 OSPF, and 1.11 BGP. Each is a *troubleshoot* objective, so
+each lab builds a working state, proves it, and then breaks it on purpose. Because the
+reader configures each protocol here, the faults are planted in the open, with the
+expected symptom beside each; Chapters 24 and 25, whose services were built in earlier
+chapters, hand out the faults as tickets instead. All labs run on the lab of [Chapter
+999](999-ccna-lab-infrastructure.md) and start from its baseline.
 
 ### Objectives and labs
 
@@ -27,7 +30,7 @@ builds a working state, proves it, and then breaks it on purpose. All labs run o
 | --- | --- | --- |
 | 22.1 | 1.9 Troubleshoot EIGRP (classic and named mode; VRF and global): 1.9.a Address families (IPv4, IPv6); 1.9.b Neighbor relationship and authentication | Configure and troubleshoot |
 | 22.2 | 1.9.c Loop-free path selections (RD, FD, FC, successor, feasible successor, stuck in active); 1.9.d Stubs; 1.9.e Load balancing (equal and unequal cost); 1.9.f Metrics | Configure and troubleshoot |
-| 22.3 | 1.10 Troubleshoot OSPF (v2/v3): 1.10.a Address families (IPv4, IPv6); 1.10.b Neighbor relationship and authentication; 1.10.c.i Point-to-point, multipoint, broadcast, nonbroadcast | Configure and troubleshoot |
+| 22.3 | 1.10 Troubleshoot OSPF (v2/v3): 1.10.a Address families (IPv4, IPv6); 1.10.b Neighbor relationship and authentication; 1.10.c Network types, area types, and router types: 1.10.c.i Point-to-point, multipoint, broadcast, nonbroadcast | Configure and troubleshoot |
 | 22.4 | 1.10.c.ii Area type: backbone, normal, transit, stub, NSSA, totally stub; 1.10.c.iii Internal router, backbone router, ABR, ASBR; 1.10.c.iv Virtual link; 1.10.d Path preference | Configure and troubleshoot |
 | 22.5 | 1.11 Troubleshoot BGP (Internal and External, unicast, and VRF-Lite): 1.11.a Address families (IPv4, IPv6); 1.11.b Neighbor relationship and authentication (next-hop, multihop, 4-byte AS, private AS, route refresh, synchronization, operation, peer group, states and timers) | Configure and troubleshoot |
 | 22.6 | 1.11.c Path preference (attributes and best-path); 1.11.e Policies (inbound/outbound filtering, path manipulation) | Configure and troubleshoot |
@@ -60,17 +63,20 @@ link, and iBGP with next hops, a route reflector, policies, and VRF-Lite.
 
 ### Shared prerequisites
 
-- Each lab starts from the baseline of Chapter 999 (Lab 999.3), or from the baseline of the
-  r3 variant, and its Return to baseline step puts the lab back there (Lab 999.4).
+- Each lab starts from the baseline of Chapter 999 (Lab 999.3), or from the baseline of
+  the r3 variant for Labs 22.2 and 22.4 to 22.7, and its Return to baseline step puts the
+  lab back there (Lab 999.4).
 - Where a lab names them: Block E of Chapter 12, Block L of Chapter 16, and Block Q of this
   chapter.
 - **Keys.** `<KEY>` stands for a lab key of your choice, the same on both ends of a link;
-  `<40-HEX-KEY>` for one of exactly 40 hexadecimal digits. Keep them in the lab's password
-  file, not in your evidence.
+  `<40-HEX-KEY>` for one of exactly 40 hexadecimal digits. Keep the keys in the lab's
+  password file, not in your evidence. `<PEER>` stands for the address of a BGP neighbor.
 - **Named-mode EIGRP.** As in Chapter 21. If the image rejects it, use classic mode and
   record it.
 - **A 4-byte AS.** Labs 22.5 and 22.6 put r3 in AS `4200000003`, a private 4-byte AS
   number, where Lab 17.6 used `65003`.
+- **Log messages and debugs.** Read them on the console, or enter `terminal monitor` in the
+  SSH session. Enter `undebug all` when a fault is solved.
 
 ## Design Considerations
 
@@ -821,7 +827,6 @@ reflected route, then carry the routes of a VRF in BGP between r1 and r2.
 | Objective | Topic |
 | --- | --- |
 | 1.11.d | Route reflector (excluding multiple route reflectors, confederations, dynamic peer) |
-| 1.11 | Troubleshoot BGP (Internal and External, unicast, and VRF-Lite) |
 
 **Uses.** r1, r2, and r3, the r3 variant of Chapter 999, with Block E of Chapter 12 and the
 IPv4 part of Block Q on r1 and r2, and Block L of Chapter 16 for part B. The r2 to r3 link

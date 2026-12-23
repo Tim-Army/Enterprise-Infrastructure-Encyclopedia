@@ -543,6 +543,19 @@ Four reviews of the chapter as a reader would run it found these, all corrected:
   made.
 - Smaller wording in Labs 25.4 and 25.7.
 
+### ENARSI labs: a review of Chapters 21 to 25 as a set, 2026-12-22
+
+A review of the five ENARSI chapters together found these, all corrected:
+
+- Objective 1.11 was listed twice, for Labs 22.5 and 22.7; Lab 22.7 now lists 1.11.d only.
+- The parent objectives 3.2 and 1.10.c were missing from the overviews of Chapters 24 and
+  22.
+- Chapter 24 called two VLAN 100 addresses outside the address plan, and named the wrong
+  step that removes pc1's addresses.
+- Chapters 21 and 22 lacked the note on reading log messages and debugs over SSH, and did
+  not say why their faults are planted in the open while Chapters 24 and 25 use tickets.
+- Chapter 22 did not define `<PEER>`, nor name the labs that start from the r3 variant.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

@@ -23,7 +23,7 @@ ticket. The fourth objective says *describe*, so Lab 24.5 is a paper lab.
 | Lab | Objective | Kind |
 | --- | --- | --- |
 | 24.1 | 3.1 Troubleshoot device security using IOS AAA (TACACS+, RADIUS, local database) | Troubleshoot |
-| 24.2 | 3.2.a IPv4 access control lists (standard, extended, time-based) | Troubleshoot |
+| 24.2 | 3.2 Troubleshoot device security using IOS features: 3.2.a IPv4 access control lists (standard, extended, time-based) | Troubleshoot |
 | 24.3 | 3.2.b IPv6 traffic filter; 3.2.c Unicast reverse path forwarding (uRPF) | Troubleshoot |
 | 24.4 | 3.3 Troubleshoot control plane policing (CoPP) (Telnet, SSH, HTTP(S), SNMP, EIGRP, OSPF, BGP) | Troubleshoot |
 | 24.5 | 3.4 Describe IPv6 First Hop security features (RA guard, DHCP guard, binding table, ND inspection/snooping, source guard) | Paper |
@@ -118,12 +118,15 @@ assumes them, and spends its time on finding faults.
 Each lab lists its commands in the order to enter them, with the addresses of Chapter 999
 and IOL interface names; translate them with the interface map of Lab 999.2.
 
-This chapter adds networks outside the address plan. Lab 999.4 removes them.
+This chapter adds these addresses. `172.16.98.21` and `192.0.2.99` are outside the address
+plan; the two VLAN 100 addresses are taken from the Transit network and spoofed on pc1.
+Ticket 3 of Lab 24.1 removes the loopback (and Lab 999.4 resets r1 anyway), and the Return
+to baseline of Lab 24.3 removes pc1's addresses.
 
 | Address | Where | Lab |
 | --- | --- | --- |
 | `172.16.98.21/32` | r1 `Loopback1`, a source that is no AAA client | 24.1 |
-| `172.16.100.200/32`, `192.0.2.99/32`, `fd00:db8:3:100::200/128` | pc1, spoofed sources | 24.3 |
+| `172.16.100.200/32`, `192.0.2.99/32`, `fd00:db8:3:100::200/128` | pc1, spoofed sources (the first and last from VLAN 100) | 24.3 |
 
 **Block T, AAA on r1 with TACACS+, RADIUS, and the local database.** From the console, with
 an SSH session to r1 left open. It joins the server definitions of Lab 13.1 into one list:

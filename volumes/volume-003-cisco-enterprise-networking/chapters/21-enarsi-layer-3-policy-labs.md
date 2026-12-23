@@ -12,12 +12,14 @@
 
 ## Theory and Architecture
 
-Domain 1.0 of the 300-410 ENARSI v1.1 exam topics, *Layer 3 Technologies*, is 35 percent of
-the exam. It has eleven objectives. This chapter covers the first eight, which apply to any
-routing protocol; Chapter 22 covers the last three, EIGRP, OSPF, and BGP. Most of the
-objectives ask you to troubleshoot, so most labs build a working state and then break it on
-purpose. All labs run on the lab of [Chapter 999](999-ccna-lab-infrastructure.md) and start
-from its baseline.
+Domain 1.0 of the 300-410 ENARSI v1.1 exam topics, *Layer 3 Technologies*, is 35 percent
+of the exam. It has eleven objectives. This chapter covers the first eight, which apply to
+any routing protocol; Chapter 22 covers the last three, EIGRP, OSPF, and BGP. Most of the
+objectives ask you to troubleshoot, so most labs build a working state and then break it
+on purpose. As in Chapter 22, the reader builds each feature here, so the faults are
+planted in the open, with the expected symptom beside each, rather than handed out as
+tickets as in Chapters 24 and 25. All labs run on the lab of [Chapter
+999](999-ccna-lab-infrastructure.md) and start from its baseline.
 
 ### Objectives and labs
 
@@ -68,6 +70,8 @@ faults of policy-based routing and VRF-Lite.
   the rest of Lab 21.5 as a paper lab.
 - **Timestamps.** Lab 21.5 compares the times of log messages; it sets
   `service timestamps log datetime msec` itself.
+- **Log messages and debugs.** Read them on the console, or enter `terminal monitor` in the
+  SSH session. Enter `undebug all` when a fault is solved.
 
 ## Design Considerations
 
