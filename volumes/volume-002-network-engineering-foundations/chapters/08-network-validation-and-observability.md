@@ -188,7 +188,7 @@ change, since the previous "normal" is no longer a valid comparison point.
 
 ```text
 device(config)# snmp-server group MONITORS v3 priv
-device(config)# snmp-server user netmon MONITORS v3 auth sha <AUTH_KEY> priv aes 128 <PRIV_KEY>
+device(config)# snmp-server user netmon MONITORS v3 auth sha <AUTH-KEY> priv aes 128 <PRIV-KEY>
 device(config)# snmp-server host 10.10.2.10 version 3 priv netmon
 
 device(config)# logging host 10.10.2.11 transport tcp port 6514 tls
@@ -260,7 +260,7 @@ actively checked for, as this playbook does.
 
 ```bash
 # Confirm a device answers SNMP before assuming a monitoring platform issue
-snmpget -v3 -u netmon -l authPriv -a SHA -A <AUTH_KEY> -x AES -X <PRIV_KEY> \
+snmpget -v3 -u netmon -l authPriv -a SHA -A <AUTH-KEY> -x AES -X <PRIV-KEY> \
   10.10.5.1 1.3.6.1.2.1.1.3.0
 
 # Confirm syslog reachability from the collector's perspective

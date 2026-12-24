@@ -56,7 +56,7 @@ A **requirement lab** configures the FortiClient and EMS setting, proves it with
 
 - **Both ends must match.** A proposal, a Diffie-Hellman group, or a key lifetime that the Remote Access profile sets must be accepted by `fgt-202`, or the tunnel fails. Change one side at a time, and use the mismatch as the negative test.
 - **The gateway needs a full license.** An evaluation FortiGate-VM does not offer AES-256 and SHA-384. Without a licensed `fgt-202`, read the labs and record them as not run.
-- **Read the XML that the GUI wrote.** Chapter 01 gives some XML values as placeholders, such as `<DH_GROUPS>` and `<PROPOSAL>`. Set the value in the GUI field that Chapter 01 names, export the profile, and keep the XML with the value the release wrote.
+- **Read the XML that the GUI wrote.** Chapter 01 gives some XML values as placeholders, such as `<DH-GROUPS>` and `<PROPOSAL>`. Set the value in the GUI field that Chapter 01 names, export the profile, and keep the XML with the value the release wrote.
 - **A tunnel inside the lab proves the settings, not the path.** The endpoint and the gateway are one hop apart. The labs do not prove remote access over the internet.
 - **Labs 4.12 to 4.22 change the gateway.** They configure `fgt-202`, which the FortiAnalyzer labs of Volume CCII also use. Take its `baseline-204` snapshot first, and restore it after each lab. Lab 4.16 needs a copy of the gateway, because FIPS-CC mode resets the configuration.
 - **Say what the lab cannot prove.** The lab has no CAC and no FortiToken, so multifactor authentication with a separate device is not proven here. Lab 4.6 records that.
@@ -65,7 +65,7 @@ A **requirement lab** configures the FortiClient and EMS setting, proves it with
 ## Implementation and Automation
 
 Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-forticlient-and-ems-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted.
-The placeholders are `<DOD_NOTICE>` for the approved notice text, `<DH_GROUPS>`, `<PROPOSAL>`, and `<PPK_MODE>` for values that Chapter 01 leaves open and that you read from the exported profile, and `<VPN_USER>` for a test user. The Remote Access profile is `lab-ipsec`, its tunnel is `lab-204`, and the gateway is `vpn-204.lab204.example`, the name of `fgt-202` in the DNS of `dc-204`. An **XML** line gives the element path below `<forticlient_configuration>` and its value, in the notation of Chapter 01. A path to a `connection` element applies to the tunnel `lab-204`. In Labs 4.1 to 4.11, a step on `fgt-202` has no command in this volume: the FortiOS commands are in the FortiOS documentation. In Labs 4.12 to 4.22, the commands of a step on `fgt-202` are FortiOS commands from [Volume CLXXII, Chapter 30](../../volume-172-disa-srgs-and-stigs/chapters/30-fortigate-feature-version-and-stig-map.md), with the lab's values, and a step for which that chapter has no command stays in words. Their placeholders are the ones of that chapter, such as `<GROUP>`, `<POLICY_ID>`, `<SENSOR>`, `<CERT>`, `<PEER_USER>`, `<CRL_URL>`, and `<OCSP_SERVER>`, and the phase 1 interface of the gateway is written `lab-204`.
+The placeholders are `<DOD-NOTICE>` for the approved notice text, `<DH-GROUPS>`, `<PROPOSAL>`, and `<PPK-MODE>` for values that Chapter 01 leaves open and that you read from the exported profile, and `<VPN-USER>` for a test user. The Remote Access profile is `lab-ipsec`, its tunnel is `lab-204`, and the gateway is `vpn-204.lab204.example`, the name of `fgt-202` in the DNS of `dc-204`. An **XML** line gives the element path below `<forticlient_configuration>` and its value, in the notation of Chapter 01. A path to a `connection` element applies to the tunnel `lab-204`. In Labs 4.1 to 4.11, a step on `fgt-202` has no command in this volume: the FortiOS commands are in the FortiOS documentation. In Labs 4.12 to 4.22, the commands of a step on `fgt-202` are FortiOS commands from [Volume CLXXII, Chapter 30](../../volume-172-disa-srgs-and-stigs/chapters/30-fortigate-feature-version-and-stig-map.md), with the lab's values, and a step for which that chapter has no command stays in words. Their placeholders are the ones of that chapter, such as `<GROUP>`, `<POLICY-ID>`, `<SENSOR>`, `<CERT>`, `<PEER-USER>`, `<CRL-URL>`, and `<OCSP-SERVER>`, and the phase 1 interface of the gateway is written `lab-204`.
 
 ### Operating systems for each lab
 
@@ -150,11 +150,11 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    vpn/ipsecvpn/options/block_ipv6=1
    ```
 
-4. Leave the post-quantum preshared key unset unless `fgt-202` is configured for one. Its setting is `vpn/ipsecvpn/connections/connection/ike_settings/ppk_mode=<PPK_MODE>`.
+4. Leave the post-quantum preshared key unset unless `fgt-202` is configured for one. Its setting is `vpn/ipsecvpn/connections/connection/ike_settings/ppk_mode=<PPK-MODE>`.
 5. Under *Endpoint Profiles > ZTNA Destinations*, add the test destination of Lab 999.9.
 6. Add the profile to the policy `lab-204`, and wait for the endpoint to receive it.
 
-**Positive test.** The tunnel `lab-204` appears in FortiClient without any entry by the user. `<VPN_USER>` connects with their own account, `fgt-202` shows the tunnel with that user name, a host of the Lab-Services segment answers through the tunnel, and an IPv6 destination outside the tunnel does not answer.
+**Positive test.** The tunnel `lab-204` appears in FortiClient without any entry by the user. `<VPN-USER>` connects with their own account, `fgt-202` shows the tunnel with that user name, a host of the Lab-Services segment answers through the tunnel, and an IPv6 destination outside the tunnel does not answer.
 
 **Negative test.** Connect with a wrong password: the gateway refuses, and no tunnel comes up. Connect with an account that is not in the VPN group: refused. Then record the open point of `SRG-NET-000510-VPN-002170`: Chapter 01 found no FIPS mode for FortiClient in the guides, so the validation of the client's module is a finding, as in Lab 3.4.
 
@@ -188,7 +188,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 2. Under *DH Groups*, select group 16 or higher only, and set the phase 1 *Key Life* to 28800 seconds or less.
 
    ```text
-   vpn/ipsecvpn/connections/connection/ike_settings/dhgroup=<DH_GROUPS>
+   vpn/ipsecvpn/connections/connection/ike_settings/dhgroup=<DH-GROUPS>
    ```
 
 3. Set the phase 1 proposal to AES256 with SHA384 only.
@@ -197,7 +197,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    vpn/ipsecvpn/connections/connection/ike_settings/proposals/proposal=<PROPOSAL>
    ```
 
-4. Export the profile, and record the values that the release wrote in place of `<DH_GROUPS>` and `<PROPOSAL>`.
+4. Export the profile, and record the values that the release wrote in place of `<DH-GROUPS>` and `<PROPOSAL>`.
 5. Add the profile to the policy `lab-204`, and wait for the endpoint to receive it.
 
 **Positive test.** The tunnel comes up. The IKE security association on `fgt-202` shows version 2, AES-256, SHA-384, and the group you selected, with a lifetime of 28800 seconds or less. Leave the tunnel up past a shortened key life, for example 600 seconds on both sides, and see the association renegotiate.
@@ -296,7 +296,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 1. In the tunnel `lab-204` of the profile `lab-ipsec`, enter the notice text under *Disclaimer Message*.
 
    ```text
-   vpn/ipsecvpn/connections/connection/disclaimer_msg=<DOD_NOTICE>
+   vpn/ipsecvpn/connections/connection/disclaimer_msg=<DOD-NOTICE>
    ```
 
 2. Add the profile to the policy `lab-204`, and wait for the endpoint to receive it.
@@ -334,7 +334,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    ```
 
    The lab has no CAC. Put the test user certificate of `ca-201` in the certificate store of the endpoint, and record that the card and its reader are not tested.
-2. On `fgt-202`, map the subject of the certificate to the account of `<VPN_USER>` in `dc-204`.
+2. On `fgt-202`, map the subject of the certificate to the account of `<VPN-USER>` in `dc-204`.
 3. For the second run, set *EAP Authentication Method* to EAP-TTLS in the tunnel, and make `fgt-202` authenticate the user against `ds-204` over LDAPS.
 4. For the third run, if you use SAML, choose it in *Endpoint Profiles > Remote Access* with `fgt-202` as the identity provider. Chapter 01 says to use an identity provider that enforces CAC, which this lab does not have.
 5. Add the profile to the policy `lab-204`, and wait for the endpoint to receive it.
@@ -570,7 +570,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-4. From the endpoint, connect the tunnel `lab-204` as `<VPN_USER>`, disconnect it, and then try to connect once with a wrong password. Note the three times.
+4. From the endpoint, connect the tunnel `lab-204` as `<VPN-USER>`, disconnect it, and then try to connect once with a wrong password. Note the three times.
 
 **Positive test.** The VPN event log of `fgt-202` has a record for the connection, for the disconnection, and for the failed attempt. Each record holds the kind of event, the date and time, the user name, the gateway and the tunnel where it occurred, the address of the endpoint, and the result. The same records are on `faz-202`.
 
@@ -628,7 +628,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    config system automation-trigger
        edit lab-log-failure
            set event-type event-log
-           set logid <LOG_ID>
+           set logid <LOG-ID>
        next
    end
    config system automation-action
@@ -708,7 +708,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    end
    ```
 
-4. Connect as `<VPN_USER>` from the first endpoint, and record the IKE security association and its identifiers (the SPIs) on `fgt-202`.
+4. Connect as `<VPN-USER>` from the first endpoint, and record the IKE security association and its identifiers (the SPIs) on `fgt-202`.
 5. The discussion of `SRG-NET-000231-VPN-000790` and `SRG-NET-000233-VPN-000800` says that the two rows are about the application session and not the network packet, and that they apply to a gateway that is an intermediary of individual sessions, such as a proxy or an SSL VPN. Where `fgt-202` offers the SSL VPN portal or the ZTNA access proxy (Lab 4.9), log on there, and record the session cookie.
 
 **Positive test.** The first endpoint connects. The security association shows identifiers that `fgt-202` and the client generated for this session, and a new connection gets new ones. The session ends at the defined time, and the user has to authenticate again.
@@ -791,7 +791,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
            set keylife 28800
            set authmethod signature
            set certificate <CERT>
-           set peer <PEER_USER>
+           set peer <PEER-USER>
        next
    end
    ```
@@ -841,7 +841,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    ```text
    config vpn certificate setting
        set ocsp-status enable
-       set ocsp-default-server <OCSP_SERVER>
+       set ocsp-default-server <OCSP-SERVER>
    end
    ```
 
@@ -850,7 +850,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    ```text
    config vpn certificate crl
        edit ca-201-crl
-           set http-url <CRL_URL>
+           set http-url <CRL-URL>
            set update-interval <SECONDS>
        next
    end
@@ -861,7 +861,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    ```text
    config user peer
        edit lab-vpn-user
-           set ca <CA_CERT>
+           set ca <CA-CERT>
            set subject <SUBJECT>
        next
    end
@@ -938,7 +938,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    ```text
    config user group
        edit lab-vpn-staff
-           set member <LDAP_SERVER>
+           set member <LDAP-SERVER>
        next
    end
    ```
@@ -959,7 +959,7 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
 
    ```text
    config firewall policy
-       edit <POLICY_ID>
+       edit <POLICY-ID>
            set utm-status enable
            set ips-sensor <SENSOR>
        next
@@ -1048,8 +1048,8 @@ Before each lab, confirm the baseline: the endpoint is connected to `ems-204`, `
    config firewall DoS-policy
        edit <ID>
            set interface <INTERFACE>
-           set srcaddr <SRC_ADDRESS>
-           set dstaddr <DST_ADDRESS>
+           set srcaddr <SRC-ADDRESS>
+           set dstaddr <DST-ADDRESS>
            set service <SERVICE>
            config anomaly
                edit <ANOMALY>

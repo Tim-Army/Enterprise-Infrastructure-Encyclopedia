@@ -133,11 +133,11 @@ New-Item -ItemType Directory -Force C:\STIG\backup | Out-Null
 .\LGPO.exe /b C:\STIG\backup
 
 # Copy DISA's ADMX templates so administrative template settings apply
-Copy-Item "<GPO_PACKAGE>\ADMX Templates\*\*.admx" C:\Windows\PolicyDefinitions\ -Force
-Copy-Item "<GPO_PACKAGE>\ADMX Templates\*\en-US\*.adml" C:\Windows\PolicyDefinitions\en-US\ -Force
+Copy-Item "<GPO-PACKAGE>\ADMX Templates\*\*.admx" C:\Windows\PolicyDefinitions\ -Force
+Copy-Item "<GPO-PACKAGE>\ADMX Templates\*\en-US\*.adml" C:\Windows\PolicyDefinitions\en-US\ -Force
 
 # Apply the member server GPO backups for this Windows release
-.\LGPO.exe /g "<GPO_PACKAGE>\<WINDOWS_SERVER_RELEASE_FOLDER>\GPOs"
+.\LGPO.exe /g "<GPO-PACKAGE>\<WINDOWS-SERVER-RELEASE-FOLDER>\GPOs"
 gpupdate /force
 ```
 
@@ -160,7 +160,7 @@ Configuration StigBaseline {
         WindowsServer BaseLine {
             OsVersion = '2022'
             OsRole    = 'MS'
-            SkipRule  = @('<GROUP_ID_DOCUMENTED_AS_EXCEPTION>')
+            SkipRule  = @('<GROUP-ID-DOCUMENTED-AS-EXCEPTION>')
         }
     }
 }

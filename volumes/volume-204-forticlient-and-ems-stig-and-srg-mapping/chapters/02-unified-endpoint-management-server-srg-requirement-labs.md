@@ -75,7 +75,7 @@ A **requirement lab** configures the FortiClient and EMS setting, proves it with
 ## Implementation and Automation
 
 Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-forticlient-and-ems-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted.
-The placeholders are `<ADAPTER>` and `<SERVICE>` for the adapter and the service of a host firewall rule, `<FEATURE>` for the name of an EMS feature, `<FILE>`, `<USER>`, and `<PASSWORD>` for the backup, `<INSTALLER_FILE>` for an EMS installer, and `<DOD_BANNER>` for the approved banner text. Names and addresses are those of Chapter 999. Commands are `emscli` commands, run with `sudo` on `ems-204`. A step that names a GUI pane has no command in Chapter 01. In Lab 2.28 the commands of the steps on `fgt-202` are FortiOS commands from [Volume CLXXII, Chapter 30](../../volume-172-disa-srgs-and-stigs/chapters/30-fortigate-feature-version-and-stig-map.md), with `<CA_CERT>`, `<SUBJECT>`, `<CRL_URL>`, and `<SECONDS>` for the values of `ca-201`.
+The placeholders are `<ADAPTER>` and `<SERVICE>` for the adapter and the service of a host firewall rule, `<FEATURE>` for the name of an EMS feature, `<FILE>`, `<USER>`, and `<PASSWORD>` for the backup, `<INSTALLER-FILE>` for an EMS installer, and `<DOD-BANNER>` for the approved banner text. Names and addresses are those of Chapter 999. Commands are `emscli` commands, run with `sudo` on `ems-204`. A step that names a GUI pane has no command in Chapter 01. In Lab 2.28 the commands of the steps on `fgt-202` are FortiOS commands from [Volume CLXXII, Chapter 30](../../volume-172-disa-srgs-and-stigs/chapters/30-fortigate-feature-version-and-stig-map.md), with `<CA-CERT>`, `<SUBJECT>`, `<CRL-URL>`, and `<SECONDS>` for the values of `ca-201`.
 
 ### Operating systems for each lab
 
@@ -174,7 +174,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 5. If a newer patch release exists, install it from a file you downloaded and checked.
 
    ```text
-   sudo emscli execute upgrade ems --local.file <INSTALLER_FILE>
+   sudo emscli execute upgrade ems --local.file <INSTALLER-FILE>
    ```
 
 6. Under *System Settings > EMS Alerts*, enable *New EMS version is available for deployment*. Under *System Settings > FortiGuard Services*, turn *Enable SSL* on.
@@ -345,7 +345,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 1. Under *Administration > Admin User Settings*, set *Expire login session after x minutes* to 15, *Disable administrators' accounts when inactive for x days* to 35, and *Change password after x days* to 180.
 2. Under *System Settings > EMS Settings*, set *Admin Lockout Attempt* to 3, and set the *Admin Lockout Period*.
-3. On the same pane, turn *Enable login banner* on, and enter `<DOD_BANNER>`, the Standard Mandatory DoD Notice and Consent Banner.
+3. On the same pane, turn *Enable login banner* on, and enter `<DOD-BANNER>`, the Standard Mandatory DoD Notice and Consent Banner.
 
 **Positive test.** The logon page shows the full banner first, and the logon form follows only after the administrator accepts it. A session left idle for 15 minutes ends, and the next action asks for a logon. The Admin User Settings pane shows 35 and 180 days.
 
@@ -792,7 +792,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 3. Confirm how an upgrade checks its installer. Read the output of the upgrade command for a signature check, on a copy of the baseline.
 
    ```text
-   sudo emscli execute upgrade ems --local.file <INSTALLER_FILE>
+   sudo emscli execute upgrade ems --local.file <INSTALLER-FILE>
    ```
 
 4. Apply the compensating control: turn the automatic upgrade off, and compare the hash of each installer with the one on the Fortinet support site before you use it.
@@ -1031,7 +1031,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
    ```text
    config user peer
        edit lab-admin-cert
-           set ca <CA_CERT>
+           set ca <CA-CERT>
            set subject <SUBJECT>
        next
    end
@@ -1042,7 +1042,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
    ```text
    config vpn certificate crl
        edit ca-201-crl
-           set http-url <CRL_URL>
+           set http-url <CRL-URL>
            set update-interval <SECONDS>
        next
    end
@@ -1171,7 +1171,7 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 3. Before an upgrade, list the installed EMS packages and the files of the installation directory on the host. Upgrade with the command of Lab 2.1, and list them again.
 
    ```text
-   sudo emscli execute upgrade ems --local.file <INSTALLER_FILE>
+   sudo emscli execute upgrade ems --local.file <INSTALLER-FILE>
    ```
 
 4. Apply the compensating controls: alert on `faz-202` when the start-up lines of step 1 are missing or report a failure, and remove by procedure what the upgrade left behind, after a backup (Lab 2.12). The discussion of `SRG-APP-000454-UEM-000328` also covers rollback files: they must be kept where the running server cannot easily reach or install them, and be deleted after a time the organization defines. Record where the upgrade and the backup leave such files, and the time after which the procedure deletes them.

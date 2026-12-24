@@ -217,13 +217,13 @@ router1(config)# interface vlan 20
 router1(config-if)# ip address 10.1.2.130 255.255.255.192
 router1(config-if)# vrrp 20 ip 10.1.2.129
 router1(config-if)# vrrp 20 priority 150
-router1(config-if)# vrrp 20 authentication text <SHARED_SECRET>
+router1(config-if)# vrrp 20 authentication text <SHARED-SECRET>
 
 router2(config)# interface vlan 20
 router2(config-if)# ip address 10.1.2.131 255.255.255.192
 router2(config-if)# vrrp 20 ip 10.1.2.129
 router2(config-if)# vrrp 20 priority 100
-router2(config-if)# vrrp 20 authentication text <SHARED_SECRET>
+router2(config-if)# vrrp 20 authentication text <SHARED-SECRET>
 ```
 
 `router1` becomes VRRP Master (priority 150 beats 100) and answers ARP for

@@ -92,6 +92,12 @@ change marked *many volumes* changed ten or more volumes at once.
 | 2026-08-13 | `7bd82314` | v1.2.227 | Added Master Appendices Chapter 73 on deploying lab images on each hypervisor, and pointed labs to it (many volumes) | 1 |
 | 2026-12-07 | `ebee8c54` | — | Replaced estate, expiry, one-off, and bespoke with environment, expiration, one-time, and custom (many volumes) | 3 |
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 6 placeholders in 4 files, and changes no
+command.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

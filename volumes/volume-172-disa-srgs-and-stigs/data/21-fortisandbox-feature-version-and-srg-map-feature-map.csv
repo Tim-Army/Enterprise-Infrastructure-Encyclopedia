@@ -32,9 +32,9 @@ Core: Alerts,"SNMP traps (CPU, memory, and disk use, interface changes, and dete
 Core: Time and SNMP,System time and NTP synchronization (FortiGuard or one NTP server),4.0.0 or earlier,NDM SRG-APP-000920-NDM-000320; NDM SRG-APP-000374-NDM-000299; NDM SRG-APP-000925-NDM-000330,"GUI: Dashboard > Status (System Information widget, System Time: synchronize with a DoD NTP server)",P24
 Core: Time and SNMP,SNMPv3 users (authentication and privacy),4.0.0 or earlier,NDM SRG-APP-000395-NDM-000310; NDM SRG-APP-000412-NDM-000331,"GUI: System > SNMP (Security Level: Encryption and authentication, with SHA1 and AES)",P23
 Core: Time and SNMP,SNMP v1 and v2c communities,4.0.0 or earlier,NDM SRG-APP-000395-NDM-000310; NDM SRG-APP-000142-NDM-000245,GUI: System > SNMP (no v1 or v2c communities),—
-Core: System integrity,"Firmware upgrades (web UI, and fw-upgrade over SCP, FTP, or HTTPS)",4.0.0 or earlier,NDM SRG-APP-000457-NDM-000352; NDM SRG-APP-001035-NDM-000340; NDM SRG-APP-000131-NDM-000243; NDM SRG-APP-000378-NDM-000302,fw-upgrade -b -tscp -s<SERVER> -u<USER> -f<IMAGE_PATH> (compare the image checksum with the Fortinet support site first),P25
+Core: System integrity,"Firmware upgrades (web UI, and fw-upgrade over SCP, FTP, or HTTPS)",4.0.0 or earlier,NDM SRG-APP-000457-NDM-000352; NDM SRG-APP-001035-NDM-000340; NDM SRG-APP-000131-NDM-000243; NDM SRG-APP-000378-NDM-000302,fw-upgrade -b -tscp -s<SERVER> -u<USER> -f<IMAGE-PATH> (compare the image checksum with the Fortinet support site first),P25
 Core: System integrity,"FortiGuard updates of antivirus signatures, engines, and AI models",4.0.0 or earlier,IDPS SRG-NET-000246-IDPS-00205; IDPS SRG-NET-000251-IDPS-00178; IDPS SRG-NET-000019-IDPS-00187,"GUI: System > FortiGuard (automatic updates from FDN, or Upload Package File on units without FDN access)","P1, P2"
-Core: System integrity,Configuration backup and restore through a remote server (CLI),4.0.0 or earlier,NDM SRG-APP-000516-NDM-000340,backup-sysconf -s<SERVER> -tscp -u<USER> -f<FILE_PATH> (after every change),P25
+Core: System integrity,Configuration backup and restore through a remote server (CLI),4.0.0 or earlier,NDM SRG-APP-000516-NDM-000340,backup-sysconf -s<SERVER> -tscp -u<USER> -f<FILE-PATH> (after every change),P25
 Core: System integrity,Configuration backup encryption passphrase,4.0.0 or earlier,NDM SRG-APP-000516-NDM-000340; NDM SRG-APP-000231-NDM-000271,"set-cfg-backup-key -s (a passphrase of the organization's own, not the default key)",—
 Core: High availability,"HA cluster of primary, secondary, and worker nodes (load balancing and failover)",4.0.0 or earlier,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)","hc-settings -sc -tN (standalone unit, if no cluster is used)",—
 Core: High availability,Encryption of traffic between cluster members,4.0.0 or earlier,NDM SRG-APP-000231-NDM-000271; NDM SRG-APP-000412-NDM-000331,hc-primary -sg -e (on the primary node; the cluster protocol can fall back to plain text),P26
@@ -42,7 +42,7 @@ Core: Detection,"Antivirus, static, and dynamic (VM) scanning of files and URLs"
 Core: Detection,Scan profiles (file types in the job queue and their VM associations),4.0.0 or earlier,IDPS SRG-NET-000228-IDPS-00196; IDPS SRG-NET-000248-IDPS-00206,GUI: Scan Policy and Object > Scan Profile (VM Association for every file type the site receives),P6
 Core: Detection,FortiGuard sandboxing prefilter by file type,4.0.0 or earlier,IDPS SRG-NET-000228-IDPS-00196,sandboxing-prefilter -l (files that pass the prefilter skip the VM scan; enable it only for file types where that is acceptable),—
 Core: Detection,VM images (default and optional VMs) and clone numbers,4.0.0 or earlier,IDPS SRG-NET-000228-IDPS-00196,GUI: Scan Policy and Object > VM Settings,"P6, P7, P8"
-Core: Detection,"VM Internet access through port3, and the simulated network (SIMNET)",4.0.0 or earlier,IDPS SRG-NET-000715-IDPS-00120,"vm-internet -s -g<GATEWAY> -d<DNS_SERVER> (port3 on an isolated network behind a firewall, with no access to protected subnets)",P8
+Core: Detection,"VM Internet access through port3, and the simulated network (SIMNET)",4.0.0 or earlier,IDPS SRG-NET-000715-IDPS-00120,"vm-internet -s -g<GATEWAY> -d<DNS-SERVER> (port3 on an isolated network behind a firewall, with no access to protected subnets)",P8
 Core: Detection,Allowlist and blocklist of files and URLs,4.0.0 or earlier,IDPS SRG-NET-000249-IDPS-00176; IDPS SRG-NET-000228-IDPS-00196,GUI: Scan Policy and Object > Allowlist/Blocklist (review the allowlist regularly),—
 Core: Detection,YARA rules,4.0.0 or earlier,IDPS SRG-NET-000228-IDPS-00196; IDPS SRG-NET-000019-IDPS-00187,GUI: Scan Policy and Object > YARA Rules,—
 Core: Detection,Web category risk ratings for URLs,4.0.0 or earlier,IDPS SRG-NET-000019-IDPS-00019,GUI: Scan Policy and Object > Web Category,"P1, P3"
@@ -251,7 +251,7 @@ Platform,Effective Sandboxing Throughput raised 5 to 10 times,4.4.0 and later,"N
 System,"Kernel, Python, OpenSSL, and Apache upgrades",4.4.0 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Administrators,Administrator types for device groups and network share submissions (Netshare administrators and groups),4.4.0 and later,NDM SRG-APP-000033-NDM-000212; NDM SRG-APP-000231-NDM-000271,GUI: System > Netshare Groups,P14
 Network share,Database cleanup of network share scans by retention,4.4.0 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
-Administrators,Deletion of the built-in admin account,4.4.0 and later,NDM SRG-APP-000148-NDM-000346,"rename-admin -uadmin -n<NEW_NAME> (then delete it in the web UI, or keep it as the account of last resort)",—
+Administrators,Deletion of the built-in admin account,4.4.0 and later,NDM SRG-APP-000148-NDM-000346,"rename-admin -uadmin -n<NEW-NAME> (then delete it in the web UI, or keep it as the account of last resort)",—
 Reports,Job Details display settings and field names,4.4.0 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Reports,Web filtering rating and redirected URL in URL scan job reports,4.4.0 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Reports,MITRE ATT&CK version 11 in the Job Detail report,4.4.0 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
@@ -290,8 +290,8 @@ System integrity,Proxy server for fw-upgrade,4.4.3 and later,"No direct requirem
 CLI,More debug information in tac-report,4.4.3 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 CLI,Grouping and order of the CLI commands,4.4.3 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Management access,TLS cipher suites for administrative HTTPS and OFTP fabric connections,4.4.3 and later,NDM SRG-APP-000412-NDM-000331; NDM SRG-APP-000411-NDM-000330; IDPS SRG-NET-000383-IDPS-00208,"device-ssl -j (weak cipher suites and certificates refused, the default)",—
-Updates,Engine package upload in the CLI for air-gapped units,4.4.3 and later,IDPS SRG-NET-000246-IDPS-00205,fw-upgrade -e -tscp -s<SERVER> -u<USER> -f<PACKAGE_PATH>,P25
-Administrators,CLI command to create and delete administrator accounts (system-admin),4.4.3 and later,NDM SRG-APP-000153-NDM-000249; NDM SRG-APP-000033-NDM-000212,system-admin -c -u<ADMIN> -fread-only -tradius -lr<RADIUS_SERVER> -t4<MGMT_SUBNET> (a remote account with the narrowest profile and trusted hosts),P17
+Updates,Engine package upload in the CLI for air-gapped units,4.4.3 and later,IDPS SRG-NET-000246-IDPS-00205,fw-upgrade -e -tscp -s<SERVER> -u<USER> -f<PACKAGE-PATH>,P25
+Administrators,CLI command to create and delete administrator accounts (system-admin),4.4.3 and later,NDM SRG-APP-000153-NDM-000249; NDM SRG-APP-000033-NDM-000212,system-admin -c -u<ADMIN> -fread-only -tradius -lr<RADIUS-SERVER> -t4<MGMT-SUBNET> (a remote account with the narrowest profile and trusted hosts),P17
 Dashboard,Historical data for the Scan Statistics widget,4.4.4 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Public cloud,Nested VMs on Azure with local VMs,4.4.4 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 System,File system upgrade for newer WIN10LTSC VMs,4.4.4 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
@@ -432,7 +432,7 @@ API,Concurrent API connections,5.0.3 and later,"No direct requirement; if unused
 CLI,SSD status in tac-report,5.0.3 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Public cloud,Private link authentication on AWS,5.0.3 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 CLI,prescan-config timeouts and limits by file size for unpacking and YARA scans,5.0.3 and later,IDPS SRG-NET-000248-IDPS-00206,prescan-config -l,—
-Threat data,Encryption option of format-storage on the 3000G,5.0.3 and later,NDM SRG-APP-000231-NDM-000271,format-storage -k <BASE64_PASSPHRASE> (3000G only; it erases all data),P30
+Threat data,Encryption option of format-storage on the 3000G,5.0.3 and later,NDM SRG-APP-000231-NDM-000271,format-storage -k <BASE64-PASSPHRASE> (3000G only; it erases all data),P30
 Inline block,Inline behavior timeout extended to 180 seconds,5.0.5 and later,IDPS SRG-NET-000249-IDPS-00176,"inline-block-timeout -l (a timeout of 20 to 180 seconds; the action for the submitted file is skip, the default, or scan in the VM)","P10, P11"
 CLI,"Power supply status (ps-status) on more models, including the 1500G",5.0.5+; 5.2.0+,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Dynamic analysis,Automatic rescan of documents when the application crashes,5.0.6 and later,IDPS SRG-NET-000228-IDPS-00196,—,—
@@ -510,7 +510,7 @@ Scan engine,filesize-limit can remove the size and extraction limits,5.2.2 and l
 API,get-job-ids filtered by the serial number of the device,5.2.2 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 CLI,Conserve mode in the status command,5.2.2 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 Device integration,Legacy OFTP device login authentication can be disabled (certificate identity required),5.2.2 and later,IDPS SRG-NET-000383-IDPS-00208; NDM SRG-APP-000038-NDM-000213,device-authorization -q (once every device's certificate carries its serial number),P10
-Backup,SFTP for remote configuration backup and restore,5.2.2 and later,NDM SRG-APP-000516-NDM-000340,backup-sysconf -s<SERVER> -tsftp -u<USER> -f<FILE_PATH>,P25
+Backup,SFTP for remote configuration backup and restore,5.2.2 and later,NDM SRG-APP-000516-NDM-000340,backup-sysconf -s<SERVER> -tsftp -u<USER> -f<FILE-PATH>,P25
 API,pwd_protected attribute in the job verdict response,5.2.2 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 VMs,UEFI boot for custom VMs,5.2.2 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—
 CLI,diagnose-debug events streams event logs,5.2.2 and later,"No direct requirement; if unused, disable (NDM SRG-APP-000142-NDM-000245)",—,—

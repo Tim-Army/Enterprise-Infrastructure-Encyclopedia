@@ -303,7 +303,7 @@ FGT-LAB-01 # config system ha
 FGT-LAB-01 (ha) # set group-id 10
 FGT-LAB-01 (ha) # set group-name "NSE-LAB-HA"
 FGT-LAB-01 (ha) # set mode a-p
-FGT-LAB-01 (ha) # set password <HA_CLUSTER_PASSWORD>
+FGT-LAB-01 (ha) # set password <HA-CLUSTER-PASSWORD>
 FGT-LAB-01 (ha) # set hbdev "port4" 50 "port5" 50
 FGT-LAB-01 (ha) # set override disable
 FGT-LAB-01 (ha) # set priority 200

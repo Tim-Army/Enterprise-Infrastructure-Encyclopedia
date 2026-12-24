@@ -281,7 +281,7 @@ free; resources created later are not.
    one solely for this step:
 
    ```bash
-   gcloud projects delete <PROJECT_ID>
+   gcloud projects delete <PROJECT-ID>
    ```
 
 ## Lab Verification

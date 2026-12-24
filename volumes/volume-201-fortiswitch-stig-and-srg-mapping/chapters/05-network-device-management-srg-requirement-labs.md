@@ -49,7 +49,7 @@ Every requirement here has a FortiSwitch setting or a procedure behind it, so th
 
 ## Implementation and Automation
 
-Each lab lists its commands in the order to enter them. Commands come from the crosswalk workbook (FortiSwitchOS 7.6.7 syntax) with the lab's values substituted: server addresses from Chapter 999, VLAN 4 for management, and `<LAB_ADMIN>` for a RADIUS-authenticated administrator. Where the workbook's command differs from the lab's setup (for example UDP syslog in the workbook against TLS in the lab), the lab says which to use.
+Each lab lists its commands in the order to enter them. Commands come from the crosswalk workbook (FortiSwitchOS 7.6.7 syntax) with the lab's values substituted: server addresses from Chapter 999, VLAN 4 for management, and `<LAB-ADMIN>` for a RADIUS-authenticated administrator. Where the workbook's command differs from the lab's setup (for example UDP syslog in the workbook against TLS in the lab), the lab says which to use.
 
 Save evidence in `evidence/<lab>/<date>/` on `admin-201`, as Chapter 999 describes. For every audit lab, copy the log line from both the switch and a log server.
 
@@ -176,9 +176,9 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
    end
    ```
 
-7. Assign the roles: bind `<LAB_ADMIN>` to a profile through `set accprofile`, and a second RADIUS user to the read-only profile. The roles requirement (`SRG-APP-000033-NDM-000212`) is also met through the profile assignments.
+7. Assign the roles: bind `<LAB-ADMIN>` to a profile through `set accprofile`, and a second RADIUS user to the read-only profile. The roles requirement (`SRG-APP-000033-NDM-000212`) is also met through the profile assignments.
 
-**Positive test.** Log in over SSH from `admin-201` as `<LAB_ADMIN>`: the session opens. The read-only user can run `get` and `show` but a `config` change is refused. A second login with the same name from another address is refused.
+**Positive test.** Log in over SSH from `admin-201` as `<LAB-ADMIN>`: the session opens. The read-only user can run `get` and `show` but a `config` change is refused. A second login with the same name from another address is refused.
 
 **Negative test.** From the segment 5 host, try SSH, HTTPS, and Telnet to `10.200.0.91`: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as `admin` from a host not on the trusted list.
 
@@ -233,7 +233,7 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
 
    ```text
    config system global
-       set pre-login-banner "<DOD_NOTICE_AND_CONSENT_BANNER_TEXT>"
+       set pre-login-banner "<DOD-NOTICE-AND-CONSENT-BANNER-TEXT>"
    end
    ```
 
@@ -381,7 +381,7 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
 
    ```text
    config system global
-       set timezone <TIMEZONE_NUMBER>
+       set timezone <TIMEZONE-NUMBER>
    end
    config system ntp
        set ntpsync enable
@@ -396,7 +396,7 @@ Before each lab, confirm the baseline: login through RADIUS, `get system ntp`, a
        set authentication enable
        config ntpserver
            edit 1
-               set server <NTP_IP>
+               set server <NTP-IP>
                set authentication enable
                set key-id <ID>
                set key <KEY>
@@ -594,13 +594,13 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
        next
    end
    config user group
-       edit <ADMIN_GROUP>
+       edit <ADMIN-GROUP>
            set member radius-201
    end
    config system admin
        edit admin-lab
            set remote-auth enable
-           set remote-group <ADMIN_GROUP>
+           set remote-group <ADMIN-GROUP>
            set wildcard enable
    end
    ```
@@ -609,8 +609,8 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
 
    ```text
    config system certificate local
-       edit <CERT_NAME>
-           set scep-url <DOD_CA_SCEP_URL>
+       edit <CERT-NAME>
+           set scep-url <DOD-CA-SCEP-URL>
    end
    ```
 
@@ -650,7 +650,7 @@ Enabling FIPS-CC mode resets the unit and restricts it to approved algorithms. T
    config system automation-action
        edit <ACTION>
            set action-type cli-script
-           set script "execute backup config sftp <FILE> <SFTP_SERVER> <USER> <PASSWORD>"
+           set script "execute backup config sftp <FILE> <SFTP-SERVER> <USER> <PASSWORD>"
    end
    config system automation-stitch
        edit <STITCH>
@@ -751,7 +751,7 @@ These three requirements come from Cisco rules (`CISC-ND-000940`, `CISC-ND-00124
 
 **Positive test.** `ssh admin-lab@10.200.0.91` and `https://10.200.0.91` both work. `nmap -p 22,23,80,443 10.200.0.91` from `admin-201` shows only 22 and 443 open.
 
-**Negative test.** Capture an SSH login with `tcpdump -w replay.pcap` on `attacker-201`, then replay the file with `tcpreplay -i <NIC_ATK> replay.pcap`. The switch does not log anyone in, because each session has its own key and sequence numbers. Try `telnet 10.200.0.91` and `curl http://10.200.0.91`: both are refused.
+**Negative test.** Capture an SSH login with `tcpdump -w replay.pcap` on `attacker-201`, then replay the file with `tcpreplay -i <NIC-ATK> replay.pcap`. The switch does not log anyone in, because each session has its own key and sequence numbers. Try `telnet 10.200.0.91` and `curl http://10.200.0.91`: both are refused.
 
 **Evidence.** The `nmap` result, the capture and the failed replay, and the refused Telnet and HTTP attempts.
 
@@ -785,7 +785,7 @@ This requirement is *Partial*: the hardware checks and storm control are real, b
 
    ```text
    config switch physical-port
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set storm-control-mode override
            config storm-control
                set broadcast enable

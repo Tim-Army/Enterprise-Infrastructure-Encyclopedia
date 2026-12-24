@@ -2790,6 +2790,14 @@ At the owner's request, the STIG Viewer 2 checklist (`fortiswitch_EIE_FortiSwitc
 for STIG Viewer 3 remains, and the README now names it alone. The self-tests of
 `make-ckl.py` and `make-xccdf.py` and `validate.sh` passed after the change.
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 3439 placeholders in 25 files, and changes no
+command. The workbook, the benchmark zip, the checklist, and the interactive page have the
+same change. Placeholders that quote the syntax of a vendor document stay as that document
+writes them. The older records of this chapter keep the form of their date.
+
 ## Validation and Troubleshooting
 
 To check this volume:

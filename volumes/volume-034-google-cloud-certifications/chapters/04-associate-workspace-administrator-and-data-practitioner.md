@@ -116,19 +116,19 @@ curl -sL -A "Mozilla/5.0" https://cloud.google.com/learn/certification \
 
 ```bash
 # BigQuery is the center of Google Cloud's analytics stack
-bq ls --project_id=<PROJECT_ID>
+bq ls --project_id=<PROJECT-ID>
 ```
 
 ```bash
 # Inspect a table's schema and row count before querying it
-bq show --schema --format=prettyjson <PROJECT_ID>:<DATASET>.<TABLE>
+bq show --schema --format=prettyjson <PROJECT-ID>:<DATASET>.<TABLE>
 ```
 
 ```bash
 # A dry run reports bytes scanned without incurring query cost —
 # the single most useful habit in BigQuery work
 bq query --use_legacy_sql=false --dry_run \
-  'SELECT COUNT(*) FROM `<PROJECT_ID>.<DATASET>.<TABLE>`'
+  'SELECT COUNT(*) FROM `<PROJECT-ID>.<DATASET>.<TABLE>`'
 ```
 
 ### Workspace: the admin surface is not gcloud

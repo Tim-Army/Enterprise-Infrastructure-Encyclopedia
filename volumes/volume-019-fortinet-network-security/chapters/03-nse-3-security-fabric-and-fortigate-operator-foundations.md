@@ -206,7 +206,7 @@ FGT-LAB-01 (operator-readonly) # end
 FGT-LAB-01 # config system admin
 FGT-LAB-01 (admin) # edit "operator1"
 FGT-LAB-01 (operator1) # set accprofile "operator-readonly"
-FGT-LAB-01 (operator1) # set password <STRONG_TEMP_PASSWORD>
+FGT-LAB-01 (operator1) # set password <STRONG-TEMP-PASSWORD>
 FGT-LAB-01 (operator1) # next
 FGT-LAB-01 (admin) # end
 ```

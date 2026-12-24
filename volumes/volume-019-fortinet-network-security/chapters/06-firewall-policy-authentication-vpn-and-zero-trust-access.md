@@ -194,7 +194,7 @@ regardless of its own configuration.
 FGT-LAB-01 # config user local
 FGT-LAB-01 (local) # edit "svc-breakglass"
 FGT-LAB-01 (svc-breakglass) # set type password
-FGT-LAB-01 (svc-breakglass) # set passwd <STRONG_PASSWORD>
+FGT-LAB-01 (svc-breakglass) # set passwd <STRONG-PASSWORD>
 FGT-LAB-01 (svc-breakglass) # next
 FGT-LAB-01 (local) # end
 FGT-LAB-01 # config user ldap
@@ -204,7 +204,7 @@ FGT-LAB-01 (CORP-AD) # set cnid "sAMAccountName"
 FGT-LAB-01 (CORP-AD) # set dn "dc=nse-lab,dc=example"
 FGT-LAB-01 (CORP-AD) # set type regular
 FGT-LAB-01 (CORP-AD) # set username "svc-ldap-bind@nse-lab.example"
-FGT-LAB-01 (CORP-AD) # set password <BIND_ACCOUNT_PASSWORD>
+FGT-LAB-01 (CORP-AD) # set password <BIND-ACCOUNT-PASSWORD>
 FGT-LAB-01 (CORP-AD) # next
 FGT-LAB-01 (ldap) # end
 FGT-LAB-01 # config user group
@@ -226,7 +226,7 @@ FGT-LAB-01 (to-Branch02) # set net-device disable
 FGT-LAB-01 (to-Branch02) # set proposal aes256-sha256
 FGT-LAB-01 (to-Branch02) # set dhgrp 14
 FGT-LAB-01 (to-Branch02) # set remote-gw 198.51.100.50
-FGT-LAB-01 (to-Branch02) # set psksecret <STRONG_PRESHARED_KEY>
+FGT-LAB-01 (to-Branch02) # set psksecret <STRONG-PRESHARED-KEY>
 FGT-LAB-01 (to-Branch02) # next
 FGT-LAB-01 (phase1-interface) # end
 FGT-LAB-01 # config vpn ipsec phase2-interface

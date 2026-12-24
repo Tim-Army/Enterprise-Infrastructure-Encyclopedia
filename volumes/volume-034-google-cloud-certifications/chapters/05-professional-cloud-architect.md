@@ -111,7 +111,7 @@ be blocked by an organization policy.
 
 ```bash
 gcloud organizations list
-gcloud resource-manager folders list --organization=<ORG_ID>
+gcloud resource-manager folders list --organization=<ORG-ID>
 gcloud projects list --format='table(projectId, parent.type, parent.id)'
 ```
 
@@ -119,27 +119,27 @@ gcloud projects list --format='table(projectId, parent.type, parent.id)'
 
 ```bash
 # Enable a host project, then attach a service project
-gcloud compute shared-vpc enable <HOST_PROJECT_ID>
-gcloud compute shared-vpc associated-projects add <SERVICE_PROJECT_ID> \
-  --host-project <HOST_PROJECT_ID>
+gcloud compute shared-vpc enable <HOST-PROJECT-ID>
+gcloud compute shared-vpc associated-projects add <SERVICE-PROJECT-ID> \
+  --host-project <HOST-PROJECT-ID>
 ```
 
 ```bash
 # Confirm the association from the host side
-gcloud compute shared-vpc list-associated-resources <HOST_PROJECT_ID>
+gcloud compute shared-vpc list-associated-resources <HOST-PROJECT-ID>
 ```
 
 ### Organization policy: a guardrail IAM cannot express
 
 ```bash
 # List effective constraints on a project
-gcloud resource-manager org-policies list --project=<PROJECT_ID>
+gcloud resource-manager org-policies list --project=<PROJECT-ID>
 ```
 
 ```bash
 # Deny external IPs on VM instances — a guardrail that binds even Owners
 gcloud resource-manager org-policies deny \
-  compute.vmExternalIpAccess all --project=<PROJECT_ID>
+  compute.vmExternalIpAccess all --project=<PROJECT-ID>
 ```
 
 ## Validation and Troubleshooting

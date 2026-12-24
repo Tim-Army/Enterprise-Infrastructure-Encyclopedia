@@ -381,7 +381,7 @@ for CI smoke tests that must not depend on live cloud credentials.
   programmatically before apply ([Chapter 05](05-automation-pipelines-testing-and-policy-gates.md)).
 - **`Error: Error acquiring the state lock`.** Another run holds the lock.
   Confirm no other apply is genuinely in progress (check the CI run queue)
-  before ever running `terraform force-unlock <LOCK_ID>` — force-unlocking
+  before ever running `terraform force-unlock <LOCK-ID>` — force-unlocking
   during a live apply is a common cause of state corruption.
 - **State drift.** Real infrastructure was changed outside Terraform (a
   console click, another tool). `terraform plan` after a refresh shows the

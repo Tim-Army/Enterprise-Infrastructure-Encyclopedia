@@ -219,7 +219,7 @@ deployment.
     "esxi": {
       "hostname": "esxi01.corp.example",
       "username": "root",
-      "password": "<ESXI_ROOT_PASSWORD>",
+      "password": "<ESXI-ROOT-PASSWORD>",
       "deployment_network": "VM Network",
       "datastore": "ds-vmfs6-tier1"
     },
@@ -238,12 +238,12 @@ deployment.
       "dns_servers": ["10.10.10.10"]
     },
     "os": {
-      "password": "<APPLIANCE_ROOT_PASSWORD>",
+      "password": "<APPLIANCE-ROOT-PASSWORD>",
       "ntp_servers": "10.10.10.10,10.10.10.11",
       "ssh_enable": true
     },
     "sso": {
-      "password": "<SSO_ADMINISTRATOR_PASSWORD>",
+      "password": "<SSO-ADMINISTRATOR-PASSWORD>",
       "domain_name": "vsphere.local"
     }
   },
@@ -271,7 +271,7 @@ Add-LDAPIdentitySource -Name "corp.example" `
   -PrimaryUrl "ldaps://dc01.corp.example:636" `
   -BaseDNUsers "OU=Users,DC=corp,DC=example" `
   -BaseDNGroups "OU=Groups,DC=corp,DC=example" `
-  -Username "svc-vcenter-ldap@corp.example" -Password "<SERVICE_ACCOUNT_PASSWORD>"
+  -Username "svc-vcenter-ldap@corp.example" -Password "<SERVICE-ACCOUNT-PASSWORD>"
 ```
 
 ### Configuring identity federation with an external OIDC provider
@@ -279,7 +279,7 @@ Add-LDAPIdentitySource -Name "corp.example" `
 ```powershell
 # PowerCLI: configure vCenter Server identity federation against an OIDC provider
 New-IdentityFederationConfig -IssuerUrl "https://idp.corp.example/oauth2/default" `
-  -ClientId "<OIDC_CLIENT_ID>" -ClientSecret "<OIDC_CLIENT_SECRET>" `
+  -ClientId "<OIDC-CLIENT-ID>" -ClientSecret "<OIDC-CLIENT-SECRET>" `
   -OrgId "corp-vsphere"
 ```
 
@@ -305,7 +305,7 @@ New-VCHAClusterConfiguration -DeploymentType "Automatic" `
 # on-demand file-based backup to a remote SFTP target
 /opt/vmware/appliance/bin/backup.py \
   --location "sftp://backup01.corp.example/vcenter-backups/" \
-  --username backupsvc --password '<BACKUP_TARGET_PASSWORD>' \
+  --username backupsvc --password '<BACKUP-TARGET-PASSWORD>' \
   --comment "Pre-upgrade backup, 2026-07-18"
 ```
 

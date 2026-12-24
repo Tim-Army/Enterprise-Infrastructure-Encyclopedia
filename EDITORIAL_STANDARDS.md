@@ -25,7 +25,7 @@
   [SOFTWARE_VERSIONS.md](SOFTWARE_VERSIONS.md); do not imply a command or UI
   path is timeless.
 - Code and CLI examples must be complete enough to run as shown, with
-  placeholders clearly marked (for example `<VLAN_ID>`).
+  placeholders clearly marked (for example `<VLAN-ID>`).
 - Do not reproduce proprietary certification exam questions or licensed
   vendor courseware; describe blueprint domains and point to the official
   source instead.

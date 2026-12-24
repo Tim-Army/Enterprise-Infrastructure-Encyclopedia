@@ -171,10 +171,10 @@ VCP-CO (2V0-32.24)                  | 9 + Aria stack lab    |
 # inventory over the REST API, then practice explaining *why* each
 # object is configured as it is — a design-judgment drill, not a
 # config walkthrough. Replace host/credentials with your lab values.
-curl -k -s -u 'admin:<AVI_ADMIN_PASSWORD>' \
+curl -k -s -u 'admin:<AVI-ADMIN-PASSWORD>' \
   https://avi-controller.corp.example/api/virtualservice | \
   jq '.results[] | {name, enabled, services}'
-curl -k -s -u 'admin:<AVI_ADMIN_PASSWORD>' \
+curl -k -s -u 'admin:<AVI-ADMIN-PASSWORD>' \
   https://avi-controller.corp.example/api/pool | \
   jq '.results[] | {name, lb_algorithm, health_monitor_refs}'
 ```
@@ -186,7 +186,7 @@ curl -k -s -u 'admin:<AVI_ADMIN_PASSWORD>' \
 # treating PCS preparation as done. Pull the DFW policy and rule
 # inventory from NSX Manager (as in Chapter 8) and verify a
 # default-deny plus scoped-allow structure exists.
-curl -k -s -u 'admin:<NSX_ADMIN_PASSWORD>' \
+curl -k -s -u 'admin:<NSX-ADMIN-PASSWORD>' \
   https://nsx-vip.corp.example/policy/api/v1/infra/domains/default/security-policies | \
   jq '.results[] | {display_name, category}'
 ```

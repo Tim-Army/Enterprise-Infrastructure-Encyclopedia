@@ -119,8 +119,8 @@ property of the controller, not of the switch:
 
 | Controller | FortiLink interface today | FortiLink LAG / dual-homed / MCLAG FortiLink | Why |
 | --- | --- | --- | --- |
-| **C1** with the factory `fortilink` interface of type `aggregate` | Aggregate (Chapter 02 used it as `<FL_PORT>` if it existed) | **Hands-on.** Add a second member (or cable one that is already a member) | Adding a member to an existing aggregate keeps every reference (VLAN interfaces, DHCP servers, zone, policies) in place |
-| **C1** with a plain physical `<FL_PORT>`, or a factory `fortilink` of type hardware switch | Physical port or hardware switch | **Read-and-predict** | A physical interface cannot become an aggregate; you would have to build a new aggregate FortiLink interface and move every object that refers to the old one (the five lab VLAN interfaces and their DHCP servers, the auto-created VLANs, `FSW-LAN`, P1, P2). This volume does not do that. A hardware switch has no split interface |
+| **C1** with the factory `fortilink` interface of type `aggregate` | Aggregate (Chapter 02 used it as `<FL-PORT>` if it existed) | **Hands-on.** Add a second member (or cable one that is already a member) | Adding a member to an existing aggregate keeps every reference (VLAN interfaces, DHCP servers, zone, policies) in place |
+| **C1** with a plain physical `<FL-PORT>`, or a factory `fortilink` of type hardware switch | Physical port or hardware switch | **Read-and-predict** | A physical interface cannot become an aggregate; you would have to build a new aggregate FortiLink interface and move every object that refers to the old one (the five lab VLAN interfaces and their DHCP servers, the auto-created VLANs, `FSW-LAN`, P1, P2). This volume does not do that. A hardware switch has no split interface |
 | **C2** (FGT-1 evaluation) | `port3`, physical | **Read-and-predict** | A second FortiLink port would be a fourth interface; the evaluation allows three (Chapter 01) |
 | **C3** (licensed FortiGate-VM) | `port4`, physical | **Read-and-predict** | The same rebuild as a physical C1 port. In addition, the references used for this volume do not say whether FortiOS 7.6 on a FortiGate-VM builds an 802.3ad aggregate with LACP, and Chapter 02's `vmbrFL` bridge forwards LLDP only (`group_fwd_mask` 16384): LACP frames go to `01:80:C2:00:00:02`, and the Linux bridge code does not allow the low three group-address bits (STP, pause, slow protocols) to be set in `group_fwd_mask`. A C3 FortiLink LAG would need two passed-through NIC ports and an aggregate rebuilt from scratch |
 
@@ -217,20 +217,20 @@ uses `port4` for the S1 ISL.
 
 Chapter 01's reserved ports stay untouched: `port1` and `port2` (endpoints, with
 BPDU guard since Chapter 05), `port5` and `port6` (loop cable, still loose at one
-end), `<FSW_FL_PORT>`, and `port3` (temporary in-band management on models
+end), `<FSW-FL-PORT>`, and `port3` (temporary in-band management on models
 without a MGMT port). The new cables:
 
 | Placeholder | Use | S1 FS-108F | S2 FS-124F | S3 FS-224E | S3 FS-248E |
 | --- | --- | --- | --- | --- | --- |
-| `<FL_PORT2>` | C1 only: the second member of the `fortilink` aggregate | A member of `fortilink` not yet cabled, or a free port removed from the `lan` hardware switch | same | same | same |
-| `<FSW_FL_PORT2>` | Second FortiLink port on `FSW-A` (Lab 6.1) | `port8` | `port22` | `port22` | `port46` |
-| `<ISL_PORT>` | `FSW-A` end of the ISL to the second switch | `port4` | `port23` | `port23` | `port23` |
-| `<FSWB_ISL_PORT>` | Second switch end of the ISL; a default auto-FortiLink port of that model (Chapter 02 table) | — | — | `port23` | `port47` |
-| `port24` / `<FSWB_ICL_PORT2>` | Second ICL link (Lab 6.3, S3 only) | — | — | `port24` / `port24` | `port24` / `port48` |
-| `<FSWB_FL_PORT>` | C1 only: `FSW-B` end of the dual-homed FortiLink (Labs 6.2, 6.3) | — | — | `port21` | `port45` |
+| `<FL-PORT2>` | C1 only: the second member of the `fortilink` aggregate | A member of `fortilink` not yet cabled, or a free port removed from the `lan` hardware switch | same | same | same |
+| `<FSW-FL-PORT2>` | Second FortiLink port on `FSW-A` (Lab 6.1) | `port8` | `port22` | `port22` | `port46` |
+| `<ISL-PORT>` | `FSW-A` end of the ISL to the second switch | `port4` | `port23` | `port23` | `port23` |
+| `<FSWB-ISL-PORT>` | Second switch end of the ISL; a default auto-FortiLink port of that model (Chapter 02 table) | — | — | `port23` | `port47` |
+| `port24` / `<FSWB-ICL-PORT2>` | Second ICL link (Lab 6.3, S3 only) | — | — | `port24` / `port24` | `port24` / `port48` |
+| `<FSWB-FL-PORT>` | C1 only: `FSW-B` end of the dual-homed FortiLink (Labs 6.2, 6.3) | — | — | `port21` | `port45` |
 
 On S1 or S2, a second switch of any model can be the ISL peer in Lab 6.2: cable
-`<ISL_PORT>` to one of that model's default auto-FortiLink ports (FortiLink
+`<ISL-PORT>` to one of that model's default auto-FortiLink ports (FortiLink
 Guide 7.6.7, pp. 30–31). Every port pair above must match in media and speed.
 
 ### Keep the second switch in the region
@@ -258,13 +258,13 @@ is a mismatched pair: it may work, but it is unsupported, so record it as such.
 
 | Object | Kept | Why |
 | --- | --- | --- |
-| S3: `FSW-B` (`<FSWB_SN>`) authorized, description `FSW-B lab-174`, profile `fsw-174-prof`, same build as `FSW-A` | Yes | Later chapters may use the pair (FortiLink-mode ACLs and IP source guard in Chapter 08) |
-| S3: ICL between `FSW-A` `port23`/`port24` and `FSW-B` `<FSWB_ISL_PORT>`/`<FSWB_ICL_PORT2>`, ports on `default-auto-mclag-icl` | Yes | The MCLAG peer group is the S3 baseline |
+| S3: `FSW-B` (`<FSWB-SN>`) authorized, description `FSW-B lab-174`, profile `fsw-174-prof`, same build as `FSW-A` | Yes | Later chapters may use the pair (FortiLink-mode ACLs and IP source guard in Chapter 08) |
+| S3: ICL between `FSW-A` `port23`/`port24` and `FSW-B` `<FSWB-ISL-PORT>`/`<FSWB-ICL-PORT2>`, ports on `default-auto-mclag-icl` | Yes | The MCLAG peer group is the S3 baseline |
 | S3: `FSW-B` in region `lab-174` revision 1; `FSW-A` instance 1 root | Yes | Chapter 07 keeps its VLANs in instance 1 |
 | MCLAG test trunk `mclag-ep-174` | No | Lab 6.3 deletes it |
 | C1: second FortiLink member and the dual-homed cable | No | Lab 6.3's rollback returns FortiLink to one cable; Chapter 12's fault clinic and teardown start from one link |
 | S1 or S2: a borrowed second switch | No | Lab 6.2 retires it; later chapters use one switch |
-| `FSW-A` ports `port1`–`port6`, `<FSW_FL_PORT>` | Unchanged | As Chapter 05 left them |
+| `FSW-A` ports `port1`–`port6`, `<FSW-FL-PORT>` | Unchanged | As Chapter 05 left them |
 
 No firewall policy, route, or FortiGate interface is added, so the C2 budget is
 unchanged (P1 and P2 used, P3 free). On C1 the aggregate gains a member for the
@@ -280,7 +280,7 @@ physical graph; each switch shows its own trunks:
 ```text
 FGT # execute switch-controller get-conn-status
 FGT # execute switch-controller get-physical-conn standard port3
-FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH_SN>
+FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH-SN>
 FSW # diagnose switch trunk summary
 ```
 
@@ -395,7 +395,7 @@ standard} <FortiLink_interface>` (p. 181).
 
 ## Hands-On Lab
 
-**Shared prerequisites.** Chapter 05 complete: `<SWITCH_SN>` (`FSW-A`)
+**Shared prerequisites.** Chapter 05 complete: `<SWITCH-SN>` (`FSW-A`)
 `Authorized/Up` at `10.255.1.2` with `fsw-174-prof`; region `lab-174` revision 1,
 instance 1 = the four `FSW-LAN` VLANs with priority 16384 on `FSW-A`; `port1` and
 `port2` with BPDU guard; the loop cable in `port5` only. S3: `FSW-B` upgraded in
@@ -407,10 +407,10 @@ Track 2: the Lab 2.2 pre-provisioning outcome. **Cost:** patch cables; a second
 switch only if you add one.
 
 As in earlier chapters, `FGT #` is the controller on any option, and blocks
-written for `port3` apply to C3 with `port4` and to C1 with `<FL_PORT>` (the
-factory `fortilink` interface if you used it). `<SWITCH_SN>` is `FSW-A`'s serial;
-`<FSWB_SN>` is the second switch's serial; port placeholders are in Design
-Considerations. On Track 2, `<SWITCH_SN>` is `S248EPTF18000000`. Before the first
+written for `port3` apply to C3 with `port4` and to C1 with `<FL-PORT>` (the
+factory `fortilink` interface if you used it). `<SWITCH-SN>` is `FSW-A`'s serial;
+`<FSWB-SN>` is the second switch's serial; port placeholders are in Design
+Considerations. On Track 2, `<SWITCH-SN>` is `S248EPTF18000000`. Before the first
 change, back up the controller:
 
 ```text
@@ -424,11 +424,11 @@ setting; on a controller with an aggregate FortiLink interface, add a second
 FortiLink link to `FSW-A`, prove that FortiLink survives the loss of either link,
 and show why the split interface must be off when both links reach one switch.
 
-**Platform notes:** Hands-on on **C1 whose `<FL_PORT>` is the factory `fortilink`
+**Platform notes:** Hands-on on **C1 whose `<FL-PORT>` is the factory `fortilink`
 interface of type `aggregate`**, with S1, S2, or S3 (on S3, `FSW-A`). Step 1 runs
 on every controller. C1 with a physical port or a hardware-switch `fortilink`,
 C2 (interface cap), and C3 (physical `port4`; see "What each controller option
-can build") use the read-and-predict steps. Switch ports: `<FSW_FL_PORT2>` is
+can build") use the read-and-predict steps. Switch ports: `<FSW-FL-PORT2>` is
 `port8` (S1), `port22` (S2, FS-224E), or `port46` (FS-248E). Track 2:
 read-and-predict.
 
@@ -448,23 +448,23 @@ read-and-predict.
    says. If `type` is not `aggregate`, stop here and do the read-and-predict
    steps: the rest of this lab needs an aggregate.
 
-2. C1 with an aggregate: choose `<FL_PORT2>`. If `member` already lists a second
+2. C1 with an aggregate: choose `<FL-PORT2>`. If `member` already lists a second
    port that is not cabled (some models ship with two), use it and skip to
    step 3. Otherwise take a free port out of the `lan` hardware switch and add it
    to the aggregate; `set member` replaces the list, so name the existing member
-   (`<FL_MEMBER1>`) too:
+   (`<FL-MEMBER1>`) too:
 
    ```text
    FGT # config system virtual-switch
    edit "lan"
    config port
-   delete <FL_PORT2>
+   delete <FL-PORT2>
    end
    next
    end
    FGT # config system interface
    edit "fortilink"
-   set member <FL_MEMBER1> <FL_PORT2>
+   set member <FL-MEMBER1> <FL-PORT2>
    next
    end
    ```
@@ -481,7 +481,7 @@ read-and-predict.
    end
    ```
 
-4. Start the ping from endpoint A. Cable `<FL_PORT2>` to `<FSW_FL_PORT2>` on
+4. Start the ping from endpoint A. Cable `<FL-PORT2>` to `<FSW-FL-PORT2>` on
    `FSW-A`. Wait one minute, then read both ends (`diagnose netlink aggregate` is
    printed by the guide, p. 88, without output; its syntax is from the FortiOS
    8.0.1 CLI Reference, cross-check):
@@ -501,9 +501,9 @@ read-and-predict.
    `Authorized/Up`. Record the aggregate's member states and whether the ping
    lost any replies.
 
-5. Pull the original link: unplug `<FL_MEMBER1>`'s cable at the FortiGate, wait 30
+5. Pull the original link: unplug `<FL-MEMBER1>`'s cable at the FortiGate, wait 30
    seconds, read the same three commands, then plug it back in. Repeat with
-   `<FL_PORT2>`. **Expected:** the switch stays `Authorized/Up`, the trunk drops
+   `<FL-PORT2>`. **Expected:** the switch stays `Authorized/Up`, the trunk drops
    to `up(1/2)` and returns, and the ping loses at most a few replies. Record the
    gap each time.
 
@@ -544,10 +544,10 @@ switch trunk shows one active port, and `fortilink-backup-link` changes. Then se
 `fortilink-split-interface disable` again. Track 2: prediction 1.
 
 **Rollback:** On S3 with C1, keep the aggregate and the second cable for Lab 6.2.
-Otherwise unplug `<FL_PORT2>`, set `member` back to the value recorded in step 1,
+Otherwise unplug `<FL-PORT2>`, set `member` back to the value recorded in step 1,
 set `fortilink-split-interface` back to the recorded value, and, if you took
-`<FL_PORT2>` from `lan`, add it back under `config system virtual-switch`,
-`edit "lan"`, `config port`, `edit <FL_PORT2>`; or restore
+`<FL-PORT2>` from `lan`, add it back under `config system virtual-switch`,
+`edit "lan"`, `config port`, `edit <FL-PORT2>`; or restore
 `fgt-pre-6-1-174.conf`.
 
 **Lab verified by:** *pending*
@@ -564,7 +564,7 @@ to both switches with the split interface.
 with a second switch of any model running FortiSwitchOS 7.6.x, otherwise
 read-and-predict. Auto topology is chain in both matrix columns. C2 and C3 add no
 interface: the second switch is reached through `FSW-A`. Step 9 (dual-homed
-FortiLink) only on C1 with an aggregate (Lab 6.1). `<ISL_PORT>` is `port4` (S1)
+FortiLink) only on C1 with an aggregate (Lab 6.1). `<ISL-PORT>` is `port4` (S1)
 or `port23` (S2, S3). Track 2: read-and-predict.
 
 **Track 1:**
@@ -577,29 +577,29 @@ or `port23` (S2, S3). Track 2: read-and-predict.
    FSW # get system status
    ```
 
-   Record `Serial-Number` (`<FSWB_SN>`), `Version`, and `Model name`. The second
+   Record `Serial-Number` (`<FSWB-SN>`), `Version`, and `Model name`. The second
    switch must be at factory defaults (Lab 2.4 step 9); if it is not, run
    `execute factoryreset` and set the admin password again.
 
 2. Before cabling, predict what `get-conn-status` will show a few minutes after
-   the ISL comes up. **Answer:** a second row, `<FSWB_SN>`, `Discovered/Down`,
+   the ISL comes up. **Answer:** a second row, `<FSWB-SN>`, `Discovered/Down`,
    FLAG `2`, VERSION and ADDRESS `N/A`: after `FSW-A` is in FortiLink mode every
    port is enabled for FortiLink, so the new switch forms an ISL and is
    discovered by the FortiGate (FortiLink Guide 7.6.7, p. 31), and automatic
    authorization is off in this volume (Chapter 02).
 
-3. Cable `FSW-A` `<ISL_PORT>` to the second switch's `<FSWB_ISL_PORT>` (a default
+3. Cable `FSW-A` `<ISL-PORT>` to the second switch's `<FSWB-ISL-PORT>` (a default
    auto-FortiLink port of that model). Wait three minutes and read:
 
    ```text
    FGT # execute switch-controller get-conn-status
    FSW # diagnose switch trunk summary
-   FSW # get switch lldp auto-isl-status <ISL_PORT>
+   FSW # get switch lldp auto-isl-status <ISL-PORT>
    ```
 
    Run the two `FSW #` commands on `FSW-A`. Predict the new trunk's mode and
    name. **Answer:** mode `lacp-active(auto-isl)`, `up(1/1)`, named, if it follows
-   the documented examples, after `<FSWB_SN>` without its first three characters
+   the documented examples, after `<FSWB-SN>` without its first three characters
    plus `-0` (pp. 48, 381). Record the actual name.
 
 4. Authorize the second switch, give it a description, and bind the lab's
@@ -608,7 +608,7 @@ or `port23` (S2, S3). Track 2: read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <FSWB_SN>
+   edit <FSWB-SN>
    set description "FSW-B lab-174"
    set switch-profile "fsw-174-prof"
    set fsw-wan1-admin enable
@@ -624,7 +624,7 @@ or `port23` (S2, S3). Track 2: read-and-predict.
    FGT # execute dhcp lease-list port3
    ```
 
-   Record `FSW-B`'s address as `<FSWB_IP>`. The documentation does not say which
+   Record `FSW-B`'s address as `<FSWB-IP>`. The documentation does not say which
    lease it takes; Chapter 01 expects the next one. Compare your table with the
    guide's four-switch stack (p. 345), where every switch below the first is
    listed under the same FortiLink interface with its own address.
@@ -635,14 +635,14 @@ or `port23` (S2, S3). Track 2: read-and-predict.
 
    ```text
    FGT # execute switch-controller switch-software list-available
-   FGT # execute switch-controller switch-software upgrade <FSWB_SN> <IMAGE_NAME>
+   FGT # execute switch-controller switch-software upgrade <FSWB-SN> <IMAGE-NAME>
    FGT # execute switch-controller get-upgrade-status
    ```
 
 7. Check the spanning tree from both switches:
 
    ```text
-   FGT # diagnose switch-controller switch-info stp <FSWB_SN> 1
+   FGT # diagnose switch-controller switch-info stp <FSWB-SN> 1
    FSW # diagnose stp mst-config list
    ```
 
@@ -659,19 +659,19 @@ or `port23` (S2, S3). Track 2: read-and-predict.
 
    ```text
    FGT # execute switch-controller get-physical-conn standard port3
-   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH_SN>
-   FGT # get switch-controller managed-switch <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH-SN>
+   FGT # get switch-controller managed-switch <SWITCH-SN>
    ```
 
-   In the last output, find `<ISL_PORT>` under `ports` and record the read-only
+   In the last output, find `<ISL-PORT>` under `ports` and record the read-only
    fields `isl-local-trunk-name`, `isl-peer-device-name`, and
    `isl-peer-port-name` (FortiOS 7.6.0 CLI Reference). The GUI's **Topology**
    view under **WiFi & Switch Controller > Managed FortiSwitches** draws the two
    switches as a two-tier stack.
 
 9. **C1 with an aggregate, second switch present:** dual-home FortiLink. Unplug
-   the `<FL_PORT2>` cable from `FSW-A`, enable the split interface **first**, then
-   cable `<FL_PORT2>` to `<FSWB_FL_PORT>` on `FSW-B`:
+   the `<FL-PORT2>` cable from `FSW-A`, enable the split interface **first**, then
+   cable `<FL-PORT2>` to `<FSWB-FL-PORT>` on `FSW-B`:
 
    ```text
    FGT # config system interface
@@ -726,7 +726,7 @@ or `port23` (S2, S3). Track 2: read-and-predict.
    each of two switches with an ISL between them, no MCLAG) needs. **Answer:**
    `fortilink-split-interface enable` with `lacp-mode active` (p. 58).
 
-**Expected result:** Track 1: the ISL formed on `<ISL_PORT>`; `<FSWB_SN>` went from
+**Expected result:** Track 1: the ISL formed on `<ISL-PORT>`; `<FSWB-SN>` went from
 `Discovered/Down` to `Authorized/Up` with description `FSW-B lab-174` and profile
 `fsw-174-prof`, on `FSW-A`'s build; both switches show region `lab-174` revision 1
 with the same digest, and `FSW-A` is instance 1 root; C1 with an aggregate:
@@ -734,15 +734,15 @@ dual-homed FortiLink with one active and one standby link, failover recorded.
 Track 2: the predictions are answered.
 
 **Negative test:** Show that the LLDP profile decides whether an ISL forms. If you
-did step 9, first undo it (unplug `<FL_PORT2>` from `FSW-B`), so that `FSW-B`'s
+did step 9, first undo it (unplug `<FL-PORT2>` from `FSW-B`), so that `FSW-B`'s
 only path is the ISL. With the ping running only as a reference, set `FSW-A`'s
 ISL port to the `default` profile:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
-edit "<ISL_PORT>"
+edit "<ISL-PORT>"
 set lldp-profile "default"
 next
 end
@@ -759,9 +759,9 @@ summary` on `FSW-A` and `FSW-B` to go `Authorized/Down`. Then set
 **Rollback:** S3: keep `FSW-B` for Lab 6.3; keep step 9's cabling on C1. S1 or S2
 with a borrowed switch: if you did step 9, set the aggregate back as in Lab 6.1's
 rollback; then retire the second switch as in Lab 3.5 steps 2 and 4
-(`execute switch-controller switch-action set-standalone <FSWB_SN>`, then set
-`fsw-wan1-admin disable` and `delete <FSWB_SN>`), unplug the ISL cable, and
-remove `<FSWB_SN>` from `disable-discovery` if the controller added it. Or restore
+(`execute switch-controller switch-action set-standalone <FSWB-SN>`, then set
+`fsw-wan1-admin disable` and `delete <FSWB-SN>`), unplug the ISL cable, and
+remove `<FSWB-SN>` from `disable-discovery` if the controller added it. Or restore
 `fgt-pre-6-2-174.conf` and unplug the second switch.
 
 **Lab verified by:** *pending*
@@ -779,7 +779,7 @@ Series column, dash in 1xxE/1xxF), with C1, C2, or C3; S1 and S2 use the
 read-and-predict steps. Step 7 (FortiLink MCLAG) only on C1 with an aggregate and
 Lab 6.2 step 9 done. Tiered MCLAG needs at least four MCLAG-capable switches and
 is read-and-predict on every option. Second ICL link: `FSW-A` `port24` to
-`<FSWB_ICL_PORT2>` (`port24` on an FS-224E, `port48` on an FS-248E). Track 2:
+`<FSWB-ICL-PORT2>` (`port24` on an FS-224E, `port48` on an FS-248E). Track 2:
 read-and-predict.
 
 **Track 1:**
@@ -792,7 +792,7 @@ read-and-predict.
    FGT # execute switch-controller get-conn-status
    ```
 
-2. Add the second link. Cable `FSW-A` `port24` to `FSW-B` `<FSWB_ICL_PORT2>` and read
+2. Add the second link. Cable `FSW-A` `port24` to `FSW-B` `<FSWB-ICL-PORT2>` and read
    `FSW-A`'s trunks:
 
    ```text
@@ -819,7 +819,7 @@ read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port23"
    set lldp-profile "default-auto-mclag-icl"
@@ -831,12 +831,12 @@ read-and-predict.
    next
    end
    FGT # config switch-controller managed-switch
-   edit <FSWB_SN>
+   edit <FSWB-SN>
    config ports
-   edit "<FSWB_ISL_PORT>"
+   edit "<FSWB-ISL-PORT>"
    set lldp-profile "default-auto-mclag-icl"
    next
-   edit "<FSWB_ICL_PORT2>"
+   edit "<FSWB-ICL-PORT2>"
    set lldp-profile "default-auto-mclag-icl"
    next
    end
@@ -879,7 +879,7 @@ read-and-predict.
 
    **Answer:** a trunk name (the guide's 3032E example uses `_FlInK1_ICL0_`,
    p. 99), `icl-ports` listing `FSW-A`'s ports 23–24, `local-serial-number`
-   `<SWITCH_SN>`, `peer-serial-number` `<FSWB_SN>`, keepalive interval 1 and
+   `<SWITCH-SN>`, `peer-serial-number` `<FSWB-SN>`, keepalive interval 1 and
    timeout 60, and a `split-brain` line (the example shows `Normal`; the guide's
    example with protection off shows `Disabled`, p. 99, so expect `Disabled`
    with the default `mclag-split-brain-detect disable`). In the trunk summary,
@@ -891,7 +891,7 @@ read-and-predict.
 6. Check spanning tree across the peer group:
 
    ```text
-   FGT # diagnose switch-controller switch-info stp <FSWB_SN> 1
+   FGT # diagnose switch-controller switch-info stp <FSWB-SN> 1
    FSW # diagnose stp instance list 1
    FSW # diagnose stp mst-config list
    ```
@@ -926,7 +926,7 @@ read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "mclag-ep-174"
    set type trunk
@@ -938,7 +938,7 @@ read-and-predict.
    next
    end
    FGT # config switch-controller managed-switch
-   edit <FSWB_SN>
+   edit <FSWB-SN>
    config ports
    edit "mclag-ep-174"
    set type trunk
@@ -1027,9 +1027,9 @@ Plug it back in. Track 2: prediction 1.
 
 **Rollback:** Delete the test trunk on both switches (`config ports`,
 `delete "mclag-ep-174"` under each switch's entry). C1 with an aggregate: enable
-the split interface **first**, then unplug `<FL_PORT2>` from `FSW-B`, set `member`
+the split interface **first**, then unplug `<FL-PORT2>` from `FSW-B`, set `member`
 back to the value recorded in Lab 6.1 step 1, set `fortilink-split-interface`
-back to the recorded value, and return `<FL_PORT2>` to `lan` if you took it from
+back to the recorded value, and return `<FL-PORT2>` to `lan` if you took it from
 there. Keep the ICL and `FSW-B`. To dissolve the peer group as well, set the four
 ICL ports back to `lldp-profile "default-auto-isl"` and record whether the trunk
 returns to `auto-isl` mode; or restore `fgt-pre-6-3-174.conf` (which predates the

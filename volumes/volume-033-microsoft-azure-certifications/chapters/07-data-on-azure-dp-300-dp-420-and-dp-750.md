@@ -128,7 +128,7 @@ az sql server create -g rg-dp300-lab -n sqlsrv-dp300-$RANDOM \
 
 ```bash
 # Verify the tier actually provisioned, rather than the tier intended
-az sql db list -g rg-dp300-lab --server <SERVER_NAME> \
+az sql db list -g rg-dp300-lab --server <SERVER-NAME> \
   --query '[].{name:name, tier:sku.tier, capacity:sku.capacity, status:status}' -o table
 ```
 

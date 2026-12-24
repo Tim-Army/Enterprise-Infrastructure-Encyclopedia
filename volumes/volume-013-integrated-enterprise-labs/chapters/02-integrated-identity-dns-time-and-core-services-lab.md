@@ -109,7 +109,7 @@ Install-ADDSForest `
   -DomainName "corp.meridian.example" `
   -DomainNetbiosName "CORP" `
   -InstallDns:$true `
-  -SafeModeAdministratorPassword (ConvertTo-SecureString "<DSRM_PASSWORD>" -AsPlainText -Force) `
+  -SafeModeAdministratorPassword (ConvertTo-SecureString "<DSRM-PASSWORD>" -AsPlainText -Force) `
   -Force:$true
 ```
 
@@ -122,7 +122,7 @@ Install-ADDSDomainController `
   -DomainName "corp.meridian.example" `
   -InstallDns:$true `
   -Credential (Get-Credential CORP\Administrator) `
-  -SafeModeAdministratorPassword (ConvertTo-SecureString "<DSRM_PASSWORD>" -AsPlainText -Force) `
+  -SafeModeAdministratorPassword (ConvertTo-SecureString "<DSRM-PASSWORD>" -AsPlainText -Force) `
   -Force:$true
 ```
 
@@ -155,7 +155,7 @@ Add-DhcpServerv4Scope -Name "VLAN120-User" -StartRange 10.13.20.50 `
   -EndRange 10.13.20.200 -SubnetMask 255.255.255.0 -State Active
 Add-DhcpServerv4Failover -Name "dc01-dc02-vlan120" -ScopeId 10.13.20.0 `
   -PartnerServer dc02.corp.meridian.example -LoadBalancePercent 50 `
-  -SharedSecret "<FAILOVER_SECRET>"
+  -SharedSecret "<FAILOVER-SECRET>"
 ```
 
 Join `linux01` to the domain (RHEL/Ubuntu; package name varies by

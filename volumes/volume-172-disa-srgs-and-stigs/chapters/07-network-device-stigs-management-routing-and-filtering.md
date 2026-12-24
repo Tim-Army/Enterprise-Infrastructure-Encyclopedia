@@ -124,10 +124,10 @@ line vty 0 31
 !
 ip ssh version 2
 banner login ^C
-<APPROVED_LOGON_BANNER_TEXT>
+<APPROVED-LOGON-BANNER-TEXT>
 ^C
-logging host <SYSLOG_SERVER_1_IP>
-logging host <SYSLOG_SERVER_2_IP>
+logging host <SYSLOG-SERVER-1-IP>
+logging host <SYSLOG-SERVER-2-IP>
 ntp authenticate
 ```
 
@@ -148,7 +148,7 @@ config system password-policy
 end
 config log syslogd setting
     set status enable
-    set server <SYSLOG_SERVER_IP>
+    set server <SYSLOG-SERVER-IP>
 end
 ```
 

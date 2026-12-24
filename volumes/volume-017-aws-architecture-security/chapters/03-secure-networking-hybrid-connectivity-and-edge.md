@@ -650,8 +650,8 @@ Reachability Analyzer itself bills per analysis run at a small flat fee.
        /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \
        --query 'Parameters[0].Value' --output text)" \
      --instance-type t3.micro \
-     --subnet-id <PRIVATE_SUBNET_ID> \
-     --security-group-ids <APP_SG_ID> \
+     --subnet-id <PRIVATE-SUBNET-ID> \
+     --security-group-ids <APP-SG-ID> \
      --no-associate-public-ip-address \
      --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=lab-app}]'
    ```
@@ -661,8 +661,8 @@ Reachability Analyzer itself bills per analysis run at a small flat fee.
 
    ```bash
    PATH_ID=$(aws ec2 create-network-insights-path \
-     --source <ALB_ENI_OR_TEST_SOURCE_ID> \
-     --destination <APP_INSTANCE_ENI_ID> \
+     --source <ALB-ENI-OR-TEST-SOURCE-ID> \
+     --destination <APP-INSTANCE-ENI-ID> \
      --protocol tcp --destination-port 8443 \
      --query "NetworkInsightsPath.NetworkInsightsPathId" --output text)
 
@@ -685,8 +685,8 @@ Reachability Analyzer itself bills per analysis run at a small flat fee.
 
    ```bash
    PATH_ID_NEG=$(aws ec2 create-network-insights-path \
-     --source <ALB_ENI_OR_TEST_SOURCE_ID> \
-     --destination <APP_INSTANCE_ENI_ID> \
+     --source <ALB-ENI-OR-TEST-SOURCE-ID> \
+     --destination <APP-INSTANCE-ENI-ID> \
      --protocol tcp --destination-port 3389 \
      --query "NetworkInsightsPath.NetworkInsightsPathId" --output text)
 
@@ -705,7 +705,7 @@ Reachability Analyzer itself bills per analysis run at a small flat fee.
    resources to stop NAT gateway and Elastic IP billing:
 
    ```bash
-   aws ec2 terminate-instances --instance-ids <INSTANCE_ID>
+   aws ec2 terminate-instances --instance-ids <INSTANCE-ID>
    aws ec2 delete-network-insights-path --network-insights-path-id "$PATH_ID"
    aws ec2 delete-network-insights-path --network-insights-path-id "$PATH_ID_NEG"
    terraform destroy
@@ -715,7 +715,7 @@ Reachability Analyzer itself bills per analysis run at a small flat fee.
 
    ```bash
    aws ec2 describe-nat-gateways \
-     --filter "Name=vpc-id,Values=<VPC_ID>" \
+     --filter "Name=vpc-id,Values=<VPC-ID>" \
      --query "NatGateways[?State!='deleted']"
    ```
 

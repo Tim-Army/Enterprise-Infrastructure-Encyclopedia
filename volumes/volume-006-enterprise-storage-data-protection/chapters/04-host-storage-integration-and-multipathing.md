@@ -421,8 +421,8 @@ when one path is deliberately removed.
    /> iscsi/ create iqn.2026-07.lab.example:storage01
    /> iscsi/iqn.2026-07.lab.example:storage01/tpg1/luns create /backstores/fileio/lun01
    /> iscsi/iqn.2026-07.lab.example:storage01/tpg1/acls create iqn.2026-07.lab.example:client01
-   /> iscsi/iqn.2026-07.lab.example:storage01/tpg1/portals create <storage01_ip_A> 3260
-   /> iscsi/iqn.2026-07.lab.example:storage01/tpg1/portals create <storage01_ip_B> 3260
+   /> iscsi/iqn.2026-07.lab.example:storage01/tpg1/portals create <storage01-ip-A> 3260
+   /> iscsi/iqn.2026-07.lab.example:storage01/tpg1/portals create <storage01-ip-B> 3260
    /> saveconfig
    /> exit
    ```
@@ -435,10 +435,10 @@ when one path is deliberately removed.
    echo "InitiatorName=iqn.2026-07.lab.example:client01" | sudo tee /etc/iscsi/initiatorname.iscsi
    sudo systemctl restart iscsid
 
-   sudo iscsiadm -m discovery -t sendtargets -p <storage01_ip_A>:3260
-   sudo iscsiadm -m discovery -t sendtargets -p <storage01_ip_B>:3260
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip_A>:3260 --login
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip_B>:3260 --login
+   sudo iscsiadm -m discovery -t sendtargets -p <storage01-ip-A>:3260
+   sudo iscsiadm -m discovery -t sendtargets -p <storage01-ip-B>:3260
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip-A>:3260 --login
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip-B>:3260 --login
    lsblk
    ```
 
@@ -484,7 +484,7 @@ when one path is deliberately removed.
    remains accessible:
 
    ```bash
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip_A>:3260 --logout
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip-A>:3260 --logout
    sudo multipath -ll
    cat /mnt/multipath-lab/testfile.txt
    ```
@@ -497,7 +497,7 @@ when one path is deliberately removed.
 6. Restore the failed path and confirm it rejoins the multipath device:
 
    ```bash
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip_A>:3260 --login
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip-A>:3260 --login
    sudo multipath -ll
    ```
 

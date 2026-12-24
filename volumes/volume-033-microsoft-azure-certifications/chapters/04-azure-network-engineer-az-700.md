@@ -138,7 +138,7 @@ done
 
 ```bash
 # The authoritative view of what a NIC will actually do with a packet
-az network nic show-effective-route-table --name <NIC_NAME> \
+az network nic show-effective-route-table --name <NIC-NAME> \
   -g rg-az700-lab -o table
 ```
 

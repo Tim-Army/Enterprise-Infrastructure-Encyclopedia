@@ -103,7 +103,7 @@ tunnel with a second peer:
 
 ```text
 ! rtr-hq01 (additional peer for the cloud VPN)
-crypto isakmp key <CLOUD_PSK> address 203.0.113.10
+crypto isakmp key <CLOUD-PSK> address 203.0.113.10
 crypto map MERIDIAN-MAP 20 ipsec-isakmp
  set peer 203.0.113.10
  set transform-set MERIDIAN-TS

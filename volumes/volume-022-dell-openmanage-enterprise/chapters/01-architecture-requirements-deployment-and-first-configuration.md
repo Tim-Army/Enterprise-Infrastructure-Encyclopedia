@@ -253,13 +253,13 @@ wrong produces a virtual machine that will not boot:
 - **Proxmox VE must be 9.0 or above.** VE 8.x is not a supported target.
 
 ```bash
-VMID=<VM_ID>
+VMID=<VM-ID>
 QCOW_DIR=/var/lib/vz/template/qcow
-STORAGE=<STORAGE_POOL>
+STORAGE=<STORAGE-POOL>
 
 # Create the VM shell sized per the Appliance sizing baseline table.
 qm create "$VMID" --name ome-prod-01 --memory 65536 --cores 8 \
-  --net0 virtio,bridge=<MGMT_BRIDGE>
+  --net0 virtio,bridge=<MGMT-BRIDGE>
 
 # Import both QCOW2 disks from the extracted archive.
 qm importdisk "$VMID" "$QCOW_DIR/<primary>.qcow2"   "$STORAGE" --format qcow2
@@ -293,7 +293,7 @@ Two cautions specific to this platform:
   above.
 - The disk device names Proxmox assigns depend on the storage backend, so
   run `qm config` after importing and confirm the actual names before
-  attaching them rather than assuming `vm-<VM_ID>-disk-0` and `-1`.
+  attaching them rather than assuming `vm-<VM-ID>-disk-0` and `-1`.
 
 If the appliance fails to boot, check the boot order before investigating
 anything else. This is the most commonly reported Proxmox-specific

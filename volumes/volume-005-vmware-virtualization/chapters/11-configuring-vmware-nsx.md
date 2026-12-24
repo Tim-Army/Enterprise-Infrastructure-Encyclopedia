@@ -233,7 +233,7 @@ gateways, configured using the same concepts covered here.
 
 ```bash
 # curl against the NSX Manager Policy API: create an overlay segment
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/segments/seg-app-tier-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -248,7 +248,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 
 ```bash
 # curl against the NSX Manager Policy API: create a Tier-0 gateway (active/active)
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/tier-0s/t0-corp-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -258,7 +258,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
       }'
 
 # Configure a BGP neighbor on the Tier-0's locale-services
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/tier-0s/t0-corp-01/locale-services/default/bgp/neighbors/nbr-upstream-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -274,7 +274,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 
 ```bash
 # curl against the NSX Manager Policy API: create a Tier-1 gateway (active/standby)
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/tier-1s/t1-app-tenant-a \
   -H "Content-Type: application/json" \
   -d '{
@@ -288,7 +288,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 
 ```bash
 # curl against the NSX Manager Policy API: create an SNAT rule
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/tier-1s/t1-app-tenant-a/nat/USER/nat-rules/snat-outbound-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -303,7 +303,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 
 ```bash
 # curl against the NSX Manager Policy API: configure DHCP relay pointing at existing enterprise DHCP
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PATCH \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PATCH \
   https://nsx-vip.corp.example/policy/api/v1/infra/segments/seg-app-tier-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -315,7 +315,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PATCH \
 
 ```bash
 # curl against the NSX Manager Policy API: create a DFW policy section
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/domains/default/security-policies/sp-app-tier-a \
   -H "Content-Type: application/json" \
   -d '{
@@ -324,7 +324,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
       }'
 
 # Add a scoped rule: allow app-tier to db-tier on 5432 only, applied to both groups only
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/domains/default/security-policies/sp-app-tier-a/rules/rule-app-to-db \
   -H "Content-Type: application/json" \
   -d '{

@@ -130,13 +130,13 @@ path as equal.
 
 ```bash
 # esxcli: inspect current multipathing configuration for a device
-esxcli storage nmp device list -d naa.<DEVICE_ID>
+esxcli storage nmp device list -d naa.<DEVICE-ID>
 
 # esxcli: set Round Robin as the default PSP for a specific SATP class
 esxcli storage nmp satp set -s VMW_SATP_ALUA -P VMW_PSP_RR
 
 # esxcli: set the I/O operation limit (path-switch frequency) for Round Robin
-esxcli storage nmp psp roundrobin deviceconfig set -d naa.<DEVICE_ID> -I 1 -t iops
+esxcli storage nmp psp roundrobin deviceconfig set -d naa.<DEVICE-ID> -I 1 -t iops
 ```
 
 Reducing the Round Robin I/O operation limit (`-I`) from its default of
@@ -464,7 +464,7 @@ dedup effectiveness against now-unique ciphertext.
 # PowerCLI: create a VMFS6 datastore on a presented block LUN
 $vmhost = Get-VMHost -Name "esxi01.corp.example"
 New-Datastore -VMHost $vmhost -Name "ds-vmfs6-tier1" `
-  -Path "naa.<DEVICE_ID>" -Vmfs -FileSystemVersion 6
+  -Path "naa.<DEVICE-ID>" -Vmfs -FileSystemVersion 6
 ```
 
 ### Mounting an NFS v4.1 datastore with Kerberos
@@ -495,8 +495,8 @@ Set-Cluster -Cluster $cluster -VsanEnabled:$true -Confirm:$false
 
 $vmhost = Get-VMHost -Location $cluster | Select-Object -First 1
 New-VsanDiskGroup -VMHost $vmhost `
-  -SsdCanonicalName "naa.<CACHE_DEVICE_ID>" `
-  -DataDiskCanonicalName "naa.<CAPACITY_DEVICE_ID_1>", "naa.<CAPACITY_DEVICE_ID_2>"
+  -SsdCanonicalName "naa.<CACHE-DEVICE-ID>" `
+  -DataDiskCanonicalName "naa.<CAPACITY-DEVICE-ID-1>", "naa.<CAPACITY-DEVICE-ID-2>"
 ```
 
 ### Creating and applying a vSAN RAID-5 erasure-coded policy
@@ -536,7 +536,7 @@ Set-VsanClusterConfiguration -Cluster $cluster -StretchedClusterEnabled:$true `
 ## Validation and Troubleshooting
 
 - **Multipathing state.** `esxcli storage nmp device list -d
-  naa.<DEVICE_ID>` reports the active PSP, working paths, and path state
+  naa.<DEVICE-ID>` reports the active PSP, working paths, and path state
   (`active`, `active (I/O)`, `standby`, `dead`). A device showing all paths
   as `standby` except one, with frequent path-switch log entries in
   `/var/log/vmkernel.log`, indicates an ALUA misclassification or a PSP
@@ -564,7 +564,7 @@ Set-VsanClusterConfiguration -Cluster $cluster -StretchedClusterEnabled:$true `
   # esxcli: verify vSAN cluster membership and network health per host
   esxcli vsan cluster get
   esxcli vsan network list
-  vmkping -I vmk1 -d -s 8972 <PEER_VSAN_VMKERNEL_IP>
+  vmkping -I vmk1 -d -s 8972 <PEER-VSAN-VMKERNEL-IP>
   ```
 
   The `vmkping` command with `-d` (don't fragment) and `-s 8972` (a

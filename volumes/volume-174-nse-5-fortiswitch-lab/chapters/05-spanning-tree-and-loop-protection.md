@@ -329,9 +329,9 @@ the host ports `port1` and `port2` end the chapter with BPDU guard enabled.
 | --- | --- | --- |
 | Global `stp-settings`: name `lab-174`, revision 1, default timers | Yes | Chapter 06's `FSW-B` joins this region |
 | `stp-instance` 1 = `fsw-users`, `fsw-voice`, `fsw-iot`, `fsw-guest` | Yes | Ready for Chapter 06; one instance for Chapter 07's VLANs |
-| Instance 1 priority 16384 on `<SWITCH_SN>` (`FSW-A`) | Yes | `FSW-A` is the instance 1 root on S3 |
+| Instance 1 priority 16384 on `<SWITCH-SN>` (`FSW-A`) | Yes | `FSW-A` is the instance 1 root on S3 |
 | `port1`, `port2`: BPDU guard enabled, timeout 5 (default); edge port and STP at defaults | Yes | Host-port protection for Chapters 06–12 |
-| `port5`, `port6`: native VLAN back to `<DEFAULT_VLAN>`, STP, edge port, guards, and storm control at defaults | Yes (defaults) | Lab 8.3 and Chapter 12 start from defaults |
+| `port5`, `port6`: native VLAN back to `<DEFAULT-VLAN>`, STP, edge port, guards, and storm control at defaults | Yes (defaults) | Lab 8.3 and Chapter 12 start from defaults |
 | Loop cable | Connected to `port5` only, other end loose | Ready for later labs without a standing loop |
 | Storm-control policy `storm-loop-174` | No | Lab 5.2 deletes it |
 | Root guard on `port1`, RPVST+ on `port6` | No | Test settings only |
@@ -344,7 +344,7 @@ The labs are the implementation. Three habits help with spanning tree work.
 switch reports; the switch shows its own view with flags:
 
 ```text
-FGT # diagnose switch-controller switch-info stp <SWITCH_SN> 0
+FGT # diagnose switch-controller switch-info stp <SWITCH-SN> 0
 FSW # diagnose stp instance list 0
 FSW # diagnose stp mst-config list
 ```
@@ -362,7 +362,7 @@ ping -O 10.174.41.1
 climb far faster than the lab's traffic can explain:
 
 ```text
-FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port6
+FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port6
 FSW # diagnose switch physical-ports summary port6
 ```
 
@@ -377,16 +377,16 @@ checked against the FortiSwitchOS 7.6.7 CLI Reference. The Linux commands use
 
 | Symptom | Likely cause | Check |
 | --- | --- | --- |
-| A port that should forward shows `DISCARDING` with role `BACKUP` or `ALTERNATE` | STP is blocking a redundant path (intended in Lab 5.2) | `diagnose switch-controller switch-info stp <SWITCH_SN> 0`; follow the cable |
-| A host port goes down a few seconds after something is plugged in | BPDU guard received a BPDU (a switch, a bridge, or a looped cable on that port) | `diagnose switch-controller switch-info bpdu-guard-status <SWITCH_SN>`; on the switch `diagnose bpdu-guard display status` |
-| A port goes out of service and the BPDU guard table shows nothing | Loop guard detected a loop | `diagnose loop-guard status` on the switch; `diagnose switch-controller switch-info loop-guard <SWITCH_SN>` (FortiOS 8.0.1 cross-check) |
+| A port that should forward shows `DISCARDING` with role `BACKUP` or `ALTERNATE` | STP is blocking a redundant path (intended in Lab 5.2) | `diagnose switch-controller switch-info stp <SWITCH-SN> 0`; follow the cable |
+| A host port goes down a few seconds after something is plugged in | BPDU guard received a BPDU (a switch, a bridge, or a looped cable on that port) | `diagnose switch-controller switch-info bpdu-guard-status <SWITCH-SN>`; on the switch `diagnose bpdu-guard display status` |
+| A port goes out of service and the BPDU guard table shows nothing | Loop guard detected a loop | `diagnose loop-guard status` on the switch; `diagnose switch-controller switch-info loop-guard <SWITCH-SN>` (FortiOS 8.0.1 cross-check) |
 | The port comes back, then goes down again | The cause is still connected; the timeout only re-enables the port | Unplug or fix first, then reset |
 | `RG` in the switch's flags; the endpoint's bridge is not root | Root guard dropped superior BPDUs (intended in Lab 5.2) | `diagnose stp instance list 0 port1` on the switch |
 | Two switches each claim to be root of instance 1 | They are in different regions: name, revision, or map differ | `diagnose stp mst-config list` on each; compare the digest |
 | Broadcast counters climb by thousands per second | A loop that nothing is blocking | Unplug the loop cable at once; then find which protection was off |
 | The controller loses the switch during a loop test | The flood reached the FortiLink link | Unplug the loop cable; console to the switch; see "Make the loop safe" |
 | `get system stp` fails on the controller | FortiGate-VM: `config system stp` is not available for FortiGate-VM64 | Intended on C2 and C3 |
-| An 802.1X client loses connectivity after a dynamic VLAN assignment (Chapter 07) | The assigned VLAN is in a different STP instance from the port's other VLANs | `diagnose stp vlan list <VLAN_ID>` on the switch; keep those VLANs in one instance |
+| An 802.1X client loses connectivity after a dynamic VLAN assignment (Chapter 07) | The assigned VLAN is in a different STP instance from the port's other VLANs | `diagnose stp vlan list <VLAN-ID>` on the switch; keep those VLANs in one instance |
 
 ## Security and Best Practices
 
@@ -475,11 +475,11 @@ checked against the FortiSwitchOS 7.6.7 CLI Reference. The Linux commands use
 
 ## Hands-On Lab
 
-**Shared prerequisites.** Chapter 04 complete: `<SWITCH_SN>` `Authorized/Up`
+**Shared prerequisites.** Chapter 04 complete: `<SWITCH-SN>` `Authorized/Up`
 at `10.255.1.2` with profile `fsw-174-prof` (on S3, `FSW-A` only); the lab VLANs
 1741–1745 (or the C2 NO-GO recorded in Lab 4.1); `port1` native `fsw-users`
 (endpoint A), `port2` native `fsw-iot` (endpoint B, `10.174.43.20/24`); `port3`,
-`port4`, `port5`, `port6` at defaults; `<DEFAULT_VLAN>` recorded in Lab 4.2. A
+`port4`, `port5`, `port6` at defaults; `<DEFAULT-VLAN>` recorded in Lab 4.2. A
 patch cable for `port5`↔`port6`, **not connected yet**. A console cable to the
 switch, with a session open during Lab 5.2. The switch's management port
 unplugged, and no cable from the switch to anything but the controller and the
@@ -487,8 +487,8 @@ endpoints. Track 2: the Lab 2.2 pre-provisioning outcome, and the stand-in entry
 `S248EPTF18000000` if that outcome allowed it. **Cost:** one patch cable.
 
 As in earlier chapters, `FGT #` is the controller on any option, and blocks
-written for `port3` apply to C3 with `port4` and to C1 with `<FL_PORT>` (the
-factory `fortilink` interface if you used it). `<SWITCH_SN>` is your switch's
+written for `port3` apply to C3 with `port4` and to C1 with `<FL-PORT>` (the
+factory `fortilink` interface if you used it). `<SWITCH-SN>` is your switch's
 serial number; on Track 2 it is `S248EPTF18000000`. `<IFACE>` is endpoint A's
 wired interface. After a C2 NO-GO in Lab 4.1, use `video` wherever these labs
 name a lab VLAN (Lab 5.1's instance map and Lab 5.2's loop VLAN). Before the first
@@ -519,7 +519,7 @@ if it exists; the switch-side steps are read-and-predict.
    ```text
    FGT # show switch-controller stp-settings
    FGT # show switch-controller stp-instance
-   FGT # diagnose switch-controller switch-info stp <SWITCH_SN> 0
+   FGT # diagnose switch-controller switch-info stp <SWITCH-SN> 0
    FSW # diagnose stp mst-config list
    FSW # get switch stp settings
    ```
@@ -564,7 +564,7 @@ if it exists; the switch-side steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config stp-instance
    edit "1"
    set priority 16384
@@ -578,7 +578,7 @@ if it exists; the switch-side steps are read-and-predict.
 
    ```text
    FGT # show switch-controller stp-instance
-   FGT # diagnose switch-controller switch-info stp <SWITCH_SN> 1
+   FGT # diagnose switch-controller switch-info stp <SWITCH-SN> 1
    FSW # diagnose stp mst-config list
    FSW # get switch stp instance
    ```
@@ -641,7 +641,7 @@ switch-side commands.
 
 **Expected result:** The region is `lab-174` revision 1; instance 1 holds
 VLANs 1741–1744 (or `video` after a C2 NO-GO) with priority 16384 on
-`<SWITCH_SN>`, and the switch is root of instances 0 and 1; VLAN 1745 is in
+`<SWITCH-SN>`, and the switch is root of instances 0 and 1; VLAN 1745 is in
 instance 0. The ping gap, if any, is recorded. Track 2: the global objects exist,
 the stand-in result is recorded, and the predictions are answered.
 
@@ -649,7 +649,7 @@ the stand-in result is recorded, and the predictions are answered.
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config stp-instance
 edit "1"
 set priority 1000
@@ -701,14 +701,14 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
    `storm-control-policy` (a line that `show` omits is at its default):
 
    ```text
-   FGT # show switch-controller managed-switch <SWITCH_SN>
-   FGT # diagnose switch-controller switch-info bpdu-guard-status <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
+   FGT # diagnose switch-controller switch-info bpdu-guard-status <SWITCH-SN>
    FSW # diagnose loop-guard status
    ```
 
    Predict the defaults. **Answer:** STP `enabled`, edge port `enable`, BPDU
    guard, root guard, and loop guard `disabled` (FortiOS 7.6.0 CLI Reference;
-   FortiLink Guide 7.6.7, p. 132), and native VLAN `<DEFAULT_VLAN>`.
+   FortiLink Guide 7.6.7, p. 132), and native VLAN `<DEFAULT-VLAN>`.
 
 2. Create the storm-control policy (FortiOS 7.6.0 CLI Reference; the guide's
    example form, p. 146):
@@ -732,7 +732,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port5"
    set description "Lab 5.2 loop A"
@@ -762,7 +762,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
    then into `port6`. Wait 30 seconds and read the tree:
 
    ```text
-   FGT # diagnose switch-controller switch-info stp <SWITCH_SN> 0
+   FGT # diagnose switch-controller switch-info stp <SWITCH-SN> 0
    FSW # diagnose stp instance list 0 port5
    FSW # diagnose stp instance list 0 port6
    ```
@@ -780,7 +780,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 5. Check that nothing is flooding. Run the counters twice, ten seconds apart:
 
    ```text
-   FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port6
+   FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port6
    ```
 
    The broadcast and multicast counters should barely move; endpoint A's ping
@@ -793,7 +793,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port5"
    set edge-port enable
@@ -816,7 +816,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
    tables:
 
    ```text
-   FGT # diagnose switch-controller switch-info bpdu-guard-status <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info bpdu-guard-status <SWITCH-SN>
    FSW # diagnose bpdu-guard display status
    FSW # diagnose switch physical-ports summary port6
    ```
@@ -838,7 +838,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
    ```text
    FSW # execute bpdu-guard reset port6
-   FGT # execute switch-controller switch-action bpdu-guard reset <SWITCH_SN> port6
+   FGT # execute switch-controller switch-action bpdu-guard reset <SWITCH-SN> port6
    ```
 
    Read `bpdu-guard-status` again and confirm the port is no longer shown as
@@ -852,7 +852,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port5"
    set stp-bpdu-guard disabled
@@ -881,8 +881,8 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
     ```text
     FSW # diagnose loop-guard status
-    FGT # diagnose switch-controller switch-info loop-guard <SWITCH_SN>
-    FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port6
+    FGT # diagnose switch-controller switch-info loop-guard <SWITCH-SN>
+    FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port6
     ```
 
     Predict the result. **Answer:** the documentation says each loop guard port
@@ -903,7 +903,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
     ```text
     FSW # execute loop-guard reset port6
-    FGT # execute switch-controller switch-action loop-guard reset <SWITCH_SN> port6
+    FGT # execute switch-controller switch-action loop-guard reset <SWITCH-SN> port6
     ```
 
 12. Return `port5` and `port6` to the STP defaults, so no port in the loop is
@@ -911,7 +911,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port5"
     set loop-guard disabled
@@ -936,7 +936,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set stp-state enabled
@@ -960,7 +960,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 14. Read the switch's view of `port1`:
 
     ```text
-    FGT # diagnose switch-controller switch-info stp <SWITCH_SN> 0
+    FGT # diagnose switch-controller switch-info stp <SWITCH-SN> 0
     FSW # diagnose stp instance list 0 port1
     ```
 
@@ -984,7 +984,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set stp-root-guard disabled
@@ -1002,7 +1002,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set stp-bpdu-guard enabled
@@ -1014,14 +1014,14 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
     next
     edit "port5"
     unset description
-    set vlan <DEFAULT_VLAN>
+    set vlan <DEFAULT-VLAN>
     unset storm-control-policy
     unset stp-bpdu-guard-timeout
     unset loop-guard-timeout
     next
     edit "port6"
     unset description
-    set vlan <DEFAULT_VLAN>
+    set vlan <DEFAULT-VLAN>
     unset storm-control-policy
     unset stp-bpdu-guard-timeout
     unset loop-guard-timeout
@@ -1037,7 +1037,7 @@ Lab 2.2's third outcome (ports accepted); otherwise read-and-predict.
     FGT # config switch-controller storm-control-policy
     delete "storm-loop-174"
     end
-    FGT # diagnose switch-controller switch-info bpdu-guard-status <SWITCH_SN>
+    FGT # diagnose switch-controller switch-info bpdu-guard-status <SWITCH-SN>
     ```
 
     `port1` and `port2` should read `enabled` with timeout 5. Leave the cable in
@@ -1134,7 +1134,7 @@ third outcome; the rest is read-and-predict.
 1. Find the FortiLink link in the switch's spanning tree:
 
    ```text
-   FGT # diagnose switch-controller switch-info stp <SWITCH_SN> 0
+   FGT # diagnose switch-controller switch-info stp <SWITCH-SN> 0
    FSW # diagnose stp instance list 0
    ```
 
@@ -1177,7 +1177,7 @@ third outcome; the rest is read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port6"
    set rpvst-port enabled
@@ -1185,7 +1185,7 @@ third outcome; the rest is read-and-predict.
    end
    next
    end
-   FGT # diagnose switch-controller switch-info rpvst <SWITCH_SN> port6
+   FGT # diagnose switch-controller switch-info rpvst <SWITCH-SN> port6
    FSW # diagnose stp rapid-pvst-port list port6
    ```
 
@@ -1195,7 +1195,7 @@ third outcome; the rest is read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port6"
    set rpvst-port disabled
@@ -1232,7 +1232,7 @@ switch-controller managed-switch S248EPTF18000000`. Skip the diagnostics.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config stp-settings
    set local-override enable
    set revision 2

@@ -197,7 +197,7 @@ subscription-manager register \
   --activationkey="rhel-10-baseos-appstream"
 
 # Interactive registration (username/password), for manual builds only
-subscription-manager register --username <RHN_USER>
+subscription-manager register --username <RHN-USER>
 
 # Confirm registration and entitlement status
 subscription-manager status

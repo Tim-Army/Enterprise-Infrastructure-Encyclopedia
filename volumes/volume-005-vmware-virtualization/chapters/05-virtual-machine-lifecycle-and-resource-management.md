@@ -449,7 +449,7 @@ Key architectural points:
 ```bash
 # esxcli: inspect VM snapshot-related disk consumption from the ESXi shell
 esxcli storage vmfs extent list
-vmkfstools -D /vmfs/volumes/<DATASTORE>/<VM_NAME>/<VM_NAME>.vmdk
+vmkfstools -D /vmfs/volumes/<DATASTORE>/<VM-NAME>/<VM-NAME>.vmdk
 ```
 
 ```powershell
@@ -541,7 +541,7 @@ New-ContentLibrary -Name "corp-golden-images" `
 ```powershell
 # PowerCLI: subscribe a remote site's vCenter to the published library
 New-ContentLibrary -Name "corp-golden-images-sub" `
-  -SubscriptionUrl "https://vcenter01.corp.example/cls/vcsp/lib/<LIBRARY_ID>/lib.json" `
+  -SubscriptionUrl "https://vcenter01.corp.example/cls/vcsp/lib/<LIBRARY-ID>/lib.json" `
   -Datastore (Get-Datastore -Name "site2-vsan-datastore-01") `
   -AutomaticSync:$true
 ```

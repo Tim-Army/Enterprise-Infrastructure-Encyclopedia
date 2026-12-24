@@ -351,7 +351,7 @@ security implication is directly observable rather than theoretical.
    service:
 
    ```bash
-   echo "/export/lab  <nfs-client01_ip>(rw,sync,root_squash)" | sudo tee -a /etc/exports
+   echo "/export/lab  <nfs-client01-ip>(rw,sync,root_squash)" | sudo tee -a /etc/exports
    sudo exportfs -ra
    sudo systemctl restart nfs-server   # or: nfs-kernel-server on Ubuntu
    sudo exportfs -v
@@ -362,7 +362,7 @@ security implication is directly observable rather than theoretical.
 
    ```bash
    sudo mkdir -p /mnt/lab
-   sudo mount -t nfs4 <nfs-server01_ip>:/export/lab /mnt/lab
+   sudo mount -t nfs4 <nfs-server01-ip>:/export/lab /mnt/lab
    sudo touch /mnt/lab/root-created-file.txt
    ls -ln /mnt/lab/
    ```
@@ -387,7 +387,7 @@ security implication is directly observable rather than theoretical.
 
    ```bash
    sudo umount /mnt/lab
-   sudo mount -t nfs4 <nfs-server01_ip>:/export/lab /mnt/lab
+   sudo mount -t nfs4 <nfs-server01-ip>:/export/lab /mnt/lab
    sudo touch /mnt/lab/root-created-file-2.txt
    ls -ln /mnt/lab/
    ```

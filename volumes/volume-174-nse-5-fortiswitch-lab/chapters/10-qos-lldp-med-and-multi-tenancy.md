@@ -401,14 +401,14 @@ dash = not supported:
 BPDUs, so it is safe on `port1`. Port changes use `set lldp-profile`, `set
 qos-policy`, `set vlan`, `append allowed-vlans`, and `export-to`; a list is set
 back only to the value you recorded, which includes `quarantine` (as Chapter 04
-restored `<PORT1_ALLOWED>`). Lab 10.4 records `port2`'s list as
-`<PORT2_ALLOWED>`. Switch `port4` is the switch's port, not the FortiGate
+restored `<PORT1-ALLOWED>`). Lab 10.4 records `port2`'s list as
+`<PORT2-ALLOWED>`. Switch `port4` is the switch's port, not the FortiGate
 `port4` that is the FortiLink port on C3.
 
 ### The FortiLink interface name and the VDOM contexts
 
 Commands are written for C2's names where it matters: the FortiLink interface
-is `port3` on C2, `port4` on C3, and `<FL_PORT>` (or `fortilink`) on C1, as in
+is `port3` on C2, `port4` on C3, and `<FL-PORT>` (or `fortilink`) on C1, as in
 Chapter 04. No command in this chapter names it directly except in read-only
 `show` steps.
 
@@ -473,7 +473,7 @@ service byte with `-S` (DSCP shifted left by two bits, so EF, DSCP 46, is
 # endpoint A (receiver)
 iperf -s -u -i 5
 # endpoint B (sender), 8 Mbit/s for 20 s with DSCP EF
-iperf -c <LEASE_A> -u -b 8M -t 20 -S 0xB8
+iperf -c <LEASE-A> -u -b 8M -t 20 -S 0xB8
 ```
 
 **Make a Linux host look like an LLDP-MED phone.** `lldpd` sends LLDP-MED frames
@@ -638,9 +638,9 @@ interface port4`, pp. 186–187). The endpoint commands follow `lldpd(8)`,
 ## Hands-On Lab
 
 **Shared prerequisites.** Chapter 09 complete (ADDENDUM 9 state):
-`<SWITCH_SN>` `Authorized/Up` at `10.255.1.2` with profile `fsw-174-prof` (on
+`<SWITCH-SN>` `Authorized/Up` at `10.255.1.2` with profile `fsw-174-prof` (on
 S3, `FSW-A`; `FSW-B` managed and in the MCLAG of Chapter 06); `port1` native
-`fsw-users` (endpoint A, DHCP, BPDU guard, allowed list `<PORT1_ALLOWED>` with
+`fsw-users` (endpoint A, DHCP, BPDU guard, allowed list `<PORT1-ALLOWED>` with
 `quarantine`) and `port2` native `fsw-iot` (endpoint B, `10.174.43.20/24`, BPDU
 guard), both with no security policy and no port policy; switch `port4` up with
 no description; VLAN interfaces `fsw-voice` (1742, `10.174.42.1/24`, ping, no
@@ -651,9 +651,9 @@ Track 2: the Lab 2.2 pre-provisioning outcome and the stand-in entry
 `S248EPTF18000000` if that outcome allowed it. **Optional:** an LLDP-MED IP
 phone (on a POE or FPOE switch, or with a PoE injector). **Cost:** none.
 
-`FGT #` is the controller on any option. `<SWITCH_SN>` is your switch's serial
-number (on Track 2, `S248EPTF18000000`). `<IFACE>` and `<IFACE_B>` are endpoint
-A's and endpoint B's wired interfaces, and `<LEASE_A>` endpoint A's current
+`FGT #` is the controller on any option. `<SWITCH-SN>` is your switch's serial
+number (on Track 2, `S248EPTF18000000`). `<IFACE>` and `<IFACE-B>` are endpoint
+A's and endpoint B's wired interfaces, and `<LEASE-A>` endpoint A's current
 `fsw-users` address (`ip -br addr show <IFACE>`). Before the first change, back
 up the controller:
 
@@ -685,7 +685,7 @@ steps are read-and-predict.
    ```text
    FGT # get switch-controller lldp-settings
    FGT # show switch-controller lldp-profile
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
    Record `tx-interval` (30), `tx-hold` (4), `fast-start-interval` (2),
@@ -696,7 +696,7 @@ steps are read-and-predict.
    `port1`, record `lldp-profile` and `lldp-status`; a missing line means the
    7.6.0 defaults, `default-auto-isl` and `tx-rx`. Record `port1`'s
    `allowed-vlans` and `untagged-vlans` and check them against
-   `<PORT1_ALLOWED>`.
+   `<PORT1-ALLOWED>`.
 
 2. Read the switch side and the neighbors:
 
@@ -704,10 +704,10 @@ steps are read-and-predict.
    FSW # get switch lldp settings
    FSW # get switch lldp profile
    FSW # get switch lldp neighbors-summary
-   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH-SN>
    ```
 
-   Predict the neighbors. **Answer:** the controller on `<FSW_FL_PORT>` (the
+   Predict the neighbors. **Answer:** the controller on `<FSW-FL-PORT>` (the
    FortiLink peer, detected with LLDP since Chapter 02) and, on S3, `FSW-B` on
    the ICL ports; nothing on `port1` or `port2`, because Chapter 09 removed
    `lldpd` from the endpoints. In `get switch lldp profile`, record the
@@ -798,7 +798,7 @@ steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set lldp-profile "lldp-med-174"
@@ -814,7 +814,7 @@ steps are read-and-predict.
    FSW # show switch lldp profile lldp-med-174
    FSW # show switch physical-port port1
    FSW # show switch interface port1
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
    Predict three things. (a) The VLAN in the switch's `voice` policy.
@@ -834,10 +834,10 @@ steps are read-and-predict.
    the inventory TLV:
 
    ```text
-   FGT # diagnose switch-controller switch-info lldp neighbors-detail <SWITCH_SN>
-   FGT # diagnose switch-controller switch-info lldp stats <SWITCH_SN> port1
+   FGT # diagnose switch-controller switch-info lldp neighbors-detail <SWITCH-SN>
+   FGT # diagnose switch-controller switch-info lldp stats <SWITCH-SN> port1
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set switch-device-tag "fsw-a-174"
    next
    end
@@ -854,7 +854,7 @@ steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port4"
    set lldp-profile "lldp-med-174"
@@ -950,7 +950,7 @@ tag and the profile, and clean up endpoint A:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 unset switch-device-tag
 config ports
 edit "port1"
@@ -973,10 +973,10 @@ sudo ip link delete <IFACE>.1742
 sudo apt remove -y lldpd
 ```
 
-Confirm with `show switch-controller managed-switch <SWITCH_SN>` that `port1`'s
+Confirm with `show switch-controller managed-switch <SWITCH-SN>` that `port1`'s
 allowed and untagged lists equal the values recorded in step 1
-(`<PORT1_ALLOWED>`, with `quarantine`); if FortiOS left VLAN 1742 there, set
-`allowed-vlans` back to `<PORT1_ALLOWED>`. Confirm that endpoint A still leases
+(`<PORT1-ALLOWED>`, with `quarantine`); if FortiOS left VLAN 1742 there, set
+`allowed-vlans` back to `<PORT1-ALLOWED>`. Confirm that endpoint A still leases
 from `fsw-users` and reaches `10.174.41.1`.
 
 **Lab verified by:** *pending*
@@ -1011,7 +1011,7 @@ third outcome; the traffic steps are read-and-predict.
    FGT # show switch-controller qos ip-dscp-map
    FGT # show switch-controller qos queue-policy
    FGT # show switch-controller qos qos-policy
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
    Record the predefined objects: expect `voice-dot1p`, `voice-dscp`,
@@ -1115,7 +1115,7 @@ third outcome; the traffic steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set vlan "fsw-users"
@@ -1127,14 +1127,14 @@ third outcome; the traffic steps are read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip addr add 10.174.41.20/24 dev <IFACE_B>
-   ping -c 3 <LEASE_A>
+   sudo ip addr add 10.174.41.20/24 dev <IFACE-B>
+   ping -c 3 <LEASE-A>
    # endpoint A
    sudo apt install -y iperf
    iperf -s -u -i 5
    # endpoint B, once with each marking
-   iperf -c <LEASE_A> -u -b 8M -t 20
-   iperf -c <LEASE_A> -u -b 8M -t 20 -S 0xB8
+   iperf -c <LEASE-A> -u -b 8M -t 20
+   iperf -c <LEASE-A> -u -b 8M -t 20 -S 0xB8
    ```
 
    With the ports still on their recorded QoS policy, endpoint A's server
@@ -1147,7 +1147,7 @@ third outcome; the traffic steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set qos-policy "qos-174"
@@ -1172,9 +1172,9 @@ third outcome; the traffic steps are read-and-predict.
 
    ```bash
    # endpoint B
-   iperf -c <LEASE_A> -u -b 8M -t 20
-   iperf -c <LEASE_A> -u -b 8M -t 20 -S 0xB8
-   iperf -c <LEASE_A> -u -b 8M -t 20 -S 0x60
+   iperf -c <LEASE-A> -u -b 8M -t 20
+   iperf -c <LEASE-A> -u -b 8M -t 20 -S 0xB8
+   iperf -c <LEASE-A> -u -b 8M -t 20 -S 0x60
    ```
 
    Predict endpoint A's received rate for each. **Answer:** unmarked traffic
@@ -1192,7 +1192,7 @@ third outcome; the traffic steps are read-and-predict.
    where QoS queue counters are a dash; record what the commands print there):
 
    ```text
-   FGT # diagnose switch-controller switch-info qos-stats <SWITCH_SN> port1
+   FGT # diagnose switch-controller switch-info qos-stats <SWITCH-SN> port1
    FSW # diagnose switch physical-ports qos-stats list port1
    ```
 
@@ -1270,7 +1270,7 @@ objects in dependency order:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1"
 set qos-policy "default"
@@ -1298,7 +1298,7 @@ end
 
 ```bash
 # endpoint B
-sudo ip addr del 10.174.41.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.41.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 # endpoint A
 sudo apt remove -y iperf
@@ -1307,7 +1307,7 @@ sudo apt remove -y iperf
 Confirm that `show switch-controller qos qos-policy` lists only the objects
 recorded in step 1, that `show switch interface port1` on the switch shows the
 trust and QoS settings recorded in step 2, and that `show
-switch-controller managed-switch <SWITCH_SN>` shows `port2` native `fsw-iot`
+switch-controller managed-switch <SWITCH-SN>` shows `port2` native `fsw-iot`
 with `quarantine` in its lists.
 
 **Lab verified by:** *pending*
@@ -1348,7 +1348,7 @@ endpoint steps are read-and-predict.
    Record the VDOM lines of `get system status` (whether VDOMs are enabled and
    how many your license allows). Confirm that `fsw-tenant` is in `root` with
    `10.174.45.1/24`, `allowaccess ping`, parent `port3` (C2), `port4` (C3), or
-   `<FL_PORT>` (C1), and VLAN ID 1745, and that nothing refers to it.
+   `<FL-PORT>` (C1), and VLAN ID 1745, and that nothing refers to it.
 
 2. Enable multi-VDOM mode:
 
@@ -1434,9 +1434,9 @@ endpoint steps are read-and-predict.
    ```text
    FGT # config vdom
    edit root
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set export-to "tenant-174"
@@ -1444,7 +1444,7 @@ endpoint steps are read-and-predict.
    end
    next
    end
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    FGT # end
    ```
 
@@ -1464,7 +1464,7 @@ endpoint steps are read-and-predict.
    FGT # end
    ```
 
-   Predict the `show`. **Answer:** one entry, `<SWITCH_SN>`, with `set type
+   Predict the `show`. **Answer:** one entry, `<SWITCH-SN>`, with `set type
    virtual`, `set owner-vdom "root"`, and only `port2`, whose `vlan` is
    `fsw-tenant`, the default virtual-switch VLAN (pp. 125–126). Record what
    `get-conn-status` prints in the tenant: the guide says switches are not
@@ -1478,7 +1478,7 @@ endpoint steps are read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip addr add 10.174.45.20/24 dev <IFACE_B>
+   sudo ip addr add 10.174.45.20/24 dev <IFACE-B>
    ping -c 3 10.174.45.1
    ping -c 3 10.174.43.1
    ```
@@ -1493,7 +1493,7 @@ endpoint steps are read-and-predict.
    FGT # config vdom
    edit tenant-174
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set lldp-status rx-only
@@ -1520,7 +1520,7 @@ endpoint steps are read-and-predict.
     next
     end
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port4"
     set export-to-pool "pool-174"
@@ -1540,13 +1540,13 @@ endpoint steps are read-and-predict.
     ```text
     FGT # config vdom
     edit tenant-174
-    FGT # execute switch-controller virtual-port-pool request <SWITCH_SN> port4
+    FGT # execute switch-controller virtual-port-pool request <SWITCH-SN> port4
     FGT # show switch-controller managed-switch
     FGT # execute switch-controller virtual-port-pool show-by-pool pool-174
     FGT # end
     FGT # config vdom
     edit root
-    FGT # show switch-controller managed-switch <SWITCH_SN>
+    FGT # show switch-controller managed-switch <SWITCH-SN>
     FGT # end
     ```
 
@@ -1608,7 +1608,7 @@ B, add a route through the tenant VDOM and ping endpoint A:
 ```bash
 # endpoint B
 sudo ip route add 10.174.41.0/24 via 10.174.45.1
-ping -c 3 <LEASE_A>
+ping -c 3 <LEASE-A>
 ```
 
 ```text
@@ -1632,7 +1632,7 @@ First the tenant:
 FGT # config vdom
 edit tenant-174
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 set lldp-status tx-rx
@@ -1653,7 +1653,7 @@ as Chapter 09's state):
 FGT # config vdom
 edit root
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 set export-to "root"
@@ -1669,7 +1669,7 @@ end
 FGT # config switch-controller virtual-port-pool
 delete "pool-174"
 end
-FGT # show switch-controller managed-switch <SWITCH_SN>
+FGT # show switch-controller managed-switch <SWITCH-SN>
 FGT # end
 ```
 
@@ -1680,7 +1680,7 @@ stp-bpdu-guard-timeout 5`. On endpoint B:
 
 ```bash
 # endpoint B
-sudo ip addr del 10.174.45.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.45.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 ```
 
@@ -1746,15 +1746,15 @@ third outcome; the switch and endpoint steps are read-and-predict.
    FGT # end
    ```
 
-3. In `root`, record `port2` as `<PORT2_ALLOWED>` (its `allowed-vlans`) and its
+3. In `root`, record `port2` as `<PORT2-ALLOWED>` (its `allowed-vlans`) and its
    `vlan` and `untagged-vlans`, then add the tenant VLAN as a tagged VLAN:
 
    ```text
    FGT # config vdom
    edit root
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    append allowed-vlans "fsw-tenant"
@@ -1777,10 +1777,10 @@ third outcome; the switch and endpoint steps are read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip link add link <IFACE_B> name <IFACE_B>.1745 type vlan id 1745
-   sudo ip addr add 10.174.45.20/24 dev <IFACE_B>.1745
-   sudo ip link set <IFACE_B>.1745 up
-   ping -c 3 -I <IFACE_B>.1745 10.174.45.1
+   sudo ip link add link <IFACE-B> name <IFACE-B>.1745 type vlan id 1745
+   sudo ip addr add 10.174.45.20/24 dev <IFACE-B>.1745
+   sudo ip link set <IFACE-B>.1745 up
+   ping -c 3 -I <IFACE-B>.1745 10.174.45.1
    ping -c 3 10.174.43.1
    ```
 
@@ -1794,7 +1794,7 @@ third outcome; the switch and endpoint steps are read-and-predict.
    FGT # config vdom
    edit root
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set vlan "fsw-tenant"
@@ -1807,8 +1807,8 @@ third outcome; the switch and endpoint steps are read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip link delete <IFACE_B>.1745
-   sudo ip addr add 10.174.45.20/24 dev <IFACE_B>
+   sudo ip link delete <IFACE-B>.1745
+   sudo ip addr add 10.174.45.20/24 dev <IFACE-B>
    ping -c 3 10.174.45.1
    ping -c 3 10.174.43.1
    ```
@@ -1874,22 +1874,22 @@ which includes `quarantine`:
 FGT # config vdom
 edit root
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 set vlan "fsw-iot"
-set allowed-vlans <PORT2_ALLOWED>
+set allowed-vlans <PORT2-ALLOWED>
 next
 end
 next
 end
-FGT # show switch-controller managed-switch <SWITCH_SN>
+FGT # show switch-controller managed-switch <SWITCH-SN>
 FGT # end
 ```
 
 ```bash
 # endpoint B
-sudo ip addr del 10.174.45.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.45.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 ```
 
@@ -1917,7 +1917,7 @@ Nothing else is left to undo: the shortcut comes after Lab 10.3's tenant and
 exported. If anything differs, restore `fgt-pre-10-4-174.conf` (or
 `fgt-pre-10-3-174.conf` if you came from the shortcut). Confirm with `get
 system status` that VDOMs are disabled, that `port2` is native `fsw-iot` with
-`<PORT2_ALLOWED>` and BPDU guard, and that endpoint B reaches `10.174.43.1`.
+`<PORT2-ALLOWED>` and BPDU guard, and that endpoint B reaches `10.174.43.1`.
 
 **Lab verified by:** *pending*
 

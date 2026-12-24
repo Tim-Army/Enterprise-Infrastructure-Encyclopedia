@@ -484,10 +484,10 @@ configuration.
    stack assignments, then push:
 
    ```text
-   admin@panorama01# set devicegroups DataCenter devices [ <DC_SERIAL_A> <DC_SERIAL_B> ]
-   admin@panorama01# set devicegroups Branch-Offices devices <BRANCH_SERIAL>
-   admin@panorama01# set template-stack DataCenter-Stack devices [ <DC_SERIAL_A> <DC_SERIAL_B> ]
-   admin@panorama01# set template-stack Branch-Stack devices <BRANCH_SERIAL>
+   admin@panorama01# set devicegroups DataCenter devices [ <DC-SERIAL-A> <DC-SERIAL-B> ]
+   admin@panorama01# set devicegroups Branch-Offices devices <BRANCH-SERIAL>
+   admin@panorama01# set template-stack DataCenter-Stack devices [ <DC-SERIAL-A> <DC-SERIAL-B> ]
+   admin@panorama01# set template-stack Branch-Stack devices <BRANCH-SERIAL>
    admin@panorama01# commit
    admin@panorama01> request batch-push device-group Global-Baseline
    admin@panorama01> request batch-push template-stack DataCenter-Stack

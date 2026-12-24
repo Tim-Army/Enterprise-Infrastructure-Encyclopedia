@@ -161,7 +161,7 @@ configuration:
 aws iam list-access-keys --output table
 # Expect no output when authenticated as an IAM Identity Center user;
 # if run as root and any keys are listed, delete them:
-aws iam delete-access-key --access-key-id <ACCESS_KEY_ID> --user-name root
+aws iam delete-access-key --access-key-id <ACCESS-KEY-ID> --user-name root
 ```
 
 After enabling a hardware or virtual MFA device on root in the console,
@@ -231,7 +231,7 @@ aws wellarchitected create-workload \
 
 # List open improvement items after completing a pillar questionnaire
 aws wellarchitected list-answers \
-  --workload-id <WORKLOAD_ID> \
+  --workload-id <WORKLOAD-ID> \
   --lens-alias wellarchitected \
   --pillar-id security
 ```
@@ -442,7 +442,7 @@ leaving unused artifacts in the account.
      --account-id "$(aws sts get-caller-identity --query Account --output text)" \
      --budget-name "lab-guardrail"
 
-   aws wellarchitected delete-workload --workload-id <WORKLOAD_ID>
+   aws wellarchitected delete-workload --workload-id <WORKLOAD-ID>
    ```
 
    Confirm removal:

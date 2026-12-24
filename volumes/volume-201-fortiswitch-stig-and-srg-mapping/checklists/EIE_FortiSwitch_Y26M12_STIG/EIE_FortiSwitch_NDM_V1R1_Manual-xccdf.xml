@@ -58,11 +58,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000001-NDM-000200_fix" /><check system="C-FSW-APP-000001-NDM-000200_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000001-NDM-000200_fix" /><check system="C-FSW-APP-000001-NDM-000200_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -132,11 +132,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000033-NDM-000212_fix" /><check system="C-FSW-APP-000033-NDM-000212_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000033-NDM-000212_fix" /><check system="C-FSW-APP-000033-NDM-000212_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -204,11 +204,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000038-NDM-000213_fix" /><check system="C-FSW-APP-000038-NDM-000213_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000038-NDM-000213_fix" /><check system="C-FSW-APP-000038-NDM-000213_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -270,11 +270,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000133-NDM-000244_fix" /><check system="C-FSW-APP-000133-NDM-000244_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000133-NDM-000244_fix" /><check system="C-FSW-APP-000133-NDM-000244_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -344,11 +344,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000119-NDM-000236_fix" /><check system="C-FSW-APP-000119-NDM-000236_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000119-NDM-000236_fix" /><check system="C-FSW-APP-000119-NDM-000236_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -416,11 +416,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000120-NDM-000237_fix" /><check system="C-FSW-APP-000120-NDM-000237_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000120-NDM-000237_fix" /><check system="C-FSW-APP-000120-NDM-000237_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -486,11 +486,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000142-NDM-000245_fix" /><check system="C-FSW-APP-000142-NDM-000245_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000142-NDM-000245_fix" /><check system="C-FSW-APP-000142-NDM-000245_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -554,11 +554,11 @@ Configure:
            set admin-restrict-local enable
        end
 
-7. Assign the roles: bind &lt;LAB_ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000148-NDM-000346_fix" /><check system="C-FSW-APP-000148-NDM-000346_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
+7. Assign the roles: bind &lt;LAB-ADMIN&gt; to a profile through set accprofile, and a second RADIUS user to the read-only profile. The roles requirement (SRG-APP-000033-NDM-000212) is also met through the profile assignments.</fixtext><fix id="F-FSW-APP-000148-NDM-000346_fix" /><check system="C-FSW-APP-000148-NDM-000346_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.1 of Volume CCI, Chapter 05: Administrator access control: roles, trusted hosts, services, and the local account.
 
 Uses: sw-648f-1, admin-201 on segment 3 and a second host on segment 5, radius-201a (P1, P10). Workbook prerequisites: P1, P10 (P1 Reachable RADIUS or TACACS+ servers; P10 A management interface with an address: the management port or a management SVI on a dedicated VLAN).
 
-Positive test: Log in over SSH from admin-201 as &lt;LAB_ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
+Positive test: Log in over SSH from admin-201 as &lt;LAB-ADMIN&gt;: the session opens. The read-only user can run get and show but a config change is refused. A second login with the same name from another address is refused.
 
 Negative test: From the segment 5 host, try SSH, HTTPS, and Telnet to 10.200.0.91: all are refused. Log in as the read-only user and try to delete a log or install an image: the switch denies it. Try to log in as admin from a host not on the trusted list.
 
@@ -600,7 +600,7 @@ Configure:
    Whether the CLI takes this multi-line text inside the quotation marks was not tested on a unit; after setting it, log out and confirm that the whole text appears before logon.
 
        config system global
-           set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
+           set pre-login-banner "&lt;DOD-NOTICE-AND-CONSENT-BANNER-TEXT&gt;"
        end
 
 3. End idle management sessions after five minutes.
@@ -655,7 +655,7 @@ Configure:
    Whether the CLI takes this multi-line text inside the quotation marks was not tested on a unit; after setting it, log out and confirm that the whole text appears before logon.
 
        config system global
-           set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
+           set pre-login-banner "&lt;DOD-NOTICE-AND-CONSENT-BANNER-TEXT&gt;"
        end
 
 3. End idle management sessions after five minutes.
@@ -710,7 +710,7 @@ Configure:
    Whether the CLI takes this multi-line text inside the quotation marks was not tested on a unit; after setting it, log out and confirm that the whole text appears before logon.
 
        config system global
-           set pre-login-banner "&lt;DOD_NOTICE_AND_CONSENT_BANNER_TEXT&gt;"
+           set pre-login-banner "&lt;DOD-NOTICE-AND-CONSENT-BANNER-TEXT&gt;"
        end
 
 3. End idle management sessions after five minutes.
@@ -1376,7 +1376,7 @@ Configure:
 1. Set the time zone and enable NTP.
 
        config system global
-           set timezone &lt;TIMEZONE_NUMBER&gt;
+           set timezone &lt;TIMEZONE-NUMBER&gt;
        end
        config system ntp
            set ntpsync enable
@@ -1389,7 +1389,7 @@ Configure:
            set authentication enable
            config ntpserver
                edit 1
-                   set server &lt;NTP_IP&gt;
+                   set server &lt;NTP-IP&gt;
                    set authentication enable
                    set key-id &lt;ID&gt;
                    set key &lt;KEY&gt;
@@ -1437,7 +1437,7 @@ Configure:
 1. Set the time zone and enable NTP.
 
        config system global
-           set timezone &lt;TIMEZONE_NUMBER&gt;
+           set timezone &lt;TIMEZONE-NUMBER&gt;
        end
        config system ntp
            set ntpsync enable
@@ -1450,7 +1450,7 @@ Configure:
            set authentication enable
            config ntpserver
                edit 1
-                   set server &lt;NTP_IP&gt;
+                   set server &lt;NTP-IP&gt;
                    set authentication enable
                    set key-id &lt;ID&gt;
                    set key &lt;KEY&gt;
@@ -1496,7 +1496,7 @@ Configure:
 1. Set the time zone and enable NTP.
 
        config system global
-           set timezone &lt;TIMEZONE_NUMBER&gt;
+           set timezone &lt;TIMEZONE-NUMBER&gt;
        end
        config system ntp
            set ntpsync enable
@@ -1509,7 +1509,7 @@ Configure:
            set authentication enable
            config ntpserver
                edit 1
-                   set server &lt;NTP_IP&gt;
+                   set server &lt;NTP-IP&gt;
                    set authentication enable
                    set key-id &lt;ID&gt;
                    set key &lt;KEY&gt;
@@ -1553,7 +1553,7 @@ Configure:
 1. Set the time zone and enable NTP.
 
        config system global
-           set timezone &lt;TIMEZONE_NUMBER&gt;
+           set timezone &lt;TIMEZONE-NUMBER&gt;
        end
        config system ntp
            set ntpsync enable
@@ -1566,7 +1566,7 @@ Configure:
            set authentication enable
            config ntpserver
                edit 1
-                   set server &lt;NTP_IP&gt;
+                   set server &lt;NTP-IP&gt;
                    set authentication enable
                    set key-id &lt;ID&gt;
                    set key &lt;KEY&gt;
@@ -1610,7 +1610,7 @@ Configure:
 1. Set the time zone and enable NTP.
 
        config system global
-           set timezone &lt;TIMEZONE_NUMBER&gt;
+           set timezone &lt;TIMEZONE-NUMBER&gt;
        end
        config system ntp
            set ntpsync enable
@@ -1623,7 +1623,7 @@ Configure:
            set authentication enable
            config ntpserver
                edit 1
-                   set server &lt;NTP_IP&gt;
+                   set server &lt;NTP-IP&gt;
                    set authentication enable
                    set key-id &lt;ID&gt;
                    set key &lt;KEY&gt;
@@ -1667,7 +1667,7 @@ Configure:
 1. Set the time zone and enable NTP.
 
        config system global
-           set timezone &lt;TIMEZONE_NUMBER&gt;
+           set timezone &lt;TIMEZONE-NUMBER&gt;
        end
        config system ntp
            set ntpsync enable
@@ -1680,7 +1680,7 @@ Configure:
            set authentication enable
            config ntpserver
                edit 1
-                   set server &lt;NTP_IP&gt;
+                   set server &lt;NTP-IP&gt;
                    set authentication enable
                    set key-id &lt;ID&gt;
                    set key &lt;KEY&gt;
@@ -2194,21 +2194,21 @@ Configure:
            next
        end
        config user group
-           edit &lt;ADMIN_GROUP&gt;
+           edit &lt;ADMIN-GROUP&gt;
                set member radius-201
        end
        config system admin
            edit admin-lab
                set remote-auth enable
-               set remote-group &lt;ADMIN_GROUP&gt;
+               set remote-group &lt;ADMIN-GROUP&gt;
                set wildcard enable
        end
 
 2. Enroll a local certificate from the CA's SCEP service.
 
        config system certificate local
-           edit &lt;CERT_NAME&gt;
-               set scep-url &lt;DOD_CA_SCEP_URL&gt;
+           edit &lt;CERT-NAME&gt;
+               set scep-url &lt;DOD-CA-SCEP-URL&gt;
        end
 
    FIPS-CC: type the set secret and set secondary-secret lines and their confirmations by hand. The build also refuses an administrator without a local password even with remote-auth enable (password must be set), so type set password &lt;PASSWORD&gt; and its confirmation in admin-lab before next.</fixtext><fix id="F-FSW-APP-000516-NDM-000336_fix" /><check system="C-FSW-APP-000516-NDM-000336_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.8 of Volume CCI, Chapter 05: Authentication servers and public key certificates.
@@ -2240,21 +2240,21 @@ Configure:
            next
        end
        config user group
-           edit &lt;ADMIN_GROUP&gt;
+           edit &lt;ADMIN-GROUP&gt;
                set member radius-201
        end
        config system admin
            edit admin-lab
                set remote-auth enable
-               set remote-group &lt;ADMIN_GROUP&gt;
+               set remote-group &lt;ADMIN-GROUP&gt;
                set wildcard enable
        end
 
 2. Enroll a local certificate from the CA's SCEP service.
 
        config system certificate local
-           edit &lt;CERT_NAME&gt;
-               set scep-url &lt;DOD_CA_SCEP_URL&gt;
+           edit &lt;CERT-NAME&gt;
+               set scep-url &lt;DOD-CA-SCEP-URL&gt;
        end
 
    FIPS-CC: type the set secret and set secondary-secret lines and their confirmations by hand. The build also refuses an administrator without a local password even with remote-auth enable (password must be set), so type set password &lt;PASSWORD&gt; and its confirmation in admin-lab before next.</fixtext><fix id="F-FSW-APP-000516-NDM-000344_fix" /><check system="C-FSW-APP-000516-NDM-000344_chk"><check-content-ref href="EIE_FortiSwitch_NDM.xml" name="M" /><check-content>Lab 5.8 of Volume CCI, Chapter 05: Authentication servers and public key certificates.
@@ -2287,7 +2287,7 @@ Configure:
        config system automation-action
            edit &lt;ACTION&gt;
                set action-type cli-script
-               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP_SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
+               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP-SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
        end
        config system automation-stitch
            edit &lt;STITCH&gt;
@@ -2338,7 +2338,7 @@ Configure:
        config system automation-action
            edit &lt;ACTION&gt;
                set action-type cli-script
-               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP_SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
+               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP-SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
        end
        config system automation-stitch
            edit &lt;STITCH&gt;
@@ -2385,7 +2385,7 @@ Configure:
        config system automation-action
            edit &lt;ACTION&gt;
                set action-type cli-script
-               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP_SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
+               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP-SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
        end
        config system automation-stitch
            edit &lt;STITCH&gt;
@@ -2436,7 +2436,7 @@ Configure:
        config system automation-action
            edit &lt;ACTION&gt;
                set action-type cli-script
-               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP_SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
+               set script "execute backup config sftp &lt;FILE&gt; &lt;SFTP-SERVER&gt; &lt;USER&gt; &lt;PASSWORD&gt;"
        end
        config system automation-stitch
            edit &lt;STITCH&gt;
@@ -2582,7 +2582,7 @@ Uses: sw-648f-1, admin-201, attacker-201 on the management path. Workbook prereq
 
 Positive test: ssh admin-lab@10.200.0.91 and https://10.200.0.91 both work. nmap -p 22,23,80,443 10.200.0.91 from admin-201 shows only 22 and 443 open.
 
-Negative test: Capture an SSH login with tcpdump -w replay.pcap on attacker-201, then replay the file with tcpreplay -i &lt;NIC_ATK&gt; replay.pcap. The switch does not log anyone in, because each session has its own key and sequence numbers. Try telnet 10.200.0.91 and curl http://10.200.0.91: both are refused.
+Negative test: Capture an SSH login with tcpdump -w replay.pcap on attacker-201, then replay the file with tcpreplay -i &lt;NIC-ATK&gt; replay.pcap. The switch does not log anyone in, because each session has its own key and sequence numbers. Try telnet 10.200.0.91 and curl http://10.200.0.91: both are refused.
 
 Evidence: The nmap result, the capture and the failed replay, and the refused Telnet and HTTP attempts.
 
@@ -2611,7 +2611,7 @@ Configure:
 2. Limit broadcast traffic on the host port.
 
        config switch physical-port
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT-EP1&gt;
                set storm-control-mode override
                config storm-control
                    set broadcast enable

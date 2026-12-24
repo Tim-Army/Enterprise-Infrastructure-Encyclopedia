@@ -171,7 +171,7 @@ The lab is at its baseline when these checks pass without an edit:
 2. On `radius-201a` and `radius-201b`, add `10.200.0.54` as a client with a shared secret, and make the servers take RADIUS over TLS on TCP port 2083, with a certificate from `ca-201`, because the commands of Chapter 01 use `set protocol tls`. Note whether the listener asks the client for a certificate. Add a test administrator on each server, with a name of its own on each: an administrator account on the unit names one server, and Lab 4.1 makes one account for each. Add the test administrator of `radius-201a` to `radius-201b` too, with the same password: Lab 4.1 makes `radius-201b` the secondary server of the entry `radius-201a`, and tests that this administrator still logs on when `radius-201a` is stopped.
 3. On `tacacs-201`, which is optional in Volume CCI and needed here for Lab 4.1, add `10.200.0.54` as a client with a key, and add a test administrator with a third name. If the server software takes TACACS+ over TLS, give it a TLS listener with a certificate from `ca-201`, and note its port and whether it asks the client for a certificate. If it does not, Lab 4.1 records the limit.
 4. On `ntp-201a` and `ntp-201b`, add a SHA-256 key for the unit to the key file of chrony, `/etc/chrony/chrony.keys`, as a new line `<ID> SHA256 <KEY>`. Take a key ID that the file does not hold yet: Volume CCI uses 1 for its SHA-1 key, so take 2, for example. Make the key an ASCII key of at most 63 letters and digits. Restart chrony, and note the key ID and the key. Labs 3.7 and 4.1 set the key type `sha256`, and the key format stays `ascii`, the default.
-5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`. Note the common name of each certificate: the labs use the two names as `<SYSLOG_CN>` and `<SYSLOG_CN_B>`.
+5. On `syslog-201a` and `syslog-201b`, confirm that the listener takes TLS on TCP, and that its certificate comes from `ca-201`. Note the common name of each certificate: the labs use the two names as `<SYSLOG-CN>` and `<SYSLOG-CN-B>`.
 6. On `nms-201`, plan the SNMPv3 user, with SHA-256 authentication and AES-256 privacy.
 7. On `files-201`, create an account and a directory for the backups of `faz-202`.
 8. On `ca-201`, note where the CA certificate and the certificate revocation list are published, and issue a client certificate for `admin-201` and one for a test administrator. If a RADIUS or TACACS+ listener asks the client for a certificate (steps 2 and 3), `ca-201` also signs the certificate request of `faz-202` in Lab 3.1 or Lab 4.1.
@@ -232,10 +232,10 @@ The lab is at its baseline when these checks pass without an edit:
 
 **Goal.** A saved state that every requirement lab starts from.
 
-1. Save the configuration of `faz-202` off the unit. The last argument is a password that protects the content of the file, `<ENCRYPTION_PASSWORD>` (CLI Reference, `backup`). Keep it with the lab's secrets: a restore asks for it.
+1. Save the configuration of `faz-202` off the unit. The last argument is a password that protects the content of the file, `<ENCRYPTION-PASSWORD>` (CLI Reference, `backup`). Keep it with the lab's secrets: a restore asks for it.
 
    ```text
-   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION_PASSWORD>
+   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION-PASSWORD>
    ```
 
 2. Snapshot `faz-202`, `fgt-202`, and `mail-202`, and `faz-202b` if you built it. Name each snapshot `baseline-202`.

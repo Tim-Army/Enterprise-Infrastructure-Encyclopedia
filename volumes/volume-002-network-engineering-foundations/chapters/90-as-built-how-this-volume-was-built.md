@@ -91,6 +91,12 @@ change marked *many volumes* changed ten or more volumes at once.
 | 2026-08-03 | `6db04b53` | v1.2.138 | Fixed relative links that a lychee run found broken, and made the validation enforce internal links (many volumes) | 1 |
 | 2026-08-12 | `6ccbba0f` | v1.2.225 | Added a Rollback procedure at the end of every lab (many volumes) | 9 |
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 7 placeholders in 3 files, and changes no
+command.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

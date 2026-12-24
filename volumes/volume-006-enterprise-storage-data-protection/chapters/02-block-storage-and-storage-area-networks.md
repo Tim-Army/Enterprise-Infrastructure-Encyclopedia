@@ -335,12 +335,12 @@ failure negative test.
    sudo systemctl restart iscsid
    ```
 
-4. Discover and log in from `client01` (replace `<storage01_ip>` with the
+4. Discover and log in from `client01` (replace `<storage01-ip>` with the
    actual address):
 
    ```bash
-   sudo iscsiadm -m discovery -t sendtargets -p <storage01_ip>:3260
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip>:3260 --login
+   sudo iscsiadm -m discovery -t sendtargets -p <storage01-ip>:3260
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip>:3260 --login
    ```
 
 5. **Expected result:** `iscsiadm -m session -P 3` shows an established
@@ -353,10 +353,10 @@ failure negative test.
    in again:
 
    ```bash
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip>:3260 --logout
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip>:3260 \
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip>:3260 --logout
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip>:3260 \
        --op=update -n node.session.auth.password -v WrongPassword
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip>:3260 --login
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip>:3260 --login
    ```
 
    **Expected result:** the login fails with an authentication error, and
@@ -372,7 +372,7 @@ failure negative test.
 8. On `client01`, log out and delete the node record:
 
    ```bash
-   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01_ip>:3260 --logout
+   sudo iscsiadm -m node -T iqn.2026-07.lab.example:storage01 -p <storage01-ip>:3260 --logout
    sudo iscsiadm -m node -o delete -T iqn.2026-07.lab.example:storage01
    ```
 

@@ -43,7 +43,7 @@ A **requirement lab** configures the FortiSwitch setting, proves it with a posit
 
 ## Implementation and Automation
 
-Each lab lists its commands in the order to enter them. Commands come from the crosswalk workbook (Chapter 01's FortiSwitchOS 7.6.7 syntax) with the lab's values substituted: `<PORT_EP1>`, `<PORT_EP2>`, `<PORT_TRUNK>`, and `<PORT_UNUSED>` are the port names you wrote in your lab notes in Chapter 999, VLAN 5 is the user VLAN, VLAN 99 the native VLAN, VLAN 60 the unused VLAN, and VLAN 4 the management VLAN.
+Each lab lists its commands in the order to enter them. Commands come from the crosswalk workbook (Chapter 01's FortiSwitchOS 7.6.7 syntax) with the lab's values substituted: `<PORT-EP1>`, `<PORT-EP2>`, `<PORT-TRUNK>`, and `<PORT-UNUSED>` are the port names you wrote in your lab notes in Chapter 999, VLAN 5 is the user VLAN, VLAN 99 the native VLAN, VLAN 60 the unused VLAN, and VLAN 4 the management VLAN.
 
 Save the evidence for each lab in `evidence/<lab>/<date>/` on `admin-201`, as Chapter 999 describes.
 
@@ -277,13 +277,13 @@ a switch as the authenticator.
 | --- | --- | --- | --- | --- |
 | `SRG-NET-000148-L2S-000015` | I | Identify and authenticate every endpoint before it connects | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p127 |
 
-**Uses.** `sw-648f-1`, `radius-201a` and `radius-201b` (P1, P2), segments 5 (802.1X) and 6 (MAB), a laptop with a supplicant on `<PORT_EP1>` and a MAB device on `<PORT_EP2>`. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
+**Uses.** `sw-648f-1`, `radius-201a` and `radius-201b` (P1, P2), segments 5 (802.1X) and 6 (MAB), a laptop with a supplicant on `<PORT-EP1>` and a MAB device on `<PORT-EP2>`. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
-802.1X and MAB run on the switch port the endpoint is plugged into, so pick `<PORT_EP1>` and `<PORT_EP2>` to match how each endpoint connects. A laptop with a copper (RJ-45) adapter needs an RJ-45 port, as on `sw-648f-1`, or a 1000BASE-T SFP in an SFP port. The FS-2048F has no RJ-45 ports (its ports are SFP28), so a copper endpoint cannot plug into `sw-2048f-1` directly; check the data sheet before you rely on a copper SFP there. Do not pick a port that carries other traffic, such as a trunk to a hypervisor: the 802.1X setting cuts that traffic off until the return to baseline.
+802.1X and MAB run on the switch port the endpoint is plugged into, so pick `<PORT-EP1>` and `<PORT-EP2>` to match how each endpoint connects. A laptop with a copper (RJ-45) adapter needs an RJ-45 port, as on `sw-648f-1`, or a 1000BASE-T SFP in an SFP port. The FS-2048F has no RJ-45 ports (its ports are SFP28), so a copper endpoint cannot plug into `sw-2048f-1` directly; check the data sheet before you rely on a copper SFP there. Do not pick a port that carries other traffic, such as a trunk to a hypervisor: the 802.1X setting cuts that traffic off until the return to baseline.
 
 **Configure.**
 
-1. Give the access switch its path to RADIUS. The switch that holds `<PORT_EP1>` sends the RADIUS requests itself, so it needs everything Lab 999.4 step 1 sets up: an address in the management VLAN that `clients.conf` accepts (Lab 999.3), a route to segment 2, the `radius-201` entry with `secret` and `secondary-secret`, and the group `lab-radius` with the member `radius-201`. Check it before you go on:
+1. Give the access switch its path to RADIUS. The switch that holds `<PORT-EP1>` sends the RADIUS requests itself, so it needs everything Lab 999.4 step 1 sets up: an address in the management VLAN that `clients.conf` accepts (Lab 999.3), a route to segment 2, the `radius-201` entry with `secret` and `secondary-secret`, and the group `lab-radius` with the member `radius-201`. Check it before you go on:
 
    ```text
    execute ping 10.200.0.42
@@ -296,7 +296,7 @@ a switch as the authenticator.
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set native-vlan 5
            set allowed-vlans 5
            set untagged-vlans 5
@@ -306,16 +306,16 @@ a switch as the authenticator.
            set security-groups lab-radius
        next
    end
-   show full-configuration switch interface <PORT_EP1>
+   show full-configuration switch interface <PORT-EP1>
    ```
 
-   `show full-configuration` lists `security-groups "lab-radius"` and, under `config port-security`, `port-security-mode 802.1X` with `mac-auth-bypass disable`, `guest-vlan disable`, and `auth-fail-vlan disable`, so an endpoint that does not authenticate gets nothing. `diagnose switch 802-1x status <PORT_EP1>` then shows `Mode: port-based` and `Port State: unauthorized`. Lab 202 proved the configuration and this state; it did not complete an authentication to `authorized`, so steps 3 to 5 are as designed, not yet run end to end.
+   `show full-configuration` lists `security-groups "lab-radius"` and, under `config port-security`, `port-security-mode 802.1X` with `mac-auth-bypass disable`, `guest-vlan disable`, and `auth-fail-vlan disable`, so an endpoint that does not authenticate gets nothing. `diagnose switch 802-1x status <PORT-EP1>` then shows `Mode: port-based` and `Port State: unauthorized`. Lab 202 proved the configuration and this state; it did not complete an authentication to `authorized`, so steps 3 to 5 are as designed, not yet run end to end.
 
-3. Set up the MAB port the same way on `<PORT_EP2>`, in VLAN 6, with the MAC-based mode and MAC authentication bypass:
+3. Set up the MAB port the same way on `<PORT-EP2>`, in VLAN 6, with the MAC-based mode and MAC authentication bypass:
 
    ```text
    config switch interface
-       edit <PORT_EP2>
+       edit <PORT-EP2>
            set native-vlan 6
            set allowed-vlans 6
            set untagged-vlans 6
@@ -343,7 +343,7 @@ a switch as the authenticator.
 
 **Negative test.** Connect a host that has no supplicant and whose MAC address is not in RADIUS. The port stays unauthorized, no DHCP address is issued, and the switch logs the failure. Repeat with a wrong password.
 
-**Evidence.** `show full-configuration switch interface <PORT_EP1>`, the `802-1x status` output before and after, and the FreeRADIUS Access-Accept and Access-Reject lines.
+**Evidence.** `show full-configuration switch interface <PORT-EP1>`, the `802-1x status` output before and after, and the FreeRADIUS Access-Accept and Access-Reject lines.
 
 **Return to baseline.** Restore the `baseline-201` snapshots and configuration (Lab 999.6).
 
@@ -376,7 +376,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 | `SRG-NET-000362-L2S-000023` | II | Enable STP Loop Guard | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p126; FortiSwitchOS 7.6.7 CLI Reference p127 |
 | `SRG-NET-000512-L2S-000003` | II | Run Rapid STP where VLANs span switches with redundant links | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p115; FortiSwitchOS 7.6.7 CLI Reference p126 |
 
-**Uses.** `sw-648f-1` and `sw-2048f-1` joined by a trunk, plus `attacker-201` on `<PORT_EP1>` with a bridge tool that can send BPDUs (for example a Linux bridge with a low priority).
+**Uses.** `sw-648f-1` and `sw-2048f-1` joined by a trunk, plus `attacker-201` on `<PORT-EP1>` with a bridge tool that can send BPDUs (for example a Linux bridge with a low priority).
 
 **Configure.**
 
@@ -387,7 +387,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
        set status enable
    end
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set stp-state enabled
            set rpvst-port enabled
    end
@@ -397,7 +397,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set stp-root-guard enabled
    end
    ```
@@ -406,7 +406,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set stp-bpdu-guard enabled
    end
    ```
@@ -415,7 +415,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set stp-loop-protection enabled
            set loop-guard enabled
    end
@@ -440,7 +440,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 | `SRG-NET-000512-L2S-000002` | III | Enable IGMP or MLD snooping on all VLANs | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p115; FortiSwitchOS 7.6.7 CLI Reference p185 |
 | `SRG-NET-000193-L2S-000020` | II | Manage excess bandwidth to limit flooding denial-of-service attacks | Same requirement | FortiSwitchOS 7.6.7 CLI Reference p105; FortiSwitchOS 7.6.7 CLI Reference p108 |
 
-**Uses.** `sw-648f-1`, `attacker-201` with a traffic generator (for example `hping3` or `mausezahn`) on `<PORT_EP1>`, a receiver on `<PORT_EP2>`, and `flow-201` to read counters. Rates are in packets per second on FortiSwitchOS. Workbook prerequisites: P9, P13 (P9 A switch model series that supports the feature; P13 The user).
+**Uses.** `sw-648f-1`, `attacker-201` with a traffic generator (for example `hping3` or `mausezahn`) on `<PORT-EP1>`, a receiver on `<PORT-EP2>`, and `flow-201` to read counters. Rates are in packets per second on FortiSwitchOS. Workbook prerequisites: P9, P13 (P9 A switch model series that supports the feature; P13 The user).
 
 **Configure.**
 
@@ -448,7 +448,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch physical-port
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set storm-control-mode override
            config storm-control
                set broadcast enable
@@ -462,7 +462,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch physical-port
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set storm-control-mode override
            config storm-control
                set unknown-unicast enable
@@ -491,12 +491,12 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
            set schedule weighted
    end
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set qos-policy <POLICY>
    end
    ```
 
-**Positive test.** Send a modest broadcast rate: it passes. Join a multicast group from `<PORT_EP2>`: `get switch igmp-snooping group` shows the group on that port only. Run bulk traffic and voice-class traffic together: the weighted queues keep the voice class moving.
+**Positive test.** Send a modest broadcast rate: it passes. Join a multicast group from `<PORT-EP2>`: `get switch igmp-snooping group` shows the group on that port only. Run bulk traffic and voice-class traffic together: the weighted queues keep the voice class moving.
 
 **Negative test.** Send a broadcast flood well above the threshold from `attacker-201`: the receiver sees the rate capped at the configured level and the storm-control counter increases. Send unknown-unicast frames above the limit: they are dropped. Disable storm control and repeat to show the receiver overwhelmed.
 
@@ -526,7 +526,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
            set dhcp-snooping enable
    end
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set dhcp-snooping trusted
    end
    ```
@@ -539,7 +539,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
            set arp-inspection enable
    end
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set arp-inspection-trust trusted
    end
    ```
@@ -548,7 +548,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set ip-source-guard enable
    end
    ```
@@ -584,7 +584,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set native-vlan 5
            set discard-mode all-tagged
    end
@@ -594,7 +594,7 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set native-vlan 99
            set allowed-vlans <VLANS>
    end
@@ -613,11 +613,11 @@ The screenshots below come from a Windows 11 virtual machine that authenticated 
 
    ```text
    config switch interface
-       edit <PORT_UNUSED>
+       edit <PORT-UNUSED>
            set native-vlan 60
    end
    config switch physical-port
-       edit <PORT_UNUSED>
+       edit <PORT-UNUSED>
            set status down
    end
    ```
@@ -708,7 +708,7 @@ The row for the DoD security configuration settings (`SRG-NET-000512-L2S-000100`
            end
    end
    config switch physical-port
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set security-mode macsec
            set macsec-profile <PROFILE>
    end
@@ -731,7 +731,7 @@ The row for the DoD security configuration settings (`SRG-NET-000512-L2S-000100`
 | `SRG-NET-000331-L2S-000001` | II | Let authorized users select a user session to capture | Equivalent setting | FortiSwitchOS 7.6.7 CLI Reference p148 |
 | `SRG-NET-000332-L2S-000002` | II | Let authorized users view a user session in real time from a separate component | Equivalent setting | FortiSwitchOS 7.6.7 CLI Reference p148 |
 
-**Uses.** `sw-648f-1`, `admin-201` as the capture host on `<PORT_MON>`, an endpoint on `<PORT_EP1>` that generates traffic, and `nms-201` for the real-time view.
+**Uses.** `sw-648f-1`, `admin-201` as the capture host on `<PORT-MON>`, an endpoint on `<PORT-EP1>` that generates traffic, and `nms-201` for the real-time view.
 
 Both requirements come from the Cisco rules `CISC-L2-000060` and `CISC-L2-000070`. Their SRG IDs are not in Layer 2 Switch SRG V3R4, so the lab proves the function the rules describe and records that mapping caveat.
 
@@ -743,16 +743,16 @@ Both requirements come from the Cisco rules `CISC-L2-000060` and `CISC-L2-000070
    config switch mirror
        edit mirror-201
            set mode SPAN
-           set dst <PORT_MON>
-           set src-ingress <PORT_EP1>
-           set src-egress <PORT_EP1>
+           set dst <PORT-MON>
+           set src-ingress <PORT-EP1>
+           set src-egress <PORT-EP1>
            set status active
    end
    ```
 
 2. Limit who can change the mirror session: create an access profile with `set netgrp read-write` and `set mntgrp none` (read which group covers `config switch mirror` in the CLI Reference and record it), assign it to a `capture-admin` account, and confirm that the read-only audit account cannot edit the session.
 
-3. On `admin-201`, start the capture: `sudo tcpdump -i <NIC_MON> -w evidence/capture.pcap`. For the real-time view, open the same interface in Wireshark on `nms-201` or stream it with `ssh admin-201 'tcpdump -U -i <NIC_MON> -w -' | wireshark -k -i -`.
+3. On `admin-201`, start the capture: `sudo tcpdump -i <NIC-MON> -w evidence/capture.pcap`. For the real-time view, open the same interface in Wireshark on `nms-201` or stream it with `ssh admin-201 'tcpdump -U -i <NIC-MON> -w -' | wireshark -k -i -`.
 
 **Positive test.** Ping and browse from the endpoint. `capture.pcap` holds both directions of the endpoint's traffic, and the stream on `nms-201` shows the packets while they are sent.
 
@@ -782,7 +782,7 @@ Both requirements come from the Cisco rules `CISC-L2-000060` and `CISC-L2-000070
        set ?
    end
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set ?
        end
    ```
@@ -801,7 +801,7 @@ Both requirements come from the Cisco rules `CISC-L2-000060` and `CISC-L2-000070
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            set stp-loop-protection enabled
    end
    ```

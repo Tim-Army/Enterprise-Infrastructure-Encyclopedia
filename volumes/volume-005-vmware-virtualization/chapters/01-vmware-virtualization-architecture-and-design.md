@@ -384,21 +384,21 @@ Connect-VIServer -Server vcenter01.lab.local -User 'administrator@vsphere.local'
 
 ```powershell
 # Create a Datacenter object directly under the vCenter Server root folder.
-New-Datacenter -Location (Get-Folder -NoRecursion) -Name '<DATACENTER_NAME>'
+New-Datacenter -Location (Get-Folder -NoRecursion) -Name '<DATACENTER-NAME>'
 
 # Create VM folders that will become the permission-delegation boundary
 # described in Design Considerations.
-$dc = Get-Datacenter -Name '<DATACENTER_NAME>'
+$dc = Get-Datacenter -Name '<DATACENTER-NAME>'
 New-Folder -Location (Get-Folder -Name 'vm' -Location $dc) -Name 'Production'
 New-Folder -Location (Get-Folder -Name 'vm' -Location $dc) -Name 'Development'
 
 # Create a cluster with HA and DRS enabled, and a percentage-based admission
 # control policy sized for an assumed single-host failure to tolerate.
-New-Cluster -Location $dc -Name '<CLUSTER_NAME>' `
+New-Cluster -Location $dc -Name '<CLUSTER-NAME>' `
   -HAEnabled -HAAdmissionControlEnabled `
   -DrsEnabled -DrsAutomationLevel FullyAutomated
 
-Set-Cluster -Cluster '<CLUSTER_NAME>' `
+Set-Cluster -Cluster '<CLUSTER-NAME>' `
   -HAFailoverLevel 1 -Confirm:$false
 ```
 
@@ -416,7 +416,7 @@ New-TagCategory -Name 'DataClassification' -Cardinality Single `
 New-Tag -Name 'Restricted' -Category 'DataClassification'
 New-Tag -Name 'Internal' -Category 'DataClassification'
 
-Get-VM -Name '<VM_NAME>' | New-TagAssignment -Tag 'Restricted'
+Get-VM -Name '<VM-NAME>' | New-TagAssignment -Tag 'Restricted'
 ```
 
 ### Querying the same object model with govmomi
@@ -436,7 +436,7 @@ export GOVC_INSECURE=1   # lab/self-signed certificate environments only
 # List the datacenter's inventory tree, confirming the folder/cluster
 # structure created above is visible through a second API client.
 govc find / -type f
-govc ls "/<DATACENTER_NAME>/vm"
+govc ls "/<DATACENTER-NAME>/vm"
 ```
 
 ### Querying inventory through the REST/Automation API
@@ -471,16 +471,16 @@ curl -sk -H "vmware-api-session-id: ${SESSION//\"/}" \
   nodes and cores per node so that a "max VM size" standard can be set
   to fit within one node.
 - Confirm tag assignments landed where intended: `Get-VM -Name
-  '<VM_NAME>' | Get-TagAssignment` should list the expected tags; an
+  '<VM-NAME>' | Get-TagAssignment` should list the expected tags; an
   empty result usually means the tag category's entity type did not
   match the object type it was applied to.
 
 | Symptom | Likely cause | Diagnostic step |
 | --- | --- | --- |
 | `New-Cluster` succeeds but HA shows a configuration error afterward | Hosts not yet added to the cluster, or a network/management-agent issue on a host | `vSphere Client > cluster > Monitor > vSphere HA` for the specific host-level error |
-| vMotion fails between two hosts in an otherwise healthy cluster | CPU feature mismatch without EVC enabled | `Get-Cluster '<CLUSTER_NAME>' \| Get-EvcMode`; enable/raise the EVC baseline if hosts differ in CPU generation |
+| vMotion fails between two hosts in an otherwise healthy cluster | CPU feature mismatch without EVC enabled | `Get-Cluster '<CLUSTER-NAME>' \| Get-EvcMode`; enable/raise the EVC baseline if hosts differ in CPU generation |
 | Resource pool allocation behaves unexpectedly under contention | Deep resource-pool nesting causing non-obvious relative-share behavior | Flatten the resource pool tree or document expected shares at each nesting level explicitly |
-| A delegated administrator can see VMs outside their assigned folder | Permission propagation left enabled, or the permission was assigned above the intended folder | `Get-VIPermission -Entity '<FOLDER_NAME>'` and check `Propagate` and `Entity` for every assignment above that folder |
+| A delegated administrator can see VMs outside their assigned folder | Permission propagation left enabled, or the permission was assigned above the intended folder | `Get-VIPermission -Entity '<FOLDER-NAME>'` and check `Propagate` and `Entity` for every assignment above that folder |
 | govc/REST calls fail with a certificate error but PowerCLI works | Certificate trust handled differently per client (PowerCLI's `Ignore` setting does not apply to other tools) | Set `GOVC_INSECURE=1` or `-k`/`-sk` for lab use, or install the vCenter's CA certificate for anything beyond a lab |
 
 ## Security and Best Practices

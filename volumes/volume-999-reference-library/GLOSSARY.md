@@ -127,7 +127,7 @@ reference clock; enterprises typically distribute time through an
 internal stratum-2 layer rather than pointing every host at external
 stratum-1 sources directly. Introduced in Chapter 03.
 
-**Placeholder convention** — A documented syntax (`<UPPER_SNAKE_CASE>`,
+**Placeholder convention** — A documented syntax (`<UPPER-SNAKE-CASE>`,
 `{{ jinja_variable }}`, `${terraform_variable}`) marking a value in a
 configuration template that must be supplied before the template is
 usable. Introduced in Chapter 04.

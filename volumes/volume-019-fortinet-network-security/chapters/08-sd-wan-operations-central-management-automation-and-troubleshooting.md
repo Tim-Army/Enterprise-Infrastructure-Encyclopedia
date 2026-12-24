@@ -211,7 +211,7 @@ become available for this device.
 ```bash
 # Retrieve system status via the FortiOS REST API using an API token.
 curl -k -X GET "https://172.16.99.1/api/v2/monitor/system/status" \
-  -H "Authorization: Bearer <API_TOKEN>"
+  -H "Authorization: Bearer <API-TOKEN>"
 ```
 
 ```yaml

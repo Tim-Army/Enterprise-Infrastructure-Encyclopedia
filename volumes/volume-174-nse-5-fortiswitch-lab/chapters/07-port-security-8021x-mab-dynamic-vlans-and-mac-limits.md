@@ -277,12 +277,12 @@ VLAN `video`, Lab 7.4's per-port steps run, and the VLAN assignment parts of Lab
 
 | Object | Built in | Contents |
 | --- | --- | --- |
-| `radius-174` server object | Chapter 02 | `10.200.0.174`, `<RADIUS_SECRET>` |
+| `radius-174` server object | Chapter 02 | `10.200.0.174`, `<RADIUS-SECRET>` |
 | FreeRADIUS clients | Chapter 02 | `fgt-1` `10.200.0.1`, `c1-svc` `10.200.0.175`, `fortilink-174` `10.255.1.0/24`, one secret |
 | `labuser` | Chapter 02 | Password only; no reply attributes |
 | User group `dot1x-174` | Lab 7.1 | Member `radius-174`; the security policies name it |
 | `vlanuser` | Lab 7.3 | Password and the three tunnel attributes, VLAN by **name** (`fsw-iot`) |
-| Endpoint B's MAB entry | Lab 7.3 | User name and password `<MAC_B_HYPHEN>`; tunnel attributes with VLAN by **ID** (`1743`) |
+| Endpoint B's MAB entry | Lab 7.3 | User name and password `<MAC-B-HYPHEN>`; tunnel attributes with VLAN by **ID** (`1743`) |
 | Inner-tunnel reply copy | Lab 7.3 | The FreeRADIUS change that lets PEAP replies carry the tunnel attributes |
 
 The last row matters for PEAP. FreeRADIUS processes the PEAP user's password
@@ -312,7 +312,7 @@ Only the switch's own requests are missing.
 | User group `dot1x-174` (member `radius-174`) | Yes | Chapter 09 and Lab 12.5 can reuse it |
 | Security policies `dot1x-174-port` and `mab-174` | Yes, attached to no port | Ready objects; Chapter 08 and 09 ports start without 802.1X |
 | `port-security-policy` on `port1` and `port2` | No | Removed at the end of Labs 7.3 and 7.4 |
-| FreeRADIUS entries `vlanuser` and `<MAC_B_HYPHEN>`; inner-tunnel copy enabled | Yes | Chapter 09 can use endpoint B's MAB entry |
+| FreeRADIUS entries `vlanuser` and `<MAC-B-HYPHEN>`; inner-tunnel copy enabled | Yes | Chapter 09 can use endpoint B's MAB entry |
 | Global `802-1X-settings` | Defaults | Nothing in the labs changes them |
 | `learning-limit`, `sticky-mac`, sticky entries, per-VLAN limit | No | Lab 7.4 removes them |
 | `log-mac-limit-violations` | Back to `disable` | Lab 7.4 turns it on only for the test |
@@ -341,7 +341,7 @@ Reference, p. 346). The switch command's port argument is optional, so it was
 matched to the CLI Reference by hand:
 
 ```text
-FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1
+FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1
 FSW # diagnose switch 802-1x status port1
 ```
 
@@ -349,7 +349,7 @@ FSW # diagnose switch 802-1x status port1
 old authorization does not answer for a new one:
 
 ```text
-FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH_SN> port1
+FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH-SN> port1
 ```
 
 **Run the supplicant in the foreground first.** `wpa_supplicant -d` prints the
@@ -370,15 +370,15 @@ configuration follows `wpa_supplicant.conf(5)`.
 
 | Symptom | Likely cause | Check |
 | --- | --- | --- |
-| `freeradius -X` shows nothing when endpoint A connects | The switch's RADIUS request is not reaching the server: no security policy on the port, P2 missing or not matching, or the switch has no RADIUS server definition | `diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1`; `show firewall policy <P2_ID>`; `get user radius` on the switch |
+| `freeradius -X` shows nothing when endpoint A connects | The switch's RADIUS request is not reaching the server: no security policy on the port, P2 missing or not matching, or the switch has no RADIUS server definition | `diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1`; `show firewall policy <P2-ID>`; `get user radius` on the switch |
 | `Ignoring request ... from unknown client` in `freeradius -X` | The source address is not in `clients.conf` (on C1, NAT makes it `10.200.0.175`) | The source address in the message; `clients.conf` |
 | Access-Request arrives, then `Access-Reject` | Wrong password, user missing from the users file, or an entry placed below a `DEFAULT` entry that stops processing | `freeradius -X`; move test entries to the top of `authorize` |
 | The client authenticates but stays in its native VLAN | The tunnel attributes were not sent (PEAP without the inner-tunnel copy), the name does not match a VLAN description, or `eap-passthru` is disabled | The `Sent Access-Accept` lines in `freeradius -X`; `diagnose switch vlan assignment mac list` on the switch (MAC-based) |
-| The client is in the dynamic VLAN but has no connectivity | The VLAN is in a different STP instance from the port's other VLANs, or the endpoint still has its old address | `diagnose stp vlan list <VLAN_ID>` on the switch; the endpoint's address |
+| The client is in the dynamic VLAN but has no connectivity | The VLAN is in a different STP instance from the port's other VLANs, or the endpoint still has its old address | `diagnose stp vlan list <VLAN-ID>` on the switch; the endpoint's address |
 | MAB fails for a device that has an entry | The MAC format differs from the entry (delimiter, case) | The `User-Name` in `freeradius -X`; `get switch-controller 802-1X-settings` |
 | MAB requests are rejected for a missing Message-Authenticator | The FreeRADIUS `require_message_authenticator` setting for that client | The client's setting in `clients.conf` and its documentation in your version's `radiusd.conf` |
 | A second device on a port with `learning-limit 1` cannot communicate | The limit is working: its MAC address was not learned | `diagnose switch mac-address list` on the switch |
-| A device moved to another port is not learned there | A sticky entry for it remains on the old port | `execute switch-controller switch-action sticky-mac delete-unsaved interface <SWITCH_SN> <port>` |
+| A device moved to another port is not learned there | A sticky entry for it remains on the old port | `execute switch-controller switch-action sticky-mac delete-unsaved interface <SWITCH-SN> <port>` |
 | The per-VLAN limit has no effect | Note 3: the model does not support it | Your model against the matrix note |
 
 ## Security and Best Practices
@@ -479,26 +479,26 @@ configuration follows `wpa_supplicant.conf(5)`.
 
 ## Hands-On Lab
 
-**Shared prerequisites.** Chapter 06 complete: `<SWITCH_SN>` `Authorized/Up` at
+**Shared prerequisites.** Chapter 06 complete: `<SWITCH-SN>` `Authorized/Up` at
 `10.255.1.2` with profile `fsw-174-prof` (on S3, `FSW-A`; `FSW-B` is managed but
 not used here); MSTP instance 1 holds `fsw-users`, `fsw-voice`, `fsw-iot`, and
 `fsw-guest`; `port1` native `fsw-users` (endpoint A, DHCP) and `port2` native
 `fsw-iot` (endpoint B, `10.174.43.20/24`), both with BPDU guard. P2
 (`P2-fortilink-services`) in place with `FSW-LAN` among its sources, its policy
-ID recorded as `<P2_ID>`. `radius-174` running, with the three clients and
+ID recorded as `<P2-ID>`. `radius-174` running, with the three clients and
 `labuser` from Chapter 02. Endpoint A with `wpasupplicant` installed and endpoint
 B's wired MAC address recorded in Lab 2.5. Track 2: `radius-174`, the Lab 2.2
 pre-provisioning outcome, and the stand-in entry `S248EPTF18000000` if that
 outcome allowed it. **Cost:** none.
 
 As in earlier chapters, `FGT #` is the controller on any option, and blocks
-written for `port3` apply to C3 with `port4` and to C1 with `<FL_PORT>`.
-`<SWITCH_SN>` is your switch's serial number; on Track 2 it is
-`S248EPTF18000000`. `<IFACE>` is endpoint A's wired interface and `<IFACE_B>`
-endpoint B's. `<MAC_B>` is endpoint B's MAC address as `ip -br link` prints it,
-and `<MAC_B_HYPHEN>` the same address in lowercase with hyphens (for example
-`aa-bb-cc-dd-ee-ff`). `<LAB_PASSWORD>` is `labuser`'s password from Chapter 02
-and `<VLAN_PASSWORD>` a new one for `vlanuser`. Before the first change, back up
+written for `port3` apply to C3 with `port4` and to C1 with `<FL-PORT>`.
+`<SWITCH-SN>` is your switch's serial number; on Track 2 it is
+`S248EPTF18000000`. `<IFACE>` is endpoint A's wired interface and `<IFACE-B>`
+endpoint B's. `<MAC-B>` is endpoint B's MAC address as `ip -br link` prints it,
+and `<MAC-B-HYPHEN>` the same address in lowercase with hyphens (for example
+`aa-bb-cc-dd-ee-ff`). `<LAB-PASSWORD>` is `labuser`'s password from Chapter 02
+and `<VLAN-PASSWORD>` a new one for `vlanuser`. Before the first change, back up
 the controller:
 
 ```text
@@ -525,7 +525,7 @@ option matters; no policy, route, or interface is added (C2: P3 stays free).
 
    ```text
    FGT # show user radius radius-174
-   FGT # diagnose test authserver radius radius-174 pap labuser <LAB_PASSWORD>
+   FGT # diagnose test authserver radius radius-174 pap labuser <LAB-PASSWORD>
    ```
 
    Expect the success line that Lab 2.5 recorded. If it fails now, fix it before
@@ -549,7 +549,7 @@ option matters; no policy, route, or interface is added (C2: P3 stays free).
    policy:
 
    ```text
-   FGT # show firewall policy <P2_ID>
+   FGT # show firewall policy <P2-ID>
    ```
 
    Confirm that `srcintf` includes the FortiLink port, `dstaddr` includes
@@ -571,7 +571,7 @@ option matters; no policy, route, or interface is added (C2: P3 stays free).
    Predict `link-down-auth`, `reauth-period`, `max-reauth-attempt`,
    `tx-period`, `mab-reauth`, and the MAB user name format for endpoint B before
    you read. **Answer:** `set-unauth`, 60, 3, 30, `disable` (FortiOS 7.6.0 CLI
-   Reference), and `<MAC_B_HYPHEN>`: `mac-username-delimiter` and
+   Reference), and `<MAC-B-HYPHEN>`: `mac-username-delimiter` and
    `mac-password-delimiter` default to `hyphen` and `mac-case` to `lowercase`.
    Leave the settings at their defaults.
 
@@ -596,7 +596,7 @@ policy exists on Track 2 as well (Chapter 02).
 member `radius-174`; P2 permits the FortiLink port to reach `radius-174` on UDP
 1812–1813, and FreeRADIUS has a client for the address the switch's requests will
 come from; the global settings are at their defaults, and the MAB user name for
-endpoint B is written down as `<MAC_B_HYPHEN>`.
+endpoint B is written down as `<MAC-B-HYPHEN>`.
 
 **Negative test:** Test with a wrong password and watch the server:
 
@@ -678,7 +678,7 @@ live; apply it to the stand-in's `port1` only with Lab 2.2's third outcome
        key_mgmt=IEEE8021X
        eap=PEAP
        identity="labuser"
-       password="<LAB_PASSWORD>"
+       password="<LAB-PASSWORD>"
        phase2="auth=MSCHAPV2"
        eapol_flags=0
    }
@@ -693,7 +693,7 @@ live; apply it to the stand-in's `port1` only with Lab 2.2's third outcome
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set port-security-policy "dot1x-174-port"
@@ -706,7 +706,7 @@ live; apply it to the stand-in's `port1` only with Lab 2.2's third outcome
 5. Read the port before endpoint A authenticates:
 
    ```text
-   FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1
+   FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1
    FSW # diagnose switch 802-1x status port1
    FSW # get user radius
    FSW # get user group
@@ -741,7 +741,7 @@ live; apply it to the stand-in's `port1` only with Lab 2.2's third outcome
 7. Read the session from both sides:
 
    ```text
-   FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1
+   FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1
    FSW # diagnose switch 802-1x status port1
    ```
 
@@ -815,8 +815,8 @@ sudo pkill wpa_supplicant
 ```
 
 ```text
-FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH_SN> port1
-FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1
+FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH-SN> port1
+FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1
 ```
 
 ```bash
@@ -871,12 +871,12 @@ changes run live; the port and endpoint steps are read-and-predict.
    starting with a tab character (shown here as spaces):
 
    ```text
-   vlanuser Cleartext-Password := "<VLAN_PASSWORD>"
+   vlanuser Cleartext-Password := "<VLAN-PASSWORD>"
        Tunnel-Type = VLAN,
        Tunnel-Medium-Type = IEEE-802,
        Tunnel-Private-Group-Id = "fsw-iot"
 
-   <MAC_B_HYPHEN> Cleartext-Password := "<MAC_B_HYPHEN>"
+   <MAC-B-HYPHEN> Cleartext-Password := "<MAC-B-HYPHEN>"
        Tunnel-Type = VLAN,
        Tunnel-Medium-Type = IEEE-802,
        Tunnel-Private-Group-Id = "1743"
@@ -891,10 +891,10 @@ changes run live; the port and endpoint steps are read-and-predict.
    F=/etc/freeradius/3.0/mods-config/files/authorize
    sudo cp "$F" "$F.pre-7-3"
    {
-     printf 'vlanuser Cleartext-Password := "%s"\n' '<VLAN_PASSWORD>'
+     printf 'vlanuser Cleartext-Password := "%s"\n' '<VLAN-PASSWORD>'
      printf '\tTunnel-Type = VLAN,\n\tTunnel-Medium-Type = IEEE-802,\n'
      printf '\tTunnel-Private-Group-Id = "fsw-iot"\n\n'
-     printf '%s Cleartext-Password := "%s"\n' '<MAC_B_HYPHEN>' '<MAC_B_HYPHEN>'
+     printf '%s Cleartext-Password := "%s"\n' '<MAC-B-HYPHEN>' '<MAC-B-HYPHEN>'
      printf '\tTunnel-Type = VLAN,\n\tTunnel-Medium-Type = IEEE-802,\n'
      printf '\tTunnel-Private-Group-Id = "1743"\n\n'
      sudo cat "$F.pre-7-3"
@@ -932,8 +932,8 @@ changes run live; the port and endpoint steps are read-and-predict.
 
    ```bash
    # on radius-174
-   radtest vlanuser '<VLAN_PASSWORD>' 127.0.0.1 10 testing123
-   radtest <MAC_B_HYPHEN> <MAC_B_HYPHEN> 127.0.0.1 10 testing123
+   radtest vlanuser '<VLAN-PASSWORD>' 127.0.0.1 10 testing123
+   radtest <MAC-B-HYPHEN> <MAC-B-HYPHEN> 127.0.0.1 10 testing123
    ```
 
    Both return `Access-Accept`, and each reply lists the three tunnel attributes
@@ -943,8 +943,8 @@ changes run live; the port and endpoint steps are read-and-predict.
 4. Test from the controller, the same way the switch will ask for a MAB device:
 
    ```text
-   FGT # diagnose test authserver radius radius-174 pap vlanuser <VLAN_PASSWORD>
-   FGT # diagnose test authserver radius radius-174 pap <MAC_B_HYPHEN> <MAC_B_HYPHEN>
+   FGT # diagnose test authserver radius radius-174 pap vlanuser <VLAN-PASSWORD>
+   FGT # diagnose test authserver radius radius-174 pap <MAC-B-HYPHEN> <MAC-B-HYPHEN>
    ```
 
    Both succeed. The controller's output shows success; the tunnel attributes
@@ -962,13 +962,13 @@ changes run live; the port and endpoint steps are read-and-predict.
    ```
 
    ```text
-   FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH_SN> port1
+   FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH-SN> port1
    ```
 
 6. Read the result:
 
    ```text
-   FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1
+   FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1
    FSW # diagnose switch 802-1x status port1
    FSW # diagnose switch physical-ports summary port1
    ```
@@ -1018,8 +1018,8 @@ changes run live; the port and endpoint steps are read-and-predict.
    ```
 
    ```text
-   FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH_SN> port1
-   FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1
+   FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH-SN> port1
+   FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1
    ```
 
    Predict the VLAN. **Answer:** 1744: the client tried and failed, so it goes to
@@ -1037,8 +1037,8 @@ changes run live; the port and endpoint steps are read-and-predict.
     ```
 
     ```text
-    FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH_SN> port1
-    FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port1
+    FGT # execute switch-controller switch-action 802-1X clear-auth-port <SWITCH-SN> port1
+    FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port1
     ```
 
     Predict the result. **Answer:** after `guest-auth-delay` the client, which
@@ -1067,7 +1067,7 @@ changes run live; the port and endpoint steps are read-and-predict.
     next
     end
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port2"
     set port-security-policy "mab-174"
@@ -1090,18 +1090,18 @@ changes run live; the port and endpoint steps are read-and-predict.
     ```
 
     ```text
-    FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port2
+    FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port2
     FSW # diagnose switch 802-1x status port2
     FSW # diagnose switch vlan assignment mac list
     ```
 
     Predict the client row and the native VLAN. **Answer:** one client,
-    `<MAC_B>`, with a MAB type, `Traffic-Vlan` 1743 and `Dynamic-Vlan` 1743 (the
+    `<MAC-B>`, with a MAB type, `Traffic-Vlan` 1743 and `Dynamic-Vlan` 1743 (the
     integer `"1743"` from RADIUS); in MAC-based mode the assignment is for that
     MAC address only and the port's native VLAN stays `fsw-iot` (Administration
     Guide, p. 193), and `diagnose switch vlan assignment mac list` lists the
     MAC-to-VLAN entry. In `freeradius -X`, the request's `User-Name` is
-    `<MAC_B_HYPHEN>`. Record the exact `Type` string and the `Mode` line
+    `<MAC-B-HYPHEN>`. Record the exact `Type` string and the `Mode` line
     (`mac-by-pass enable`). Endpoint B's first pings may be lost while it
     authenticates; repeat them.
 
@@ -1150,7 +1150,7 @@ Skip Parts B to D's endpoint and diagnostic steps.
    (3 seconds by default) instead (pp. 228–229).
 
 **Expected result:** Track 1: `radtest` and the authserver tests accept
-`vlanuser` and `<MAC_B_HYPHEN>`; `vlanuser` on `port1` moved the port's native
+`vlanuser` and `<MAC-B-HYPHEN>`; `vlanuser` on `port1` moved the port's native
 VLAN to 1743 by name; a wrong password and a missing supplicant each put endpoint
 A in 1744 (with and without a RADIUS request respectively); endpoint B
 authenticated by MAB only, into 1743 by ID, with `port2`'s native VLAN unchanged.
@@ -1162,11 +1162,11 @@ with `#` in `authorize`), restart `freeradius -X`, clear the session, and make
 endpoint B send traffic:
 
 ```text
-FGT # execute switch-controller switch-action 802-1X clear-auth-mac <SWITCH_SN> <MAC_B>
-FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port2
+FGT # execute switch-controller switch-action 802-1X clear-auth-mac <SWITCH-SN> <MAC-B>
+FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port2
 ```
 
-Predict and observe: `freeradius -X` rejects `<MAC_B_HYPHEN>`, and endpoint B
+Predict and observe: `freeradius -X` rejects `<MAC-B-HYPHEN>`, and endpoint B
 lands in 1744; its pings to `10.174.43.1` fail (it is no longer in VLAN 1743).
 The Administration Guide says MAB retries three times before the device goes to
 the guest VLAN (p. 200); record the retries and the VLAN line that shows 1744.
@@ -1178,7 +1178,7 @@ to plain DHCP; keep the policy objects and the FreeRADIUS entries:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1"
 unset port-security-policy
@@ -1226,12 +1226,12 @@ read-and-predict.
    Reference (cross-check):
 
    ```text
-   FGT # show switch-controller managed-switch <SWITCH_SN>
-   FGT # diagnose switch-controller switch-info mac-table <SWITCH_SN> 1743
+   FGT # show switch-controller managed-switch <SWITCH-SN>
+   FGT # diagnose switch-controller switch-info mac-table <SWITCH-SN> 1743
    FSW # diagnose switch mac-address list
    ```
 
-   Find endpoint B's `<MAC_B>` on `port2`, VLAN 1743.
+   Find endpoint B's `<MAC-B>` on `port2`, VLAN 1743.
 
 2. Turn on the violation log and limit `port2` to one MAC address:
 
@@ -1240,7 +1240,7 @@ read-and-predict.
    set log-mac-limit-violations enable
    end
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set learning-limit 1
@@ -1255,7 +1255,7 @@ read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip link add link <IFACE_B> name mv174 address 02:17:40:00:00:02 type macvlan mode bridge
+   sudo ip link add link <IFACE-B> name mv174 address 02:17:40:00:00:02 type macvlan mode bridge
    sudo ip addr add 10.174.43.22/24 dev mv174
    sudo ip link set mv174 up
    ping -c 3 10.174.43.1
@@ -1267,10 +1267,10 @@ read-and-predict.
    ```text
    FSW # diagnose switch mac-address list
    FSW # get switch mac-limit-violations interface port2
-   FGT # diagnose switch-controller switch-info mac-limit-violations interface <SWITCH_SN> port2
+   FGT # diagnose switch-controller switch-info mac-limit-violations interface <SWITCH-SN> port2
    ```
 
-   Predict the MAC table and the log. **Answer:** only `<MAC_B>` is learned on
+   Predict the MAC table and the log. **Answer:** only `<MAC-B>` is learned on
    `port2`; `02:17:40:00:00:02` is not, because the port's limit of one is
    reached (FortiLink Guide 7.6.7, p. 141). Record whether the `mv174` ping
    succeeded: the documentation says the address is not learned but does not say
@@ -1283,9 +1283,9 @@ read-and-predict.
 5. Reset the log, then remove the limit and the second MAC address:
 
    ```text
-   FGT # execute switch-controller mac-limit-violation reset interface <SWITCH_SN> port2
+   FGT # execute switch-controller mac-limit-violation reset interface <SWITCH-SN> port2
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    unset learning-limit
@@ -1297,7 +1297,7 @@ read-and-predict.
 
    The reset line is the FortiLink Guide's form (p. 143); if your build rejects
    it, try `execute switch-controller switch-action mac-limit-violation reset
-   interface <SWITCH_SN> port2`, the FortiOS 8.0.1 form, and record which
+   interface <SWITCH-SN> port2`, the FortiOS 8.0.1 form, and record which
    worked.
 
    ```bash
@@ -1334,7 +1334,7 @@ read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set sticky-mac enable
@@ -1348,7 +1348,7 @@ read-and-predict.
    FSW # diagnose switch mac-address list
    ```
 
-   Read the table with the cable out. Predict whether `<MAC_B>` is still listed.
+   Read the table with the cable out. Predict whether `<MAC-B>` is still listed.
    **Answer:** yes; sticky MAC keeps dynamically learned addresses when the port
    goes down (FortiLink Guide 7.6.7, p. 144). Record the flags the entry shows
    (the documented example prints `static`, `hit`, and similar flags but no
@@ -1357,9 +1357,9 @@ read-and-predict.
 8. Save the sticky entry to the switch configuration, and find where it appears:
 
    ```text
-   FGT # execute switch-controller switch-action sticky-mac save interface <SWITCH_SN> port2
+   FGT # execute switch-controller switch-action sticky-mac save interface <SWITCH-SN> port2
    FSW # show switch static-mac
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
    Predict where the saved entry is. **Answer:** in the switch's configuration,
@@ -1408,7 +1408,7 @@ step 7's controller block against `S248EPTF18000000`.
 **Expected result:** Track 1: with `learning-limit 1`, only endpoint B's own MAC
 address was learned on `port2` and the result for the second address (and the
 violation log) is recorded; the per-VLAN limit worked on an FS-224E pair or was
-predicted elsewhere; with sticky MAC, `<MAC_B>` stayed in the table with the
+predicted elsewhere; with sticky MAC, `<MAC-B>` stayed in the table with the
 cable out, and the saved entry's location is recorded. Track 2: the global and
 per-VLAN options were set and removed, and the predictions are answered.
 
@@ -1416,11 +1416,11 @@ per-VLAN options were set and removed, and the predictions are answered.
 then ages normally:
 
 ```text
-FGT # execute switch-controller switch-action sticky-mac delete-unsaved interface <SWITCH_SN> port2
+FGT # execute switch-controller switch-action sticky-mac delete-unsaved interface <SWITCH-SN> port2
 FSW # diagnose switch mac-address list
 ```
 
-Unplug endpoint B's cable again and read the table: predict that `<MAC_B>`
+Unplug endpoint B's cable again and read the table: predict that `<MAC-B>`
 disappears from `port2` this time if no saved entry exists, and stays if step 8's
 save created one. The difference is the point of step 8. Track 2: prediction 4 is
 the negative test.
@@ -1429,7 +1429,7 @@ the negative test.
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 set sticky-mac disable
@@ -1447,7 +1447,7 @@ Remove the entry that step 8 saved from wherever it appeared: from the
 controller's `config static-mac` table under the managed-switch entry if it is
 there; otherwise from `config switch static-mac` on the switch, followed by a
 configuration synchronization check (Chapter 03). Confirm that
-`diagnose switch mac-address list` shows `<MAC_B>` as an ordinary dynamic entry
+`diagnose switch mac-address list` shows `<MAC-B>` as an ordinary dynamic entry
 on `port2`, and that endpoint B still reaches `10.174.43.1`. Restore
 `fgt-pre-7-1-174.conf` only if something else differs.
 

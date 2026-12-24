@@ -61,7 +61,7 @@ From FortiOS 7.4.0 the entry is named after the serial number unless you give
 it a name (`rename <serial> to <name>`, p. 318), and commands such as
 `get-conn-status`, `get-upgrade-status`, `get-sync-status all`, and
 `trigger config-sync` use that name (p. 319). This volume never renames the
-switch, so `<SWITCH_SN>` is both the serial and the entry name.
+switch, so `<SWITCH-SN>` is both the serial and the entry name.
 
 Authorization makes the switch reboot in FortiLink mode (p. 41; p. 14 of the
 same guide says no restart is needed, so record which you see). After that it leases an address from the FortiLink interface's DHCP server
@@ -246,7 +246,7 @@ back to the CAPWAP push.
 
 | Object | Kept | Why |
 | --- | --- | --- |
-| Managed-switch entry `<SWITCH_SN>`, authorized | Yes | Chapters 04–12 configure this switch |
+| Managed-switch entry `<SWITCH-SN>`, authorized | Yes | Chapters 04–12 configure this switch |
 | Switch profile `fsw-174-prof`, bound to the switch | Yes | Keeps your admin password and pre-upgrade backups under controller control |
 | Custom commands `fsw174-timeout-15` and `fsw174-timeout-orig` | No | Lab 3.4 removes them |
 | Uploaded switch image on the controller | Optional | Not needed by later labs; Lab 12.4 only predicts the firmware fault |
@@ -284,7 +284,7 @@ FortiSwitchOS 7.6.7 CLI Reference.
 | --- | --- | --- |
 | The switch stays `Discovered/Down` after `fsw-wan1-admin enable` | The entry you edited is not the switch's (mistyped serial); the switch has not finished rebooting | `get-conn-status` lists two rows; compare the serial with `get system status` on the switch |
 | `Authorized/Down` and ADDRESS `0.0.0.0` | Management session down: reboot in progress, link down, firmware incompatible, or (C2) the evaluation license | Wait for the reboot; Lab 2.4 go/no-go checks; switch-side `execute switch-controller get-conn-status` |
-| FLAG `E` | Configuration synchronization error | `execute switch-controller get-sync-status all`; `diagnose switch-controller trigger config-sync <SWITCH_SN>` |
+| FLAG `E` | Configuration synchronization error | `execute switch-controller get-sync-status all`; `diagnose switch-controller trigger config-sync <SWITCH-SN>` |
 | `get-upgrade-status` stuck at `Upgrading` | The switch lost contact during the upgrade | `execute switch-controller switch-software cancel` (the guide's form is `cancel sn <serial>`, p. 352; the 8.0.1 reference lists `cancel switch-id <switch>`) |
 | The image push stalls on C2 | HTTPS image push under the evaluation's low-encryption limit (unconfirmed) | Cancel, `set https-image-push disable`, and retry |
 | A custom command's setting is gone after a restart | It was executed once, not bound | Bind it under the switch's `config custom-command` |
@@ -356,15 +356,15 @@ FortiSwitchOS 7.6.7 CLI Reference.
 
 **Shared prerequisites.** Chapter 02 complete: the controller's FortiLink
 interface at `10.255.1.1/24` with LLDP neighbor detection and manual
-authorization; the switch cabled on `<FSW_FL_PORT>`, discovered, unauthorized,
+authorization; the switch cabled on `<FSW-FL-PORT>`, discovered, unauthorized,
 at factory defaults with your recorded admin password (on S3, only `FSW-A` is
 cabled); the go/no-go result recorded; the TFTP VM 140 at `10.30.99.50`; a
 console connection to the switch. Track 2: the Lab 2.2 pre-provisioning outcome
 recorded. **Cost:** none beyond Chapter 02.
 
 As in Chapter 02, `FGT #` is the controller on any option, and blocks written
-for `port3` apply to C3 with `port4` and to C1 with `<FL_PORT>`. `<SWITCH_SN>`
-is your switch's serial number (on S3, `FSW-A`'s). On Track 2, `<SWITCH_SN>` is
+for `port3` apply to C3 with `port4` and to C1 with `<FL-PORT>`. `<SWITCH-SN>`
+is your switch's serial number (on S3, `FSW-A`'s). On Track 2, `<SWITCH-SN>` is
 the stand-in serial `S248EPTF18000000` from Lab 2.2, created again in Lab 3.1.
 This chapter adds no firewall policies, routes, or physical interfaces, so the
 C2 budget is unchanged.
@@ -377,8 +377,8 @@ what a mistyped authorization does.
 
 **Platform notes:** Hands-on on C1, C2 (after a GO in Lab 2.4), and C3 with S1,
 S2, or S3; on S3, authorize `FSW-A` only. Port names differ only in the
-controller's FortiLink port (`<FL_PORT>`, `port3`, `port4`) and the switch's
-`<FSW_FL_PORT>` (Chapter 02). Track 2: build a pre-provisioned entry if Lab 2.2's
+controller's FortiLink port (`<FL-PORT>`, `port3`, `port4`) and the switch's
+`<FSW-FL-PORT>` (Chapter 02). Track 2: build a pre-provisioned entry if Lab 2.2's
 outcome allows it, plus read-and-predict.
 
 **Track 1:**
@@ -394,7 +394,7 @@ outcome allows it, plus read-and-predict.
    `show` hides:
 
    ```text
-   FGT # get switch-controller managed-switch <SWITCH_SN>
+   FGT # get switch-controller managed-switch <SWITCH-SN>
    ```
 
    Before you read the output, predict `fsw-wan1-admin` and `fsw-wan1-peer`.
@@ -412,7 +412,7 @@ outcome allows it, plus read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set description "FSW-A lab-174"
    set fsw-wan1-admin enable
    next
@@ -447,7 +447,7 @@ outcome allows it, plus read-and-predict.
    `Connection` reads `Connected` and `DTLS Version` shows the session's
    protocol (FortiSwitchOS 7.6.7 CLI Reference, p. 451).
 
-6. Find the trunk that FortiLink formed on `<FSW_FL_PORT>` (exam task 1.3, the
+6. Find the trunk that FortiLink formed on `<FSW-FL-PORT>` (exam task 1.3, the
    ports used for stacking and FortiLink):
 
    ```text
@@ -477,7 +477,7 @@ outcome allows it, plus read-and-predict.
 
 **Track 2:** If FortiOS accepted the pre-provisioned entry in Lab 2.2 (the
 second or third outcome), create the stand-in entry again. It stays for the rest
-of the volume as Track 2's `<SWITCH_SN>`. From FortiOS 7.4.0 a pre-configured
+of the volume as Track 2's `<SWITCH-SN>`. From FortiOS 7.4.0 a pre-configured
 entry stores the serial in `sn` (FortiLink Guide 7.6.7, p. 318); if your build
 rejects `set sn` because the entry name is already the serial, leave that line
 out:
@@ -539,7 +539,7 @@ chapters are read-and-predict.
    managed by. `DTLS Version` shows that the CAPWAP management session is
    encrypted with DTLS.
 
-**Expected result:** Track 1: `get-conn-status` shows `<SWITCH_SN>` as
+**Expected result:** Track 1: `get-conn-status` shows `<SWITCH-SN>` as
 `Authorized/Up`, FLAG `2`, ADDRESS `10.255.1.2`, with your FortiSwitchOS 7.6.x
 build; the switch reports `Connection: Connected`; the trunk that FortiLink
 formed is up, and its name and mode are recorded; the entry's description is `FSW-A lab-174`. Track 2: the
@@ -551,7 +551,7 @@ its last character, as a mistyped authorization would:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN_TYPO>
+edit <SWITCH-SN-TYPO>
 set fsw-wan1-peer "port3"
 set fsw-wan1-admin enable
 next
@@ -566,7 +566,7 @@ entry:
 
 ```text
 FGT # config switch-controller managed-switch
-delete <SWITCH_SN_TYPO>
+delete <SWITCH-SN-TYPO>
 end
 ```
 
@@ -586,7 +586,7 @@ to Chapter 01's addressing plan.
 controller configuration). On Track 1 the VLAN interfaces exist because a switch
 has been discovered; on Track 2 they may not, because the guide says they are
 created when a switch is discovered (p. 37). C1, C2, and C3 differ only in the
-parent interface of the VLANs (`<FL_PORT>`, `port3`, `port4`). Track 2 adds a
+parent interface of the VLANs (`<FL-PORT>`, `port3`, `port4`). Track 2 adds a
 read-and-predict.
 
 **Track 1:**
@@ -611,11 +611,11 @@ read-and-predict.
    Find `switch-controller-reserved-network`; expect `10.255.0.0 255.255.0.0`.
 
 3. Show each VLAN interface the templates created. Use the template names from
-   step 1 for `<VLAN_IF>` (in the root VDOM the interface name is the template
+   step 1 for `<VLAN-IF>` (in the root VDOM the interface name is the template
    name, p. 34):
 
    ```text
-   FGT # show system interface <VLAN_IF>
+   FGT # show system interface <VLAN-IF>
    ```
 
    For each, record `vlanid`, `interface` (your FortiLink port), `ip`, and
@@ -722,7 +722,7 @@ it happens.
 
 **Platform notes:** Hands-on on C1, C2, and C3 with S1, S2, or S3 (on S3,
 `FSW-A`). Every option uses TFTP from VM 140: FGT-1 (`port1`) and the C1
-`<WAN_PORT>` are both on VLAN 99 with the TFTP server. C1 and C3 with FortiGuard
+`<WAN-PORT>` are both on VLAN 99 with the TFTP server. C1 and C3 with FortiGuard
 can also use the GUI or `firmware-provision-latest`; C2 cannot. Track 2: upload
 and list the image live if you have one, set firmware provisioning on the
 stand-in entry, and read-and-predict the upgrade.
@@ -744,17 +744,17 @@ stand-in entry, and read-and-predict the upgrade.
    ```
 
 3. Upload the image to the controller and list it. The controller renames it
-   per model; record the new name as `<IMAGE_NAME>` (p. 346):
+   per model; record the new name as `<IMAGE-NAME>` (p. 346):
 
    ```text
-   FGT # execute switch-controller switch-software upload tftp <FSW_IMAGE> 10.30.99.50
+   FGT # execute switch-controller switch-software upload tftp <FSW-IMAGE> 10.30.99.50
    FGT # execute switch-controller switch-software list-available
    ```
 
 4. Upgrade the switch:
 
    ```text
-   FGT # execute switch-controller switch-software upgrade <SWITCH_SN> <IMAGE_NAME>
+   FGT # execute switch-controller switch-software upgrade <SWITCH-SN> <IMAGE-NAME>
    ```
 
 5. Watch the upgrade. Repeat both commands every minute. In
@@ -796,7 +796,7 @@ stand-in entry, and read-and-predict the upgrade.
    it and list it. This works without a switch:
 
    ```text
-   FGT # execute switch-controller switch-software upload tftp <FSW_IMAGE> 10.30.99.50
+   FGT # execute switch-controller switch-software upload tftp <FSW-IMAGE> 10.30.99.50
    FGT # execute switch-controller switch-software list-available
    ```
 
@@ -849,7 +849,7 @@ shows `firmware-provision enable`, and the predictions are answered.
 controller:
 
 ```text
-FGT # execute switch-controller switch-software upgrade <SWITCH_SN> no-such-image.swtp
+FGT # execute switch-controller switch-software upgrade <SWITCH-SN> no-such-image.swtp
 FGT # execute switch-controller get-conn-status
 ```
 
@@ -885,7 +885,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
    FGT # config switch-controller switch-profile
    edit "fsw-174-prof"
    set login-passwd-override enable
-   set login-passwd <FSW_ADMIN_PASSWORD>
+   set login-passwd <FSW-ADMIN-PASSWORD>
    set login enable
    set revision-backup-on-upgrade enable
    next
@@ -896,7 +896,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set switch-profile "fsw-174-prof"
    next
    end
@@ -917,7 +917,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
 3. Record the switch's current `admintimeout` from the same output (the
    FortiSwitchOS default is 5 minutes, CLI Reference p. 239). Create two custom
    commands, one that sets 15 minutes and one that restores the value you
-   recorded (`<ORIG_TIMEOUT>`). `%0a` is a line break (p. 362):
+   recorded (`<ORIG-TIMEOUT>`). `%0a` is a line break (p. 362):
 
    ```text
    FGT # config switch-controller custom-command
@@ -927,7 +927,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
    next
    edit "fsw174-timeout-orig"
    set description "Lab 3.4: restore the recorded admin idle timeout"
-   set command "config system global %0a set admintimeout <ORIG_TIMEOUT> %0a end %0a"
+   set command "config system global %0a set admintimeout <ORIG-TIMEOUT> %0a end %0a"
    next
    end
    ```
@@ -943,7 +943,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
 4. Execute the first command once, then check on the switch:
 
    ```text
-   FGT # execute switch-controller custom-command fsw174-timeout-15 <SWITCH_SN>
+   FGT # execute switch-controller custom-command fsw174-timeout-15 <SWITCH-SN>
    FSW # get system global
    ```
 
@@ -954,7 +954,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config custom-command
    edit 1
    set command-name "fsw174-timeout-15"
@@ -969,7 +969,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
 
    ```text
    FGT # execute switch-controller get-sync-status all
-   FGT # diagnose switch-controller trigger config-sync <SWITCH_SN>
+   FGT # diagnose switch-controller trigger config-sync <SWITCH-SN>
    FGT # execute switch-controller get-conn-status
    FGT # execute switch-controller get-sync-status all
    ```
@@ -983,13 +983,13 @@ to the stand-in entry (if it exists), plus read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config custom-command
    delete 1
    end
    next
    end
-   FGT # execute switch-controller custom-command fsw174-timeout-orig <SWITCH_SN>
+   FGT # execute switch-controller custom-command fsw174-timeout-orig <SWITCH-SN>
    FSW # get system global
    FGT # config switch-controller custom-command
    delete "fsw174-timeout-15"
@@ -998,7 +998,7 @@ to the stand-in entry (if it exists), plus read-and-predict.
    ```
 
 **Track 2:** Run steps 1, 3, and 5 against `S248EPTF18000000` instead of
-`<SWITCH_SN>` (step 2's binding too, if the stand-in entry exists), and
+`<SWITCH-SN>` (step 2's binding too, if the stand-in entry exists), and
 `show switch-controller managed-switch S248EPTF18000000` to see the bindings.
 Skip the switch-side checks and the `execute` steps, which need a connected
 switch. Then do step 7's unbinding and deletions, keeping the profile and its
@@ -1023,7 +1023,7 @@ password is unchanged, and `get system global` shows the backup setting; the
 custom command changed `admintimeout` to 15 when executed once and when bound;
 synchronization was forced and the switch returned to an in-sync state without
 FLAG `E`; afterward the custom commands are gone and `admintimeout` is back at
-`<ORIG_TIMEOUT>`. Track 2: the profile exists and is bound to the stand-in entry
+`<ORIG-TIMEOUT>`. Track 2: the profile exists and is bound to the stand-in entry
 (if it exists).
 
 **Negative test:** Disable console login in the profile, try to log in on the
@@ -1084,7 +1084,7 @@ deauthorization state on the stand-in entry, plus read-and-predict.
    reboots (FortiLink Guide 7.6.7, p. 322):
 
    ```text
-   FGT # execute switch-controller switch-action set-standalone <SWITCH_SN>
+   FGT # execute switch-controller switch-action set-standalone <SWITCH-SN>
    ```
 
 3. After a few minutes, look at both sides. On the controller, the entry is no
@@ -1111,23 +1111,23 @@ deauthorization state on the stand-in entry, plus read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set fsw-wan1-admin disable
    next
    end
    FGT # config switch-controller managed-switch
-   delete <SWITCH_SN>
+   delete <SWITCH-SN>
    end
    ```
 
-5. Adopt the switch again. If step 3 showed `<SWITCH_SN>` in
+5. Adopt the switch again. If step 3 showed `<SWITCH-SN>` in
    `disable-discovery`, remove it. The removal uses `unselect`, which the
    FortiLink Guide documents (p. 322); type it at the prompt inside
    `config switch-controller global`:
 
    ```text
    FGT # config switch-controller global
-   unselect disable-discovery <SWITCH_SN>
+   unselect disable-discovery <SWITCH-SN>
    end
    ```
 
@@ -1146,7 +1146,7 @@ deauthorization state on the stand-in entry, plus read-and-predict.
    ```text
    FGT # execute switch-controller get-conn-status
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set description "FSW-A lab-174"
    set switch-profile "fsw-174-prof"
    set fsw-wan1-admin enable
@@ -1224,7 +1224,7 @@ end
 
 **Expected result:** Track 1: after `set-standalone`, the switch ran standalone,
 reported no FortiLink session, and did not rejoin on its own; after the reset and
-re-authorization, `<SWITCH_SN>` is `Authorized/Up` at `10.255.1.2` on the Lab 3.3
+re-authorization, `<SWITCH-SN>` is `Authorized/Up` at `10.255.1.2` on the Lab 3.3
 build, with description `FSW-A lab-174` and profile `fsw-174-prof`, and
 `disable-discovery` does not list it. Track 2: `S124EN5918003682` was added to
 and removed from `disable-discovery`, and the stand-in entry is authorized

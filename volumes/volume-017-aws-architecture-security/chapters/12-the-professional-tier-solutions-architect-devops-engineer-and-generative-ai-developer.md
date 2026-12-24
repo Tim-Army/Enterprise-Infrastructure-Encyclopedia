@@ -166,7 +166,7 @@ aws ce get-cost-and-usage \
 # is unproven. Trigger a deployment, then force the rollback path.
 aws deploy list-deployments --application-name lab-app \
   --query 'deployments[0]' --output text
-aws deploy stop-deployment --deployment-id <DEPLOYMENT_ID> --auto-rollback-enabled
+aws deploy stop-deployment --deployment-id <DEPLOYMENT-ID> --auto-rollback-enabled
 # Confirm the previous revision is serving traffic and the alarm that
 # should have caught the bad release actually fired.
 ```

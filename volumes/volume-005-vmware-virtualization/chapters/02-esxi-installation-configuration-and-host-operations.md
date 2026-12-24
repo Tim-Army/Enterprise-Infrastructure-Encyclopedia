@@ -255,7 +255,7 @@ Test-VMHostProfileCompliance -VMHost (Get-VMHost -Name "esxi02.corp.example") -P
 ```text
 # ks.cfg: unattended ESXi installation to the first local disk, minimal example
 vmaccepteula
-rootpw --iscrypted <ENCRYPTED_ROOT_PASSWORD_HASH>
+rootpw --iscrypted <ENCRYPTED-ROOT-PASSWORD-HASH>
 install --firstdisk --overwritevmfs
 network --bootproto=static --ip=10.10.10.21 --netmask=255.255.255.0 \
   --gateway=10.10.10.1 --nameserver=10.10.10.5 --hostname=esxi21.corp.example \
@@ -341,7 +341,7 @@ foreach ($vmhost in (Get-VMHost -Location $cluster)) {
 # PowerCLI: add a freshly configured host to an existing cluster
 Connect-VIServer -Server vcenter01.corp.example
 Add-VMHost -Name "esxi21.corp.example" -Location (Get-Cluster -Name "prod-cluster-a") `
-  -User "root" -Password "<ROOT_PASSWORD>" -Force
+  -User "root" -Password "<ROOT-PASSWORD>" -Force
 ```
 
 ## Validation and Troubleshooting

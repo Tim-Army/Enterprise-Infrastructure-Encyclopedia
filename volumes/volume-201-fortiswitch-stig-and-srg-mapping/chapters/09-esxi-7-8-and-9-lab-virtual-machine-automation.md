@@ -252,14 +252,14 @@ After a deploy, give the machines about three minutes for cloud-init, then check
 2. Run the readiness check. It changes nothing. It tests Python, the SSH key, PowerCLI, and the manifest on your computer, then logs in to the host and tests its version, the datastore, the uplinks, and memory:
 
    ```powershell
-   .\Deploy-Lab201-Esxi.ps1 -Action Check -EsxiHost <ESXI_HOST> -Datastore <DATASTORE> -VsphereVersion 8 `
+   .\Deploy-Lab201-Esxi.ps1 -Action Check -EsxiHost <ESXI-HOST> -Datastore <DATASTORE> -VsphereVersion 8 `
      -SshKeyFile ~\.ssh\id_ed25519.pub -Trunk1Nic vmnic1 -Trunk2Nic vmnic2 -OobNic vmnic3 -WanNic vmnic0
    ```
 
 3. Run the script with `-WhatIf` and read every line it prints:
 
    ```powershell
-   .\Deploy-Lab201-Esxi.ps1 -EsxiHost <ESXI_HOST> -Datastore <DATASTORE> -VsphereVersion 8 `
+   .\Deploy-Lab201-Esxi.ps1 -EsxiHost <ESXI-HOST> -Datastore <DATASTORE> -VsphereVersion 8 `
      -SshKeyFile ~\.ssh\id_ed25519.pub -Trunk1Nic vmnic1 -Trunk2Nic vmnic2 -OobNic vmnic3 -WanNic vmnic0 -WhatIf
    ```
 
@@ -268,25 +268,25 @@ After a deploy, give the machines about three minutes for cloud-init, then check
 ### Lab 9.2: Build the lab
 
 1. Run the same command without `-WhatIf`. Enter the host account when asked.
-2. Run `.\Deploy-Lab201-Esxi.ps1 -Action Status -Wait -EsxiHost <ESXI_HOST>`. It ends when every machine reports that its first boot has finished. Each machine hands that state to the host through VMware Tools about once a minute. If none reports within six minutes, the wait stops and says so: then check a machine by hand in the next step.
+2. Run `.\Deploy-Lab201-Esxi.ps1 -Action Status -Wait -EsxiHost <ESXI-HOST>`. It ends when every machine reports that its first boot has finished. Each machine hands that state to the host through VMware Tools about once a minute. If none reports within six minutes, the wait stops and says so: then check a machine by hand in the next step.
 3. On `admin-201`, run `lab201-status`, `cloud-init status --long`, and `ip -br addr`.
 
 **Expected result.** Thirteen running machines, `ok` for each in the Build column, cloud-init `done`, and every address from the table in Chapter 999.
 
 ### Lab 9.3: Remove the build adapters and take the baseline
 
-1. Run `.\Deploy-Lab201-Esxi.ps1 -Action RemoveBuildNics -EsxiHost <ESXI_HOST>`.
+1. Run `.\Deploy-Lab201-Esxi.ps1 -Action RemoveBuildNics -EsxiHost <ESXI-HOST>`.
 2. Confirm that no machine has an adapter on `lab201-wan`. That includes `gw-201`, whose uplink is its build adapter. With `uplink` in the manifest, `gw-201` alone keeps its adapter there.
 3. Take the snapshots Lab 999.6 needs. The script refuses, and names the machines, if one of them still has its build adapter:
 
    ```powershell
-   .\Deploy-Lab201-Esxi.ps1 -Action Snapshot -EsxiHost <ESXI_HOST>
+   .\Deploy-Lab201-Esxi.ps1 -Action Snapshot -EsxiHost <ESXI-HOST>
    ```
 
 4. Between labs, return every machine to that snapshot. It discards what changed on the machines since the snapshot and powers them on, the gateway first:
 
    ```powershell
-   .\Deploy-Lab201-Esxi.ps1 -Action Restore -EsxiHost <ESXI_HOST>
+   .\Deploy-Lab201-Esxi.ps1 -Action Restore -EsxiHost <ESXI-HOST>
    ```
 
 **Negative test.** From `static-1`, run `curl -m 5 https://cloud-images.ubuntu.com`. It must fail, because no path to the internet remains.

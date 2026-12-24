@@ -123,11 +123,11 @@ inhibit_rules:
 receivers:
   - name: pagerduty-tier0
     pagerduty_configs:
-      - routing_key: "<TIER0_INTEGRATION_KEY>"
+      - routing_key: "<TIER0-INTEGRATION-KEY>"
         severity: critical
   - name: pagerduty-standard
     pagerduty_configs:
-      - routing_key: "<STANDARD_INTEGRATION_KEY>"
+      - routing_key: "<STANDARD-INTEGRATION-KEY>"
         severity: warning
   - name: ticketing-queue
     webhook_configs:

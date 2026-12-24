@@ -445,7 +445,7 @@ failure case that demonstrates the download-before-install dependency.
 2. If an auth code is available, activate it:
 
    ```text
-   admin@pa-lab-fw01> request license fetch auth-code <YOUR_AUTH_CODE>
+   admin@pa-lab-fw01> request license fetch auth-code <YOUR-AUTH-CODE>
    ```
 
    **Expected result:** A confirmation message naming the newly activated

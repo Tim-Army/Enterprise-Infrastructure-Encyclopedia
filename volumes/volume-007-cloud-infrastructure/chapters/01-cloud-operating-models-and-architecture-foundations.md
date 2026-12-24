@@ -270,7 +270,7 @@ terraform {
   required_version = ">= 1.9.0"
   required_providers {
     cloud = {
-      source  = "<PROVIDER_NAMESPACE>/<PROVIDER_NAME>"
+      source  = "<PROVIDER-NAMESPACE>/<PROVIDER-NAME>"
       version = ">= 5.0"
     }
   }

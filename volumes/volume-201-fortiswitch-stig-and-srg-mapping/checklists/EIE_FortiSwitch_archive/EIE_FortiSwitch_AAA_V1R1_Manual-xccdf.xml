@@ -23,7 +23,7 @@ Configure:
 
    radius-201 is the entry of Lab 999.4 step 1, with radius-201a as its primary server.
 
-4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA_CERT&gt; and set radsec-client-cert &lt;CLIENT_CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000172-AAA-000520_fix" /><check system="C-FSW-APP-000172-AAA-000520_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
+4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA-CERT&gt; and set radsec-client-cert &lt;CLIENT-CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000172-AAA-000520_fix" /><check system="C-FSW-APP-000172-AAA-000520_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
 
 Uses: sw-648f-1, radius-201a with a RadSec (TLS) listener, ca-201 (P3) to issue the server and client certificates, syslog-201a for the switch log.
 
@@ -58,7 +58,7 @@ Configure:
 
    radius-201 is the entry of Lab 999.4 step 1, with radius-201a as its primary server.
 
-4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA_CERT&gt; and set radsec-client-cert &lt;CLIENT_CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000142-AAA-000020_fix" /><check system="C-FSW-APP-000142-AAA-000020_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
+4. Add the CA and the client certificate names to the same config user radius entry with set radsec-server-ca-cert &lt;CA-CERT&gt; and set radsec-client-cert &lt;CLIENT-CERT&gt;, and set set radsec-cert-cn-dns radius-201a.</fixtext><fix id="F-FSW-APP-000142-AAA-000020_fix" /><check system="C-FSW-APP-000142-AAA-000020_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.1 of Volume CCI, Chapter 07: Encrypt RADIUS credentials with RadSec (TLS).
 
 Uses: sw-648f-1, radius-201a with a RadSec (TLS) listener, ca-201 (P3) to issue the server and client certificates, syslog-201a for the switch log.
 
@@ -85,7 +85,7 @@ Configure:
 1. Enable 802.1X port mode on the supplicant port, so no traffic passes until authentication succeeds.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT-EP1&gt;
                config port-security
                    set port-security-mode 802.1X
                end
@@ -95,7 +95,7 @@ Configure:
 2. Enable MAC-based mode on the second port, so each endpoint is identified by its own address and a second device on the same port authenticates separately.
 
        config switch interface
-           edit &lt;PORT_EP2&gt;
+           edit &lt;PORT-EP2&gt;
                config port-security
                    set port-security-mode 802.1X-mac-based
                end
@@ -105,7 +105,7 @@ Configure:
 3. Let the switch pass the EAP exchange to the server.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT-EP1&gt;
                config port-security
                    set eap-passthru enable
                end
@@ -115,7 +115,7 @@ Configure:
 
 5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it. On Windows, the Wired AutoConfig service (dot3svc) has to run, as in Lab 4.1 step 5.</fixtext><fix id="F-FSW-APP-000158-AAA-000420_fix" /><check system="C-FSW-APP-000158-AAA-000420_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
 
-Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT_EP1&gt;, and a second host on &lt;PORT_EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
+Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT-EP1&gt;, and a second host on &lt;PORT-EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
 The authenticator (the switch) and the authentication server (FreeRADIUS) share these requirements. Lab 4.1 proves the port behavior; this lab proves the server side and the choice of EAP method. eap-passthru lets the switch pass the EAP exchange to the server, which then decides the method. The lab CA stands in for the DoD CA, so the lab proves the mechanism and not DoD trust.
 
@@ -142,7 +142,7 @@ Configure:
 1. Enable 802.1X port mode on the supplicant port, so no traffic passes until authentication succeeds.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT-EP1&gt;
                config port-security
                    set port-security-mode 802.1X
                end
@@ -152,7 +152,7 @@ Configure:
 2. Enable MAC-based mode on the second port, so each endpoint is identified by its own address and a second device on the same port authenticates separately.
 
        config switch interface
-           edit &lt;PORT_EP2&gt;
+           edit &lt;PORT-EP2&gt;
                config port-security
                    set port-security-mode 802.1X-mac-based
                end
@@ -162,7 +162,7 @@ Configure:
 3. Let the switch pass the EAP exchange to the server.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT-EP1&gt;
                config port-security
                    set eap-passthru enable
                end
@@ -172,7 +172,7 @@ Configure:
 
 5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it. On Windows, the Wired AutoConfig service (dot3svc) has to run, as in Lab 4.1 step 5.</fixtext><fix id="F-FSW-APP-000394-AAA-000430_fix" /><check system="C-FSW-APP-000394-AAA-000430_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
 
-Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT_EP1&gt;, and a second host on &lt;PORT_EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
+Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT-EP1&gt;, and a second host on &lt;PORT-EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
 The authenticator (the switch) and the authentication server (FreeRADIUS) share these requirements. Lab 4.1 proves the port behavior; this lab proves the server side and the choice of EAP method. eap-passthru lets the switch pass the EAP exchange to the server, which then decides the method. The lab CA stands in for the DoD CA, so the lab proves the mechanism and not DoD trust.
 
@@ -197,7 +197,7 @@ Configure:
 1. Enable 802.1X port mode on the supplicant port, so no traffic passes until authentication succeeds.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT-EP1&gt;
                config port-security
                    set port-security-mode 802.1X
                end
@@ -207,7 +207,7 @@ Configure:
 2. Enable MAC-based mode on the second port, so each endpoint is identified by its own address and a second device on the same port authenticates separately.
 
        config switch interface
-           edit &lt;PORT_EP2&gt;
+           edit &lt;PORT-EP2&gt;
                config port-security
                    set port-security-mode 802.1X-mac-based
                end
@@ -217,7 +217,7 @@ Configure:
 3. Let the switch pass the EAP exchange to the server.
 
        config switch interface
-           edit &lt;PORT_EP1&gt;
+           edit &lt;PORT-EP1&gt;
                config port-security
                    set eap-passthru enable
                end
@@ -227,7 +227,7 @@ Configure:
 
 5. Issue a client certificate for the laptop from ca-201 and set up the supplicant (wpa_supplicant with eap=TLS, or the operating system's 802.1X settings) to use it. On Windows, the Wired AutoConfig service (dot3svc) has to run, as in Lab 4.1 step 5.</fixtext><fix id="F-FSW-APP-000516-AAA-000440_fix" /><check system="C-FSW-APP-000516-AAA-000440_chk"><check-content-ref href="EIE_FortiSwitch_AAA.xml" name="M" /><check-content>Lab 7.2 of Volume CCI, Chapter 07: 802.1X on the authentication server: unique identification, authentication, and EAP type.
 
-Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT_EP1&gt;, and a second host on &lt;PORT_EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
+Uses: sw-648f-1, radius-201a and radius-201b (P1, P2), ca-201 (P3) for the server and client certificates, a laptop with a supplicant on &lt;PORT-EP1&gt;, and a second host on &lt;PORT-EP2&gt; for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
 The authenticator (the switch) and the authentication server (FreeRADIUS) share these requirements. Lab 4.1 proves the port behavior; this lab proves the server side and the choice of EAP method. eap-passthru lets the switch pass the EAP exchange to the server, which then decides the method. The lab CA stands in for the DoD CA, so the lab proves the mechanism and not DoD trust.
 

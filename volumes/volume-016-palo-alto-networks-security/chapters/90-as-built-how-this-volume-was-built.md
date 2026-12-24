@@ -100,6 +100,12 @@ change marked *many volumes* changed ten or more volumes at once.
 | 2026-12-05 | `908c4967` | — | Replaced British spellings and words with American ones (many volumes) | 2 |
 | 2026-12-07 | `ebee8c54` | — | Replaced estate, expiry, one-off, and bespoke with environment, expiration, one-time, and custom (many volumes) | 5 |
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 16 placeholders in 5 files, and changes no
+command.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

@@ -160,7 +160,7 @@ ComplianceAsCode ID, for example
 ### Ubuntu with the Ubuntu Security Guide
 
 ```bash
-sudo pro attach <UBUNTU_PRO_TOKEN>
+sudo pro attach <UBUNTU-PRO-TOKEN>
 sudo pro enable usg
 sudo apt install -y usg
 sudo usg audit disa_stig      # writes an HTML report and results

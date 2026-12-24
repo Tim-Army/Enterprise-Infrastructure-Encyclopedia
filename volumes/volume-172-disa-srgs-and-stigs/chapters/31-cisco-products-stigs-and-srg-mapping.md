@@ -267,11 +267,11 @@ ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
 ```text
 aaa new-model
 radius server RADIUS_1
- address ipv4 <RADIUS_1_IP>
- key <SHARED_SECRET>
+ address ipv4 <RADIUS-1-IP>
+ key <SHARED-SECRET>
 radius server RADIUS_2
- address ipv4 <RADIUS_2_IP>
- key <SHARED_SECRET>
+ address ipv4 <RADIUS-2-IP>
+ key <SHARED-SECRET>
 aaa group server radius RADIUS_SERVERS
  server name RADIUS_1
  server name RADIUS_2
@@ -291,11 +291,11 @@ servers are unreachable.
 
 ```text
 banner login ^C
-<APPROVED_DOD_NOTICE_AND_CONSENT_BANNER_TEXT>
+<APPROVED-DOD-NOTICE-AND-CONSENT-BANNER-TEXT>
 ^C
 !
-logging host <SYSLOG_1_IP>
-logging host <SYSLOG_2_IP>
+logging host <SYSLOG-1-IP>
+logging host <SYSLOG-2-IP>
 logging userinfo
 archive
  log config
@@ -313,7 +313,7 @@ administrator enters, which several audit rules require.
 aaa authentication dot1x default group RADIUS_SERVERS
 dot1x system-auth-control
 !
-interface range <ACCESS_PORTS>
+interface range <ACCESS-PORTS>
  switchport mode access
  authentication host-mode single-host
  dot1x pae authenticator

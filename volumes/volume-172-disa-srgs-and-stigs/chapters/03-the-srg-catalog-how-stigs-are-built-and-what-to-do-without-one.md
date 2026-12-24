@@ -122,13 +122,13 @@ compilation once, then search across all XCCDF files:
 
 ```bash
 mkdir -p ~/stig/library && cd ~/stig/library
-unzip -q ~/Downloads/<STIG_LIBRARY_COMPILATION>.zip
+unzip -q ~/Downloads/<STIG-LIBRARY-COMPILATION>.zip
 # The compilation contains nested ZIPs; extract them all
 find . -name "*.zip" -exec sh -c 'unzip -q -o "$1" -d "${1%.zip}"' _ {} \;
-grep -rl --include="*xccdf.xml" "<SRG_ID>" . | sort
+grep -rl --include="*xccdf.xml" "<SRG-ID>" . | sort
 ```
 
-Replace `<SRG_ID>` with an identifier copied from a STIG rule, such as the
+Replace `<SRG-ID>` with an identifier copied from a STIG rule, such as the
 `SRG-OS-...` ID behind the failed logon rule traced in Chapter 01. The output lists every STIG, across vendors and products, that implements
 that requirement.
 

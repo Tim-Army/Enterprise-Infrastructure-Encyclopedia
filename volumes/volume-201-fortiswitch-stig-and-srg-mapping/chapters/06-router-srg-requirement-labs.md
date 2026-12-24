@@ -123,7 +123,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
 
    ```text
    config system interface
-       edit <UNUSED_L3_INTERFACE>
+       edit <UNUSED-L3-INTERFACE>
            set status down
    end
    ```
@@ -132,7 +132,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
 
    ```text
    config system interface
-       edit <EXTERNAL_INTERFACE>
+       edit <EXTERNAL-INTERFACE>
            set icmp-redirect disable
    end
    ```
@@ -142,9 +142,9 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <PORT_EP1>
+           set ingress-interface <PORT-EP1>
            config classifier
-               set dst-ip-prefix <SUBNET_BROADCAST_IP> <HOST_MASK>
+               set dst-ip-prefix <SUBNET-BROADCAST-IP> <HOST-MASK>
            end
            config action
                set drop enable
@@ -158,7 +158,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    config system interface
        edit <INTERFACE>
            config ipv6
-               set ip6-address <IPV6_ADDRESS>/<PREFIX_LENGTH> set ip6-send-adv enable
+               set ip6-address <IPV6-ADDRESS>/<PREFIX-LENGTH> set ip6-send-adv enable
                set ip6-hop-limit 64
            end
    end
@@ -179,7 +179,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
 
    ```text
    config switch physical-port
-       edit <EXTERNAL_PORT>
+       edit <EXTERNAL-PORT>
            set lldp-status disable
    end
    ```
@@ -214,7 +214,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <PORT_EP1>
+           set ingress-interface <PORT-EP1>
            config classifier
                set src-ip-prefix <IP> <MASK>
            end
@@ -274,7 +274,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config action
                set drop enable
            end
@@ -286,7 +286,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix <SOURCE> <MASK>
                set dst-ip-prefix <DESTINATION> <MASK>
@@ -302,7 +302,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix <SOURCE> <MASK>
                set dst-ip-prefix <DESTINATION> <MASK>
@@ -335,7 +335,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit 101
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 0.0.0.0 255.0.0.0
            end
@@ -344,7 +344,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 102
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 100.64.0.0 255.192.0.0
            end
@@ -353,7 +353,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 103
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 127.0.0.0 255.0.0.0
            end
@@ -362,7 +362,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 104
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 169.254.0.0 255.255.0.0
            end
@@ -371,7 +371,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 105
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 172.16.0.0 255.240.0.0
            end
@@ -380,7 +380,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 106
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 192.0.0.0 255.255.255.0
            end
@@ -389,7 +389,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 107
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 192.0.2.0 255.255.255.0
            end
@@ -398,7 +398,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 108
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 192.168.0.0 255.255.0.0
            end
@@ -407,7 +407,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 109
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 198.18.0.0 255.254.0.0
            end
@@ -416,7 +416,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 110
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 198.51.100.0 255.255.255.0
            end
@@ -425,7 +425,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 111
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 203.0.113.0 255.255.255.0
            end
@@ -434,7 +434,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 112
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 224.0.0.0 224.0.0.0
            end
@@ -443,7 +443,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            end
        next
        edit 113
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix 240.0.0.0 240.0.0.0
            end
@@ -460,11 +460,11 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    config switch acl service custom
        edit <SERVICE>
            set protocol TCP/UDP/SCTP
-           set tcp-portrange <PORT_EP1>
+           set tcp-portrange <PORT-EP1>
    end
    config switch acl ingress
        edit <ID>
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set service <SERVICE>
            end
@@ -476,7 +476,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <EXTERNAL_PORT>
+           set ingress-interface <EXTERNAL-PORT>
            config classifier
                set src-ip-prefix <SOURCE> <MASK>
            end
@@ -490,7 +490,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
 
    ```text
    config system interface
-       edit <INTERNAL_INTERFACE>
+       edit <INTERNAL-INTERFACE>
            set src-check strict
    end
    ```
@@ -535,7 +535,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            set schedule weighted
    end
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set qos-policy <POLICY>
    end
    ```
@@ -635,11 +635,11 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    config system interface
        edit <LOOPBACK>
            set type loopback
-           set ip <LOOPBACK_IP> <HOST_MASK>
+           set ip <LOOPBACK-IP> <HOST-MASK>
    end
    config router bgp
        config neighbor
-           edit <IBGP_PEER>
+           edit <IBGP-PEER>
                set update-source <LOOPBACK>
        end
    end
@@ -650,7 +650,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config router bgp
        config neighbor
-           edit <EBGP_PEER>
+           edit <EBGP-PEER>
                set ebgp-ttl-security-hops 1
        end
    end
@@ -661,13 +661,13 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config router bgp
        config neighbor
-           edit <EBGP_PEER>
-               set password <UNIQUE_KEY>
+           edit <EBGP-PEER>
+               set password <UNIQUE-KEY>
        end
    end
    ```
 
-4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has `192.88.99.0/24` and not `192.0.0.0/24`, and `224.0.0.0/4` in place of `224.0.0.0/3`. Its full list is `0.0.0.0/8`, `10.0.0.0/8`, `100.64.0.0/10`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.0.2.0/24`, `192.88.99.0/24`, `192.168.0.0/16`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`, `224.0.0.0/4`, and `240.0.0.0/4` (listed twice in the STIG), each with `le 32`, and it ends with `permit 0.0.0.0/0 ge 8`, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. **In this lab, leave out `10.0.0.0/8`:** the peers advertise prefixes inside `10.200.0.0/16`, which that rule would reject; on a real edge, keep it. Rules 1 to 13 are the bogon denies. Rule 20 rejects the switch's own prefix and rule 21 a prefix that is not allocated, for the tests of step 11; `<LOCAL_AS_PREFIX>` is a prefix the switch originates, and `<UNALLOCATED_PREFIX>` is one you pick from IANA's unallocated space or, in the lab, any prefix outside the plan. Rule 100 is DISA's final permit; step 10 narrows it to /24.
+4. Reject bogon and own-AS prefixes with a prefix list. DISA's Cisco IOS-XE Router STIG (CISC-RT-000490, RTR V3R5) gives its own list of current bogon prefixes for BGP, which differs from the ACL list of Lab 6.3 step 4: it has `192.88.99.0/24` and not `192.0.0.0/24`, and `224.0.0.0/4` in place of `224.0.0.0/3`. Its full list is `0.0.0.0/8`, `10.0.0.0/8`, `100.64.0.0/10`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.0.2.0/24`, `192.88.99.0/24`, `192.168.0.0/16`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`, `224.0.0.0/4`, and `240.0.0.0/4` (listed twice in the STIG), each with `le 32`, and it ends with `permit 0.0.0.0/0 ge 8`, because a prefix list denies what no rule permits. Keep the list current, as for Lab 6.3. **In this lab, leave out `10.0.0.0/8`:** the peers advertise prefixes inside `10.200.0.0/16`, which that rule would reject; on a real edge, keep it. Rules 1 to 13 are the bogon denies. Rule 20 rejects the switch's own prefix and rule 21 a prefix that is not allocated, for the tests of step 11; `<LOCAL-AS-PREFIX>` is a prefix the switch originates, and `<UNALLOCATED-PREFIX>` is one you pick from IANA's unallocated space or, in the lab, any prefix outside the plan. Rule 100 is DISA's final permit; step 10 narrows it to /24.
 
    ```text
    config router prefix-list
@@ -740,12 +740,12 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
                next
                edit 20
                    set action deny
-                   set prefix <LOCAL_AS_PREFIX> <MASK>
+                   set prefix <LOCAL-AS-PREFIX> <MASK>
                    set le 32
                next
                edit 21
                    set action deny
-                   set prefix <UNALLOCATED_PREFIX> <MASK>
+                   set prefix <UNALLOCATED-PREFIX> <MASK>
                    set le 32
                next
                edit 100
@@ -758,7 +758,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    end
    config router bgp
        config neighbor
-           edit <EBGP_PEER>
+           edit <EBGP-PEER>
                set prefix-list-in PREFIX_FILTER
        end
    end
@@ -769,8 +769,8 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config router bgp
        config neighbor
-           edit <CE_PEER>
-               set prefix-list-in <CUSTOMER_PREFIX_LIST>
+           edit <CE-PEER>
+               set prefix-list-in <CUSTOMER-PREFIX-LIST>
        end
    end
    ```
@@ -783,13 +783,13 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
            config rule
                edit 1
                    set action permit
-                   set prefix <CUSTOMER_PREFIX> <MASK>
+                   set prefix <CUSTOMER-PREFIX> <MASK>
                    set le 32
            end
    end
    config router bgp
        config neighbor
-           edit <CE_PEER>
+           edit <CE-PEER>
                set prefix-list-out CE_PREFIX_ADVERTISEMENTS
        end
    end
@@ -800,7 +800,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config router bgp
        config neighbor
-           edit <EBGP_PEER>
+           edit <EBGP-PEER>
                set enforce-first-as enable
        end
    end
@@ -810,17 +810,17 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
 
    ```text
    config router aspath-list
-       edit <ASPATH_LIST>
+       edit <ASPATH-LIST>
            config rule
                edit 1
                    set action permit
-                   set regexp <CUSTOMER_ASN_REGEX>
+                   set regexp <CUSTOMER-ASN-REGEX>
            end
    end
    config router bgp
        config neighbor
-           edit <CE_PEER>
-               set filter-list-in <ASPATH_LIST>
+           edit <CE-PEER>
+               set filter-list-in <ASPATH-LIST>
        end
    end
    ```
@@ -830,7 +830,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config router bgp
        config neighbor
-           edit <EBGP_PEER>
+           edit <EBGP-PEER>
                set maximum-prefix <MAXIMUM>
        end
    end
@@ -934,7 +934,7 @@ Before each lab, confirm the links: `execute ping 10.200.0.161` for L1 and the s
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <BOUNDARY_PORT>
+           set ingress-interface <BOUNDARY-PORT>
            config classifier
                set dst-ip-prefix 239.0.0.0 255.0.0.0
            end
@@ -977,7 +977,7 @@ Lifetimes are partial on FortiSwitchOS: key chains with send and accept lifetime
                set authentication md5
                config md5-keys
                    edit 1
-                       set key <KEY_1>
+                       set key <KEY-1>
                    next
                end
            next
@@ -993,7 +993,7 @@ Lifetimes are partial on FortiSwitchOS: key chains with send and accept lifetime
        config neighbor
            edit 10.200.0.161
                set remote-as 65202
-               set password <KEY_2>
+               set password <KEY-2>
            next
        end
    end
@@ -1220,9 +1220,9 @@ The fragmented-ICMP check drops all ICMP fragments on models that support it, no
    ```text
    config switch acl ingress
        edit <ID>
-           set ingress-interface <EDGE_PORT>
+           set ingress-interface <EDGE-PORT>
            config classifier
-               set dst-ip-prefix <CORE_PREFIX> <MASK>
+               set dst-ip-prefix <CORE-PREFIX> <MASK>
            end
            config action
                set drop enable

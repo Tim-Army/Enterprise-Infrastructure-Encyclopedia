@@ -84,7 +84,7 @@ curl "https://<pce-fqdn>:8443/api/v27/software/ven/image?pair_script=pair.sh&pro
   -o /opt/illumio_ven_data/tmp/pair.sh && \
 sudo /opt/illumio_ven_data/tmp/pair.sh \
   --management-server <pce-fqdn>:8443 \
-  --activation-code <ACTIVATION_CODE>
+  --activation-code <ACTIVATION-CODE>
 ```
 
 Confirm the VEN activated and reports healthy:

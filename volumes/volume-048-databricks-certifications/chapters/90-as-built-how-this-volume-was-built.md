@@ -83,6 +83,12 @@ change marked *many volumes* changed ten or more volumes at once.
 | 2026-07-29 | `3a8e0820` | v1.2.100 | Widened the volume folder names to three digits (a rename of each folder) and rebuilt book.yml (many volumes) | 12 |
 | 2026-08-12 | `6ccbba0f` | v1.2.225 | Added a Rollback procedure at the end of every lab (many volumes) | 9 |
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 1 placeholder in 1 file, and changes no
+command.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

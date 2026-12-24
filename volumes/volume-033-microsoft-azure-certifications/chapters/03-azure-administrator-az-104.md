@@ -122,7 +122,7 @@ az role definition list --query "[?contains(roleName,'Storage')].{role:roleName}
 
 ```bash
 # Assign at resource-group scope (substitute a group object ID)
-az role assignment create --assignee-object-id "<GROUP_OBJECT_ID>" \
+az role assignment create --assignee-object-id "<GROUP-OBJECT-ID>" \
   --assignee-principal-type Group --role "Storage Account Contributor" \
   --scope "$(az group show --name rg-az104-lab --query id -o tsv)"
 ```

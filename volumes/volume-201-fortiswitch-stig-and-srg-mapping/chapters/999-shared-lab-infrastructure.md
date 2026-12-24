@@ -67,7 +67,7 @@ below, and all are off in a new build.
 - **Second aggregation switch.** `sw-2048f-1` and `sw-2048f-2` are an MCLAG
   pair (Chapter 01 maps MCLAG to the Layer 2 Switch SRG). Link B-D is the
   inter-chassis link: on each end, `config switch trunk`, `edit icl-bd`,
-  `set members <PORT_B_D>`, `set mclag-icl enable`. The ports of the two
+  `set members <PORT-B-D>`, `set mclag-icl enable`. The ports of the two
   aggregation switches that face `sw-648f-2` are one MCLAG trunk
   (`set mclag enable`), so its uplinks C-B and C-D form one link aggregation
   group. Link A-D is a plain 802.1Q trunk, so the links of `sw-648f-1` stay as
@@ -75,12 +75,12 @@ below, and all are off in a new build.
   the root bridge, unless `sw-648f-1` is dual-homed (below).
 - **Dual-homed `sw-648f-1`.** With the second aggregation switch, the Lab
   Selector can dual-home `sw-648f-1` to `sw-2048f-1` and `sw-2048f-2`. Its port
-  of routed link L5 (link A-B, `<PORT_A_B>`) and link A-D become one LAG, and
+  of routed link L5 (link A-B, `<PORT-A-B>`) and link A-D become one LAG, and
   the pair ends it as one MCLAG trunk, like the uplink of `sw-648f-2`. On
   `sw-648f-1`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`,
-  `set members <PORT_A_B> <PORT_A_D>`. On `sw-2048f-1`: the same trunk with
-  `set members <PORT_A_B>` and `set mclag enable`. On `sw-2048f-2`: the same
-  trunk with `set members <PORT_A_D>` and `set mclag enable`. Allow VLAN 2005
+  `set members <PORT-A-B> <PORT-A-D>`. On `sw-2048f-1`: the same trunk with
+  `set members <PORT-A-B>` and `set mclag enable`. On `sw-2048f-2`: the same
+  trunk with `set members <PORT-A-D>` and `set mclag enable`. Allow VLAN 2005
   on the trunk and the ICL, because L5 now rides the LAG. The port of L5 is the
   one chosen because it is the Layer 2 path between the two switches that the
   labs already name, so `sw-648f-1` keeps one uplink and spanning tree blocks
@@ -96,8 +96,8 @@ below, and all are off in a new build.
 - **Build.** Baseline each one with Lab 999.3 and its own host number. Every
   link is a trunk with the lab VLANs, native VLAN 99. The trunks to `gw-201`
   stay as they are: an optional switch reaches the gateway through the
-  aggregation layer. The ports are placeholders (`<PORT_C_B>`, `<PORT_C_D>`,
-  `<PORT_A_C>`, `<PORT_A_D>`, `<PORT_B_D>`, and `<PORT_A_B>`, the port of
+  aggregation layer. The ports are placeholders (`<PORT-C-B>`, `<PORT-C-D>`,
+  `<PORT-A-C>`, `<PORT-A-D>`, `<PORT-B-D>`, and `<PORT-A-B>`, the port of
   L5) that name the port of the link on the switch you configure.
 
 The requirement labs were written for two switches. A lab that pulls the link
@@ -509,14 +509,14 @@ switches and the licenses; the virtual machines run on hardware you already
 have.
 
 Placeholders used below: `<SECRET>` is a value you generate for this lab.
-`<PORT_TRUNK>`, `<PORT_MGMT>`, `<PORT_EP1>` and so on are physical switch port
+`<PORT-TRUNK>`, `<PORT-MGMT>`, `<PORT-EP1>` and so on are physical switch port
 names; read them with `get switch interface status` and write them in your
 lab notes before you start.
 
 **Working over SSH.** You need a console only until a machine or a switch
 answers on the lab network. After that, work from your own computer over SSH
-through `admin-201`: `ssh -J <ADMIN_USER>@<ADMIN_201> <ADMIN_USER>@<HOST>`,
-where `<ADMIN_201>` is the address of `admin-201` that your computer reaches.
+through `admin-201`: `ssh -J <ADMIN-USER>@<ADMIN-201> <ADMIN-USER>@<HOST>`,
+where `<ADMIN-201>` is the address of `admin-201` that your computer reaches.
 Some machines stay out of reach of `admin-201` until the switches route the
 links of Lab 999.5: `rtr-peer-1`, `rtr-peer-2`, and `mcast-src-201`, which
 sit behind the routed links. Use the hypervisor console for those. A switch
@@ -933,13 +933,13 @@ address in the host table.
 
    - `/etc/snmp/snmptrapd.conf` must be readable by `Debian-snmp`
      (`chown Debian-snmp:Debian-snmp`, `chmod 600`). It holds one
-     `createUser -e <ENGINE_ID> <USER> SHA-256 <SECRET> AES-256 <SECRET>`
-     line for each switch, where `<ENGINE_ID>` is the engine ID of that
+     `createUser -e <ENGINE-ID> <USER> SHA-256 <SECRET> AES-256 <SECRET>`
+     line for each switch, where `<ENGINE-ID>` is the engine ID of that
      switch (Lab 999.4 step 4 says where it comes from), and
      `authUser log,execute <USER> priv`. A trap from an engine ID that has
      no `createUser` line is dropped without a log line.
      `add-snmptrap-users.sh` in `lab-scripts/common/tools/` writes these
-     lines: `./add-snmptrap-users.sh lab-snmp <ENGINE_ID_1> <ENGINE_ID_2>`,
+     lines: `./add-snmptrap-users.sh lab-snmp <ENGINE-ID-1> <ENGINE-ID-2>`,
      with the two passwords read at hidden prompts.
    - The bind address comes from the socket unit, not from `snmpTrapdAddr`.
      Write the drop-in `/etc/systemd/system/snmptrapd.socket.d/lab201.conf`:
@@ -961,7 +961,7 @@ address in the host table.
 
    Run `systemctl daemon-reload`, restart `snmptrapd.socket` and
    `snmptrapd.service`, and confirm the listener on `10.200.0.49:162` with
-   `ss -lnu`. A local `snmptrap -v3 -e <ENGINE_ID> -u <USER> -l authPriv ...`
+   `ss -lnu`. A local `snmptrap -v3 -e <ENGINE-ID> -u <USER> -l authPriv ...`
    with the engine ID of a `createUser` line writes one line to the log.
 8a. **LDAP directory (P1), on `ldap-201`.** The second remote source of
    administrator accounts, beside RADIUS. Install `389-ds-base` and
@@ -1015,7 +1015,7 @@ address in the host table.
      is refused with result 48 (`inappropriateAuthentication`).
 
    If the passwords of `switchbind` and `ldaptest` are lost,
-   `reset-ldap-passwords.sh <LDAP_ADDRESS>` in `lab-scripts/common/tools/`
+   `reset-ldap-passwords.sh <LDAP-ADDRESS>` in `lab-scripts/common/tools/`
    sets new ones on `ldap-201` (it reads them at hidden prompts) and runs the
    two bind tests above.
 
@@ -1119,7 +1119,7 @@ switch, add to the configuration and never overwrite it:
 2. Add the license and check it:
 
    ```text
-   execute license add <LICENSE_KEY>
+   execute license add <LICENSE-KEY>
    execute license status
    ```
 
@@ -1141,7 +1141,7 @@ switch, add to the configuration and never overwrite it:
 
    ```text
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set native-vlan 99
            set allowed-vlans 2,3,4,5,6,7,8
        next
@@ -1163,7 +1163,7 @@ switch, add to the configuration and never overwrite it:
    ```text
    config switch interface
        edit internal
-           set allowed-vlans <EXISTING_VLANS>,4
+           set allowed-vlans <EXISTING-VLANS>,4
        next
    end
    ```
@@ -1216,7 +1216,7 @@ switch, add to the configuration and never overwrite it:
    a new address ends the session you are working in. Record the address
    it has in your lab notes and use it as the out-of-band address. Lab 202
    kept the existing management addresses of its switches this way.
-7. Park the unused ports (`<PORT_UNUSED>`) in VLAN 60 and set them down.
+7. Park the unused ports (`<PORT-UNUSED>`) in VLAN 60 and set them down.
    Park only a port that is down and has no configuration of its own: show
    each port before you change it. A port that is up, has a description, or
    carries VLANs other than the defaults belongs to someone, so leave it.
@@ -1467,7 +1467,7 @@ typed this way as seen (Lab 999.6 step 1).
 
    ```text
    config switch interface
-       edit <PORT_TRUNK>
+       edit <PORT-TRUNK>
            set packet-sampler enabled
            set packet-sample-rate 512
            set sflow-counter-interval 10
@@ -1540,7 +1540,7 @@ shows stored flows.
 
 Goal: L1 to L5 up, with each peer reachable by its loopback.
 
-1. Create VLANs 2001 to 2005 and add them to the correct ports (`<PORT_L1>` and
+1. Create VLANs 2001 to 2005 and add them to the correct ports (`<PORT-L1>` and
    so on), tagged on both ends of each link.
 2. Address each link on the switch end with a Layer 3 interface, for example L1
    on `sw-648f-1`:

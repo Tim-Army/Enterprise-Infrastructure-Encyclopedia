@@ -50,7 +50,7 @@ works when FortiLink is down, which is why the fault clinic uses both.
 | Question | Controller (`FGT #`) | Switch (`FSW #`) | Source |
 | --- | --- | --- | --- |
 | Is the switch managed, and on which build? | `execute switch-controller get-conn-status` | `execute switch-controller get-conn-status`, `get system status` | FortiLink Guide 7.6.7, p. 52; FortiSwitchOS 7.6.7 CLI Reference, pp. 451, 535 |
-| How are the switches cabled to the controller and to each other? | `execute switch-controller get-physical-conn standard <FL_PORT>`; GUI topology views | `get switch lldp neighbors-summary`, `diagnose switch trunk summary` | FortiLink Guide, pp. 181, 319, 322–324; CLI Reference, pp. 381, 499 |
+| How are the switches cabled to the controller and to each other? | `execute switch-controller get-physical-conn standard <FL-PORT>`; GUI topology views | `get switch lldp neighbors-summary`, `diagnose switch trunk summary` | FortiLink Guide, pp. 181, 319, 322–324; CLI Reference, pp. 381, 499 |
 | Which MAC addresses are where? | `diagnose switch-controller switch-info mac-table <switch>` (FortiOS 8.0.1 reference only); `diagnose switch-controller mac-cache show <switch>` | `diagnose switch mac-address list` | FortiOS 8.0.1 CLI Reference; FortiLink Guide, p. 334; CLI Reference, p. 354 |
 | Which LLDP neighbors does a port see? | `diagnose switch-controller switch-info lldp neighbors-summary <switch>` (also `neighbors-detail`, `stats`) | `get switch lldp neighbors-summary` | FortiLink Guide, p. 176; CLI Reference, p. 499 |
 | How busy or how faulty is a port? | `diagnose switch-controller switch-info port-stats <switch> <port>`; `trigger reset-hardware-counters` and `restore-hardware-counters` | `diagnose switch physical-ports port-stats`, `summary` | FortiLink Guide, pp. 336–339; CLI Reference, pp. 369, 375 |
@@ -313,11 +313,11 @@ policy this chapter adds.
 | Flow collectors | sFlow `10.200.0.20:6343`; flow tracking collector `ws-174` `10.200.0.20:2055` UDP | 12.2 |
 | Captures and mirrors | Switch profile `cap-174`; mirror `mir-174` (`port1` to `port2`); RSPAN target `port1` (S3) | 12.3 |
 | Hardening objects | `remote-log` `syslogd`; storm-control policy `storm-uu-174`; `port4` description `unused-174` | 12.5 |
-| New placeholders | `<SNMP_AUTH_PASSWORD>`, `<SNMP_PRIV_PASSWORD>` (SNMPv3 secrets, at least eight characters); `<WS_IFACE>` (the wired interface of `ubuntu-ws`); `<FL_DHCP_ID>` (the DHCP server on the FortiLink port); `<USERS_DHCP_ID>` (the DHCP server on `fsw-users`) | 12.2, 12.5, 12.6 |
+| New placeholders | `<SNMP-AUTH-PASSWORD>`, `<SNMP-PRIV-PASSWORD>` (SNMPv3 secrets, at least eight characters); `<WS-IFACE>` (the wired interface of `ubuntu-ws`); `<FL-DHCP-ID>` (the DHCP server on the FortiLink port); `<USERS-DHCP-ID>` (the DHCP server on `fsw-users`) | 12.2, 12.5, 12.6 |
 
-`<SWITCH_SN>`, `<FSWB_SN>`, `<FSW_FL_PORT>`, `<FL_TRUNK>`, `<P1_ID>`,
-`<P2_ID>`, `<P3_ID>`, `<LEASE_A>`, `<IFACE>`, `<IFACE_B>`, `<MODEL>`,
-`<PORT3_MAC>`, `<PORT4_MAC>`, `<NEW_NIC>`, `<PCI_ADDR>`, and `<TEST202_IP>`
+`<SWITCH-SN>`, `<FSWB-SN>`, `<FSW-FL-PORT>`, `<FL-TRUNK>`, `<P1-ID>`,
+`<P2-ID>`, `<P3-ID>`, `<LEASE-A>`, `<IFACE>`, `<IFACE-B>`, `<MODEL>`,
+`<PORT3-MAC>`, `<PORT4-MAC>`, `<NEW-NIC>`, `<PCI-ADDR>`, and `<TEST202-IP>`
 keep their meanings from earlier chapters. `10.255.1.2` stands for the
 switch's FortiLink address; if Lab 11.5 recorded a different one, use that.
 
@@ -363,25 +363,25 @@ paths.
 
 | Object | Where | Created in | Still there at the start of this chapter |
 | --- | --- | --- | --- |
-| FortiLink interface (`port3`, `port4`, or `<FL_PORT>`, alias `fortilink`, `10.255.1.1/24`) and its DHCP server | Controller | Lab 2.2 | Yes |
+| FortiLink interface (`port3`, `port4`, or `<FL-PORT>`, alias `fortilink`, `10.255.1.1/24`) and its DHCP server | Controller | Lab 2.2 | Yes |
 | Auto-created VLAN interfaces (quarantine, rspan, voice, video, onboarding, nac segment) and their DHCP servers | Controller | Lab 2.4 (first discovery, from the templates) | Yes |
 | `radius-174` server, `lab-svc-174`, addresses `radius-174` and `ubuntu-ws`, policy `P2-fortilink-services` | Controller | Lab 2.5 | Yes |
-| Managed-switch entries `<SWITCH_SN>` (and `<FSWB_SN>` on S3; `S248EPTF18000000` on Track 2) | Controller | Labs 3.1, 6.2, 2.2/3.1 | Yes |
+| Managed-switch entries `<SWITCH-SN>` (and `<FSWB-SN>` on S3; `S248EPTF18000000` on Track 2) | Controller | Labs 3.1, 6.2, 2.2/3.1 | Yes |
 | Switch profile `fsw-174-prof` | Controller | Lab 3.4 | Yes |
 | Uploaded switch images | Controller | Lab 3.3 | Possibly |
 | VLAN interfaces `fsw-users`, `fsw-voice`, `fsw-iot`, `fsw-guest`, `fsw-tenant`; DHCP server on `fsw-users`; zone `FSW-LAN`; `FSW-LAN` in P1 and P2; `fsw-lan-174` (if P1 needed it); C1 `P1-fsw-lan-internet` | Controller | Lab 4.1 | Yes (unless C2's Lab 4.1 was NO-GO) |
 | STP settings `lab-174` revision 1, `stp-instance` 1 | Controller | Lab 5.1 | Yes |
 | User group `dot1x-174`, security policies `dot1x-174-port` and `mab-174` | Controller | Lab 7.1, 7.2, 7.3 | Yes |
-| C1: hostname `c1-fgt`, WAN and services addresses, default route, `<FL_PORT>` out of the hardware switch | C1 controller | Lab 2.1 | Yes |
+| C1: hostname `c1-fgt`, WAN and services addresses, default route, `<FL-PORT>` out of the hardware switch | C1 controller | Lab 2.1 | Yes |
 | C2: `port3` out of VLAN 202 (policies and DHCP server deleted), `net2` moved to `vmbrFL` or replaced by `hostpci0` | FGT-1, proxmox-1 | Labs 2.1, 2.3 | Yes |
 | C3: `net3` (`port4`) on `vmbrFL`, or `hostpci0` | proxmox-1 | Labs 2.1, 2.3 | Yes |
-| `vmbrFL` and `<NEW_NIC>` stanzas, `/root/fl-path-check.sh`, `tcpdump` (if installed), `/etc/modules-load.d/vfio.conf` (Option B) | proxmox-1 | Labs 2.3, Implementation and Automation of Chapter 02 | Yes |
+| `vmbrFL` and `<NEW-NIC>` stanzas, `/root/fl-path-check.sh`, `tcpdump` (if installed), `/etc/modules-load.d/vfio.conf` (Option B) | proxmox-1 | Labs 2.3, Implementation and Automation of Chapter 02 | Yes |
 | VM 174 `radius-174` (FreeRADIUS, clients, users, PEAP certificates, `authorize.pre-7-3`) | proxmox-1 | Labs 2.5, 7.1–7.3 | Yes |
 | `/etc/rsyslog.d/10-fsw-174.conf` | `ubuntu-ws` | Lab 2.5 | Yes |
 | `wpasupplicant`, `/etc/wpa_supplicant/wired-174.conf`, `tcpdump`, `iputils-arping` | Endpoint A | Labs 2.5, 7.2, 8.1 | Yes |
 | `dnsmasq` (disabled), static `10.174.43.20/24`, `tcpdump`, `iperf` | Endpoint B | Labs 2.5, 4.2, 8.1, 10.2 | Yes |
 | Nexus `Eth1/<free>` (VLAN 99, edge), shut | Nexus | Lab 2.4, Chapter 11 | Yes (shut) |
-| C1 Nexus ports for `<WAN_PORT>` (VLAN 99) and `<SVC_PORT>` (VLAN 200) | Nexus | Lab 2.1 | Yes (C1 only) |
+| C1 Nexus ports for `<WAN-PORT>` (VLAN 99) and `<SVC-PORT>` (VLAN 200) | Nexus | Lab 2.1 | Yes (C1 only) |
 | Backups, console captures, and images | VM 140, console host | Every chapter | Yes |
 | This chapter's objects (see the names table) | Controller, `ubuntu-ws` | Labs 12.2–12.5 | Created here |
 
@@ -393,14 +393,14 @@ The labs are the implementation. Three habits keep this chapter's evidence
 useful.
 
 **Watch the collector in one place.** Save this read-only script on
-`ubuntu-ws` as `~/watch-174.sh` (replace `<WS_IFACE>`). It prints the first
+`ubuntu-ws` as `~/watch-174.sh` (replace `<WS-IFACE>`). It prints the first
 packets of each export the switch sends, so one command shows whether syslog,
 traps, sFlow, and flow export arrive. It needs `tcpdump` (`tcpdump(8)`):
 
 ```bash
 #!/bin/sh
 # Read-only: show what the managed switch (10.255.1.2) sends to ubuntu-ws.
-IF=<WS_IFACE>
+IF=<WS-IFACE>
 SW=10.255.1.2
 for p in 514 162 6343 2055; do
   echo "== UDP $p from $SW (up to 3 packets, 40 s) =="
@@ -438,7 +438,7 @@ restore config`, and `execute ping`. `get system interface physical` is the
 standard FortiOS form used throughout the volume. Matched by hand, because the
 verifier cannot parse them: `get switch lldp neighbors-summary` (a syntax line
 split over two lines, CLI Reference, p. 499), `diagnose switch physical-ports
-summary <port>` and `diagnose switch vlan list <VLAN_ID>` (optional
+summary <port>` and `diagnose switch vlan list <VLAN-ID>` (optional
 arguments, pp. 375, 383), `max-pkt-count 20` (the range `<1-maximum>`,
 p. 272), and `show system interface internal` and `show` (the `show` forms of
 documented tables). `unselect` lines and the `set switch-on-deauth ?` check
@@ -450,20 +450,20 @@ NX-OS pattern, and the host commands their manual pages.
 
 | Symptom | Likely cause | Check |
 | --- | --- | --- |
-| `snmpwalk` times out | No P3 (C2) or SNMP policy toward the FortiLink port; `snmp` missing from `internal-allowaccess`; wrong user, protocol, or password | `show firewall policy <P3_ID>`; `show switch-controller security-policy local-access la-174`; the switch's `show system interface internal` |
-| `snmpwalk` returns an authentication error | `<SNMP_AUTH_PASSWORD>` or `<SNMP_PRIV_PASSWORD>` differs, or the protocols differ (`sha256` and `aes128` on the controller, `SHA-256` and `AES` in `snmpwalk`) | Re-enter both secrets on the controller; repeat |
+| `snmpwalk` times out | No P3 (C2) or SNMP policy toward the FortiLink port; `snmp` missing from `internal-allowaccess`; wrong user, protocol, or password | `show firewall policy <P3-ID>`; `show switch-controller security-policy local-access la-174`; the switch's `show system interface internal` |
+| `snmpwalk` returns an authentication error | `<SNMP-AUTH-PASSWORD>` or `<SNMP-PRIV-PASSWORD>` differs, or the protocols differ (`sha256` and `aes128` on the controller, `SHA-256` and `AES` in `snmpwalk`) | Re-enter both secrets on the controller; repeat |
 | No traps arrive | Community not enabled for v2c traps, wrong host, `snmptrapd` not accepting the community, or P2 lacks UDP 162 | `show switch-controller snmp-community`; `snmptrapd -f -Lo` output; `diagnose sniffer packet any 'udp port 162' 4 5 a` |
 | No sFlow datagrams | S1 (no sFlow on the FS-108F); `collector-ip` still `0.0.0.0`; `packet-sampler` not `enabled` on the port; no traffic on the port | `show switch-controller sflow`; the port's `show` in the managed-switch entry; ping from endpoint A |
-| No flow records | S1; no collector entry; UDP 2055 not in `lab-svc-174`; flows not yet expired | `diagnose switch-controller switch-info flow-tracking statistics <SWITCH_SN>`; `execute switch-controller switch-action flow-tracking expire-flows-all <SWITCH_SN>` |
+| No flow records | S1; no collector entry; UDP 2055 not in `lab-svc-174`; flows not yet expired | `diagnose switch-controller switch-info flow-tracking statistics <SWITCH-SN>`; `execute switch-controller switch-action flow-tracking expire-flows-all <SWITCH-SN>` |
 | The switch refuses `config system sniffer-profile` | Managed switches may not accept local configuration; S1 has no packet capture | Record it; use the FortiGate sniffer and SPAN instead |
 | Endpoint B sees nothing from a mirror | `status inactive`, wrong source or destination, or `tcpdump` filtering VLAN-tagged frames | `get switch mirror status` on the switch; run `tcpdump -e` without a filter |
 | RSPAN capture on `rspan` is empty | S1/S2 (no RSPAN); `mode` not `rspan`; no traffic on the source port | `show switch-controller traffic-sniffer` |
 | The switch does not return after a fault | The fault was not reverted (cable, mask, detection method, authorization) | Revert in reverse order; `get-conn-status`; restore `fgt-pre-12-4-174.conf` |
 | The switch reset itself when it was deauthorized | `switch-on-deauth factory-reset` is in effect on your build (FortiLink Guide, p. 43) | Re-authorize; the entry pushes its configuration back; record it |
 | No syslog from the switch | `remote-log` status `disable`; P2 without UDP 514; `rsyslog` listener not loaded | `show switch-controller remote-log`; `~/watch-174.sh`; `ss -lun` on `ubuntu-ws` |
-| `diagnose sys ntp status` shows no server | The FortiGate is not serving NTP on the FortiLink port, or its own clock is unsynchronized, or the switch does not take NTP from DHCP (undocumented for this case) | `show system ntp`; `show system dhcp server <FL_DHCP_ID>`; record |
+| `diagnose sys ntp status` shows no server | The FortiGate is not serving NTP on the FortiLink port, or its own clock is unsynchronized, or the switch does not take NTP from DHCP (undocumented for this case) | `show system ntp`; `show system dhcp server <FL-DHCP-ID>`; record |
 | `set-standalone` leaves the row in `get-conn-status` | Expected: the entry stays until you delete it | Deauthorize and delete the entry |
-| The FortiLink interface cannot be changed in the teardown | Objects still refer to it | `diagnose sys cmdb refcnt show system.interface.name <FL_PORT>`; remove the references; `set fortilink disable` |
+| The FortiLink interface cannot be changed in the teardown | Objects still refer to it | `diagnose sys cmdb refcnt show system.interface.name <FL-PORT>`; remove the references; `set fortilink disable` |
 | The teardown comparison still shows lab objects | A reference you missed, or objects FortiOS created by itself | Remove them, or restore the pre-volume file |
 | VLAN 202 does not work on C2 after the teardown | `net2` still has `link_down=1`, the wrong bridge or tag, or `port3`'s VLAN 202 configuration is missing | `qm config 120 \| grep ^net2`; `show system interface port3`; restore `fgt1-pre-174.conf` |
 
@@ -593,13 +593,13 @@ NX-OS pattern, and the host commands their manual pages.
 ## Hands-On Lab
 
 **Shared prerequisites.** Chapter 11 complete (ADDENDUM 11 state):
-`<SWITCH_SN>` `Authorized/Up` at `10.255.1.2` (or the address Lab 11.5
+`<SWITCH-SN>` `Authorized/Up` at `10.255.1.2` (or the address Lab 11.5
 recorded), description `FSW-A lab-174`, profile `fsw-174-prof`, the Lab 3.3
 build, and the Chapter 10 port and STP settings: `port1` native `fsw-users`
-(endpoint A, DHCP, BPDU guard, allowed list `<PORT1_ALLOWED>`), `port2` native
-`fsw-iot` (endpoint B, `10.174.43.20/24`, allowed list `<PORT2_ALLOWED>`),
+(endpoint A, DHCP, BPDU guard, allowed list `<PORT1-ALLOWED>`), `port2` native
+`fsw-iot` (endpoint B, `10.174.43.20/24`, allowed list `<PORT2-ALLOWED>`),
 `port4` up with no description, `port5` with the loop cable (other end loose),
-`port3` unplugged. On S3, `FSW-B` (`<FSWB_SN>`) managed behind the MCLAG ICL on
+`port3` unplugged. On S3, `FSW-B` (`<FSWB-SN>`) managed behind the MCLAG ICL on
 `FSW-A` `port23`/`port24`. The controller in single-VDOM mode, with the
 Chapter 04 VLAN interfaces, zone `FSW-LAN`, P1 and P2, and on C2 P3 free;
 `disable-discovery` does not list the switch. `ubuntu-ws` runs the rsyslog UDP
@@ -610,7 +610,7 @@ listed in Design Considerations. Track 2: the controller, the stand-in entry
 **Cost:** none.
 
 `FGT #` is the controller on any option and `FSW #` the switch console. Blocks
-written for `port3` apply to C3 with `port4` and to C1 with `<FL_PORT>`. On S3,
+written for `port3` apply to C3 with `port4` and to C1 with `<FL-PORT>`. On S3,
 `FSW #` is `FSW-A` unless a step names `FSW-B`.
 
 ### Lab 12.1 — Read the switch from both sides
@@ -646,26 +646,26 @@ names are the same on every switch option. `switch-info status` and
 
    ```text
    FSW # diagnose switch mac-address list
-   FGT # diagnose switch-controller switch-info mac-table <SWITCH_SN>
-   FGT # diagnose switch-controller mac-cache show <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info mac-table <SWITCH-SN>
+   FGT # diagnose switch-controller mac-cache show <SWITCH-SN>
    ```
 
-   Predict the switch's entries for the two endpoints. **Answer:** `<MAC_A>` in
-   VLAN 1741 on `port1` and `<MAC_B>` in VLAN 1743 on `port2`, each with its
+   Predict the switch's entries for the two endpoints. **Answer:** `<MAC-A>` in
+   VLAN 1741 on `port1` and `<MAC-B>` in VLAN 1743 on `port2`, each with its
    flags, plus the switch's own `internal` entry in VLAN 4094 (the shape of the
    CLI Reference example, p. 354, which shows `internal` in VLAN 4094 with the
    `static` flag). Record whether the FortiGate's MAC address appears on the
-   FortiLink trunk `<FL_TRUNK>` in VLANs 1741 and 1743.
+   FortiLink trunk `<FL-TRUNK>` in VLANs 1741 and 1743.
 
 3. Read the LLDP neighbors from both sides:
 
    ```text
-   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH_SN>
-   FGT # diagnose switch-controller switch-info lldp neighbors-detail <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH-SN>
+   FGT # diagnose switch-controller switch-info lldp neighbors-detail <SWITCH-SN>
    FSW # get switch lldp neighbors-summary
    ```
 
-   Predict which ports list a neighbor. **Answer:** `<FSW_FL_PORT>`, with the
+   Predict which ports list a neighbor. **Answer:** `<FSW-FL-PORT>`, with the
    controller as its neighbor, because the FortiLink interface transmits LLDP
    (`lldp-transmission enable`, Lab 2.2); on S3 also `port23` and `port24`
    (`FSW-B`). The endpoints send no LLDP (Chapter 10 removed `lldpd`), so
@@ -690,12 +690,12 @@ names are the same on every switch option. `switch-info status` and
    discarded and that SNMP and FortiGate monitoring can be affected (p. 338):
 
    ```text
-   FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port1
+   FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port1
    FSW # diagnose switch physical-ports summary port1
-   FGT # diagnose switch-controller trigger reset-hardware-counters <SWITCH_SN> port1
-   FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port1
-   FGT # diagnose switch-controller trigger restore-hardware-counters <SWITCH_SN> port1
-   FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port1
+   FGT # diagnose switch-controller trigger reset-hardware-counters <SWITCH-SN> port1
+   FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port1
+   FGT # diagnose switch-controller trigger restore-hardware-counters <SWITCH-SN> port1
+   FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port1
    ```
 
    Predict the second reading. **Answer:** small counts that grow with the
@@ -709,8 +709,8 @@ names are the same on every switch option. `switch-info status` and
    seconds (p. 331), which is why the test uses a port with nothing plugged in:
 
    ```text
-   FGT # diagnose switch-controller switch-info port-properties <SWITCH_SN> port1
-   FGT # execute switch-controller switch-action cable-diag <SWITCH_SN> port4
+   FGT # diagnose switch-controller switch-info port-properties <SWITCH-SN> port1
+   FGT # execute switch-controller switch-action cable-diag <SWITCH-SN> port4
    FSW # diagnose switch physical-ports cable-diag port4
    ```
 
@@ -727,7 +727,7 @@ names are the same on every switch option. `switch-info status` and
 
    ```text
    FGT # diagnose switch-controller switch-info status
-   FGT # diagnose switch-controller switch-info fan <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info fan <SWITCH-SN>
    ```
 
    Compare `Firmware Signature` in the status output with `get system status`
@@ -757,7 +757,7 @@ names are the same on every switch option. `switch-info status` and
 **Expected result:** Track 1: the MAC table lists both endpoints on the right
 ports and VLANs on the switch and through the controller (or the controller
 command's accepted syntax is recorded); LLDP lists the controller on
-`<FSW_FL_PORT>` (and `FSW-B` on S3); `get-physical-conn` and the topology view
+`<FSW-FL-PORT>` (and `FSW-B` on S3); `get-physical-conn` and the topology view
 agree; port statistics were read, reset, and restored; `port4` tested `Open`
 with length 0. Track 2: the predictions are answered and the empty
 `get-conn-status` output is recorded.
@@ -838,9 +838,9 @@ controller objects, then read-and-predict.
    set queries enable
    set security-level auth-priv
    set auth-proto sha256
-   set auth-pwd <SNMP_AUTH_PASSWORD>
+   set auth-pwd <SNMP-AUTH-PASSWORD>
    set priv-proto aes128
-   set priv-pwd <SNMP_PRIV_PASSWORD>
+   set priv-pwd <SNMP-PRIV-PASSWORD>
    next
    end
    ```
@@ -858,7 +858,7 @@ controller objects, then read-and-predict.
    next
    end
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set access-profile "la-174"
    next
    end
@@ -882,10 +882,10 @@ controller objects, then read-and-predict.
    end
    ```
 
-   **C1:** the same policy with `srcintf "<SVC_PORT>"`, `dstintf "<FL_PORT>"`,
+   **C1:** the same policy with `srcintf "<SVC-PORT>"`, `dstintf "<FL-PORT>"`,
    and `set nat enable`, so that the switch's replies return to C1 rather than
    to FGT-1, which is `ubuntu-ws`'s gateway. Record the new policy's ID as
-   `<P3_ID>`.
+   `<P3-ID>`.
 
 **Track 1, Part B — SNMPv3 queries and a trap:**
 
@@ -895,8 +895,8 @@ controller objects, then read-and-predict.
 
    ```bash
    # ubuntu-ws
-   snmpwalk -v3 -l authPriv -u snmp-174 -a SHA-256 -A '<SNMP_AUTH_PASSWORD>' \
-     -x AES -X '<SNMP_PRIV_PASSWORD>' 10.255.1.2 1.3.6.1.2.1.1
+   snmpwalk -v3 -l authPriv -u snmp-174 -a SHA-256 -A '<SNMP-AUTH-PASSWORD>' \
+     -x AES -X '<SNMP-PRIV-PASSWORD>' 10.255.1.2 1.3.6.1.2.1.1
    ```
 
    Predict two of the values. **Answer:** `sysContact` reads `lab-174` and
@@ -959,7 +959,7 @@ controller objects, then read-and-predict.
     next
     end
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set log-mac-event enable
@@ -982,7 +982,7 @@ controller objects, then read-and-predict.
     set collector-port 6343
     end
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set packet-sampler enabled
@@ -1039,9 +1039,9 @@ controller objects, then read-and-predict.
     exports them now (p. 312), and read the switch's flow view:
 
     ```text
-    FGT # execute switch-controller switch-action flow-tracking expire-flows-all <SWITCH_SN>
-    FGT # diagnose switch-controller switch-info flow-tracking statistics <SWITCH_SN>
-    FGT # diagnose switch-controller switch-info flow-tracking flows 10 all <SWITCH_SN> port1
+    FGT # execute switch-controller switch-action flow-tracking expire-flows-all <SWITCH-SN>
+    FGT # diagnose switch-controller switch-info flow-tracking statistics <SWITCH-SN>
+    FGT # diagnose switch-controller switch-info flow-tracking flows 10 all <SWITCH-SN> port1
     ```
 
     On `ubuntu-ws`, run `~/watch-174.sh` and look at the UDP 2055 section.
@@ -1093,7 +1093,7 @@ objects exist and the predictions are answered.
 
 ```text
 FGT # config firewall policy
-edit <P3_ID>
+edit <P3-ID>
 set status disable
 next
 end
@@ -1102,7 +1102,7 @@ end
 `snmpwalk` times out, because nothing allows UDP 161 from `ubuntu-ws` to the
 FortiLink port. Then poll with a wrong `-X` secret while P3 is enabled again
 (`set status enable`): `snmpwalk` reports an error or times out; record which.
-Track 2: confirm with `show firewall policy <P3_ID>` that the policy is
+Track 2: confirm with `show firewall policy <P3-ID>` that the policy is
 disabled and enabled again.
 
 **Rollback:** Keep everything for Labs 12.3–12.5; Lab 12.5 removes the v2c
@@ -1131,7 +1131,7 @@ No policy is added.
 **Track 1, Part A — the FortiGate sniffer:**
 
 1. Capture the switch's traffic on the FortiLink port (C3: `port4`; C1:
-   `<FL_PORT>`). Verbose level 4 prints headers with the interface name; `a`
+   `<FL-PORT>`). Verbose level 4 prints headers with the interface name; `a`
    prints absolute timestamps (FortiOS 8.0.1 CLI Reference, cross-check):
 
    ```text
@@ -1214,7 +1214,7 @@ No policy is added.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config mirror
    edit "mir-174"
    set status active
@@ -1230,7 +1230,7 @@ No policy is added.
 
    ```bash
    # endpoint B
-   sudo tcpdump -e -n -i <IFACE_B> -c 20
+   sudo tcpdump -e -n -i <IFACE-B> -c 20
    # endpoint A
    ping -c 5 10.174.41.1
    ```
@@ -1247,7 +1247,7 @@ No policy is added.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config mirror
    delete "mir-174"
    end
@@ -1265,7 +1265,7 @@ No policy is added.
    FGT # config switch-controller traffic-sniffer
    set mode rspan
    config target-port
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set description "rspan-174"
    set in-ports "port1"
    next
@@ -1285,7 +1285,7 @@ No policy is added.
    ```text
    FGT # config switch-controller traffic-sniffer
    config target-port
-   delete <SWITCH_SN>
+   delete <SWITCH-SN>
    end
    set mode none
    end
@@ -1296,7 +1296,7 @@ second session, so that the capture has traffic:
 
 ```text
 FGT # diagnose sniffer packet port2 'udp port 1812' 4 4 a
-FGT # diagnose test authserver radius radius-174 pap labuser <LAB_PASSWORD>
+FGT # diagnose test authserver radius radius-174 pap labuser <LAB-PASSWORD>
 ```
 
 Predict the packets. **Answer:** an Access-Request from `10.200.0.1` (C1:
@@ -1354,7 +1354,7 @@ nothing is left:
 ```text
 FSW # get system sniffer-profile summary
 FGT # show switch-controller traffic-sniffer
-FGT # show switch-controller managed-switch <SWITCH_SN>
+FGT # show switch-controller managed-switch <SWITCH-SN>
 ```
 
 The summary lists no `cap-174`, the traffic sniffer is in mode `none` (or
@@ -1395,12 +1395,12 @@ read-and-predict, plus the baseline commands on the unlinked FortiLink port.
    ```text
    FGT # execute switch-controller get-conn-status
    FGT # execute switch-controller get-physical-conn standard port3
-   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH-SN>
    FGT # execute switch-controller get-sync-status all
    FGT # get switch-controller global
    FSW # execute switch-controller get-conn-status
    FSW # diagnose switch trunk summary
-   FSW # diagnose switch fortilink-auth status <FSW_FL_PORT>
+   FSW # diagnose switch fortilink-auth status <FSW-FL-PORT>
    ```
 
    In the `get switch-controller global` output, look for `switch-on-deauth`
@@ -1413,7 +1413,7 @@ read-and-predict, plus the baseline commands on the unlinked FortiLink port.
 
 **Track 1 — fault 1, the FortiLink cable:**
 
-3. Unplug the FortiLink cable at `<FSW_FL_PORT>`. Run `get-conn-status` on the
+3. Unplug the FortiLink cable at `<FSW-FL-PORT>`. Run `get-conn-status` on the
    controller every 30 seconds and the switch's own `get-conn-status` on the
    console, and watch the **Topology** view:
 
@@ -1443,7 +1443,7 @@ read-and-predict, plus the baseline commands on the unlinked FortiLink port.
    ```
 
    **C1, and C2 or C3 with passthrough:** stop the FortiLink interface from
-   receiving LLDP (C1: `<FL_PORT>`; C3: `port4`):
+   receiving LLDP (C1: `<FL-PORT>`; C3: `port4`):
 
    ```text
    FGT # config system interface
@@ -1457,7 +1457,7 @@ read-and-predict, plus the baseline commands on the unlinked FortiLink port.
    local documents do not give the switch's value), then look again:
 
    ```text
-   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info lldp neighbors-summary <SWITCH-SN>
    FGT # execute switch-controller get-conn-status
    FGT # execute switch-controller get-physical-conn standard port3
    ```
@@ -1518,7 +1518,7 @@ read-and-predict, plus the baseline commands on the unlinked FortiLink port.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set fsw-wan1-admin disable
    next
    end
@@ -1537,7 +1537,7 @@ read-and-predict, plus the baseline commands on the unlinked FortiLink port.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     set fsw-wan1-admin enable
     next
     end
@@ -1715,7 +1715,7 @@ entry only if Lab 2.2's third outcome applies.
    ```bash
    # ubuntu-ws
    ~/watch-174.sh
-   grep '<SWITCH_SN>' /var/log/syslog | tail -5
+   grep '<SWITCH-SN>' /var/log/syslog | tail -5
    ```
 
    Evidence for P4: UDP 514 datagrams from `10.255.1.2` and lines that
@@ -1731,7 +1731,7 @@ entry only if Lab 2.2's third outcome applies.
 
    ```text
    FGT # show system ntp
-   FGT # show system dhcp server <FL_DHCP_ID>
+   FGT # show system dhcp server <FL-DHCP-ID>
    FGT # config system ntp
    set server-mode enable
    append interface "port3"
@@ -1743,7 +1743,7 @@ entry only if Lab 2.2's third outcome applies.
 
    ```text
    FGT # config system dhcp server
-   edit <FL_DHCP_ID>
+   edit <FL-DHCP-ID>
    set ntp-service local
    next
    end
@@ -1837,7 +1837,7 @@ entry only if Lab 2.2's third outcome applies.
     next
     end
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set storm-control-policy "storm-uu-174"
@@ -1957,10 +1957,10 @@ Then send a tagged frame from endpoint B: create a VLAN subinterface for VLAN
 
 ```bash
 # endpoint B
-sudo ip link add link <IFACE_B> name <IFACE_B>.1743 type vlan id 1743
-sudo ip addr add 10.174.43.21/24 dev <IFACE_B>.1743
-ping -c 3 -I <IFACE_B>.1743 10.174.43.1
-sudo ip link del <IFACE_B>.1743
+sudo ip link add link <IFACE-B> name <IFACE-B>.1743 type vlan id 1743
+sudo ip addr add 10.174.43.21/24 dev <IFACE-B>.1743
+ping -c 3 -I <IFACE-B>.1743 10.174.43.1
+sudo ip link del <IFACE-B>.1743
 ```
 
 The ping fails, because `port2` discards tagged frames, while the untagged
@@ -2018,7 +2018,7 @@ Allow two to three hours.
    controller (Lab 3.5's command; FortiLink Guide 7.6.7, p. 322):
 
    ```text
-   FGT # execute switch-controller switch-action set-standalone <FSWB_SN>
+   FGT # execute switch-controller switch-action set-standalone <FSWB-SN>
    ```
 
    When `FSW-B`'s console shows the factory login, unplug the ICL cables
@@ -2027,11 +2027,11 @@ Allow two to three hours.
 4. Retire `FSW-A` (S1, S2: the only switch):
 
    ```text
-   FGT # execute switch-controller switch-action set-standalone <SWITCH_SN>
+   FGT # execute switch-controller switch-action set-standalone <SWITCH-SN>
    ```
 
    When the switch's console shows the factory login, unplug the FortiLink
-   cable from `<FSW_FL_PORT>` and both endpoint cables.
+   cable from `<FSW-FL-PORT>` and both endpoint cables.
 
 5. Deauthorize and delete every entry (Track 2: the stand-in entry), then
    check the discovery list and the Security Fabric trusted list. Remove any
@@ -2040,27 +2040,27 @@ Allow two to three hours.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set fsw-wan1-admin disable
    next
    end
    FGT # config switch-controller managed-switch
-   delete <SWITCH_SN>
+   delete <SWITCH-SN>
    end
    FGT # config switch-controller managed-switch
-   delete <FSWB_SN>
+   delete <FSWB-SN>
    end
    FGT # config switch-controller managed-switch
    delete S248EPTF18000000
    end
    FGT # show switch-controller global
    FGT # config switch-controller global
-   unselect disable-discovery <SWITCH_SN>
+   unselect disable-discovery <SWITCH-SN>
    end
    FGT # show system csf
    ```
 
-   Run each `delete` only for entries you have (`<FSWB_SN>` on S3,
+   Run each `delete` only for entries you have (`<FSWB-SN>` on S3,
    `S248EPTF18000000` on Track 2), and `unselect` only for serials the list
    shows. If `show system csf` lists one of your serials under `config
    trusted-list` with `action deny`, remove it with `delete <SERIAL>` inside
@@ -2092,7 +2092,7 @@ Allow two to three hours.
 
    ```text
    FGT # config firewall policy
-   delete <P3_ID>
+   delete <P3-ID>
    end
    FGT # config switch-controller flow-tracking
    config collectors
@@ -2148,13 +2148,13 @@ Allow two to three hours.
    delete "1"
    end
    FGT # config switch-controller stp-settings
-   set name <ORIG_STP_NAME>
-   set revision <ORIG_STP_REVISION>
+   set name <ORIG-STP-NAME>
+   set revision <ORIG-STP-REVISION>
    end
-   FGT # execute switch-controller switch-software delete <IMAGE_NAME>
+   FGT # execute switch-controller switch-software delete <IMAGE-NAME>
    ```
 
-   `<ORIG_STP_NAME>` and `<ORIG_STP_REVISION>` are the values Lab 5.1 step 1
+   `<ORIG-STP-NAME>` and `<ORIG-STP-REVISION>` are the values Lab 5.1 step 1
    recorded (in the pre-volume file if you did not record them).
 
 9. Remove the policies and the objects they named. **C2 and C3:** delete P2 and
@@ -2164,10 +2164,10 @@ Allow two to three hours.
 
    ```text
    FGT # config firewall policy
-   delete <P2_ID>
+   delete <P2-ID>
    end
    FGT # config firewall policy
-   edit <P1_ID>
+   edit <P1-ID>
    unselect srcintf "FSW-LAN"
    unselect srcaddr "fsw-lan-174"
    next
@@ -2185,14 +2185,14 @@ Allow two to three hours.
    end
    ```
 
-   On C1, `delete <P1_ID>` replaces the `edit <P1_ID>` block.
+   On C1, `delete <P1-ID>` replaces the `edit <P1-ID>` block.
 
 10. Remove the lab VLANs in Lab 4.1's rollback order: the DHCP server, the zone,
     then the five interfaces (skip what C2's Lab 4.1 NO-GO never created):
 
     ```text
     FGT # config system dhcp server
-    delete <USERS_DHCP_ID>
+    delete <USERS-DHCP-ID>
     end
     FGT # config system zone
     delete "FSW-LAN"
@@ -2221,7 +2221,7 @@ Allow two to three hours.
     next
     end
     FGT # config system dhcp server
-    delete <FL_DHCP_ID>
+    delete <FL-DHCP-ID>
     end
     ```
 
@@ -2276,9 +2276,9 @@ Allow two to three hours.
 
 15. **C1:** if the FortiGate stays in your lab, restore `c1-fgt-base-174.conf`
     the same way (it holds the factory `fortilink` interface's original
-    settings and `<FL_PORT>` in its hardware switch); to return `<FL_PORT>` by
+    settings and `<FL-PORT>` in its hardware switch); to return `<FL-PORT>` by
     hand instead, add it back to `lan` under `config system virtual-switch`,
-    `edit lan`, `config port`, `edit <FL_PORT>`. If you are retiring the unit,
+    `edit lan`, `config port`, `edit <FL-PORT>`. If you are retiring the unit,
     reset it (`execute factoryreset`, as in Lab 2.1), unplug it, and do Part E
     for its two Nexus ports.
 
@@ -2291,11 +2291,11 @@ Allow two to three hours.
     # on proxmox-1
     qm config 120 | grep -e ^net -e ^hostpci
     # C2, Option A (vmbrFL): port3 back on VLAN 202, link up
-    qm set 120 --net2 <MODEL>=<PORT3_MAC>,bridge=vmbr2,tag=202
+    qm set 120 --net2 <MODEL>=<PORT3-MAC>,bridge=vmbr2,tag=202
     # C2, Option B (passthrough): needs the VM stopped
     qm shutdown 120
     qm set 120 --delete hostpci0
-    qm set 120 --net2 <MODEL>=<PORT3_MAC>,bridge=vmbr2,tag=202
+    qm set 120 --net2 <MODEL>=<PORT3-MAC>,bridge=vmbr2,tag=202
     qm start 120
     # C3, Option A: remove port4
     qm shutdown 120
@@ -2309,8 +2309,8 @@ Allow two to three hours.
     `vmbr2` with `tag=202,link_down=1` from Lab 2.1; the first `qm set` line,
     without `link_down`, brings it up.
 
-17. Remove the bridge and the helper script. Delete the `auto <NEW_NIC>`,
-    `iface <NEW_NIC>`, `auto vmbrFL`, and `iface vmbrFL` stanzas from
+17. Remove the bridge and the helper script. Delete the `auto <NEW-NIC>`,
+    `iface <NEW-NIC>`, `auto vmbrFL`, and `iface vmbrFL` stanzas from
     `/etc/network/interfaces` (Lab 2.3), then:
 
     ```bash
@@ -2344,7 +2344,7 @@ Allow two to three hours.
     ```bash
     # on proxmox-1
     qm shutdown 174
-    vzdump 174 --storage <BACKUP_STORAGE> --mode stop
+    vzdump 174 --storage <BACKUP-STORAGE> --mode stop
     qm destroy 174 --purge 1
     ```
 
@@ -2400,7 +2400,7 @@ Allow two to three hours.
     sudo rm /etc/wpa_supplicant/wired-174.conf
     sudo apt remove -y iputils-arping
     # endpoint B
-    sudo ip addr del 10.174.43.20/24 dev <IFACE_B>
+    sudo ip addr del 10.174.43.20/24 dev <IFACE-B>
     sudo apt remove -y dnsmasq iperf
     ```
 
@@ -2424,7 +2424,7 @@ Allow two to three hours.
     FGT # execute switch-controller get-conn-status
     FGT # get system interface physical
     FGT # show firewall policy
-    FGT # execute ping <TEST202_IP>
+    FGT # execute ping <TEST202-IP>
     ```
 
     Predict each. **Answer:** no switch rows; on C2, three physical interfaces
@@ -2484,13 +2484,13 @@ at Chapter 02 from the pre-volume configuration.
 | Switches | `FSW-A` (and `FSW-B` on S3) reset to factory defaults, unplugged, powered off; any borrowed switch from Lab 6.2 returned | |
 | Controller entries | No managed-switch entry (Track 2: no stand-in); `disable-discovery` and the CSF trusted list hold none of your serials | |
 | Controller objects | No `fsw-*` interfaces, `FSW-LAN`, `P2-fortilink-services`, `P3-snmp-174`, `lab-svc-174`, `radius-174`, `ubuntu-ws`, `fsw-lan-174`, `dot1x-174`, security policies, `fsw-174-prof`, `la-174`, `storm-uu-174`, SNMP, sFlow, flow-tracking, or `remote-log` settings of the lab; STP settings back; images deleted | |
-| Controller interface | C2: `port3` back in VLAN 202 with its policies and DHCP server; C3: `port4` gone; C1: `<FL_PORT>` back as in `c1-fgt-base-174.conf`, or the unit reset | |
+| Controller interface | C2: `port3` back in VLAN 202 with its policies and DHCP server; C3: `port4` gone; C1: `<FL-PORT>` back as in `c1-fgt-base-174.conf`, or the unit reset | |
 | Comparison | `diff` against the pre-volume file shows no lab line, or the file was restored | |
 | Proxmox | C2 `net2` on `vmbr2` tag 202, link up, no `hostpci0`; C3 no `net3` or `hostpci0`; no `vmbrFL`; no `/root/fl-path-check.sh`; vfio list removed (Option B, if unused) | |
 | VMs | VM 174 destroyed (or stopped and kept on purpose); VM 140 holds only the files you chose to keep | |
 | Nexus | `Eth1/<free>` (and C1's two ports) shut, no description, no access VLAN, no edge setting; configuration saved | |
 | Hosts | `ubuntu-ws` without `10-fsw-174.conf`, the trap line, the watcher, or the lab packages; endpoint A without `wired-174.conf`; endpoint B without `10.174.43.20` and the lab packages; console captures kept or deleted on purpose | |
-| VLAN 202 (C2) | `execute ping <TEST202_IP>` from FGT-1 succeeds | |
+| VLAN 202 (C2) | `execute ping <TEST202-IP>` from FGT-1 succeeds | |
 
 **Lab verified by:** *pending*
 

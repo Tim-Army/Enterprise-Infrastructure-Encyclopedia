@@ -204,7 +204,7 @@ ICMP layer.
 
 ```bash
 # Linux/macOS
-tshark -i <INTERFACE_NUMBER> -f "icmp or udp portrange 33434-33534" \
+tshark -i <INTERFACE-NUMBER> -f "icmp or udp portrange 33434-33534" \
   -w traceroute-capture.pcapng &
 traceroute 8.8.8.8
 ```

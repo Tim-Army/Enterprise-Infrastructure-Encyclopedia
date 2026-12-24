@@ -514,7 +514,7 @@ Get-KmsCluster -Name "corp-external-kms" | Set-KmsCluster -MakeDefault:$true
 
 ```bash
 # curl against NSX Manager Policy API: create a dynamic security group by VM tag
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PATCH \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PATCH \
   https://nsxmgr01.corp.example/policy/api/v1/infra/domains/default/groups/sg-db-tier \
   -H "Content-Type: application/json" \
   -d '{
@@ -533,7 +533,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PATCH \
 
 ```bash
 # curl against NSX Manager Policy API: create a DFW rule referencing the group
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PATCH \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PATCH \
   https://nsxmgr01.corp.example/policy/api/v1/infra/domains/default/security-policies/sp-orderapp/rules/rule-app-to-db \
   -H "Content-Type: application/json" \
   -d '{

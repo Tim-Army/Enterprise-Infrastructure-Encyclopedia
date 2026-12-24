@@ -259,7 +259,7 @@ FortiLink port and the controller's own interface names change.
 | --- | --- | --- |
 | FortiLink interface (controller) | `10.255.1.1/24` | Alias `fortilink` on every option |
 | Switch-controller reserved network | `10.255.0.0/16` | FortiOS default |
-| FortiSwitch FortiLink address | `10.255.1.2` | First FortiLink DHCP lease; the S3 second switch's lease is recorded in Lab 6.2 as `<FSWB_IP>` |
+| FortiSwitch FortiLink address | `10.255.1.2` | First FortiLink DHCP lease; the S3 second switch's lease is recorded in Lab 6.2 as `<FSWB-IP>` |
 | FortiLink management VLAN | 4094 | FortiOS default |
 | Auto-created VLANs | default 1, quarantine 4093 (`10.255.11.1/24`), rspan 4092 (`10.255.12.1/24`), voice 4091, video 4090, onboarding 4089 (NAC), nac-segment (`10.255.13.1/24`) | FortiOS initial-config templates (FortiLink Guide 7.6.7, pp. 34–35) |
 | VLAN 1741 `fsw-users` | `10.174.41.0/24`, gateway `.1`, DHCP `.100`–`.199` | Users and 802.1X (Chapters 04, 07) |
@@ -283,9 +283,9 @@ The controller's own interfaces depend on the option:
 
 | Role | C1 hardware FortiGate | C2 FGT-1 evaluation | C3 FGT-1 licensed |
 | --- | --- | --- | --- |
-| WAN and out-of-band (VLAN 99) | `<WAN_PORT>` `10.30.99.175/24`, gateway `10.30.99.1` | `port1` `10.30.99.99/24` | `port1` `10.30.99.99/24` |
-| Services (VLAN 200) | `<SVC_PORT>` `10.200.0.175/24` | `port2` `10.200.0.1/24` | `port2` `10.200.0.1/24` |
-| FortiLink | `<FL_PORT>` `10.255.1.1/24` | `port3` `10.255.1.1/24` | `port4` `10.255.1.1/24` |
+| WAN and out-of-band (VLAN 99) | `<WAN-PORT>` `10.30.99.175/24`, gateway `10.30.99.1` | `port1` `10.30.99.99/24` | `port1` `10.30.99.99/24` |
+| Services (VLAN 200) | `<SVC-PORT>` `10.200.0.175/24` | `port2` `10.200.0.1/24` | `port2` `10.200.0.1/24` |
+| FortiLink | `<FL-PORT>` `10.255.1.1/24` | `port3` `10.255.1.1/24` | `port4` `10.255.1.1/24` |
 
 On C1, the VLAN 200 hosts keep FGT-1 (`10.200.0.1`) as their gateway, so the
 C1 policy toward the services segment must use source NAT; Chapter 02 builds it.
@@ -296,7 +296,7 @@ eight ports:
 
 | Switch port | Use |
 | --- | --- |
-| `<FSW_FL_PORT>` | FortiLink uplink to the controller (Chapter 02 names it per model) |
+| `<FSW-FL-PORT>` | FortiLink uplink to the controller (Chapter 02 names it per model) |
 | `port1` | Endpoint A: users, 802.1X supplicant |
 | `port2` | Endpoint B: MAB, NAC, rogue DHCP server tests |
 | `port5` and `port6` | Patch cable between them for the STP loop lab (Chapter 05) |
@@ -310,14 +310,14 @@ The switch cables straight to the FortiGate. Proxmox is not changed.
    UCGF (10.30.99.1) ---- Nexus 9396PX ---------------------------+
                            |  acc VLAN 99        |  acc VLAN 200   |  acc VLAN 99
                            |                     |                 |
-                  <WAN_PORT> 10.30.99.175   <SVC_PORT> 10.200.0.175 |
+                  <WAN-PORT> 10.30.99.175   <SVC-PORT> 10.200.0.175 |
                  +----------------------------------+              |
                  |  FortiGate 40F/60F  FortiOS 7.6  |              |
-                 |  <FL_PORT> "fortilink" 10.255.1.1 |              |
+                 |  <FL-PORT> "fortilink" 10.255.1.1 |              |
                  +-----------------|----------------+              |
                                    | FortiLink (VLANs 1741-1745,    |
                                    | 4089-4094 tagged)              |
-                             <FSW_FL_PORT>                  mgmt port 10.30.99.174
+                             <FSW-FL-PORT>                  mgmt port 10.30.99.174
                  +----------------------------------+    (standalone, Ch 11)
                  |  FortiSwitch (S1/S2/S3) 10.255.1.2 |-------------+
                  +--port1-----port2-----port5==port6--+
@@ -348,7 +348,7 @@ and STP BPDUs, and a VLAN-tagged vNIC drops the other switch-controller VLANs.
    |   VLANs 1741-1745 and 4089-4094 ride on this port         |      |
    +-----------------------|-----------------------------------+      |
                            | FortiLink                                 |
-                     <FSW_FL_PORT>                           mgmt port 10.30.99.174
+                     <FSW-FL-PORT>                           mgmt port 10.30.99.174
                  +----------------------------------+     (standalone, Ch 11)
                  |  FortiSwitch (S1/S2/S3) 10.255.1.2 |--------------+
                  +--port1-----port2-----port5==port6--+
@@ -374,7 +374,7 @@ undocumented, so dual-homing is read-and-predict on both.
                      |                         :  (second FortiLink link,
                      |                         :   C1 aggregate only, Lab 6.1)
             +--------+--------+       +--------+--------+
-            |  FSW-A 10.255.1.2 |=====| FSW-B <FSWB_IP>  |
+            |  FSW-A 10.255.1.2 |=====| FSW-B <FSWB-IP>  |
             +--port1--port2-----+ ISL / MCLAG peer link +---+
                  |      |               (Labs 6.2, 6.3)
             endpoint A  endpoint B
@@ -503,7 +503,7 @@ used only as a cross-check, and any 8.0-only syntax is flagged.
 | `FGT #` | FortiOS CLI on the controller, whichever option you use |
 | `FSW #` | FortiSwitchOS CLI on the switch (console or SSH) |
 | `bash` block | The Proxmox host or a Linux endpoint |
-| `<SWITCH_SN>`, `<FL_PORT>` | Placeholders; replace them with your values |
+| `<SWITCH-SN>`, `<FL-PORT>` | Placeholders; replace them with your values |
 
 ## Summary and Completion Checklist
 

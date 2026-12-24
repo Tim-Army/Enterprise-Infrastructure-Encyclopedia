@@ -106,7 +106,7 @@ guide matters more here than anywhere else in the program.
 ```bash
 # The organization → folder → project shape, if you have an organization
 gcloud organizations list
-gcloud resource-manager folders list --organization=<ORG_ID>
+gcloud resource-manager folders list --organization=<ORG-ID>
 ```
 
 ```bash
@@ -123,14 +123,14 @@ gcloud billing accounts list
 
 ```bash
 # Which billing account funds a given project
-gcloud billing projects describe <PROJECT_ID>
+gcloud billing projects describe <PROJECT-ID>
 ```
 
 ### Inspecting IAM at the conceptual level
 
 ```bash
 # Roles granted on a project, by principal — note roles are additive
-gcloud projects get-iam-policy <PROJECT_ID> \
+gcloud projects get-iam-policy <PROJECT-ID> \
   --flatten='bindings[].members' \
   --format='table(bindings.role, bindings.members)'
 ```

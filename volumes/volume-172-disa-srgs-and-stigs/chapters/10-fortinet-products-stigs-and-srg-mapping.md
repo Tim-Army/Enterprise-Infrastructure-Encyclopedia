@@ -267,7 +267,7 @@ organization's approved banner):
 ```text
 config system replacemsg admin
     edit "pre_admin-disclaimer-text"
-        set buffer "<APPROVED_DOD_NOTICE_AND_CONSENT_BANNER_TEXT>"
+        set buffer "<APPROVED-DOD-NOTICE-AND-CONSENT-BANNER-TEXT>"
     next
 end
 ```
@@ -279,7 +279,7 @@ STIG fix text writes it on the `config` line instead.
 
 ```text
 config system interface
-    edit "<MGMT_INTERFACE>"
+    edit "<MGMT-INTERFACE>"
         set allowaccess https ssh
     next
 end
@@ -293,10 +293,10 @@ management hosts with `trusthost` entries under `config system admin`.
 
 ```text
 config user ldap
-    edit "<LDAP_SERVER_NAME>"
-        set server "<LDAP_SERVER_FQDN>"
+    edit "<LDAP-SERVER-NAME>"
+        set server "<LDAP-SERVER-FQDN>"
         set secure ldaps
-        set ca-cert "<CA_CERTIFICATE_NAME>"
+        set ca-cert "<CA-CERTIFICATE-NAME>"
         set port 636
     next
 end
@@ -310,7 +310,7 @@ one local administrator remains as the account of last resort.
 ```text
 config log fortianalyzer setting
     set status enable
-    set server "<FORTIANALYZER_IP>"
+    set server "<FORTIANALYZER-IP>"
     set enc-algorithm high
 end
 config log setting

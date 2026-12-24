@@ -13235,8 +13235,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // same name on b and on d with the link of each.
   function swDualText(v) {
     var n = v.sw.name;
-    return 'On `' + n.a + '`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`, `set members <PORT_A_B> <PORT_A_D>`, `end`. On `' + n.b + '`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`, `set members <PORT_A_B>`, `set mclag enable`, `end`. On `' + n.d +
-      '`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`, `set members <PORT_A_D>`, `set mclag enable`, `end`. Allow VLAN 2005 on the trunk and the ICL, because L5 now rides the LAG.';
+    return 'On `' + n.a + '`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`, `set members <PORT-A-B> <PORT-A-D>`, `end`. On `' + n.b + '`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`, `set members <PORT-A-B>`, `set mclag enable`, `end`. On `' + n.d +
+      '`: `config switch trunk`, `edit mclag-a`, `set mode lacp-active`, `set members <PORT-A-D>`, `set mclag enable`, `end`. Allow VLAN 2005 on the trunk and the ICL, because L5 now rides the LAG.';
   }
   // The optional switches as a list for a sentence, such as "sw-648f-2 (FS-648F-FPOE, second access switch)".
   function swExtraText(v) { return listAnd(swKeys().slice(2).map(function (k) { return v.sw.name[k] + ' (' + v.sw.model[k] + ', ' + SW_ROLE[k].toLowerCase() + ')'; })); }
@@ -13254,7 +13254,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     'FS-224E', 'FS-224E-POE', 'FS-248E-POE', 'FS-248E-FPOE', 'FS-324G', 'FS-324G-FPOE', 'FS-348G', 'FS-348G-FPOE', 'FS-424E', 'FS-424E-POE', 'FS-424E-FPOE', 'FS-448E', 'FS-448E-POE', 'FS-448E-FPOE',
     'FS-524D', 'FS-548D', 'FS-624F', 'FS-624F-FPOE', 'FS-648F', 'FS-648F-FPOE', 'FS-1024E', 'FS-1048E', 'FS-1048G', 'FS-T1024E', 'FS-T1024F-FPOE', 'FS-2048F', 'FS-3032E', 'FS-3032G',
     'FSR-108F', 'FSR-112F-POE', 'FSR-216F-POE', 'FSR-424F-POE'];
-  // How the endpoint host of the 802.1X and MAB labs connects to its port (<PORT_EP1>, <PORT_EP2>) on the access switch.
+  // How the endpoint host of the 802.1X and MAB labs connects to its port (<PORT-EP1>, <PORT-EP2>) on the access switch.
   // Lab 202's endpoint had a copper NIC, and the FS-2048F it first used has no RJ-45 port. The models below have only
   // SFP, SFP+, SFP28, or QSFP ports; every other model in SW_MODELS has RJ-45 ports and SFP uplinks. Checked against Fortinet's Data Center Series data sheet, 2026-12-17.
   var EP_LINKS = [['copper', 'Copper NIC (RJ-45)'], ['fiber', 'Fiber NIC (SFP optic)'], ['dac', 'Direct-attach cable (DAC)']];
@@ -13273,7 +13273,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var ids = VLAN_KEYS.filter(function (k) { return v.vlan.eff[k] !== undefined && (k !== NET.vxlan || v.vlan.vx !== null) && (ROUTED_VLANS.indexOf(k) < 0 || v.sub.at[NET.links] !== undefined); }).map(function (k) { return v.vlan.eff[k]; }).sort(function (a, b) { return a - b; });
     var nm = v.transit.named ? '`' + v.transit.name + '`' : 'The transit switch';
     return [nm + ' is not under test. The labs do not configure it, and its host name stays as it is.',
-      'Create VLANs ' + vlanSpan(ids) + ' on it, and allow them on two trunks: `<TRANSIT_HOST_PORT>` to the hypervisor and `<TRANSIT_SWITCH_PORT>` to `' + v.sw.name.a + '`. Native VLAN ' + v.vlan.eff[NATIVE_VLAN] + ' on both.',
+      'Create VLANs ' + vlanSpan(ids) + ' on it, and allow them on two trunks: `<TRANSIT-HOST-PORT>` to the hypervisor and `<TRANSIT-SWITCH-PORT>` to `' + v.sw.name.a + '`. Native VLAN ' + v.vlan.eff[NATIVE_VLAN] + ' on both.',
       'In Lab 999.3, step 4 makes the trunk of `' + v.sw.name.a + '` toward the transit switch instead of toward the hypervisor. If the trunk of `' + v.sw.name.b + '` runs through it too, give it a third trunk port the same way.',
       'The guests tag their VLANs and leave room for the tag (MTU 1496); check that the transit switch passes 1500-byte frames with a tag, or the TLS sessions of the labs stall.'];
   }
@@ -13308,8 +13308,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (!h || h.err) return [];
     return ['This computer reaches the lab directly over `' + h.net + '`, untagged on the trunk of the gateway: the gateway has `' + h.gw + '/' + h.len + '` on its trunk bridge and forwards from `' + h.net + '` as from the Admin segment.',
       'On this computer, give the adapter on the trunk network (the VMnet of the trunk on Workstation) `' + h.pc + '/' + h.len + '` and a route to `' + h.range + '` through `' + h.gw + '`:',
-      '`New-NetIPAddress -InterfaceAlias "<HOST_LINK_ADAPTER>" -IPAddress ' + h.pc + ' -PrefixLength ' + h.len + '`, then `New-NetRoute -InterfaceAlias "<HOST_LINK_ADAPTER>" -DestinationPrefix ' + h.range + ' -NextHop ' + h.gw + '` (as administrator).',
-      'If that adapter takes its address from DHCP, first run `Set-NetIPInterface -InterfaceAlias "<HOST_LINK_ADAPTER>" -Dhcp Disabled`. Pick a subnet that the VMnet of the adapter and the uplink network do not use: the page cannot see them.',
+      '`New-NetIPAddress -InterfaceAlias "<HOST-LINK-ADAPTER>" -IPAddress ' + h.pc + ' -PrefixLength ' + h.len + '`, then `New-NetRoute -InterfaceAlias "<HOST-LINK-ADAPTER>" -DestinationPrefix ' + h.range + ' -NextHop ' + h.gw + '` (as administrator).',
+      'If that adapter takes its address from DHCP, first run `Set-NetIPInterface -InterfaceAlias "<HOST-LINK-ADAPTER>" -Dhcp Disabled`. Pick a subnet that the VMnet of the adapter and the uplink network do not use: the page cannot see them.',
       'The link works once step 4 has removed the build adapters: until then a lab machine answers through the default route of its build adapter.',
       'Then `ssh <admin>@<lab address>` works without the admin workstation as a jump host. The lab stays isolated: nothing routes from the lab to this computer\'s other networks.'];
   }
@@ -13380,7 +13380,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       script: 'esxi/Deploy-Lab201-Esxi.ps1', exe: 'Deploy-Lab201-Esxi.ps1', versionFlag: '-VsphereVersion',
       fields: [
         { id: 'user', label: 'Windows user name', def: 'admin', noFlag: true, help: 'The account that runs the script. Its folder is C:\\Users\\<name>, which the paths below use in place of ~' },
-        { id: 'host', label: 'ESXi host', ph: '<ESXI_HOST>', flag: '-EsxiHost' },
+        { id: 'host', label: 'ESXi host', ph: '<ESXI-HOST>', flag: '-EsxiHost' },
         { id: 'datastore', label: 'Datastore', ph: '<DATASTORE>', flag: '-Datastore' },
         { id: 't1', label: 'Trunk T1 uplink (to sw-648f-1)', def: 'vmnic1', flag: '-Trunk1Nic' },
         { id: 't2', label: 'Trunk T2 uplink (to sw-2048f-1)', def: 'vmnic2', flag: '-Trunk2Nic' },
@@ -13418,11 +13418,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
       fixed: [['-NoUplinkChanges', null]],
       fields: [
         { id: 'user', label: 'Windows user name', def: 'admin', noFlag: true, help: 'The account that runs the script. Its folder is C:\\Users\\<name>, which the paths below use in place of ~' },
-        { id: 'vc', label: 'VxRail vCenter Server', ph: '<VXRAIL_VCENTER>', flag: '-VcenterServer' },
+        { id: 'vc', label: 'VxRail vCenter Server', ph: '<VXRAIL-VCENTER>', flag: '-VcenterServer' },
         { id: 'dc', label: 'Datacenter', ph: '<DATACENTER>', flag: '-Datacenter' },
-        { id: 'cluster', label: 'VxRail cluster', ph: '<VXRAIL_CLUSTER>', flag: '-ClusterName' },
-        { id: 'datastore', label: 'vSAN datastore', ph: '<VSAN_DATASTORE>', flag: '-Datastore' },
-        { id: 'vds', label: 'Existing distributed switch', ph: '<VXRAIL_VDS>', flag: '-UseExistingSwitch' },
+        { id: 'cluster', label: 'VxRail cluster', ph: '<VXRAIL-CLUSTER>', flag: '-ClusterName' },
+        { id: 'datastore', label: 'vSAN datastore', ph: '<VSAN-DATASTORE>', flag: '-Datastore' },
+        { id: 'vds', label: 'Existing distributed switch', ph: '<VXRAIL-VDS>', flag: '-UseExistingSwitch' },
         { id: 'key', label: 'SSH public key file', def: DEFAULT_KEY_WIN, flag: '-SshKeyFile' },
         { id: 'python', label: 'Python command', def: 'python', ph: '(empty: python3, then py -3, then python)', flag: '-PythonCommand', optional: true, help: 'For example python3.15 or py -3.15. Empty lets the script try python3, then py -3, then python' },
         { id: 'skipcert', label: 'Accept the vCenter certificate', type: 'check', flag: '-SkipCertificateCheck' }
@@ -14272,7 +14272,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // the entry is for a person and for an assistant that reads the manifest.
     if (swExtraOn()) m.switch_options = {
       switches: swKeys().slice(2).map(function (k) { return { role: SW_ROLE[k], name: v.sw.name[k], model: v.sw.model[k], oob: v.swAddr.eff[k].oob, svi: v.swAddr.eff[k].svi }; }),
-      links: swLinks(v).map(function (l) { return { id: l.id, ends: [v.sw.name[l.a], v.sw.name[l.b]], port: '<' + l.port + '>', use: l.what }; }),
+      links: swLinks(v).map(function (l) { return { id: l.id, ends: [v.sw.name[l.a], v.sw.name[l.b]], port: phOf(l.port), use: l.what }; }),
       mclag: swOptOn('d') ? { pair: [v.sw.name.b, v.sw.name.d], icl: 'B-D' } : null
     };
     else delete m.switch_options;
@@ -14349,16 +14349,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
     if (p.vmware && !p.wslOnly) {
       var need = imageFlavorsNeedingFile(m);
       if (need.length) {
-        var map = need.map(function (id) { return "'" + id + "' = " + (state.images[id] ? psQuote(state.images[id]) : '<PATH_TO_' + id.toUpperCase().replace(/[^A-Z0-9]/g, '_') + '_OVA>'); }).join('; ');
+        var map = need.map(function (id) { return "'" + id + "' = " + (state.images[id] ? psQuote(state.images[id]) : '<PATH-TO-' + id.toUpperCase().replace(/[^A-Z0-9]/g, '-') + '-OVA>'); }).join('; ');
         args.push(['-FlavorImages', '@{ ' + map + ' }', true]);
       }
     }
     if (state.platform === 'proxmox' || state.platform === 'kvm') {
-      if (usedFlavors(m).some(needsRhelImage)) args.push(['--rhel-image', state.rhelImage || '<PATH_TO_RHEL_10_QCOW2>']);
+      if (usedFlavors(m).some(needsRhelImage)) args.push(['--rhel-image', state.rhelImage || '<PATH-TO-RHEL-10-QCOW2>']);
     }
     var isos = isoFlavorsNeeded(m);
     if (isos.length && state.platform === 'proxmox') isos.forEach(function (id) {
-      args.push(['--iso', id + '=' + (state.isos[id] || '<' + id.toUpperCase().replace(/[^A-Z0-9]/g, '_') + '_ISO_VOLUME>')]);
+      args.push(['--iso', id + '=' + (state.isos[id] || '<' + id.toUpperCase().replace(/[^A-Z0-9]/g, '-') + '-ISO-VOLUME>')]);
       if (isoSumOf(id)) args.push(['--iso-sum', id + '=' + isoSumOf(id)]);
     });
     else if (isos.length && p.vmware) args.push(['-IsoImages', '@{ ' + isos.map(function (id) { return "'" + id + "' = " + (state.isos[id] ? psQuote(state.isos[id]) : "'<[DATASTORE] FOLDER/" + id + ".iso>'"); }).join('; ') + ' }', true]);
@@ -14371,10 +14371,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var setPw = function (name, pw) { return ps ? '$env:' + name + " = '" + pw.replace(/'/g, "''") + "'" : 'export ' + name + "='" + pw.replace(/'/g, "'\\''") + "'"; }, pr = state.prompt, asks = [];
     var winUsed = usedFlavors(m).some(function (f) { return FLAVOR[f].family === 'windows'; });
     if (winUsed && pr.windows) asks.push('windows');
-    else if (winUsed) blocks.push(['0a. Windows machines need an admin password. It is written into the answer file, so use a lab-only value.', setPw('LAB201_WINDOWS_ADMIN_PASSWORD', state.winPw || '<LAB_ONLY_PASSWORD>')]);
+    else if (winUsed) blocks.push(['0a. Windows machines need an admin password. It is written into the answer file, so use a lab-only value.', setPw('LAB201_WINDOWS_ADMIN_PASSWORD', state.winPw || '<LAB-ONLY-PASSWORD>')]);
     var hardened = usedFlavors(m).some(function (f) { return FLAVOR[f].needs_password; });
     if (hardened && pr.hardened) asks.push('hardened');
-    else if (hardened) blocks.push(['0. The hardened flavors need a password for the admin user. make-seed.py makes the crypt hash from it.', setPw('LAB201_ADMIN_PASSWORD', state.hardPw || '<LAB_ONLY_PASSWORD>')]);
+    else if (hardened) blocks.push(['0. The hardened flavors need a password for the admin user. make-seed.py makes the crypt hash from it.', setPw('LAB201_ADMIN_PASSWORD', state.hardPw || '<LAB-ONLY-PASSWORD>')]);
     // A PowerShell line starts with the full path of the script, run past the execution policy, so it works from any
     // window and folder. A table parameter (@{ ... }) cannot pass through -File, so a line with one calls the script
     // itself, which needs the Set-ExecutionPolicy line of the first block.
@@ -14387,15 +14387,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var conPw = String(state.consolePw || '');
     if (state.platform !== 'wsl' && pr.console) asks.push('console');
     else if (conPw && state.platform !== 'wsl') blocks.push(['Console password for the admin user. It works at the machine console and for sudo. SSH still takes\n# only your key. It is required for a login at the console: without this line, ' + m.admin_user + ' cannot log in\n# at the machine console at all, which is the only way in when SSH does not work. The hardened flavors use\n# their own password instead.', setPw('LAB201_CONSOLE_PASSWORD', conPw)]);
-    else if (state.platform !== 'wsl') blocks.push(['WARNING: no console password. Without one, ' + m.admin_user + ' cannot log in at the machine console at all,\n# which is the only way in when SSH does not work. To set one, remove the # of the next line and type a\n# lab-only password. The hardened flavors use their own password instead.', '# ' + setPw('LAB201_CONSOLE_PASSWORD', '<LAB_ONLY_PASSWORD>')]);
+    else if (state.platform !== 'wsl') blocks.push(['WARNING: no console password. Without one, ' + m.admin_user + ' cannot log in at the machine console at all,\n# which is the only way in when SSH does not work. To set one, remove the # of the next line and type a\n# lab-only password. The hardened flavors use their own password instead.', '# ' + setPw('LAB201_CONSOLE_PASSWORD', '<LAB-ONLY-PASSWORD>')]);
     // The SSH key: the script makes it when the file does not exist, with this passphrase, or none.
     if (pr.key) asks.push('key');
     else if (state.keyPw) blocks.push(['Passphrase of the SSH key, if the build makes the key because the file does not exist yet.', setPw('LAB201_SSH_KEY_PASSPHRASE', state.keyPw)]);
     if (asks.length) blocks.push(['The build asks for ' + listAnd(asks.map(function (a) { return PW_WHAT[a]; })) + ', with hidden input, when it writes the seeds.', setPw('LAB201_PROMPT', asks.join(','))]);
     // An install ISO on a datastore cannot be read back to check it, so the local copy is checked before the upload.
-    if (isos.length && p.vsphere) blocks.push(['Compare each install ISO with the checksum its publisher gives, before you upload it to the datastore.\n# Put the path of your copy in place of <LOCAL_COPY>. Type a checksum on the page (card 8) to have it filled in here.',
+    if (isos.length && p.vsphere) blocks.push(['Compare each install ISO with the checksum its publisher gives, before you upload it to the datastore.\n# Put the path of your copy in place of <LOCAL-COPY>. Type a checksum on the page (card 8) to have it filled in here.',
       isos.map(function (id) {
-        var sum = isoSumOf(id), local = "'<LOCAL_COPY_OF_" + id.toUpperCase().replace(/[^A-Z0-9]/g, '_') + "_ISO>'";
+        var sum = isoSumOf(id), local = "'<LOCAL-COPY-OF-" + id.toUpperCase().replace(/[^A-Z0-9]/g, '-') + "-ISO>'";
         return sum ? "if ((Get-FileHash -Algorithm " + sumAlgo(sum) + " " + local + ").Hash -eq '" + sum + "') { '" + id + ": the checksum matches' } else { '" + id + ": MISMATCH. Download the ISO again' }"
           : "(Get-FileHash -Algorithm SHA256 " + local + ").Hash   # " + id + ": compare this with the publisher's SHA-256";
       }).join('\n')]);
@@ -14867,7 +14867,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       literal(SW_DEFAULT[k], v.sw.model[k]);
     });
     // Switch ports the user named. A placeholder with no value stays as it is.
-    Object.keys(v.ports || {}).forEach(function (k) { text = text.split('<' + k + '>').join(hold(v.ports[k])); });
+    Object.keys(v.ports || {}).forEach(function (k) { text = text.split(phOf(k)).join(hold(v.ports[k])); });
     // The Segments table of Chapter 999 starts with a row for the supernet. In a copy it is the supernet of this build,
     // with its first and its last address. The rule for the addresses of a lab network would be wrong for those two:
     // in the book the first one is also the first address of OOB-Mgmt, which a build can place elsewhere, and the last
@@ -14929,7 +14929,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var base = own ? !own.set && own.short === BASE_DOC : /^# Chapter 999\b/.test(text);
     if (uses && base && swExtraOn()) text = text.replace(/^(### Optional east-west switches\n)/m, function (all, h) {
       return h + '\n> **This build.** It has ' + swExtraText(v) + '. ' + swKeys().slice(2).map(function (k) { return '`' + v.sw.name[k] + '` has ' + v.swAddr.eff[k].oob + ' on its management port and ' + v.swAddr.eff[k].svi + ' in Switch-Mgmt'; }).join('; ') +
-        '. Links: ' + swLinks(v).map(function (l) { return l.id + ', the ' + l.what + ' (`<' + l.port + '>`)'; }).join('; ') + '.' + (swOptOn('d') ? ' `' + v.sw.name.b + '` and `' + v.sw.name.d + '` are an MCLAG pair.' : '') + (swOptOn('ad') ? ' `' + v.sw.name.a + '` is dual-homed to them: its port of L5 and link A-D are one LAG.' : '') + '\n';
+        '. Links: ' + swLinks(v).map(function (l) { return l.id + ', the ' + l.what + ' (`' + phOf(l.port) + '`)'; }).join('; ') + '.' + (swOptOn('d') ? ' `' + v.sw.name.b + '` and `' + v.sw.name.d + '` are an MCLAG pair.' : '') + (swOptOn('ad') ? ' `' + v.sw.name.a + '` is dual-homed to them: its port of L5 and link A-D are one LAG.' : '') + '\n';
     });
     // A switch that keeps its existing management address: step 6 of Lab 999.3 checks that address and changes nothing.
     if (uses && base && v.transit && switchesOn()) text = text.replace(/^(### Lab 999\.3\b[^\n]*\n)/m, function (all, h) { return h + '\n> **This build.** ' + transitText(v).join(' ') + '\n'; });
@@ -14971,7 +14971,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       L.push('', '## Optional east-west switches', '', 'This build has the optional ' + swExtraText(v) + ' of Chapter 999. Baseline each one like the others (Lab 999.3) with the addresses above. The trunks to the gateway stay as they are: the optional switches reach it through the aggregation layer.' +
         (swOptOn('d') ? ' `' + v.sw.name.b + '` and `' + v.sw.name.d + '` are an MCLAG pair, and link B-D is their inter-chassis link (`set mclag-icl enable` on the trunk of each end).' : '') +
         (swOptOn('ad') ? ' `' + v.sw.name.a + '` is dual-homed: links A-B (its port of L5) and A-D are one LAG, which the pair ends as one MCLAG trunk. ' + swDualText(v) : ''), '', '| Link | Ends | Port placeholder | Use |', '| --- | --- | --- | --- |');
-      swLinks(v).forEach(function (l) { L.push('| ' + l.id + ' | `' + v.sw.name[l.a] + '` to `' + v.sw.name[l.b] + '` | `<' + l.port + '>` | ' + l.what.charAt(0).toUpperCase() + l.what.slice(1) + ' |'); });
+      swLinks(v).forEach(function (l) { L.push('| ' + l.id + ' | `' + v.sw.name[l.a] + '` to `' + v.sw.name[l.b] + '` | `' + phOf(l.port) + '` | ' + l.what.charAt(0).toUpperCase() + l.what.slice(1) + ' |'); });
       L.push('', 'The feature support below covers the two switches of the chapters. Check the feature matrix for the model of each optional switch too.');
     }
     L.push('', '## FortiSwitchOS and feature support', '', '- FortiSwitchOS release: ' + v.fsw.version);
@@ -14992,16 +14992,16 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
     }
     if (v.plan && v.plan.off.length) L.push('## Labs planned for this build', '', '- Planned: ' + baseLabsText() + (hosts.length ? ', the labs that build the hosts of a lab set' : '') + ', and ' + (v.plan.planned.join(', ') || 'no requirement lab') + '.', '- Left out: ' + v.plan.off.join(', ') + '.', '');
-    // Placeholders that name an account rather than a port or an address (Lab 202 found <LAB_ADMIN> undefined).
+    // Placeholders that name an account rather than a port or an address (Lab 202 found <LAB-ADMIN> undefined).
     if (sw) L.push('## Lab accounts', '', '| Placeholder in the labs | Meaning |', '| --- | --- |',
-      '| `<LAB_ADMIN>` | The lab administrator that logs in to the switches through RADIUS (Lab 999.3, step 6, and Chapter 05). A user name of your choice: add it to the FreeRADIUS users file of `svc-201a` with its password, create the same name on each switch with `set remote-auth enable`, and keep the local `admin` for recovery. Write the name in `PROGRESS.md`, never the password. |',
+      '| `<LAB-ADMIN>` | The lab administrator that logs in to the switches through RADIUS (Lab 999.3, step 6, and Chapter 05). A user name of your choice: add it to the FreeRADIUS users file of `svc-201a` with its password, create the same name on each switch with `set remote-auth enable`, and keep the local `admin` for recovery. Write the name in `PROGRESS.md`, never the password. |',
       '| `<SECRET>` | A shared secret or a password that you choose. It stays on the machines and in your password manager, never in a file of the build. |', '');
     if (v.hostLink && !v.hostLink.err) { L.push('## Host link', ''); hostLinkText(v).forEach(function (t) { L.push('- ' + t); }); L.push(''); }
     if (sw && v.transit) { L.push('## Transit switch', ''); transitText(v).forEach(function (t) { L.push('- ' + t); }); L.push(''); }
     if (sw) L.push('## Switch ports', '', 'Endpoint connection: ' + EP_LINKS.filter(function (x) { return x[0] === v.epLink; })[0][1] + (v.epPort ? '. ' + v.epPort + '.' : '.'), '');
     if (sw) L.push('| Placeholder in the labs | Meaning | Port |', '| --- | --- | --- |');
-    if (sw) PORTS.forEach(function (p) { L.push('| `<' + p[0] + '>` | ' + p[1] + ' | ' + (v.ports[p[0]] ? '`' + v.ports[p[0]] + '`' : 'not chosen; read it with `get switch interface status`') + ' |'); });
-    if (swExtraOn()) swLinks(v).forEach(function (l) { L.push('| `<' + l.port + '>` | Port of link ' + l.id + ' on each of its ends (`' + v.sw.name[l.a] + '`, `' + v.sw.name[l.b] + '`) | read it on each switch with `get switch interface status` |'); });
+    if (sw) PORTS.forEach(function (p) { L.push('| `' + phOf(p[0]) + '` | ' + p[1] + ' | ' + (v.ports[p[0]] ? '`' + v.ports[p[0]] + '`' : 'not chosen; read it with `get switch interface status`') + ' |'); });
+    if (swExtraOn()) swLinks(v).forEach(function (l) { L.push('| `' + phOf(l.port) + '` | Port of link ' + l.id + ' on each of its ends (`' + v.sw.name[l.a] + '`, `' + v.sw.name[l.b] + '`) | read it on each switch with `get switch interface status` |'); });
     L.push('', '## Shared segments', '', '| Segment | Name | VLAN ID | IPv4 subnet | Gateway | Subnet in the chapters |', '| --- | --- | --- | --- | --- | --- |');
     SEGMENTS.forEach(function (g) { L.push('| ' + g + ' | ' + SEGNAMES[g] + ' | ' + v.vlan.eff[g] + ' | `' + v.sub.cidr[g] + '` | `' + v.sub.gw[g] + '` | `' + bookCidr(g) + '` |'); });
     L.push('', '## Other VLANs', '', '| VLAN | VLAN ID | VLAN ID in the chapters |', '| --- | --- | --- |');
@@ -15016,12 +15016,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var gwf = gatewayFile(v);
     if (gwf) {
       L.push('', '## Gateway device', '', '- OS type: ' + gwf.os + '. The starting configuration is in `' + gwf.path + '`' + (gwf.extra ? ', and the lines that only some devices need are in `' + gwf.extra.path + '`' : '') + '.', '', '| Placeholder in the text | Meaning | Value |', '| --- | --- | --- |');
-      gwf.vars.used.forEach(function (k) { L.push('| `<' + k + '>` | ' + gwVarText(k).meaning + ' | ' + (gwf.vars.val[k] ? '`' + gwf.vars.val[k] + '`' : 'not chosen; replace it in the text') + ' |'); });
+      gwf.vars.used.forEach(function (k) { L.push('| `' + phOf(k) + '` | ' + gwVarText(k).meaning + ' | ' + (gwf.vars.val[k] ? '`' + gwf.vars.val[k] + '`' : 'not chosen; replace it in the text') + ' |'); });
     }
     // The external firewall text and the values that section 11 asks for. A placeholder that is left is named here.
     var fwf = firewallFile(v), fwos = netOs(state.fwOs);
     L.push('', '## External firewall', '', (m.uplink && m.uplink.masquerade ? '- Not needed for this build, because ' + m.uplink.vm + ' translates addresses itself.\n' : '') + '- OS type: ' + fwf.os + '. The rules are in `' + fwf.path + '`' + (fwf.edited ? ', as they were edited on the page, so that text may not hold the values below' : '') + '.', '', '| Placeholder in the text | Meaning | Value |', '| --- | --- | --- |');
-    fwf.vars.used.forEach(function (k) { L.push('| `<' + k + '>` | ' + fwVarText(k, fwos).meaning + ' | ' + (fwf.vars.val[k] ? '`' + fwf.vars.val[k] + '`' + (fwf.vars.from[k] === 'uplink' ? ', the uplink address' : '') : 'not chosen; replace it in the text') + ' |'); });
+    fwf.vars.used.forEach(function (k) { L.push('| `' + phOf(k) + '` | ' + fwVarText(k, fwos).meaning + ' | ' + (fwf.vars.val[k] ? '`' + fwf.vars.val[k] + '`' + (fwf.vars.from[k] === 'uplink' ? ', the uplink address' : '') : 'not chosen; replace it in the text') + ' |'); });
     L.push('', '## Machines', '', '| Machine | Role | Flavor | Lab addresses |', '| --- | --- | --- | --- |');
     m.vms.forEach(function (vm) { L.push('| `' + vm.name + '` | ' + vm.role + ' | ' + FLAVOR[vm.flavor || m.default_flavor].name + ' | ' + (allAddrs(vm).map(function (a) { return '`' + a + '`'; }).join(', ') || 'none') + ' |'); });
     var left = vmRows().filter(function (e) { return v.included.indexOf(e.base.name) < 0; }).map(function (e) { return e.base.name; });
@@ -15313,7 +15313,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
   // The values come from the same checks as the manifest, so the text follows the block, the VLAN IDs, and the subnets.
   // The text holds commands only. What a reader must know goes into the notes, because the comment mark differs
   // between these systems.
-  var GW_TRUNK = '<GW_TRUNK_PORT>', GW_OOB = '<GW_OOB_PORT>', FW_LAB = '<FW_LAB_INTERFACE>', FW_OUT = '<FW_INTERNET_INTERFACE>', FW_GW = '<LAB_GATEWAY_ADDRESS>';
+  // A placeholder in a text: the key of the value with hyphens, as the chapters write it.
+  function phOf(k) { return '<' + k.replace(/_/g, '-') + '>'; }
+  var GW_TRUNK = '<GW-TRUNK-PORT>', GW_OOB = '<GW-OOB-PORT>', FW_LAB = '<FW-LAB-INTERFACE>', FW_OUT = '<FW-INTERNET-INTERFACE>', FW_GW = '<LAB-GATEWAY-ADDRESS>';
   var NET_UNTESTED = 'This text was written from the vendor\'s documentation. It was not run on a device, so check it against the reference for your release.';
   function netOs(id) { return NET_OS.some(function (o) { return o[0] === id; }) ? id : NET_OS_DEFAULT; }
   function netPick(list, id) { return list.some(function (o) { return o[0] === id; }) ? id : list[0][0]; }
@@ -15459,7 +15461,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
     notes.push(NET_UNTESTED);
     // The ports stand in the text, and in the lines that only some devices need.
-    var fill = function (s) { GW_VARS.forEach(function (x) { if (vars[x[0]]) s = s.split('<' + x[0] + '>').join(vars[x[0]]); }); return s; };
+    var fill = function (s) { GW_VARS.forEach(function (x) { if (vars[x[0]]) s = s.split(phOf(x[0])).join(vars[x[0]]); }); return s; };
     if (extra) extra.text = fill(extra.text);
     return { os: os, file: lab + '-gateway-' + os + '.txt', text: fill(L.join('\n') + '\n'), notes: notes, extra: extra };
   }
@@ -15727,7 +15729,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     }
     notes.push(NET_UNTESTED);
     var text = L.join('\n') + '\n';
-    FW_VARS.forEach(function (x) { if (vars[x[0]]) text = text.split('<' + x[0] + '>').join(vars[x[0]]); });
+    FW_VARS.forEach(function (x) { if (vars[x[0]]) text = text.split(phOf(x[0])).join(vars[x[0]]); });
     return { os: os, file: lab + '-firewall-' + os + '.txt', text: text, notes: notes, extra: null };
   }
 
@@ -16405,7 +16407,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       '<div class="field"><label><input type="checkbox" id="shareon"' + (S.shareOn ? ' checked' : '') + '> Another lab uses these switches too</label><div><input type="text" class="num" id="shareoff" value="' + esc(S.shareOff) + '" placeholder="' + C.SHARE_DEFAULT + '" aria-label="VLAN offset"> <span class="small" id="sharenote"></span></div></div>' +
       '<div class="field"><label><input type="checkbox" id="hoston"' + (S.hostOn ? ' checked' : '') + '> Host link from this computer</label><div><input type="text" id="hostnet" class="wide" style="max-width:200px" placeholder="" aria-label="Host link subnet" value="' + esc(S.hostNet) + '"> <span class="small" id="hostnote"></span></div></div>' +
       '<p class="small" id="addrpreview"></p></div>';
-    h += '<div class="card"><h2><span class="n">7</span> Switches under test</h2><div class="note info" id="swnote" hidden style="margin:0 0 10px">No lab set of this build runs on the switches, so nothing in this section changes the build. It matters once you choose a lab set that does, such as FortiSwitch.</div><p class="hint">The labs were written for an FS-648F-FPOE (access) and an FS-2048F (aggregation). Pick or type the models you have. The lab walkthroughs in the zip then name your models and their host names. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9). Each switch has two management addresses, one on its management port and one in the switch management segment. Type the ones your switches have, and the walkthroughs, the picture, and <code>LAB-VALUES.md</code> use them. An empty field keeps the default, which the note beside it names.</p><div class="field" id="switches"></div><div class="field" style="margin-top:12px"><label for="fswver">FortiSwitchOS version</label><div><select id="fswver"></select> <span class="small">Sets which Fortinet feature matrix the page reads. The lab chapters cite the FortiSwitchOS 7.6.7 CLI Reference, so another release adds a note to the walkthroughs.</span></div></div><div id="fswtable"></div><div id="fswcompare"></div><p class="hint" style="margin-top:12px">Switch ports: the labs write the ports as placeholders such as <code>&lt;PORT_EP1&gt;</code>. Type the ports you use and the walkthroughs in the zip show them. An empty field keeps the placeholder. One name serves both switches, so leave a field empty where the two differ.</p><div class="field" id="ports"></div><div class="field" style="margin-top:12px"><label for="startlab">Start Claude at lab</label><div><select id="startlab"></select> <span class="small">The lab that CLAUDE.md in the zip tells Claude to begin with.</span></div></div></div>';
+    h += '<div class="card"><h2><span class="n">7</span> Switches under test</h2><div class="note info" id="swnote" hidden style="margin:0 0 10px">No lab set of this build runs on the switches, so nothing in this section changes the build. It matters once you choose a lab set that does, such as FortiSwitch.</div><p class="hint">The labs were written for an FS-648F-FPOE (access) and an FS-2048F (aggregation). Pick or type the models you have. The lab walkthroughs in the zip then name your models and their host names. Features differ between model series, so check the feature matrix for your model (Chapter 01, prerequisite P9). Each switch has two management addresses, one on its management port and one in the switch management segment. Type the ones your switches have, and the walkthroughs, the picture, and <code>LAB-VALUES.md</code> use them. An empty field keeps the default, which the note beside it names.</p><div class="field" id="switches"></div><div class="field" style="margin-top:12px"><label for="fswver">FortiSwitchOS version</label><div><select id="fswver"></select> <span class="small">Sets which Fortinet feature matrix the page reads. The lab chapters cite the FortiSwitchOS 7.6.7 CLI Reference, so another release adds a note to the walkthroughs.</span></div></div><div id="fswtable"></div><div id="fswcompare"></div><p class="hint" style="margin-top:12px">Switch ports: the labs write the ports as placeholders such as <code>&lt;PORT-EP1&gt;</code>. Type the ports you use and the walkthroughs in the zip show them. An empty field keeps the placeholder. One name serves both switches, so leave a field empty where the two differ.</p><div class="field" id="ports"></div><div class="field" style="margin-top:12px"><label for="startlab">Start Claude at lab</label><div><select id="startlab"></select> <span class="small">The lab that CLAUDE.md in the zip tells Claude to begin with.</span></div></div></div>';
     h += '<div class="card" id="imagecard" hidden><h2><span class="n">8</span> Images you supply</h2><p class="hint" id="imagehint"></p><div class="field" id="images"></div></div>';
     h += '<div class="card"><h2><span class="n">9</span> Licensing</h2><p class="hint">Products your choices need a license for. <b>Do not type a license key here.</b> The scripts that can apply keys read them from a JSON file on your computer, and this page writes a template for it. Here you record only where you keep each key.</p><div class="field" style="margin-bottom:10px"><label for="licfile">License file the script reads</label><div><input type="text" id="licfile" class="wide"></div></div><div class="tscroll"><table id="lics"></table></div></div>';
     var optsOf = function (list) { return list.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join(''); };
@@ -16415,9 +16417,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
     h += '<label for="upaddr" id="upaddrlabel">Uplink address</label><div id="upaddrbox"><span class="sub rangeval" id="upauto"></span><span id="upstatic"><span class="small" id="upgwname"></span> <input type="text" id="upaddr" class="addr subin" autocomplete="off" placeholder="192.168.50.2/24" aria-label="Uplink address of the gateway"> <span class="small">external firewall</span> <input type="text" id="upfw" class="addr subin" autocomplete="off" placeholder="192.168.50.1" aria-label="Address of the external firewall"> <span class="small">DNS</span> <input type="text" id="updns" class="addr subin" autocomplete="off" placeholder="the external firewall" aria-label="DNS server for the gateway"></span><label class="subset small"><input type="checkbox" id="upset"> Override</label><span class="msg bad" id="upmsg"></span></div>';
     h += '<label for="upmasq" id="upmasqlabel">No external firewall</label><div id="upmasqbox"><label class="subset" style="margin-left:0;white-space:normal"><input type="checkbox" id="upmasq"> <span id="upmasqname"></span> translates addresses itself (masquerade)</label></div>';
     h += '<label for="labdns" id="labdnslabel">DNS servers</label><div id="labdnsbox"><input type="text" id="labdns" class="addr subin" style="width:200px;max-width:100%" autocomplete="off" aria-label="DNS servers of the machines with internet access"><span class="small" style="display:block" id="labdnsnote"></span><span class="msg bad" id="labdnsmsg"></span></div></div>';
-    h += '<div class="note info" id="gwupnote"></div><div id="gwvarbox"><p class="hint" style="margin-top:12px">Ports of your device: the text writes its two ports as placeholders such as <code>&lt;GW_TRUNK_PORT&gt;</code>. Type the ports and the text shows them, here and in the zip. An empty field keeps the placeholder.</p><div class="field" id="gwvars"></div></div><pre id="gwcfg" class="cfg"></pre><div id="gwextra"></div><div class="actions" id="gwacts"><button class="btn" id="gwcopy">Copy</button><button class="btn" id="gwdl">Download</button><span class="small" id="gwmsg"></span></div><div class="note info" id="gwnotes"></div></div>';
+    h += '<div class="note info" id="gwupnote"></div><div id="gwvarbox"><p class="hint" style="margin-top:12px">Ports of your device: the text writes its two ports as placeholders such as <code>&lt;GW-TRUNK-PORT&gt;</code>. Type the ports and the text shows them, here and in the zip. An empty field keeps the placeholder.</p><div class="field" id="gwvars"></div></div><pre id="gwcfg" class="cfg"></pre><div id="gwextra"></div><div class="actions" id="gwacts"><button class="btn" id="gwcopy">Copy</button><button class="btn" id="gwdl">Download</button><span class="small" id="gwmsg"></span></div><div class="note info" id="gwnotes"></div></div>';
     h += '<div class="card"><h2><span class="n">11</span> External firewall configuration <span class="badge">additional firewall</span></h2><p class="hint">An additional firewall, outside the lab, between the lab and the internet. <span id="fwnotgw"></span> This one gives internet access to the machines that need it, and blocks every other lab machine from any network except the lab\'s own supernet (section 6). Pick the OS type of the firewall and the machines that need internet access, and type the values of your firewall. You can edit the text, for example to add a rule that your firewall needs. The zip holds the text as it stands here, in the folder external-firewall.</p><div class="note warn" id="fwmasq" hidden style="margin:0 0 10px"></div>';
-    h += '<div class="field"><label for="fwos">OS type</label><div><select id="fwos">' + optsOf(C.NET_FW) + '</select></div><label>Internet access</label><div id="fwinet" class="inet"></div></div><p class="hint" style="margin-top:12px">Values of your firewall: the text writes what the page cannot know as placeholders such as <code>&lt;FW_LAB_INTERFACE&gt;</code>. Type your values and the text shows them, here and in the zip. An empty field keeps the placeholder.</p><div class="field" id="fwvars"></div><textarea id="fwtext" class="cfgedit" spellcheck="false" wrap="off" aria-label="External firewall configuration"></textarea><div class="actions" id="fwacts"><button class="btn" id="fwcopy">Copy</button><button class="btn" id="fwdl">Download</button><button class="btn" id="fwreset" hidden>Use the page\'s text again</button><span class="small" id="fwmsg"></span></div><div class="note warn" id="fwedited" hidden></div><div class="note info" id="fwnotes"></div></div>';
+    h += '<div class="field"><label for="fwos">OS type</label><div><select id="fwos">' + optsOf(C.NET_FW) + '</select></div><label>Internet access</label><div id="fwinet" class="inet"></div></div><p class="hint" style="margin-top:12px">Values of your firewall: the text writes what the page cannot know as placeholders such as <code>&lt;FW-LAB-INTERFACE&gt;</code>. Type your values and the text shows them, here and in the zip. An empty field keeps the placeholder.</p><div class="field" id="fwvars"></div><textarea id="fwtext" class="cfgedit" spellcheck="false" wrap="off" aria-label="External firewall configuration"></textarea><div class="actions" id="fwacts"><button class="btn" id="fwcopy">Copy</button><button class="btn" id="fwdl">Download</button><button class="btn" id="fwreset" hidden>Use the page\'s text again</button><span class="small" id="fwmsg"></span></div><div class="note warn" id="fwedited" hidden></div><div class="note info" id="fwnotes"></div></div>';
     $('left').innerHTML = h;
     var r = '<div class="card"><div class="stats" id="stats"></div><div class="tabs" id="tabs"></div><div id="tabbody"></div><div id="issues"></div>';
     r += '<div class="actions"><button class="btn" id="copy">Copy</button><button class="btn" id="dlmanifest">Download manifest</button><button class="btn primary" id="dlzip">Download zip</button><button class="btn" id="save">Save choices</button><button class="btn" id="load">Load choices</button><input type="file" id="loadfile" accept="application/json" hidden><button class="btn" id="loadprog">Load progress</button><input type="file" id="progfile" accept=".md,text/markdown,text/plain" hidden><button class="btn" id="startover">Start over</button></div><p class="small" id="zipnote"></p><p class="small" id="keptnote"></p><p class="small">The zip can be handed to Claude to walk the labs with you. Unzip it, open a terminal in the folder, and run <code>claude "Start the lab walkthrough."</code> The <b>Claude</b> tab has the full steps.</p></div>';
@@ -16564,7 +16566,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('switches').innerHTML = h;
     var ph = '';
     C.PORTS.forEach(function (p) {
-      ph += '<label for="port_' + p[0] + '">' + p[1] + '</label><div><input type="text" id="port_' + p[0] + '" data-port="' + p[0] + '" class="wide" style="max-width:160px" placeholder="&lt;' + p[0] + '&gt;" value="' + esc(S.ports[p[0]] || '') + '"> <span class="small" data-m="port" data-k="' + p[0] + '"></span></div>';
+      ph += '<label for="port_' + p[0] + '">' + p[1] + '</label><div><input type="text" id="port_' + p[0] + '" data-port="' + p[0] + '" class="wide" style="max-width:160px" placeholder="&lt;' + p[0].replace(/_/g, '-') + '&gt;" value="' + esc(S.ports[p[0]] || '') + '"> <span class="small" data-m="port" data-k="' + p[0] + '"></span></div>';
     });
     $('ports').innerHTML = ph;
     $('fswver').innerHTML = C.FSW_VERSIONS.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === S.fswVersion ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('');
@@ -16850,7 +16852,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       $('hostnote').className = 'small' + (hl && hl.err ? ' msg bad' : '');
       $('hostnote').textContent = !hl ? 'Reach the lab over SSH from this computer without the admin workstation as a jump host, untagged on the trunk of the gateway. An empty field takes ' + C.ip4str(v.hostDef) + '/30, the next block after the lab networks; any prefix length from /8 to /30 works where no lab network is.' : hl.err ? hl.err + '.' : 'The gateway gets ' + hl.gw + '/' + hl.len + ' on its trunk bridge, and this computer ' + hl.pc + '/' + hl.len + ' with a route to ' + hl.range + '. LAB-VALUES.md has the commands.';
     }
-    if ($('epnote')) { $('epnote').className = 'small' + (v.epPort && C.switchesOn() ? ' msg bad' : ''); $('epnote').textContent = v.epPort ? v.epPort + '.' : 'How the endpoint host of the 802.1X and MAB labs connects to <PORT_EP1> and <PORT_EP2> on ' + v.sw.name.a + '. Its ports suit this.'; }
+    if ($('epnote')) { $('epnote').className = 'small' + (v.epPort && C.switchesOn() ? ' msg bad' : ''); $('epnote').textContent = v.epPort ? v.epPort + '.' : 'How the endpoint host of the 802.1X and MAB labs connects to <PORT-EP1> and <PORT-EP2> on ' + v.sw.name.a + '. Its ports suit this.'; }
     // The VLAN offset for switches that another lab uses too.
     if ($('sharenote')) {
       $('shareoff').disabled = !S.shareOn; $('shareoff').className = 'num' + (v.vlan.shareErr ? ' err' : '');
@@ -16937,7 +16939,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       box.innerHTML = chk.used.map(function (k) {
         var tx = textOf(k);
         return from[k] ? '<label>' + esc(tx.label) + '</label><div><span class="rangeval" data-' + kind + 'val="' + k + '">' + esc(chk.val[k]) + '</span><span class="msg small">The uplink address that you set in section 10.</span></div>'
-          : '<label for="' + name + '_' + k + '">' + esc(tx.label) + '</label><div><input type="text" id="' + name + '_' + k + '" data-' + name + '="' + k + '" class="wide" style="max-width:220px" autocomplete="off" spellcheck="false" placeholder="&lt;' + k + '&gt;" value="' + esc(typed[k] || '') + '"><span class="msg small" data-m="' + name + '" data-k="' + k + '"></span></div>';
+          : '<label for="' + name + '_' + k + '">' + esc(tx.label) + '</label><div><input type="text" id="' + name + '_' + k + '" data-' + name + '="' + k + '" class="wide" style="max-width:220px" autocomplete="off" spellcheck="false" placeholder="&lt;' + k.replace(/_/g, '-') + '&gt;" value="' + esc(typed[k] || '') + '"><span class="msg small" data-m="' + name + '" data-k="' + k + '"></span></div>';
       }).join('');
       box.setAttribute('data-sig', sig);
     }
@@ -17358,10 +17360,10 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset('wsl'); m = man(); ok(m.vms.length === 9 && m.vms.every(function (x) { return x.wsl; }), 'WSL builds only the nine WSL hosts');
     // images and commands
     reset('vcenter'); S.defaultFlavor = 'debian-13'; m = man(); var cmd = C.commandText(m);
-    ok(C.imageFlavorsNeedingFile(m).join() === 'debian-13' && cmd.indexOf("-FlavorImages @{ 'debian-13' = <PATH_TO_DEBIAN_13_OVA> }") > 0, 'VMware platforms ask for an OVA for a flavor with none');
+    ok(C.imageFlavorsNeedingFile(m).join() === 'debian-13' && cmd.indexOf("-FlavorImages @{ 'debian-13' = <PATH-TO-DEBIAN-13-OVA> }") > 0, 'VMware platforms ask for an OVA for a flavor with none');
     reset('vcenter'); S.defaultFlavor = 'ubuntu-26.04'; m = man(); ok(C.imageFlavorsNeedingFile(m).length === 0 && C.commandText(m).indexOf('-FlavorImages') < 0, 'Ubuntu 26.04 has a published OVA');
     reset('proxmox'); S.vms['admin-201'].flavor = 'rhel-10'; m = man(); cmd = C.commandText(m);
-    ok(cmd.indexOf('--rhel-image <PATH_TO_RHEL_10_QCOW2>') > 0 && cmd.indexOf('--license-file') > 0, 'Proxmox with Red Hat asks for the image and a license file');
+    ok(cmd.indexOf('--rhel-image <PATH-TO-RHEL-10-QCOW2>') > 0 && cmd.indexOf('--license-file') > 0, 'Proxmox with Red Hat asks for the image and a license file');
     reset('proxmox'); S.vms['gw-201'].flavor = 'ubuntu-24.04-stig'; cmd = C.commandText(man());
     ok(cmd.indexOf("export LAB201_ADMIN_PASSWORD='" + C.DEFAULT_CONSOLE_PW + "'") > 0 && cmd.indexOf('openssl') < 0, 'a hardened flavor gets the lab password, and make-seed.py makes its hash');
     reset('kvm'); cmd = C.commandText(man());
@@ -17517,8 +17519,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var extSrc = '# Chapter 999: Shared Lab Infrastructure\n\n### Lab 999.3 — Baseline the switches\n\n6. Address the out-of-band management port the same way\n   (`10.200.0.11/28`, `fd00:db8:201::b/120`).\n';
     var extWt = C.adaptWalkthrough(extSrc, m, v, []);
     ok(v.swAddr.eff.a.oob === '172.25.1.14' && v.swAddr.ext.a === '172.25.1.14/24' && !v.swAddr.err.a.oob && !!v.swAddr.err.b.oob && !v.swAddr.ext.b &&
-      extWt.indexOf('(`172.25.1.14/24`, `fd00:db8:201::b/120`)') > 0 && extWt.indexOf('keeps its existing management address 172.25.1.14/24') > 0 && extWt.indexOf('sw-2048f-1` keeps') < 0 && C.labValuesText(m, v).indexOf('| `<LAB_ADMIN>` | The lab administrator') > 0,
-      'a switch keeps an existing management address outside the lab, and Lab 999.3 says so; one inside the lab with a prefix is refused; LAB-VALUES.md defines <LAB_ADMIN>');
+      extWt.indexOf('(`172.25.1.14/24`, `fd00:db8:201::b/120`)') > 0 && extWt.indexOf('keeps its existing management address 172.25.1.14/24') > 0 && extWt.indexOf('sw-2048f-1` keeps') < 0 && C.labValuesText(m, v).indexOf('| `<LAB-ADMIN>` | The lab administrator') > 0,
+      'a switch keeps an existing management address outside the lab, and Lab 999.3 says so; one inside the lab with a prefix is refused; LAB-VALUES.md defines <LAB-ADMIN>');
     // Switches that another lab uses too (Lab 202): segments, VXLAN, and routed links move by the offset, Unused and
     // Native-Dead stay, an override still wins, the names get the suffix, and the choices file keeps it.
     reset(); S.labTag = '202'; S.shareOn = true; S.vlans[4] = '444'; S.vlanOn[4] = true; v = C.validateAll(); m = C.buildManifest(v);
@@ -17588,7 +17590,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     S.swOpt.c = true; var xC = xOf(), soC = m.switch_options || { switches: [], links: [] };
     ok(C.swKeys().join() === 'a,b,c' && !v.errors.length && soC.switches.length === 1 && soC.switches[0].name === 'sw-648f-2' && soC.switches[0].model === 'FS-648F-FPOE' && soC.switches[0].oob === xA(0, 10) && soC.switches[0].svi === xA(xM, 10) &&
       soC.links.map(function (l) { return l.id; }).join() === 'C-B' && soC.links[0].ends.join() === 'sw-648f-2,sw-2048f-1' && soC.mclag === null &&
-      xC.lv.indexOf('| Second access switch | `sw-648f-2` | FS-648F-FPOE | `' + xA(0, 10) + '` | `' + xA(xM, 10) + '` |') > 0 && xC.lv.indexOf('## Optional east-west switches') > 0 && xC.lv.indexOf('| `<PORT_C_B>` |') > 0 &&
+      xC.lv.indexOf('| Second access switch | `sw-648f-2` | FS-648F-FPOE | `' + xA(0, 10) + '` | `' + xA(xM, 10) + '` |') > 0 && xC.lv.indexOf('## Optional east-west switches') > 0 && xC.lv.indexOf('| `<PORT-C-B>` |') > 0 &&
       xC.svg.indexOf('data-node="switch-c"') > 0 && xC.svg.indexOf('data-link="C-B"') > 0 && xC.svg.indexOf('switch-d') < 0 &&
       xC.wt.indexOf('> **This build.** It has sw-648f-2 (FS-648F-FPOE, second access switch)') > 0 && xC.wt.indexOf('Links: C-B, the uplink of sw-648f-2 to sw-2048f-1') > 0 &&
       xC.ch.indexOf('Switches: this build adds the optional sw-648f-2 (FS-648F-FPOE, second access switch) of Chapter 999, with link C-B.') > 0 && xC.ck.indexOf('- The optional sw-648f-2') > 0 && JSON.parse(xC.cf).switchOptions.second_access === true,
@@ -17619,9 +17621,9 @@ document.getElementById("eieBack").addEventListener("click", function () {
       ['m', 'lv', 'svg', 'ch', 'wt'].every(function (k) { return xAd0[k] === xBase[k]; }) && xAd0.ck.replace('- Dual-homing the access switch needs the second aggregation switch, so sw-648f-1 keeps its single uplink. Select the second aggregation switch in section 7, or clear the dual-homing.\n', '') === xBase.ck,
       'dual-homing without the second aggregation switch is refused with a warning, which the checklist repeats, and changes no other file');
     reset(); S.swOpt.d = true; var xD1 = xOf(); S.swOpt.ad = true; var xAd = xOf(), soA = m.switch_options, adA = soA.links.filter(function (l) { return l.id === 'A-D'; })[0];
-    ok(!v.errors.length && soA.links.map(function (l) { return l.id; }).join() === 'A-B,A-D,B-D' && soA.links[0].port === '<PORT_A_B>' && soA.links[0].ends.join() === 'sw-648f-1,sw-2048f-1' &&
+    ok(!v.errors.length && soA.links.map(function (l) { return l.id; }).join() === 'A-B,A-D,B-D' && soA.links[0].port === '<PORT-A-B>' && soA.links[0].ends.join() === 'sw-648f-1,sw-2048f-1' &&
       adA.use.indexOf('the other member of the MCLAG uplink of sw-648f-1') > 0 && soA.mclag.dual_homed.links.join() === 'A-B,A-D' && soA.mclag.dual_homed.switch === 'sw-648f-1' &&
-      xAd.lv.indexOf('| A-B | `sw-648f-1` to `sw-2048f-1` | `<PORT_A_B>` |') > 0 && xAd.lv.indexOf('`set members <PORT_A_B> <PORT_A_D>`') > 0 && xAd.lv.indexOf('`set members <PORT_A_D>`, `set mclag enable`') > 0 &&
+      xAd.lv.indexOf('| A-B | `sw-648f-1` to `sw-2048f-1` | `<PORT-A-B>` |') > 0 && xAd.lv.indexOf('`set members <PORT-A-B> <PORT-A-D>`') > 0 && xAd.lv.indexOf('`set members <PORT-A-D>`, `set mclag enable`') > 0 &&
       xAd.svg.indexOf('data-link="A-B"') > 0 && xAd.svg.indexOf('A-B+A-D LAG') > 0 && xAd.svg.split('stroke-dasharray').length === xD1.svg.split('stroke-dasharray').length - 1 &&
       xAd.ck.indexOf('- sw-648f-1 is dual-homed to sw-2048f-1 and sw-2048f-2 (links A-B and A-D, one LAG). On `sw-648f-1`: `config switch trunk`, `edit mclag-a`') > 0 &&
       xAd.ch.indexOf('sw-648f-1 is dual-homed to sw-2048f-1 and sw-2048f-2') > 0 && xAd.wt.indexOf('`sw-648f-1` is dual-homed to them') > 0 && xD1.lv.indexOf('dual-homed') < 0 && xD1.ck.indexOf('dual-homed') < 0 && !xD1.m.match(/dual_homed/),
@@ -17841,7 +17843,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset('proxmox'); cmd = C.commandText(man());
     ok(cmd.indexOf("export LAB201_CONSOLE_PASSWORD='" + C.DEFAULT_CONSOLE_PW + "'") > 0 && cmd.indexOf('-Action Check') < 0, 'a console password is proposed for the admin user');
     S.consolePw = "it's"; var cmdQ = C.commandText(man()); S.consolePw = ''; 
-    ok(cmdQ.indexOf("export LAB201_CONSOLE_PASSWORD='it'\\''s'") > 0 && C.commandText(man()).indexOf("# export LAB201_CONSOLE_PASSWORD='<LAB_ONLY_PASSWORD>'") > 0 && C.commandText(man()).indexOf('\nexport LAB201_CONSOLE_PASSWORD') < 0, 'the console password is quoted, and an empty one leaves its line as a comment');
+    ok(cmdQ.indexOf("export LAB201_CONSOLE_PASSWORD='it'\\''s'") > 0 && C.commandText(man()).indexOf("# export LAB201_CONSOLE_PASSWORD='<LAB-ONLY-PASSWORD>'") > 0 && C.commandText(man()).indexOf('\nexport LAB201_CONSOLE_PASSWORD') < 0, 'the console password is quoted, and an empty one leaves its line as a comment');
     reset('vcenter'); S.consolePw = 'x1'; S.prompt.key = true; var pwSaved = C.choicesText(); reset('vcenter'); var pwNotes = C.applyChoices(JSON.parse(pwSaved));
     ok(pwSaved.indexOf('"x1"') < 0 && S.consolePw === C.DEFAULT_CONSOLE_PW && S.prompt.key === true && pwNotes.some(function (n) { return n.indexOf('the file keeps no password') === 0; }), 'the choices file keeps the Prompt boxes and no password');
     reset('vcenter'); S.consolePw = ''; pwSaved = C.choicesText(); reset('vcenter'); C.applyChoices(JSON.parse(pwSaved));
@@ -17849,7 +17851,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     v = C.validateAll(); m = C.buildManifest(v); var noPwRun = C.commandText(m), noPwList = C.checklistText(m, v), noPwAt = noPwList.indexOf('- WARNING: this build has no console password');
     S.prompt.console = true; var askRun = C.commandText(m), askV = C.validateAll(); S.prompt.console = false; S.consolePw = C.DEFAULT_CONSOLE_PW; var pwV = C.validateAll(), pwRun = C.commandText(m), pwList = C.checklistText(m, pwV);
     var pwWarned = function (vv) { return vv.warnings.some(function (w) { return w.indexOf('No console password') === 0; }); };
-    ok(pwWarned(v) && noPwRun.indexOf('# WARNING: no console password') >= 0 && noPwRun.indexOf("\n# $env:LAB201_CONSOLE_PASSWORD = '<LAB_ONLY_PASSWORD>'") > 0 && noPwAt > 0 && noPwAt < noPwList.indexOf('## Run it') &&
+    ok(pwWarned(v) && noPwRun.indexOf('# WARNING: no console password') >= 0 && noPwRun.indexOf("\n# $env:LAB201_CONSOLE_PASSWORD = '<LAB-ONLY-PASSWORD>'") > 0 && noPwAt > 0 && noPwAt < noPwList.indexOf('## Run it') &&
       askRun.indexOf("$env:LAB201_PROMPT = 'console'") > 0 && !pwWarned(askV) && !pwWarned(pwV) && pwRun.indexOf('cannot log in\n# at the machine console at all') > 0 && pwRun.indexOf('WARNING: no console password') < 0 &&
       pwList.indexOf('- A console password is required for a login at the machine console') > 0 && pwList.indexOf('WARNING: this build has no console password') < 0,
       'a build with no console password is warned about on the page, in RUN.txt, and in the checklist, and Prompt asks for one also when the field is empty');
@@ -17922,11 +17924,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(S.fswVersion === '8.0.0' && C.labValuesText(C.buildManifest(C.validateAll()), C.validateAll()).indexOf('- FortiSwitchOS release: 8.0.0') > 0 && C.LABS.every(function (l) { return Array.isArray(l.features); }) && C.LABS.some(function (l) { return l.features.indexOf('dhcp_snooping') >= 0; }), 'the choices file keeps the FortiSwitchOS release, and each lab lists the features it names');
     // Switch ports, start lab, progress, short names
     reset(); S.ports.PORT_EP1 = 'port5'; S.ports.PORT_TRUNK = 'bad port!'; S.startLab = '4.1'; v = C.validateAll(); m = C.buildManifest(v);
-    wt = C.adaptWalkthrough('# T\n\nedit <PORT_EP1> and <PORT_TRUNK>, see [Chapter 999](999-shared-lab-infrastructure.md#x) and [Chapter 01](01-y.md).\n', m, v, C.WALKTHROUGHS);
-    ok(wt.indexOf('edit port5 and <PORT_TRUNK>') > 0 && !!v.portErr.PORT_TRUNK && wt.indexOf('](999-shared-lab.md#x)') > 0 && wt.indexOf('chapters/01-y.md)') > 0, 'a walkthrough takes the chosen switch ports and the short file names of the zip');
+    wt = C.adaptWalkthrough('# T\n\nedit <PORT-EP1> and <PORT-TRUNK>, see [Chapter 999](999-shared-lab-infrastructure.md#x) and [Chapter 01](01-y.md).\n', m, v, C.WALKTHROUGHS);
+    ok(wt.indexOf('edit port5 and <PORT-TRUNK>') > 0 && !!v.portErr.PORT_TRUNK && wt.indexOf('](999-shared-lab.md#x)') > 0 && wt.indexOf('chapters/01-y.md)') > 0, 'a walkthrough takes the chosen switch ports and the short file names of the zip');
     var ct = C.claudeText(m, v, C.WALKTHROUGHS);
     ok(ct.indexOf('**Lab 4.1**') > 0 && ct.indexOf('`walkthroughs/04-layer-2-labs.md`') > 0 && ct.indexOf('| Lab | Step | Result | Date | Note |') > 0 && C.LABS.length > 40 && C.LABS[0].id === '999.1', 'Claude can be told to start at a chosen lab');
-    ok(C.labValuesText(m, v).indexOf('| `<PORT_EP1>` | Endpoint port 1 | `port5` |') > 0, 'the lab values list the switch ports');
+    ok(C.labValuesText(m, v).indexOf('| `<PORT-EP1>` | Endpoint port 1 | `port5` |') > 0, 'the lab values list the switch ports');
     var pg = C.parseProgress(C.progressStartText() + '| Lab | Step | Result | Date | Note |\n| --- | --- | --- | --- | --- |\n| 999.1 | 1 | pass | 2027-01-20 | ok |\n| 999.1 | 2 | PASS | 2027-01-21 | ok |\n| Lab 4.1 | 3 | fail | 2027-01-21 | no auth |\n| 4.2 | 1 | blocked | x | |\nnot a row\n');
     ok(pg.rows === 4 && C.labStatus('999.1', pg) === 'passed' && pg.labs['999.1'].last === '2027-01-21' && C.labStatus('4.1', pg) === 'failed' && C.labStatus('4.2', pg) === 'blocked' && C.labStatus('5.1', pg) === 'not started', 'PROGRESS.md is read into a status for each lab');
     var ps = C.parseProgress(C.progressStartText() + '| 4.1 | 2 | fail | 2027-01-20 | no auth |\n| 4.1 | 2 | pass | 2027-01-22 | supersedes 2027-01-20 |\n| 4.3 | 1 | pass | 2027-01-20 | |\n| 4.3 | 1 | fail | 2027-01-22 | supersedes 2027-01-20 |\n');
@@ -17990,12 +17992,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     // VxRail
     reset('vxrail'); m = man(); cmd = C.commandText(m);
     ok(JSON.stringify(m).indexOf('lab201-t2') < 0 && vm(m, 'gw-201').nics.filter(function (n) { return n.trunk; }).length === 1 && vm(m, 'gw-201').bridge_trunks.ports.join() === 'lab201-t1', 'VxRail builds the lab with one trunk');
-    ok(cmd.indexOf('-UseExistingSwitch <VXRAIL_VDS>') > 0 && cmd.indexOf('-NoUplinkChanges') > 0 && cmd.indexOf('-ClusterName') > 0, 'VxRail command reuses the switch and changes no uplinks');
+    ok(cmd.indexOf('-UseExistingSwitch <VXRAIL-VDS>') > 0 && cmd.indexOf('-NoUplinkChanges') > 0 && cmd.indexOf('-ClusterName') > 0, 'VxRail command reuses the switch and changes no uplinks');
     // ISO-based flavors
     reset('proxmox'); S.vms['dhcp-201'].flavor = 'win-2025'; S.vms['admin-201'].flavor = 'win-11'; v = C.validateAll(); m = C.buildManifest(v); cmd = C.commandText(m);
     ok(vm(m, 'dhcp-201').flavor === 'win-2025' && vm(m, 'dhcp-201').memory_mb === 2048 && vm(m, 'dhcp-201').disk_gb === 32, 'Windows Server raises the default size to its minimum');
     ok(vm(m, 'admin-201').vcpu === 2 && vm(m, 'admin-201').memory_mb === 4096 && vm(m, 'admin-201').disk_gb === 64, 'Windows 11 raises the default size to its minimum');
-    ok(cmd.indexOf('--iso win-2025=<WIN_2025_ISO_VOLUME>') > 0 && cmd.indexOf('--iso win-11=') > 0 && cmd.indexOf('LAB201_WINDOWS_ADMIN_PASSWORD') > 0 && cmd.indexOf('--rhel-image') < 0, 'Proxmox asks for the Windows ISOs and the admin password, and not for a Red Hat image');
+    ok(cmd.indexOf('--iso win-2025=<WIN-2025-ISO-VOLUME>') > 0 && cmd.indexOf('--iso win-11=') > 0 && cmd.indexOf('LAB201_WINDOWS_ADMIN_PASSWORD') > 0 && cmd.indexOf('--rhel-image') < 0, 'Proxmox asks for the Windows ISOs and the admin password, and not for a Red Hat image');
     ok(C.licenseNeeds(m).file.windows !== undefined, 'Windows adds a product-key section to the license file');
     S.vms['dhcp-201'].mem = '1'; S.vms['dhcp-201'].touched.mem = true; v = C.validateAll(); ok(!!v.rows['dhcp-201'].mem.err, 'a size below the flavor minimum is refused without Override');
     reset('workstation'); S.vms['dhcp-201'].flavor = 'win-2025'; v = C.validateAll(); ok(!!v.rows['dhcp-201'].flavor.err && !C.offered('win-2025', 'DHCP server', 'workstation'), 'Windows is not offered on Workstation');
@@ -18098,7 +18100,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!!v.isoSumErr.tinycore && v.errors.some(function (e) { return e.indexOf('checksum') > 0; }) && cmd.indexOf('--iso-sum') < 0 && C.checklistText(C.buildManifest(v), v).indexOf('No checksum was typed for: tinycore') > 0, 'a value that is not a checksum is refused and left out');
     var sha = new Array(65).join('a'); S.isoSums.tinycore = sha; var sumSaved = C.choicesText();
     reset('vcenter'); S.isoSums = {}; C.applyChoices(JSON.parse(sumSaved)); S.platform = 'vcenter'; S.version = '8'; C.resetParams(); cmd = C.commandText(man());
-    ok(S.isoSums.tinycore === sha && cmd.indexOf("(Get-FileHash -Algorithm SHA256 '<LOCAL_COPY_OF_TINYCORE_ISO>').Hash -eq '" + sha + "'") > 0 && cmd.indexOf('Get-FileHash') < cmd.indexOf('# 1. Preview') && cmd.indexOf('-IsoChecksums') < 0, 'vSphere shows the line that checks the ISO before the upload, and the choices file keeps the checksum');
+    ok(S.isoSums.tinycore === sha && cmd.indexOf("(Get-FileHash -Algorithm SHA256 '<LOCAL-COPY-OF-TINYCORE-ISO>').Hash -eq '" + sha + "'") > 0 && cmd.indexOf('Get-FileHash') < cmd.indexOf('# 1. Preview') && cmd.indexOf('-IsoChecksums') < 0, 'vSphere shows the line that checks the ISO before the upload, and the choices file keeps the checksum');
     S.isoSums = {}; S.isos = {};
     // Readiness check, build state, baseline, and restore on every platform
     reset('proxmox'); cmd = C.commandText(man());
@@ -18132,7 +18134,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var clean = function (c) { return c.text.slice(-1) === '\n' && c.text.indexOf('undefined') < 0 && c.text.indexOf('NaN') < 0 && c.text.indexOf('\t') < 0 && !/ \n/.test(c.text) && c.notes.length > 2 && c.notes[c.notes.length - 1].indexOf('not run on a device') > 0; };
     ok(osIds.every(function (o) {
       var g = C.gatewayConfig(o, nm), slash = o === 'nxos' || o === 'junos';
-      return clean(g) && g.file === nm.lab + '-gateway-' + o + '.txt' && g.text.indexOf('<GW_TRUNK_PORT>') >= 0 && g.text.indexOf('<GW_OOB_PORT>') >= 0 &&
+      return clean(g) && g.file === nm.lab + '-gateway-' + o + '.txt' && g.text.indexOf('<GW-TRUNK-PORT>') >= 0 && g.text.indexOf('<GW-OOB-PORT>') >= 0 &&
         nm.ifs.every(function (i) { return count(g.text, i.ip4 + (slash ? '/' + i.len + '\n' : ' ' + C.maskOf(i.len) + '\n')) === 1 && count(g.text, i.ip6 + '/120\n') === 1; }) &&
         nm.ifs.some(function (i) { return i.len !== nm.ifs[0].len; }) && g.text.indexOf(' 255.255.255.0\n') < 0;
     }), 'every gateway text gives each interface its IPv4 address with the mask of its own network, and its IPv6 address, once');
@@ -18144,7 +18146,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(!v.sub.err[6] && seg(0).ip4 === '10.77.0.1' && seg(0).ip6 === P6 + '1' && seg(5).vlan === 140 && seg(5).ip4 === a40 && seg(5).ip6 === s40 && seg(6).vlan === 6 && seg(6).ip4 === '192.168.41.1' && seg(6).ip6 === P6 + six(6, 1) &&
       seg(7).ip4 === str(at77[6] + 1) && nm.nets4.length === 2 && nm.nets4[0].net === '10.77.0.0' && nm.nets4[0].len === v.range.len && nm.nets4[1].net === '192.168.41.0' && nm.nets4[1].len === netLen(6) && nm.nets6[0].net === P6,
       'the model follows a moved block, a changed VLAN ID, and a typed subnet, which becomes a lab network of its own and keeps its VLAN ID and its IPv6 addresses');
-    var gw = function (o) { return C.gatewayConfig(o, nm).text; }, TRK = '<GW_TRUNK_PORT>';
+    var gw = function (o) { return C.gatewayConfig(o, nm).text; }, TRK = '<GW-TRUNK-PORT>';
     ok(gw('iosxe').indexOf('ip routing\nipv6 unicast-routing\n') === 0 && gw('iosxe').indexOf('interface ' + TRK + '.5\n description ' + d40 + '\n encapsulation dot1Q 140\n ip address ' + a40 + ' ' + m40 + '\n ipv6 address ' + s40 + '/120\n!') > 0 &&
       gw('nxos').indexOf('interface ' + TRK + '\n  description ' + nm.lab + ' trunk to the lab VLANs\n  no switchport\n  no shutdown\n') > 0 && gw('nxos').indexOf('interface ' + TRK + '.5\n  description ' + d40 + '\n  encapsulation dot1q 140\n  ip address ' + a40 + pl(5) + '\n  ipv6 address ' + s40 + '/120\n  no shutdown\n') > 0 &&
       gw('iosxr').indexOf('interface ' + TRK + '.5\n description ' + d40 + '\n encapsulation dot1q 140\n ipv4 address ' + a40 + ' ' + m40 + '\n ipv6 address ' + s40 + '/120\n!') > 0 && gw('iosxr').indexOf('commit') < 0,
@@ -18152,11 +18154,11 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(gw('asa').indexOf('interface ' + TRK + '.5\n description ' + d40 + '\n vlan 140\n nameif ' + nm.lab + '-seg5\n security-level 100\n ip address ' + a40 + ' ' + m40 + '\n ipv6 address ' + s40 + '/120\ninterface ') > 0 &&
       gw('asa').slice(-45) === 'same-security-traffic permit inter-interface\n' && count(gw('asa'), ' security-level 100\n') === nm.ifs.length && gw('asa').indexOf('!') < 0 &&
       gw('fortigate').indexOf('    edit "' + nm.lab + '-seg5"\n        set vdom "root"\n        set type vlan\n        set interface "' + TRK + '"\n        set vlanid 140\n        set ip ' + a40 + ' ' + m40 + '\n        set allowaccess ping\n        set description "' + d40 + '"\n        config ipv6\n            set ip6-address ' + s40 + '/120\n            set ip6-allowaccess ping\n        end\n    next\n') > 0 &&
-      gw('fortigate').indexOf('config system zone\n    edit "' + nm.lab + '"\n        set intrazone allow\n        set interface "<GW_OOB_PORT>" ' + C.SEGMENTS.map(function (s) { return '"' + nm.lab + '-seg' + s + '"'; }).join(' ') + '\n    next\nend\n') > 0,
+      gw('fortigate').indexOf('config system zone\n    edit "' + nm.lab + '"\n        set intrazone allow\n        set interface "<GW-OOB-PORT>" ' + C.SEGMENTS.map(function (s) { return '"' + nm.lab + '-seg' + s + '"'; }).join(' ') + '\n    next\nend\n') > 0,
       'the ASA and FortiGate gateway texts name each interface and let the lab interfaces reach each other');
     var gj = C.gatewayConfig('junos', nm);
     ok(gj.text.indexOf('set interfaces ' + TRK + ' vlan-tagging\n') > 0 && gj.text.indexOf('set interfaces ' + TRK + ' unit 5 vlan-id 140\nset interfaces ' + TRK + ' unit 5 family inet address ' + a40 + pl(5) + '\nset interfaces ' + TRK + ' unit 5 family inet6 address ' + s40 + '/120\n') > 0 &&
-      gj.text.indexOf('set interfaces <GW_OOB_PORT> unit 0 family inet address 10.77.0.1' + pl(0) + '\n') > 0 && gj.text.indexOf('security') < 0 && gj.extra && count(gj.extra.text, 'set security zones security-zone ' + nm.lab + ' interfaces ') === nm.ifs.length &&
+      gj.text.indexOf('set interfaces <GW-OOB-PORT> unit 0 family inet address 10.77.0.1' + pl(0) + '\n') > 0 && gj.text.indexOf('security') < 0 && gj.extra && count(gj.extra.text, 'set security zones security-zone ' + nm.lab + ' interfaces ') === nm.ifs.length &&
       gj.extra.text.indexOf(' interfaces ' + TRK + '.5\n') > 0 && gj.extra.text.slice(-13) === ' then permit\n' && osIds.every(function (o) { return o === 'junos' || C.gatewayConfig(o, nm).extra === null; }),
       'the Junos gateway text uses one unit for each segment, and keeps the SRX lines apart from it');
     // The ports of section 10: what the text for a device as the gateway would leave as a placeholder.
@@ -18166,7 +18168,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); S.gwVars = { GW_TRUNK_PORT: ' Gi0/0/1 ', GW_OOB_PORT: 'Gi0/0/0' };
     var gvEach = osIds.every(function (o) {
       S.gwOs = o; var n = C.netConfigs(C.validateAll()), g = n.gateway;
-      return clean(g) && n.gwVars.used.join() === 'GW_TRUNK_PORT,GW_OOB_PORT' && g.text.indexOf('<GW_') < 0 && (!g.extra || g.extra.text.indexOf('<GW_') < 0) && g.text.indexOf('Gi0/0/1') >= 0 && g.text.indexOf('Gi0/0/0') >= 0 &&
+      return clean(g) && n.gwVars.used.join() === 'GW_TRUNK_PORT,GW_OOB_PORT' && g.text.indexOf('<GW-') < 0 && (!g.extra || g.extra.text.indexOf('<GW-') < 0) && g.text.indexOf('Gi0/0/1') >= 0 && g.text.indexOf('Gi0/0/0') >= 0 &&
         g.notes[0] === 'The text uses Gi0/0/1 as the port that carries the lab VLANs, and Gi0/0/0 as the port on the out-of-band network (segment 0).';
     });
     S.gwOs = 'iosxe'; var gvXe = C.netConfigs(C.validateAll()).gateway; S.gwOs = 'fortigate'; var gvFg = C.netConfigs(C.validateAll()).gateway; S.gwOs = 'junos'; var gvJun = C.netConfigs(C.validateAll()).gateway;
@@ -18174,15 +18176,15 @@ document.getElementById("eieBack").addEventListener("click", function () {
       gvJun.text.indexOf('set interfaces Gi0/0/1 vlan-tagging\n') > 0 && gvJun.text.indexOf('set interfaces Gi0/0/0 unit 0 family inet address ') > 0 && gvJun.extra.text.indexOf(' interfaces Gi0/0/1.2\n') > 0 && gvJun.extra.text.indexOf(' interfaces Gi0/0/0.0\n') > 0,
       'a port typed in section 10 takes the place of its placeholder in the gateway text of every OS type, and in the extra lines for an SRX');
     S.gwOs = 'iosxe'; S.gwVars = { GW_TRUNK_PORT: 'Gi0/0/1', GW_OOB_PORT: 'gi0/0/1' }; var gvSame = C.validateAll(), gvSameN = C.netConfigs(gvSame).gateway; S.gwVars = { GW_TRUNK_PORT: 'bad port!' }; var gvBadV = C.validateAll(), gvBadN = C.netConfigs(gvBadV).gateway;
-    ok(gvSame.gw.val.GW_TRUNK_PORT === 'Gi0/0/1' && gvSame.gw.err.GW_OOB_PORT.indexOf('Use another port than the trunk port') === 0 && gvSameN.text.indexOf('<GW_OOB_PORT>') > 0 && gvSameN.text.indexOf('<GW_TRUNK_PORT>') < 0 &&
-      gvSameN.notes[0] === 'The text uses Gi0/0/1 as the port that carries the lab VLANs. Replace <GW_OOB_PORT> with the port on the out-of-band network (segment 0).' && gvSame.errors.some(function (e) { return e.indexOf('Gateway device, out-of-band port: Use another port') === 0; }) &&
-      gvBadV.gw.err.GW_TRUNK_PORT.indexOf('Use a port name such as port1') === 0 && gvBadV.errors.some(function (e) { return e.indexOf('Gateway device, trunk port: ') === 0; }) && gvBadN.notes[0].indexOf('Replace <GW_TRUNK_PORT> with the port that carries the lab VLANs, and <GW_OOB_PORT> with') === 0,
+    ok(gvSame.gw.val.GW_TRUNK_PORT === 'Gi0/0/1' && gvSame.gw.err.GW_OOB_PORT.indexOf('Use another port than the trunk port') === 0 && gvSameN.text.indexOf('<GW-OOB-PORT>') > 0 && gvSameN.text.indexOf('<GW-TRUNK-PORT>') < 0 &&
+      gvSameN.notes[0] === 'The text uses Gi0/0/1 as the port that carries the lab VLANs. Replace <GW-OOB-PORT> with the port on the out-of-band network (segment 0).' && gvSame.errors.some(function (e) { return e.indexOf('Gateway device, out-of-band port: Use another port') === 0; }) &&
+      gvBadV.gw.err.GW_TRUNK_PORT.indexOf('Use a port name such as port1') === 0 && gvBadV.errors.some(function (e) { return e.indexOf('Gateway device, trunk port: ') === 0; }) && gvBadN.notes[0].indexOf('Replace <GW-TRUNK-PORT> with the port that carries the lab VLANs, and <GW-OOB-PORT> with') === 0,
       'a port that cannot be used, or the trunk port given a second time, is refused, and its placeholder stays');
     S.gwOs = 'junos'; S.gwVars = { GW_TRUNK_PORT: 'ge-0/0/1' }; v = C.validateAll(); m = C.buildManifest(v); var gvFile = C.gatewayFile(v), gvLv = C.labValuesText(m, v), gvOwn = C.zipOwnFiles(m, v), gvCkl = C.checklistText(m, v);
     ok(gvFile.vars.val.GW_TRUNK_PORT === 'ge-0/0/1' && gvFile.text.indexOf('set interfaces ge-0/0/1 vlan-tagging\n') > 0 && gvFile.extra.text.indexOf(' interfaces ge-0/0/1.2\n') > 0 && gvOwn.some(function (f) { return f.path === gvFile.path && f.text === gvFile.text; }) &&
       gvOwn.some(function (f) { return f.path === gvFile.extra.path && f.text === gvFile.extra.text; }) && gvLv.indexOf('\n## Gateway device\n\n- OS type: Juniper Junos OS. The starting configuration is in `' + gvFile.path + '`, and the lines that only some devices need are in `' + gvFile.extra.path + '`.\n') > 0 &&
-      gvLv.indexOf('| `<GW_TRUNK_PORT>` | Port of the gateway device that carries the lab VLANs | `ge-0/0/1` |') > 0 && gvLv.indexOf('| `<GW_OOB_PORT>` | Port of the gateway device on the out-of-band network (segment 0) | not chosen; replace it in the text |') > 0 &&
-      gvLv.indexOf('## Gateway device') < gvLv.indexOf('## External firewall') && gvCkl.indexOf('- The text uses ge-0/0/1 as the port that carries the lab VLANs. Replace <GW_OOB_PORT> with') > 0,
+      gvLv.indexOf('| `<GW-TRUNK-PORT>` | Port of the gateway device that carries the lab VLANs | `ge-0/0/1` |') > 0 && gvLv.indexOf('| `<GW-OOB-PORT>` | Port of the gateway device on the out-of-band network (segment 0) | not chosen; replace it in the text |') > 0 &&
+      gvLv.indexOf('## Gateway device') < gvLv.indexOf('## External firewall') && gvCkl.indexOf('- The text uses ge-0/0/1 as the port that carries the lab VLANs. Replace <GW-OOB-PORT> with') > 0,
       'the lab values list the ports of the gateway text, and the zip and the checklist take them');
     S.gwVars = { GW_TRUNK_PORT: 'ge-0/0/1', GW_OOB_PORT: 'fxp0' }; var gvSaved = JSON.parse(C.choicesText()); reset(); var gvDef = Object.keys(S.gwVars).length === 0; C.applyChoices(gvSaved);
     var gvBack = S.gwVars.GW_TRUNK_PORT === 'ge-0/0/1' && S.gwVars.GW_OOB_PORT === 'fxp0' && S.gwOs === 'junos'; delete gvSaved.gatewayValues; C.applyChoices(gvSaved); var gvOld = Object.keys(S.gwVars).length === 0;
@@ -18242,12 +18244,12 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var upOf = function (mm) { return mm.uplink || { internet: [], dns: [] }; };
     S.uplink = true; v = C.validateAll(); m = C.buildManifest(v); var upNet = C.netConfigs(v), gwName = v.uplink.gw;
     ok(v.uplink.on && !v.uplink.set && upOf(m).vm === gwName && upOf(m).address === undefined && upOf(m).internet.join() === upNet.internet.map(function (h) { return h.addrs.join(); }).join() && upOf(m).internet.indexOf(svcIp('ntp-201a')) >= 0 &&
-      C.commandText(m).indexOf('# ' + gwName + ' keeps its NIC, which is the uplink to the external firewall.') > 0 && C.checklistText(m, v).indexOf('reserve the DHCP address of ' + gwName) > 0 && upNet.firewall.text.indexOf('<LAB_GATEWAY_ADDRESS>') > 0 &&
+      C.commandText(m).indexOf('# ' + gwName + ' keeps its NIC, which is the uplink to the external firewall.') > 0 && C.checklistText(m, v).indexOf('reserve the DHCP address of ' + gwName) > 0 && upNet.firewall.text.indexOf('<LAB-GATEWAY-ADDRESS>') > 0 &&
       upNet.firewall.notes.some(function (x) { return x.indexOf('keeps its uplink (section 10)') > 0 && x.indexOf('after step 4') > 0; }) && C.changeLines(m, v).some(function (l) { return l.indexOf('Uplink: ' + gwName + ' keeps its uplink') === 0; }),
       'with the uplink, the manifest names the gateway and the addresses it forwards, step 4 leaves its adapter, and the firewall notes say to put the rules in place after step 4');
     S.uplinkSet = true; S.uplinkAddr = '192.168.50.2/24'; S.uplinkFw = '192.168.50.1'; v = C.validateAll(); m = C.buildManifest(v); upNet = C.netConfigs(v);
-    ok(v.uplink.addr === '192.168.50.2' && upOf(m).address === '192.168.50.2/24' && upOf(m).gateway === '192.168.50.1' && upNet.firewall.text.indexOf('<LAB_GATEWAY_ADDRESS>') < 0 && upNet.firewall.text.indexOf('192.168.50.2') > 0 &&
-      !upNet.firewall.notes.some(function (x) { return x.indexOf('Replace <LAB_GATEWAY_ADDRESS>') === 0; }) && C.labValuesText(m, v).indexOf('## Uplink to the external firewall') > 0 && C.checklistText(m, v).indexOf('route back to the lab through 192.168.50.2') > 0,
+    ok(v.uplink.addr === '192.168.50.2' && upOf(m).address === '192.168.50.2/24' && upOf(m).gateway === '192.168.50.1' && upNet.firewall.text.indexOf('<LAB-GATEWAY-ADDRESS>') < 0 && upNet.firewall.text.indexOf('192.168.50.2') > 0 &&
+      !upNet.firewall.notes.some(function (x) { return x.indexOf('Replace <LAB-GATEWAY-ADDRESS>') === 0; }) && C.labValuesText(m, v).indexOf('## Uplink to the external firewall') > 0 && C.checklistText(m, v).indexOf('route back to the lab through 192.168.50.2') > 0,
       'an uplink address that is set goes into the manifest and into the route back to the lab of the firewall text');
     S.uplinkDns = '9.9.9.9, 192.168.50.53'; var upDns = (upOf(C.buildManifest(C.validateAll())).dns || []).join(); S.uplinkDns = 'ns1.example'; var upBadDns = C.validateAll(); S.uplinkDns = '';
     ok((upOf(m).dns || []).join() === '192.168.50.1' && upDns === '9.9.9.9,192.168.50.53' && !!upBadDns.uplink.err.dns && !upBadDns.uplink.addr && !!C.buildManifest(upBadDns).uplink && upOf(C.buildManifest(upBadDns)).dns === undefined && upBadDns.errors.some(function (e) { return e.indexOf('Uplink, DNS server:') === 0; }),
@@ -18293,7 +18295,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     var hRad = str(at77[2] + 10), hNtp = C.mapIp(ntpAddr, '10.77', v.sub), ntp77 = C.buildManifest(v).ntp_servers || [];
     ok(ntpDef.length === ntpHosts.length && ntpDef.indexOf(ntpAddr) >= 0 && ntp77.length === ntpHosts.length && ntp77.indexOf(hNtp) >= 0 && ntp77.indexOf(ntpAddr) < 0,
       'the manifest names the NTP servers of the lab at their addresses in the build, for the client machines');
-    var fwc =function (o) { S.fwOs = o; return C.netConfigs(v).firewall; }, fw = function (o) { return fwc(o).text; }, ACL = nm.lab.toUpperCase() + '-EXTERNAL', N6 = P6 + '/112', L4 = '<FW_LAB_INTERFACE>', GWA = '<LAB_GATEWAY_ADDRESS>';
+    var fwc =function (o) { S.fwOs = o; return C.netConfigs(v).firewall; }, fw = function (o) { return fwc(o).text; }, ACL = nm.lab.toUpperCase() + '-EXTERNAL', N6 = P6 + '/112', L4 = '<FW-LAB-INTERFACE>', GWA = '<LAB-GATEWAY-ADDRESS>';
     var comesFirst = function (text, a, b) { return text.indexOf(a) > 0 && text.indexOf(a) < text.indexOf(b); }, ends = function (text, s) { return text.slice(-s.length) === s; }, nHost = C.netConfigs(v).internet[0].addrs.length;
     ok(nHost > 1 && osIds.every(function (o) { var f = fwc(o); return clean(f) && f.extra === null && f.file === nm.lab + '-firewall-' + o + '.txt' && f.text.indexOf(L4) > 0 && f.text.indexOf(GWA) > 0 && f.text.indexOf(N6) > 0 && f.text.indexOf('GW_TRUNK') < 0 && f.text.indexOf(C.OLD_V4 + '.') < 0 && f.notes[0].indexOf('outside the lab') > 0 && f.notes.join(' ').indexOf('10.77.0.0/17') > 0; }) &&
       fw('iosxe').indexOf('ip route 10.77.0.0 255.255.128.0 ' + GWA + '\n!\nip access-list extended ' + ACL + '\n') === 0 && fw('iosxe').indexOf(' permit ip 10.77.0.0 0.0.127.255 10.77.0.0 0.0.127.255\n') > 0 && count(fw('iosxe'), ' permit ip host ') === nHost &&
@@ -18311,7 +18313,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       comesFirst(fw('asa'), 'access-list ' + ACL + ' extended permit ip object-group ' + GRP + ' any4\n', 'access-list ' + ACL + ' extended deny ip any any log\n') && ends(fw('asa'), 'access-group ' + ACL + ' in interface ' + L4 + '\n') &&
       fw('fortigate').indexOf('config router static\n    edit 0\n        set dst 10.77.0.0 255.255.128.0\n        set gateway ' + GWA + '\n        set device "' + L4 + '"\n') === 0 && fw('fortigate').indexOf('    edit "' + nm.lab + '-supernet"\n        set subnet 10.77.0.0 255.255.128.0\n') > 0 &&
       count(fw('fortigate'), '        set subnet ') === nHost + 1 && fw('fortigate').indexOf('        set member ' + members.join(' ') + '\n') > 0 && fw('fortigate').indexOf('        set ip6 ' + N6 + '\n') > 0 &&
-      fw('fortigate').indexOf('        set name "' + nm.lab + '-internet"\n        set srcintf "' + L4 + '"\n        set dstintf "<FW_INTERNET_INTERFACE>"\n        set action accept\n        set srcaddr "' + nm.lab + '-internet"\n        set dstaddr "all"\n') > 0 && fw('fortigate').indexOf('        set nat enable\n') > 0 &&
+      fw('fortigate').indexOf('        set name "' + nm.lab + '-internet"\n        set srcintf "' + L4 + '"\n        set dstintf "<FW-INTERNET-INTERFACE>"\n        set action accept\n        set srcaddr "' + nm.lab + '-internet"\n        set dstaddr "all"\n') > 0 && fw('fortigate').indexOf('        set nat enable\n') > 0 &&
       comesFirst(fw('fortigate'), '        set action accept\n', '        set name "' + nm.lab + '-block"\n        set srcintf "' + L4 + '"\n        set dstintf "any"\n        set action deny\n        set srcaddr "' + nm.lab + '-supernet"\n        set dstaddr "all"\n        set srcaddr6 "' + nm.lab + '-supernet6"\n        set dstaddr6 "all"\n') &&
       fw('junos').indexOf('set routing-options static route 10.77.0.0/17 next-hop ' + GWA + '\n') === 0 && count(fw('junos'), ' term internet-access from source-address ') === nHost && comesFirst(fw('junos'), ' term own-supernet then accept\n', ' term internet-access then accept\n') &&
       comesFirst(fw('junos'), ' term internet-access then accept\n', ' filter ' + nm.lab + '-external term everything-else then discard\n') && comesFirst(fw('junos'), ' term neighbor-discovery from icmp-type neighbor-advertisement\n', '-v6 term everything-else then discard\n') &&
@@ -18340,7 +18342,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'the choices file keeps the gateway, its uplink, the firewall, the range and its Override boxes, the machines with internet access, and an edited text, and an old file gives the defaults');
     // The values of section 11: what the external firewall text would leave as a placeholder.
     reset(); v = C.validateAll();
-    var fwKeys = C.FW_VARS.map(function (x) { return x[0]; }), holds = function (text) { return fwKeys.filter(function (k) { return text.indexOf('<' + k + '>') >= 0; }); };
+    var fwKeys = C.FW_VARS.map(function (x) { return x[0]; }), holds = function (text) { return fwKeys.filter(function (k) { return text.indexOf('<' + k.replace(/_/g, '-') + '>') >= 0; }); };
     var fvAsk = osIds.every(function (o) {
       S.fwOs = o; var withInet = C.netConfigs(C.validateAll()); ntpHosts.forEach(function (h) { S.inet[h] = false; }); var noInet = C.netConfigs(C.validateAll()); S.inet = {};
       return withInet.fwVars.used.join() === holds(withInet.firewall.text).join() && noInet.fwVars.used.join() === holds(noInet.firewall.text).join() && (withInet.fwVars.used.indexOf('FW_INTERNET_INTERFACE') >= 0) === (o === 'fortigate') && noInet.fwVars.used.join() === 'FW_LAB_INTERFACE,LAB_GATEWAY_ADDRESS';
@@ -18362,7 +18364,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     reset(); S.fwVars = { FW_LAB_INTERFACE: 'bad name!', FW_INTERNET_INTERFACE: 'wan1', LAB_GATEWAY_ADDRESS: sub4(2, 9) }; v = C.validateAll(); var fvBad = C.netConfigs(v).firewall; S.fwVars.LAB_GATEWAY_ADDRESS = 'gw.example'; var fvBad2 = C.validateAll();
     ok(v.fw.err.FW_LAB_INTERFACE.indexOf('Use an interface name such as port1') === 0 && v.fw.err.LAB_GATEWAY_ADDRESS.indexOf('Use an address outside the lab network range ' + v.range.cidr) === 0 && fvBad2.fw.err.LAB_GATEWAY_ADDRESS.indexOf('Use an IPv4 address') === 0 &&
       holds(fvBad.text).join() === 'FW_LAB_INTERFACE,LAB_GATEWAY_ADDRESS' && fvBad.text.indexOf('set dstintf "wan1"') > 0 && v.errors.some(function (e) { return e.indexOf('External firewall, lab-facing interface: Use an interface name') === 0; }) && v.errors.some(function (e) { return e.indexOf('External firewall, lab gateway address: ') === 0; }) &&
-      fvBad.notes[0].indexOf('The text uses wan1 as its interface that faces the internet. Replace <FW_LAB_INTERFACE> with its interface that faces the lab.') > 0 && fvBad.notes[1].indexOf('Replace <LAB_GATEWAY_ADDRESS> with ') === 0,
+      fvBad.notes[0].indexOf('The text uses wan1 as its interface that faces the internet. Replace <FW-LAB-INTERFACE> with its interface that faces the lab.') > 0 && fvBad.notes[1].indexOf('Replace <LAB-GATEWAY-ADDRESS> with ') === 0,
       'a value that cannot be used is refused, its placeholder stays, and the notes still ask for it');
     reset(); S.uplink = true; S.uplinkSet = true; S.uplinkAddr = '192.168.50.2/24'; S.uplinkFw = '192.168.50.1'; S.fwVars = { LAB_GATEWAY_ADDRESS: '192.168.77.7' }; v = C.validateAll(); var fvUp = C.netConfigs(v).firewall;
     S.uplinkSet = false; var fvDhcp = C.netConfigs(C.validateAll());
@@ -18371,8 +18373,8 @@ document.getElementById("eieBack").addEventListener("click", function () {
       'an uplink address that is set in section 10 is the gateway address of the firewall text, and a typed one counts while the uplink takes its address from DHCP');
     reset(); S.fwVars = { FW_LAB_INTERFACE: 'port3' }; v = C.validateAll(); m = C.buildManifest(v); var fvLv = C.labValuesText(m, v), fvFile = C.firewallFile(v), fvCkl = C.checklistText(m, v);
     S.fwEdit = 'my own rule\n'; var fvEd = C.firewallFile(v), fvLvEd = C.labValuesText(m, v); S.fwEdit = '';
-    ok(fvLv.indexOf('\n## External firewall\n\n- OS type: FortiGate (FortiOS). The rules are in `' + fvFile.path + '`.\n') > 0 && fvLv.indexOf('| `<FW_LAB_INTERFACE>` | Interface of the firewall that faces the lab | `port3` |') > 0 &&
-      fvLv.indexOf('| `<FW_INTERNET_INTERFACE>` | Interface of the firewall that faces the internet | not chosen; replace it in the text |') > 0 && fvLv.indexOf('| `<LAB_GATEWAY_ADDRESS>` | Address of the lab gateway on the network between it and the firewall | not chosen; replace it in the text |') > 0 &&
+    ok(fvLv.indexOf('\n## External firewall\n\n- OS type: FortiGate (FortiOS). The rules are in `' + fvFile.path + '`.\n') > 0 && fvLv.indexOf('| `<FW-LAB-INTERFACE>` | Interface of the firewall that faces the lab | `port3` |') > 0 &&
+      fvLv.indexOf('| `<FW-INTERNET-INTERFACE>` | Interface of the firewall that faces the internet | not chosen; replace it in the text |') > 0 && fvLv.indexOf('| `<LAB-GATEWAY-ADDRESS>` | Address of the lab gateway on the network between it and the firewall | not chosen; replace it in the text |') > 0 &&
       fvFile.text.indexOf('set device "port3"') > 0 && fvFile.vars.val.FW_LAB_INTERFACE === 'port3' && fvCkl.indexOf('The text uses port3 as its interface that faces the lab.') > 0 && fvEd.edited && fvEd.text === 'my own rule\n' && fvLvEd.indexOf('as they were edited on the page, so that text may not hold the values below') > 0,
       'the lab values list the values of the firewall text, the zip and the checklist take them, and an edited text keeps its own words');
     S.fwVars = { FW_LAB_INTERFACE: 'port3', LAB_GATEWAY_ADDRESS: '192.168.50.2' }; var fvSaved = JSON.parse(C.choicesText()); reset(); var fvDef = Object.keys(S.fwVars).length === 0; C.applyChoices(fvSaved);
@@ -18875,7 +18877,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(body().indexOf("'win-11' = '[datastore1] iso/Win11.iso'") > 0 || body().indexOf("[datastore1] iso/Win11.iso") > 0, 'the ISO path appears in the command');
     ok(/err/.test(type('input[data-isosum="win-11"]', 'abc').className) && document.querySelector('[data-m="isosum"][data-k="win-11"]').textContent.indexOf('SHA-256') > 0, 'a value that is not a checksum is marked');
     type('input[data-isosum="win-11"]', new Array(65).join('b'));
-    ok(!/err/.test(document.querySelector('input[data-isosum="win-11"]').className) && body().indexOf("Get-FileHash -Algorithm SHA256 '<LOCAL_COPY_OF_WIN_11_ISO>'") > 0, 'a checksum adds the line that checks the ISO before the upload');
+    ok(!/err/.test(document.querySelector('input[data-isosum="win-11"]').className) && body().indexOf("Get-FileHash -Algorithm SHA256 '<LOCAL-COPY-OF-WIN-11-ISO>'") > 0, 'a checksum adds the line that checks the ISO before the upload');
     type('input[data-isosum="win-11"]', '');
     pick('select[data-f="flavor"][data-vm="static-1"]', '');
     // addressing
@@ -18912,7 +18914,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
       body().indexOf('"vm": "' + gwNow + '"') > 0 && $('fwnotes').textContent.indexOf('keeps its uplink (section 10)') > 0, 'selecting Uplink keeps the adapter of the gateway in the manifest, and the firewall notes follow');
     $('upset').click(); type('#upaddr', '192.168.50.2/24'); type('#upfw', '192.168.50.1');
     ok(S.uplinkSet && $('upstatic').style.display === '' && $('upauto').style.display === 'none' && body().indexOf('"address": "192.168.50.2/24"') > 0 && body().indexOf('"gateway": "192.168.50.1"') > 0 && fwText().indexOf('set gateway 192.168.50.2\n') > 0 &&
-      fwText().indexOf('<LAB_GATEWAY_ADDRESS>') < 0 && $('upmsg').textContent === '' && /"dns": \[\s*"192\.168\.50\.1"\s*\]/.test(body()) && $('gwupnote').textContent.indexOf('asks 192.168.50.1, the external firewall') > 0,
+      fwText().indexOf('<LAB-GATEWAY-ADDRESS>') < 0 && $('upmsg').textContent === '' && /"dns": \[\s*"192\.168\.50\.1"\s*\]/.test(body()) && $('gwupnote').textContent.indexOf('asks 192.168.50.1, the external firewall') > 0,
       'an uplink address that is set appears in the manifest and in the firewall text, and the external firewall is the DNS server');
     ok(!fwVar('LAB_GATEWAY_ADDRESS') && !!fwVar('FW_LAB_INTERFACE') && (document.querySelector('[data-fwval="LAB_GATEWAY_ADDRESS"]') || {}).textContent === '192.168.50.2' && $('fwvars').textContent.indexOf('The uplink address that you set in section 10.') > 0,
       'with an uplink address that is set, section 11 shows it as the gateway address and does not ask for one');
@@ -18920,7 +18922,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     ok(/"dns": \[\s*"9\.9\.9\.9"\s*\]/.test(body()) && /chg/.test($('updns').className) && $('gwupnote').textContent.indexOf('asks 9.9.9.9.') > 0, 'a DNS server that is typed takes the place of the external firewall');
     type('#updns', '');
     type('#upfw', '192.168.60.1');
-    ok(/err/.test($('upfw').className) && $('upmsg').textContent.indexOf('DHCP is used') > 0 && body().indexOf('"address": "192.168.50.2/24"') < 0 && fwText().indexOf('<LAB_GATEWAY_ADDRESS>') > 0, 'an uplink address that cannot be used is marked, and DHCP is used');
+    ok(/err/.test($('upfw').className) && $('upmsg').textContent.indexOf('DHCP is used') > 0 && body().indexOf('"address": "192.168.50.2/24"') < 0 && fwText().indexOf('<LAB-GATEWAY-ADDRESS>') > 0, 'an uplink address that cannot be used is marked, and DHCP is used');
     if ($('upmasq').checked) $('upmasq').click();
     var masqOff = !C.masqOn() && body().indexOf('"masquerade": true') < 0 && $('fwmasq').hidden && $('upmasqbox').style.display === '' && $('labdnsbox').style.display === '';
     $('upmasq').click();
@@ -18934,14 +18936,14 @@ document.getElementById("eieBack").addEventListener("click", function () {
     $('upset').click(); $('gwuplink').click();
     pick('#gwos', 'junos');
     ok(!S.uplink && $('gwupbox').style.display === 'none' && $('gwupnote').style.display === 'none', 'a device as the gateway has no uplink option, because it brings its own');
-    ok(S.gwOs === 'junos' && !$('gwcfg').hidden && $('gwacts').style.display === '' && gwText().indexOf('set interfaces <GW_TRUNK_PORT> unit 5 vlan-id 140\n') > 0 && $('gwextra').textContent.indexOf('set security zones security-zone ' + C.BASE.lab + ' interfaces ') > 0 &&
+    ok(S.gwOs === 'junos' && !$('gwcfg').hidden && $('gwacts').style.display === '' && gwText().indexOf('set interfaces <GW-TRUNK-PORT> unit 5 vlan-id 140\n') > 0 && $('gwextra').textContent.indexOf('set security zones security-zone ' + C.BASE.lab + ' interfaces ') > 0 &&
       $('gwnotes').textContent.indexOf('Before you use it') === 0 && $('fwnotes').textContent.indexOf('give the gateway device an uplink') > 0, 'a device as the gateway gets its text, and the firewall notes follow');
     // The ports of the device: a field for each placeholder of the gateway text.
     var gwVar = function (k) { return document.querySelector('[data-gwvar="' + k + '"]'); };
     type('[data-gwvar="GW_TRUNK_PORT"]', 'ge-0/0/1'); type('[data-gwvar="GW_OOB_PORT"]', 'bad port!');
-    ok($('gwvarbox').style.display === '' && gwVar('GW_TRUNK_PORT').placeholder === '<GW_TRUNK_PORT>' && gwText().indexOf('set interfaces ge-0/0/1 unit 5 vlan-id 140\n') > 0 && gwText().indexOf('set interfaces <GW_OOB_PORT> unit 0 ') > 0 && $('gwextra').textContent.indexOf(' interfaces ge-0/0/1.5\n') > 0 &&
+    ok($('gwvarbox').style.display === '' && gwVar('GW_TRUNK_PORT').placeholder === '<GW-TRUNK-PORT>' && gwText().indexOf('set interfaces ge-0/0/1 unit 5 vlan-id 140\n') > 0 && gwText().indexOf('set interfaces <GW-OOB-PORT> unit 0 ') > 0 && $('gwextra').textContent.indexOf(' interfaces ge-0/0/1.5\n') > 0 &&
       /chg/.test(gwVar('GW_TRUNK_PORT').className) && /err/.test(gwVar('GW_OOB_PORT').className) && document.querySelector('[data-m=gwvar][data-k="GW_OOB_PORT"]').textContent.indexOf('Use a port name') === 0 &&
-      $('gwnotes').textContent.indexOf('The text uses ge-0/0/1 as the port that carries the lab VLANs. Replace <GW_OOB_PORT> with') > 0 && $('issues').textContent.indexOf('Gateway device, out-of-band port: Use a port name') > 0,
+      $('gwnotes').textContent.indexOf('The text uses ge-0/0/1 as the port that carries the lab VLANs. Replace <GW-OOB-PORT> with') > 0 && $('issues').textContent.indexOf('Gateway device, out-of-band port: Use a port name') > 0,
       'a port typed in section 10 goes into the gateway text and its notes, and a port that cannot be used is marked');
     type('[data-gwvar="GW_OOB_PORT"]', '');
     var gwRowName = C.BASE.vms.filter(function (x) { return x.role === 'gateway'; })[0].name, gwTr = document.querySelector('tr[data-vm="' + gwRowName + '"]'), gwCb = gwTr.querySelector('[data-f=include]'), nDev = +stat(0);
@@ -19027,13 +19029,13 @@ document.getElementById("eieBack").addEventListener("click", function () {
     inetBox('admin-201').click(); inetBox('svc-201a').click();
     ok(S.inet['admin-201'] === true && S.inet['svc-201a'] === false && inetBox('admin-201').checked && fwText().indexOf('set comment "admin-201"') > 0 && fwText().indexOf('set comment "svc-201a"') < 0, 'selecting a machine gives it internet access in the firewall text');
     // The values of the firewall: a field for each placeholder of the text.
-    ok(!!fwVar('FW_LAB_INTERFACE') && !!fwVar('FW_INTERNET_INTERFACE') && !!fwVar('LAB_GATEWAY_ADDRESS') && fwVar('FW_LAB_INTERFACE').value === '' && fwVar('FW_LAB_INTERFACE').placeholder === '<FW_LAB_INTERFACE>' && fwText().indexOf('set device "<FW_LAB_INTERFACE>"') > 0 &&
+    ok(!!fwVar('FW_LAB_INTERFACE') && !!fwVar('FW_INTERNET_INTERFACE') && !!fwVar('LAB_GATEWAY_ADDRESS') && fwVar('FW_LAB_INTERFACE').value === '' && fwVar('FW_LAB_INTERFACE').placeholder === '<FW-LAB-INTERFACE>' && fwText().indexOf('set device "<FW-LAB-INTERFACE>"') > 0 &&
       fwVarMsg('LAB_GATEWAY_ADDRESS').indexOf('The address that the lab gateway has') === 0, 'section 11 has a field for each placeholder of the firewall text');
     type('[data-fwvar="FW_LAB_INTERFACE"]', 'port3'); type('[data-fwvar="LAB_GATEWAY_ADDRESS"]', '192.168.50.2');
-    ok(S.fwVars.FW_LAB_INTERFACE === 'port3' && fwText().indexOf('set device "port3"') > 0 && fwText().indexOf('set gateway 192.168.50.2\n') > 0 && fwText().indexOf('<FW_LAB_INTERFACE>') < 0 && fwText().indexOf('set dstintf "<FW_INTERNET_INTERFACE>"') > 0 && /chg/.test(fwVar('FW_LAB_INTERFACE').className) &&
+    ok(S.fwVars.FW_LAB_INTERFACE === 'port3' && fwText().indexOf('set device "port3"') > 0 && fwText().indexOf('set gateway 192.168.50.2\n') > 0 && fwText().indexOf('<FW-LAB-INTERFACE>') < 0 && fwText().indexOf('set dstintf "<FW-INTERNET-INTERFACE>"') > 0 && /chg/.test(fwVar('FW_LAB_INTERFACE').className) &&
       !/chg/.test(fwVar('FW_INTERNET_INTERFACE').className) && $('fwnotes').textContent.indexOf('The text uses port3 as its interface that faces the lab.') > 0 && $('fwreset').hidden && $('fwedited').hidden, 'a value typed in section 11 goes into the firewall text and its notes, and the text still follows the page');
     type('[data-fwvar="FW_INTERNET_INTERFACE"]', 'bad name!');
-    ok(/err/.test(fwVar('FW_INTERNET_INTERFACE').className) && fwVarMsg('FW_INTERNET_INTERFACE').indexOf('Use an interface name') === 0 && fwText().indexOf('set dstintf "<FW_INTERNET_INTERFACE>"') > 0 && $('issues').textContent.indexOf('External firewall, internet-facing interface: Use an interface name') > 0,
+    ok(/err/.test(fwVar('FW_INTERNET_INTERFACE').className) && fwVarMsg('FW_INTERNET_INTERFACE').indexOf('Use an interface name') === 0 && fwText().indexOf('set dstintf "<FW-INTERNET-INTERFACE>"') > 0 && $('issues').textContent.indexOf('External firewall, internet-facing interface: Use an interface name') > 0,
       'a value that cannot be used is marked and named, and its placeholder stays in the text');
     type('[data-fwvar="FW_INTERNET_INTERFACE"]', ''); type('[data-fwvar="FW_LAB_INTERFACE"]', ''); type('[data-fwvar="LAB_GATEWAY_ADDRESS"]', '');
     // The firewall text can be edited. An edit stays until the text of the page is asked for again.
@@ -19050,7 +19052,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
     window.confirm = function () { asked++; return false; }; type('#fwtext', fwText() + 'x'); pick('#fwos', 'asa');
     var fwKept = S.fwOs === C.NET_OS_DEFAULT && $('fwos').value === C.NET_OS_DEFAULT && S.fwEdit !== '';
     window.confirm = function () { asked++; return true; }; pick('#fwos', 'asa'); window.confirm = realConfirm;
-    ok(fwKept && asked === 2 && S.fwOs === 'asa' && S.fwEdit === '' && fwText().indexOf('route <FW_LAB_INTERFACE> ') === 0, 'another OS type replaces an edited text only after a question');
+    ok(fwKept && asked === 2 && S.fwOs === 'asa' && S.fwEdit === '' && fwText().indexOf('route <FW-LAB-INTERFACE> ') === 0, 'another OS type replaces an edited text only after a question');
     type('[data-fwvar="FW_LAB_INTERFACE"]', 'inside');
     ok(document.querySelector('label[for="fwvar_FW_LAB_INTERFACE"]').textContent === 'Lab-facing interface name' && !fwVar('FW_INTERNET_INTERFACE') && fwText().indexOf('route inside ') === 0 && fwVarMsg('FW_LAB_INTERFACE').indexOf('nameif') > 0,
       'the fields follow the OS type: the ASA text asks for the name of the interface, and for no internet interface');
@@ -19263,7 +19265,7 @@ document.getElementById("eieBack").addEventListener("click", function () {
         [/^\s*edit (?:60|99)\n\s*set description [A-Z]/gm, 'old VLAN without hosts in a switch block'], [/Repeat the block for [^.]*\b(?:60|99)\b/g, 'old VLAN without hosts in the VLAN list'],
         [/^\| (\d+) \| \1(?: \(VNI \d+\))? \| (?:VXLAN-Tenant|Unused|Native-Dead) \|/gm, 'old VLAN of a network that is not a shared segment in the Segments table'], [/\bVNI 13\b|\(VNI 13\)/g, 'old VNI'],
         [/^\| (\d+) \| \1(?: \(VNI \d+\))? \| (?:Lab-Services|Admin|Switch-Mgmt|Users-8021X|Users-MAB|Static-Hosts|Guest-AuthFail) \|/gm, 'old VLAN in the Segments table'], [/Repeat the block for [2-8],/g, 'old VLAN list'], [/^\s*edit [2-8]\n\s*set description [A-Z]/gm, 'old VLAN in a switch block'], [/\binner [2-8]\b/g, 'old inner VLAN'],
-        [/svc-201a/g, 'old machine name'], [/sw-648f-1|sw-2048f-1|FS-648F-FPOE|FS-2048F/g, 'old switch', true], [/<PORT_[A-Z0-9]+>|<EXTERNAL_PORT>/g, 'port placeholder', true], [/\]\((?:\.\.\/|\d\d-|9\d\d?-)[^)]*\)/g, 'link out of the zip'], [/\b(?:lab|Lab|LAB)201(?![0-9])|(?<![\w.\/-])[a-z]+(?:-[a-z]+)*-201[ab]?(?![\w-])/g, 'old lab name']];
+        [/svc-201a/g, 'old machine name'], [/sw-648f-1|sw-2048f-1|FS-648F-FPOE|FS-2048F/g, 'old switch', true], [/<PORT-[A-Z0-9]+>|<EXTERNAL-PORT>/g, 'port placeholder', true], [/\]\((?:\.\.\/|\d\d-|9\d\d?-)[^)]*\)/g, 'link out of the zip'], [/\b(?:lab|Lab|LAB)201(?![0-9])|(?<![\w.\/-])[a-z]+(?:-[a-z]+)*-201[ab]?(?![\w-])/g, 'old lab name']];
       // Every lab address of a rewritten chapter has to be in a subnet of the build. One that is not came from an
       // address that is in no block of the plan of Chapter 999. The one exception is the last address of the supernet,
       // which the supernet row of the Segments table names. An IPv6 address has to have the number of a network of

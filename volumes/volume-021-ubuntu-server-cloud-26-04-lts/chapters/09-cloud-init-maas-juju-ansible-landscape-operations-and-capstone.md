@@ -218,22 +218,22 @@ runcmd:
 
 ```bash
 # Log in to the MAAS CLI (API key from the MAAS web UI)
-maas login admin http://maas.example.com:5240/MAAS <API_KEY>
+maas login admin http://maas.example.com:5240/MAAS <API-KEY>
 
 # List machines and their current state
 maas admin machines read | jq '.[] | {hostname, status_name}'
 
 # Commission a newly enlisted machine
-maas admin machine commission <system_id>
+maas admin machine commission <system-id>
 
 # Allocate and deploy Ubuntu Server 26.04 LTS to it,
 # supplying the same style of cloud-init user-data as Chapter 01
 maas admin machines allocate
-maas admin machine deploy <system_id> \
+maas admin machine deploy <system-id> \
   user_data="$(base64 -w0 user-data.yaml)"
 
 # Poll deployment status
-maas admin machine read <system_id> | jq '.status_name'
+maas admin machine read <system-id> | jq '.status_name'
 ```
 
 ### 4. Juju: deploying a related application bundle
@@ -331,7 +331,7 @@ landscape-api get-computers --with-annotations --query "hostname:app01*"
   different datasource than the one the administrator seeded) means the
   intended `user-data` was never read at all.
 - **A MAAS machine fails commissioning.** The MAAS UI's machine detail
-  page and `maas admin machine read <system_id>` expose the
+  page and `maas admin machine read <system-id>` expose the
   commissioning script output; a common cause is a NIC or disk the
   commissioning scripts couldn't enumerate due to a firmware/driver gap
   — check the hardware against MAAS's certified hardware list.

@@ -764,6 +764,14 @@ deleted, and the download site lists the `.cklb` checklist alone. The `.cklb` ch
 for STIG Viewer 3 remains as before. The self-tests of `make-ckl.py` and `make-xccdf.py`
 passed, and so did `validate.sh`.
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 106 placeholders in 5 files, and changes no
+command. The Lab Selector page builds its texts with the same form. The names that a choices
+file uses for the ports and values did not change, so an older choices file still loads. The
+older records of this chapter keep the form of their date.
+
 ## Validation and Troubleshooting
 
 To check this volume:

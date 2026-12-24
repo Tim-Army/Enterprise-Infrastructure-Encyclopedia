@@ -225,7 +225,7 @@ checked against the release notes. Read the column this way:
 - Commands run on the FortiVoice CLI, over SSH, the console, or the CLI
   console in the admin portal; the administrator needs the CLI access mode.
 - Statements are separated by `;` to fit in a table cell; on the CLI, enter
-  each one on its own line. Values in `<ANGLE_BRACKETS>` are placeholders
+  each one on its own line. Values in `<ANGLE-BRACKETS>` are placeholders
   for your own values.
 - For **"No direct requirement"** rows, the command shown is the one that
   disables the feature when it is unused. A dash (**—**) means there is

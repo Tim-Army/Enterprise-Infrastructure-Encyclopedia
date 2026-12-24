@@ -98,7 +98,7 @@ aaa new-model
 aaa authentication dot1x default group radius
 radius server DC01
  address ipv4 10.13.10.11 auth-port 1812 acct-port 1813
- key <RADIUS_SHARED_SECRET>
+ key <RADIUS-SHARED-SECRET>
 interface GigabitEthernet1/0/10
  switchport mode access
  switchport access vlan 120

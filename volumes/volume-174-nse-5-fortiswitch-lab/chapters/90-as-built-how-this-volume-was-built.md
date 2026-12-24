@@ -85,6 +85,13 @@ change marked *many volumes* changed ten or more volumes at once.
 | 2026-12-05 | `908c4967` | — | Replaced British spellings and words with American ones (many volumes) | 6 |
 | 2026-12-12 | `27e38be3` | — | Vol CCI: corrections from the fourth review of the lab renumbering | 2 |
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 784 placeholders in 13 files, and changes no
+command. Placeholders that quote the syntax of a Fortinet document stay as that document
+writes them.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

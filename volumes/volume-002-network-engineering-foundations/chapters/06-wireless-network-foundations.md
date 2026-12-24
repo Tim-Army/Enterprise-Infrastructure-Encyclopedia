@@ -220,7 +220,7 @@ systems.
 ```text
 wlc(config)# wlan create CORP-DATA ssid CORP-DATA
 wlc(config-wlan)# security wpa wpa3 aes 802.1x
-wlc(config-wlan)# security 802.1x radius-server 10.10.1.30 key <RADIUS_SHARED_SECRET>
+wlc(config-wlan)# security 802.1x radius-server 10.10.1.30 key <RADIUS-SHARED-SECRET>
 wlc(config-wlan)# security pmf required
 wlc(config-wlan)# radio-policy 5ghz-6ghz-only
 wlc(config-wlan)# no shutdown

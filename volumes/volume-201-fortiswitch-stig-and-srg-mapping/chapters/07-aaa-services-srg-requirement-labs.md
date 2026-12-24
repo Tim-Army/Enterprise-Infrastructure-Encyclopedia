@@ -108,7 +108,7 @@ AAA Services requirements are met by the authentication system, not by the switc
 
    `radius-201` is the entry of Lab 999.4 step 1, with `radius-201a` as its primary server.
 
-4. Add the CA and the client certificate names to the same `config user radius` entry with `set radsec-server-ca-cert <CA_CERT>` and `set radsec-client-cert <CLIENT_CERT>`, and set `set radsec-cert-cn-dns radius-201a`.
+4. Add the CA and the client certificate names to the same `config user radius` entry with `set radsec-server-ca-cert <CA-CERT>` and `set radsec-client-cert <CLIENT-CERT>`, and set `set radsec-cert-cn-dns radius-201a`.
 
 **Positive test.** Log in with a RADIUS administrator. `tcpdump -n port 2083` on `radius-201a` shows a TLS handshake and encrypted application data, and no clear-text RADIUS on UDP 1812. The FreeRADIUS log shows the request arrived over TLS.
 
@@ -128,7 +128,7 @@ AAA Services requirements are met by the authentication system, not by the switc
 | `SRG-APP-000394-AAA-000430` | II | AAA Services used for 802.1x must be configured to authenticate network endpoint devices (supplicants) before the authenticator establishes any connection. | feature row (no Cisco rule) | FortiSwitchOS 7.6.7 CLI Reference p127 |
 | `SRG-APP-000516-AAA-000440` | II | AAA Services used for 802.1x must be configured to use secure Extensible Authentication Protocol (EAP), such as EAP-TLS, EAP-TTLS, and PEAP. | feature row (no Cisco rule) | FortiSwitchOS 7.6.7 CLI Reference p127 |
 
-**Uses.** `sw-648f-1`, `radius-201a` and `radius-201b` (P1, P2), `ca-201` (P3) for the server and client certificates, a laptop with a supplicant on `<PORT_EP1>`, and a second host on `<PORT_EP2>` for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
+**Uses.** `sw-648f-1`, `radius-201a` and `radius-201b` (P1, P2), `ca-201` (P3) for the server and client certificates, a laptop with a supplicant on `<PORT-EP1>`, and a second host on `<PORT-EP2>` for the MAC-based test. Workbook prerequisites: P1, P2 (P1 Reachable RADIUS or TACACS+ servers; P2 User group that lists the authentication servers).
 
 The authenticator (the switch) and the authentication server (FreeRADIUS) share these requirements. Lab 4.1 proves the port behavior; this lab proves the server side and the choice of EAP method. `eap-passthru` lets the switch pass the EAP exchange to the server, which then decides the method. The lab CA stands in for the DoD CA, so the lab proves the mechanism and not DoD trust.
 
@@ -138,7 +138,7 @@ The authenticator (the switch) and the authentication server (FreeRADIUS) share 
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            config port-security
                set port-security-mode 802.1X
            end
@@ -150,7 +150,7 @@ The authenticator (the switch) and the authentication server (FreeRADIUS) share 
 
    ```text
    config switch interface
-       edit <PORT_EP2>
+       edit <PORT-EP2>
            config port-security
                set port-security-mode 802.1X-mac-based
            end
@@ -162,7 +162,7 @@ The authenticator (the switch) and the authentication server (FreeRADIUS) share 
 
    ```text
    config switch interface
-       edit <PORT_EP1>
+       edit <PORT-EP1>
            config port-security
                set eap-passthru enable
            end

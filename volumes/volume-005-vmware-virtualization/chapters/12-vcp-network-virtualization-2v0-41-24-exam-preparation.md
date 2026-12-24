@@ -164,9 +164,9 @@ Troubleshooting                | 10, 11     |              | Traceflow, BGP stat
 # gateway, and DFW policy inventory from a lab environment, then practice
 # explaining *why* each object is configured the way it is — a
 # self-generated design-judgment exercise rather than passive reading
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' \
   https://nsx-vip.corp.example/policy/api/v1/infra/tier-0s | jq '.results[].display_name'
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' \
   https://nsx-vip.corp.example/policy/api/v1/infra/domains/default/security-policies | jq '.results[].display_name'
 ```
 

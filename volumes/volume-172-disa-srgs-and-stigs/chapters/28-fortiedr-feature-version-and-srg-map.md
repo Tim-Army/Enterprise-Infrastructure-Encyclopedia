@@ -277,7 +277,7 @@ passed. Read the column this way:
 - Commands in backticks are entered on the endpoint (`msiexec` on
   Windows, `fortiedrconfig.sh` on Linux) or, for `fortiedr`, as root on an
   on-premises Central Manager, Aggregator, or Core. Values in
-  `<ANGLE_BRACKETS>` are placeholders. Statements are separated by `;` to
+  `<ANGLE-BRACKETS>` are placeholders. Statements are separated by `;` to
   fit in a table cell; enter each one on its own line.
 - For **"No direct requirement"** rows, the entry shown is where the
   feature is turned off or left unconfigured when it is unused. A dash
@@ -558,7 +558,7 @@ The last column lists the IDs from *FortiEDR prerequisites*.
 
 | Category | Feature | Introduced (FortiEDR) | SRG requirement(s) | Command to satisfy the requirement | FortiEDR prerequisites |
 | --- | --- | --- | --- | --- | --- |
-| Core: Architecture | Collector on Windows, macOS, and Linux endpoints (the host operating system STIG applies to each endpoint) | 5.0.0 or earlier | UEM-A `SRG-APP-000516-UEM-100010`; UEM-A `SRG-APP-000516-UEM-100006` | `msiexec /i FortiEDRCollectorInstaller64.msi /qn AGG=<AGGREGATOR>:8081 PWD=<REGISTRATION_PASSWORD>`; `sudo /opt/FortiEDRCollector/scripts/fortiedrconfig.sh` | P1, P8, P9, P10 |
+| Core: Architecture | Collector on Windows, macOS, and Linux endpoints (the host operating system STIG applies to each endpoint) | 5.0.0 or earlier | UEM-A `SRG-APP-000516-UEM-100010`; UEM-A `SRG-APP-000516-UEM-100006` | `msiexec /i FortiEDRCollectorInstaller64.msi /qn AGG=<AGGREGATOR>:8081 PWD=<REGISTRATION-PASSWORD>`; `sudo /opt/FortiEDRCollector/scripts/fortiedrconfig.sh` | P1, P8, P9, P10 |
 | Core: Architecture | Custom Collector installer with the Aggregator address, organization, and group embedded | 5.0.0 or earlier | UEM-A `SRG-APP-000516-UEM-100010`; UEM-A `SRG-APP-000516-UEM-100006` | GUI: Administration > Deployment > Collector (Request Collector Installer, Aggregator Address) | P1, P8, P9, P10 |
 | Core: Architecture | Device registration password for Collectors, Aggregators, and Cores (also needed to uninstall a Collector) | 5.0.0 or earlier | UEM-A `SRG-APP-000516-UEM-100011`; UEM-S `SRG-APP-000580-UEM-000398` | GUI: Administration > Settings > Component Authentication (keep the password secret; endpoint users must not know it) | — |
 | Core: Architecture | Aggregator and Core (cloud-hosted, or on-premises appliances), and the Collector communication channel | 5.0.0 or earlier | UEM-S `SRG-APP-000191-UEM-000119`; UEM-S `SRG-APP-000439-UEM-000313` | Use SSL between Collector and Core (see the 5.2.0 build 3092 row) | P8 |
@@ -566,8 +566,8 @@ The last column lists the IDs from *FortiEDR prerequisites*.
 | Core: Architecture | FortiEDR Cloud Service (FCS) classification and analysis | 5.0.0 or earlier | No direct requirement; if unused, disable (NDM `SRG-APP-000142-NDM-000245`) | `fortiedr config` (answer no at the Do you want to enable FCS? prompt if FCS is not approved) | — |
 | Core: Architecture | Threat Hunting Repository (on-premises) | 5.0.0 or earlier | No direct requirement; if unused, disable (NDM `SRG-APP-000142-NDM-000245`) | — | — |
 | Core: Architecture | Multi-tenancy (organizations) and Hoster view | 5.0.0 or earlier | No direct requirement; if unused, disable (NDM `SRG-APP-000142-NDM-000245`) | — | — |
-| Core: Console | Central Manager console over HTTPS (port 443) | 5.0.0 or earlier | NDM `SRG-APP-000412-NDM-000331`; NDM `SRG-APP-000172-NDM-000259` | Browse to https://<CENTRAL_MANAGER>/ only; restrict port 443 to the management network | P13 |
-| Core: Console | Central Manager server certificate (PEM, CN matching the FQDN) | 5.0.0 or earlier | NDM `SRG-APP-000516-NDM-000344` | GUI: Administration > Deployment > Collector (Central Manager Certificate); `fortiedr manager load-ssl-certificate <USER> <PASSWORD> <CERTIFICATE_FILE> <PRIVATE_KEY_FILE> <PRIVATE_KEY_PASSWORD>` (certificate from a DoD-approved CA) | P13 |
+| Core: Console | Central Manager console over HTTPS (port 443) | 5.0.0 or earlier | NDM `SRG-APP-000412-NDM-000331`; NDM `SRG-APP-000172-NDM-000259` | Browse to `https://<CENTRAL-MANAGER>/` only; restrict port 443 to the management network | P13 |
+| Core: Console | Central Manager server certificate (PEM, CN matching the FQDN) | 5.0.0 or earlier | NDM `SRG-APP-000516-NDM-000344` | GUI: Administration > Deployment > Collector (Central Manager Certificate); `fortiedr manager load-ssl-certificate <USER> <PASSWORD> <CERTIFICATE-FILE> <PRIVATE-KEY-FILE> <PRIVATE-KEY-PASSWORD>` (certificate from a DoD-approved CA) | P13 |
 | Core: Console | Trusted CA certificates of the Central Manager (MITM CA upload for Internet access) | 5.0.0 or earlier | NDM `SRG-APP-000910-NDM-000300` | Upload only approved CAs with the /maintenance/upload-certificate API | P13 |
 | Core: Accounts | Local console users and predefined roles | 5.0.0 or earlier | NDM `SRG-APP-000033-NDM-000212`; NDM `SRG-APP-000329-NDM-000287`; NDM `SRG-APP-000340-NDM-000288` | GUI: Administration > Users (Add User, Role) | — |
 | Core: Accounts | First administrator defined at installation (account of last resort) | 5.0.0 or earlier | NDM `SRG-APP-000148-NDM-000346` | GUI: Administration > Users (keep one local Admin; log on everyone else through LDAP or SAML) | — |

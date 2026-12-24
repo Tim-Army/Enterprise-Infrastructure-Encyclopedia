@@ -220,10 +220,10 @@ ovftool --acceptAllEulas --skipManifestCheck \
   --prop:nsx_dns1_0=10.10.10.10 \
   --prop:nsx_ntp_0=10.10.10.10 \
   --prop:nsx_hostname=nsx-mgr-01.corp.example \
-  --prop:nsx_passwd_0='<NSX_ADMIN_PASSWORD>' \
-  --prop:nsx_cli_passwd_0='<NSX_CLI_PASSWORD>' \
+  --prop:nsx_passwd_0='<NSX-ADMIN-PASSWORD>' \
+  --prop:nsx_cli_passwd_0='<NSX-CLI-PASSWORD>' \
   --prop:nsx_isSSHEnabled=True \
-  nsx-manager.ova vi://root:<ESXI_ROOT_PASSWORD>@esxi01.corp.example
+  nsx-manager.ova vi://root:<ESXI-ROOT-PASSWORD>@esxi01.corp.example
 ```
 
 **Host setup — deploying this image on your hypervisor.** The create/import and interface-mapping steps are the same for every appliance and are collected once in the Master Appendices: [Deploying Lab Appliance Images on Each Hypervisor](../../volume-997-master-appendices/chapters/73-appendix-deploying-lab-appliance-images-on-each-hypervisor.md) — Proxmox, KVM, ESXi/vSphere, Workstation/Fusion, VirtualBox, Hyper-V, EVE-NG, GNS3, containerlab, Nutanix AHV, and Xen.
@@ -232,13 +232,13 @@ ovftool --acceptAllEulas --skipManifestCheck \
 
 ```bash
 # NSX CLI (on the first deployed manager node): join additional manager nodes to the cluster
-join management-cluster 10.10.50.11 thumbprint <NODE1_API_THUMBPRINT> \
-  username admin password '<NSX_ADMIN_PASSWORD>'
+join management-cluster 10.10.50.11 thumbprint <NODE1-API-THUMBPRINT> \
+  username admin password '<NSX-ADMIN-PASSWORD>'
 ```
 
 ```bash
 # curl against the NSX Manager Policy API: configure the cluster virtual IP
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-mgr-01.corp.example/api/v1/cluster/api-virtual-ip \
   -H "Content-Type: application/json" \
   -d '{"ip_address": "10.10.50.10"}'
@@ -248,7 +248,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 
 ```bash
 # curl against the NSX Manager Policy API: create an overlay transport zone
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/sites/default/enforcement-points/default/transport-zones/tz-overlay-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -262,7 +262,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 ```bash
 # curl against the NSX Manager Policy API: create an uplink profile with an active/standby
 # teaming policy and a transport VLAN, then an IP pool for TEP addressing
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/host-switch-profiles/uplink-profile-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -277,12 +277,12 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
         }
       }'
 
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/ip-pools/tep-pool-01 \
   -H "Content-Type: application/json" \
   -d '{"display_name": "tep-pool-01"}'
 
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/ip-pools/tep-pool-01/ip-subnets/subnet-01 \
   -H "Content-Type: application/json" \
   -d '{
@@ -298,7 +298,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 ```bash
 # curl against the NSX Manager Policy API: create a transport node profile
 # referencing the existing VDS, uplink profile, and TEP pool
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/host-transport-node-profiles/tnp-cluster-a \
   -H "Content-Type: application/json" \
   -d '{
@@ -326,7 +326,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
 
 ```powershell
 # PowerCLI + NSX PowerCLI module: apply the transport node profile to a cluster
-Connect-NsxtServer -Server nsx-vip.corp.example -User admin -Password '<NSX_ADMIN_PASSWORD>'
+Connect-NsxtServer -Server nsx-vip.corp.example -User admin -Password '<NSX-ADMIN-PASSWORD>'
 $cluster = Get-Cluster -Name "prod-cluster-a"
 New-NsxtPolicyTransportNodeCollection -Cluster $cluster -TransportNodeProfile "tnp-cluster-a"
 ```
@@ -344,19 +344,19 @@ ovftool --acceptAllEulas --skipManifestCheck \
   --prop:nsx_netmask_0=255.255.255.0 \
   --prop:nsx_gateway_0=10.10.50.1 \
   --prop:nsx_hostname=nsx-edge-01.corp.example \
-  --prop:nsx_passwd_0='<NSX_ADMIN_PASSWORD>' \
+  --prop:nsx_passwd_0='<NSX-ADMIN-PASSWORD>' \
   --deploymentOption=medium \
-  nsx-edge-node.ova vi://root:<ESXI_ROOT_PASSWORD>@esxi01.corp.example
+  nsx-edge-node.ova vi://root:<ESXI-ROOT-PASSWORD>@esxi01.corp.example
 ```
 
 ```bash
 # curl against the NSX Manager Policy API: register the Edge node and create an Edge cluster
-curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
+curl -k -u admin:'<NSX-ADMIN-PASSWORD>' -X PUT \
   https://nsx-vip.corp.example/policy/api/v1/infra/sites/default/enforcement-points/default/edge-clusters/edge-cluster-01 \
   -H "Content-Type: application/json" \
   -d '{
         "display_name": "edge-cluster-01",
-        "members": [{"transport_node_id": "<EDGE_NODE_ID>"}]
+        "members": [{"transport_node_id": "<EDGE-NODE-ID>"}]
       }'
 ```
 
@@ -371,7 +371,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
   management-network reachability issue between nodes.
 
   ```bash
-  curl -k -u admin:'<NSX_ADMIN_PASSWORD>' https://nsx-vip.corp.example/api/v1/cluster/status
+  curl -k -u admin:'<NSX-ADMIN-PASSWORD>' https://nsx-vip.corp.example/api/v1/cluster/status
   ```
 
 - **Transport node preparation failures.** A host stuck in `Installing` or
@@ -389,7 +389,7 @@ curl -k -u admin:'<NSX_ADMIN_PASSWORD>' -X PUT \
   # nsxcli on a prepared ESXi transport node
   get logical-switch
   get vteps
-  ping ++netstack=vxlan <PEER_TEP_IP>
+  ping ++netstack=vxlan <PEER-TEP-IP>
   ```
 
   A TEP ping failure with the underlying VDS uplink otherwise healthy

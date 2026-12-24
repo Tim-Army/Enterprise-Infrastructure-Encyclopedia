@@ -505,6 +505,13 @@ Four of the places now name that volume, and the fifth says "That chapter"
 right after a sentence that names it. Volume CLXXII's Chapter 90 records the
 correction of the check.
 
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 53 placeholders in 5 files, and changes no
+command. `<forticlient_configuration>` is an element of the XML file, not a placeholder, and
+stays.
+
 ## Validation and Troubleshooting
 
 To check this volume:

@@ -212,13 +212,13 @@ aws organizations create-account \
 
 # Poll creation status
 aws organizations describe-create-account-status \
-  --create-account-request-id <REQUEST_ID>
+  --create-account-request-id <REQUEST-ID>
 
 # Move the new account into the Production OU
 aws organizations move-account \
-  --account-id <NEW_ACCOUNT_ID> \
-  --source-parent-id <ROOT_ID> \
-  --destination-parent-id <PRODUCTION_OU_ID>
+  --account-id <NEW-ACCOUNT-ID> \
+  --source-parent-id <ROOT-ID> \
+  --destination-parent-id <PRODUCTION-OU-ID>
 ```
 
 ### 4. IAM Identity Center permission sets
@@ -237,7 +237,7 @@ aws sso-admin attach-managed-policy-to-permission-set \
 
 aws sso-admin create-account-assignment \
   --instance-arn "$IDC_INSTANCE_ARN" \
-  --target-id "<PRODUCTION_ACCOUNT_ID>" \
+  --target-id "<PRODUCTION-ACCOUNT-ID>" \
   --target-type AWS_ACCOUNT \
   --permission-set-arn "$PERMISSION_SET_ARN" \
   --principal-type GROUP \
@@ -544,7 +544,7 @@ against an OU containing production accounts.
 
    ```bash
    aws organizations move-account \
-     --account-id <SANDBOX_ACCOUNT_ID> \
+     --account-id <SANDBOX-ACCOUNT-ID> \
      --source-parent-id "$ROOT_ID" \
      --destination-parent-id "$SANDBOX_OU_ID"
    ```
@@ -572,7 +572,7 @@ against an OU containing production accounts.
 
    ```bash
    aws organizations move-account \
-     --account-id <SANDBOX_ACCOUNT_ID> \
+     --account-id <SANDBOX-ACCOUNT-ID> \
      --source-parent-id "$SANDBOX_OU_ID" \
      --destination-parent-id "$ROOT_ID"
 

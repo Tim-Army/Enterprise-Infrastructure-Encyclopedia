@@ -126,7 +126,7 @@ bq mk --table \
   --time_partitioning_field=event_date \
   --time_partitioning_type=DAY \
   --clustering_fields=customer_id \
-  <PROJECT_ID>:<DATASET>.events \
+  <PROJECT-ID>:<DATASET>.events \
   event_date:DATE,customer_id:STRING,amount:NUMERIC
 ```
 
@@ -135,13 +135,13 @@ bq mk --table \
 ```bash
 # Filtered on the partition column — scans one partition
 bq query --use_legacy_sql=false --dry_run \
-  'SELECT SUM(amount) FROM `<PROJECT_ID>.<DATASET>.events` WHERE event_date = "2026-07-01"'
+  'SELECT SUM(amount) FROM `<PROJECT-ID>.<DATASET>.events` WHERE event_date = "2026-07-01"'
 ```
 
 ```bash
 # Same query without the partition filter — scans everything
 bq query --use_legacy_sql=false --dry_run \
-  'SELECT SUM(amount) FROM `<PROJECT_ID>.<DATASET>.events`'
+  'SELECT SUM(amount) FROM `<PROJECT-ID>.<DATASET>.events`'
 ```
 
 ### Inspecting a Vertex AI model's serving surface
@@ -163,7 +163,7 @@ gcloud ai endpoints list --region=us-central1 \
 - **Verify partitioning is actually in force**:
 
   ```bash
-  bq show --format=prettyjson <PROJECT_ID>:<DATASET>.events | grep -A3 timePartitioning
+  bq show --format=prettyjson <PROJECT-ID>:<DATASET>.events | grep -A3 timePartitioning
   ```
 
 - **For databases, confirm the replica topology matches the RPO.** A

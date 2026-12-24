@@ -288,7 +288,7 @@ GUI, or applied at initial boot depending on the cloud marketplace image
 used; the CLI equivalent for a license file already staged is:
 
 ```text
-FGT-LAB-01 # execute restore vmlicense <TFTP_or_local_path>
+FGT-LAB-01 # execute restore vmlicense <TFTP-or-local-path>
 ```
 
 **Gotcha — an unlicensed FortiGate-VM forwards no traffic (FortiOS 7.6).** Until a VM
@@ -388,7 +388,7 @@ upgrade an evaluation FortiGate-VM (Lab 4.8) and *which* release you run for GUI
 ```text
 FGT-LAB-01 # config system admin
 FGT-LAB-01 (admin) # edit "admin"
-FGT-LAB-01 (admin) # set password <NEW_STRONG_PASSWORD>
+FGT-LAB-01 (admin) # set password <NEW-STRONG-PASSWORD>
 FGT-LAB-01 (admin) # next
 FGT-LAB-01 (admin) # end
 FGT-LAB-01 # config system password-policy
@@ -425,7 +425,7 @@ governs the interface, `trusthost` governs the account.
 FGT-LAB-01 # config system admin
 FGT-LAB-01 (admin) # edit "admin"
 FGT-LAB-01 (admin) # set two-factor fortitoken
-FGT-LAB-01 (admin) # set fortitoken <SERIAL_OR_MOBILE_TOKEN_ID>
+FGT-LAB-01 (admin) # set fortitoken <SERIAL-OR-MOBILE-TOKEN-ID>
 FGT-LAB-01 (admin) # next
 FGT-LAB-01 (admin) # end
 ```

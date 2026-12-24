@@ -107,7 +107,7 @@ server or Workload Identity over creating and distributing service account
 ### Project, API, and compute
 
 ```bash
-gcloud config set project <PROJECT_ID>
+gcloud config set project <PROJECT-ID>
 gcloud services enable compute.googleapis.com
 ```
 
@@ -134,8 +134,8 @@ gcloud storage buckets create gs://ace-lab-$RANDOM --location=us-central1 \
 
 ```bash
 # A predefined role, not a basic one
-gcloud projects add-iam-policy-binding <PROJECT_ID> \
-  --member="serviceAccount:<SA_EMAIL>" \
+gcloud projects add-iam-policy-binding <PROJECT-ID> \
+  --member="serviceAccount:<SA-EMAIL>" \
   --role="roles/storage.objectViewer"
 ```
 
@@ -144,7 +144,7 @@ gcloud projects add-iam-policy-binding <PROJECT_ID> \
 gcloud iam service-accounts create sa-ace-lab --display-name="ACE lab"
 gcloud compute instances create vm-with-sa --zone=us-central1-a \
   --machine-type=e2-micro \
-  --service-account="sa-ace-lab@<PROJECT_ID>.iam.gserviceaccount.com" \
+  --service-account="sa-ace-lab@<PROJECT-ID>.iam.gserviceaccount.com" \
   --scopes=cloud-platform
 ```
 
@@ -157,7 +157,7 @@ gcloud compute instances create vm-with-sa --zone=us-central1-a \
 - **Test a permission directly** rather than reasoning about it:
 
   ```bash
-  gcloud projects test-iam-permissions <PROJECT_ID> \
+  gcloud projects test-iam-permissions <PROJECT-ID> \
     --permissions=storage.objects.get,compute.instances.create
   ```
 

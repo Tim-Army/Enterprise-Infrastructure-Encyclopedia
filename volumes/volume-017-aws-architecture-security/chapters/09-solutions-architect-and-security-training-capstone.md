@@ -646,7 +646,7 @@ per-month key charge.
 6. **Rollback:**
 
    ```bash
-   aws wellarchitected delete-workload --workload-id <WORKLOAD_ID>
+   aws wellarchitected delete-workload --workload-id <WORKLOAD-ID>
    terraform destroy
    rm -f response.json posture-check.sh
    ```

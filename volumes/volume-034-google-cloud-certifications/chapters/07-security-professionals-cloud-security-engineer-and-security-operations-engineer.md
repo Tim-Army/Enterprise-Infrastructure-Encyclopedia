@@ -126,21 +126,21 @@ gcloud kms keys create key-lab --location=us-central1 \
 ```bash
 gcloud storage buckets create gs://sec-lab-$RANDOM --location=us-central1 \
   --uniform-bucket-level-access \
-  --default-encryption-key=projects/<PROJECT_ID>/locations/us-central1/keyRings/kr-lab/cryptoKeys/key-lab
+  --default-encryption-key=projects/<PROJECT-ID>/locations/us-central1/keyRings/kr-lab/cryptoKeys/key-lab
 ```
 
 ### Inspecting a service perimeter
 
 ```bash
 # Perimeters live at organization scope under an access policy
-gcloud access-context-manager policies list --organization=<ORG_ID>
-gcloud access-context-manager perimeters list --policy=<POLICY_ID>
+gcloud access-context-manager policies list --organization=<ORG-ID>
+gcloud access-context-manager perimeters list --policy=<POLICY-ID>
 ```
 
 ### Reading Security Command Center findings
 
 ```bash
-gcloud scc findings list <ORG_ID> \
+gcloud scc findings list <ORG-ID> \
   --filter='state="ACTIVE" AND severity="HIGH"' \
   --format='table(category, resourceName, severity)' | head -20
 ```

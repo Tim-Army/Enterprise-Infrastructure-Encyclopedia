@@ -43,7 +43,7 @@ A **requirement lab** configures the FortiClient and EMS setting, proves it with
 ## Implementation and Automation
 
 Each lab lists its commands in the order to enter them. Commands come from [Chapter 01](01-forticlient-and-ems-feature-version-and-srg-map.md), with the lab's values from Chapter 999 substituted.
-The placeholders are `<CONNECTION_KEY>` and `<DISCONNECT_PASSWORD>` for values you generate for the run. Names and addresses are those of Chapter 999. An **XML** line gives the element path below `<forticlient_configuration>` and its value, in the notation of Chapter 01. Enter it in the XML Configuration view of the profile. A step that names a GUI pane has no command in Chapter 01.
+The placeholders are `<CONNECTION-KEY>` and `<DISCONNECT-PASSWORD>` for values you generate for the run. Names and addresses are those of Chapter 999. An **XML** line gives the element path below `<forticlient_configuration>` and its value, in the notation of Chapter 01. Enter it in the XML Configuration view of the profile. A step that names a GUI pane has no command in Chapter 01.
 
 ### Operating systems for each lab
 
@@ -115,9 +115,9 @@ Before each lab, confirm the baseline: the console of `ems-204` opens from `admi
 
 **Configure.**
 
-1. Set the connection key under *System Settings > EMS Settings* (FortiClient Telemetry Connection Key) to `<CONNECTION_KEY>`. Endpoints register with the FQDN `ems-204.lab204.example`.
+1. Set the connection key under *System Settings > EMS Settings* (FortiClient Telemetry Connection Key) to `<CONNECTION-KEY>`. Endpoints register with the FQDN `ems-204.lab204.example`.
 2. On the same pane, set the *Keep Alive Interval*. Record the value, which is 60 seconds by default.
-3. Create the profile `lab-system` under *Endpoint Profiles > System Settings*, and turn *Require Password to Disconnect from EMS* on, with `<DISCONNECT_PASSWORD>`. In the XML Configuration view, disable the unregister option.
+3. Create the profile `lab-system` under *Endpoint Profiles > System Settings*, and turn *Require Password to Disconnect from EMS* on, with `<DISCONNECT-PASSWORD>`. In the XML Configuration view, disable the unregister option.
 
    ```text
    endpoint_control/disable_unregister=1

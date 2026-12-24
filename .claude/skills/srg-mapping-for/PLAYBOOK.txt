@@ -99,7 +99,7 @@ STEP 4. Commands
 - One command cell per feature: the command that configures it to meet the
   mapped requirement; for NONE rows, the command that disables it if unused;
   "GUI: <pane>" for GUI-only settings; or "—" when there is nothing to
-  configure. Statements separated by "; ", placeholders in <ANGLE_BRACKETS>,
+  configure. Statements separated by "; ", placeholders in <ANGLE-BRACKETS>,
   backticks around commands. Never put a raw "|" inside a table cell.
 - For a STIG rule, the rule's fix text is the starting point, but CHECK it
   against the vendor's command reference: DISA fix text sometimes contains

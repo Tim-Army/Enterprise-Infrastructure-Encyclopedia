@@ -134,7 +134,7 @@ In standalone mode the switch's own objects replace the FortiOS ones:
 
 | Standalone object | FortiLink-mode counterpart (Chapter 04) |
 | --- | --- |
-| `config switch vlan`, `edit <VLAN_ID>` (with a description) | A FortiGate VLAN interface on the FortiLink interface, pushed as a switch VLAN |
+| `config switch vlan`, `edit <VLAN-ID>` (with a description) | A FortiGate VLAN interface on the FortiLink interface, pushed as a switch VLAN |
 | `config switch interface`, `native-vlan`, `allowed-vlans`, `untagged-vlans` | `config ports`, `vlan`, `allowed-vlans`, `untagged-vlans` in the managed-switch entry |
 | `config switch trunk` (a LAG: `static`, `lacp-active`, `lacp-passive`, or `fortinet-trunk`) | `config ports`, `type trunk` in the managed-switch entry |
 | `config switch stp settings` and `stp instance` on each switch | `config switch-controller stp-settings` and `stp-instance` on the FortiGate |
@@ -354,7 +354,7 @@ exists for the case where they are lost anyway.
 | --- | --- | --- | --- |
 | Console | Connected | Connected | Connected |
 | `mgmt` (or `port3`) to the Nexus port, VLAN 99 | Connected after the switch is configured | Connected | Unplugged; Nexus port shut |
-| `<FSW_FL_PORT>` to the controller's FortiLink port | **Unplugged** as soon as `set-standalone` runs | Connected as an 802.1Q uplink carrying VLANs 1741 and 1743 | Connected (FortiLink) |
+| `<FSW-FL-PORT>` to the controller's FortiLink port | **Unplugged** as soon as `set-standalone` runs | Connected as an 802.1Q uplink carrying VLANs 1741 and 1743 | Connected (FortiLink) |
 | `port1` endpoint A, `port2` endpoint B | Unplugged | Connected | Connected |
 | `port5` loop cable (other end loose) | Unchanged | Unchanged; `port5` and `port6` form the test LAG | Unchanged |
 | S3: `FSW-A` `port23`/`port24` to `FSW-B` | **Unplugged** before `set-standalone` | Unplugged | Connected after `FSW-A` is managed again |
@@ -372,15 +372,15 @@ controller entry are not changed.
 
 | Item | Value | Where |
 | --- | --- | --- |
-| Management address | `10.30.99.174/24` on `<MGMT_IF>` (`mgmt`, or `internal` in local VLAN 99), gateway `10.30.99.1` | Lab 11.1 (Chapter 01 addressing plan) |
+| Management address | `10.30.99.174/24` on `<MGMT-IF>` (`mgmt`, or `internal` in local VLAN 99), gateway `10.30.99.1` | Lab 11.1 (Chapter 01 addressing plan) |
 | Hostname | `fsw-a-sa-174` | Lab 11.1 |
-| Admin trusted host | `<ADMIN_WS>`, the workstation you administer from (Volume CM's admin workstation is `10.30.12.172`) | Lab 11.1 |
+| Admin trusted host | `<ADMIN-WS>`, the workstation you administer from (Volume CM's admin workstation is `10.30.12.172`) | Lab 11.1 |
 | Switch VLANs | 1741 `fsw-users`, 1743 `fsw-iot` (descriptions); 99 `mgmt-174` on models without a management port | Lab 11.2 |
-| Uplink | `<FSW_FL_PORT>` native VLAN 1 (unchanged), allowed `1741,1743` | Lab 11.2 |
+| Uplink | `<FSW-FL-PORT>` native VLAN 1 (unchanged), allowed `1741,1743` | Lab 11.2 |
 | Test LAG | `lag-174`, `lacp-active`, members `port5` and `port6` | Lab 11.2 |
 | MSTP | Region `lab-174-sa`, revision 1, instance 1 = VLANs 1741 and 1743, priority 16384 | Lab 11.2 |
 | SVIs | `svi-users-174` `10.174.41.2/24` (VLAN 1741), `svi-iot-174` `10.174.43.2/24` (VLAN 1743) | Lab 11.3 |
-| Static routes | 1: `0.0.0.0/0` via `10.30.99.1` on `<MGMT_IF>`; 2: `10.200.0.0/24` via `10.174.41.1` on `svi-users-174` | Labs 11.1, 11.3 |
+| Static routes | 1: `0.0.0.0/0` via `10.30.99.1` on `<MGMT-IF>`; 2: `10.200.0.0/24` via `10.174.41.1` on `svi-users-174` | Labs 11.1, 11.3 |
 | ACL objects | Service `icmp-echo-174`; ingress policies 1–3 (all options), 4 (S3) | Lab 11.4 |
 | Private VLAN (S3) | Primary 1746 `pvlan-174`, isolated 1747, community 1748; test addresses `10.174.46.20` (B) and `10.174.46.30` (A) | Lab 11.4 |
 | Backups on VM 140 | `fgt-pre-11-1-174.conf`, `fsw-sa-11-174.conf`, `fgt-post-11-174.conf` | Labs 11.1, 11.5 |
@@ -398,7 +398,7 @@ Lab 11.5.
 
 The controller changes only in three ways: the managed-switch entry is
 deauthorized and authorized again, its `disable-discovery` list may gain and
-lose `<SWITCH_SN>`, and its existing VLAN interfaces `fsw-users` and `fsw-iot`
+lose `<SWITCH-SN>`, and its existing VLAN interfaces `fsw-users` and `fsw-iot`
 serve the endpoints through the standalone switch in Labs 11.2–11.4. No
 firewall policy, interface, or route is added; on C2, P3 stays free. The
 switch's syslog test in Lab 11.3 uses the existing P2 (`FSW-LAN` to the
@@ -424,7 +424,7 @@ continue; each rollback says how to undo only that lab if you stop there.
 
 ### What carries into Chapter 12
 
-At the end of Lab 11.5, `FSW-A` is managed again: `<SWITCH_SN>` is
+At the end of Lab 11.5, `FSW-A` is managed again: `<SWITCH-SN>` is
 `Authorized/Up` (at `10.255.1.2`, or the address Lab 11.5 records), with the
 description, profile, ports, and STP settings of Chapter 10, the Lab 3.3
 firmware, and on S3 `FSW-B` managed behind the ICL again. The controller has no
@@ -498,11 +498,11 @@ Chapter 03. The Nexus lines follow Chapter 02, and the endpoint commands follow
 
 | Symptom | Likely cause | Check |
 | --- | --- | --- |
-| The switch rejoins the controller during the chapter | FortiLink discovery was not disabled, or the controller entry is still authorized | `get switch global`; `show switch-controller managed-switch <SWITCH_SN>` on the controller |
-| No management access after Lab 11.1 | Wrong `<MGMT_IF>`; on a model without a management port, `port3` and `internal` are not both in VLAN 99; the Nexus port is shut | `get system interface physical`; `diagnose switch vlan list`; the Nexus port state |
+| The switch rejoins the controller during the chapter | FortiLink discovery was not disabled, or the controller entry is still authorized | `get switch global`; `show switch-controller managed-switch <SWITCH-SN>` on the controller |
+| No management access after Lab 11.1 | Wrong `<MGMT-IF>`; on a model without a management port, `port3` and `internal` are not both in VLAN 99; the Nexus port is shut | `get system interface physical`; `diagnose switch vlan list`; the Nexus port state |
 | SSH refused from the workstation | The workstation is not `trusthost1`, or the account is locked out after failed logins | Log in on the console; `show system admin` |
 | Two default routes, or remote access fails after a reboot | `mgmt` or `internal` still uses DHCP with `defaultgw enable` (zero-touch default) | `get router info routing-table all`; set `mode static` |
-| Endpoint A gets no lease through the standalone switch | VLAN 1741 is not native on `port1` or not allowed on `<FSW_FL_PORT>`; or the controller does not accept tagged traffic from an unmanaged switch on its FortiLink interface (undocumented) | `diagnose switch vlan list`; `execute dhcp lease-list fsw-users` on the controller |
+| Endpoint A gets no lease through the standalone switch | VLAN 1741 is not native on `port1` or not allowed on `<FSW-FL-PORT>`; or the controller does not accept tagged traffic from an unmanaged switch on its FortiLink interface (undocumented) | `diagnose switch vlan list`; `execute dhcp lease-list fsw-users` on the controller |
 | `lag-174` stays down | No LACP partner (expected in this lab) | `diagnose switch trunk list` |
 | Endpoint A cannot ping endpoint B although both SVIs answer | One endpoint lacks its host route, so the reply goes through the controller, which denies intrazone traffic | `ip route` on both endpoints |
 | Syslog from the switch never reaches `ubuntu-ws` | Static route 2 missing or disabled; `source-ip` is not in `fsw-users`; P2 does not include `FSW-LAN` | `get router info routing-table all`; `diagnose sniffer packet` on the controller |
@@ -629,11 +629,11 @@ Chapter 03. The Nexus lines follow Chapter 02, and the endpoint commands follow
 ## Hands-On Lab
 
 **Shared prerequisites.** Chapter 10 complete (ADDENDUM 10 state):
-`<SWITCH_SN>` `Authorized/Up` at `10.255.1.2`, description `FSW-A lab-174`,
+`<SWITCH-SN>` `Authorized/Up` at `10.255.1.2`, description `FSW-A lab-174`,
 profile `fsw-174-prof` (on S3, `FSW-A`; `FSW-B` managed behind the MCLAG ICL on
 `port23`/`port24`); `port1` native `fsw-users` (endpoint A, DHCP, BPDU guard,
-allowed list `<PORT1_ALLOWED>`), `port2` native `fsw-iot` (endpoint B,
-`10.174.43.20/24`, BPDU guard, allowed list `<PORT2_ALLOWED>`); the controller
+allowed list `<PORT1-ALLOWED>`), `port2` native `fsw-iot` (endpoint B,
+`10.174.43.20/24`, BPDU guard, allowed list `<PORT2-ALLOWED>`); the controller
 in single-VDOM mode with VLAN interfaces `fsw-users` (1741, `10.174.41.1/24`,
 DHCP `.100`–`.199`) and `fsw-iot` (1743, `10.174.43.1/24`) in zone `FSW-LAN`
 with intrazone deny, P1 and P2 as Chapter 04 left them, and on C2 P3 free.
@@ -645,10 +645,10 @@ none (FortiEdge Cloud licensing, if any applies to your account, is outside this
 volume).
 
 `FGT #` is the controller on any option and `FSW #` the switch console (or SSH
-once Lab 11.1 is done). `<MGMT_IF>` is `mgmt` on a model with a dedicated
-management port and `internal` on one without. `<IFACE>` and `<IFACE_B>` are
-endpoint A's and endpoint B's wired interfaces, and `<LEASE_A>` endpoint A's
-current `fsw-users` address (`ip -br addr show <IFACE>`). `<ADMIN_WS>` is your
+once Lab 11.1 is done). `<MGMT-IF>` is `mgmt` on a model with a dedicated
+management port and `internal` on one without. `<IFACE>` and `<IFACE-B>` are
+endpoint A's and endpoint B's wired interfaces, and `<LEASE-A>` endpoint A's
+current `fsw-users` address (`ip -br addr show <IFACE>`). `<ADMIN-WS>` is your
 administration workstation's address. Your recorded switch admin password is
 the one Chapter 02 set and `fsw-174-prof` enforces.
 
@@ -674,7 +674,7 @@ on the controller. Track 2: read-and-predict.
 
    ```text
    FGT # execute switch-controller get-conn-status
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    FGT # show switch-controller global
    FGT # execute backup config tftp fgt-pre-11-1-174.conf 10.30.99.50
    ```
@@ -698,18 +698,18 @@ on the controller. Track 2: read-and-predict.
 
 4. Convert the switch. It returns to factory defaults and reboots (FortiLink
    Guide 7.6.7, p. 322). As soon as the console shows the switch restarting,
-   unplug the cables in `<FSW_FL_PORT>`, `port1`, and `port2` (leave the
+   unplug the cables in `<FSW-FL-PORT>`, `port1`, and `port2` (leave the
    console), so that the reset switch boots with no path to the controller:
 
    ```text
-   FGT # execute switch-controller switch-action set-standalone <SWITCH_SN>
+   FGT # execute switch-controller switch-action set-standalone <SWITCH-SN>
    ```
 
 5. Deauthorize the entry, but do not delete it, and read the result:
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set fsw-wan1-admin disable
    next
    end
@@ -717,9 +717,9 @@ on the controller. Track 2: read-and-predict.
    FGT # show switch-controller global
    ```
 
-   Record the STATUS of `<SWITCH_SN>` and whether `set-standalone` added it to
+   Record the STATUS of `<SWITCH-SN>` and whether `set-standalone` added it to
    `disable-discovery` (Chapter 03 recorded what your build did). Then run
-   `show switch-controller managed-switch <SWITCH_SN>` and compare it with step
+   `show switch-controller managed-switch <SWITCH-SN>` and compare it with step
    1: the description, profile, and `config ports` settings should still be
    there. Record any difference; Lab 11.5 depends on them.
 
@@ -838,22 +838,22 @@ on the controller. Track 2: read-and-predict.
    end
    FSW # config system admin
    edit "admin"
-   set trusthost1 <ADMIN_WS> 255.255.255.255
+   set trusthost1 <ADMIN-WS> 255.255.255.255
    next
    end
    ```
 
    If `show system snmp community` lists the `public` community that a factory
    reset creates (CLI Reference, p. 274), note its entry ID as
-   `<COMMUNITY_ID>` and delete it; `allowaccess` already excludes SNMP:
+   `<COMMUNITY-ID>` and delete it; `allowaccess` already excludes SNMP:
 
    ```text
    FSW # config system snmp community
-   delete <COMMUNITY_ID>
+   delete <COMMUNITY-ID>
    end
    ```
 
-10. Cable `<MGMT_IF>`'s port (`mgmt`, or `port3`) to the Nexus port and enable
+10. Cable `<MGMT-IF>`'s port (`mgmt`, or `port3`) to the Nexus port and enable
     it:
 
     ```text
@@ -870,11 +870,11 @@ on the controller. Track 2: read-and-predict.
     ```
 
     Predict the routing table. **Answer:** a connected route for
-    `10.30.99.0/24` on `<MGMT_IF>` and the static default via `10.30.99.1`, in
+    `10.30.99.0/24` on `<MGMT-IF>` and the static default via `10.30.99.1`, in
     the shape the CLI Reference prints (`S>* 0.0.0.0/0 [...] via ...`, p. 486);
     nothing learned from DHCP.
 
-11. From `<ADMIN_WS>`, log in over SSH, see the banner, and list the sessions:
+11. From `<ADMIN-WS>`, log in over SSH, see the banner, and list the sessions:
 
     ```bash
     ssh admin@10.30.99.174
@@ -884,7 +884,7 @@ on the controller. Track 2: read-and-predict.
     FSW # get system admin list
     ```
 
-    The session shows `sshv2` on `<MGMT_IF>` from `<ADMIN_WS>`.
+    The session shows `sshv2` on `<MGMT-IF>` from `<ADMIN-WS>`.
 
 **Track 2: read-and-predict.**
 
@@ -918,7 +918,7 @@ on the controller. Track 2: read-and-predict.
 `fsw-managed-pre-11-174.txt` exist; the controller entry is deauthorized and
 still holds its settings; the switch runs standalone at `10.30.99.174` with
 auto topology, FortiLink discovery, and the cloud client off, a static default
-route, hardened access, and no `public` community; SSH works from `<ADMIN_WS>`.
+route, hardened access, and no `public` community; SSH works from `<ADMIN-WS>`.
 Track 2: the predictions are answered.
 
 **Negative test:** From VM 140 (`10.30.99.50`), which is not a trusted host,
@@ -931,7 +931,7 @@ ssh admin@10.30.99.174
 Predict: the switch refuses the login. Record how (closed connection or a
 message) and whether VM 140's `ping 10.30.99.174` is answered: the guides do
 not say whether trusted hosts also restrict ping on FortiSwitchOS. Then check on
-the controller that `<SWITCH_SN>` is not `Authorized/Up`
+the controller that `<SWITCH-SN>` is not `Authorized/Up`
 (`execute switch-controller get-conn-status`). Track 2: prediction 2 is the
 negative test.
 
@@ -945,7 +945,7 @@ switch and returns it to the controller.
 
 **Objective:** Create VLANs 1741 and 1743 on the standalone switch, make
 `port1` and `port2` access ports with BPDU guard, carry both VLANs tagged to
-the controller on `<FSW_FL_PORT>` so that the endpoints keep their gateways,
+the controller on `<FSW-FL-PORT>` so that the endpoints keep their gateways,
 build a LACP trunk and read why it stays down, and configure a local MSTP
 region with `FSW-A` as the instance 1 root.
 
@@ -994,14 +994,14 @@ is undocumented, so step 4 records it. Track 2: read-and-predict.
    set edge-port enabled
    set stp-bpdu-guard enabled
    next
-   edit "<FSW_FL_PORT>"
+   edit "<FSW-FL-PORT>"
    set allowed-vlans 1741,1743
    set description "uplink to controller"
    next
    end
    ```
 
-3. Plug the cables back into `<FSW_FL_PORT>`, `port1`, and `port2`, and read the
+3. Plug the cables back into `<FSW-FL-PORT>`, `port1`, and `port2`, and read the
    result:
 
    ```text
@@ -1010,10 +1010,10 @@ is undocumented, so step 4 records it. Track 2: read-and-predict.
    FSW # diagnose switch mac-address list
    ```
 
-   Predict: VLAN 1741 lists `port1` and `<FSW_FL_PORT>`, VLAN 1743 lists `port2`
-   and `<FSW_FL_PORT>`; after the endpoints send traffic, the MAC table shows
+   Predict: VLAN 1741 lists `port1` and `<FSW-FL-PORT>`, VLAN 1743 lists `port2`
+   and `<FSW-FL-PORT>`; after the endpoints send traffic, the MAC table shows
    endpoint A's MAC in VLAN 1741 on `port1`, endpoint B's in VLAN 1743 on
-   `port2`, and the controller's MAC on `<FSW_FL_PORT>` in both VLANs.
+   `port2`, and the controller's MAC on `<FSW-FL-PORT>` in both VLANs.
 
 4. Renew endpoint A's lease and test both endpoints:
 
@@ -1031,13 +1031,13 @@ is undocumented, so step 4 records it. Track 2: read-and-predict.
    FGT # execute switch-controller get-conn-status
    ```
 
-   Record `<LEASE_A>`. Predict: endpoint A leases an address from `.100`–`.199`
+   Record `<LEASE-A>`. Predict: endpoint A leases an address from `.100`–`.199`
    and both pings answer, because the frames reach the controller's VLAN
    interfaces tagged exactly as they did from the managed switch. If endpoint A
    gets no lease or the pings fail, record it as the controller's behavior with
    an unmanaged switch on its FortiLink interface, give endpoint A
    `10.174.41.30/24` by hand for Labs 11.3 and 11.4, and skip the steps that
-   need the controller. In `get-conn-status`, record how `<SWITCH_SN>` appears
+   need the controller. In `get-conn-status`, record how `<SWITCH-SN>` appears
    now that its LLDP reaches the controller again (for example `Discovered`, or
    not listed); it must not be `Authorized/Up`.
 
@@ -1087,7 +1087,7 @@ is undocumented, so step 4 records it. Track 2: read-and-predict.
    Predict: the MST configuration name `lab-174-sa`, revision 1, instance 1
    mapped to VLANs 1741 and 1743 with priority 16384; in instance 1 the switch
    is the regional root, `port1` and `port2` are designated and forwarding with
-   the `ED` (edge) flag, and `<FSW_FL_PORT>` is designated (the controller's
+   the `ED` (edge) flag, and `<FSW-FL-PORT>` is designated (the controller's
    FortiLink interface runs no STP, Chapter 05). On a model without a management
    port, also run `diagnose stp instance list 0` and record which bridge is the
    CIST root: `port3` connects to the Nexus, which runs its own spanning tree on
@@ -1132,7 +1132,7 @@ is undocumented, so step 4 records it. Track 2: read-and-predict.
 
 **Expected result:** Track 1: VLANs 1741 and 1743 exist; `port1` and `port2` are
 access ports with BPDU guard; the uplink carries both VLANs tagged; endpoint A
-leased `<LEASE_A>` and endpoint B reached `10.174.43.1` through the standalone
+leased `<LEASE-A>` and endpoint B reached `10.174.43.1` through the standalone
 switch (or the controller's refusal is recorded); A could not reach B;
 `lag-174` is down with no partner; region `lab-174-sa` revision 1 has `FSW-A` as
 instance 1 root. Track 2: the predictions are answered.
@@ -1141,7 +1141,7 @@ instance 1 root. Track 2: the predictions are answered.
 
 ```text
 FSW # config switch interface
-edit "<FSW_FL_PORT>"
+edit "<FSW-FL-PORT>"
 set allowed-vlans 1741
 next
 end
@@ -1235,7 +1235,7 @@ standalone switch, run steps 1–4 and skip steps 5–7. Track 2: read-and-predi
    ping -c 3 10.174.43.20
    # endpoint B
    sudo ip route add 10.174.41.0/24 via 10.174.43.2
-   ping -c 3 <LEASE_A>
+   ping -c 3 <LEASE-A>
    ```
 
    Predict the result and the TTL that endpoint A sees in the replies.
@@ -1259,7 +1259,7 @@ standalone switch, run steps 1–4 and skip steps 5–7. Track 2: read-and-predi
    FSW # get router info routing-table static
    ```
 
-   Predict: two static routes, the default via `10.30.99.1` on `<MGMT_IF>` and
+   Predict: two static routes, the default via `10.30.99.1` on `<MGMT-IF>` and
    `10.200.0.0/24` via `10.174.41.1` on `svi-users-174`; the longer prefix wins
    for `ubuntu-ws`.
 
@@ -1276,7 +1276,7 @@ standalone switch, run steps 1–4 and skip steps 5–7. Track 2: read-and-predi
    ```
 
 6. Generate events and watch them arrive. Log out of the SSH session and log in
-   again from `<ADMIN_WS>`, then on `ubuntu-ws`:
+   again from `<ADMIN-WS>`, then on `ubuntu-ws`:
 
    ```bash
    # ubuntu-ws
@@ -1298,7 +1298,7 @@ standalone switch, run steps 1–4 and skip steps 5–7. Track 2: read-and-predi
 
 7. Check that the route is what carries the traffic: compare the route lookup
    with the sniffer output from step 6. The packets leave the switch on
-   `svi-users-174`, toward `10.174.41.1`, not on `<MGMT_IF>`.
+   `svi-users-174`, toward `10.174.41.1`, not on `<MGMT-IF>`.
 
 **Track 2: read-and-predict.**
 
@@ -1312,7 +1312,7 @@ standalone switch, run steps 1–4 and skip steps 5–7. Track 2: read-and-predi
    ```
 
    Predict the lines for this lab's switch after step 4. **Answer:** `S>*
-   0.0.0.0/0 ... via 10.30.99.1, <MGMT_IF>`, `S>* 10.200.0.0/24 ... via
+   0.0.0.0/0 ... via 10.30.99.1, <MGMT-IF>`, `S>* 10.200.0.0/24 ... via
    10.174.41.1, svi-users-174`, and `C>*` lines for `10.30.99.0/24`,
    `10.174.41.0/24`, and `10.174.43.0/24`.
 2. Two hosts in different VLANs use a FortiGate as their gateway, and the
@@ -1352,7 +1352,7 @@ end
 
 Predict: `get router info routing-table all` no longer shows `10.200.0.0/24`,
 and the syslog packets disappear from the controller's sniffer on `fsw-users`.
-Record whether the switch now sends them out `<MGMT_IF>` (through the default
+Record whether the switch now sends them out `<MGMT-IF>` (through the default
 route) and whether anything arrives at `ubuntu-ws` that way; that depends on
 the UCGF's routing, which this volume does not document. Set `status enable`
 again. Track 2: prediction 2 is the negative test.
@@ -1483,7 +1483,7 @@ on S3. Lab 11.3's SVIs and host routes are in place. Track 2: read-and-predict.
    ```bash
    # endpoint B
    ping -c 10 10.174.43.1
-   ping -c 10 <LEASE_A>
+   ping -c 10 <LEASE-A>
    ping -c 10 10.174.43.2
    ```
 
@@ -1493,7 +1493,7 @@ on S3. Lab 11.3's SVIs and host routes are in place. Track 2: read-and-predict.
    ```
 
    Predict the pings and the counters. **Answer:** the pings to `10.174.43.1`
-   all fail and policy 1 counts at least 10 packets; the pings to `<LEASE_A>`
+   all fail and policy 1 counts at least 10 packets; the pings to `<LEASE-A>`
    all answer (routed by the switch) and policy 2 counts at least 10 packets,
    more if other traffic matched; the pings to `10.174.43.2` **answer**,
    because pings to a local address go to the CPU before the ingress ACL
@@ -1580,7 +1580,7 @@ on S3. Lab 11.3's SVIs and host routes are in place. Track 2: read-and-predict.
    # endpoint A
    sudo ip addr add 10.174.46.30/24 dev <IFACE>
    # endpoint B
-   sudo ip addr add 10.174.46.20/24 dev <IFACE_B>
+   sudo ip addr add 10.174.46.20/24 dev <IFACE-B>
    ping -c 3 10.174.46.30
    ```
 
@@ -1648,7 +1648,7 @@ on S3. Lab 11.3's SVIs and host routes are in place. Track 2: read-and-predict.
     sudo ip addr del 10.174.46.30/24 dev <IFACE>
     ping -c 3 10.174.41.1
     # endpoint B
-    sudo ip addr del 10.174.46.20/24 dev <IFACE_B>
+    sudo ip addr del 10.174.46.20/24 dev <IFACE-B>
     ping -c 3 10.174.43.1
     ```
 
@@ -1690,7 +1690,7 @@ on S3. Lab 11.3's SVIs and host routes are in place. Track 2: read-and-predict.
     # endpoint A
     sudo tcpdump -i <IFACE> -v -c 4 icmp and src host 10.174.43.20
     # endpoint B
-    ping -c 4 -Q 0 <LEASE_A>
+    ping -c 4 -Q 0 <LEASE-A>
     ```
 
     Predict the `tos` field. **Answer:** `tos 0xb8` (DSCP 46 shifted left by two
@@ -1702,7 +1702,7 @@ on S3. Lab 11.3's SVIs and host routes are in place. Track 2: read-and-predict.
 
 **Track 1, Part D — real-time queue rates (optional, S3 only):**
 
-14. While endpoint B sends a stream to endpoint A (`iperf -c <LEASE_A> -u -b
+14. While endpoint B sends a stream to endpoint A (`iperf -c <LEASE-A> -u -b
     8M -t 20` on endpoint B, with `iperf -s -u` on endpoint A if you reinstall
     it), read the per-queue rates (CLI Reference, pp. 370–371):
 
@@ -1847,7 +1847,7 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
    ```text
    FSW # get system dns
    FSW # config system dns
-   set primary <DNS_SERVER>
+   set primary <DNS-SERVER>
    end
    FSW # config system flan-cloud
    set service-type flan-cloud
@@ -1920,16 +1920,16 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
 
 **Track 1, Part C — return to FortiLink:**
 
-7. Prepare the controller: remove `<SWITCH_SN>` from `disable-discovery` if Lab
+7. Prepare the controller: remove `<SWITCH-SN>` from `disable-discovery` if Lab
    11.1 step 5 found it there (`unselect` inside the table, FortiLink Guide,
    p. 322), and confirm that the entry still holds its settings:
 
    ```text
    FGT # config switch-controller global
-   unselect disable-discovery <SWITCH_SN>
+   unselect disable-discovery <SWITCH-SN>
    end
    FGT # show switch-controller global
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
 8. Reset the switch from the console. It returns to the zero-touch defaults,
@@ -1941,7 +1941,7 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
    ```
 
 9. While it reboots, unplug the Nexus cable from `mgmt` (or `port3`) and shut
-   the Nexus port; keep `<FSW_FL_PORT>`, `port1`, and `port2` cabled:
+   the Nexus port; keep `<FSW-FL-PORT>`, `port1`, and `port2` cabled:
 
    ```text
    interface Ethernet1/<free>
@@ -1953,7 +1953,7 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
     ```text
     FGT # execute switch-controller get-conn-status
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     set fsw-wan1-admin enable
     next
     end
@@ -1987,7 +1987,7 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
     ADDENDUM 10:
 
     ```text
-    FGT # show switch-controller managed-switch <SWITCH_SN>
+    FGT # show switch-controller managed-switch <SWITCH-SN>
     FSW # get system status
     FSW # diagnose stp instance list 1
     FSW # diagnose switch vlan list
@@ -2004,8 +2004,8 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
     | Item | Expected |
     | --- | --- |
     | Entry | Description `FSW-A lab-174`, `switch-profile "fsw-174-prof"` |
-    | `port1` | Native `fsw-users`, allowed `<PORT1_ALLOWED>` (with `quarantine`), BPDU guard, description `endpoint A`, LLDP profile and QoS policy as recorded |
-    | `port2` | Native `fsw-iot`, allowed `<PORT2_ALLOWED>`, BPDU guard, description `endpoint B` |
+    | `port1` | Native `fsw-users`, allowed `<PORT1-ALLOWED>` (with `quarantine`), BPDU guard, description `endpoint A`, LLDP profile and QoS policy as recorded |
+    | `port2` | Native `fsw-iot`, allowed `<PORT2-ALLOWED>`, BPDU guard, description `endpoint B` |
     | STP | Instance 1 priority 16384 on the switch, region `lab-174` revision 1 |
     | Switch | The Lab 3.3 build; hostname back to the serial number |
     | Endpoints | Endpoint A leases from `fsw-users`; endpoint B reaches `10.174.43.1` |
@@ -2070,7 +2070,7 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
    S248EPTF18001827 N/A            Discovered/Down 2    N/A
    ```
 
-   Predict the line for `<SWITCH_SN>` after step 8 and before step 10, and
+   Predict the line for `<SWITCH-SN>` after step 8 and before step 10, and
    after step 10. **Answer:** before authorization, `Discovered/Down` with
    VERSION and ADDRESS `N/A` (if the switch is not in `disable-discovery`);
    after it, `Authorized/Up` with the switch's version and `10.255.1.2`. Your
@@ -2080,7 +2080,7 @@ Track 2: Part B is a paper exercise; the rest is read-and-predict.
 
 **Expected result:** Track 1: Part A (optional) showed a ready cloud tunnel and
 the switch was removed from the inventory again; `fsw-sa-11-174.conf` is on VM
-140 and the mapping table is complete; `<SWITCH_SN>` is `Authorized/Up` with
+140 and the mapping table is complete; `<SWITCH-SN>` is `Authorized/Up` with
 every Chapter 10 item in place (on S3 `FSW-B` too); `fgt-post-11-174.conf` and
 `fsw-managed-post-11-174.txt` exist; the Nexus port is shut. Track 2: the
 predictions and the table are done.
@@ -2149,6 +2149,6 @@ switch managed in the Chapter 10 state.
       refusal of the remark action.
 - [ ] I connected FortiEdge Cloud (or answered its predictions), and I can map
       the standalone configuration onto FortiLink-mode objects.
-- [ ] `<SWITCH_SN>` is `Authorized/Up` in the Chapter 10 state, and
+- [ ] `<SWITCH-SN>` is `Authorized/Up` in the Chapter 10 state, and
       `fsw-sa-11-174.conf`, `fgt-post-11-174.conf`, and both console captures
       exist.

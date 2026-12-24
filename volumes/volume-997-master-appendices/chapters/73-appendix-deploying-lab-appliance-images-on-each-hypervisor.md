@@ -203,7 +203,7 @@ For appliances wrapped as VM nodes (vrnetlab), reference the built VM image by `
 topology:
   nodes:
     node1:
-      kind: <vendor_platform>          # e.g. fortinet_fortigate, vr-csr, vr-veos
+      kind: <vendor-platform>          # e.g. fortinet_fortigate, vr-csr, vr-veos
       image: <registry>/<image>:<tag>
   links:
     - endpoints: ["node1:eth1", "node2:eth1"]

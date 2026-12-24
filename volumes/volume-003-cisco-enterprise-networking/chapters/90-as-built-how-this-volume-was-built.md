@@ -579,8 +579,8 @@ A review of the Packet Tracer notes found these, all corrected:
 
 The volume wrote its placeholders in two ways, `<LAB_ADMIN>` and `<LAB-PSK>`. All now use
 hyphens. The change covers 92 placeholders in 15 chapters (01, 04, 05, 07 to 10, 12 to 14, 19,
-20, 24, 25, and 999), and changes no command. Other volumes keep the underscore, so the
-`<LAB-ADMIN>` of this volume is written `<LAB_ADMIN>` in Volume CCI.
+20, 24, 25, and 999), and changes no command. The other volumes
+changed to hyphens later the same day.
 
 ### How this chapter was built
 

@@ -58,20 +58,20 @@ Each lab lists its commands in the order to enter them. Commands come from [Chap
 
 The placeholders are:
 
-- `<LAB_ADMIN>` for the test administrator of `radius-201a` (Lab 999.1, step 2).
+- `<LAB-ADMIN>` for the test administrator of `radius-201a` (Lab 999.1, step 2).
 - `<ADMIN>` for your own administrator account (Lab 999.2, step 6).
 - `<SECRET>` for the RADIUS secret that `radius-201a` shares with the unit (Lab 999.1, step 2), and `<PASSWORD>` for a password you generate for the run, and, in the `sftp` backup commands, the password of the account `<USER>` on `files-201` (Lab 999.1, step 7).
 - `<ID>` and `<KEY>` in the NTP commands for the key ID and the SHA-256 key made on `ntp-201a` and `ntp-201b` (Lab 999.1, step 4).
-- `<IDP_ENTITY_ID>`, `<IDP_SSO_URL>`, and `<IDP_CERT>` for the settings of the SAML identity provider of the program (P5 of Chapter 01), `<FAZ_ADDRESS>` for the address of `faz-202` that the identity provider reaches, `<SP_CERT>` for the local certificate with which the unit signs its SAML requests, made in Lab 3.15, step 4, and `<SSO_ADMIN>` for the name that the identity provider gives the test administrator (Lab 3.15, step 4).
-- `<ENCRYPTION_PASSWORD>` for the password that protects a configuration backup.
-- `<USER>` for the account on `files-201` that takes the backups (Lab 999.1, step 7), `<FILE>` for the name of a backup file, `<DIRECTORY>` for the folder on `files-201` that takes the logs, and `<IMAGE_PATH>` for the path of the image on `files-201`.
+- `<IDP-ENTITY-ID>`, `<IDP-SSO-URL>`, and `<IDP-CERT>` for the settings of the SAML identity provider of the program (P5 of Chapter 01), `<FAZ-ADDRESS>` for the address of `faz-202` that the identity provider reaches, `<SP-CERT>` for the local certificate with which the unit signs its SAML requests, made in Lab 3.15, step 4, and `<SSO-ADMIN>` for the name that the identity provider gives the test administrator (Lab 3.15, step 4).
+- `<ENCRYPTION-PASSWORD>` for the password that protects a configuration backup.
+- `<USER>` for the account on `files-201` that takes the backups (Lab 999.1, step 7), `<FILE>` for the name of a backup file, `<DIRECTORY>` for the folder on `files-201` that takes the logs, and `<IMAGE-PATH>` for the path of the image on `files-201`.
 - `<PORT>` for the management port of `faz-202`.
 - `<DEVICE>` for the name that `fgt-202` has in Device Manager.
-- `<MAIL_USER>`, `<MAIL_PASSWORD>`, and `<FAZ_EMAIL>` for the account that `faz-202` has on `mail-202` (Lab 999.3, step 4) and the address of that account.
-- `<SA_EMAIL>` and `<ISSO_EMAIL>` for the addresses of the two mailboxes that Lab 999.3, step 4 makes.
-- `<CERT_SUBJECT>` for the subject of the certificate that `ca-201` issues to the administrator of Lab 3.4, as the certificate gives it. A subject can have spaces, so the command puts it in quotation marks (CLI Reference, Entering spaces in strings).
-- `<SYSLOG_CN>` for the common name in the certificate of `syslog-201a` (Lab 999.1, step 5).
-- `<DISK_ALERT_TEXT>` and `<NO_LOG_TEXT>` for a phrase of a record that the unit writes. Lab 3.10, step 3, and Lab 3.12, step 2, say where to read it. A phrase has spaces, so the two commands put it in quotation marks (CLI Reference, Entering spaces in strings).
+- `<MAIL-USER>`, `<MAIL-PASSWORD>`, and `<FAZ-EMAIL>` for the account that `faz-202` has on `mail-202` (Lab 999.3, step 4) and the address of that account.
+- `<SA-EMAIL>` and `<ISSO-EMAIL>` for the addresses of the two mailboxes that Lab 999.3, step 4 makes.
+- `<CERT-SUBJECT>` for the subject of the certificate that `ca-201` issues to the administrator of Lab 3.4, as the certificate gives it. A subject can have spaces, so the command puts it in quotation marks (CLI Reference, Entering spaces in strings).
+- `<SYSLOG-CN>` for the common name in the certificate of `syslog-201a` (Lab 999.1, step 5).
+- `<DISK-ALERT-TEXT>` and `<NO-LOG-TEXT>` for a phrase of a record that the unit writes. Lab 3.10, step 3, and Lab 3.12, step 2, say where to read it. A phrase has spaces, so the two commands put it in quotation marks (CLI Reference, Entering spaces in strings).
 
 Addresses are those of Chapter 999. A step that names a GUI pane has no CLI command in Chapter 01.
 
@@ -163,7 +163,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set message-authenticator require
    end
    config system admin user
-       edit <LAB_ADMIN>
+       edit <LAB-ADMIN>
            set user_type radius
            set radius_server radius-201a
            set profileid lab-readonly
@@ -175,7 +175,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
    ```text
    config system admin user
-       edit <LAB_ADMIN>
+       edit <LAB-ADMIN>
            set trusthost1 10.200.0.64 255.255.255.240
    end
    config system local-in-policy
@@ -199,11 +199,11 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-**Positive test.** From `admin-201`, `<LAB_ADMIN>` logs on to the GUI over HTTPS. The administrator sees only the ADOM `lab-202`, can read its logs and reports, and cannot open the system settings. Then try a logon of `<LAB_ADMIN>` over SSH, and record the result: the CLI Reference puts CLI access under the permission `system-setting`, which the profile sets to `none`, so the unit may refuse this logon. A logon of your own account over SSH shows that the port takes SSH.
+**Positive test.** From `admin-201`, `<LAB-ADMIN>` logs on to the GUI over HTTPS. The administrator sees only the ADOM `lab-202`, can read its logs and reports, and cannot open the system settings. Then try a logon of `<LAB-ADMIN>` over SSH, and record the result: the CLI Reference puts CLI access under the permission `system-setting`, which the profile sets to `none`, so the unit may refuse this logon. A logon of your own account over SSH shows that the port takes SSH.
 
-**Negative test.** From `nms-201`, HTTPS and SSH to `faz-202` are refused, because the address is outside the trusted host. From `admin-201`, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. `<LAB_ADMIN>` cannot change a system setting or see another ADOM.
+**Negative test.** From `nms-201`, HTTPS and SSH to `faz-202` are refused, because the address is outside the trusted host. From `admin-201`, HTTP and Telnet are refused, because the port does not allow them. A logon with a name that has no account of its own is refused. `<LAB-ADMIN>` cannot change a system setting or see another ADOM.
 
-**Evidence.** The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from `show`, the refused connections from `nms-201`, the event log lines for the allowed and the refused logons, and the result of the logon of `<LAB_ADMIN>` over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.
+**Evidence.** The profile, the CA certificate, the RADIUS entry with its port and the name of its CA certificate, the administrator account, the interface, and the local-in policy from `show`, the refused connections from `nms-201`, the event log lines for the allowed and the refused logons, and the result of the logon of `<LAB-ADMIN>` over SSH. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4).
 
@@ -258,7 +258,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    ```text
    config system global
        set pre-login-banner enable
-       set pre-login-banner-message "<DOD_BANNER>"
+       set pre-login-banner-message "<DOD-BANNER>"
    end
    ```
 
@@ -340,7 +340,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    config system certificate crl
        edit lab-crl-201
-           set http-url <CRL_URL>
+           set http-url <CRL-URL>
    end
    ```
 
@@ -348,9 +348,9 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
    ```text
    config system admin user
-       edit <LAB_PKI_ADMIN>
+       edit <LAB-PKI-ADMIN>
            set user_type pki-auth
-           set subject "<CERT_SUBJECT>"
+           set subject "<CERT-SUBJECT>"
            set ca lab-ca-201
    end
    config system global
@@ -361,7 +361,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 3. Read the list under `config system certificate ca` and keep only the trust anchors your organization approves. In the lab that is `lab-ca-201` and the certificates the unit ships with and needs.
 4. Chapter 01 also lists FortiToken Cloud as a second factor (`set two-factor-auth ftc-ftm`). It needs a FortiToken Cloud subscription, which this lab does not have, so the lab proves the certificate logon only. On a CAC the PIN unlocks the private key, which makes the logon multifactor. The certificate file of the lab does not prove that part.
 
-**Positive test.** From `admin-201`, open the GUI with the certificate of `<LAB_PKI_ADMIN>`: the logon succeeds, and the event log names the administrator.
+**Positive test.** From `admin-201`, open the GUI with the certificate of `<LAB-PKI-ADMIN>`: the logon succeeds, and the event log names the administrator.
 
 **Negative test.** Connect with no certificate: the unit refuses the session. Connect with a certificate that another CA issued, for example a self-signed one: refused. Revoke the administrator's certificate on `ca-201`, publish the list, and wait until the unit has fetched it: the logon is refused.
 
@@ -522,8 +522,8 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    ```
 
 3. Install the CA certificate of `ca-201` and its certificate revocation list, with the commands of Lab 3.4, step 1. Prerequisite P6 of Chapter 01 names both for the certificates of log sources. The baseline holds neither, because Lab 3.4 installs them and then restores the baseline.
-4. On `ca-201`, issue one more client certificate for `admin-201`, with a name that the trusted-client entry of the next step does not match. The third negative test sends with it. The certificate of `<LAB_PKI_ADMIN>`, the test administrator of Lab 3.4, cannot serve for that test, because Lab 3.4 revokes it.
-5. Take syslog only over TLS, and only from senders that the unit trusts by name. In `strict` mode the unit accepts a sender only when its certificate matches an entry under `config trusted-client`: a certificate, or a domain name that the certificate carries as its CN or SAN. `<SENDER_DOMAIN>` is the name in the client certificate that `ca-201` issued to `admin-201` in Lab 999.1. The CLI Reference gives the forms `xyz.example.com` and `*.example.com` for the name. `set tls-port 6514` applies the mode to the syslog port only. Its default, `both`, also covers port 514, which carries the logs of Fortinet devices.
+4. On `ca-201`, issue one more client certificate for `admin-201`, with a name that the trusted-client entry of the next step does not match. The third negative test sends with it. The certificate of `<LAB-PKI-ADMIN>`, the test administrator of Lab 3.4, cannot serve for that test, because Lab 3.4 revokes it.
+5. Take syslog only over TLS, and only from senders that the unit trusts by name. In `strict` mode the unit accepts a sender only when its certificate matches an entry under `config trusted-client`: a certificate, or a domain name that the certificate carries as its CN or SAN. `<SENDER-DOMAIN>` is the name in the client certificate that `ca-201` issued to `admin-201` in Lab 999.1. The CLI Reference gives the forms `xyz.example.com` and `*.example.com` for the name. `set tls-port 6514` applies the mode to the syslog port only. Its default, `both`, also covers port 514, which carries the logs of Fortinet devices.
 
    ```text
    config system log settings
@@ -536,7 +536,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            config trusted-client
                edit 1
                    set type domain
-                   set domain <SENDER_DOMAIN>
+                   set domain <SENDER-DOMAIN>
                next
            end
        end
@@ -600,17 +600,17 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set report-viewer none
    end
    config system admin user
-       edit <LAB_READER>
+       edit <LAB-READER>
            set password <PASSWORD>
            set profileid lab-readonly
            set adom lab-202
        next
-       edit <LAB_MASKED>
+       edit <LAB-MASKED>
            set password <PASSWORD>
            set profileid lab-masked
            set adom lab-202
        next
-       edit <LAB_NOLOG>
+       edit <LAB-NOLOG>
            set password <PASSWORD>
            set profileid lab-nolog
            set adom lab-202
@@ -625,9 +625,9 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-**Positive test.** After the logs of `fgt-202` have rolled into a file, `execute log-integrity <DEVICE> <VDOM> <LOG_FILE>` reports that the file is intact. `<LAB_READER>`, with the profile `lab-readonly`, reads the logs and the reports. `<LAB_MASKED>`, with the profile `lab-masked`, sees the masked fields hidden.
+**Positive test.** After the logs of `fgt-202` have rolled into a file, `execute log-integrity <DEVICE> <VDOM> <LOG-FILE>` reports that the file is intact. `<LAB-READER>`, with the profile `lab-readonly`, reads the logs and the reports. `<LAB-MASKED>`, with the profile `lab-masked`, sees the masked fields hidden.
 
-**Negative test.** `<LAB_READER>` cannot delete logs and cannot change a log setting. `<LAB_NOLOG>`, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete `fgt-202` from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.
+**Negative test.** `<LAB-READER>` cannot delete logs and cannot change a log setting. `<LAB-NOLOG>`, whose profile does not grant the log viewer, cannot open Log View, FortiView, or the reports. Delete `fgt-202` from Device Manager: its logs remain. Add the device again. The unit gives an administrator no way to edit a stored log file, so note in the evidence that an altered file was not tested.
 
 **Evidence.** The settings from `show`, the output of `execute log-integrity`, the refused actions of each profile, and the logs of `fgt-202` that remain after the device was deleted. The lab tests no SAML setting: Lab 3.15 tests SAML against an identity provider of the program (Chapter 999, P5), and records it as not tested without one.
 
@@ -660,7 +660,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    end
    ```
 
-3. Send an alert by email when the disk fills. `mail-202` requires an account (Lab 999.3, step 4), so the mail entry gives the account of `faz-202`, and the alert names the mail entry and the address that it sends from. The CLI Reference has `set user` and `set passwd` under `mail`, and `set from` and `set smtp-name` under `alert-event`. The requirement names the SA and the ISSO, and `set to` takes one address, so the alert has a destination for each. An alert entry reports a log message that matches it, by its level or by a text in it, and both criteria are off by default (CLI Reference, `alert-event`). So the entry names a text. The FortiAnalyzer 7.4 New Features Guide shows the record that the unit writes when an ADOM nears its quota, in the Application log of the unit under Log View: its description is `Disk quota warning`, and its message begins with `Disk usage for Adom`. Read the record of your release, and use a phrase of its message as `<DISK_ALERT_TEXT>`. One record with the text is enough, because `num-events` is 1 by default. The reference also says that `alert-event` left the GUI in release 5.0.3 and stays in the CLI for customers who configured it before, and it does not say whether the entry reads this record. If the unit writes the record and sends no email, record that as the result of the lab.
+3. Send an alert by email when the disk fills. `mail-202` requires an account (Lab 999.3, step 4), so the mail entry gives the account of `faz-202`, and the alert names the mail entry and the address that it sends from. The CLI Reference has `set user` and `set passwd` under `mail`, and `set from` and `set smtp-name` under `alert-event`. The requirement names the SA and the ISSO, and `set to` takes one address, so the alert has a destination for each. An alert entry reports a log message that matches it, by its level or by a text in it, and both criteria are off by default (CLI Reference, `alert-event`). So the entry names a text. The FortiAnalyzer 7.4 New Features Guide shows the record that the unit writes when an ADOM nears its quota, in the Application log of the unit under Log View: its description is `Disk quota warning`, and its message begins with `Disk usage for Adom`. Read the record of your release, and use a phrase of its message as `<DISK-ALERT-TEXT>`. One record with the text is enough, because `num-events` is 1 by default. The reference also says that `alert-event` left the GUI in release 5.0.3 and stays in the CLI for customers who configured it before, and it does not say whether the entry reads this record. If the unit writes the record and sends no email, record that as the result of the lab.
 
    ```text
    config system locallog setting
@@ -671,34 +671,34 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set server 10.200.0.57
            set secure-option starttls
            set auth enable
-           set user <MAIL_USER>
-           set passwd <MAIL_PASSWORD>
+           set user <MAIL-USER>
+           set passwd <MAIL-PASSWORD>
    end
    config system alert-event
        edit lab-disk-alert
            set enable-generic-text enable
-           set generic-text "<DISK_ALERT_TEXT>"
+           set generic-text "<DISK-ALERT-TEXT>"
            config alert-destination
                edit 1
                    set type mail
-                   set from <FAZ_EMAIL>
-                   set to <SA_EMAIL>
+                   set from <FAZ-EMAIL>
+                   set to <SA-EMAIL>
                    set smtp-name mail-202
                next
                edit 2
                    set type mail
-                   set from <FAZ_EMAIL>
-                   set to <ISSO_EMAIL>
+                   set from <FAZ-EMAIL>
+                   set to <ISSO-EMAIL>
                    set smtp-name mail-202
                end
    end
    ```
 
-4. For the negative test, make the profile `lab-readonly` and its local test account `<LAB_READER>` in the ADOM `lab-202`, with the commands of Lab 3.9, step 2. The baseline holds neither: Lab 3.1 and Lab 3.9 make the profile, and each restores the baseline at its end.
+4. For the negative test, make the profile `lab-readonly` and its local test account `<LAB-READER>` in the ADOM `lab-202`, with the commands of Lab 3.9, step 2. The baseline holds neither: Lab 3.1 and Lab 3.9 make the profile, and each restores the baseline at its end.
 
-**Positive test.** Send logs from `fgt-202` until the ADOM passes 75 percent of its quota: the unit writes the disk quota record, and an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on `mail-202`. If you did not know `<DISK_ALERT_TEXT>` before, set it from that record now, and wait for the next record or pass the level again. The retention periods you set are shown in the data policy.
+**Positive test.** Send logs from `fgt-202` until the ADOM passes 75 percent of its quota: the unit writes the disk quota record, and an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on `mail-202`. If you did not know `<DISK-ALERT-TEXT>` before, set it from that record now, and wait for the next record or pass the level again. The retention periods you set are shown in the data policy.
 
-**Negative test.** Log on as `<LAB_READER>`, whose profile `lab-readonly` grants no system setting: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.
+**Negative test.** Log on as `<LAB-READER>`, whose profile `lab-readonly` grants no system setting: the data policy cannot be opened or changed, so only the appointed role selects what is kept. While the ADOM is below the level, no alert is sent.
 
 **Evidence.** The data policy, the `auto-delete`, `locallog`, `mail`, and `alert-event` settings from `show`, the disk quota record, the alert email in each of the two mailboxes with its time, the storage level at that time, and the refused change of the read-only administrator.
 
@@ -719,7 +719,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 **Configure.**
 
-1. Forward the collected logs to `syslog-201a` in real time, over TCP with TLS. First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1: `ca-201` issued the certificate of `syslog-201a` (Lab 999.1, step 5), and the baseline holds no CA certificate of `ca-201`. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of `set server-port` is 514 (CLI Reference, `log-forward`), so set the port. The reference lists `set peer-cert-cn` under `log-forward` too, without a description. Under `syslog` it is the common name of the certificate of the server (Chapter 04, Lab 4.2). Set it to `<SYSLOG_CN>`, and record whether your release takes the line.
+1. Forward the collected logs to `syslog-201a` in real time, over TCP with TLS. First install the CA certificate of `ca-201` with the commands of Lab 3.4, step 1: `ca-201` issued the certificate of `syslog-201a` (Lab 999.1, step 5), and the baseline holds no CA certificate of `ca-201`. The server takes TLS on TCP port 6514 (Volume CCI, Lab 999.2), and the default of `set server-port` is 514 (CLI Reference, `log-forward`), so set the port. The reference lists `set peer-cert-cn` under `log-forward` too, without a description. Under `syslog` it is the common name of the certificate of the server (Chapter 04, Lab 4.2). Set it to `<SYSLOG-CN>`, and record whether your release takes the line.
 
    ```text
    config system log-forward
@@ -730,7 +730,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set server-port 6514
            set fwd-reliable enable
            set fwd-secure enable
-           set peer-cert-cn <SYSLOG_CN>
+           set peer-cert-cn <SYSLOG-CN>
            set fwd-max-delay realtime
    end
    ```
@@ -788,7 +788,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 **Configure.**
 
 1. Let `faz-202` take syslog from `admin-201`: carry out steps 2, 3, 5, 7, and 8 of Lab 3.8. The baseline cannot take it: it holds no CA certificate of `ca-201`, and it takes syslog over TLS on port 514, its default, while the sender of Lab 999.3 uses port 6514.
-2. Detect a device that stops logging, and send the alert by email. The baseline holds no mail entry and no alert entry, because Lab 3.10 restores the baseline at its end. Make both as Lab 3.10, step 3 does: the mail entry with the account of `faz-202`, and an alert entry with a destination for the SA and one for the ISSO. The alert entry names a text here too. The sources of this volume do not show the record that the unit writes for a silent device, so let the threshold pass once, read the record in the event log, and use a phrase of its message as `<NO_LOG_TEXT>`. `log-interval-dev-no-logging` is the interval at which the unit logs that event (CLI Reference, `locallog setting`), so the next record follows after it.
+2. Detect a device that stops logging, and send the alert by email. The baseline holds no mail entry and no alert entry, because Lab 3.10 restores the baseline at its end. Make both as Lab 3.10, step 3 does: the mail entry with the account of `faz-202`, and an alert entry with a destination for the SA and one for the ISSO. The alert entry names a text here too. The sources of this volume do not show the record that the unit writes for a silent device, so let the threshold pass once, read the record in the event log, and use a phrase of its message as `<NO-LOG-TEXT>`. `log-interval-dev-no-logging` is the interval at which the unit logs that event (CLI Reference, `locallog setting`), so the next record follows after it.
 
    ```text
    config system locallog setting
@@ -800,24 +800,24 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
            set server 10.200.0.57
            set secure-option starttls
            set auth enable
-           set user <MAIL_USER>
-           set passwd <MAIL_PASSWORD>
+           set user <MAIL-USER>
+           set passwd <MAIL-PASSWORD>
    end
    config system alert-event
        edit lab-silent-alert
            set enable-generic-text enable
-           set generic-text "<NO_LOG_TEXT>"
+           set generic-text "<NO-LOG-TEXT>"
            config alert-destination
                edit 1
                    set type mail
-                   set from <FAZ_EMAIL>
-                   set to <SA_EMAIL>
+                   set from <FAZ-EMAIL>
+                   set to <SA-EMAIL>
                    set smtp-name mail-202
                next
                edit 2
                    set type mail
-                   set from <FAZ_EMAIL>
-                   set to <ISSO_EMAIL>
+                   set from <FAZ-EMAIL>
+                   set to <ISSO-EMAIL>
                    set smtp-name mail-202
                end
    end
@@ -827,7 +827,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 4. In the same pane, open an incident for the event. If the handler of your release can create the incident itself, use that, and record the time between the event and the incident.
 5. Chapter 01 also lists indicators of compromise for this requirement (`config system log ioc`). The service needs a license, which this lab does not have, so the lab leaves it out and records that.
 
-**Positive test.** Stop the logs of `fgt-202` for longer than the threshold: the event log records that the device is silent. If you did not know `<NO_LOG_TEXT>` before, set it from that record, and keep the device silent. With the next record, an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on `mail-202`. Cause the test event on `fgt-202` and on `admin-201`: the handler raises one event with the severity you set, the email arrives, and an incident exists for it.
+**Positive test.** Stop the logs of `fgt-202` for longer than the threshold: the event log records that the device is silent. If you did not know `<NO-LOG-TEXT>` before, set it from that record, and keep the device silent. With the next record, an alert email arrives in the mailbox of the SA and in the mailbox of the ISSO on `mail-202`. Cause the test event on `fgt-202` and on `admin-201`: the handler raises one event with the severity you set, the email arrives, and an incident exists for it.
 
 **Negative test.** While `fgt-202` logs normally, no alert about a silent device is sent. An event that does not match the handler raises nothing. Cause the test event on one device only, if your handler requires several: no event is raised.
 
@@ -870,11 +870,11 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    - **Incidents & Events, Handlers:** add a correlation rule that matches an account action, such as an administrator logon, on both log sources.
    - **Reports:** run a report on demand. The report for an incident comes in the positive test, because the baseline holds no incident, and the event for one comes only there.
 
-4. For the negative test, make the profiles `lab-readonly` and `lab-nolog` with the commands of Lab 3.9, step 2, and two local test accounts: `<LAB_OTHER_ADOM>` with the profile `lab-readonly` in the ADOM `root`, and `<LAB_NOLOG>` with the profile `lab-nolog` in the ADOM `lab-202`. The baseline holds none of them.
+4. For the negative test, make the profiles `lab-readonly` and `lab-nolog` with the commands of Lab 3.9, step 2, and two local test accounts: `<LAB-OTHER-ADOM>` with the profile `lab-readonly` in the ADOM `root`, and `<LAB-NOLOG>` with the profile `lab-nolog` in the ADOM `lab-202`. The baseline holds none of them.
 
 **Positive test.** In Log View, a filter by device, user, and time returns the matching records, and a sort by a field orders them. FortiView shows both sources in one view. The correlation rule raises one event for the account action on both sources. A report runs on demand. Open an incident for that event, as step 4 of Lab 3.12 does for its event, and run a report for it: the report lists the records behind it.
 
-**Negative test.** A filter for an event that did not happen returns nothing. `<LAB_OTHER_ADOM>`, an administrator of another ADOM, sees none of these records. `<LAB_NOLOG>`, whose profile does not grant the report viewer, cannot run a report.
+**Negative test.** A filter for an event that did not happen returns nothing. `<LAB-OTHER-ADOM>`, an administrator of another ADOM, sees none of these records. `<LAB-NOLOG>`, whose profile does not grant the report viewer, cannot run a report.
 
 **Evidence.** The `sql` setting from `show`, the filtered and sorted Log View, the FortiView view, the correlated event, and the two reports.
 
@@ -899,8 +899,8 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 3. To install a release, take the snapshot and a configuration backup first. The last argument of the backup command is the password that protects the content of the file (CLI Reference, `backup`). Download the image from the vendor with your own account, put it on `files-201`, and load it.
 
    ```text
-   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION_PASSWORD>
-   execute restore image sftp <IMAGE_PATH> 10.200.0.51 <USER> <PASSWORD>
+   execute backup all-settings sftp 10.200.0.51 <FILE> <USER> <PASSWORD> <ENCRYPTION-PASSWORD>
+   execute restore image sftp <IMAGE-PATH> 10.200.0.51 <USER> <PASSWORD>
    ```
 
 **Positive test.** The release of `faz-202` is on the vendor's list of supported releases, and the patch record shows each security update installed within 30 days. If you run step 3, the unit installs the vendor's image and starts on the new release.
@@ -920,7 +920,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 | `SRG-APP-000163-AU-002470` | II | Disable accounts after 35 days of inactivity. | No Cisco STIG counterpart | — |
 | `SRG-APP-000610-AU-000050` | I | Use SHA-2 or stronger for digital signatures. | No Cisco STIG counterpart | SAML SSO supports SHA-256 and SHA-512 for both IdP and SP |
 
-**Uses.** `faz-202`, `radius-201a`, `ca-201` for the second step and for `<SP_CERT>` in step 4, `admin-201`, and, for step 4 and the SAML tests, the SAML identity provider of the program (P5), if there is one.
+**Uses.** `faz-202`, `radius-201a`, `ca-201` for the second step and for `<SP-CERT>` in step 4, `admin-201`, and, for step 4 and the SAML tests, the SAML identity provider of the program (P5), if there is one.
 
 **Configure.**
 
@@ -939,7 +939,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    abort
    ```
 
-2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account. The baseline holds no CA certificate of `ca-201`, no profile `lab-readonly`, and no RADIUS entry. So install the CA certificate with the commands of Lab 3.4, step 1, make the profile with the commands of Lab 3.1, step 1, and then use the commands of Lab 3.1, step 2, which make the RADIUS entry and the account `<LAB_ADMIN>`. Keep one local account for emergencies, and review it by a documented procedure.
+2. Apply the compensating control that Chapter 01 names: let the authentication server disable inactive accounts. Make every administrator a RADIUS account. The baseline holds no CA certificate of `ca-201`, no profile `lab-readonly`, and no RADIUS entry. So install the CA certificate with the commands of Lab 3.4, step 1, make the profile with the commands of Lab 3.1, step 1, and then use the commands of Lab 3.1, step 2, which make the RADIUS entry and the account `<LAB-ADMIN>`. Keep one local account for emergencies, and review it by a documented procedure.
 3. Find the SAML signature options. From 7.6.8, `config system saml` has `signature-algorithm` and `digest-method` for the unit as service provider, and `idp-signature-algorithm` and `idp-digest-method` for the unit as identity provider. Their defaults are `rsa-sha256` and `sha256`. They act only on signed messages, and the unit as service provider neither asks for signed assertions nor signs its requests by default: `want-assertions-signed` and `auth-request-signed` are `disable` (7.6.9 CLI Reference, `saml`). Each option appears only in the role it serves: `role` only when `status` is `enable`, `signature-algorithm` and `digest-method` only when `role` is `SP`, and the two `idp-` options only when `role` is `IDP`. Type `set ?` in the context and keep the output. On the baseline, where SAML is off, it may list none of the four: record that. Then type `set status enable` and `set ?` again: `role` defaults to `SP`, so it lists `signature-algorithm` and `digest-method`. `abort` leaves the context without saving, so SAML stays off.
 
    ```text
@@ -950,7 +950,7 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
    abort
    ```
 
-4. If the program has a SAML identity provider (P5 of Chapter 01), make `<SP_CERT>` first: generate a certificate request on the unit by the steps that Lab 3.1, step 2 names (CLI Reference, `certificate local`), have `ca-201` or the CA of the identity provider sign it, install it, and give the identity provider its certificate, so that it can check the signed requests. Then enter the commands of P5. They set `status enable`, `role SP`, the address of the unit (`server-address`), from which the unit derives the ACS URL and the entity ID that the identity provider registers, the certificate with which the unit signs its requests (`cert`), and the settings of the identity provider. Make an account for the test administrator with the command of the Chapter 01 row *SAML SSO wildcard admin user to match all users on IdP server*: `config system admin user; edit <SSO_ADMIN>; set user_type sso; set wildcard disable; end`. Without the account, every SAML logon is refused, and the tests show nothing about signatures. Then add these settings, and type `set ?` again: it lists `signature-algorithm` and `digest-method`. The lab of this volume builds no identity provider (Chapter 999, P5).
+4. If the program has a SAML identity provider (P5 of Chapter 01), make `<SP-CERT>` first: generate a certificate request on the unit by the steps that Lab 3.1, step 2 names (CLI Reference, `certificate local`), have `ca-201` or the CA of the identity provider sign it, install it, and give the identity provider its certificate, so that it can check the signed requests. Then enter the commands of P5. They set `status enable`, `role SP`, the address of the unit (`server-address`), from which the unit derives the ACS URL and the entity ID that the identity provider registers, the certificate with which the unit signs its requests (`cert`), and the settings of the identity provider. Make an account for the test administrator with the command of the Chapter 01 row *SAML SSO wildcard admin user to match all users on IdP server*: `config system admin user; edit <SSO-ADMIN>; set user_type sso; set wildcard disable; end`. Without the account, every SAML logon is refused, and the tests show nothing about signatures. Then add these settings, and type `set ?` again: it lists `signature-algorithm` and `digest-method`. The lab of this volume builds no identity provider (Chapter 999, P5).
 
    ```text
    config system saml
@@ -963,11 +963,11 @@ Before each lab, confirm the baseline: `get system status` on `faz-202` shows th
 
 5. Without an identity provider, apply the compensating control: leave SAML single sign-on off, and authenticate administrators with certificates (Lab 3.4) or RADIUS (Lab 3.1). The unit then makes and checks no SAML signature.
 
-**Positive test.** The `set ?` output of the first three contexts shows no inactivity option. With `status enable` (step 3, and step 4 if it runs), `set ?` in `config system saml` lists `signature-algorithm` and `digest-method`. `<LAB_ADMIN>` logs on to the GUI. Disable that administrator on `radius-201a`: the next logon to `faz-202` is refused, which is how the inactivity rule is enforced. With an identity provider, `<SSO_ADMIN>` logs on through SAML with an assertion signed with RSA-SHA256, and the identity provider records a signed request with a SHA-256 signature.
+**Positive test.** The `set ?` output of the first three contexts shows no inactivity option. With `status enable` (step 3, and step 4 if it runs), `set ?` in `config system saml` lists `signature-algorithm` and `digest-method`. `<LAB-ADMIN>` logs on to the GUI. Disable that administrator on `radius-201a`: the next logon to `faz-202` is refused, which is how the inactivity rule is enforced. With an identity provider, `<SSO-ADMIN>` logs on through SAML with an assertion signed with RSA-SHA256, and the identity provider records a signed request with a SHA-256 signature.
 
-**Negative test.** The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. With an identity provider, and after the positive test has shown that `<SSO_ADMIN>` logs on with a correctly signed assertion, so that a refusal shows the signature check and not a missing account, make it send an assertion without a signature: the unit refuses the logon. Then make it sign the assertion with RSA-SHA1, and record whether the unit refuses the logon: the CLI Reference has no option for the algorithm that the unit accepts on an assertion, so if it accepts the logon, the verification side of the requirement stays an open finding. Without an identity provider, the lab has no negative test for SAML: record that.
+**Negative test.** The unit never disables the local emergency account, however long it is idle. The lab cannot wait 35 days, so record this from the absence of the setting. With an identity provider, and after the positive test has shown that `<SSO-ADMIN>` logs on with a correctly signed assertion, so that a refusal shows the signature check and not a missing account, make it send an assertion without a signature: the unit refuses the logon. Then make it sign the assertion with RSA-SHA1, and record whether the unit refuses the logon: the CLI Reference has no option for the algorithm that the unit accepts on an assertion, so if it accepts the logon, the verification side of the requirement stays an open finding. Without an identity provider, the lab has no negative test for SAML: record that.
 
-**Evidence.** The `set ?` output of the four contexts and of SAML on in step 3, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, if SAML is used, the SAML settings and the account `<SSO_ADMIN>` from `show`, from `get system saml` the values of `signature-algorithm` and `digest-method`, which step 4 sets to their defaults, and the `set ?` output of step 4, and the two dispositions: an open finding with a compensating control for inactivity, and, for SAML signatures, met for the unit's requests by the settings of step 4, met for assertions only if the unit refused the SHA-1 assertion, or not applicable while SAML is off.
+**Evidence.** The `set ?` output of the four contexts and of SAML on in step 3, the refused logon of the disabled RADIUS administrator, the review procedure for the local account, if SAML is used, the SAML settings and the account `<SSO-ADMIN>` from `show`, from `get system saml` the values of `signature-algorithm` and `digest-method`, which step 4 sets to their defaults, and the `set ?` output of step 4, and the two dispositions: an open finding with a compensating control for inactivity, and, for SAML signatures, met for the unit's requests by the settings of step 4, met for assertions only if the unit refused the SHA-1 assertion, or not applicable while SAML is off.
 
 **Return to baseline.** Restore the `baseline-202` snapshot of `faz-202` (Lab 999.4), and enable the test administrator on `radius-201a` again.
 

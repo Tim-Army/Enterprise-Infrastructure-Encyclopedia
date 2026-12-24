@@ -408,10 +408,10 @@ the rollback puts `quarantine` back with `append`. Chapter 08 left `port1` with
 ### The FortiLink interface name
 
 Commands below are written for C2, where the FortiLink interface is `port3`. On
-C3 use `port4`, and on C1 `<FL_PORT>` (or `fortilink`), as in Chapter 04. The
+C3 use `port4`, and on C1 `<FL-PORT>` (or `fortilink`), as in Chapter 04. The
 NAC settings entry under `config switch-controller fortilink-settings` is named
 after the FortiLink interface (p. 186); Lab 9.1 records its name as
-`<FL_SETTINGS>`.
+`<FL-SETTINGS>`.
 
 ### The C2 budget and the lab-VLAN NO-GO
 
@@ -609,7 +609,7 @@ interface port17`, pp. 267–268). The endpoint commands follow `iperf(1)`
 ## Hands-On Lab
 
 **Shared prerequisites.** Chapter 08 complete (ADDENDUM 8 state):
-`<SWITCH_SN>` `Authorized/Up` at `10.255.1.2` with profile `fsw-174-prof` (on
+`<SWITCH-SN>` `Authorized/Up` at `10.255.1.2` with profile `fsw-174-prof` (on
 S3, `FSW-A`; `FSW-B` managed and in the MCLAG of Chapter 06); `port1` native
 `fsw-users` (endpoint A, DHCP, `discard-mode none`) and `port2` native `fsw-iot`
 (endpoint B, `10.174.43.20/24`), both with BPDU guard, no security policy, and
@@ -620,9 +620,9 @@ and B have `tcpdump`; install `iperf` on endpoint B for Lab 9.4 (`sudo apt
 install -y iperf`). Track 2: the Lab 2.2 pre-provisioning outcome and the
 stand-in entry `S248EPTF18000000` if that outcome allowed it. **Cost:** none.
 
-`FGT #` is the controller on any option. `<SWITCH_SN>` is your switch's serial
-number (on Track 2, `S248EPTF18000000`). `<IFACE>` and `<IFACE_B>` are endpoint
-A's and endpoint B's wired interfaces, and `<MAC_A>` and `<MAC_B>` their MAC
+`FGT #` is the controller on any option. `<SWITCH-SN>` is your switch's serial
+number (on Track 2, `S248EPTF18000000`). `<IFACE>` and `<IFACE-B>` are endpoint
+A's and endpoint B's wired interfaces, and `<MAC-A>` and `<MAC-B>` their MAC
 addresses in the colon form `ip -br link` prints (Lab 2.5). `port3` is the
 FortiLink interface on C2 (see Design Considerations for C1 and C3). Before the
 first change, back up the controller:
@@ -667,11 +667,11 @@ read-and-predict.
 
    In the `get` output, record `update-user-device` (the 7.6.0 default lists
    `mac-cache lldp dhcp-snooping l2-db l3-db`). In the device list, find
-   `<MAC_B>` and record the fields the controller shows for it, in particular
-   the hardware vendor, as `<B_VENDOR>` (empty is a valid result). Predict
+   `<MAC-B>` and record the fields the controller shows for it, in particular
+   the hardware vendor, as `<B-VENDOR>` (empty is a valid result). Predict
    whether a vendor appears. **Answer:** the documentation does not say what
    FortiOS derives for a Linux endpoint; record what happens. Lab 9.2 uses
-   `<B_VENDOR>` if it is not empty.
+   `<B-VENDOR>` if it is not empty.
 
 2. Read network-assisted device detection and, on S3, turn it on:
 
@@ -707,7 +707,7 @@ read-and-predict.
    FGT # show system interface onboarding
    ```
 
-   Record the entry name as `<FL_SETTINGS>` and its `onboarding-vlan`,
+   Record the entry name as `<FL-SETTINGS>` and its `onboarding-vlan`,
    `inactive-timer`, and `link-down-flush`. Predict the entry name. **Answer:**
    the FortiLink interface's name (`port3` on C2): the controller creates it
    when the first switch is discovered (p. 183). Predict `onboarding-vlan`.
@@ -719,7 +719,7 @@ read-and-predict.
 
    ```text
    FGT # config switch-controller fortilink-settings
-   edit <FL_SETTINGS>
+   edit <FL-SETTINGS>
    config nac-ports
    set onboarding-vlan "onboarding"
    end
@@ -744,7 +744,7 @@ read-and-predict.
    set description "Lab 9.1 endpoint B"
    set category device
    set status enable
-   set mac <MAC_B>
+   set mac <MAC-B>
    set switch-fortilink "port3"
    set switch-mac-policy "mac-iot-174"
    next
@@ -760,9 +760,9 @@ read-and-predict.
    ```
 
    ```text
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set access-mode nac
@@ -788,12 +788,12 @@ read-and-predict.
    FGT # diagnose switch-controller mac-device cache
    FSW # execute switch-controller get-nac-mac-cache
    FSW # show switch interface port2
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
-   Predict where `<MAC_B>` appears. **Answer:** in `nac known` with
+   Predict where `<MAC-B>` appears. **Answer:** in `nac known` with
    `MATCHED-NAC-POLICY nac-iot-174` and `MAC-POLICY-ACTION mac-iot-174`, last
-   switch `<SWITCH_SN>`, last port `port2`; not in `nac onboarding`; the switch's
+   switch `<SWITCH-SN>`, last port `port2`; not in `nac onboarding`; the switch's
    NAC cache shows it with VLAN 1743. Record whether the cache still shows an
    earlier line with VLAN 4089, what `show switch interface port2` prints for
    the native VLAN, and whether FortiOS changed `port2`'s `vlan` or VLAN lists
@@ -812,7 +812,7 @@ read-and-predict.
    FGT # diagnose switch-controller telemetry show mac-stats
    ```
 
-   After a minute of ping, `<MAC_B>` should show growing receive counters; only
+   After a minute of ping, `<MAC-B>` should show growing receive counters; only
    receive counters are reported, and the guide warns that accuracy is not
    guaranteed (p. 205). On an FS-248E pair (not in the guide's list), record
    whether the entry appears at all.
@@ -836,15 +836,15 @@ read-and-predict.
     FGT # diagnose firewall dynamic list
     ```
 
-    Within a NAC engine run, `nac-iot-addr-174` should list `<MAC_B>`
+    Within a NAC engine run, `nac-iot-addr-174` should list `<MAC-B>`
     (pp. 191, 194).
 
 11. Record endpoint A's current address (`ip -br addr show <IFACE>`) as
-    `<LEASE_A>`, then test from endpoint B:
+    `<LEASE-A>`, then test from endpoint B:
 
     ```bash
     # endpoint B
-    ping -c 3 <LEASE_A>
+    ping -c 3 <LEASE-A>
     ```
 
     Predict. **Answer:** it fails. `fsw-iot` and `fsw-users` are both in
@@ -878,7 +878,7 @@ read-and-predict.
     FGT # show firewall policy
     ```
 
-    Record the new policy's ID as `<P3_ID>`. Repeat step 11's ping: it works.
+    Record the new policy's ID as `<P3-ID>`. Repeat step 11's ping: it works.
     Then ping endpoint B from endpoint A (`ping -c 3 10.174.43.20`): it fails,
     because P3 has the NAC address only as its source.
 
@@ -940,7 +940,7 @@ not exist until a switch has been discovered, Chapter 03); if it does not, use
 `onboarding-vlan` with any existing FortiSwitch VLAN or skip step 5. If Lab 2.2's
 third outcome applies, run step 7's port block against `S248EPTF18000000`. Check
 the objects with `show user nac-policy`, `show switch-controller mac-policy`,
-and `show firewall policy <P3_ID>`. Skip the endpoint and switch steps.
+and `show firewall policy <P3-ID>`. Skip the endpoint and switch steps.
 
 **Track 2: read-and-predict.**
 
@@ -964,11 +964,11 @@ and `show firewall policy <P3_ID>`. Skip the endpoint and switch steps.
    to the onboarding VLAN (the negative test below checks this live).
 
 **Expected result:** Track 1: you recorded `update-user-device`, endpoint B's
-device-list entry and `<B_VENDOR>`, and network monitoring's behavior on your
+device-list entry and `<B-VENDOR>`, and network monitoring's behavior on your
 switch; `port2` in NAC mode briefly put endpoint B in VLAN 4089, then
 `nac-iot-174` moved it to `fsw-iot`, visible in `nac known` and in the switch's
 NAC cache; on S3 telemetry counted its packets; the dynamic address held
-`<MAC_B>`, and P3 let endpoint B, and only in that direction, ping endpoint A;
+`<MAC-B>`, and P3 let endpoint B, and only in that direction, ping endpoint A;
 the LAN segment predictions are answered. Track 2: the objects exist and the
 predictions are answered.
 
@@ -983,7 +983,7 @@ end
 ```
 
 Predict and observe: within about a minute endpoint B's ping to `10.174.43.1`
-stops, `<MAC_B>` moves from `nac known` to `nac onboarding`, and `diagnose
+stops, `<MAC-B>` moves from `nac known` to `nac onboarding`, and `diagnose
 firewall dynamic list` no longer lists it in `nac-iot-addr-174`. Set `status
 enable` again and record how long recovery takes. Track 2: prediction 3 is the
 negative test.
@@ -995,7 +995,7 @@ values you recorded (shown here as no onboarding VLAN and the 7.6.0 default
 
 ```text
 FGT # config firewall policy
-delete <P3_ID>
+delete <P3-ID>
 end
 FGT # config user nac-policy
 delete "nac-iot-174"
@@ -1005,7 +1005,7 @@ delete "nac-iot-addr-174"
 delete "fsw-users-net-174"
 end
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 set access-mode static
@@ -1018,7 +1018,7 @@ FGT # config switch-controller mac-policy
 delete "mac-iot-174"
 end
 FGT # config switch-controller fortilink-settings
-edit <FL_SETTINGS>
+edit <FL-SETTINGS>
 config nac-ports
 unset onboarding-vlan
 end
@@ -1033,7 +1033,7 @@ If step 7's `show` differed from the recorded lists afterward, put
 `quarantine` back with `append allowed-vlans "quarantine"` and `append
 untagged-vlans "quarantine"` under `port2`. Confirm that endpoint B reaches
 `10.174.43.1`, that `show firewall policy` lists only P1 and P2 (on C2, P3 is
-free again), and that `show switch-controller managed-switch <SWITCH_SN>` shows
+free again), and that `show switch-controller managed-switch <SWITCH-SN>` shows
 `port2` as Chapter 08 left it.
 
 **Lab verified by:** *pending*
@@ -1047,7 +1047,7 @@ the match on the controller and the result on the switch.
 
 **Platform notes:** Hands-on on C1 and C3 (and C2 with a lab-VLAN GO) with S1,
 S2, or S3 (on S3, `FSW-A`): dynamic port policies are chain in both columns.
-The vendor match (step 7) depends on Lab 9.1's `<B_VENDOR>`; the LLDP step (8)
+The vendor match (step 7) depends on Lab 9.1's `<B-VENDOR>`; the LLDP step (8)
 is optional and needs the `lldpd` package on endpoint B. An LLDP-MED phone is
 Chapter 10's subject. Track 2: the VLAN policy, the DPP, and the FortiLink
 interface setting run live; the port step runs on the stand-in only with Lab
@@ -1094,7 +1094,7 @@ interface setting run live; the port step runs on the stand-in only with Lab
    set description "endpoint B"
    set status enable
    set category device
-   set mac <MAC_B>
+   set mac <MAC-B>
    set vlan-policy "vlp-iot-174"
    set lldp-profile "fortivoice.fortilink"
    set qos-policy "voice-qos"
@@ -1111,7 +1111,7 @@ interface setting run live; the port step runs on the stand-in only with Lab
    FGT # show system interface port3
    FGT # config system interface
    edit "port3"
-   set switch-controller-dynamic <FL_SETTINGS>
+   set switch-controller-dynamic <FL-SETTINGS>
    next
    end
    ```
@@ -1120,7 +1120,7 @@ interface setting run live; the port step runs on the stand-in only with Lab
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set access-mode dynamic
@@ -1136,18 +1136,18 @@ interface setting run live; the port step runs on the stand-in only with Lab
 
    ```text
    FGT # diagnose switch-controller mac-device dynamic
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    FSW # show switch interface port2
    ```
 
-   Predict the `mac-device dynamic` line. **Answer:** `<MAC_B>`, your switch,
+   Predict the `mac-device dynamic` line. **Answer:** `<MAC-B>`, your switch,
    `port2`, dynamic port policy `dpp-174`, policy `ep-b-174` (the guide's
    example shows the same columns, p. 171). `port2` shows `matched-dpp-policy`
    with the rule, and on the switch its native VLAN is 1743 with the
    profile and QoS policy applied. Record the gap in the ping: the rule's
    `bounce-port-link` defaults to `enable`.
 
-7. Match by vendor instead of MAC address (skip if `<B_VENDOR>` was empty in
+7. Match by vendor instead of MAC address (skip if `<B-VENDOR>` was empty in
    Lab 9.1). The value must be the string the device list shows, at most 15
    characters:
 
@@ -1157,15 +1157,15 @@ interface setting run live; the port step runs on the stand-in only with Lab
    config policy
    edit "ep-b-174"
    unset mac
-   set hw-vendor "<B_VENDOR>"
+   set hw-vendor "<B-VENDOR>"
    next
    end
    next
    end
    ```
 
-   Bounce endpoint B's link (`sudo ip link set <IFACE_B> down && sudo ip link
-   set <IFACE_B> up`) and repeat step 6. Record whether the rule still matches;
+   Bounce endpoint B's link (`sudo ip link set <IFACE-B> down && sudo ip link
+   set <IFACE-B> up`) and repeat step 6. Record whether the rule still matches;
    the documentation lists the matchable values (p. 211) but not how FortiOS
    identifies a Linux endpoint.
 
@@ -1184,7 +1184,7 @@ interface setting run live; the port step runs on the stand-in only with Lab
    ```
 
    The switch lists endpoint B's system name on `port2`. Record whether the controller's device entry for
-   `<MAC_B>` now shows that host name: `update-user-device` includes `lldp`,
+   `<MAC-B>` now shows that host name: `update-user-device` includes `lldp`,
    but the guide documents LLDP-based detection only for voice devices
    (p. 164). Stop `lldpd` afterward (`sudo systemctl disable --now lldpd`).
 
@@ -1237,7 +1237,7 @@ end
 ```
 
 Predict and observe: after a minute `diagnose switch-controller mac-device
-dynamic` no longer lists `<MAC_B>`, and `matched-dpp-policy` is empty. The guide
+dynamic` no longer lists `<MAC-B>`, and `matched-dpp-policy` is empty. The guide
 does not say which VLAN an unmatched dynamic port falls back to; record `show
 switch interface port2` and whether endpoint B's ping works. Track 2:
 prediction 2 is the negative test.
@@ -1247,7 +1247,7 @@ restore the value recorded in step 4) and the policies:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 set access-mode static
@@ -1270,7 +1270,7 @@ delete "vlp-iot-174"
 end
 ```
 
-Check `port2` with `show switch-controller managed-switch <SWITCH_SN>`; if
+Check `port2` with `show switch-controller managed-switch <SWITCH-SN>`; if
 `quarantine` is missing from its lists, `append` it as in Lab 9.1. Confirm that
 endpoint B reaches `10.174.43.1`, and on endpoint B remove `lldpd` if you
 installed it (`sudo apt remove -y lldpd`).
@@ -1301,7 +1301,7 @@ switch to act on; the switch and endpoint steps are read-and-predict.
    FGT # get switch-controller global
    FGT # show system interface quarantine
    FGT # show system dhcp server
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
    Record `quarantine` (7.6.0 default `enable`), `quarantine-mode`
@@ -1329,7 +1329,7 @@ switch to act on; the switch and endpoint steps are read-and-predict.
 **Track 1, Part B — quarantine endpoint A:**
 
 3. On endpoint A, start a continuous ping to `10.174.41.1` and the address
-   watch (Implementation and Automation). Then quarantine `<MAC_A>`:
+   watch (Implementation and Automation). Then quarantine `<MAC-A>`:
 
    ```text
    FGT # config user quarantine
@@ -1337,7 +1337,7 @@ switch to act on; the switch and endpoint steps are read-and-predict.
    edit "qtn-174"
    set description "Lab 9.3 endpoint A"
    config macs
-   edit <MAC_A>
+   edit <MAC-A>
    set drop disable
    next
    end
@@ -1362,7 +1362,7 @@ switch to act on; the switch and endpoint steps are read-and-predict.
    FSW # diagnose switch mac-address list
    ```
 
-   Predict. **Answer:** VLAN 4093 lists `<MAC_A>` under `config member-by-mac`,
+   Predict. **Answer:** VLAN 4093 lists `<MAC-A>` under `config member-by-mac`,
    and the VLAN assignment list shows it in VLAN 4093 (pp. 268–269); the MAC
    table shows it on `port1` in VLAN 4093. Record the `Source` line the switch
    prints.
@@ -1396,7 +1396,7 @@ switch to act on; the switch and endpoint steps are read-and-predict.
    config targets
    edit "qtn-174"
    config macs
-   delete <MAC_A>
+   delete <MAC-A>
    end
    next
    end
@@ -1405,7 +1405,7 @@ switch to act on; the switch and endpoint steps are read-and-predict.
 
    Bounce endpoint A's link as in step 5. Endpoint A leases from `fsw-users`
    again and its ping to `10.174.41.1` works. `show switch vlan 4093` no longer
-   lists `<MAC_A>`.
+   lists `<MAC-A>`.
 
 **Track 1, Part D — bounce the link automatically:**
 
@@ -1420,7 +1420,7 @@ switch to act on; the switch and endpoint steps are read-and-predict.
    config targets
    edit "qtn-174"
    config macs
-   edit <MAC_A>
+   edit <MAC-A>
    set drop disable
    next
    end
@@ -1444,11 +1444,11 @@ switch to act on; the switch and endpoint steps are read-and-predict.
 **Track 1, Part F — quarantine with 802.1X MAC-based authentication (optional):**
 
 9. Apply Chapter 07's MAB-only policy to `port2`, check that endpoint B is
-   authorized, and quarantine `<MAC_B>`:
+   authorized, and quarantine `<MAC-B>`:
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set port-security-policy "mab-174"
@@ -1456,27 +1456,27 @@ switch to act on; the switch and endpoint steps are read-and-predict.
    end
    next
    end
-   FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port2
+   FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port2
    FGT # config user quarantine
    config targets
    edit "qtn-174"
    config macs
-   edit <MAC_B>
+   edit <MAC-B>
    set drop disable
    next
    end
    next
    end
    end
-   FGT # diagnose switch-controller switch-info 802.1X <SWITCH_SN> port2
+   FGT # diagnose switch-controller switch-info 802.1X <SWITCH-SN> port2
    FSW # diagnose switch 802-1x status port2
    ```
 
    Predict the second session output. **Answer:** `Quarantine VLAN (4093)
-   detection : Enable`, and the client table shows `<MAC_B>` with `4093` in its
+   detection : Enable`, and the client table shows `<MAC-B>` with `4093` in its
    `Quarantined` column, as in the guide's example (pp. 268–269); before the
    quarantine, the dynamic VLAN was 1743 from FreeRADIUS. The switch command's
-   port argument is optional (matched by hand). Then delete `<MAC_B>` from
+   port argument is optional (matched by hand). Then delete `<MAC-B>` from
    `qtn-174` as in step 6.
 
 **Track 1, Part G — quarantine-by-redirect (read-and-predict):**
@@ -1529,7 +1529,7 @@ Skip the endpoint and switch steps; Parts F and G are predictions.
 
 **Expected result:** Track 1: the starting values and the switch's view of
 VLAN 4093 are recorded; quarantining endpoint A stopped its traffic, the switch
-bound `<MAC_A>` to VLAN 4093, and after a renewal endpoint A leased from the
+bound `<MAC-A>` to VLAN 4093, and after a renewal endpoint A leased from the
 quarantine server; release, the automatic bounce, and `drop` behaved as
 predicted; in Part F the 802.1X session showed the quarantined MAC address. Track
 2: the entry and settings were built and the predictions are answered.
@@ -1564,7 +1564,7 @@ FGT # config switch-controller global
 set bounce-quarantined-link disable
 end
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 unset port-security-policy
@@ -1604,7 +1604,7 @@ steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set vlan "fsw-users"
@@ -1616,7 +1616,7 @@ steps are read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip addr add 10.174.41.20/24 dev <IFACE_B>
+   sudo ip addr add 10.174.41.20/24 dev <IFACE-B>
    ping -c 3 10.174.41.1
    ```
 
@@ -1638,7 +1638,7 @@ steps are read-and-predict.
 
    ```text
    FSW # get switch global
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
    Record `mclag-igmpsnooping-aware` on `FSW-A` and `FSW-B`. Predict.
@@ -1646,20 +1646,20 @@ steps are read-and-predict.
    the FortiSwitchOS 7.6.7 CLI Reference `disable` (p. 118), and the FortiOS
    7.6.0 option that pushes it, `mclag-igmp-snooping-aware`, defaults to
    `enable` (a missing line in `show` means the default). If either switch shows
-   `disable`, enable it from the controller for that switch (`<SWITCH_SN>` and
-   then `<FSWB_SN>`) and read again:
+   `disable`, enable it from the controller for that switch (`<SWITCH-SN>` and
+   then `<FSWB-SN>`) and read again:
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set mclag-igmp-snooping-aware enable
    next
    end
    ```
 
    Also record `igmp-snooping-flood-reports` and `mcast-snooping-flood-traffic`
-   on the ICL trunk (`show switch interface <ISL_PORT>` trunk name from Lab 6.3)
-   and the FortiLink trunk `<FL_TRUNK>`: the guide wants them enabled on the ICL
+   on the ICL trunk (`show switch interface <ISL-PORT>` trunk name from Lab 6.3)
+   and the FortiLink trunk `<FL-TRUNK>`: the guide wants them enabled on the ICL
    and disabled on ISL and FortiLink trunks (p. 85).
 
 4. Read the global settings on both sides:
@@ -1702,7 +1702,7 @@ steps are read-and-predict.
 
    ```text
    FSW # get switch igmp-snooping group
-   FGT # diagnose switch-controller switch-info igmp-snooping group <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info igmp-snooping group <SWITCH-SN>
    ```
 
    The capture shows endpoint A's membership reports (IGMPv3 by default on
@@ -1716,7 +1716,7 @@ steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config igmp-snooping
    set local-override enable
    set aging-time 150
@@ -1741,7 +1741,7 @@ steps are read-and-predict.
    next
    end
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config igmp-snooping
    config vlans
    edit "fsw-users"
@@ -1768,7 +1768,7 @@ steps are read-and-predict.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set mcast-snooping-flood-traffic enable
@@ -1846,7 +1846,7 @@ settings, then put `port2` and the endpoints back:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config igmp-snooping
 config vlans
 delete "fsw-users"
@@ -1880,13 +1880,13 @@ the FortiOS default and harmless without snooping. Then:
 # endpoint A
 sudo ip address del 233.252.0.174/32 dev <IFACE>
 # endpoint B
-sudo ip addr del 10.174.41.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.41.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 ```
 
 Confirm that `get switch igmp-snooping status` lists no snooping VLAN, that
 endpoint A reaches `10.174.41.1`, and that `show switch-controller
-managed-switch <SWITCH_SN>` shows `port1` and `port2` as Chapter 08 left them.
+managed-switch <SWITCH-SN>` shows `port1` and `port2` as Chapter 08 left them.
 Restore `fgt-pre-9-1-174.conf` only if something else differs.
 
 **Lab verified by:** *pending*

@@ -267,7 +267,7 @@ exactly. The agent then works through the playbook's steps:
    configured to meet one, or has no direct requirement, which renders as "No
    direct requirement; if unused, disable" with the named rule.
 4. **Commands.** One command cell per feature, statements separated by "; ",
-   placeholders in `<ANGLE_BRACKETS>`, and no raw pipe character in a cell.
+   placeholders in `<ANGLE-BRACKETS>`, and no raw pipe character in a cell.
    The verifier checks every command; failures are fixed or replaced with an
    honest "—" or "GUI:" entry. Requirements the product cannot meet with its
    own settings are documented as product limitations, each with a
@@ -678,6 +678,12 @@ proposed for a gap lab, unless a crosswalk row gives a command for it. On
 Volume CCI the script still proposes the same 48 requirements. The labs of
 the FortiAnalyzer and FortiManager volumes have not been run: each lab
 chapter carries a sign-off that is pending.
+
+### Placeholders with hyphens, 2026-12-24
+
+The placeholders of this volume now use hyphens in place of underscores, as in `<VLAN-ID>`,
+like the rest of the book. The change covers 3827 placeholders in 62 files, and changes no
+command. The older records of this chapter keep the form of their date.
 
 ## Validation and Troubleshooting
 

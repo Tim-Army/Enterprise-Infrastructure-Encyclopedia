@@ -534,8 +534,8 @@ demonstrates local device drift overriding expected behavior.
    stack:
 
    ```text
-   admin@panorama01# set devicegroups Branch-Offices devices <FIREWALL_SERIAL>
-   admin@panorama01# set template-stack Branch-Stack devices <FIREWALL_SERIAL>
+   admin@panorama01# set devicegroups Branch-Offices devices <FIREWALL-SERIAL>
+   admin@panorama01# set template-stack Branch-Stack devices <FIREWALL-SERIAL>
    admin@panorama01# commit
    ```
 

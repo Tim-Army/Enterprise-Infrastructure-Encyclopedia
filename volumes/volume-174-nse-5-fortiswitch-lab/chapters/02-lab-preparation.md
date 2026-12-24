@@ -83,7 +83,7 @@ DHCP on the `mgmt` and `internal` interfaces, auto topology (auto-network)
 enabled, FortiLink auto-discovery and CAPWAP discovery enabled, and FortiLAN
 Cloud enabled. The guide says that all ports are enabled for auto-discovery,
 and also gives a table of default auto-FortiLink ports per model (pp. 30–31);
-this chapter uses a port from that table for `<FSW_FL_PORT>`. The FortiLink
+this chapter uses a port from that table for `<FSW-FL-PORT>`. The FortiLink
 Guide (p. 41) states the precondition plainly: a switch that is not in its
 factory-default configuration must be reset with `execute factoryreset` before
 it is connected.
@@ -107,7 +107,7 @@ because it never manages a switch.
 | Factory reset | Yes (used unit) | No | No |
 | Firmware | Upgrade to FortiOS 7.6 along the supported path | Stay on 7.6.x (FGT-1 runs 7.6.2) | Stay on 7.6.x |
 | Registration | Register the serial in FortiCare to download firmware | Already licensed (evaluation) | Already licensed |
-| FortiLink port | `<FL_PORT>`: a free port, or the factory `fortilink` interface | `port3`, taken from VLAN 202 | New `port4` |
+| FortiLink port | `<FL-PORT>`: a free port, or the factory `fortilink` interface | `port3`, taken from VLAN 202 | New `port4` |
 | Physical path | Patch cable to the switch | Dedicated NIC with `vmbrFL`, or PCI passthrough | Same as C2 |
 | Policy and route budget | No cap | 3 policies, 3 routes, 3 interfaces | No cap |
 | Go/no-go test | Recommended smoke test | **Required** | Recommended smoke test |
@@ -134,12 +134,12 @@ and LLDP and would consume those frames, and FortiLink is meant to be a direct
 link (Chapter 01, Topology C2 and C3).
 
 The dedicated NIC must match the switch port you cable it to in media and
-speed. A 1 GbE RJ-45 NIC on a copper `<FSW_FL_PORT>` is the simplest match;
+speed. A 1 GbE RJ-45 NIC on a copper `<FSW-FL-PORT>` is the simplest match;
 check the switch model's datasheet before choosing an SFP or SFP+ port.
 
 ### Choosing the switch FortiLink port
 
-| Switch option | Default auto-FortiLink ports (FortiLink Guide 7.6.7, pp. 30–31) | Suggested `<FSW_FL_PORT>` |
+| Switch option | Default auto-FortiLink ports (FortiLink Guide 7.6.7, pp. 30–31) | Suggested `<FSW-FL-PORT>` |
 | --- | --- | --- |
 | S1 FS-108F, -POE, -FPOE | `port7`–`port10` | `port7` (or the port that matches your NIC's media) |
 | S2 FS-124F, -POE, -FPOE | `port21`–`port28` | `port21` (or the port that matches your NIC's media) |
@@ -206,7 +206,7 @@ the TFTP VM. Lab 12.6 restores from these files.
 **Capture the path state in one place.** On C2 and C3, this read-only check
 prints the bridge settings Lab 2.3 depends on and samples LLDP on both sides of
 the bridge. Save it on proxmox-1 as `/root/fl-path-check.sh` (replace
-`<NEW_NIC>` and the tap name; Proxmox names a VM's tap devices
+`<NEW-NIC>` and the tap name; Proxmox names a VM's tap devices
 `tap<VMID>i<N>`, so FGT-1's `net2` is `tap120i2` and `net3` is `tap120i3`).
 It needs `tcpdump` on the host (`apt install tcpdump` if it is missing):
 
@@ -214,7 +214,7 @@ It needs `tcpdump` on the host (`apt install tcpdump` if it is missing):
 #!/bin/sh
 # Read-only check of the FortiLink bridge on proxmox-1 (C2/C3, Option A).
 BR=vmbrFL
-NIC=<NEW_NIC>
+NIC=<NEW-NIC>
 TAP=tap120i2          # C2 port3 = net2; C3 port4 = net3 -> tap120i3
 for f in group_fwd_mask stp_state vlan_filtering; do
   printf '%s = %s\n' "$f" "$(cat /sys/class/net/$BR/bridge/$f)"
@@ -237,8 +237,8 @@ seconds; if your devices use a longer interval, raise it.
 | The switch never appears in `execute switch-controller get-conn-status` | No Layer 2 path; LLDP filtered by the bridge; the switch is not at factory defaults; wrong neighbor-detect method | Link lights; `fl-path-check.sh`; `execute factoryreset` on the switch; try `set fortilink-neighbor-detect fortilink` |
 | LLDP seen on the tap but not on the NIC (or the reverse) | `group_fwd_mask` is 0 | `cat /sys/class/net/vmbrFL/bridge/group_fwd_mask`; re-apply with `ifreload -a` |
 | Only one VLAN reaches FGT-1 | The vNIC still has `tag=`, or `vmbrFL` is VLAN-aware | `qm config 120 \| grep ^net`; `vlan_filtering` must be 0 |
-| The switch is Discovered but never Authorized/Up after authorization | Management session fails: no `fabric` access on the FortiLink interface, firmware incompatibility, or (C2) the evaluation license | `show system interface <FL_PORT>`; compatibility table; switch-side `execute switch-controller get-conn-status`; go/no-go fallbacks |
-| The switch has no `10.255.1.x` address | No DHCP server on the FortiLink interface | `show system dhcp server`; `execute dhcp lease-list <FL_PORT>` |
+| The switch is Discovered but never Authorized/Up after authorization | Management session fails: no `fabric` access on the FortiLink interface, firmware incompatibility, or (C2) the evaluation license | `show system interface <FL-PORT>`; compatibility table; switch-side `execute switch-controller get-conn-status`; go/no-go fallbacks |
+| The switch has no `10.255.1.x` address | No DHCP server on the FortiLink interface | `show system dhcp server`; `execute dhcp lease-list <FL-PORT>` |
 | TFTP image transfer fails | Wrong file name or path, no route, or the server is down | `execute ping 10.30.99.50`; file in `/tftpboot` on VM 140 |
 | `get system status` on the switch reports the firmware signature as invalid | Unsigned or interim image | Use a GA image from the support portal; `execute verify image primary` |
 | `diagnose test authserver` fails | Wrong secret, the FortiGate's source address is not a FreeRADIUS client, or (FortiOS 7.6.1 and later) Message-Authenticator handling | `freeradius -X` on `radius-174`; clients in `clients.conf` |
@@ -322,9 +322,9 @@ Nexus access port on VLAN 99 (switch firmware upgrade) and, for C1, two more
 (WAN on VLAN 99, services on VLAN 200). **Cost:** the hardware you chose in
 Chapter 01; a dedicated NIC for proxmox-1 on C2 and C3.
 
-Throughout, `FGT #` is the controller on any option and `<FL_PORT>` is its
-FortiLink port: `<FL_PORT>` on C1, `port3` on C2, `port4` on C3. Blocks written
-for `port3` apply to C3 with `port4` and to C1 with `<FL_PORT>`.
+Throughout, `FGT #` is the controller on any option and `<FL-PORT>` is its
+FortiLink port: `<FL-PORT>` on C1, `port3` on C2, `port4` on C3. Blocks written
+for `port3` apply to C3 with `port4` and to C1 with `<FL-PORT>`.
 
 ### Lab 2.1 — Prepare and baseline the controller
 
@@ -334,7 +334,7 @@ FortiLink port.
 
 **Platform notes:** Hands-on on every option and on Track 2 (the controller is
 the whole of Track 2). C1 adds a factory reset, a firmware upgrade, registration,
-and cabling of `<WAN_PORT>` and `<SVC_PORT>`. C2 measures the evaluation budget
+and cabling of `<WAN-PORT>` and `<SVC-PORT>`. C2 measures the evaluation budget
 and takes `port3` out of VLAN 202. C3 confirms the full license and adds `port4`.
 No switch is needed.
 
@@ -358,12 +358,12 @@ No switch is needed.
    FGT # execute factoryreset
    ```
 
-4. Cable `<WAN_PORT>` to a Nexus access port on VLAN 99 and give it its lab
+4. Cable `<WAN-PORT>` to a Nexus access port on VLAN 99 and give it its lab
    address, so the unit can reach the TFTP VM:
 
    ```text
    FGT # config system interface
-   edit <WAN_PORT>
+   edit <WAN-PORT>
    set mode static
    set ip 10.30.99.175 255.255.255.0
    set allowaccess ping https ssh
@@ -377,7 +377,7 @@ No switch is needed.
 
    ```text
    interface Ethernet1/<x>
-     description c1-fgt;<WAN_PORT>;vlan-99
+     description c1-fgt;<WAN-PORT>;vlan-99
      switchport access vlan 99
      spanning-tree port type edge
      no shutdown
@@ -389,7 +389,7 @@ No switch is needed.
 
    ```text
    FGT # execute ping 10.30.99.50
-   FGT # execute restore image tftp <FGT_IMAGE> 10.30.99.50
+   FGT # execute restore image tftp <FGT-IMAGE> 10.30.99.50
    ```
 
 6. Complete the addressing from Chapter 01: the default route, the services
@@ -402,11 +402,11 @@ No switch is needed.
    FGT # config router static
    edit 0
    set gateway 10.30.99.1
-   set device <WAN_PORT>
+   set device <WAN-PORT>
    next
    end
    FGT # config system interface
-   edit <SVC_PORT>
+   edit <SVC-PORT>
    set mode static
    set ip 10.200.0.175 255.255.255.0
    set allowaccess ping
@@ -414,7 +414,7 @@ No switch is needed.
    end
    ```
 
-7. Choose `<FL_PORT>`. Many desktop models ship with an interface named
+7. Choose `<FL-PORT>`. Many desktop models ship with an interface named
    `fortilink` (the FortiLink Guide's example is an aggregate with members `a`
    and `b`), and their LAN ports are members of a hardware switch (`lan` or
    `internal`). Look at both:
@@ -424,9 +424,9 @@ No switch is needed.
    FGT # show system virtual-switch
    ```
 
-   If the factory `fortilink` interface exists, use it as `<FL_PORT>`: it is
+   If the factory `fortilink` interface exists, use it as `<FL-PORT>`: it is
    Fortinet's recommended default type (FortiLink Guide 7.6.7, p. 23), and
-   later chapters read `<FL_PORT>` as `fortilink`. Otherwise pick a free
+   later chapters read `<FL-PORT>` as `fortilink`. Otherwise pick a free
    physical port (FortiLink is supported on every Ethernet port except HA and
    MGMT ports, p. 25) and remove it from the hardware switch:
 
@@ -434,7 +434,7 @@ No switch is needed.
    FGT # config system virtual-switch
    edit lan
    config port
-   delete <FL_PORT>
+   delete <FL-PORT>
    end
    end
    ```
@@ -482,10 +482,10 @@ No switch is needed.
    FGT # show system dhcp server
    FGT # diagnose sys cmdb refcnt show system.interface.name port3
    FGT # config firewall policy
-   delete <VLAN202_POLICY_ID>
+   delete <VLAN202-POLICY-ID>
    end
    FGT # config system dhcp server
-   delete <VLAN202_DHCP_ID>
+   delete <VLAN202-DHCP-ID>
    end
    ```
 
@@ -500,7 +500,7 @@ No switch is needed.
    ```bash
    # on proxmox-1
    qm config 120 | grep ^net
-   qm set 120 --net2 <MODEL>=<PORT3_MAC>,bridge=vmbr2,tag=202,link_down=1
+   qm set 120 --net2 <MODEL>=<PORT3-MAC>,bridge=vmbr2,tag=202,link_down=1
    ```
 
    `port3` stays on `vmbr2` with its link down until Lab 2.3 moves it to the
@@ -545,7 +545,7 @@ No switch is needed.
 
 **Expected result:** The controller runs FortiOS 7.6, its serial number and
 license are recorded, a baseline backup is on VM 140, and the FortiLink port is
-reserved: `<FL_PORT>` free on C1, `port3` free of VLAN 202 references with its
+reserved: `<FL-PORT>` free on C1, `port3` free of VLAN 202 references with its
 link down on C2, `port4` present on C3. On C2, the budget table shows at most
 one policy and one route in use.
 
@@ -554,7 +554,7 @@ FGT-1. It fails, which shows that VLAN 202 is out of service as Chapter 01
 planned:
 
 ```text
-FGT # execute ping <TEST202_IP>
+FGT # execute ping <TEST202-IP>
 ```
 
 On C1, run `execute restore image tftp` with a file name that is not on the
@@ -576,7 +576,7 @@ sure it serves DHCP to switches, and test whether FortiOS accepts per-port
 configuration for a switch that has never connected.
 
 **Platform notes:** Hands-on on every option and on Track 2. The commands are
-the same everywhere; only the port name changes (`<FL_PORT>` on C1, `port3` on
+the same everywhere; only the port name changes (`<FL-PORT>` on C1, `port3` on
 C2, `port4` on C3). On C1 with the factory `fortilink` interface, edit
 `fortilink` instead and skip `set alias`. On Track 2 the port has no link, so
 nothing is discovered. The FortiLink Guide (p. 22) says to finish this
@@ -744,14 +744,14 @@ FortiGate transmitting. Track 2: read-and-predict.
 
 **Track 1 — C1:**
 
-1. Cable `<FL_PORT>` to `<FSW_FL_PORT>` on the switch (Design Considerations
-   gives `<FSW_FL_PORT>` per model). For the factory `fortilink` aggregate, cable
+1. Cable `<FL-PORT>` to `<FSW-FL-PORT>` on the switch (Design Considerations
+   gives `<FSW-FL-PORT>` per model). For the factory `fortilink` aggregate, cable
    one of its members.
 2. Check the link:
 
    ```text
    FGT # get system interface physical
-   FGT # diagnose hardware deviceinfo nic <FL_PORT>
+   FGT # diagnose hardware deviceinfo nic <FL-PORT>
    ```
 
 **Track 1 — C2 and C3, common steps:**
@@ -765,7 +765,7 @@ FortiGate transmitting. Track 2: read-and-predict.
    lspci -nn | grep -i ethernet
    ```
 
-2. Cable the new NIC to `<FSW_FL_PORT>` on the switch.
+2. Cable the new NIC to `<FSW-FL-PORT>` on the switch.
 
 **Track 1 — Option A, the `vmbrFL` bridge:**
 
@@ -774,12 +774,12 @@ FortiGate transmitting. Track 2: read-and-predict.
    `group_fwd_mask`:
 
    ```text
-   auto <NEW_NIC>
-   iface <NEW_NIC> inet manual
+   auto <NEW-NIC>
+   iface <NEW-NIC> inet manual
 
    auto vmbrFL
    iface vmbrFL inet manual
-       bridge-ports <NEW_NIC>
+       bridge-ports <NEW-NIC>
        bridge-stp off
        bridge-fd 0
        post-up echo 16384 > /sys/class/net/vmbrFL/bridge/group_fwd_mask
@@ -798,8 +798,8 @@ FortiGate transmitting. Track 2: read-and-predict.
    ```bash
    # on proxmox-1
    ifreload -a
-   qm set 120 --net2 <MODEL>=<PORT3_MAC>,bridge=vmbrFL     # C2: port3
-   qm set 120 --net3 <MODEL>=<PORT4_MAC>,bridge=vmbrFL     # C3: port4
+   qm set 120 --net2 <MODEL>=<PORT3-MAC>,bridge=vmbrFL     # C2: port3
+   qm set 120 --net3 <MODEL>=<PORT4-MAC>,bridge=vmbrFL     # C3: port4
    qm config 120 | grep ^net
    ```
 
@@ -847,7 +847,7 @@ FortiGate transmitting. Track 2: read-and-predict.
    # on proxmox-1
    qm shutdown 120
    qm set 120 --delete net2          # C2 only
-   qm set 120 -hostpci0 <PCI_ADDR>
+   qm set 120 -hostpci0 <PCI-ADDR>
    qm start 120
    ```
 
@@ -878,7 +878,7 @@ FortiGate transmitting. Track 2: read-and-predict.
    switch's FortiLink port carries no VLAN 202. That is why Chapter 01 requires
    an untagged vNIC on a bridge that is not VLAN-aware.
 
-**Expected result:** C1: `<FL_PORT>` shows link up. Option A: `group_fwd_mask =
+**Expected result:** C1: `<FL-PORT>` shows link up. Option A: `group_fwd_mask =
 16384`, `stp_state = 0`, `vlan_filtering = 0`; LLDP frames appear on both the tap
 device and the NIC; with the switch cabled, BPDUs reach the tap. Option B: the
 NIC appears in FortiOS as `port3` (C2) or `port4` (C3).
@@ -895,7 +895,7 @@ echo 0 > /sys/class/net/vmbrFL/bridge/group_fwd_mask
 echo 16384 > /sys/class/net/vmbrFL/bridge/group_fwd_mask
 ```
 
-On C1, unplug the cable: `get system interface physical` shows `<FL_PORT>`
+On C1, unplug the cable: `get system interface physical` shows `<FL-PORT>`
 down.
 
 **Rollback:** On C2, move `net2` back to `bridge=vmbr2,tag=202` (or remove
@@ -937,7 +937,7 @@ recommended smoke test on C1 and C3. Models with a dedicated management port use
    FSW # get hardware status
    ```
 
-   Note `Version`, `Serial-Number` (this is `<SWITCH_SN>`), `Firmware
+   Note `Version`, `Serial-Number` (this is `<SWITCH-SN>`), `Firmware
    Signature`, and `Model name`.
 
 3. Reset a used switch to factory defaults. It reboots, and you set the admin
@@ -987,7 +987,7 @@ recommended smoke test on C1 and C3. Models with a dedicated management port use
 
    ```text
    FSW # execute ping 10.30.99.50
-   FSW # execute restore image tftp <FSW_IMAGE> 10.30.99.50
+   FSW # execute restore image tftp <FSW-IMAGE> 10.30.99.50
    ```
 
 7. After the reboot, check the version, the signature, and the stored image:
@@ -1021,14 +1021,14 @@ recommended smoke test on C1 and C3. Models with a dedicated management port use
 
 **Track 1 — the FortiLink go/no-go test:**
 
-1. Cable `<FSW_FL_PORT>` to the controller's FortiLink path (Lab 2.3). Within a
+1. Cable `<FSW-FL-PORT>` to the controller's FortiLink path (Lab 2.3). Within a
    few minutes the switch appears as discovered:
 
    ```text
    FGT # execute switch-controller get-conn-status
    ```
 
-   Look for `<SWITCH_SN>` with STATUS `Discovered/Down` and FLAG `2`.
+   Look for `<SWITCH-SN>` with STATUS `Discovered/Down` and FLAG `2`.
 
 2. Authorize it. The switch reboots in FortiLink mode (FortiLink Guide 7.6.7,
    p. 41; p. 14 of the same guide says no restart is needed, so record whether
@@ -1036,7 +1036,7 @@ recommended smoke test on C1 and C3. Models with a dedicated management port use
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set fsw-wan1-admin enable
    next
    end
@@ -1100,13 +1100,13 @@ recommended smoke test on C1 and C3. Models with a dedicated management port use
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    set fsw-wan1-admin disable
    next
    end
    FSW # execute factoryreset
    FGT # config switch-controller managed-switch
-   delete <SWITCH_SN>
+   delete <SWITCH-SN>
    end
    ```
 
@@ -1128,7 +1128,7 @@ Firmware Signature: invalid
    lab uses a GA FortiSwitchOS 7.6.x image whose signature verifies. The model
    (FS-124E) is not one of S1–S3 either, although it shares the **1xxE, 1xxF**
    column of the feature matrix.
-2. Predict the value you would use in `edit <SWITCH_SN>` to authorize it.
+2. Predict the value you would use in `edit <SWITCH-SN>` to authorize it.
    **Answer:** `S124EN4N17002351`, the `Serial-Number` field, which is also the
    factory host name in the prompt.
 3. A switch was authorized on a controller and is now healthy. Predict its
@@ -1194,7 +1194,7 @@ Track 1.
            - to: default
              via: 10.200.0.1
          nameservers:
-           addresses: [<DNS_SERVER>]
+           addresses: [<DNS-SERVER>]
    ```
 
    ```bash
@@ -1211,15 +1211,15 @@ Track 1.
    ```text
    client fgt-1 {
        ipaddr = 10.200.0.1
-       secret = <RADIUS_SECRET>
+       secret = <RADIUS-SECRET>
    }
    client c1-svc {
        ipaddr = 10.200.0.175
-       secret = <RADIUS_SECRET>
+       secret = <RADIUS-SECRET>
    }
    client fortilink-174 {
        ipaddr = 10.255.1.0/24
-       secret = <RADIUS_SECRET>
+       secret = <RADIUS-SECRET>
    }
    ```
 
@@ -1228,7 +1228,7 @@ Track 1.
    file's own example:
 
    ```text
-   labuser Cleartext-Password := "<LAB_PASSWORD>"
+   labuser Cleartext-Password := "<LAB-PASSWORD>"
    ```
 
 5. Restart the service and test locally. The stock `clients.conf` defines a
@@ -1236,7 +1236,7 @@ Track 1.
 
    ```bash
    sudo systemctl restart freeradius
-   radtest labuser '<LAB_PASSWORD>' 127.0.0.1 10 testing123
+   radtest labuser '<LAB-PASSWORD>' 127.0.0.1 10 testing123
    ```
 
 6. Point the controller at the server and test it. The argument order (server,
@@ -1247,10 +1247,10 @@ Track 1.
    FGT # config user radius
    edit "radius-174"
    set server "10.200.0.174"
-   set secret <RADIUS_SECRET>
+   set secret <RADIUS-SECRET>
    next
    end
-   FGT # diagnose test authserver radius radius-174 pap labuser <LAB_PASSWORD>
+   FGT # diagnose test authserver radius radius-174 pap labuser <LAB-PASSWORD>
    ```
 
    FortiOS 7.6.1 changed how FortiOS handles the RADIUS Message-Authenticator
@@ -1323,15 +1323,15 @@ Track 1.
    ```
 
    On C1, build the same objects and the same policy with `srcintf
-   "<FL_PORT>"`, `dstintf "<SVC_PORT>"`, and source NAT, so that replies from
+   "<FL-PORT>"`, `dstintf "<SVC-PORT>"`, and source NAT, so that replies from
    the VLAN 200 hosts come back to `10.200.0.175` instead of going to FGT-1:
 
    ```text
    FGT # config firewall policy
    edit 0
    set name "P2-fortilink-services"
-   set srcintf "<FL_PORT>"
-   set dstintf "<SVC_PORT>"
+   set srcintf "<FL-PORT>"
+   set dstintf "<SVC-PORT>"
    set srcaddr "all"
    set dstaddr "radius-174" "ubuntu-ws"
    set action accept
@@ -1363,10 +1363,10 @@ arriving but failing its authenticator check. Restore the correct secret:
 ```text
 FGT # config user radius
 edit "radius-174"
-set secret <WRONG_SECRET>
+set secret <WRONG-SECRET>
 next
 end
-FGT # diagnose test authserver radius radius-174 pap labuser <LAB_PASSWORD>
+FGT # diagnose test authserver radius radius-174 pap labuser <LAB-PASSWORD>
 ```
 
 **Rollback:** Delete P2, `lab-svc-174`, the two address objects, and

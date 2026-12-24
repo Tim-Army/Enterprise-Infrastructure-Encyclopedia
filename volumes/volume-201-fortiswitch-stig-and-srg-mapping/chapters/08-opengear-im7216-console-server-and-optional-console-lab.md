@@ -311,7 +311,7 @@ Press Enter at the console. The FortiSwitchOS login prompt appears. Log in, run 
    client og-201 {
        ipaddr = 10.200.0.13
        ipv6addr = fd00:db8:201::d
-       secret = <KEY_OG>
+       secret = <KEY-OG>
        shortname = og-201
    }
    ```
@@ -357,7 +357,7 @@ Press Enter at the console. The FortiSwitchOS login prompt appears. Log in, run 
 **Positive test.** The console server's time matches `ntp-201a` (compare `date -u` on both), and the status page shows the NTP server as in use. Open and close a session on port 1: `/var/log/lab201/` on `syslog-201a` holds the login, logout, and console lines. From `nms-201`:
 
 ```text
-snmpwalk -v3 -l authPriv -u <SNMP_USER> -a SHA -A <AUTH_KEY> -x AES -X <PRIV_KEY> 10.200.0.13 system
+snmpwalk -v3 -l authPriv -u <SNMP-USER> -a SHA -A <AUTH-KEY> -x AES -X <PRIV-KEY> 10.200.0.13 system
 ```
 
 The walk returns the system group. Also walk the power-supply table (the 5.5.3 release notes record a fix so `ogPowerSupplyTable` returns supply status). Then trigger an event that sends a trap (for example, set an Auto-Response with an SNMP trap action on a serial pattern or a login) and confirm `snmptrapd` on `nms-201` receives it.

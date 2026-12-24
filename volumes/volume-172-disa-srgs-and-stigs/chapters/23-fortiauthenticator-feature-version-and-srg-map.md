@@ -205,7 +205,7 @@ the column this way:
   parentheses names the fields to set.
 - Commands run on the FortiAuthenticator CLI, over SSH or the console.
   Statements are separated by `;` to fit in a table cell; on the CLI,
-  enter each one on its own line. Values in `<ANGLE_BRACKETS>` are
+  enter each one on its own line. Values in `<ANGLE-BRACKETS>` are
   placeholders for your own values.
 - For **"No direct requirement"** rows, the entry shown is where the
   feature is turned off when it is unused. A dash (**—**) means there is
@@ -506,7 +506,7 @@ The last column lists the IDs from *FortiAuthenticator prerequisites*.
 | --- | --- | --- | --- | --- | --- |
 | Core: Management access | Administrative access on each network interface (SSH, SNMP, Web Interface, RESTful API, and Security Fabric) | 6.6.0 or earlier | NDM `SRG-APP-000142-NDM-000245`; NDM `SRG-APP-000408-NDM-000314`; NDM `SRG-APP-000880-NDM-000290`; AAA `SRG-APP-000516-AAA-000630` | GUI: System > Network > Interfaces (Access Rights, Admin access: Web Interface and SSH only on the interface connected to the management network; SNMP, RESTful API, and Security Fabric only where they are used) | — |
 | Core: Management access | Services that each interface answers (HTTPS, HTTP, RADIUS, RADSEC, TACACS+, LDAP, LDAPS, FSSO, OCSP, Syslog, SAML IdP, and the web service paths under HTTPS and HTTP) | 6.6.0 or earlier | AAA `SRG-APP-000142-AAA-000680`; AAA `SRG-APP-000141-AAA-000670`; AAA `SRG-APP-000142-AAA-000020`; NDM `SRG-APP-000142-NDM-000245` | GUI: System > Network > Interfaces (Access Rights, Services: only the services in use, on the interfaces that serve them; LDAP and HTTP off unless a documented need exists) | — |
-| Core: Management access | Initial interface address and administrative access from the CLI (port1 by default) | 6.6.0 or earlier | NDM `SRG-APP-000142-NDM-000245`; NDM `SRG-APP-000408-NDM-000314` | `config system interface`; `edit port1`; `set ip <IP_ADDRESS>/<NETMASK>`; `set allowaccess https-gui https-api ssh`; `next`; `end` | — |
+| Core: Management access | Initial interface address and administrative access from the CLI (port1 by default) | 6.6.0 or earlier | NDM `SRG-APP-000142-NDM-000245`; NDM `SRG-APP-000408-NDM-000314` | `config system interface`; `edit port1`; `set ip <IP-ADDRESS>/<NETMASK>`; `set allowaccess https-gui https-api ssh`; `next`; `end` | — |
 | Core: Management access | Require strong cryptography for administrative access (TLS 1.2 and TLS 1.3 cipher suites only) | 6.6.0 or earlier | NDM `SRG-APP-000412-NDM-000331`; NDM `SRG-APP-000411-NDM-000330`; NDM `SRG-APP-000179-NDM-000265`; NDM `SRG-APP-000172-NDM-000259`; AAA `SRG-APP-000172-AAA-000520` | GUI: System > Administration > System Access (Require strong cryptography: enabled) | — |
 | Core: Management access | HTTPS certificate for the GUI and HTTP Strict Transport Security (HSTS) | 6.6.0 or earlier | NDM `SRG-APP-000516-NDM-000344`; NDM `SRG-APP-000412-NDM-000331` | GUI: System > Administration > System Access (HTTPS Certificate: a DoD-issued server certificate; HSTS enabled) | P1 |
 | Core: Management access | Pre-authentication warning message (logon banner) | 6.6.0 or earlier | NDM `SRG-APP-000068-NDM-000215`; NDM `SRG-APP-000069-NDM-000216` | GUI: System > Administration > System Access (Warning message before authentication: enabled); GUI: System > Administration > Replacement Messages (the Standard Mandatory DoD Notice and Consent Banner in the pre-authentication messages under Authentication) | — |

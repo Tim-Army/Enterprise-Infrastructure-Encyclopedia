@@ -158,7 +158,7 @@ aws cloudformation create-stack \
   --stack-name cortex-cloud-onboarding \
   --template-url https://cortex-cloud-templates.paloaltonetworks.com/aws-onboarding.yaml \
   --capabilities CAPABILITY_NAMED_IAM \
-  --parameters ParameterKey=ExternalId,ParameterValue=<CORTEX_EXTERNAL_ID>
+  --parameters ParameterKey=ExternalId,ParameterValue=<CORTEX-EXTERNAL-ID>
 ```
 
 After the stack completes, register the account in Cortex Cloud with the
@@ -218,7 +218,7 @@ narrower `check` scope, then tighten both over time.
 ```bash
 twistcli images scan \
   --address https://cortex-cloud-compute.paloaltonetworks.com \
-  --user <API_USER> --password <API_PASSWORD> \
+  --user <API-USER> --password <API-PASSWORD> \
   acme/branch-app:1.4.2
 ```
 

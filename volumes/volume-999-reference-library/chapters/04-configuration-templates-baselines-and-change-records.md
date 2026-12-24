@@ -97,7 +97,7 @@ platform in this encyclopedia.
 
 | Convention | Meaning | Example |
 | --- | --- | --- |
-| `<UPPER_SNAKE_CASE>` | A required, human-supplied value with no safe default | `<VLAN_ID>`, `<HOSTNAME>` |
+| `<UPPER-SNAKE-CASE>` | A required, human-supplied value with no safe default | `<VLAN-ID>`, `<HOSTNAME>` |
 | `{{ jinja_variable }}` | An Ansible/Jinja2-rendered value, typically sourced from inventory or a vars file | `{{ ntp_server_primary }}` |
 | `${terraform_variable}` / `var.name` | A Terraform input variable | `var.instance_type` |
 | `# TODO:` | A template section intentionally left for environment-specific completion, flagged for review before use | `# TODO: confirm subnet CIDR with network team` |
@@ -131,7 +131,7 @@ ntp_servers:
 interface <INTERFACE>
  description <DESCRIPTION>
  switchport mode access
- switchport access vlan <VLAN_ID>
+ switchport access vlan <VLAN-ID>
  spanning-tree portfast
  spanning-tree bpduguard enable
 !

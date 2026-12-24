@@ -298,8 +298,8 @@ policies, so no slot is used:
 
 | Slot | Before this chapter | After Lab 4.1 |
 | --- | --- | --- |
-| P1 | FGT-1's VLAN 200 internet policy, `port2` to `port1` (C2 and C3), if kept | Sources `port2` and `FSW-LAN`. On C1, where Chapter 02 built no internet policy, Lab 4.1 creates `P1-fsw-lan-internet` (`FSW-LAN` to `<WAN_PORT>`, NAT) |
-| P2 | `P2-fortilink-services`, `port3` to `port2`, service `lab-svc-174` | Sources `port3` (`<FL_PORT>`, `port4`) and `FSW-LAN` |
+| P1 | FGT-1's VLAN 200 internet policy, `port2` to `port1` (C2 and C3), if kept | Sources `port2` and `FSW-LAN`. On C1, where Chapter 02 built no internet policy, Lab 4.1 creates `P1-fsw-lan-internet` (`FSW-LAN` to `<WAN-PORT>`, NAT) |
+| P2 | `P2-fortilink-services`, `port3` to `port2`, service `lab-svc-174` | Sources `port3` (`<FL-PORT>`, `port4`) and `FSW-LAN` |
 | P3 | Free | Free |
 
 Two details of P1 on C2 and C3. If P1's source address is not `all` (for
@@ -322,7 +322,7 @@ Chapter 10 decides how the tenant VDOM uses it.
 | `port2` | Endpoint B; native `fsw-iot`; allowed list as found | Lab 4.2 |
 | `port3`, `port4` | Back to their defaults (the LAG of Lab 4.3 is removed) | Lab 4.3 |
 | `port5`, `port6` | Untouched (loop cable, Chapter 05) | — |
-| `<FSW_FL_PORT>` | Untouched | — |
+| `<FSW-FL-PORT>` | Untouched | — |
 
 `port3` and `port4` carry the temporary LAG because no later lab uses them while
 the switch is managed (Chapter 11 uses `port3` for management only after the
@@ -349,14 +349,14 @@ The labs are the implementation. Three habits help.
 because `set allowed-vlans` replaces a list and the default list matters:
 
 ```text
-FGT # show switch-controller managed-switch <SWITCH_SN>
+FGT # show switch-controller managed-switch <SWITCH-SN>
 ```
 
 **Check both ends.** The controller shows what it intends; the switch shows what
 it received:
 
 ```text
-FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port1
+FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port1
 FSW # diagnose switch physical-ports summary port1
 FSW # diagnose switch vlan list 1741
 ```
@@ -377,8 +377,8 @@ Reference. The Linux commands use `iproute2` (`ip-link(8)`, `ip-address(8)`).
 | Symptom | Likely cause | Check |
 | --- | --- | --- |
 | `Maximum number of entries has been reached.` when you create a VLAN interface | The evaluation's interface cap (C2) | Record the NO-GO; see Design Considerations |
-| The zone refuses a VLAN interface | The interface is already in a policy or another zone | `diagnose sys cmdb refcnt show system.interface.name <VLAN_IF>`; build the zone before the policies |
-| Endpoint A gets no DHCP lease | `port1` native VLAN not `fsw-users`; no DHCP server on `fsw-users`; the switch is not `Authorized/Up` | `show switch-controller managed-switch <SWITCH_SN>`; `show system dhcp server`; `execute dhcp lease-list fsw-users` |
+| The zone refuses a VLAN interface | The interface is already in a policy or another zone | `diagnose sys cmdb refcnt show system.interface.name <VLAN-IF>`; build the zone before the policies |
+| Endpoint A gets no DHCP lease | `port1` native VLAN not `fsw-users`; no DHCP server on `fsw-users`; the switch is not `Authorized/Up` | `show switch-controller managed-switch <SWITCH-SN>`; `show system dhcp server`; `execute dhcp lease-list fsw-users` |
 | A tagged VLAN does not reach the endpoint | The VLAN is not in the port's `allowed-vlans`; the endpoint's VLAN subinterface has the wrong ID | `diagnose switch physical-ports summary port1` on the switch; `ip -d link show` on the endpoint |
 | Quarantine stops working on a port after a VLAN change | `set allowed-vlans` replaced the list and removed `quarantine` | Restore the recorded list; use `append` next time |
 | A LAG stays down, members `BLOCK` | The endpoint is not running LACP, or runs it on different ports | `diagnose switch trunk list lag-174` on the switch; the endpoint's bond state |
@@ -463,7 +463,7 @@ Reference. The Linux commands use `iproute2` (`ip-link(8)`, `ip-address(8)`).
 
 ## Hands-On Lab
 
-**Shared prerequisites.** Chapter 03 complete: `<SWITCH_SN>` `Authorized/Up` at
+**Shared prerequisites.** Chapter 03 complete: `<SWITCH-SN>` `Authorized/Up` at
 `10.255.1.2` with description `FSW-A lab-174` and profile `fsw-174-prof` (on S3,
 `FSW-A` only); templates and auto-created VLANs at their defaults; P1 (if kept)
 and P2 in place; the TFTP VM 140 at `10.30.99.50`. Endpoint A (Linux) cabled to
@@ -474,8 +474,8 @@ that outcome allowed it. **Cost:** none beyond earlier chapters; a USB Ethernet
 adapter if endpoint A has one port.
 
 As in earlier chapters, `FGT #` is the controller on any option, and blocks
-written for `port3` apply to C3 with `port4` and to C1 with `<FL_PORT>` (the
-factory `fortilink` interface if you used it). `<SWITCH_SN>` is your switch's
+written for `port3` apply to C3 with `port4` and to C1 with `<FL-PORT>` (the
+factory `fortilink` interface if you used it). `<SWITCH-SN>` is your switch's
 serial number; on Track 2 it is `S248EPTF18000000`. `<IFACE>` is the endpoint's
 wired interface (`ip -br link` shows it). Before the first change, back up the
 controller:
@@ -493,7 +493,7 @@ the zone to the sources of P1 and P2.
 **Platform notes:** Hands-on on C1 and C3 with S1, S2, or S3, and on Track 2 (it
 is all controller configuration). On C2, steps 1–2 are a go/no-go test for the
 evaluation's interface cap; after a NO-GO, follow Design Considerations. The
-parent interface is `<FL_PORT>` (or `fortilink`) on C1, `port3` on C2, `port4`
+parent interface is `<FL-PORT>` (or `fortilink`) on C1, `port3` on C2, `port4`
 on C3. P1 differs by option: C1 creates it, C2 and C3 extend FGT-1's existing
 one. No switch port changes yet.
 
@@ -506,7 +506,7 @@ one. No switch port changes yet.
    FGT # show firewall policy
    ```
 
-   Record the IDs of P1 (if kept) and P2 as `<P1_ID>` and `<P2_ID>`, and P1's
+   Record the IDs of P1 (if kept) and P2 as `<P1-ID>` and `<P2-ID>`, and P1's
    `srcaddr` and `nat` settings.
 
 2. Create the first VLAN interface alone. On C2 this is the cap test:
@@ -610,7 +610,7 @@ one. No switch port changes yet.
 
    ```text
    FGT # config firewall policy
-   edit <P2_ID>
+   edit <P2-ID>
    append srcintf "FSW-LAN"
    next
    end
@@ -627,7 +627,7 @@ one. No switch port changes yet.
    next
    end
    FGT # config firewall policy
-   edit <P1_ID>
+   edit <P1-ID>
    append srcintf "FSW-LAN"
    append srcaddr "fsw-lan-174"
    next
@@ -644,7 +644,7 @@ one. No switch port changes yet.
    edit 0
    set name "P1-fsw-lan-internet"
    set srcintf "FSW-LAN"
-   set dstintf "<WAN_PORT>"
+   set dstintf "<WAN-PORT>"
    set srcaddr "all"
    set dstaddr "all"
    set action accept
@@ -656,7 +656,7 @@ one. No switch port changes yet.
    end
    ```
 
-   On C1, step 6 used `<FL_PORT>`'s policy; the commands are the same.
+   On C1, step 6 used `<FL-PORT>`'s policy; the commands are the same.
 
 8. Review the result:
 
@@ -761,10 +761,10 @@ the port settings on the stand-in entry only if Lab 2.2's third outcome
 
 1. Read `port1` and `port2` as they are now. Record each port's `vlan`,
    `allowed-vlans`, and `untagged-vlans`; record the default VLAN's name as
-   `<DEFAULT_VLAN>` and the allowed list as `<PORT1_ALLOWED>`:
+   `<DEFAULT-VLAN>` and the allowed list as `<PORT1-ALLOWED>`:
 
    ```text
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
    Before you read, predict the allowed and untagged lists. **Answer:** the
@@ -776,7 +776,7 @@ the port settings on the stand-in entry only if Lab 2.2's third outcome
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set description "endpoint A"
@@ -827,7 +827,7 @@ the port settings on the stand-in entry only if Lab 2.2's third outcome
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    append allowed-vlans "fsw-voice"
@@ -870,10 +870,10 @@ the port settings on the stand-in entry only if Lab 2.2's third outcome
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
-   set allowed-vlans <PORT1_ALLOWED>
+   set allowed-vlans <PORT1-ALLOWED>
    next
    end
    next
@@ -944,7 +944,7 @@ The ping fails: 1743 is neither `port1`'s native VLAN nor in its allowed list,
 so the switch drops the frames at ingress. Track 2: the read-and-predict item 2
 is the negative test.
 
-**Rollback:** Set `port1` and `port2` back to `set vlan <DEFAULT_VLAN>` and the
+**Rollback:** Set `port1` and `port2` back to `set vlan <DEFAULT-VLAN>` and the
 recorded allowed and untagged lists, and remove their descriptions; remove the
 static address from endpoint B. Normally keep both ports for Lab 4.3 and later
 chapters.
@@ -972,8 +972,8 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
    pp. 110 and 336):
 
    ```text
-   FGT # diagnose switch-controller switch-info port-properties <SWITCH_SN> port1
-   FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port1
+   FGT # diagnose switch-controller switch-info port-properties <SWITCH-SN> port1
+   FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port1
    ```
 
    Record the PoE line, the connector, the speed list, and the negotiated speed
@@ -984,7 +984,7 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set speed auto
@@ -1003,8 +1003,8 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
 
    ```text
    FSW # get switch poe inline
-   FGT # get switch-controller poe <SWITCH_SN> port4
-   FGT # diagnose switch-controller switch-info poe summary <SWITCH_SN>
+   FGT # get switch-controller poe <SWITCH-SN> port4
+   FGT # diagnose switch-controller switch-info poe summary <SWITCH-SN>
    ```
 
    Disable PoE on `port4` (nothing is connected there yet), check, and enable it
@@ -1012,7 +1012,7 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port4"
    set poe-status disable
@@ -1036,7 +1036,7 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
 
    ```text
    FSW # diagnose switch physical-ports cable-diag port4
-   FGT # execute switch-controller switch-action cable-diag <SWITCH_SN> port4
+   FGT # execute switch-controller switch-action cable-diag <SWITCH-SN> port4
    ```
 
    Predict the result. **Answer:** every pair `Open`, length 0 meters; the guide
@@ -1049,7 +1049,7 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "lag-174"
    set type trunk
@@ -1096,7 +1096,7 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
    ```text
    FSW # diagnose switch trunk summary lag-174
    FSW # diagnose switch trunk list lag-174
-   FGT # diagnose switch-controller switch-info trunk status <SWITCH_SN> lag-174
+   FGT # diagnose switch-controller switch-info trunk status <SWITCH-SN> lag-174
    ```
 
    Expect `up(2/2)` and both members active. In `diagnose switch trunk list`,
@@ -1106,16 +1106,16 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
    read the summary again: `up(1/2)`, and the ping keeps working.
 
 9. Read the transceiver inventory. Use an SFP or QSFP port that holds a module
-   (`<SFP_PORT>`, for example the FortiLink port if it is a fiber link);
+   (`<SFP-PORT>`, for example the FortiLink port if it is a fiber link);
    `status` shows values only for modules with digital diagnostics
    (FortiSwitchOS 7.6.7 CLI Reference, pp. 503–504). The controller command is
    from the FortiOS 8.0.1 CLI Reference (cross-check):
 
    ```text
    FSW # get switch modules summary
-   FSW # get switch modules detail <SFP_PORT>
-   FSW # get switch modules status <SFP_PORT>
-   FGT # diagnose switch-controller switch-info modules summary <SWITCH_SN>
+   FSW # get switch modules detail <SFP-PORT>
+   FSW # get switch modules status <SFP-PORT>
+   FGT # diagnose switch-controller switch-info modules summary <SWITCH-SN>
    ```
 
    In the GUI, **WiFi & Switch Controller > FortiSwitch Ports** shows the
@@ -1131,19 +1131,19 @@ options. Track 2: read-and-predict, plus the LAG entry on the stand-in if Lab
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     delete "lag-174"
     end
     next
     end
-    FGT # show switch-controller managed-switch <SWITCH_SN>
+    FGT # show switch-controller managed-switch <SWITCH-SN>
     ```
 
     Record the VLAN settings `port3` and `port4` show after the trunk is
     deleted; the guide does not say whether former members return to the
     default VLAN settings. If they do not, set them back to
-    `<DEFAULT_VLAN>` and the default allowed and untagged lists from Lab 4.2
+    `<DEFAULT-VLAN>` and the default allowed and untagged lists from Lab 4.2
     step 1. Re-cable endpoint A to `port1` and check its lease again (Lab 4.2
     step 4).
 
@@ -1210,7 +1210,7 @@ ends:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1"
 set status down
@@ -1218,7 +1218,7 @@ next
 end
 next
 end
-FGT # diagnose switch-controller switch-info port-stats <SWITCH_SN> port1
+FGT # diagnose switch-controller switch-info port-stats <SWITCH-SN> port1
 ```
 
 `port-stats` reports the port as administratively down, endpoint A loses its
@@ -1252,7 +1252,7 @@ controller.
    ```text
    FSW # get switch phy-mode
    FSW # get switch physical-port
-   FGT # diagnose switch-controller switch-info port-properties <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info port-properties <SWITCH-SN>
    ```
 
    The reference documents `get switch phy-mode` with an FS-524D's output but
@@ -1316,14 +1316,14 @@ exist:
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1.1"
 next
 end
 next
 end
-FGT # show switch-controller managed-switch <SWITCH_SN>
+FGT # show switch-controller managed-switch <SWITCH-SN>
 ```
 
 Record whether FortiOS refuses `edit "port1.1"` or creates an entry; the
@@ -1436,10 +1436,10 @@ FortiOS 7.6.4 or later.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config system-interface
    edit "svi-1745"
-   set switch-id <SWITCH_SN>
+   set switch-id <SWITCH-SN>
    set mode static
    set ip 10.174.45.2 255.255.255.0
    set allowaccess ping
@@ -1450,7 +1450,7 @@ FortiOS 7.6.4 or later.
    end
    config router-static
    edit 1
-   set switch-id <SWITCH_SN>
+   set switch-id <SWITCH-SN>
    set device "svi-1745"
    set dst 10.174.41.0 255.255.255.0
    set gateway 10.174.45.1
@@ -1482,7 +1482,7 @@ FortiOS 7.6.4 or later.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config router-static
    delete 1
    end

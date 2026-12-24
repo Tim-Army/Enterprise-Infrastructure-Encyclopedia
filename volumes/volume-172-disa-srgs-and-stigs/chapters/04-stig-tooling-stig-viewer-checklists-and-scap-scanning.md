@@ -145,13 +145,13 @@ Download the DISA SCAP benchmark for the platform, unzip it, find the DISA
 profile names, and evaluate:
 
 ```bash
-unzip <DISA_SCAP_BENCHMARK_ZIP>.zip -d disa-scap
-oscap info disa-scap/<BENCHMARK_FILE>.xml | grep -i profile
+unzip <DISA-SCAP-BENCHMARK-ZIP>.zip -d disa-scap
+oscap info disa-scap/<BENCHMARK-FILE>.xml | grep -i profile
 sudo oscap xccdf eval \
-  --profile <DISA_PROFILE_ID> \
+  --profile <DISA-PROFILE-ID> \
   --results /tmp/disa-xccdf-results.xml \
   --report /tmp/disa-report.html \
-  disa-scap/<BENCHMARK_FILE>.xml
+  disa-scap/<BENCHMARK-FILE>.xml
 ```
 
 The `--results` file uses DISA rule identifiers, so STIG Viewer and STIG

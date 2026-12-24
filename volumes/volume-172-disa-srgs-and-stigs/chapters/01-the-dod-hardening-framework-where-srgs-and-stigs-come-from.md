@@ -142,7 +142,7 @@ Unpacking a single STIG on a Linux workstation:
 
 ```bash
 mkdir -p ~/stig && cd ~/stig
-unzip <STIG_ZIP_FILE>.zip -d <product>-stig
+unzip <STIG-ZIP-FILE>.zip -d <product>-stig
 find <product>-stig -type f | sort
 ```
 
@@ -162,7 +162,7 @@ To see which STIGs exist for your environment, list the library compilation
 instead of downloading products one at a time:
 
 ```bash
-unzip -l <STIG_LIBRARY_COMPILATION>.zip | grep -i -E "windows|rhel|cisco" | head -40
+unzip -l <STIG-LIBRARY-COMPILATION>.zip | grep -i -E "windows|rhel|cisco" | head -40
 ```
 
 ## Validation and Troubleshooting

@@ -170,7 +170,7 @@ recall** — match the metric to the problem.
 **Objective:** Register a model for lifecycle management.
 
 ```python
-mlflow.register_model("runs:/<run_id>/model", "main.ml.churn_model")
+mlflow.register_model("runs:/<run-id>/model", "main.ml.churn_model")
 # Manage versions/aliases (e.g., @champion) in Unity Catalog Model Registry
 ```
 

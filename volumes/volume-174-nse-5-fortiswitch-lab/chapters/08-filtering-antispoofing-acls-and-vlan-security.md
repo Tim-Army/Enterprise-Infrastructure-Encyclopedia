@@ -228,7 +228,7 @@ it.
 | ACL ingress policy | `config switch-controller acl ingress`, `edit <id>` | `config classifier` (source and destination MAC, VLAN, source and destination IPv4 prefix), `config action` (`drop`, `count`), `description` |
 | ACL group | `config switch-controller acl group`, `edit <name>` | `set ingress <id> ...`; the order of the classifiers matters for hardware allocation |
 | Port binding | `config ports`, `set acl-group "<group> ..."` | One or more groups per port |
-| Counters | `diagnose switch-controller switch-info acl-counters <SWITCH_SN>` | Packet counts per policy; byte counters always read 0 on the FS-4xxE, FS-1xxE, and FS-1xxF (p. 259) |
+| Counters | `diagnose switch-controller switch-info acl-counters <SWITCH-SN>` | Packet counts per policy; byte counters always read 0 on the FS-4xxE, FS-1xxE, and FS-1xxF (p. 259) |
 
 The switch matches ACLs in **TCAM**, a fixed hardware table, and allocates it
 best-fit in classifier order, so an ACL can fail to install when the table is
@@ -352,7 +352,7 @@ lab here touches `allowed-vlans`, so `quarantine` stays allowed on both ports.
 
 | Role | Host | Port | Address in `fsw-users` |
 | --- | --- | --- | --- |
-| Legitimate client | Endpoint A | `port1` | DHCP lease from `10.174.41.1`, recorded as `<LEASE_A>` |
+| Legitimate client | Endpoint A | `port1` | DHCP lease from `10.174.41.1`, recorded as `<LEASE-A>` |
 | Rogue DHCP server, static host, second host | Endpoint B | `port2` (temporarily native `fsw-users`) | `10.174.41.20/24` (static) |
 | Rogue server's pool | `dnsmasq` on endpoint B | — | `10.174.41.210`–`.220`, gateway `10.174.41.20` |
 | Spoofed addresses | Endpoint A | `port1` | `10.174.41.50`, `.51`, `.52` (never leased) |
@@ -415,7 +415,7 @@ it enforces. Keep a console or SSH session to the switch open and compare, for
 example, the controller's and the switch's view of the binding database:
 
 ```text
-FGT # diagnose switch-controller switch-info dhcp-snooping database <SWITCH_SN>
+FGT # diagnose switch-controller switch-info dhcp-snooping database <SWITCH-SN>
 FSW # get switch dhcp-snooping client-db-details
 ```
 
@@ -457,11 +457,11 @@ Administration Guide). The endpoint commands follow `dnsmasq(8)`, `tcpdump(8)`,
 
 | Symptom | Likely cause | Check |
 | --- | --- | --- |
-| After snooping is enabled, endpoint A gets no lease at all | The FortiGate's replies arrive on an untrusted FortiLink trunk, or the allowed server list is on without `10.174.41.1` in it | `show switch interface <FL_TRUNK>` and `get switch dhcp-snooping server-db-details` on the switch; `show system interface fsw-users` |
-| The rogue server still gives out leases | Snooping is not on for the VLAN the endpoints are in, or `port2` is trusted | `get switch dhcp-snooping database-summary` on the switch; `show switch-controller managed-switch <SWITCH_SN>` |
+| After snooping is enabled, endpoint A gets no lease at all | The FortiGate's replies arrive on an untrusted FortiLink trunk, or the allowed server list is on without `10.174.41.1` in it | `show switch interface <FL-TRUNK>` and `get switch dhcp-snooping server-db-details` on the switch; `show system interface fsw-users` |
+| The rogue server still gives out leases | Snooping is not on for the VLAN the endpoints are in, or `port2` is trusted | `get switch dhcp-snooping database-summary` on the switch; `show switch-controller managed-switch <SWITCH-SN>` |
 | `dnsmasq` logs no DHCPDISCOVER with snooping on | Expected with `dhcp-snoop-client-req drop-untrusted`: client broadcasts go only to trusted ports | `get switch-controller global` |
 | Endpoint A loses its lease after option 82 is enabled | The DHCP server does not accept the inserted option 82 (the documentation does not say how the FortiGate's server treats it) | Disable `switch-controller-dhcp-snooping-option82` and record the result |
-| Every host loses its gateway after DAI is enabled | The FortiGate's ARP packets arrive on an ARP-untrusted FortiLink trunk | `show switch interface <FL_TRUNK>`; `diagnose switch-controller switch-info arp-inspection stats <SWITCH_SN>` |
+| Every host loses its gateway after DAI is enabled | The FortiGate's ARP packets arrive on an ARP-untrusted FortiLink trunk | `show switch interface <FL-TRUNK>`; `diagnose switch-controller switch-info arp-inspection stats <SWITCH-SN>` |
 | A static host stops working after DAI is enabled | It has no binding | Add a DHCP-snooping static entry; `get switch dhcp-snooping static-clients` |
 | FortiOS refuses a static entry or `port2` cannot leave the VLAN | Static-entry rules: no trusted or 802.1X port; the VLAN cannot be removed while the entry exists | Delete the entry first |
 | `set ip-source-guard enable` is refused or has no effect | S1 or S2: not supported (matrix dash) | Your model against the matrix |
@@ -571,7 +571,7 @@ Administration Guide). The endpoint commands follow `dnsmasq(8)`, `tcpdump(8)`,
 
 ## Hands-On Lab
 
-**Shared prerequisites.** Chapter 07 complete: `<SWITCH_SN>` `Authorized/Up`
+**Shared prerequisites.** Chapter 07 complete: `<SWITCH-SN>` `Authorized/Up`
 at `10.255.1.2` with profile `fsw-174-prof` (on S3, `FSW-A`; `FSW-B` is managed
 but not used here); `port1` native `fsw-users` (endpoint A, DHCP) and `port2`
 native `fsw-iot` (endpoint B, `10.174.43.20/24`), both with BPDU guard and with
@@ -585,11 +585,11 @@ B too. Track 2: the Lab 2.2 pre-provisioning outcome and the stand-in entry
 
 As in earlier chapters, `FGT #` is the controller on any option; the commands
 here name VLAN interfaces, not the FortiLink port, so they are the same on C1,
-C2, and C3. `<SWITCH_SN>` is your switch's serial number (on Track 2,
-`S248EPTF18000000`). `<IFACE>` and `<IFACE_B>` are endpoint A's and endpoint
-B's wired interfaces, `<MAC_A>` and `<MAC_B>` their MAC addresses as `ip -br
-link` prints them (Lab 2.5 recorded both), and `<LEASE_A>` the address endpoint
-A leases in Lab 8.1. `<FL_TRUNK>` is the name of the switch's FortiLink trunk
+C2, and C3. `<SWITCH-SN>` is your switch's serial number (on Track 2,
+`S248EPTF18000000`). `<IFACE>` and `<IFACE-B>` are endpoint A's and endpoint
+B's wired interfaces, `<MAC-A>` and `<MAC-B>` their MAC addresses as `ip -br
+link` prints them (Lab 2.5 recorded both), and `<LEASE-A>` the address endpoint
+A leases in Lab 8.1. `<FL-TRUNK>` is the name of the switch's FortiLink trunk
 as Lab 5.1 recorded it (the guide's example is `__FoRtI1LiNk0__`). Before the
 first change, back up the controller:
 
@@ -619,7 +619,7 @@ switch and endpoint steps are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set vlan "fsw-users"
@@ -631,7 +631,7 @@ switch and endpoint steps are read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip addr add 10.174.41.20/24 dev <IFACE_B>
+   sudo ip addr add 10.174.41.20/24 dev <IFACE-B>
    ping -c 3 10.174.41.1
    ```
 
@@ -642,7 +642,7 @@ switch and endpoint steps are read-and-predict.
    ```bash
    # endpoint B
    sudo dnsmasq --no-daemon --conf-file=/dev/null --port=0 \
-     --interface=<IFACE_B> --bind-interfaces \
+     --interface=<IFACE-B> --bind-interfaces \
      --dhcp-range=10.174.41.210,10.174.41.220,255.255.255.0,5m \
      --dhcp-option=3,10.174.41.20 --log-dhcp
    ```
@@ -650,7 +650,7 @@ switch and endpoint steps are read-and-predict.
 3. Start `tcpdump` on endpoint A (Implementation and Automation), then bounce
    endpoint A's link. Predict how many OFFERs arrive and from whom.
    **Answer:** two, one from `10.174.41.1` with the FortiGate's MAC address and
-   one from `10.174.41.20` with `<MAC_B>`; without snooping the switch forwards
+   one from `10.174.41.20` with `<MAC-B>`; without snooping the switch forwards
    both. `dnsmasq` logs the DISCOVER and its OFFER. Record which lease endpoint A
    kept (`ip -br addr show <IFACE>`): whichever answer its client accepted first.
    Leave `dnsmasq` running.
@@ -662,7 +662,7 @@ switch and endpoint steps are read-and-predict.
 
    ```text
    FSW # get switch dhcp-snooping database-summary
-   FSW # show switch interface <FL_TRUNK>
+   FSW # show switch interface <FL-TRUNK>
    ```
 
    Predict the trunk's `dhcp-snooping` line. **Answer:** the documentation does
@@ -690,7 +690,7 @@ switch and endpoint steps are read-and-predict.
 
 6. Bounce endpoint A's link again with `tcpdump` running on A and `dnsmasq` on B.
    Predict both windows. **Answer:** endpoint A sees only the FortiGate's OFFER
-   and leases an address from `.100`–`.199`; record it as `<LEASE_A>`.
+   and leases an address from `.100`–`.199`; record it as `<LEASE-A>`.
    `dnsmasq` logs nothing at all: with `drop-untrusted`, the switch sends client
    broadcasts only to trusted ports, and `port2` is untrusted. If endpoint A gets
    no lease, the FortiLink trunk is not trusted (step 4); record that, disable
@@ -700,14 +700,14 @@ switch and endpoint steps are read-and-predict.
    the FortiOS 8.0.1 CLI Reference (cross-check):
 
    ```text
-   FGT # diagnose switch-controller switch-info dhcp-snooping database <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info dhcp-snooping database <SWITCH-SN>
    FSW # get switch dhcp-snooping client-db-details
    FSW # get switch dhcp-snooping server-db-details
    FSW # get switch dhcp-snooping database-summary
    ```
 
    Predict endpoint A's client entry and the server entries. **Answer:** a
-   client row with `<MAC_A>`, VLAN 1741, `<LEASE_A>`, the lease time, and
+   client row with `<MAC-A>`, VLAN 1741, `<LEASE-A>`, the lease time, and
    `port1` (the shape of the CLI Reference example, p. 494); a server row for
    the FortiGate on the FortiLink trunk, `trusted`. Whether the rogue appears
    depends on whether it has sent anything since snooping started; the negative
@@ -717,7 +717,7 @@ switch and endpoint steps are read-and-predict.
 **Track 1, Part C — option 82 and the allowed server list:**
 
 8. Insert option 82 on `fsw-users`, renew endpoint A, and read the mapping. The
-   guide gives the VLAN argument as `<VLAN_ID>` but its example uses a VLAN
+   guide gives the VLAN argument as `<VLAN-ID>` but its example uses a VLAN
    name; the FortiOS 8.0.1 reference calls it the managed FortiSwitch VLAN, a
    string. Try the interface name and record what your build accepts:
 
@@ -727,7 +727,7 @@ switch and endpoint steps are read-and-predict.
    set switch-controller-dhcp-snooping-option82 enable
    next
    end
-   FGT # diagnose switch-controller switch-info option82-mapping snooping ascii <SWITCH_SN> fsw-users port1
+   FGT # diagnose switch-controller switch-info option82-mapping snooping ascii <SWITCH-SN> fsw-users port1
    ```
 
    Predict the circuit ID. **Answer:** with the default `ascii` format, it is
@@ -793,8 +793,8 @@ fsw-users` shows the result. If Lab 2.2's third outcome applies, also run step
    models; record how FortiOS or the switch reports the excess if you ever try.
 
 **Expected result:** Track 1: before snooping, endpoint A saw two OFFERs; with
-snooping on, it sees only the FortiGate's and leases `<LEASE_A>`, `dnsmasq` sees
-no DISCOVER, the binding database lists `<MAC_A>` on `port1`, the option 82
+snooping on, it sees only the FortiGate's and leases `<LEASE-A>`, `dnsmasq` sees
+no DISCOVER, the binding database lists `<MAC-A>` on `port1`, the option 82
 mapping and its effect on the lease are recorded, and the FortiGate is
 `allowed` in the server list. Track 2: the VLAN, global, and server-list settings
 were built, and the predictions are answered.
@@ -839,7 +839,7 @@ set dhcp-server-access-list disable
 set dhcp-snoop-client-req drop-untrusted
 end
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port2"
 set vlan "fsw-iot"
@@ -851,7 +851,7 @@ end
 
 ```bash
 # endpoint B
-sudo ip addr del 10.174.41.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.41.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 ```
 
@@ -891,7 +891,7 @@ source guard); the rest is read-and-predict.
    ```
 
    Bounce endpoint A's link first, so the switch sees a fresh exchange; the row
-   must show `<MAC_A>`, VLAN 1741, `<LEASE_A>` (record it again if it changed),
+   must show `<MAC-A>`, VLAN 1741, `<LEASE-A>` (record it again if it changed),
    and `port1`.
 
 2. Without DAI, claim an address that was never leased. Add it to endpoint A,
@@ -910,13 +910,13 @@ source guard); the rest is read-and-predict.
    ```
 
    Predict the result. **Answer:** `arping` gets three replies, and the
-   FortiGate lists `10.174.41.50` with `<MAC_A>`: nothing checks that endpoint A
+   FortiGate lists `10.174.41.50` with `<MAC-A>`: nothing checks that endpoint A
    owns that address.
 
 3. Read the FortiLink trunk's ARP trust, then enable DAI:
 
    ```text
-   FSW # show switch interface <FL_TRUNK>
+   FSW # show switch interface <FL-TRUNK>
    FGT # config system interface
    edit "fsw-users"
    set switch-controller-arp-inspection enable
@@ -952,7 +952,7 @@ source guard); the rest is read-and-predict.
    ```
 
    ```text
-   FGT # diagnose switch-controller switch-info arp-inspection stats <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info arp-inspection stats <SWITCH-SN>
    FSW # diagnose switch arp-inspection stats
    FGT # diagnose ip arp list
    ```
@@ -968,7 +968,7 @@ source guard); the rest is read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set vlan "fsw-users"
@@ -980,7 +980,7 @@ source guard); the rest is read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip addr add 10.174.41.20/24 dev <IFACE_B>
+   sudo ip addr add 10.174.41.20/24 dev <IFACE-B>
    ping -c 3 10.174.41.1
    ```
 
@@ -992,12 +992,12 @@ source guard); the rest is read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config dhcp-snooping-static-client
    edit "ep-b-174"
    set vlan "fsw-users"
    set ip 10.174.41.20
-   set mac <MAC_B>
+   set mac <MAC-B>
    set port "port2"
    next
    end
@@ -1022,7 +1022,7 @@ source guard); the rest is read-and-predict.
    next
    end
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set ip-source-guard enable
@@ -1035,7 +1035,7 @@ source guard); the rest is read-and-predict.
 7. Read the entries from both sides and test a spoofed source:
 
    ```text
-   FGT # diagnose switch-controller switch-info ip-source-guard hardware <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info ip-source-guard hardware <SWITCH-SN>
    FSW # diagnose switch ip-source-guard hardware entry list
    FSW # get switch ip-source-guard
    ```
@@ -1048,8 +1048,8 @@ source guard); the rest is read-and-predict.
    ```
 
    Predict the entries and the two pings. **Answer:** a dynamic entry for
-   `<LEASE_A>` and `<MAC_A>` on `port1`, learned by DHCP snooping (FortiLink
-   Guide 7.6.7, p. 256); the ping from `<LEASE_A>` succeeds and the ping from
+   `<LEASE-A>` and `<MAC-A>` on `port1`, learned by DHCP snooping (FortiLink
+   Guide 7.6.7, p. 256); the ping from `<LEASE-A>` succeeds and the ping from
    `.52` fails, because its source address has no binding. The guide says
    IP source guard filters IPv4 traffic and does not say whether ARP from an
    unbound address is affected; record whether the FortiGate learned `.52` in
@@ -1059,13 +1059,13 @@ source guard); the rest is read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ip-source-guard
    edit "port1"
    config binding-entry
    edit "1"
    set ip 10.174.41.52
-   set mac <MAC_A>
+   set mac <MAC-A>
    next
    end
    next
@@ -1076,8 +1076,8 @@ source guard); the rest is read-and-predict.
 
    The ping from `.52` now succeeds: static entries are allowed sources, and win
    over dynamic ones in a conflict (p. 254). The guide does not define a
-   conflict; repeat the ping from `<LEASE_A>` and record whether a static entry
-   for `<MAC_A>` displaced the dynamic one. On **S1 and S2**, run only step 6's
+   conflict; repeat the ping from `<LEASE-A>` and record whether a static entry
+   for `<MAC-A>` displaced the dynamic one. On **S1 and S2**, run only step 6's
    `set ip-source-guard enable` and record whether FortiOS refuses it (the guide
    says it can be configured only for switches that support it) or accepts it
    without the switch enforcing anything; then unset it.
@@ -1124,7 +1124,7 @@ S248EPTF18000000`. Skip the endpoint and switch steps.
 binding; with DAI, endpoint A's spoofed ARP was dropped and counted while its
 real address kept working, and the trunk's ARP trust is recorded; endpoint B's
 static address worked only after its static entry; on S3, IP source guard passed
-`<LEASE_A>` and dropped `.52` until it was bound; on S1 or S2, FortiOS's
+`<LEASE-A>` and dropped `.52` until it was bound; on S1 or S2, FortiOS's
 response to IP source guard is recorded. Track 2: the VLAN settings (and the
 stand-in's entries, if accepted) were built, and the predictions are answered.
 
@@ -1150,7 +1150,7 @@ entry in place, `fsw-users` cannot be removed from `port2`.
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config dhcp-snooping-static-client
 delete "ep-b-174"
 end
@@ -1182,7 +1182,7 @@ apply; leave them out.
 # endpoint A
 sudo ip addr del 10.174.41.52/24 dev <IFACE>
 # endpoint B
-sudo ip addr del 10.174.41.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.41.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 ```
 
@@ -1214,7 +1214,7 @@ measurements are read-and-predict.
    ```text
    FGT # get switch-controller storm-control
    FGT # show switch-controller storm-control-policy
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    FSW # get switch storm-control
    FSW # show switch physical-port port1
    ```
@@ -1236,7 +1236,7 @@ measurements are read-and-predict.
 
    ```text
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port2"
    set vlan "fsw-users"
@@ -1248,8 +1248,8 @@ measurements are read-and-predict.
 
    ```bash
    # endpoint B
-   sudo ip addr add 10.174.41.20/24 dev <IFACE_B>
-   sudo timeout -s INT 15 tcpdump -ni <IFACE_B> -w /dev/null 'icmp and dst host 10.174.41.255'
+   sudo ip addr add 10.174.41.20/24 dev <IFACE-B>
+   sudo timeout -s INT 15 tcpdump -ni <IFACE-B> -w /dev/null 'icmp and dst host 10.174.41.255'
    ```
 
    ```bash
@@ -1275,7 +1275,7 @@ measurements are read-and-predict.
    next
    end
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set storm-control-policy "storm-174"
@@ -1380,7 +1380,7 @@ negative test.
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1"
 unset storm-control-policy
@@ -1398,7 +1398,7 @@ end
 
 ```bash
 # endpoint B
-sudo ip addr del 10.174.41.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.41.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 ```
 
@@ -1459,7 +1459,7 @@ read-and-predict.
    next
    end
    FGT # config switch-controller managed-switch
-   edit <SWITCH_SN>
+   edit <SWITCH-SN>
    config ports
    edit "port1"
    set acl-group "acl-174"
@@ -1483,7 +1483,7 @@ read-and-predict.
    ```
 
    ```text
-   FGT # diagnose switch-controller switch-info acl-counters <SWITCH_SN>
+   FGT # diagnose switch-controller switch-info acl-counters <SWITCH-SN>
    FSW # get switch acl ingress
    FSW # get switch acl counters ingress
    ```
@@ -1557,7 +1557,7 @@ built (and bound to the stand-in, if accepted), and the predictions are answered
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1"
 unset acl-group
@@ -1579,7 +1579,7 @@ prediction 2 is the negative test.
 
 ```text
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1"
 unset acl-group
@@ -1626,7 +1626,7 @@ read-and-predict.
 **Track 1, Part A — block, then allow through the FortiGate:**
 
 1. Put endpoint B in `fsw-users` (as in Lab 8.3 step 2, with `10.174.41.20/24`
-   on `<IFACE_B>`) and test host to host:
+   on `<IFACE-B>`) and test host to host:
 
    ```bash
    # endpoint A
@@ -1634,7 +1634,7 @@ read-and-predict.
    ip neigh show 10.174.41.20
    ```
 
-   The ping works and the neighbor entry shows `<MAC_B>`: the switch forwards
+   The ping works and the neighbor entry shows `<MAC-B>`: the switch forwards
    between `port1` and `port2` directly.
 
 2. Record the FortiGate's `allow-traffic-redirect` value (the 7.6.0 default is
@@ -1679,7 +1679,7 @@ read-and-predict.
    next
    edit 2
    set interface "fsw-users"
-   set ip <LEASE_A>
+   set ip <LEASE-A>
    next
    end
    ```
@@ -1694,7 +1694,7 @@ read-and-predict.
    ```
 
    Predict the neighbor entry, then record the ping. **Answer:** the entry now
-   shows the FortiGate's MAC address, not `<MAC_B>`, so the echo requests go to
+   shows the FortiGate's MAC address, not `<MAC-B>`, so the echo requests go to
    the FortiGate. Whether they come back depends on `allow-traffic-redirect`: the
    7.6.0 reference describes the enabled setting as forwarding traffic with the
    same ingress and egress interface without a policy check, and the guide
@@ -1740,7 +1740,7 @@ read-and-predict.
    FGT # show firewall policy
    ```
 
-   Record the new policy's ID as `<P3_ID>`. Repeat the ping from endpoint A to
+   Record the new policy's ID as `<P3-ID>`. Repeat the ping from endpoint A to
    `10.174.41.20` while the FortiGate captures (FortiOS 8.0.1, cross-check):
 
    ```text
@@ -1769,13 +1769,13 @@ read-and-predict.
 9. Audit the ports' native VLANs:
 
    ```text
-   FGT # show switch-controller managed-switch <SWITCH_SN>
+   FGT # show switch-controller managed-switch <SWITCH-SN>
    ```
 
-   Predict which front ports still have `<DEFAULT_VLAN>` as their native VLAN.
+   Predict which front ports still have `<DEFAULT-VLAN>` as their native VLAN.
    **Answer:** every front port the labs have not changed: `port3`, `port4`,
    `port5`, `port6`, and the unused ports above them, apart from
-   `<FSW_FL_PORT>` (`port1` and, for now, `port2` are in `fsw-users`); a line
+   `<FSW-FL-PORT>` (`port1` and, for now, `port2` are in `fsw-users`); a line
    that `show` omits is at its default. Those are the ports the Volume CCI crosswalk rules
    `CISC-L2-000210` and `CISC-L2-000220` care about.
 
@@ -1785,7 +1785,7 @@ read-and-predict.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port4"
     set description "unused-174"
@@ -1807,7 +1807,7 @@ read-and-predict.
 
     ```text
     FGT # config switch-controller managed-switch
-    edit <SWITCH_SN>
+    edit <SWITCH-SN>
     config ports
     edit "port1"
     set discard-mode all-tagged
@@ -1893,11 +1893,11 @@ read-and-predict.
     labs have no FortiGate.
     Lab 12.5 applies the hardening set; this table is its rehearsal.
 
-**Track 2:** Run steps 2, 4 (with `10.174.41.100` in place of `<LEASE_A>`), 6,
+**Track 2:** Run steps 2, 4 (with `10.174.41.100` in place of `<LEASE-A>`), 6,
 and 7's controller blocks on your controller (on FGT-1 alone, P3 is free unless
 Lab 4.1 used it), and step 8's `show`.
 Check them with `show system interface fsw-users`, `show system proxy-arp`, and
-`show firewall policy <P3_ID>`. If Lab 2.2's third outcome applies, also run
+`show firewall policy <P3-ID>`. If Lab 2.2's third outcome applies, also run
 steps 10 and 11's managed-switch blocks against `S248EPTF18000000`. Do Parts C
 and D as written; skip the endpoint and switch steps.
 
@@ -1930,7 +1930,7 @@ the predictions are answered.
 
 ```text
 FGT # config firewall policy
-edit <P3_ID>
+edit <P3-ID>
 set status disable
 next
 end
@@ -1947,7 +1947,7 @@ here as the 7.6.0 default, `enable`), the VLAN, and the ports:
 
 ```text
 FGT # config firewall policy
-delete <P3_ID>
+delete <P3-ID>
 end
 FGT # config firewall address
 delete "fsw-users-net-174"
@@ -1965,7 +1965,7 @@ set switch-controller-access-vlan disable
 next
 end
 FGT # config switch-controller managed-switch
-edit <SWITCH_SN>
+edit <SWITCH-SN>
 config ports
 edit "port1"
 set discard-mode none
@@ -1984,13 +1984,13 @@ end
 
 ```bash
 # endpoint B
-sudo ip addr del 10.174.41.20/24 dev <IFACE_B>
+sudo ip addr del 10.174.41.20/24 dev <IFACE-B>
 ping -c 3 10.174.43.1
 ```
 
 Confirm that endpoint A reaches `10.174.41.1`, that `show firewall policy`
 lists only P1 and P2 (on C2, P3 is free again), and that `show
-switch-controller managed-switch <SWITCH_SN>` shows `port1` and `port2` as
+switch-controller managed-switch <SWITCH-SN>` shows `port1` and `port2` as
 Chapter 07 left them. Restore `fgt-pre-8-1-174.conf` only if something else
 differs.
 

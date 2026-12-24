@@ -152,7 +152,7 @@ this encyclopedia for the underlying automation architecture concepts):
 
    ```text
    GET /api/hosts?filter=Compliance+Status!=Compliant
-   Authorization: Bearer <SCOPED_API_TOKEN>
+   Authorization: Bearer <SCOPED-API-TOKEN>
 
    Response (abridged):
    {

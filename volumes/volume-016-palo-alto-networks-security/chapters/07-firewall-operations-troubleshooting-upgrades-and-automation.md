@@ -204,7 +204,7 @@ admin@pa-fw01> scp export tech-support from <generated-filename> to admin@10.10.
 curl -sk "https://pa-fw01.acme.local/api/?type=keygen&user=automation&password=<PASSWORD>"
 
 # Use the returned key for subsequent operational calls.
-curl -sk "https://pa-fw01.acme.local/api/?type=op&cmd=<show><system><info/></system></show>&key=<API_KEY>"
+curl -sk "https://pa-fw01.acme.local/api/?type=op&cmd=<show><system><info/></system></show>&key=<API-KEY>"
 ```
 
 ### REST API: creating an address object
@@ -212,7 +212,7 @@ curl -sk "https://pa-fw01.acme.local/api/?type=op&cmd=<show><system><info/></sys
 ```bash
 curl -sk -X POST \
   "https://pa-fw01.acme.local/restapi/v11.1/Objects/Addresses?location=vsys&vsys=vsys1" \
-  -H "X-PAN-KEY: <API_KEY>" \
+  -H "X-PAN-KEY: <API-KEY>" \
   -H "Content-Type: application/json" \
   -d '{"entry": [{"@name": "app-server-01", "ip-netmask": "10.10.20.50/32"}]}'
 ```
@@ -560,7 +560,7 @@ test using an invalid API key.
 
    ```bash
    curl -sk "https://pa-fw01.acme.local/api/?type=keygen&user=automation&password=<PASSWORD>"
-   curl -sk "https://pa-fw01.acme.local/api/?type=op&cmd=<show><system><info/></system></show>&key=<API_KEY>"
+   curl -sk "https://pa-fw01.acme.local/api/?type=op&cmd=<show><system><info/></system></show>&key=<API-KEY>"
    ```
 
    **Expected result:** An XML response containing the firewall's hostname
@@ -571,7 +571,7 @@ test using an invalid API key.
    ```bash
    curl -sk -X POST \
      "https://pa-fw01.acme.local/restapi/v11.1/Objects/Addresses?location=vsys&vsys=vsys1" \
-     -H "X-PAN-KEY: <API_KEY>" \
+     -H "X-PAN-KEY: <API-KEY>" \
      -H "Content-Type: application/json" \
      -d '{"entry": [{"@name": "lab-api-test", "ip-netmask": "10.10.20.99/32"}]}'
    ```

@@ -369,7 +369,7 @@ aws lambda update-function-code \
   a non-2xx status before the application has finished starting —
   increase `health_check_grace_period` or fix the readiness endpoint.
 - **ECS tasks stuck in `PENDING` or repeatedly stopping.** `aws ecs
-  describe-tasks --tasks <TASK_ARN>` surfaces a `stoppedReason`; the most
+  describe-tasks --tasks <TASK-ARN>` surfaces a `stoppedReason`; the most
   common causes are the task execution role lacking `ecr:GetAuthorizationToken`
   or `logs:CreateLogStream` permission, or the task's `awsvpc` network
   configuration referencing a subnet with no route to ECR/CloudWatch Logs
@@ -594,7 +594,7 @@ avoid leaving unused resources.
    role and invoke again:
 
    ```bash
-   aws iam delete-role-policy --role-name <LAMBDA_ROLE_NAME> --policy-name scoped-access
+   aws iam delete-role-policy --role-name <LAMBDA-ROLE-NAME> --policy-name scoped-access
    curl -s -o /dev/null -w "%{http_code}\n" \
      "https://$API_ID.execute-api.$(aws configure get region).amazonaws.com/"
    ```
@@ -610,7 +610,7 @@ avoid leaving unused resources.
    aws apigatewayv2 delete-api --api-id "$API_ID"
    aws lambda delete-function --function-name lab-orders-processor
    aws dynamodb delete-table --table-name lab-orders
-   aws iam delete-role --role-name <LAMBDA_ROLE_NAME>
+   aws iam delete-role --role-name <LAMBDA-ROLE-NAME>
    rm -f orders-processor.zip index.mjs
    ```
 

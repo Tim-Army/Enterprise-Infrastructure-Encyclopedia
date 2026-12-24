@@ -176,7 +176,7 @@ domain-joined management host:
 Install-ADDSDomainController -DomainName "corp.meridian.example" `
   -ReadOnlyReplica:$true -SiteName "BR1" `
   -Credential (Get-Credential CORP\Administrator) `
-  -SafeModeAdministratorPassword (ConvertTo-SecureString "<DSRM_PASSWORD>" -AsPlainText -Force) `
+  -SafeModeAdministratorPassword (ConvertTo-SecureString "<DSRM-PASSWORD>" -AsPlainText -Force) `
   -InstallDns:$true -Force:$true
 ```
 
