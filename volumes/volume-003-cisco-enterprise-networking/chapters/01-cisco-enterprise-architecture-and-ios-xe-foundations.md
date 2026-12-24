@@ -199,8 +199,8 @@ Switch> enable
 Switch# configure terminal
 Switch(config)# hostname CAMPUS-ACCESS-01
 CAMPUS-ACCESS-01(config)# ip domain-name example.internal
-CAMPUS-ACCESS-01(config)# username netadmin privilege 15 algorithm-type scrypt secret <STRONG_PASSWORD>
-CAMPUS-ACCESS-01(config)# enable algorithm-type scrypt secret <STRONG_ENABLE_SECRET>
+CAMPUS-ACCESS-01(config)# username netadmin privilege 15 algorithm-type scrypt secret <STRONG-PASSWORD>
+CAMPUS-ACCESS-01(config)# enable algorithm-type scrypt secret <STRONG-ENABLE-SECRET>
 CAMPUS-ACCESS-01(config)# crypto key generate rsa modulus 2048 label CAMPUS-ACCESS-01.example.internal
 CAMPUS-ACCESS-01(config)# ip ssh version 2
 CAMPUS-ACCESS-01(config)# line vty 0 15
@@ -238,7 +238,7 @@ running `ip routing`, use a static or dynamic default route instead
 CAMPUS-ACCESS-01(config)# license smart transport smart
 CAMPUS-ACCESS-01(config)# license smart url default
 CAMPUS-ACCESS-01(config)# exit
-CAMPUS-ACCESS-01# license smart trust idtoken <TOKEN_FROM_CSSM> all
+CAMPUS-ACCESS-01# license smart trust idtoken <TOKEN-FROM-CSSM> all
 CAMPUS-ACCESS-01# show license status
 CAMPUS-ACCESS-01# show license summary
 ```

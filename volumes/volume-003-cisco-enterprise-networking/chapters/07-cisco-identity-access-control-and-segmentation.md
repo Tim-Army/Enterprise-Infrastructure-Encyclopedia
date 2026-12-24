@@ -171,7 +171,7 @@ was assigned at authentication, not a static address.
 DIST-01(config)# aaa new-model
 DIST-01(config)# tacacs server ISE-TACACS-01
 DIST-01(config-server-tacacs)# address ipv4 10.10.99.20
-DIST-01(config-server-tacacs)# key 0 <STRONG_TACACS_KEY>
+DIST-01(config-server-tacacs)# key 0 <STRONG-TACACS-KEY>
 DIST-01(config-server-tacacs)# exit
 DIST-01(config)# aaa group server tacacs+ ISE-ADMIN
 DIST-01(config-sg-tacacs+)# server name ISE-TACACS-01
@@ -193,7 +193,7 @@ an AAA outage.
 ```text
 DIST-01(config)# radius server ISE-PSN-01
 DIST-01(config-radius-server)# address ipv4 10.10.99.21 auth-port 1812 acct-port 1813
-DIST-01(config-radius-server)# key 0 <STRONG_RADIUS_KEY>
+DIST-01(config-radius-server)# key 0 <STRONG-RADIUS-KEY>
 DIST-01(config-radius-server)# exit
 DIST-01(config)# aaa group server radius ISE-NAC
 DIST-01(config-sg-radius)# server name ISE-PSN-01
@@ -234,7 +234,7 @@ moving a port from open to closed mode.
 DIST-01(config)# cts role-based enforcement
 DIST-01(config)# cts role-based sgt-map vlan-list 30 sgt 20
 DIST-01(config)# cts sxp enable
-DIST-01(config)# cts sxp default password 0 <STRONG_SXP_PASSWORD>
+DIST-01(config)# cts sxp default password 0 <STRONG-SXP-PASSWORD>
 DIST-01(config)# cts sxp connection peer 10.10.99.30 source 10.10.99.2 password default mode local speaker
 ```
 
@@ -249,7 +249,7 @@ all — ISE returns the SGT as part of the RADIUS Access-Accept.
 
 ```text
 DIST-01(config)# aaa server radius dynamic-author
-DIST-01(config-locsvr-da-radius)# client 10.10.99.21 server-key 0 <STRONG_RADIUS_KEY>
+DIST-01(config-locsvr-da-radius)# client 10.10.99.21 server-key 0 <STRONG-RADIUS-KEY>
 DIST-01(config-locsvr-da-radius)# port 1700
 ```
 

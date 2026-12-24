@@ -174,7 +174,7 @@ where client support allows.
 
 ```text
 WLC-01(config)# wireless management interface Vlan100
-WLC-01(config)# ap dot1x-user-name lab-ap-user password 0 <STRONG_AP_PASSWORD>
+WLC-01(config)# ap dot1x-user-name lab-ap-user password 0 <STRONG-AP-PASSWORD>
 ```
 
 The AP dot1x credentials above are only required if 802.1X port
@@ -186,7 +186,7 @@ CAPWAP join process without per-port 802.1X.
 
 ```text
 WLC-01(config)# ap profile CAMPUS-AP-PROFILE
-WLC-01(config-ap-profile)# mgmtuser username netadmin password 0 <STRONG_PASSWORD> secret 0 <STRONG_SECRET>
+WLC-01(config-ap-profile)# mgmtuser username netadmin password 0 <STRONG-PASSWORD> secret 0 <STRONG-SECRET>
 WLC-01(config-ap-profile)# exit
 
 WLC-01(config)# ap dot11 5ghz rf-profile CAMPUS-5GHZ-RF
@@ -296,7 +296,7 @@ WLC-01# show ap name AP-CAMPUS-01 config general
 WLC-01# show wlan summary
 WLC-01# show wireless tag policy summary
 WLC-01# show wireless client summary
-WLC-01# show wireless client mac-address <CLIENT_MAC> detail
+WLC-01# show wireless client mac-address <CLIENT-MAC> detail
 WLC-01# show ap dot11 5ghz summary
 WLC-01# show ap rf-profile summary
 ```
@@ -1023,7 +1023,7 @@ enabled, and validate client association.
 
    ```text
    WLC-01# show wlan summary
-   WLC-01# show ap name <AP_NAME> tag detail
+   WLC-01# show ap name <AP-NAME> tag detail
    ```
 
    **Expected result:** `CORP-WLAN` shows `Enabled`, and the AP's tag
@@ -1036,7 +1036,7 @@ enabled, and validate client association.
 
    ```text
    WLC-01# show wireless client summary
-   WLC-01# show wireless client mac-address <CLIENT_MAC> detail
+   WLC-01# show wireless client mac-address <CLIENT-MAC> detail
    ```
 
    **Expected result:** the client shows `State: Run` and the correct

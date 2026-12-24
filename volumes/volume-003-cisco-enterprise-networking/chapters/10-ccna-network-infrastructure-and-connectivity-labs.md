@@ -415,8 +415,8 @@ stable-privacy method instead of EUI-64; record which it used. From pc1, `ping -
 3. On pc1, stop SLAAC and remove what it learned: `sysctl -w net.ipv6.conf.<IF>.accept_ra=0`,
    `ip -6 addr flush dev <IF> scope global`, and `ip -6 route del default`. Add
    `fd00:db8:3:11::100/64` by hand and ping r1's `fd00:` address (from Configure step 2)
-   from it: `ping -6 -I fd00:db8:3:11::100 <R1_ULA>`, where `<R1_ULA>` is that address. The
-   ping fails. Record the error and `ip -6 route get <R1_ULA>`: *Network is unreachable*
+   from it: `ping -6 -I fd00:db8:3:11::100 <R1-ULA>`, where `<R1-ULA>` is that address. The
+   ping fails. Record the error and `ip -6 route get <R1-ULA>`: *Network is unreachable*
    means pc1 has no route; if a route to `fd00:db8:3:10::/64` survived the flush, the
    request leaves, and the failure is that r1 has no route back to `fd00:db8:3:11::/64`.
 
@@ -547,11 +547,11 @@ No step was run; record the path you took.
    step 3) with WPA2-Personal, and join `wc1` to it: it associates, authenticates, and gets an
    address from r1's VLAN 10 pool. Record the SSID, the security
    type, the client's band and channel, and its address. On the 9800-CL, with a passphrase
-   `<WLAN_PSK>` that you generate and the Ethernet MAC address of the access point:
+   `<WLAN-PSK>` that you generate and the Ethernet MAC address of the access point:
 
    ```text
    wlan CCNA 1 CCNA-LAB
-    security wpa psk set-key ascii 0 <WLAN_PSK>
+    security wpa psk set-key ascii 0 <WLAN-PSK>
     no security wpa akm dot1x
     security wpa akm psk
     no shutdown
@@ -560,7 +560,7 @@ No step was run; record the path you took.
     no shutdown
    wireless tag policy CCNA-TAG
     wlan CCNA policy CCNA-VLAN10
-   ap <AP_MAC>
+   ap <AP-MAC>
     policy-tag CCNA-TAG
    ```
 

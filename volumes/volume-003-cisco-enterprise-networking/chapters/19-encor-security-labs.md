@@ -117,8 +117,8 @@ Each lab lists its commands in the order to enter them, with the addresses of Ch
 and IOL interface names; translate them with the interface map of Lab 999.2. This chapter
 adds no address and no VLAN outside the address plan; Lab 19.3 gives r1's `e0/2.10` the
 IPv6 address `fd00:db8:3:10::1/64` of VLAN 10. It adds two local users on r1, `oper` and
-`legacy`, and one RADIUS user, `<LAB_OPER>`; their passwords are placeholders
-(`<OPER_PASSWORD>`, `<LEGACY_PASSWORD>`), as in every chapter of this book.
+`legacy`, and one RADIUS user, `<LAB-OPER>`; their passwords are placeholders
+(`<OPER-PASSWORD>`, `<LEGACY-PASSWORD>`), as in every chapter of this book.
 
 ## Validation and Troubleshooting
 
@@ -199,12 +199,12 @@ each protection refuse a login.
 
    ```text
    security passwords min-length 10
-   username oper privilege 5 algorithm-type scrypt secret <OPER_PASSWORD>
+   username oper privilege 5 algorithm-type scrypt secret <OPER-PASSWORD>
    privilege exec level 5 clear counters
    ```
 
    From here on, r1 refuses a new secret or password shorter than 10 characters, so choose
-   `<OPER_PASSWORD>`, and `<LEGACY_PASSWORD>` of fault 4, with at least 10.
+   `<OPER-PASSWORD>`, and `<LEGACY-PASSWORD>` of fault 4, with at least 10.
 
 2. Limit the vty lines to `admin-201` and the management VLAN, close idle sessions, and
    stop password guessing:
@@ -248,7 +248,7 @@ each protection refuse a login.
    `%SEC_LOGIN-5-QUIET_MODE_OFF`. Each failed login also logs `%SEC_LOGIN-4-LOGIN_FAILED`.
 3. **A short secret.** `username short algorithm-type scrypt secret abc123` is refused
    because of the minimum length. Record the message.
-4. **A reversible password.** Enter `username legacy password <LEGACY_PASSWORD>` and
+4. **A reversible password.** Enter `username legacy password <LEGACY-PASSWORD>` and
    `service password-encryption`, then read `show running-config | include username`: the
    line of `legacy` shows `password 7` and a string, which any type 7 tool turns back into
    the password, while `oper` shows `secret 9`. Remove `legacy` and
@@ -277,7 +277,7 @@ command with TACACS+ where a server is available, and see the fallback to local 
    users file (`/etc/freeradius/3.0/mods-config/files/authorize`), at the top:
 
    ```text
-   <LAB_OPER> Cleartext-Password := "<OPER_PASSWORD>"
+   <LAB-OPER> Cleartext-Password := "<OPER-PASSWORD>"
            Cisco-AVPair = "shell:priv-lvl=5"
    ```
 
@@ -306,7 +306,7 @@ command with TACACS+ where a server is available, and see the fallback to local 
    ```
 
 3. **TACACS+ command authorization and accounting**, if your TACACS+ server runs (Lab 13.1
-   step 2). On the server, permit `<LAB_ADMIN>` every `show` command and deny `configure`;
+   step 2). On the server, permit `<LAB-ADMIN>` every `show` command and deny `configure`;
    how depends on the server that you installed, so record what you set. On r1, enter only
    `tacacs server TACACS-201` and `aaa group server tacacs+ TAC-GRP` from Lab 13.1 step 2,
    with their lines (its login, exec, and accounting lists would replace those of step 2
@@ -324,17 +324,17 @@ command with TACACS+ where a server is available, and see the fallback to local 
 
 **Positive test.**
 
-- On r1, `test aaa group RAD-GRP <LAB_OPER> <OPER_PASSWORD> new-code` reports the user
+- On r1, `test aaa group RAD-GRP <LAB-OPER> <OPER-PASSWORD> new-code` reports the user
   authenticated, and lists the attribute `priv-lvl` of 5.
-- From `admin-201`, `ssh <LAB_OPER>@10.200.0.76`: `show privilege` says level 5, with no
-  local user of that name on r1, and `clear counters` runs. `ssh <LAB_ADMIN>@10.200.0.76`
+- From `admin-201`, `ssh <LAB-OPER>@10.200.0.76`: `show privilege` says level 5, with no
+  local user of that name on r1, and `clear counters` runs. `ssh <LAB-ADMIN>@10.200.0.76`
   gives level 15 if your users-file entry for it has `shell:priv-lvl=15`, else 1; record
   which.
 - `show aaa sessions` on r1 lists the open sessions, and `show aaa servers` counts the
   authentication and accounting requests. The FreeRADIUS log on `svc-201a` shows the
   accepts if `auth = yes` is set in `radiusd.conf` (it is off by default); else capture UDP
   1812 and 1813 there.
-- With step 3: in a session of `<LAB_ADMIN>` at level 15 (enter `enable` first if the
+- With step 3: in a session of `<LAB-ADMIN>` at level 15 (enter `enable` first if the
   session is at level 1, because `commands 15` covers only level 15 commands),
   `show ip interface brief` runs, and `configure terminal` returns
   `% Authorization failed`. The server's accounting log lists each command with the user
@@ -343,13 +343,13 @@ command with TACACS+ where a server is available, and see the fallback to local 
 **Negative test.** Undo each fault before the next.
 
 1. **No exec authorization.** Under `line vty 0 15`, `no authorization exec VTY`. Log in as
-   `<LAB_OPER>` again: the login works, but `show privilege` says 1, because r1 no longer
+   `<LAB-OPER>` again: the login works, but `show privilege` says 1, because r1 no longer
    asks for the level. Put it back.
 2. **The server is down.** Under `radius server RADIUS-201A`,
    `address ipv4 192.0.2.42 auth-port 1812 acct-port 1813`, an address that nothing
-   answers. After the timeout, `<LAB_OPER>` fails (r1 has no such local user), and
+   answers. After the timeout, `<LAB-OPER>` fails (r1 has no such local user), and
    `<ADMIN>` succeeds through the `local` fallback. Put `10.200.0.42` back.
-3. **The server rejects.** Log in as `<LAB_OPER>` with a wrong password: the server sends a
+3. **The server rejects.** Log in as `<LAB-OPER>` with a wrong password: the server sends a
    reject, and r1 does not try `local`. Compare with fault 2 in the log.
 4. **Command authorization without a fallback** (with step 3). Change the list to
    `aaa authorization commands 15 CMD group TAC-GRP` (no `local`), and point the TACACS+
@@ -361,7 +361,7 @@ command with TACACS+ where a server is available, and see the fallback to local 
 `test aaa` output, `show privilege` for each user, the server logs, and the results of the
 faults.
 
-**Return to baseline.** On `svc-201a`, remove the entry of `<LAB_OPER>` from the users file,
+**Return to baseline.** On `svc-201a`, remove the entry of `<LAB-OPER>` from the users file,
 check it with `freeradius -C`, and restart `freeradius`; on the TACACS+ server, remove what
 step 3 set. Then Lab 999.4.
 

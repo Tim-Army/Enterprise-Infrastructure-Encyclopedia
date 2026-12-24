@@ -575,6 +575,13 @@ A review of the Packet Tracer notes found these, all corrected:
   what Packet Tracer rejects.
 - One line of Chapter 18 lacked its indent.
 
+### Placeholders with hyphens, 2026-12-24
+
+The volume wrote its placeholders in two ways, `<LAB_ADMIN>` and `<LAB-PSK>`. All now use
+hyphens. The change covers 92 placeholders in 15 chapters (01, 04, 05, 07 to 10, 12 to 14, 19,
+20, 24, 25, and 999), and changes no command. Other volumes keep the underscore, so the
+`<LAB-ADMIN>` of this volume is written `<LAB_ADMIN>` in Volume CCI.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

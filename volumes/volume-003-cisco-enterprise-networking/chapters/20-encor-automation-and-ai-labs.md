@@ -372,7 +372,7 @@ and [Chapter 09](09-catalyst-center-sd-access-assurance-and-operations.md) and
 - **Inventory.** The call that lists the devices: `GET /dna/intent/api/v1/network-device`,
   and `GET /dataservice/device`.
 - **Asynchronous tasks.** Catalyst Center answers many changes with `202 Accepted` and a
-  task ID; the client polls `GET /dna/intent/api/v1/task/<TASK_ID>` until it ends.
+  task ID; the client polls `GET /dna/intent/api/v1/task/<TASK-ID>` until it ends.
 - **Events.** Both can send events to a webhook or a syslog server instead of being polled.
 
 **Positive test.** Draw the sequence for each: authenticate, list devices, change something,

@@ -335,7 +335,7 @@ lab's work says so in its Uses line.
   IOL names. The interface map of Lab 999.2 translates them.
 - `<ADMIN>` is your local administrator, `<PASSWORD>` a password you generate for the run,
   `<SECRET>` a shared secret or key that Lab 999.1 sets on a reused server, and
-  `<LAB_ADMIN>` the test administrator of `radius-201a` and `tacacs-201` (Lab 999.1).
+  `<LAB-ADMIN>` the test administrator of `radius-201a` and `tacacs-201` (Lab 999.1).
 
 ### Packet Tracer
 
@@ -519,14 +519,14 @@ accept it as a client. Skip this lab on Packet Tracer.
    the Admin segment, which the policy already allows. If gw-201 is another firewall, such as a
    FortiGate, allow the same traffic there.
 3. On `radius-201a`, add `172.16.99.0/24` and `10.200.0.76` as clients with a shared secret,
-   `<SECRET>`, and add a test administrator, `<LAB_ADMIN>`. If you copy a client block of Volume
+   `<SECRET>`, and add a test administrator, `<LAB-ADMIN>`. If you copy a client block of Volume
    CCI, it has `require_message_authenticator = yes`: the server then drops the requests of an
    IOS release that does not send this attribute, without an answer. For such a release, set it
    to `no` in the CCNA client blocks only, and record it.
 
    Volume CCI names `tacacs-201` as optional and does not install a server there. For the
    TACACS+ half of Lab 13.1, install a TACACS+ server of your choice on `svc-201a`, listening on
-   `10.200.0.44`, TCP port 49, with the same clients, `<SECRET>`, and `<LAB_ADMIN>`. Which package
+   `10.200.0.44`, TCP port 49, with the same clients, `<SECRET>`, and `<LAB-ADMIN>`. Which package
    your release of Linux has was not checked. Without one, record that half as not run.
 4. On `syslog-201a`, accept plain syslog over UDP 514 into a file of its own. The server of
    Volume CCI listens for syslog over TLS only, on TCP port 6514. Its step 3 (Volume CCI, Lab
@@ -575,7 +575,7 @@ ccna@10.200.0.51` from `admin-201` logs in with the password; and `ansible-galax
 list cisco.ios` on `admin-201` lists the collection.
 
 **Rollback.** When the CCNA lab is retired, remove the routes from the netplan files, the
-client entries, `<LAB_ADMIN>`, the TACACS+ server if you installed one, the two files of steps
+client entries, `<LAB-ADMIN>`, the TACACS+ server if you installed one, the two files of steps
 4 and 6, the account `ccna`, the SNMPv3 user, and, if nothing else uses it, Ansible. Then
 restart `freeradius`, `chrony`, and `rsyslog`, and reload `ssh`. On gw-201, `nft -a list chain
 inet lab201 forward` shows the handle of each rule: delete the three with `nft delete rule inet
@@ -825,7 +825,7 @@ consoles, and `platform.txt` lists what the switch image accepted.
 
    r3 has no address on VLAN 99, so reach it from its console until a lab addresses its
    links.
-5. Build srv3 with this script, as root. `<IF>` is the VLAN 30 interface and `<NAT_IF>` the
+5. Build srv3 with this script, as root. `<IF>` is the VLAN 30 interface and `<NAT-IF>` the
    NAT link, from `ip link`. On CML, put the script in the node's cloud-init configuration
    (its `runcmd` list), so that it runs again whenever a wiped srv3 starts. On the other
    platforms, keep the script on `admin-201` and run it again after a reset that erased
@@ -835,7 +835,7 @@ consoles, and `platform.txt` lists what the switch image accepted.
    ip addr add 172.16.30.10/24 dev <IF>
    ip link set <IF> up
    ip route add 172.16.0.0/16 via 172.16.30.1
-   dhclient <NAT_IF> || dhcpcd <NAT_IF>
+   dhclient <NAT-IF> || dhcpcd <NAT-IF>
    apt-get update
    apt-get install -y bind9 bind9-dnsutils
    grep -q ccna.lab /etc/bind/named.conf.local || cat >> /etc/bind/named.conf.local <<'EOF'

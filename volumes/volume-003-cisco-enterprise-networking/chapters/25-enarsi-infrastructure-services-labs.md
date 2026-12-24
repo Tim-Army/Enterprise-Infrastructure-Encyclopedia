@@ -63,7 +63,7 @@ time on finding faults.
   or in the SSH session after `terminal monitor`; Lab 25.3 keeps debugs off the console.
   Enter `undebug all` when a ticket is solved.
 - **Placeholders.** `<ADMIN>` is the local administrator of the baseline, `<COMMUNITY>` an
-  SNMP community of your choice, and `<AUTH_PASS>`, `<PRIV_PASS>`, and `<ENGINE_ID>` those
+  SNMP community of your choice, and `<AUTH-PASS>`, `<PRIV-PASS>`, and `<ENGINE-ID>` those
   of Lab 14.4. Keep them out of your evidence.
 
 ## Design Considerations

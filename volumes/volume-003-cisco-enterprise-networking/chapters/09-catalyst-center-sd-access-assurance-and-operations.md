@@ -222,7 +222,7 @@ curl -k -X POST https://catalyst-center.example.internal/dna/intent/api/v1/disco
         "ipAddressList": "10.10.99.2",
         "cdpLevel": 3,
         "protocolOrder": "ssh",
-        "globalCredentialIdList": ["<CLI_CRED_ID>", "<SNMP_CRED_ID>"]
+        "globalCredentialIdList": ["<CLI-CRED-ID>", "<SNMP-CRED-ID>"]
       }'
 ```
 
@@ -925,7 +925,7 @@ policy enforcement between two test endpoints.
    then confirm registration on the Control Plane Node:
 
    ```text
-   CTRL-01# show lisp instance-id <VN_INSTANCE_ID> ipv4 server summary
+   CTRL-01# show lisp instance-id <VN-INSTANCE-ID> ipv4 server summary
    ```
 
    **Expected result:** the test endpoint's IP/MAC appears registered

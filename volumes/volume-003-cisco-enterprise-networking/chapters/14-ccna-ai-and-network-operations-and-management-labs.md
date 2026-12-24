@@ -78,10 +78,10 @@ compares.
 Commands are in the order to enter them, with the addresses of Chapter 999 and IOL
 interface names. The placeholders are those of Chapter 999. This chapter adds:
 
-- `<AUTH_PASS>` and `<PRIV_PASS>`, two passwords of at least eight characters that you
+- `<AUTH-PASS>` and `<PRIV-PASS>`, two passwords of at least eight characters that you
   generate for the SNMPv3 user.
-- `<ENGINE_ID>`, the SNMP engine ID of r1, from `show snmp engineID`.
-- `<SYSLOG_FILE>`, the file on `syslog-201a` that Lab 999.1 made for the CCNA lab,
+- `<ENGINE-ID>`, the SNMP engine ID of r1, from `show snmp engineID`.
+- `<SYSLOG-FILE>`, the file on `syslog-201a` that Lab 999.1 made for the CCNA lab,
   `/var/log/lab201/ccna.log`.
 - `<ADDRESS>`, the management address of the device that a step names.
 
@@ -571,7 +571,7 @@ encryption).
     10 permit host 10.200.0.49
    snmp-server view CCNA-RO iso included
    snmp-server group CCNA-GRP v3 priv read CCNA-RO access SNMP-MGR
-   snmp-server user ccna-snmp CCNA-GRP v3 auth sha <AUTH_PASS> priv aes 128 <PRIV_PASS>
+   snmp-server user ccna-snmp CCNA-GRP v3 auth sha <AUTH-PASS> priv aes 128 <PRIV-PASS>
    snmp-server location CCNA lab
    ```
 
@@ -589,14 +589,14 @@ encryption).
    snmpwalk $Q -A "$AUTH" -X "$PRIV" 10.200.0.76 1.3.6.1.2.1.2.2.1.8
    ```
 
-   The first `read` takes `<AUTH_PASS>`, and the second `<PRIV_PASS>`. The objects are the
+   The first `read` takes `<AUTH-PASS>`, and the second `<PRIV-PASS>`. The objects are the
    host name (`sysName`), the interface names (`ifDescr`), and the interface states
    (`ifOperStatus`: 1 is up, and 2 is down).
 4. **Prepare the trap receiver.** On `svc-201a`, as root, add two lines to
    `/etc/snmp/snmptrapd.conf`, with r1's engine ID after `0x`, then restart `snmptrapd`:
 
    ```text
-   createUser -e 0x<ENGINE_ID> ccna-snmp SHA <AUTH_PASS> AES <PRIV_PASS>
+   createUser -e 0x<ENGINE-ID> ccna-snmp SHA <AUTH-PASS> AES <PRIV-PASS>
    authUser log ccna-snmp priv
    ```
 
@@ -846,7 +846,7 @@ can sort by; IOS uses `local7` (23) unless you change it. The packet starts with
 3. On `syslog-201a`, as root, follow the file and, in a second session, the packets:
 
    ```text
-   tail -f <SYSLOG_FILE>
+   tail -f <SYSLOG-FILE>
    tcpdump -n -A -i any udp port 514 and net 172.16.99.0/24
    ```
 

@@ -217,7 +217,7 @@ Configuration window.
 | Symptom | Likely cause | Check |
 | --- | --- | --- |
 | A static route is missing from the table | Its next hop is not reachable, its exit interface is down, or a route with a lower administrative distance wins | `show ip route <PREFIX>`, `show running-config \| include ip route`, `show ip interface brief` |
-| A floating static never takes over | The primary's next hop is still resolvable through another route, so the primary stays installed | `show ip route <NEXT_HOP>`, `show ip static route` where the image has it |
+| A floating static never takes over | The primary's next hop is still resolvable through another route, so the primary stays installed | `show ip route <NEXT-HOP>`, `show ip static route` where the image has it |
 | Traffic goes one way only | The far end has no route back to the source | `show ip route <SOURCE>` on the far end, extended ping with a source |
 | An IPv6 static route with a link-local next hop is rejected | A link-local address is unique only on its own link, so the route must name the exit interface | `show ipv6 route static` |
 | No OSPF neighbor | Area, subnet, hello or dead timers, or authentication differ; the interface is passive; or the network types differ in a way that stops the hellos from matching | `show ip ospf interface`, `show ip ospf neighbor`, `debug ip ospf adj` briefly |
@@ -471,7 +471,7 @@ Block E. No OSPF.
 4. **Equal distance.** Change the floating route to distance 1. Both routes are now in the
    table and r1 shares the load. Read it, then set it back to 10.
 5. **Link-local next hop without an interface.** On r1, `ipv6 route fd00:db8:3:ff::2/128
-   <R2_LINK_LOCAL>`, with r2's link-local address from `show ipv6 interface brief` on r2. Record
+   <R2-LINK-LOCAL>`, with r2's link-local address from `show ipv6 interface brief` on r2. Record
    what the router says or installs; then enter it again with `Ethernet0/1` before the
    address, and remove both.
 6. **Wrong next hop.** On r2, change the IPv4 host route to r1's loopback to next hop

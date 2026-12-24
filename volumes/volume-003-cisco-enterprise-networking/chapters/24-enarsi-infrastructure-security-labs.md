@@ -61,8 +61,8 @@ assumes them, and spends its time on finding faults.
   undo a fault there if it locks you out.
 - **Log messages and debugs.** Read them on the console, or enter `terminal monitor` in the
   SSH session. Enter `undebug all` when a ticket is solved.
-- **Placeholders.** `<SECRET>` and `<LAB_ADMIN>` are those of Lab 999.1, and
-  `<LAB_PASSWORD>` that of Chapter 13; `<ADMIN>` is the local administrator of the
+- **Placeholders.** `<SECRET>` and `<LAB-ADMIN>` are those of Lab 999.1, and
+  `<LAB-PASSWORD>` that of Chapter 13; `<ADMIN>` is the local administrator of the
   baseline; `<COMMUNITY>` is an SNMP community of your choice. Keep them out of your
   evidence.
 
@@ -158,7 +158,7 @@ line vty 0 15
 Without a TACACS+ server (Lab 999.1 step 3), leave out the `tacacs server` and the
 `aaa group server tacacs+` blocks, and `group TAC-GRP` in both lists.
 
-Check: `test aaa group RAD-GRP <LAB_ADMIN> <LAB_PASSWORD> new-code` reports the user
+Check: `test aaa group RAD-GRP <LAB-ADMIN> <LAB-PASSWORD> new-code` reports the user
 authenticated, and `show aaa servers` lists each server `UP`.
 
 ## Validation and Troubleshooting
@@ -260,15 +260,15 @@ cause of each of four login tickets.
 
 **Positive test.**
 
-- From `admin-201`, `ssh <LAB_ADMIN>@10.200.0.76` succeeds at once. With a TACACS+ server,
+- From `admin-201`, `ssh <LAB-ADMIN>@10.200.0.76` succeeds at once. With a TACACS+ server,
   the debug shows that TACACS+ answered; without one, RADIUS.
 - In that session, `show privilege` gives the level that the server sent: 15 if your
-  server sends `shell:priv-lvl=15` for `<LAB_ADMIN>` (Lab 19.2), else 1. Record which; it
+  server sends `shell:priv-lvl=15` for `<LAB-ADMIN>` (Lab 19.2), else 1. Record which; it
   decides whether ticket 2 shows anything.
 - `ssh <ADMIN>@10.200.0.76` fails: a server that answers rejects `<ADMIN>` (unless it also
   has that user), and the router does not try `local`. The debug shows the reject. Log in
   as `<ADMIN>` on the console: the console uses the `default` list, which is local only.
-- `show aaa sessions` lists the session of `<LAB_ADMIN>`, and the RADIUS server's
+- `show aaa sessions` lists the session of `<LAB-ADMIN>`, and the RADIUS server's
   accounting log has its start record (`/var/log/freeradius/radacct/` on `svc-201a`).
 
 **Negative test.** Plant each fault on r1 from the console, read only the ticket, and find
@@ -281,7 +281,7 @@ the cause before you read it. Undo each fault before the next.
    too, so each login waits about 10 seconds. `show tacacs` counts failed connections, and
    the debug shows the error and the next method. Without a TACACS+ server, plant it on
    RADIUS instead (`address ipv4 192.0.2.42 auth-port 1812 acct-port 1813`): logins of
-   `<LAB_ADMIN>` then fail, and `<ADMIN>` gets in through `local`, which is ticket 3's
+   `<LAB-ADMIN>` then fail, and `<ADMIN>` gets in through `local`, which is ticket 3's
    symptom, after about 20 seconds (a timeout of 5 seconds and three retransmissions) for
    authentication, and possibly as long again for exec authorization, which also asks
    RADIUS first. Record how long it took. Put the address back.

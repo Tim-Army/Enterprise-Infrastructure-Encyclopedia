@@ -1079,7 +1079,7 @@ the same device.
    ```bash
    curl -k -u netadmin:<PASSWORD> \
      -H "Accept: application/yang-data+json" \
-     https://<DEVICE_IP>/restconf/data/ietf-interfaces:interfaces/interface=Vlan10
+     https://<DEVICE-IP>/restconf/data/ietf-interfaces:interfaces/interface=Vlan10
    ```
 
    **Expected result:** a JSON response describing `Vlan10`'s
@@ -1123,7 +1123,7 @@ the same device.
    ```bash
    curl -k -u netadmin:WrongPassword \
      -H "Accept: application/yang-data+json" \
-     https://<DEVICE_IP>/restconf/data/ietf-interfaces:interfaces/interface=Vlan10
+     https://<DEVICE-IP>/restconf/data/ietf-interfaces:interfaces/interface=Vlan10
    ```
 
    **Expected result:** the request returns HTTP `401 Unauthorized`,

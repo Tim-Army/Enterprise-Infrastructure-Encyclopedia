@@ -204,7 +204,7 @@ SPOKE-01(config-if)# ip address 172.16.0.11 255.255.255.0
 SPOKE-01(config-if)# ip mtu 1400
 SPOKE-01(config-if)# ip tcp adjust-mss 1360
 SPOKE-01(config-if)# ip nhrp network-id 100
-SPOKE-01(config-if)# ip nhrp nhs 172.16.0.1 nbma <HUB_PUBLIC_IP> multicast
+SPOKE-01(config-if)# ip nhrp nhs 172.16.0.1 nbma <HUB-PUBLIC-IP> multicast
 SPOKE-01(config-if)# ip nhrp shortcut
 SPOKE-01(config-if)# tunnel source GigabitEthernet0/0/0
 SPOKE-01(config-if)# tunnel mode gre multipoint
@@ -870,7 +870,7 @@ dual-path failover on the hub's internet edge.
   transport interface. - Two more routers that act as the ISPs. ISP-A
   (`203.0.113.1/30`) connects to the hub's `GigabitEthernet0/0/0`
   (`203.0.113.2/30`), which is also the source of `Tunnel0`, so
-  `<HUB_PUBLIC_IP>` is `203.0.113.2`; it connects to the spokes as well, on
+  `<HUB-PUBLIC-IP>` is `203.0.113.2`; it connects to the spokes as well, on
   `192.0.2.0/30` (`SPOKE-01` is `.2`) and `192.0.2.4/30` (`SPOKE-02` is `.6`),
   each on the spoke's `GigabitEthernet0/0/0`. ISP-B (`198.51.100.1/30`)
   connects to the hub's `GigabitEthernet0/0/2` only. - Underlay routes: on

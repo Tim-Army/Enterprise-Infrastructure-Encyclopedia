@@ -102,13 +102,13 @@ Commands are in the order to enter them, with the addresses of Chapter 999 and I
 interface names. The placeholders are those of Chapter 999, and `<IF>` is a Linux node's
 interface, as in Chapter 11. This chapter adds:
 
-- `<LAB_PASSWORD>`, the password of `<LAB_ADMIN>` on `radius-201a` and `tacacs-201`
+- `<LAB-PASSWORD>`, the password of `<LAB-ADMIN>` on `radius-201a` and `tacacs-201`
   (Lab 999.1).
-- `<HELP_PASSWORD>`, a second password you generate for a local user with low privilege.
+- `<HELP-PASSWORD>`, a second password you generate for a local user with low privilege.
 - `<DIR>`, the folder for configurations and images that Lab 999.1 made for the account
   `ccna` on `files-201`.
 - `<PSK>`, a pre-shared key you generate for the IPsec tunnel of Lab 13.5.
-- `<PC1_MAC>`, pc1's MAC address in the IOS form `aaaa.bbbb.cccc`, read with `ip link` on
+- `<PC1-MAC>`, pc1's MAC address in the IOS form `aaaa.bbbb.cccc`, read with `ip link` on
   pc1 or `show mac address-table interface Ethernet0/2` on sw3.
 
 **Block H, the routed state of Chapter 12.** From the baseline:
@@ -218,7 +218,7 @@ method only when one gives no answer (an *error*); a *reject* from a server ends
 
    ```text
    show running-config | include username
-   username helpdesk privilege 1 algorithm-type scrypt secret <HELP_PASSWORD>
+   username helpdesk privilege 1 algorithm-type scrypt secret <HELP-PASSWORD>
    ```
 
    Read the type number after `secret` in each line: 9 is scrypt, 8 PBKDF2, and 5 MD5.
@@ -267,9 +267,9 @@ method only when one gives no answer (an *error*); a *reject* from a server ends
 
 **Positive test.**
 
-- On r1, `test aaa group TAC-GRP <LAB_ADMIN> <LAB_PASSWORD> new-code` reports that the user
+- On r1, `test aaa group TAC-GRP <LAB-ADMIN> <LAB-PASSWORD> new-code` reports that the user
   was authenticated; on sw1, the same with `RAD-GRP`.
-- From `admin-201`, `ssh <LAB_ADMIN>@10.200.0.76` and `ssh <LAB_ADMIN>@172.16.99.11`
+- From `admin-201`, `ssh <LAB-ADMIN>@10.200.0.76` and `ssh <LAB-ADMIN>@172.16.99.11`
   succeed. In each session, `show privilege` gives the level the server returned: 15 if it
   sends one (for RADIUS, the Cisco attribute `shell:priv-lvl=15`), else 1. Record which.
 - `show tacacs` on r1 counts the session; `show aaa servers` on both shows the server `UP`
@@ -290,10 +290,10 @@ method only when one gives no answer (an *error*); a *reject* from a server ends
 2. **The server does not answer.** On r1, under `tacacs server TACACS-201`, `address ipv4
    192.0.2.44`, an address from the documentation range that nothing answers. Log in as
    `<ADMIN>` again: after the timeout (5 seconds by default), the router falls back to
-   `local`, and the login works. `<LAB_ADMIN>` now fails. Put `10.200.0.44` back.
+   `local`, and the login works. `<LAB-ADMIN>` now fails. Put `10.200.0.44` back.
 3. **Wrong key.** On sw1, `key` under `radius server RADIUS-201A` with a wrong value. The
    server cannot verify the request and drops it, so sw1 times out and falls back to
-   `local`. Log in as `<LAB_ADMIN>` and as `<ADMIN>`, read `show aaa servers` and the
+   `local`. Log in as `<LAB-ADMIN>` and as `<ADMIN>`, read `show aaa servers` and the
    server's log, and record what each did. Put `<SECRET>` back.
 4. **Not a client.** On sw1, add `interface Loopback1` with `ip address 172.16.98.1
    255.255.255.255`, and `ip radius source-interface Loopback1` under `aaa group server
@@ -306,7 +306,7 @@ method only when one gives no answer (an *error*); a *reject* from a server ends
 `172.16.99.50/24` with the gateway `172.16.99.1`, on sw1 `e1/1` (`g1/0/6`) as an access port in
 VLAN 99 (with the east-west variant, which uses that port for sw4, take a free port). Turn on
 its AAA service with r1 and sw1 as clients (`172.16.99.1` and `172.16.99.11`), the key
-`<SECRET>`, and `<LAB_ADMIN>` as a user. Packet Tracer lists the older forms, `tacacs-server
+`<SECRET>`, and `<LAB-ADMIN>` as a user. Packet Tracer lists the older forms, `tacacs-server
 host 172.16.99.50 key <SECRET>` and `radius-server host 172.16.99.50 key <SECRET>`, and `aaa
 authentication login VTY group tacacs+ local`. It lists no `aaa group server`, no
 `source-interface`, and no `test aaa`: leave them out, and r1 uses its VLAN 99 address by
@@ -998,12 +998,12 @@ are access ports.
   `%SW_DAI-4-DHCP_SNOOPING_DENY`. Add a static binding, and the ping works:
 
   ```text
-  ip source binding <PC1_MAC> vlan 10 172.16.10.100 interface Ethernet0/2
+  ip source binding <PC1-MAC> vlan 10 172.16.10.100 interface Ethernet0/2
   ```
 
   If the image's DAI does not use a static binding, use an ARP ACL, the method that Cisco
   documents for hosts with a static address: `arp access-list PC1`, `permit ip host
-  172.16.10.100 mac host <PC1_MAC>`, then `ip arp inspection filter PC1 vlan 10`. Record which
+  172.16.10.100 mac host <PC1-MAC>`, then `ip arp inspection filter PC1 vlan 10`. Record which
   one worked. pc2 pings `172.16.20.1` throughout, by its DHCP binding.
 - **Storm control.** `show storm-control Ethernet0/2` shows the level. From pc1, with iputils
   `ping` as root, `ping -b -f -l 20000 -s 1400 -c 20000 172.16.10.255`, the broadcast address
