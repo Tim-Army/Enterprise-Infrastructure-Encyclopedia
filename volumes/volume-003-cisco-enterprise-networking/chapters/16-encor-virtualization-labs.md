@@ -51,8 +51,10 @@ IPsec, and the LISP and VXLAN concepts of the fabric.
   on CML-Free.
 - **Lab 16.1** reads the emulator server `emu-003`, or the documentation of the emulator
   that you use; **Lab 16.4** is a paper lab.
-- **On Packet Tracer,** an ISR4331 may accept the VRF and GRE lines;
-  record which it rejects, and read the rest as a paper lab.
+- **On Packet Tracer,** an ISR4331 may accept the VRF and GRE lines; record which it
+  rejects, and read the rest as a paper lab. Its command lists have no IKEv2: protect the
+  tunnel of Lab 16.3 with an IKEv1 crypto map, as the Packet Tracer note of Lab 13.5 does,
+  or read that part on paper.
 
 ### Shared prerequisites
 

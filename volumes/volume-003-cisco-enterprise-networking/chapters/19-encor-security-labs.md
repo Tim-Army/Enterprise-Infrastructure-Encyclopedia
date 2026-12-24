@@ -57,10 +57,10 @@ enabled.
   reaches them from its uplink, which the policy of Volume CCI accepts from the Admin
   segment, and Lab 999.1 step 3 made `10.200.0.76` a client of both.
 - **The paper labs** (19.6, and the paper part of 19.5) need no device.
-- **On Packet Tracer,** Lab 19.1 and the IPv4 parts of Lab 19.3 may run; Packet Tracer
-  has no link to the shared lab, so Labs 19.2 and 19.5 cannot run as written (use the
-  `aaa1` server of Lab 13.1 for what it accepts). Record what Packet Tracer accepts of
-  object groups, IPv6 ACLs, and CoPP.
+- **On Packet Tracer,** Lab 19.1 and the IPv4 parts of Lab 19.3 may run; Packet Tracer has
+  no link to the shared lab, so Labs 19.2 and 19.5 cannot run as written (use the `aaa1`
+  server of Lab 13.1 for what it accepts). It has no CoPP (Chapter 24), so read Lab 19.4
+  as a paper lab. Record what Packet Tracer accepts of object groups and IPv6 ACLs.
 
 ### Shared prerequisites
 

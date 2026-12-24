@@ -556,6 +556,25 @@ A review of the five ENARSI chapters together found these, all corrected:
   not say why their faults are planted in the open while Chapters 24 and 25 use tickets.
 - Chapter 22 did not define `<PEER>`, nor name the labs that start from the r3 variant.
 
+### Packet Tracer notes: a review of Chapters 10 to 25, 2026-12-23
+
+A review of the Packet Tracer notes found these, all corrected:
+
+- The README said that Packet Tracer covers the CCNA blueprint and no CCNP lab; it now
+  points to each chapter's *Where the labs run*.
+- Chapter 17 had no Packet Tracer note; it now has one, with VRRP replaced by HSRP as in
+  Lab 12.4.
+- Chapter 25 ran Lab 25.1 without SCP, which Lab 13.2 runs between r1 and r2; it now does
+  the same.
+- Chapter 19 left CoPP open, which Chapter 24 rules out; Lab 19.4 is now a paper lab there.
+- Chapter 16 now gives the IKEv1 fallback of Lab 13.5.
+- Chapters 21 and 25 now ask the reader to record what Packet Tracer accepts of route
+  maps, policy-based routing, VRF-Lite, syslog, HTTPS, and IP SLA echo operations, where
+  they had been silent or had called the lab paper; Chapter 22 now has the reader try the
+  OSPFv2 parts of Labs 22.3 and 22.4 and the BGP neighbor steps of Lab 22.5, and record
+  what Packet Tracer rejects.
+- One line of Chapter 18 lacked its indent.
+
 ### How this chapter was built
 
 `scripts/python/build_as_built_chapters.py` wrote this chapter on 2026-12-17. It reads the

@@ -60,7 +60,7 @@ Lab 18.6 adds the model-driven interfaces, NETCONF and RESTCONF, that ENCOR asks
   run: Packet Tracer has no link to `admin-201` and lacks those features, as far as this
   chapter knows. Record them as not run. The ping, traceroute, and debug parts of Lab 18.1,
   local SPAN, and IP SLA may run; record what it accepts. Its SNMP has communities only
-(Lab 14.4), so the SNMPv3 and trap parts of Lab 18.1 do not run there.
+  (Lab 14.4), so the SNMPv3 and trap parts of Lab 18.1 do not run there.
 
 ### Shared prerequisites
 

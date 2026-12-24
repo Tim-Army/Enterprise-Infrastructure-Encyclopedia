@@ -53,7 +53,8 @@ faults of policy-based routing and VRF-Lite.
   and r2 only. Both fit on CML-Free with the core topology.
 - **On Packet Tracer,** EIGRP, OSPF, and redistribution run on the ISR4331, but Packet
   Tracer has no named-mode EIGRP and no BFD. Use classic mode, read Lab 21.5 as a paper
-  lab, and record what Packet Tracer rejects.
+  lab, and record what Packet Tracer accepts of the route maps of Lab 21.1 and the
+  policy-based routing and VRF-Lite of Lab 21.4; read what it rejects on paper.
 
 ### Shared prerequisites
 

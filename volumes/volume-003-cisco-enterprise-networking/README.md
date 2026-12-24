@@ -305,7 +305,7 @@ pairing reading with a lab and a practice-exam bank:
 | Reference text | Cisco Press Official Cert Guide (Odom for CCNA; Hucaby for ENCOR) | Blueprint-ordered and thorough; the closest thing to a canonical text |
 | Video course | Jeremy's IT Lab (free, CCNA); CBT Nuggets or INE for CCNP | Jeremy's IT Lab is unusually complete for a free course; CCNP-level video is thinner and worth paying for |
 | Practice exams | Boson ExSim-Max | Consistently the closest simulation of Cisco question style, with explanations that reason through the distractors |
-| Lab | Cisco Packet Tracer (CCNA); Cisco Modeling Labs, EVE-NG, or GNS3 (CCNP) | Packet Tracer covers the CCNA blueprint; CCNP needs real IOS XE images |
+| Lab | Cisco Packet Tracer (CCNA); Cisco Modeling Labs, EVE-NG, or GNS3 (CCNP) | Packet Tracer runs most CCNA labs and the parts of CCNP labs that each chapter's *Where the labs run* names; the emulators run them all |
 | Official training | [Cisco U.](https://u.cisco.com/) | Guided paths, hands-on labs, and prep bundles from Cisco directly |
 
 Build the topologies rather than reading about them. Cisco's

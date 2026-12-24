@@ -63,6 +63,13 @@ tracking, so Lab 17.10 configures VRRPv3.
   image.
 - **The eBGP lab** (17.6) uses the r3 variant of Chapter 999. Without it, run its r1 and r2
   part only.
+- **On Packet Tracer,** the switching labs (17.1 to 17.3), classic-mode EIGRP and OSPFv2
+  (17.4, 17.5), the eBGP neighbors of Lab 17.6, and NAT (17.9) may run, with the interface
+  map of Lab 999.2. Packet Tracer's command lists have no VRRP (Lab 12.4): run Lab 17.10
+  with HSRP, as Lab 12.4 does, and read VRRPv3 on paper. Try Lab 17.8 as an NTP client of
+  a Packet Tracer Server, and record what it accepts; PTP is a paper part. Record what it
+  accepts of OSPFv3 (17.5), policy-based routing (17.7), and PIM and IGMP (17.11), and
+  read what it rejects on paper.
 
 ### Shared prerequisites
 

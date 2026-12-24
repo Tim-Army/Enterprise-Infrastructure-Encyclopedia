@@ -56,10 +56,11 @@ link, and iBGP with next hops, a route reflector, policies, and VRF-Lite.
   read them as paper labs.
 - **Labs 22.1 and 22.3** use r1 and r2 only, with VLAN 100 through sw1 and sw2 in Lab 22.1,
   and fit on CML-Free with the core topology.
-- **On Packet Tracer,** classic-mode EIGRP and OSPFv2 run on the ISR4331; named mode, OSPFv3
-  authentication, and most of the BGP of Labs 22.5 to 22.7 do not. Use classic mode for
-  Labs 22.1 and 22.2, read Labs 22.5 to 22.7 as paper labs, and record what Packet Tracer
-  rejects.
+- **On Packet Tracer,** classic-mode EIGRP and OSPFv2 run on the ISR4331; named mode,
+  OSPFv3 authentication, and most of the BGP of Labs 22.5 to 22.7 do not. Use classic mode
+  for Labs 22.1 and 22.2, try the OSPFv2 parts of Labs 22.3 and 22.4 and the neighbor
+  steps of Lab 22.5, and read the policies of Labs 22.6 and 22.7 on paper. Record what
+  Packet Tracer rejects.
 
 ### Shared prerequisites
 

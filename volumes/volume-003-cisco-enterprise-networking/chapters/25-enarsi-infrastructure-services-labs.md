@@ -47,8 +47,11 @@ time on finding faults.
   Labs 25.1, 25.3, and 25.6, and the servers of the shared lab (`nms-201`,
   `syslog-201a`, `ntp-201a`) for Labs 25.2 and 25.3. They need no r3.
 - **Lab 25.7** needs no device.
-- **On Packet Tracer,** run Labs 25.1 (without SCP), 25.2 (SNMPv2c only), and 25.4 (IPv4
-  only) where its commands exist, and read the others as paper labs.
+- **On Packet Tracer,** run Labs 25.1 (SCP between r1 and r2, as Lab 13.2 does, in place
+  of `admin-201`), 25.2 (SNMPv2c only), and 25.4 (IPv4 only) where its commands exist.
+  Record what it accepts of the syslog and debug parts of Lab 25.3 (with the Server of Lab
+  14.6), of `ip http secure-server`, and of the `icmp-echo` operations of Lab 25.5, and
+  read the rest as paper labs.
 
 ### Shared prerequisites
 
