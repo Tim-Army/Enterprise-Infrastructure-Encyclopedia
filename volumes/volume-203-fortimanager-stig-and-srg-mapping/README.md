@@ -67,8 +67,8 @@ no longer exist.
 ## STIG Viewer checklists
 
 The `checklists/` folder holds one STIG Viewer checklist for the lab FortiManager
-(`fmg-203`), `fmg-203_EIE_FortiManager_Y26M12`, in both formats: `.ckl` for STIG Viewer 2 and
-`.cklb` for STIG Viewer 3. As DISA's Cisco IOS XE Switch package does, it holds
+(`fmg-203`), `fmg-203_EIE_FortiManager_Y26M12`, as a `.cklb` file for
+STIG Viewer 3. As DISA's Cisco IOS XE Switch package does, it holds
 each lab benchmark as a STIG of its own: Network Device Management SRG (NDM, Chapter 02, 79 items), the one SRG of its labs. Each item has the steps of its lab
 as its check text and fix text, a STIG ID, legacy IDs, and CCI numbers. Every
 item is Not Reviewed until the labs are run and their results are written in.

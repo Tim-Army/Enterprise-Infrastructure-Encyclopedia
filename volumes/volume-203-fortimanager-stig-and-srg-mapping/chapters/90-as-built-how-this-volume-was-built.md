@@ -1156,6 +1156,13 @@ new check and fix text; every rule of each .ckl was compared with the new benchm
 both formats pass the schema checks of `make-ckl.py`. The release stays V1R1 with the date
 of 2026-12-09.
 
+### Checklists: STIG Viewer 2 format removed, 2026-12-23
+
+At the owner's request, the STIG Viewer 2 checklist (`fmg-203_EIE_FortiManager_Y26M12.ckl`) was removed from
+`checklists/`, and `make-ckl.py` no longer writes the `.ckl` format. The `.cklb` checklist
+for STIG Viewer 3 remains, and the README now names it alone. The self-tests of
+`make-ckl.py` and `make-xccdf.py` and `validate.sh` passed after the change.
+
 ## Validation and Troubleshooting
 
 To check this volume:

@@ -29,7 +29,7 @@ The volume was not written from nothing. Its page and its scripts were built ins
 | The table of the lab networks | 2026-11-24 | The table of the IP addressing section has a row for every lab network of the build, in the order of their addresses. It had a row for each shared segment only, so it started at the third subnet of the lab | Since the same day the first row of the table is the supernet, with its first and its last address, and the Segments table of Chapter 999 starts with the same row |
 | A block of its own size for each lab network | 2026-11-24 | A lab network takes the smallest block that holds its hosts, a /28 unless it needs another size. Before, each one was a /24 whose third octet was its number. The Segments table of Volume CCI's Chapter 999 gives each size. The lab chapters of Volumes CCI, CCII, and CCIII, the two lab diagrams, the manifest, `make-seed.py`, the sync script, and the page changed together | None |
 | Benchmarks for the lab products | 2026-12-01 | `common/make-xccdf.py` writes seven benchmarks (XCCDF 1.1.4) with 329 rules from the lab chapters, one for each chapter with requirement rows. A rule keeps its SRG ID as its identifier, and its check text and fix text are the parts of its lab. `make-ckl.py` writes checklists from them, each from the labs of its own chapter | They are not STIGs, and each one says so in its title. No benchmark was opened in STIG Viewer. All seven are valid against the XCCDF 1.1.4 schema, as are the two FortiGate benchmarks of DISA that served as the control. The layout is that of the FortiGate Firewall STIG of DISA, and the stylesheet that DISA ships with a STIG renders all 329 rules. Superseded on 2026-12-09: the benchmarks of a product are one package, `EIE_<Product>_Y<yy>M<mm>_STIG`, one benchmark for each SRG tag (see *One checklist per device, on the Cisco model*) |
-| Checklists for DISA STIG Viewer | 2026-11-26 | `common/make-ckl.py` writes one checklist for each device and SRG from the results file of the page, the benchmark files of DISA, and the lab chapters. A passed gap lab gives a finding, because it shows that the product cannot meet the requirement | Since 2026-11-27 a checklist is a `.cklb` file, the format of STIG Viewer 3. `--format ckl` writes the `.ckl` format of STIG Viewer 2, which the script wrote on the first day. Superseded on 2026-12-09: one checklist for each device, with each SRG as a STIG of its own; `--per-srg` keeps the old split |
+| Checklists for DISA STIG Viewer | 2026-11-26 | `common/make-ckl.py` writes one checklist for each device and SRG from the results file of the page, the benchmark files of DISA, and the lab chapters. A passed gap lab gives a finding, because it shows that the product cannot meet the requirement | Since 2026-11-27 a checklist is a `.cklb` file, the format of STIG Viewer 3. `--format ckl` wrote the `.ckl` format of STIG Viewer 2, which the script wrote on the first day. Superseded on 2026-12-09: one checklist for each device, with each SRG as a STIG of its own; `--per-srg` keeps the old split. Since 2026-12-23 the script writes `.cklb` only: the `.ckl` format and `--format ckl` and `both` were removed |
 | The lab name, the zip, and the bypass line | 2026-11-27 | A **Lab name** field renames everything a build writes, the zip has no folder inside, and the line that runs a script past the execution policy points into the zip extracted into Downloads | — |
 | Workstation 26H1 U1, Python, and the uplink | 2026-11-27 | Workstation Pro 26H1 U1 is the one Workstation release the page offers, the Windows scripts are given `-PythonCommand python`, and the uplink of `gw-201` is selected in a new build | — |
 | Passwords and the SSH key | 2026-11-27 | One lab password with a field for each password, Prompt boxes, and an SSH key that the build makes when it is missing | — |
@@ -753,6 +753,16 @@ On 2026-12-21 Chapter 25, *Infrastructure Services*, joined as
 `ccna-25-enarsi-infrastructure-services.md`, which completes the ENARSI option; the page's
 text says Chapters 21 to 25. Its name has the first letters of the infrastructure security
 labs, so it too has a tag of its own in `SRG_TAGS`.
+
+### Checklists: STIG Viewer 2 format removed, 2026-12-23
+
+At the owner's request, `common/make-ckl.py` no longer writes `.ckl` checklists for STIG
+Viewer 2. Its XML writer, the check against checklist schema 2.5, and the `ckl` and `both`
+values of `--format` were removed; `--format` now accepts `cklb` only, and the self-test
+checks the `.cklb` files (41 checks). The `.ckl` files of Volumes CCI, CCII, and CCIII were
+deleted, and the download site lists the `.cklb` checklist alone. The `.cklb` checklist
+for STIG Viewer 3 remains as before. The self-tests of `make-ckl.py` and `make-xccdf.py`
+passed, and so did `validate.sh`.
 
 ## Validation and Troubleshooting
 

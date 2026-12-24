@@ -675,22 +675,21 @@ def selftest():
         ok([b["id"] for b in picked] == ["EIE_TestSwitch_TD"], "a benchmark with an old identifier beside the new one is used once, as the new one: %s" % [b["id"] for b in picked])
         ok(mk.package_tag([b for b in found if b["id"] == "EIE_TestSwitch_TD"]) == "Y26M01", "the date tag of a checklist comes from the package of its benchmarks")
         lists = os.path.join(folder, "lists")
-        files, _, written = mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), lists, "", mk.FORMATS["both"], mk.lab_benchmarks(path), mk.lab_products(path), archived=mk.lab_archived(path))
+        files, _, written = mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), lists, "", mk.lab_benchmarks(path), mk.lab_products(path), archived=mk.lab_archived(path))
         made = sorted(os.listdir(lists))
-        ok(written == 4 and made == ["access-switch_EIE_TestSwitch_Y26M01.ckl", "access-switch_EIE_TestSwitch_Y26M01.cklb",
-                                     "tlg-1_EIE_TestLog_Y26M01.ckl", "tlg-1_EIE_TestLog_Y26M01.cklb"],
+        ok(written == 2 and made == ["access-switch_EIE_TestSwitch_Y26M01.cklb", "tlg-1_EIE_TestLog_Y26M01.cklb"],
            "a device gets a checklist from the benchmark of its own lab set only: %s" % made)
-        if written == 4:
-            with io.open(os.path.join(lists, made[1]), encoding="utf-8") as fh:
+        if written == 2:
+            with io.open(os.path.join(lists, made[0]), encoding="utf-8") as fh:
                 doc = json.loads(fh.read())
             status = dict((r["group_tree"][0]["title"], r["status"]) for r in doc["stigs"][0]["rules"])
             ok(status == {"SRG-NET-000001-TST-000001": "not_a_finding", "SRG-NET-000002-TST-000002": "not_reviewed", "SRG-NET-000003-TST-000003": "open", "SRG-NET-000004-TST-000004": "not_reviewed"},
                "the statuses of a checklist from a lab benchmark are those of the lab results: %s" % status)
-            with io.open(os.path.join(lists, made[3]), encoding="utf-8") as fh:
+            with io.open(os.path.join(lists, made[1]), encoding="utf-8") as fh:
                 ok(json.loads(fh.read())["stigs"][0]["rules"][0]["status"] == "open", "the other lab set has its own result for the same SRG ID")
             ok([s["stig_id"] for s in doc["stigs"]] == ["EIE_TestSwitch_TD"], "the results of an archived SRG are not in the checklist: %s" % [s["stig_id"] for s in doc["stigs"]])
         again = os.path.join(folder, "with-archived")
-        mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), again, "", mk.FORMATS["cklb"], mk.lab_benchmarks(path), mk.lab_products(path), archived=None)
+        mk.write_checklists(rows, mk.read_requirements(chapters), found, mk.find_devices(rows, None, None), again, "", mk.lab_benchmarks(path), mk.lab_products(path), archived=None)
         with io.open(os.path.join(again, "access-switch_EIE_TestSwitch_Y26M01.cklb"), encoding="utf-8") as fh:
             back_in = json.loads(fh.read())
         ok(sorted(s["stig_id"] for s in back_in["stigs"]) == ["EIE_TestSwitch_AAA", "EIE_TestSwitch_TD"]

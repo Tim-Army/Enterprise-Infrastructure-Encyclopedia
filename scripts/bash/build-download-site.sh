@@ -142,7 +142,7 @@ for data_dir in volumes/*/data; do
   cp "$data_dir"/*.csv "$output/data/$vol/"
 done
 
-# STIG Viewer checklists (.ckl and .cklb, one per device) and the lab benchmark
+# STIG Viewer 3 checklists (.cklb, one per device) and the lab benchmark
 # package of the product (EIE_<Product>_Y<yy>M<mm>_STIG/, its zip, and an
 # EIE_<Product>_archive/ folder of archived benchmarks) that a volume keeps in
 # checklists/. Published at downloads/<volume>/checklists/, with all of them in
@@ -181,8 +181,6 @@ for vol in sorted(os.listdir(os.path.join(out, "downloads"))):
         path = os.path.join(d, name)
         if name.endswith(".cklb"):
             add(name, "Checklist, .cklb (STIG Viewer 3), every SRG in one", 1)
-        elif name.endswith(".ckl"):
-            add(name, "Checklist, .ckl (STIG Viewer 2), every SRG in one", 2)
         elif name.endswith("_STIG.zip"):
             add(name, "Benchmark package (.zip)", 3)
         elif os.path.isdir(path):
@@ -199,7 +197,7 @@ page = """<!doctype html>
 <html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>STIG Viewer Checklists and XCCDF Benchmarks</title><link rel="stylesheet" href="../web.css" /></head><body>
 <h1>STIG Viewer checklists and XCCDF benchmarks</h1>
-<p>One lab checklist for each device, for STIG Viewer 3 (.cklb) or STIG Viewer 2 (.ckl), with every SRG of the product as a STIG of its own, as a reviewer makes one checklist for a Cisco switch from the STIGs of its package. The benchmark package (.zip) holds the XCCDF benchmarks, one for each SRG, with an overview and a revision history; import them into STIG Viewer to start a new checklist, or take one benchmark (.xml) by its SRG tag. They are lab benchmarks, not STIGs, and are not reviewed by DISA; every item starts as Not Reviewed.</p>
+<p>One lab checklist for each device, for STIG Viewer 3 (.cklb), with every SRG of the product as a STIG of its own, as a reviewer makes one checklist for a Cisco switch from the STIGs of its package. The benchmark package (.zip) holds the XCCDF benchmarks, one for each SRG, with an overview and a revision history; import them into STIG Viewer to start a new checklist, or take one benchmark (.xml) by its SRG tag. They are lab benchmarks, not STIGs, and are not reviewed by DISA; every item starts as Not Reviewed.</p>
 <p><label for="vol">Volume</label> <select id="vol"></select>
 <label for="kind">Format</label> <select id="kind"></select></p>
 <ul id="file"></ul>
@@ -335,7 +333,7 @@ HTML
       echo "<li><a href=\"interactive/fortiswitch-srg-crosswalk.html\">FortiSwitch SRG Crosswalk &mdash; searchable, sortable table with CSV downloads</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>)</li>"
     fi
     if [[ -f "$output/interactive/stig-checklists.html" ]]; then
-      echo "<li><a href=\"interactive/stig-checklists.html\">STIG Viewer Checklists and XCCDF Benchmarks &mdash; pick a volume and a format (one checklist per device as .cklb or .ckl, the benchmark package as .zip, or one benchmark as .xml) and download it</a> (lab benchmarks, not STIGs, and not reviewed by DISA)</li>"
+      echo "<li><a href=\"interactive/stig-checklists.html\">STIG Viewer Checklists and XCCDF Benchmarks &mdash; pick a volume and a format (one checklist per device as .cklb, the benchmark package as .zip, or one benchmark as .xml) and download it</a> (lab benchmarks, not STIGs, and not reviewed by DISA)</li>"
     fi
     if [[ -f "$output/interactive/approved-scoping-memo.html" ]]; then
       echo "<li><a href=\"interactive/approved-scoping-memo.html\">Approved Scoping Memo Builder &mdash; fill in a scoping memo and download its Word file, YAML record, and lab diagram</a> (companion to <a href=\"html/volume-201-fortiswitch-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiSwitch STIG and SRG Mapping, Volume CCI</a>, <a href=\"html/volume-202-fortianalyzer-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiAnalyzer STIG and SRG Mapping, Volume CCII</a>, and <a href=\"html/volume-203-fortimanager-stig-and-srg-mapping/Enterprise-Infrastructure-Encyclopedia.html\">FortiManager STIG and SRG Mapping, Volume CCIII</a>)</li>"
@@ -375,7 +373,7 @@ for volume_dir in volumes/*/; do
       echo "<li><a href=\"../../downloads/$slug/$slug-lab-scripts.zip\">Download the lab automation scripts (.zip)</a></li>"
     fi
     if [[ -f "$output/downloads/$slug/$slug-checklists.zip" ]]; then
-      echo "<li><a href=\"../../downloads/$slug/$slug-checklists.zip\">Download the STIG Viewer checklist of each device and the lab benchmark package (.ckl, .cklb, and the XCCDF package, .zip)</a> (not STIGs, and not reviewed by DISA)</li>"
+      echo "<li><a href=\"../../downloads/$slug/$slug-checklists.zip\">Download the STIG Viewer checklist of each device and the lab benchmark package (.cklb, and the XCCDF package, .zip)</a> (not STIGs, and not reviewed by DISA)</li>"
     fi
     if [[ -f "$output/downloads/$slug/lab-scripts/selector/lab-selector.html" ]]; then
       echo "<li><a href=\"../../downloads/$slug/lab-scripts/selector/lab-selector.html\">Lab Selector: choose the labs, a platform, and options, and get the manifest, the commands, the checklist, and the walkthroughs</a></li>"

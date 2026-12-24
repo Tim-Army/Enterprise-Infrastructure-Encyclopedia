@@ -2783,6 +2783,13 @@ A fourth review, on 2026-12-12, found text in other places, and older errors:
 - `make-ckl.py` now stops at a results file with the lab numbers from before
   2026-12-10. Chapter 90 of Volume CMI has the details.
 
+### Checklists: STIG Viewer 2 format removed, 2026-12-23
+
+At the owner's request, the STIG Viewer 2 checklist (`fortiswitch_EIE_FortiSwitch_Y26M12.ckl`) was removed from
+`checklists/`, and `make-ckl.py` no longer writes the `.ckl` format. The `.cklb` checklist
+for STIG Viewer 3 remains, and the README now names it alone. The self-tests of
+`make-ckl.py` and `make-xccdf.py` and `validate.sh` passed after the change.
+
 ## Validation and Troubleshooting
 
 To check this volume:

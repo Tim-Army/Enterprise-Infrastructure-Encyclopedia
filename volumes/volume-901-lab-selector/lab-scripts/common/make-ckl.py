@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write DISA STIG Viewer checklists (.cklb or .ckl) from the results of the SRG requirement labs.
+"""Write DISA STIG Viewer 3 checklists (.cklb) from the results of the SRG requirement labs.
 
-    python make-ckl.py --results lab201-results.csv --disa <folder, zip, or xccdf file> [--format cklb|ckl|both]
+    python make-ckl.py --results lab201-results.csv --disa <folder, zip, or xccdf file>
                        [--per-srg] [--package-date YYYY-MM] [--out checklists]
 
 It joins three things:
@@ -21,18 +21,16 @@ make-xccdf.py is named <device>_EIE_<product>_Y<yy>M<mm> (fortiswitch_EIE_FortiS
 The date tag is the newest benchmark date, or --package-date. With --per-srg, the script writes a
 checklist for each device and SRG instead, named <device>_<benchmark>_V<version>R<release>.
 
-The format is .cklb, the JSON format of STIG Viewer 3, unless --format asks for .ckl, the XML
-format of STIG Viewer 2, or for both. A .cklb file holds the STIGs in its "stigs" array; a .ckl
-file holds an iSTIG element for each one in STIGS, as checklist schema 2.5 allows. A STIG holds
-every rule of its SRG. A rule that no lab tests on the device stays Not Reviewed.
+The format is .cklb, the JSON format of STIG Viewer 3. A .cklb file holds the STIGs in its "stigs"
+array. A STIG holds every rule of its SRG. A rule that no lab tests on the device stays Not Reviewed.
 
 A lab chapter that the catalog marks "archived" (FortiSwitch AAA Services: that SRG applies to the
 AAA server, not the switch) is left out of every checklist unless --include-archived is given.
 
-DISA publishes a schema for .ckl (checklist schema 2.5) and one for .cklb (the SV3 CKLB 1.0 JSON
-schema). A .cklb file follows the files that STIG Viewer 3 saves: the same keys, in the same order,
-with the same kinds of values. Those files hold keys that the 1.0 schema does not list, such as
-target_data.classification and the version of a STIG, and this script writes them too.
+DISA publishes a schema for .cklb (the SV3 CKLB 1.0 JSON schema). A .cklb file follows the files
+that STIG Viewer 3 saves: the same keys, in the same order, with the same kinds of values. Those
+files hold keys that the 1.0 schema does not list, such as target_data.classification and the
+version of a STIG, and this script writes them too.
 
 How a lab result becomes a status:
 
@@ -87,25 +85,13 @@ MEETS, PARTIAL, GAP, NOT_APPLICABLE, UNKNOWN = "meets", "partial", "gap", "not a
 NOT_A_FINDING, OPEN, NA, NOT_REVIEWED = "NotAFinding", "Open", "Not_Applicable", "Not_Reviewed"
 STATUS_TEXT = {NOT_A_FINDING: "Not a Finding", OPEN: "Open", NA: "Not Applicable", NOT_REVIEWED: "Not Reviewed"}
 
-# The checklist schema 2.5 of STIG Viewer 2: the order of the elements and the values that it allows.
-ASSET_ORDER = ["ROLE", "ASSET_TYPE", "MARKING", "HOST_NAME", "HOST_IP", "HOST_MAC", "HOST_GUID", "HOST_FQDN", "TARGET_COMMENT",
-               "TECH_AREA", "TARGET_KEY", "STIG_GUID", "WEB_OR_DATABASE", "WEB_DB_SITE", "WEB_DB_INSTANCE"]
-ASSET_OPTIONAL = {"MARKING", "HOST_GUID", "TARGET_COMMENT", "STIG_GUID"}
+# The values that a checklist allows for the role, the type, and the technology area of a device.
 ROLES = {"None", "Workstation", "Member Server", "Domain Controller"}
 ASSET_TYPES = {"Computing", "Non-Computing"}
 TECH_AREAS = {"", "Application Review", "Boundary Security", "CDS Admin Review", "CDS Technical Review", "Database Review",
               "Domain Name System (DNS)", "Exchange Server", "Host Based System Security (HBSS)", "Internal Network", "Mobility",
               "Releasable Networks (REL)", "Releaseable Networks (REL)", "Traditional Security", "UNIX OS", "VVOIP Review",
               "Web Review", "Windows OS", "Other Review"}
-SID_NAMES = ["version", "classification", "customname", "stigid", "description", "filename", "releaseinfo", "title", "uuid", "notice", "source"]
-# The fields of a rule, in the order in which STIG Viewer writes them. LEGACY_ID and CCI_REF can repeat.
-VULN_ATTRIBUTES = ["Vuln_Num", "Severity", "Group_Title", "Rule_ID", "Rule_Ver", "Rule_Title", "Vuln_Discuss", "IA_Controls",
-                   "Check_Content", "Fix_Text", "False_Positives", "False_Negatives", "Documentable", "Mitigations",
-                   "Potential_Impact", "Third_Party_Tools", "Mitigation_Control", "Responsibility", "Security_Override_Guidance",
-                   "Check_Content_Ref", "Weight", "Class", "STIGRef", "TargetKey", "STIG_UUID", "LEGACY_ID", "CCI_REF"]
-VULN_TAIL = ["STATUS", "FINDING_DETAILS", "COMMENTS", "SEVERITY_OVERRIDE", "SEVERITY_JUSTIFICATION"]
-STATUSES = {NOT_A_FINDING, OPEN, NA, NOT_REVIEWED}
-SEVERITY_OVERRIDES = {"", "low", "medium", "high"}
 # The .cklb format of STIG Viewer 3: the keys of a file that STIG Viewer 3 saved, in its order, and the words that it
 # uses for the statuses. DISA's SV3 CKLB 1.0 JSON schema lists fewer keys (not target_data.classification or the
 # version of a STIG); STIG Viewer 3 writes them, so they stay.
@@ -119,7 +105,7 @@ CKLB_RULE = ["group_id_src", "group_tree", "group_id", "severity", "group_title"
              "false_positives", "false_negatives", "documentable", "security_override_guidance", "potential_impacts",
              "third_party_tools", "ia_controls", "responsibility", "mitigations", "mitigation_control", "legacy_ids", "ccis",
              "reference_identifier", "uuid", "stig_uuid", "status", "overrides", "comments", "finding_details"]
-# The text fields of a rule in a .cklb file, each with the name that it has in a .ckl file.
+# The text fields of a rule in a .cklb file, each with the name of its field in a rule that parse_benchmark reads.
 CKLB_FIELDS = [("discussion", "Vuln_Discuss"), ("false_positives", "False_Positives"), ("false_negatives", "False_Negatives"),
                ("documentable", "Documentable"), ("security_override_guidance", "Security_Override_Guidance"),
                ("potential_impacts", "Potential_Impact"), ("third_party_tools", "Third_Party_Tools"), ("ia_controls", "IA_Controls"),
@@ -136,8 +122,6 @@ SRG_TAGS = {"layer 2 switch": "L2S", "network device management": "NDM", "router
             "enarsi vpn": "ENARSIVPN",
             "enarsi infrastructure services": "ENARSISVC"}
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
-# What --format can ask for, and the kinds of file that each one writes.
-FORMATS = {"cklb": ("cklb",), "ckl": ("ckl",), "both": ("cklb", "ckl")}
 # The parts of a rule's description in a benchmark, and the checklist field of each.
 DESCRIPTION_PARTS = [("VulnDiscussion", "Vuln_Discuss"), ("IAControls", "IA_Controls"), ("FalsePositives", "False_Positives"),
                      ("FalseNegatives", "False_Negatives"), ("Documentable", "Documentable"), ("Mitigations", "Mitigations"),
@@ -602,7 +586,8 @@ def rule_entry(rule_ver, device, rows, known):
 # ------------------------------------------------------------------ the checklist file
 
 def xml_text(value):
-    """Text for an XML element: without the characters that XML 1.0 does not allow, and with its marks escaped."""
+    """Text for an XML element: without the characters that XML 1.0 does not allow, and with its marks escaped.
+    make-xccdf.py writes its benchmarks with it."""
     value = (value or "").replace("\r\n", "\n").replace("\r", "\n")
     kept = []
     for ch in value:
@@ -612,132 +597,10 @@ def xml_text(value):
     return "".join(kept).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def element(tabs, name, value):
-    return "%s<%s>%s</%s>" % ("\t" * tabs, name, xml_text(value), name)
-
-
 def target_comment(device, stigs):
     """The comment on the device in a checklist: what the device is, and the SRGs that the checklist holds."""
     return "%s SRGs in this checklist: %s." % (device["comment"], "; ".join(short_title(bench["title"]) for bench, _ in stigs))
 
-
-def target_key_of(stigs):
-    return next((r["fields"]["TargetKey"] for bench, _ in stigs for r in bench["rules"] if r["fields"]["TargetKey"]), "")
-
-
-def checklist_text(device, stigs, marking):
-    """The text of one checklist: one device, and for each benchmark of stigs, a list of (benchmark, entries), an iSTIG
-    with an entry for each of its rules. Checklist schema 2.5 allows several iSTIG elements in STIGS."""
-    out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           "<!--Made by make-ckl.py, a lab script of the Enterprise Infrastructure Encyclopedia. STIG Viewer checklist schema 2.5.-->",
-           "<CHECKLIST>", "\t<ASSET>", element(2, "ROLE", "None"), element(2, "ASSET_TYPE", "Computing")]
-    if marking:
-        out.append(element(2, "MARKING", marking))
-    out += [element(2, "HOST_NAME", device["host"]), element(2, "HOST_IP", device["ip"]), element(2, "HOST_MAC", device["mac"]),
-            element(2, "HOST_FQDN", device["fqdn"]), element(2, "TARGET_COMMENT", target_comment(device, stigs)), element(2, "TECH_AREA", ""),
-            element(2, "TARGET_KEY", target_key_of(stigs)), element(2, "WEB_OR_DATABASE", "false"), element(2, "WEB_DB_SITE", ""),
-            element(2, "WEB_DB_INSTANCE", ""), "\t</ASSET>", "\t<STIGS>"]
-    for bench, entries in stigs:
-        out += ["\t\t<iSTIG>", "\t\t\t<STIG_INFO>"]
-        info = {"version": bench["version"], "classification": "UNCLASSIFIED", "customname": None, "stigid": bench["id"],
-                "description": bench["description"], "filename": bench["filename"], "releaseinfo": bench["release"], "title": bench["title"],
-                "uuid": bench["uuid"], "notice": bench["notice"], "source": bench["source"]}
-        for name in SID_NAMES:
-            out += ["\t\t\t\t<SI_DATA>", element(5, "SID_NAME", name)]
-            if info[name] is not None:
-                out.append(element(5, "SID_DATA", info[name]))
-            out.append("\t\t\t\t</SI_DATA>")
-        out.append("\t\t\t</STIG_INFO>")
-        stig_ref = "%s :: Version %s, %s" % (bench["title"], bench["version"], bench["release"])
-        for rule, (status, details, comments, _) in zip(bench["rules"], entries):
-            fields = dict(rule["fields"], STIGRef=stig_ref, STIG_UUID=bench["uuid"])
-            out.append("\t\t\t<VULN>")
-            for name in VULN_ATTRIBUTES:
-                # STIG Viewer writes two LEGACY_ID fields also for a rule that has none.
-                values = (rule["legacy"] + ["", ""])[:max(2, len(rule["legacy"]))] if name == "LEGACY_ID" else rule["cci"] if name == "CCI_REF" else [fields.get(name, "")]
-                for value in values:
-                    out += ["\t\t\t\t<STIG_DATA>", element(5, "VULN_ATTRIBUTE", name), element(5, "ATTRIBUTE_DATA", value), "\t\t\t\t</STIG_DATA>"]
-            out += [element(4, "STATUS", status), element(4, "FINDING_DETAILS", details), element(4, "COMMENTS", comments),
-                    element(4, "SEVERITY_OVERRIDE", ""), element(4, "SEVERITY_JUSTIFICATION", ""), "\t\t\t</VULN>"]
-        out.append("\t\t</iSTIG>")
-    out += ["\t</STIGS>", "</CHECKLIST>", ""]
-    return "\n".join(out)
-
-
-def checklist_problems(text):
-    """What in a checklist does not follow the checklist schema 2.5. An empty list means that it does."""
-    problems = []
-    try:
-        root = ET.fromstring(text.encode("utf-8"))
-    except ET.ParseError as err:
-        return ["it is not well-formed XML: %s" % err]
-
-    def in_order(node, order, optional, where):
-        names = [child.tag for child in node]
-        rest = list(names)
-        for name in order:
-            if rest and rest[0] == name:
-                rest.pop(0)
-            elif name not in optional:
-                problems.append("%s: %s is missing or out of order" % (where, name))
-                return
-        if rest:
-            problems.append("%s: %s is not expected there" % (where, rest[0]))
-
-    if root.tag != "CHECKLIST" or [c.tag for c in root] != ["ASSET", "STIGS"]:
-        return ["the root is not CHECKLIST with ASSET and STIGS"]
-    asset = root.find("ASSET")
-    in_order(asset, ASSET_ORDER, ASSET_OPTIONAL, "ASSET")
-    for name, allowed in (("ROLE", ROLES), ("ASSET_TYPE", ASSET_TYPES), ("TECH_AREA", TECH_AREAS), ("WEB_OR_DATABASE", {"true", "false", "0", "1"})):
-        if (asset.findtext(name) or "") not in allowed:
-            problems.append("ASSET: %s has the value %r" % (name, asset.findtext(name)))
-    stigs = list(root.find("STIGS"))
-    if not stigs or any(s.tag != "iSTIG" for s in stigs):
-        problems.append("STIGS has to hold iSTIG elements only, and one at least")
-    # A checklist can hold several STIGs (one for each SRG of a product). Each has its own identifier.
-    ids = [next((d.findtext("SID_DATA") for d in s.iter("SI_DATA") if d.findtext("SID_NAME") == "stigid"), None) for s in stigs]
-    if len(set(ids)) != len(ids):
-        problems.append("two iSTIG elements have the same stigid")
-    uuids = []
-    for stig in stigs:
-        children = [c.tag for c in stig]
-        if children[:1] != ["STIG_INFO"] or len(children) < 2 or any(c != "VULN" for c in children[1:]):
-            problems.append("iSTIG has to hold STIG_INFO and then VULN elements")
-            continue
-        for item in stig.find("STIG_INFO"):
-            tags = [c.tag for c in item]
-            if item.tag != "SI_DATA" or tags not in (["SID_NAME"], ["SID_NAME", "SID_DATA"]) or item.findtext("SID_NAME") not in SID_NAMES:
-                problems.append("STIG_INFO: an SI_DATA element is wrong (%s)" % item.findtext("SID_NAME"))
-        if [item.findtext("SID_NAME") for item in stig.find("STIG_INFO")] != SID_NAMES:
-            problems.append("STIG_INFO: the SI_DATA elements are missing, used twice, or out of order")
-        info_uuid = next((item.findtext("SID_DATA") for item in stig.find("STIG_INFO") if item.findtext("SID_NAME") == "uuid"), "") or ""
-        if not UUID.match(info_uuid):
-            problems.append("STIG_INFO: the uuid %r is not a UUID" % info_uuid)
-        uuids.append(info_uuid)
-        for vuln in stig.findall("VULN"):
-            tags = [c.tag for c in vuln]
-            count = len([t for t in tags if t == "STIG_DATA"])
-            number = next((d.findtext("ATTRIBUTE_DATA") for d in vuln.findall("STIG_DATA") if d.findtext("VULN_ATTRIBUTE") == "Vuln_Num"), "?")
-            if count < 1 or tags != ["STIG_DATA"] * count + VULN_TAIL:
-                problems.append("VULN %s: its elements are missing or out of order" % number)
-                continue
-            for data in vuln.findall("STIG_DATA"):
-                if [c.tag for c in data] != ["VULN_ATTRIBUTE", "ATTRIBUTE_DATA"] or data.findtext("VULN_ATTRIBUTE") not in VULN_ATTRIBUTES:
-                    problems.append("VULN %s: a STIG_DATA element is wrong (%s)" % (number, data.findtext("VULN_ATTRIBUTE")))
-            # The attributes come in the order of VULN_ATTRIBUTES, each once, but LEGACY_ID and CCI_REF can repeat.
-            order = [VULN_ATTRIBUTES.index(n) for n in (d.findtext("VULN_ATTRIBUTE") for d in vuln.findall("STIG_DATA")) if n in VULN_ATTRIBUTES]
-            if any(b < a or (b == a and VULN_ATTRIBUTES[a] not in ("LEGACY_ID", "CCI_REF")) for a, b in zip(order, order[1:])):
-                problems.append("VULN %s: its STIG_DATA elements are out of order or used twice" % number)
-            if vuln.findtext("STATUS") not in STATUSES:
-                problems.append("VULN %s: the status %r is not one of the schema" % (number, vuln.findtext("STATUS")))
-            if (vuln.findtext("SEVERITY_OVERRIDE") or "") not in SEVERITY_OVERRIDES:
-                problems.append("VULN %s: the severity override %r is not one of the schema" % (number, vuln.findtext("SEVERITY_OVERRIDE")))
-    if len(set(uuids)) != len(uuids):
-        problems.append("two iSTIG elements have the same uuid")
-    return problems
-
-
-# ------------------------------------------------------------------ the checklist file of STIG Viewer 3 (.cklb)
 
 def plain_text(value):
     """Text for a JSON value: with one kind of line end, and without control characters."""
@@ -803,7 +666,8 @@ def cklb_text(device, stigs, marking, title):
 def cklb_problems(text):
     """What in a .cklb checklist differs from a file that STIG Viewer 3 saves. An empty list means nothing.
 
-    DISA publishes no schema for the format. So this compares the keys, their order, and the kinds of values.
+    Saved files hold keys that DISA's CKLB 1.0 schema does not list, so this compares against a saved file:
+    the keys, their order, and the kinds of values.
     """
     try:
         doc = json.loads(text)
@@ -945,8 +809,8 @@ def checklist_label(benchmarks, products):
     return "EIE_Labs" if None in named else "EIE_" + "_".join(labs)
 
 
-def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMATS["cklb"], scopes=None, products=None, per_srg=False, package=None, archived=None):
-    """Write one checklist for each device, in each kind of file that is asked for. The checklist holds a STIG for each
+def write_checklists(rows, known, benchmarks, devices, out, marking, scopes=None, products=None, per_srg=False, package=None, archived=None):
+    """Write one .cklb checklist for each device. The checklist holds a STIG for each
     benchmark that has a requirement that a lab tests on the device, the way STIG Viewer holds the NDM, L2S, and RTR
     STIGs of a Cisco switch in one checklist. It is named <device>_EIE_<product>_Y<yy>M<mm>.
 
@@ -991,22 +855,17 @@ def write_checklists(rows, known, benchmarks, devices, out, marking, kinds=FORMA
             groups = [("%s_%s_%s" % (device["file"], checklist_label([b for b, _ in tested_stigs], products), run_tag),
                        tested_stigs)] if tested_stigs else []
         for base, stigs in groups:
-            for kind in kinds:
-                if kind == "cklb":
-                    text = cklb_text(device, stigs, marking, base)
-                    problems = cklb_problems(text)
-                else:
-                    text = checklist_text(device, stigs, marking)
-                    problems = checklist_problems(text)
-                if problems:
-                    raise Problem("The .%s checklist %s does not follow its format: %s" % (kind, base, "; ".join(problems[:3])))
-                with io.open(os.path.join(out, "%s.%s" % (base, kind)), "w", encoding="utf-8", newline="\n") as fh:
-                    fh.write(text)
-                written += 1
+            text = cklb_text(device, stigs, marking, base)
+            problems = cklb_problems(text)
+            if problems:
+                raise Problem("The .cklb checklist %s does not follow its format: %s" % (base, "; ".join(problems[:3])))
+            with io.open(os.path.join(out, "%s.cklb" % base), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+            written += 1
             entries = [e for _, es in stigs for e in es]
             count = dict((s, sum(1 for e in entries if e[0] == s)) for s in (NOT_A_FINDING, OPEN, NA, NOT_REVIEWED))
-            files.append("%s%s: %d STIG(s) (%s), %d rules, %d with a lab on this device. %s" % (
-                base, " and ".join(".%s" % kind for kind in kinds), len(stigs), ", ".join(b["id"] for b, _ in stigs), len(entries),
+            files.append("%s.cklb: %d STIG(s) (%s), %d rules, %d with a lab on this device. %s" % (
+                base, len(stigs), ", ".join(b["id"] for b, _ in stigs), len(entries),
                 sum(1 for e in entries if e[3]), ", ".join("%s %d" % (STATUS_TEXT[s], count[s]) for s in (NOT_A_FINDING, OPEN, NA, NOT_REVIEWED))))
     nowhere = [row for row in rows if not devices_of(row)]
     if nowhere:
@@ -1116,64 +975,41 @@ def selftest():
             fh.write("| Role | Host name | Model |\n| --- | --- | --- |\n| Access switch | `sw-a-1` | FS-A |\n| Aggregation switch | `sw-b-1` | FS-B (the labs were written for the FS-2048F) |\n")
         devices = find_devices(rows, values, ["Access switch=sw-a-1,192.0.2.11"])
         out = os.path.join(folder, "out")
-        files, notes, written = write_checklists(rows, known, [bench], devices, out, "", FORMATS["both"], per_srg=True)
+        files, notes, written = write_checklists(rows, known, [bench], devices, out, "", per_srg=True)
         names = sorted(os.listdir(out))
-        ok(written == 4 and names == ["sw-a-1_Test_SRG_V1R2.ckl", "sw-a-1_Test_SRG_V1R2.cklb", "sw-b-1_Test_SRG_V1R2.ckl", "sw-b-1_Test_SRG_V1R2.cklb"],
-           "one checklist of each kind for each switch, named after its host: %s" % names)
+        ok(written == 2 and names == ["sw-a-1_Test_SRG_V1R2.cklb", "sw-b-1_Test_SRG_V1R2.cklb"],
+           "one .cklb checklist for each switch, named after its host: %s" % names)
         lines = files + notes
-        write_checklists(rows, known, [bench], devices, os.path.join(folder, "default"), "", per_srg=True)
-        ok(sorted(os.listdir(os.path.join(folder, "default"))) == ["sw-a-1_Test_SRG_V1R2.cklb", "sw-b-1_Test_SRG_V1R2.cklb"], "the format is .cklb unless another one is asked for")
         ok(all(d["host"] for d in find_devices(rows, None, None)) and [d["host"] for d in find_devices(rows, None, None)] == ["access-switch", "aggregation-switch"],
            "a device without a host name takes the name of its file")
 
         def read(name):
             with io.open(os.path.join(out, name), encoding="utf-8") as fh:
                 text = fh.read()
-            root = ET.fromstring(text.encode("utf-8"))
-            vulns = dict((next(d.findtext("ATTRIBUTE_DATA") for d in v.findall("STIG_DATA") if d.findtext("VULN_ATTRIBUTE") == "Rule_Ver"), v) for v in root.iter("VULN"))
-            return text, root, vulns
+            doc = json.loads(text)
+            return text, doc, dict((r["rule_version"], r) for r in doc["stigs"][0]["rules"])
 
-        text, root, vulns = read("sw-a-1_Test_SRG_V1R2.ckl")
-        status = dict((k, v.findtext("STATUS")) for k, v in vulns.items())
-        ok(checklist_problems(text) == [], "the checklist follows the schema: %s" % checklist_problems(text)[:2])
-        ok(len(status) == 8, "the checklist has every rule of the benchmark")
-        ok(status.get("SRG-NET-000001-TST-000001") == NOT_A_FINDING and status.get("SRG-NET-000007-TST-000007") == NOT_A_FINDING, "a pass of a requirement that the product meets is Not a Finding")
-        ok(status.get("SRG-NET-000002-TST-000002") == OPEN, "a pass of a requirement that is met in part is Open")
-        ok(status.get("SRG-NET-000003-TST-000003") == OPEN, "a pass of a gap lab is Open")
-        ok(status.get("SRG-NET-000004-TST-000004") == NA, "a pass of a gap lab for a requirement that is not applicable is Not Applicable")
-        ok(status.get("SRG-NET-000005-TST-000005") == OPEN, "a failed lab is Open")
-        ok(status.get("SRG-NET-000006-TST-000006") == NOT_REVIEWED and status.get("SRG-NET-000008-TST-000008") == NOT_REVIEWED, "a rule that was not tested on the device stays Not Reviewed")
-        first, fail, other = vulns["SRG-NET-000001-TST-000001"], vulns["SRG-NET-000005-TST-000005"], vulns["SRG-NET-000006-TST-000006"]
-        ok("a <note> & more" in first.findtext("FINDING_DETAILS") and "evidence/1.1" in first.findtext("FINDING_DETAILS"), "the finding details hold the note and the evidence")
-        ok("Note: -a note that starts like a formula" in fail.findtext("FINDING_DETAILS"), "the apostrophe before a cell that starts like a formula is taken off")
-        ok("another device (Aggregation switch)" in other.findtext("COMMENTS") and "No lab in the results file" in vulns["SRG-NET-000008-TST-000008"].findtext("COMMENTS"), "a rule that is tested on the other switch, or by no lab, says so")
-        ok(root.findtext("ASSET/HOST_NAME") == "sw-a-1" and root.findtext("ASSET/HOST_IP") == "192.0.2.11" and root.findtext("ASSET/TARGET_KEY") == "4321" and root.find("ASSET/MARKING") is None, "the asset has its name, its address, and the target key, and no marking unless one is given")
-        data = dict((d.findtext("VULN_ATTRIBUTE"), d.findtext("ATTRIBUTE_DATA")) for d in first.findall("STIG_DATA"))
-        ok(data["Vuln_Num"] == "V-100001" and data["Rule_ID"] == "SV-100001r2_rule" and data["Rule_Title"] == "Rule 1 & its title" and data["Vuln_Discuss"] == "Why rule 1 matters & more."
-           and data["Check_Content"] == "Check 1 < 5." and data["Fix_Text"] == "Fix 1." and data["Documentable"] == "false" and data["STIGRef"] == "Test Security Requirements Guide :: Version 1, Release: 2 Benchmark Date: 01 Jan 2026", "the fields of a rule come from the benchmark")
-        ok([d.findtext("ATTRIBUTE_DATA") for d in first.findall("STIG_DATA") if d.findtext("VULN_ATTRIBUTE") == "CCI_REF"] == ["CCI-000001", "CCI-001001"]
-           and [d.findtext("ATTRIBUTE_DATA") or "" for d in first.findall("STIG_DATA") if d.findtext("VULN_ATTRIBUTE") == "LEGACY_ID"] == ["SV-90001", ""], "a rule keeps its CCI numbers and its legacy numbers")
-        text2, root2, vulns2 = read("sw-b-1_Test_SRG_V1R2.ckl")
-        ok(vulns2["SRG-NET-000001-TST-000001"].findtext("STATUS") == NOT_A_FINDING and vulns2["SRG-NET-000002-TST-000002"].findtext("STATUS") == NOT_REVIEWED and root2.findtext("ASSET/HOST_NAME") == "sw-b-1", "a lab on both switches counts for each of them, and a lab on one switch for that one")
-        ok(vulns2["SRG-NET-000007-TST-000007"].findtext("STATUS") == NOT_REVIEWED and any("not in the lab chapters" in line for line in lines), "a pass in a lab that the chapters do not have stays Not Reviewed, and the summary says so")
-        ok(any("SRG-NET-000099-TST-000099" in line for line in lines), "a requirement that is in no benchmark is named in the summary")
-        ok(checklist_problems(text.replace("<STATUS>Open</STATUS>", "<STATUS>Closed</STATUS>", 1)) != [] and checklist_problems(text.replace("\t\t<ROLE>None</ROLE>\n", "", 1)) != []
-           and checklist_problems(text.replace("<COMMENTS>", "<COMMENT>", 1).replace("</COMMENTS>", "</COMMENT>", 1)) != [], "the check of the schema finds a wrong status, a missing element, and a wrong name")
-        marked = checklist_text(devices[0], [(bench, [(NOT_REVIEWED, "", "", False)] * 8)], "CUI")
-        ok(checklist_problems(marked) == [] and "<MARKING>CUI</MARKING>" in marked, "a marking that is given is written")
-        # The .cklb file of the same device: the same statuses and texts, in the keys and the words of STIG Viewer 3.
-        with io.open(os.path.join(out, "sw-a-1_Test_SRG_V1R2.cklb"), encoding="utf-8") as fh:
-            jtext = fh.read()
-        doc = json.loads(jtext)
+        jtext, doc, jrules = read("sw-a-1_Test_SRG_V1R2.cklb")
         stig = doc["stigs"][0]
-        jrules = dict((r["rule_version"], r) for r in stig["rules"])
+        status = dict((k, r["status"]) for k, r in jrules.items())
         ok(cklb_problems(jtext) == [], "the .cklb checklist has the keys and the kinds of values of the format: %s" % cklb_problems(jtext)[:2])
         ok(list(doc) == CKLB_TOP and doc["cklb_version"] == "1.0" and len(doc["stigs"]) == 1 and list(stig) == CKLB_STIG and stig["size"] == 8
            and len(stig["rules"]) == 8 and all(list(r) == CKLB_RULE for r in stig["rules"]), "a .cklb file has the keys of a file that STIG Viewer 3 saves, in its order")
-        ok(all(jrules[k]["status"] == CKLB_STATUS[status[k]] for k in status) and sorted(set(r["status"] for r in stig["rules"])) == ["not_a_finding", "not_applicable", "not_reviewed", "open"],
-           "a .cklb file has the statuses of the .ckl file, in the words of its format")
-        ok(all(jrules[k]["finding_details"] == (v.findtext("FINDING_DETAILS") or "") and jrules[k]["comments"] == (v.findtext("COMMENTS") or "") for k, v in vulns.items()),
-           "the finding details and the comments are the same in both kinds of file")
+        ok(len(status) == 8, "the checklist has every rule of the benchmark")
+        ok(status.get("SRG-NET-000001-TST-000001") == "not_a_finding" and status.get("SRG-NET-000007-TST-000007") == "not_a_finding", "a pass of a requirement that the product meets is Not a Finding")
+        ok(status.get("SRG-NET-000002-TST-000002") == "open", "a pass of a requirement that is met in part is Open")
+        ok(status.get("SRG-NET-000003-TST-000003") == "open", "a pass of a gap lab is Open")
+        ok(status.get("SRG-NET-000004-TST-000004") == "not_applicable", "a pass of a gap lab for a requirement that is not applicable is Not Applicable")
+        ok(status.get("SRG-NET-000005-TST-000005") == "open", "a failed lab is Open")
+        ok(status.get("SRG-NET-000006-TST-000006") == "not_reviewed" and status.get("SRG-NET-000008-TST-000008") == "not_reviewed", "a rule that was not tested on the device stays Not Reviewed")
+        first, fail, other = jrules["SRG-NET-000001-TST-000001"], jrules["SRG-NET-000005-TST-000005"], jrules["SRG-NET-000006-TST-000006"]
+        ok("a <note> & more" in first["finding_details"] and "evidence/1.1" in first["finding_details"], "the finding details hold the note and the evidence")
+        ok("Note: -a note that starts like a formula" in fail["finding_details"], "the apostrophe before a cell that starts like a formula is taken off")
+        ok("another device (Aggregation switch)" in other["comments"] and "No lab in the results file" in jrules["SRG-NET-000008-TST-000008"]["comments"], "a rule that is tested on the other switch, or by no lab, says so")
+        _, doc2, jrules2 = read("sw-b-1_Test_SRG_V1R2.cklb")
+        ok(jrules2["SRG-NET-000001-TST-000001"]["status"] == "not_a_finding" and jrules2["SRG-NET-000002-TST-000002"]["status"] == "not_reviewed" and doc2["target_data"]["host_name"] == "sw-b-1", "a lab on both switches counts for each of them, and a lab on one switch for that one")
+        ok(jrules2["SRG-NET-000007-TST-000007"]["status"] == "not_reviewed" and any("not in the lab chapters" in line for line in lines), "a pass in a lab that the chapters do not have stays Not Reviewed, and the summary says so")
+        ok(any("SRG-NET-000099-TST-000099" in line for line in lines), "a requirement that is in no benchmark is named in the summary")
         one = jrules["SRG-NET-000001-TST-000001"]
         ok(one["group_id"] == "V-100001" and one["group_id_src"] == "V-100001" and one["rule_id_src"] == "SV-100001r2_rule" and one["rule_id"] == "SV-100001r2"
            and one["group_title"] == "Rule 1 & its title" and one["rule_title"] == "Rule 1 & its title"
@@ -1195,21 +1031,19 @@ def selftest():
            and cklb_problems(json.dumps(dict(doc, extra=1))) != [] and cklb_problems(jtext.replace('"size": 8', '"size": 7', 1)) != [] and cklb_problems("{") != [],
            "the check of a .cklb file finds a wrong status, a missing host name, a key that is not of the format, and a wrong count")
         ok(json.loads(cklb_text(devices[0], [(bench, [(NOT_REVIEWED, "", "", False)] * 8)], "CUI", "t"))["target_data"]["classification"] == "CUI", "a marking that is given is written to a .cklb file too")
-        write_checklists(rows, known, [bench], devices, os.path.join(folder, "again"), "", FORMATS["both"], per_srg=True)
-        with io.open(os.path.join(folder, "again", "sw-a-1_Test_SRG_V1R2.ckl"), encoding="utf-8") as fh:
-            same = fh.read() == text
+        write_checklists(rows, known, [bench], devices, os.path.join(folder, "again"), "", per_srg=True)
         with io.open(os.path.join(folder, "again", "sw-a-1_Test_SRG_V1R2.cklb"), encoding="utf-8") as fh:
-            ok(same and fh.read() == jtext, "the same input gives the same files")
+            ok(fh.read() == jtext, "the same input gives the same files")
         # One checklist for each device, with each SRG as a STIG of its own: a second benchmark shares two requirements.
         second = parse_benchmark(benchmark(2).replace(b'id="Test_SRG"', b'id="Test_Router_SRG"').replace(b"<title>Test Security", b"<title>Test Router Security"), "U_Test_Router_SRG_V1R2_Manual-xccdf.xml")
         products = {"Test_SRG": "TestSwitch", "Test_Router_SRG": "TestSwitch"}
         both = os.path.join(folder, "both")
-        files2, _, written2 = write_checklists(rows, known, [bench, second], devices, both, "", FORMATS["both"], products=products)
+        files2, _, written2 = write_checklists(rows, known, [bench, second], devices, both, "", products=products)
         made = sorted(os.listdir(both))
-        ok(written2 == 4 and made == ["sw-a-1_EIE_TestSwitch_Y26M01.ckl", "sw-a-1_EIE_TestSwitch_Y26M01.cklb", "sw-b-1_EIE_TestSwitch_Y26M01.ckl", "sw-b-1_EIE_TestSwitch_Y26M01.cklb"],
-           "one device with two SRGs gets one checklist of each kind, named after the device, the product, and the date tag: %s" % made)
-        if written2 == 4:
-            with io.open(os.path.join(both, made[1]), encoding="utf-8") as fh:
+        ok(written2 == 2 and made == ["sw-a-1_EIE_TestSwitch_Y26M01.cklb", "sw-b-1_EIE_TestSwitch_Y26M01.cklb"],
+           "one device with two SRGs gets one checklist, named after the device, the product, and the date tag: %s" % made)
+        if written2 == 2:
+            with io.open(os.path.join(both, made[0]), encoding="utf-8") as fh:
                 jboth = fh.read()
             dboth = json.loads(jboth)
             ok(cklb_problems(jboth) == [] and len(dboth["stigs"]) == 2 and [s["stig_id"] for s in dboth["stigs"]] == ["Test_SRG", "Test_Router_SRG"]
@@ -1221,14 +1055,8 @@ def selftest():
             twice = json.loads(jboth)
             twice["stigs"][1] = twice["stigs"][0]
             ok(cklb_problems(json.dumps(twice)) != [], "the check of a .cklb file finds two STIGs with the same identifier")
-            with io.open(os.path.join(both, made[0]), encoding="utf-8") as fh:
-                xboth = fh.read()
-            xroot = ET.fromstring(xboth.encode("utf-8"))
-            ok(checklist_problems(xboth) == [] and len(xroot.findall("STIGS/iSTIG")) == 2 and len(list(xroot.iter("VULN"))) == 16
-               and "Test; Test Router" in xroot.findtext("ASSET/TARGET_COMMENT"), "the .ckl checklist holds an iSTIG for each SRG: %s" % checklist_problems(xboth)[:2])
-            ok(checklist_problems(xboth.replace("<SID_DATA>Test_Router_SRG</SID_DATA>", "<SID_DATA>Test_SRG</SID_DATA>", 1)) != [], "the check of a .ckl file finds two STIGs with the same identifier")
         split = os.path.join(folder, "split")
-        write_checklists(rows, known, [bench, second], devices, split, "", FORMATS["cklb"], products=products, per_srg=True)
+        write_checklists(rows, known, [bench, second], devices, split, "", products=products, per_srg=True)
         ok(sorted(os.listdir(split)) == ["sw-a-1_Test_Router_SRG_V1R2.cklb", "sw-a-1_Test_SRG_V1R2.cklb", "sw-b-1_Test_Router_SRG_V1R2.cklb", "sw-b-1_Test_SRG_V1R2.cklb"],
            "with per_srg, each device gets a checklist for each SRG: %s" % sorted(os.listdir(split)))
         arch = os.path.join(folder, "arch")
@@ -1249,12 +1077,6 @@ def selftest():
            "a requirement that only an archived benchmark has is named in the notes, with the option that adds it back")
         ok(checklist_label([bench, second], {"Test_SRG": "A", "Test_Router_SRG": "B"}) == "EIE_A_B" and checklist_label([bench, second], {"Test_SRG": "A"}) == "EIE_Labs"
            and checklist_label([bench], None) == "Lab_SRGs", "a checklist of two lab products names both; Lab_SRGs is for the SRGs of DISA only")
-        ok(checklist_problems(xboth.replace("<SID_NAME>title</SID_NAME>", "<SID_NAME>source</SID_NAME>", 1)) != [], "the check of a .ckl file finds SI_DATA used twice or out of order")
-        moved = xboth.replace("<VULN_ATTRIBUTE>Severity</VULN_ATTRIBUTE>", "<VULN_ATTRIBUTE>Weight</VULN_ATTRIBUTE>", 1)
-        ok(checklist_problems(moved) != [], "the check of a .ckl file finds STIG_DATA out of order")
-        second_uuid = second["uuid"]
-        ok(checklist_problems(xboth.replace(second_uuid, bench["uuid"])) != [] and checklist_problems(xboth.replace(second_uuid, "not-a-uuid")) != [],
-           "the check of a .ckl file finds two iSTIG elements with the same uuid, and a uuid that is not one")
         other_name = os.path.join(folder, "other")
         write_checklists(rows, known, [bench, second], devices[:1], other_name, "", products=None, package="Y26M12")
         ok(os.listdir(other_name) == ["sw-a-1_Lab_SRGs_Y26M12.cklb"], "a checklist from the SRGs of DISA has a name of its own, and the date tag that is given: %s" % os.listdir(other_name))
@@ -1282,14 +1104,14 @@ def selftest():
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(description="Write STIG Viewer checklists (.cklb, or .ckl) from the results file of the Lab Selector and the benchmark files of DISA.")
+    parser = argparse.ArgumentParser(description="Write STIG Viewer 3 checklists (.cklb) from the results file of the Lab Selector and the benchmark files of DISA.")
     parser.add_argument("--results", help="the results file that the Lab Selector saves (lab201-results.csv)")
     parser.add_argument("--disa", nargs="+", help="where the benchmark files of DISA are: a folder, an SRG zip, the library zip, or an xccdf file")
     parser.add_argument("--walkthroughs", help="the folder with the lab chapters under their short names (default: beside this script, or the volumes of the repository)")
     parser.add_argument("--catalog", default=os.path.join(HERE, "lab-catalog.json"), help="the lab catalog (default: lab-catalog.json beside this script)")
     parser.add_argument("--lab-values", help="the LAB-VALUES.md of the Lab Selector zip, for the host names and the addresses")
     parser.add_argument("--asset", action="append", metavar="DEVICE=HOST[,IP[,MAC[,FQDN]]]", help="the host name and addresses of a device, for example \"Access switch=sw-648f-1,10.200.0.11\"")
-    parser.add_argument("--format", choices=sorted(FORMATS), default="cklb", help="cklb for STIG Viewer 3 (default), ckl for STIG Viewer 2, or both")
+    parser.add_argument("--format", choices=["cklb"], default="cklb", help="cklb for STIG Viewer 3, the only format")
     parser.add_argument("--marking", default="UNCLASSIFIED", help="the marking of the checklists, for example CUI; \"\" for none (default: UNCLASSIFIED)")
     parser.add_argument("--out", default="checklists", help="the folder for the checklists (default: checklists)")
     parser.add_argument("--per-srg", action="store_true", help="write a checklist for each device and SRG, as before, in place of one checklist for each device with every SRG in it")
@@ -1322,7 +1144,7 @@ def main(argv):
             if bench["id"] in old:
                 warn("%s is a benchmark of an older release of make-xccdf.py. It is used as %s, but make it again with make-xccdf.py" % (bench["id"], old[bench["id"]]))
         devices = find_devices(rows, args.lab_values, args.asset)
-        files, notes, written = write_checklists(rows, known, benchmarks, devices, args.out, args.marking, FORMATS[args.format], lab_benchmarks(args.catalog),
+        files, notes, written = write_checklists(rows, known, benchmarks, devices, args.out, args.marking, lab_benchmarks(args.catalog),
                                                 lab_products(args.catalog), args.per_srg, package, None if args.include_archived else lab_archived(args.catalog))
     except Problem as err:
         print("make-ckl.py: %s" % err, file=sys.stderr)

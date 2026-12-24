@@ -558,7 +558,7 @@ Get-ChildItem -Path .. -Recurse -Filter *.ps1 | Unblock-File
 python common/make-ckl.py --results lab201-results.csv --disa <folder with the zips of DISA> --lab-values LAB-VALUES.md --out checklists
 ```
 
-`--lab-values` takes the `LAB-VALUES.md` of the Lab Selector zip. It gives the checklists the host names of the two switches and the addresses of the other hosts. `--asset "Access switch=sw-648f-1,10.200.0.11"` sets the host name and the address of one device. The checklists are marked UNCLASSIFIED unless `--marking` gives another marking, such as `--marking CUI`, or `--marking ""` for none. `--format ckl` writes `.ckl` files, the XML format of STIG Viewer 2, and `--format both` writes both kinds. `--package-date 2026-12` sets the date tag of the names. The script prints each checklist with a count of its statuses, and it writes the same list to `checklists-summary.txt`.
+`--lab-values` takes the `LAB-VALUES.md` of the Lab Selector zip. It gives the checklists the host names of the two switches and the addresses of the other hosts. `--asset "Access switch=sw-648f-1,10.200.0.11"` sets the host name and the address of one device. The checklists are marked UNCLASSIFIED unless `--marking` gives another marking, such as `--marking CUI`, or `--marking ""` for none. `--package-date 2026-12` sets the date tag of the names. The script prints each checklist with a count of its statuses, and it writes the same list to `checklists-summary.txt`.
 
 A lab result becomes a status in this way:
 
@@ -575,11 +575,11 @@ A gap lab passes when it shows that the setting is absent and that the compensat
 
 Read this before you use a checklist:
 
-- **One file, several STIGs.** STIG Viewer 3 shows each SRG of a `.cklb` as a STIG of its own, and a `.ckl` holds one `<iSTIG>` for each. No such file had been opened in STIG Viewer 2 or 3 when this was written.
+- **One file, several STIGs.** STIG Viewer 3 shows each SRG of a `.cklb` as a STIG of its own. No such file had been opened in STIG Viewer 3 when this was written.
 
 - **A status is a proposal.** It says what the lab showed on the lab device on the day of the test, and the labs return the device to its baseline afterward. Read the finding details and the lab before you sign a checklist.
 - **Two requirements have no rule.** `SRG-NET-000331-L2S-000001` and `SRG-NET-000332-L2S-000002` come from the Cisco NX-OS STIG and are no rules of the Layer 2 Switch SRG, so no checklist has them. The script names every such requirement.
-- **DISA publishes no schema for `.cklb`.** The script follows a file that STIG Viewer 3 saved: the same keys in the same order, and the same values in the fields of a rule. It checks each `.ckl` file against the checklist schema 2.5 of STIG Viewer 2. No checklist had been opened in STIG Viewer when this was written, so open one before you rely on them.
+- **The script follows a saved file, not only the schema.** A file that STIG Viewer 3 saves holds keys that DISA's CKLB 1.0 schema does not list, so the script follows such a file: the same keys in the same order, and the same values in the fields of a rule. No checklist had been opened in STIG Viewer when this was written, so open one before you rely on them.
 - **The zip of the Lab Selector does not hold this script.** It is in the published folder and in the zip of the scripts, with the catalog and the lab chapters that it needs.
 
 ## Make benchmarks for the lab products
@@ -589,7 +589,7 @@ DISA publishes no STIG for FortiSwitch, FortiAnalyzer, FortiManager, or FortiCli
 - `EIE_<Product>_Y<yy>M<mm>_STIG/` and a zip of the same name: one benchmark for each SRG tag (`EIE_FortiSwitch_NDM_V1R1_Manual-xccdf.xml`, with `L2S`, `RTR`, `CLS`, and the others), each with its own identifier, version, and release, titled like *EIE FortiSwitch NDM Lab Benchmark*, an `_Overview.md` that says how to load the package, and a `_Revision_History.md`. The date tag comes from the benchmark date, or from `--package-date`.
 - `EIE_<Product>_archive/`: the benchmarks of archived chapters, such as `EIE_FortiSwitch_AAA_V1R1_Manual-xccdf.xml`, with a `README.md` that says why. `make-ckl.py` and `make-stig-doc.py` leave them out unless `--include-archived` is given.
 
-The published `checklists/` folder of Volumes CCI, CCII, and CCIII holds the package, its zip, the archive of Volume CCI, and the `.cklb` and `.ckl` of each device.
+The published `checklists/` folder of Volumes CCI, CCII, and CCIII holds the package, its zip, the archive of Volume CCI, and the `.cklb` of each device.
 
 ```text
 python common/make-xccdf.py --disa <folder with the zips of DISA> <a STIG zip such as U_Cisco_NX-OS_Switch_Y26M07_STIG.zip> --out benchmarks
@@ -630,7 +630,7 @@ python common/make-stig-doc.py --benchmarks benchmarks --cci U_CCI_List.zip
 python common/make-stig-doc.py --benchmarks benchmarks --cci U_CCI_List.zip --only FortiSwitch --chapters <the volumes folder of the repository>
 ```
 
-A benchmark holds the CCI numbers but not their definitions, and STIG Viewer reads those from the CCI list of DISA. So does this script: download `U_CCI_List.zip` from the DoD Cyber Exchange and name it with `--cci`. Without it an item shows its CCI numbers only. A checklist (.ckl or .cklb) has no field for a CCI definition either; STIG Viewer shows it from its own copy of the list.
+A benchmark holds the CCI numbers but not their definitions, and STIG Viewer reads those from the CCI list of DISA. So does this script: download `U_CCI_List.zip` from the DoD Cyber Exchange and name it with `--cci`. Without it an item shows its CCI numbers only. A checklist (.cklb) has no field for a CCI definition either; STIG Viewer shows it from its own copy of the list.
 
 With `--chapters`, the script also writes a *Checklist Items* section into each lab chapter, after *Lab Verification*. There an item gives its fields, the discussion of DISA, and its CCIs, and links to its lab for the check text and the fix text. A new run replaces the section, so run `make-xccdf.py` first. The archived benchmarks are left out, so a chapter whose benchmark is archived keeps the section it has; add `--include-archived` to write it again.
 

@@ -68,8 +68,7 @@ and the
 ## STIG Viewer checklists
 
 The `checklists/` folder holds one STIG Viewer checklist for FortiSwitch,
-`fortiswitch_EIE_FortiSwitch_Y26M12`, in both formats: `.ckl` for STIG Viewer 2
-and `.cklb` for STIG Viewer 3. As DISA's Cisco IOS XE Switch package does, it
+`fortiswitch_EIE_FortiSwitch_Y26M12`, as a `.cklb` file for STIG Viewer 3. As DISA's Cisco IOS XE Switch package does, it
 holds each SRG as a STIG of its own: Layer 2 Switch (L2S), Network Device
 Management (NDM), and Router (RTR), 174 items in all. A checklist covers every
 FortiSwitch model; the lab switches (`sw-648f-1`, FS-648F-FPOE, and
